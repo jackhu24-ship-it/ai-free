@@ -1,0 +1,9 @@
+﻿schema_version: "2.4.0-phantom"
+task_name: "phantom_nccl_dual_stream_scheduler_acceptance"
+environment: "production-sealed-hpc"
+performance_targets:
+  target_overlap_ratio: 0.85
+  max_dispatch_latency_ms: 5.0
+governance_policies:
+  circuit_breaker_on_sync_fault: true
+  zdr_enforce_in_place_zeroing: true

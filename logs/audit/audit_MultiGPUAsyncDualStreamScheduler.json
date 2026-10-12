@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-10-08T00:06:29.022882Z",
+  "module": "MultiGPUAsyncDualStreamScheduler",
+  "zdr_verified": true,
+  "sha256_fingerprint": "d029e3e3a9b01b5d0cf8fe3c1dcbdab3a875aacc8eba610cae874d764c9dd8b4",
+  "output_shape": [
+    2,
+    16,
+    6,
+    16,
+    16
+  ],
+  "output_dtype": "torch.float32",
+  "metrics": {
+    "global_loss": 10.392305374145508,
+    "is_damped": 1.0,
+    "dual_stream_parallel": 0.0,
+    "world_size": 4.0
+  }
+}

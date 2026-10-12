@@ -1,0 +1,86 @@
+{
+  "title": "Artemis Lunar-L2 Quantum Gateway & Event Stream Live HUD (M123)",
+  "refresh": "2s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "L2 Entanglement Fidelity (%)",
+      "type": "gauge",
+      "targets": [
+        {
+          "expr": "lunar_l2_quantum_fidelity_ratio * 100"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 98.0,
+          "max": 100.0,
+          "unit": "percent",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": 99.5,
+                "color": "green"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "SNSPD Superconducting Detector Dark Counts (cps)",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "snspd_dark_counts_cps"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "cps",
+          "color": {
+            "mode": "thresholds"
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Interplanetary Doppler Clock Skew (ps)",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "interplanetary_clock_skew_ps"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ps",
+          "color": {
+            "mode": "thresholds"
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "62.5kHz EventBus High-Speed Stream Flow",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "eventbus_events_per_second"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "color": {
+            "mode": "palette-classic"
+          }
+        }
+      }
+    }
+  ]
+}

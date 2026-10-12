@@ -1,0 +1,9 @@
+apiVersion: v2
+name: telemetry-6g
+description: Enterprise 6G NLOS & Lunar-L2 Quantum Swarm SARL Helm Chart
+type: application
+version: 1.0.1
+appVersion: "1.0.1"
+maintainers:
+  - name: Five-Agent-AI-OS-Team
+    email: devops@company.internal

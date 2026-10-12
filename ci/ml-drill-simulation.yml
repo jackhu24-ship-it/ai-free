@@ -1,0 +1,22 @@
+name: Continuous 7-Day ML-Drill Chaos Simulation
+
+on:
+  schedule:
+    - cron: '0 0 * * 0'  # Weekly Sunday 00:00 UTC
+  workflow_dispatch:
+
+jobs:
+  run-ml-drill:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Execute 7-Day ML Drill Simulation
+        run: |
+          python src/multi_region_failover_chaos_engine.py --report

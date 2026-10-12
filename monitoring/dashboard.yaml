@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: five-agent-grafana-dashboards
+  labels:
+    grafana_dashboard: '1'
+data:
+  five-agent-overview.json: |
+    {
+      "title": "Five-Agent AI OS Executive Dashboard",
+      "panels": [
+        {"title": "6G OWC Latency ns", "type": "gauge", "targets": [{"expr": "thz_latency_ns"}]},
+        {"title": "Quantum Grid Convergence", "type": "stat", "targets": [{"expr": "quantum_convergence_ratio * 100"}]},
+        {"title": "ReFi Settled Carbon Tons", "type": "graph", "targets": [{"expr": "refi_carbon_settled_tons_total"}]}
+      ]
+    }

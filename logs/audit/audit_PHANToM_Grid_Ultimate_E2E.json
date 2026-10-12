@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-10-07T17:38:27.312277Z",
+  "module": "PHANToM_Grid_Ultimate_E2E",
+  "zdr_verified": true,
+  "sha256_fingerprint": "455801b537f948ad3749602bad5de3f3cecd7791a8bea44fe886efcb56ab9ccd",
+  "output_shape": [
+    2,
+    6,
+    64,
+    3
+  ],
+  "output_dtype": "torch.float32",
+  "metrics": {
+    "anchor_ema": 9.765625145519152e-05,
+    "geodesic_curv": 2.2557088641406153e-07,
+    "epipolar_loss": 0.0,
+    "anchor_damped": 0.0,
+    "geodesic_damped": 0.0,
+    "critic_damped": 0.0,
+    "vram_gb": 18.5,
+    "dispatch_mode": "DIRECT",
+    "chunk_size": 6.0,
+    "rejections_count": 0.0,
+    "critic_loss": 0.0
+  }
+}

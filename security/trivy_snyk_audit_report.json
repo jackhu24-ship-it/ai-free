@@ -1,0 +1,10 @@
+{
+  "vulnerabilities": {
+    "CRITICAL": 0,
+    "HIGH": 0
+  },
+  "cwe_compliance": [
+    "CWE-1236_PASS"
+  ],
+  "status": "ALL_SECURITY_GATES_PASSED"
+}

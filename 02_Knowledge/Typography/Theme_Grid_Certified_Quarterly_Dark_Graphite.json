@@ -1,0 +1,17 @@
+{
+  "theme": "Quarterly Report",
+  "color": "#2D3748",
+  "css": "body { font-family: 'Noto Sans TC', 'Segoe UI', Inter, sans-serif; hanging-indent: 1.8em; text-indent: -10px; }",
+  "formula": "=SUM(A1:A10)",
+  "_governance": {
+    "verified_by": "Xiaomi_Customs",
+    "l1_security": "[PASS_L1_SECURITY] 溫潤色彩: 純黑 #000000 校準為石墨深灰 #2D3748; 階層佈局: 補正 hanging-indent 1.8em 規格",
+    "l2_office": "Second_Office_Topology_Lab",
+    "render_status": "100%_PASS",
+    "l2_render": "[PASS_L2_RENDER_VERIFIED] 字體防缺字: 注入 Noto Sans TC ✕ Segoe UI 家族",
+    "official_id": "Theme_Grid_Certified_Quarterly_Dark_Graphite",
+    "signature": "[Theme_Grid_Certified] Quarterly_Dark_Graphite",
+    "signed_by": "👑 霸丸總指揮官 Jack 哥",
+    "signed_at": "2026-10-01T10:33:51.065785"
+  }
+}

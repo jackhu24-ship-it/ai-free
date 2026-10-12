@@ -1,0 +1,10 @@
+delegated: true
+policy_engine: "ml-ai-policy-1.2"
+voting_acceleration_pct: 30.0
+max_sentiment_drift_pct: 0.10
+latency_threshold_ms: 5.0
+
+delegation_rules:
+  auto_execute_risk_score_max: 0.25
+  mandatory_human_review_threshold: 0.65
+  audit_hash_chain: "PQC-KYBER-SHA3-512"

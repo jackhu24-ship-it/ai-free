@@ -1,0 +1,20 @@
+task_name: PHANTOM_ZDR_SHREDDER_VERIFICATION
+spec_version: 2.0.0
+standard: NIST_SP_800_88_REV1
+security_level: ASIL_D_HARDWARE_PURGE
+max_purge_latency_ms: 85.0
+zero_residual_tolerance: 0.00000000
+chaos_stress_cycles: 1500
+scenarios:
+  - id: Scenario_A_SRAM_Buffer_Purge
+    name: "SRAM Buffer Purge (512 KB)"
+    size_bytes: 524288  # 512 KB
+    inject_random_fill: true
+    expect_zero: true
+    max_acceptable_ms: 85.0
+  - id: Scenario_B_Emergency_Chaos_Overload
+    name: "Emergency Chaos Overload (16 MB 混沌壓測)"
+    size_bytes: 16777216  # 16 MB
+    inject_random_fill: true
+    expect_zero: true
+    max_acceptable_ms: 85.0

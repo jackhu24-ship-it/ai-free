@@ -32,4 +32,9 @@
 
 11. **模組十：全生命週期即時可視化監控大盤**
    - 原始碼：src/engine/orchestrator_dashboard.py
-   - 驗收測試：	ests/test_orchestrator_dashboard.py
+   - 驗收測試：tests/test_orchestrator_dashboard.py
+
+12. **模組十一：指揮所 ↔ Gemini 核心大腦雙向共接通訊橋 (Brain Bridge)**
+   - 原始碼：scripts/brain_bridge.py
+   - 驗收測試：tests/test_brain_bridge.py
+   - 架構文檔：docs/GEMINI_BRAIN_LOCAL_OFFICES_ARCHITECTURE.md

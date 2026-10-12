@@ -1,0 +1,87 @@
+{
+  "projects": [
+    {
+      "name": "demo_project",
+      "project_name": "Demo Five-Agent Dynamic Panel",
+      "project_id": "demo_project",
+      "version": "1.0.0",
+      "target_hardware": "PIC18F25K80 / ARM Cortex-M4",
+      "description": "Hello, Five-Agent! Instant 0.017s Schema Hot-Reload Demonstration.",
+      "inputs": [
+        {
+          "id": "btn_click_me",
+          "label": "Click Me (Trigger Event)",
+          "type": "button",
+          "default": false,
+          "description": "Trigger real-time telemetry pulse"
+        },
+        {
+          "id": "toggle_power",
+          "label": "Main Power Bus",
+          "type": "toggle",
+          "default": true,
+          "description": "Enable/Disable Primary DC-DC Rail"
+        }
+      ],
+      "parameters": [
+        {
+          "id": "target_voltage",
+          "label": "Target Output Voltage",
+          "type": "slider",
+          "min": 0.0,
+          "max": 6.0,
+          "default": 3.3,
+          "step": 0.1,
+          "unit": "V",
+          "danger_threshold": 5.5,
+          "description": "Safe operating limit < 5.5V"
+        },
+        {
+          "id": "sampling_rate",
+          "label": "Telemetry Sampling Rate",
+          "type": "slider",
+          "min": 10.0,
+          "max": 100.0,
+          "default": 60.0,
+          "step": 5.0,
+          "unit": "Hz",
+          "description": "Real-time oscilloscope refresh rate"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "adc_channel_0",
+          "label": "ADC Ch0 Live Voltage",
+          "type": "gauge",
+          "unit": "V",
+          "min": 0.0,
+          "max": 6.0,
+          "warning_threshold": 5.0,
+          "danger_threshold": 5.5,
+          "description": "Real-time voltage readout"
+        },
+        {
+          "id": "status_display",
+          "label": "System Health State",
+          "type": "status_badge",
+          "description": "Current firmware operating mode"
+        }
+      ],
+      "widgets": [
+        {
+          "type": "label",
+          "text": "Hello, Five-Agent!",
+          "font": "Helvetica 14",
+          "foreground": "#00FF66",
+          "background": "#121212"
+        },
+        {
+          "type": "button",
+          "text": "Click Me",
+          "command": "print('Button clicked')"
+        }
+      ]
+    }
+  ],
+  "switch_interval_ms": 50
+}

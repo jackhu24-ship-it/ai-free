@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0-WORLD-CLASS",
+  "test_suite_passed": 174,
+  "test_suite_total": 174,
+  "pass_rate": "100.0%",
+  "tool_name": "phantom_grid_cinema (pg-cinema)",
+  "cli_alias": "pg-cinema",
+  "release_id": "REL-20261002-PG-CINEMA-WORLD-CLASS-003",
+  "commander": "Jack Hu",
+  "commander_seal_id": "SEAL-JACK-HU-PG-CINEMA-20261002-V2",
+  "golden_standards": [
+    "NO_OVERLAP_GUARD",
+    "BLUE_GLASS_SUBTITLE_BAR",
+    "ACTIVE_POINTER_TRACKING",
+    "32_BAND_NEON_AUDIO_SPECTRUM_HUD",
+    "CAPCUT_BRIDGE_JSON_SRT"
+  ],
+  "builder": "Special Ops Engineer Bob (GPU Accelerated) & Chief of Staff",
+  "customs_verifier": "Secretary Xiaomi (AST & Cinema v2.0 Verified)",
+  "sealed_at": "2026-10-02T21:04:00+08:00",
+  "seal_status": "SOVEREIGN_AUTHORITY_SEALED",
+  "artifacts": {
+    "phantom_grid_cinema.py": "FC766A20C5E469618A4B1A54E2DB679906A1E6B4EB9C2752FEA7B938DAF64174",
+    "neon_audio_visualizer.py": "65680873C259443597AB6DCE2004280F5B721F3D04C4A4A6B1681075B2FCA4B8",
+    "audio_spectrum_demo.svg": "tools/phantom_grid_cinema/audio_spectrum_demo.svg"
+  }
+}

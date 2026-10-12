@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-10-07T17:25:25.777267Z",
+  "module": "GeodesicCurvatureEstimator",
+  "zdr_verified": true,
+  "sha256_fingerprint": "24890ffec2de4b4e7ff3226d643a7d938206d74a80015743140d35e0bac0d09f",
+  "output_shape": [
+    2,
+    6,
+    64,
+    3
+  ],
+  "output_dtype": "torch.float32",
+  "metrics": {
+    "mean_curvature": 2.4202657300520514e-07,
+    "ema_curvature": 2.4202657300520514e-07,
+    "is_damped": 0.0,
+    "damping_applied": 1.0,
+    "fallback_count": 0.0,
+    "reset_triggered": 0.0
+  }
+}

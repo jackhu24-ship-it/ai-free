@@ -1,0 +1,5 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY src/ ./src/
+EXPOSE 8080 9100
+ENTRYPOINT ["python", "src/future_quad_engine_acceleration_core.py"]

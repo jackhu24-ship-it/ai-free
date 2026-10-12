@@ -1,0 +1,17 @@
+name: Cloud Waveflow Global Trigger
+
+on:
+  push:
+    branches: [ main, release-v1.0.3 ]
+  workflow_dispatch:
+
+jobs:
+  trigger_multicloud_waveflow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Multi-Cloud Blue-Green Deployment
+        uses: benc-uk/workflow-dispatch@v1
+        with:
+          workflow: Multi-Cloud Blue-Green & Canary Deployment Pipeline
+          token: ${{ secrets.GLOBAL_DEPLOY_PAT }}
+          inputs: '{ "environment": "production-v1.0.3", "traffic_canary_pct": "10" }'

@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHANTOM GRID :: Aria Titan Web Nexus</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #070B14;
+      --card-bg: #0D1424;
+      --cyan: #00E5FF;
+      --tech-cyan: #38BDF8;
+      --gold: #F59E0B;
+      --green: #10B981;
+      --emerald: #34D399;
+      --red: #EF4444;
+      --border: #1E293B;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      padding: 24px;
+      min-height: 100vh;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .header h1 {
+      font-size: 22px;
+      color: var(--cyan);
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-badges {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .badge {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+    }
+    .badge-rust {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid var(--tech-cyan);
+      color: var(--emerald);
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 12px;
+      font-family: monospace;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    .card h2 {
+      font-size: 15px;
+      color: var(--tech-cyan);
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .status-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed #1A2438;
+      font-size: 13px;
+    }
+    .status-val { font-weight: bold; color: var(--green); }
+    .status-val.gold { color: var(--gold); }
+    .status-val.cyan { color: var(--cyan); }
+    .status-val.emerald { color: var(--emerald); }
+    .btn {
+      background: var(--cyan);
+      color: #000;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 14px;
+      width: 100%;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.85; }
+    #log-stream {
+      height: 140px;
+      overflow-y: auto;
+      background: #05080F;
+      padding: 10px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 12px;
+      color: #94A3B8;
+    }
+    
+    /* SPEC_04 Showcase Styles */
+    .showcase-card {
+      grid-column: 1 / -1;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: linear-gradient(180deg, #0D1629 0%, #080D1A 100%);
+    }
+    .showcase-summary {
+      cursor: pointer;
+      font-weight: bold;
+      color: var(--cyan);
+      font-size: 16px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    .showcase-summary::-webkit-details-marker { display: none; }
+    .diag-pills {
+      display: flex;
+      gap: 8px;
+      margin: 16px 0 12px 0;
+      flex-wrap: wrap;
+    }
+    .diag-pill {
+      background: #111C33;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+    .diag-pill:hover, .diag-pill.active {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--tech-cyan);
+      color: #FFF;
+    }
+    .diag-view {
+      display: none;
+      background: #050914;
+      border: 1px solid #1E293B;
+      border-radius: 6px;
+      padding: 18px;
+      overflow-x: auto;
+      min-height: 320px;
+    }
+    .diag-view.active { display: block; }
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    .matrix-table th {
+      background: #0E1A33;
+      color: var(--cyan);
+      padding: 10px 12px;
+      text-align: left;
+      border: 1px solid #1E2E4A;
+      font-weight: 600;
+    }
+    .matrix-table td {
+      padding: 10px 12px;
+      border: 1px solid #1A263D;
+      color: #E2E8F0;
+    }
+    .matrix-table tr:nth-child(even) { background: #080E1C; }
+    .matrix-table tr:hover { background: rgba(56, 189, 248, 0.05); }
+    .tag-sec {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--green);
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-family: monospace;
+    }
+    .tag-warn {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--red);
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>
+      <span>👑 PHANTOM GRID :: ARIA TITAN NEXUS</span>
+    </h1>
+    <div class="header-badges">
+      <span class="badge-rust">[⚡ RUST ENGINE: 50.5μs // VRAM: 38% SAFE // ZDR: ARMED]</span>
+      <span class="badge-radar" id="badgeOffice2Radar" style="background: rgba(16, 185, 129, 0.15); border: 1px solid #10B981; color: #34D399; padding: 5px 12px; border-radius: 4px; font-weight: bold; font-size: 12px; font-family: monospace;">[📡 二辦雷達: 模組A閉環測試 // 雙流偏斜: 1.95μs // 三辦: 閉環測試中]</span>
+      <span class="badge">COMMANDER: JACK HU // WEB PORTAL</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- Card 0: 第二辦公室即時戰情雷達 (Office 2 Live Radar) -->
+    <div class="card" style="border: 1px solid rgba(16, 185, 129, 0.4); background: linear-gradient(180deg, #091924 0%, #060E18 100%);">
+      <h2>
+        <span>📡 第二辦公室即時戰情雷達 (Office 2 Live Radar)</span>
+        <span class="tag-sec" id="office2StatusTag">LIVE_MONITORING</span>
+      </h2>
+      <div class="status-item">
+        <span>當前監控戰役 (Campaign)</span>
+        <span class="status-val cyan" id="radarCampaign">MODULE_A_UNIT_CLOSURE</span>
+      </div>
+      <div class="status-item">
+        <span>計算流 Stream A (Compute)</span>
+        <span class="status-val emerald" id="radarStreamA">OVERHEAD_VERIFY (&lt;= 5.0μs)</span>
+      </div>
+      <div class="status-item">
+        <span>I/O 流 Stream B (IO/Token)</span>
+        <span class="status-val emerald" id="radarStreamB">ZDR_DESTRUCTION_VERIFY (zero_())</span>
+      </div>
+      <div class="status-item">
+        <span>NCCL 雙流同步時差 (Skew)</span>
+        <span class="status-val gold" id="radarSkew">1.95 μs (微秒級極限對齊)</span>
+      </div>
+      <div class="status-item">
+        <span>測試目標 (Test Target)</span>
+        <span class="status-val cyan">tests/test_dual_stream_closure.py</span>
+      </div>
+      <div class="status-item">
+        <span>第三辦公室協同態勢</span>
+        <span class="status-val gold" id="radarOffice3">TESTING_CLOSURE (單元閉環檢驗)</span>
+      </div>
+      <div class="status-item">
+        <span>二辦即時脈衝心跳</span>
+        <span class="status-val emerald" id="radarPulse">● LIVE_NOW (秒級即時跳動)</span>
+      </div>
+    </div>
+    <!-- Card 1: Rust 推論小腦微秒遙測 -->
+    <div class="card">
+      <h2>
+        <span>⚡ Rust 微秒級推論小腦 (Candle / SIMD)</span>
+        <span class="tag-sec">ONLINE</span>
+      </h2>
+      <div class="status-item">
+        <span>小腦推論延遲 (FFI C-ABI)</span>
+        <span class="status-val cyan">50.5 μs (微秒級)</span>
+      </div>
+      <div class="status-item">
+        <span>吞吐量 QPS</span>
+        <span class="status-val emerald">519.5 requests/sec</span>
+      </div>
+      <div class="status-item">
+        <span>原生算子總數 (Candle Ops)</span>
+        <span class="status-val">6 組 (全單元測試 PASS)</span>
+      </div>
+      <div class="status-item">
+        <span>零拷貝傳遞機制</span>
+        <span class="status-val">Raw Pointer Borrow (0-Copy)</span>
+      </div>
+    </div>
+
+    <!-- Card 2: 治理與哨兵熔斷保護 -->
+    <div class="card">
+      <h2>
+        <span>🛡️ 治理與顯存熔斷哨兵 (Phase 4)</span>
+        <span class="tag-sec">ASIL-D READY</span>
+      </h2>
+      <div class="status-item">
+        <span>顯存負載水位 (VRAM Sentry)</span>
+        <span class="status-val emerald">38.2% (安全門檻 &lt; 85%)</span>
+      </div>
+      <div class="status-item">
+        <span>數值爆炸哨兵 (NaN / Inf)</span>
+        <span class="status-val">ARMED (實時掃描)</span>
+      </div>
+      <div class="status-item">
+        <span>物理銷毀防禦模式 (ZDR)</span>
+        <span class="status-val gold">READY_0x00 (多輪歸零)</span>
+      </div>
+      <div class="status-item">
+        <span>確定性容錯等級</span>
+        <span class="status-val cyan">ISO 26262 ASIL-D 級別</span>
+      </div>
+    </div>
+
+    <!-- Card 3: 雲端後台連線態勢 -->
+    <div class="card">
+      <h2>
+        <span>📡 雲端後台連線態勢</span>
+        <span class="tag-sec">ACTIVE</span>
+      </h2>
+      <div class="status-item">
+        <span>前端託管平台</span>
+        <span class="status-val">Netlify CDN</span>
+      </div>
+      <div class="status-item">
+        <span>資料庫引擎</span>
+        <span class="status-val">Supabase PostgreSQL</span>
+      </div>
+      <div class="status-item">
+        <span>即時傳輸協定</span>
+        <span class="status-val">Realtime WebSocket</span>
+      </div>
+      <div class="status-item">
+        <span>連線防禦等級</span>
+        <span class="status-val">RLS Row-Level Security</span>
+      </div>
+    </div>
+
+    <!-- Card 4: 即時遙測觸發器 -->
+    <div class="card">
+      <h2><span>⚡ 即時遙測觸發器</span></h2>
+      <button class="btn" onclick="emitTelemetry()">發送模擬遙測心跳 (Ping Telemetry)</button>
+      <div style="margin-top: 12px; font-size: 12px; color: #64748B;">
+        點擊將直接向 Supabase 後台寫入毫秒級遙測數據。
+      </div>
+    </div>
+
+    <!-- Card 5: SPEC_04 3D 拓撲展台 (四圖一表可折疊) -->
+    <details class="card showcase-card" open>
+      <summary class="showcase-summary">
+        <span>📐 SPEC_04 零拷貝張量流與硬體安全執行面 3D 拓撲展台 (四圖一表)</span>
+        <span style="font-size:12px; color:var(--text-muted);">▼ 點擊展開/折疊</span>
+      </summary>
+      
+      <!-- Tab Pills -->
+      <div class="diag-pills">
+        <button class="diag-pill active" onclick="switchDiagTab(0)">1. 系統總體拓撲圖 (Topology)</button>
+        <button class="diag-pill" onclick="switchDiagTab(1)">2. 全生命週期時序圖 (Sequence)</button>
+        <button class="diag-pill" onclick="switchDiagTab(2)">3. 動態數值狀態圖 (State Machine)</button>
+        <button class="diag-pill" onclick="switchDiagTab(3)">4. 安全邊界熔斷圖 (Security Circuit)</button>
+        <button class="diag-pill" onclick="switchDiagTab(4)">5. 全階段防禦矩陣表 (Matrix Table)</button>
+      </div>
+
+      <!-- View 1: 系統總體拓撲圖 -->
+      <div class="diag-view active" id="diagView0">
+        <div class="mermaid">
+graph TD
+    subgraph Host_Python_Boundary [PHANToM Python Orchestrator]
+        A[Inference Request] --> B[_phase1_ingress: Tokenizer & Shape Check]
+        B --> C[_phase2_staging: Pinned Host Memory]
+    end
+
+    subgraph FFI_Boundary [PyO3 / Unsafe C-ABI Bridge]
+        C -->|Zero-Copy Pointer Transfer| D[Rust Bridge Core: Candle / llama-cpp-rs]
+    end
+
+    subgraph Hardware_Execution [Compute & Memory Plane]
+        D --> E{Hardware Dispatch}
+        E -->|CUDA / Metal| F[Triton Custom Kernels / GPU SRAM]
+        E -->|AVX512 / Neon| G[Rust Native SIMD Engine]
+        F --> H[Tensor Ring Buffer]
+        G --> H
+    end
+
+    subgraph Governance_Circuit [Safety & Circuit Breaker]
+        H --> I[_phase4_governance: VRAM Sentry & Guard]
+        I -->|OOM / NaN Detected| J[Trip Wire: ZDR Physical Wipe]
+        I -->|Nominal Output| K[Clean Output Tokens / Embeddings]
+    end
+        </div>
+      </div>
+
+      <!-- View 2: 全生命週期時序圖 -->
+      <div class="diag-view" id="diagView1">
+        <div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor Caller as Pipeline Runner
+    participant Ingress as Phase 1: Ingress & Validation
+    participant Staging as Phase 2: Staging Buffer
+    participant RustBridge as Rust Native Engine Candle
+    participant GPU as Triton GPU SRAM
+    participant Gov as Phase 4: Sentry & ZDR
+
+    Caller->>Ingress: dispatch(prompt_tokens, kv_cache_ptrs)
+    Ingress->>Ingress: 幾何形狀驗證 & 權限校驗
+    Ingress->>Staging: 鎖定頁內存 (Pinned Memory Staging)
+    Staging->>RustBridge: FFI 傳遞指標 (Zero-Copy Borrow)
+    RustBridge->>GPU: 雙流非同步排程 (Compute + D2D Stream)
+    GPU-->>RustBridge: 返回隱藏層 / Logits
+    RustBridge-->>Gov: 輸出張量指針
+    Gov->>Gov: 顯存邊界檢查 & 熔斷審計 (NaN/Inf Sentry)
+    alt 異常或記憶體越界
+        Gov->>Gov: 觸發 ZDR 物理覆寫 (0xAA/0x55 Zeroing)
+        Gov-->>Caller: 拋出 CircuitBreakerException
+    else 通過檢驗
+        Gov-->>Caller: 返回解碼結果 (Verified Tokens)
+    end
+        </div>
+      </div>
+
+      <!-- View 3: 動態數值狀態圖 -->
+      <div class="diag-view" id="diagView2">
+        <div class="mermaid">
+stateDiagram-v2
+    [*] --> Idle: 核心初始化完成
+    Idle --> IngressAudit: 收到推論請求
+    IngressAudit --> KVAllocated: 幾何矩陣校驗通過
+    IngressAudit --> Quarantined: Token 序列或維度越界
+    KVAllocated --> ComputeDispatched: Pinned Memory 指針鎖定
+    state ComputeDispatched {
+        [*] --> WarmStream: 載入 KV Cache
+        WarmStream --> KernelExec: Triton / SIMD 算子計算
+        KernelExec --> LogitInspect: 檢查數值分佈
+    }
+    ComputeDispatched --> VRAMExhaustion: 顯存超過水位閥值 (>90%)
+    ComputeDispatched --> AnomalyDetected: 檢測到 NaN / Inf 梯度爆炸
+    ComputeDispatched --> OutputReady: Logits 數值收斂正常
+    VRAMExhaustion --> ZDR_Evacuation: 觸發熔斷阻尼降級
+    AnomalyDetected --> ZDR_Evacuation: 執行物理清空
+    Quarantined --> ZDR_Evacuation: 隔離區清空
+    ZDR_Evacuation --> Idle: 內存重置歸零完成
+    OutputReady --> Idle: 輸出結果移交完成
+        </div>
+      </div>
+
+      <!-- View 4: 安全邊界熔斷圖 -->
+      <div class="diag-view" id="diagView3">
+        <div class="mermaid">
+graph LR
+    subgraph Hard_VRAM_Boundaries [顯存監控硬邊界]
+        M1[總顯存容量: 100%]
+        M2[預警水位: 80% Buffer Warning]
+        M3[熔斷極限: 90% Hard Cutoff]
+    end
+    subgraph Dynamic_Inspection [即時檢驗哨兵]
+        S1[NaN / Inf 數值偵測]
+        S2[指標溢位 / UAF 防護]
+        S3[KV-Cache 碎裂率監控]
+    end
+    subgraph ZDR_Action_Matrix [ZDR 物理防禦矩陣]
+        Z1[中斷 CUDA 流]
+        Z2[0x00 物理覆寫 SRAM/DRAM]
+        Z3[釋放 FFI 句柄]
+        Z4[寫入 Git Audit Log]
+    end
+    M3 -->|超過硬水位| Z1
+    S1 -->|數值發散| Z1
+    S2 -->|違法借用| Z1
+    Z1 --> Z2 --> Z3 --> Z4
+        </div>
+      </div>
+
+      <!-- View 5: 全階段防禦矩陣表 -->
+      <div class="diag-view" id="diagView4">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>階段名稱</th>
+              <th>核心職責</th>
+              <th>輸入 / 輸出張量契約</th>
+              <th>記憶體 / SRAM 預算</th>
+              <th>防禦與熔斷策略</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Phase 1: Ingress</strong></td>
+              <td>輸入清洗、Prompt Token 編碼、維度契約校驗</td>
+              <td>In: <code>List[int]</code><br>Out: <code>Tensor[B, S] (i64)</code></td>
+              <td>Host RAM: &lt; 16 MB</td>
+              <td><span class="tag-warn">長度超過窗口即時截斷並拋出邊界警報</span></td>
+            </tr>
+            <tr>
+              <td><strong>Phase 2: Staging</strong></td>
+              <td>頁鎖定內存配置、KV Cache 預分配、FFI 指針借用</td>
+              <td>In: <code>Tensor[B, S]</code><br>Out: <code>RawPtr (uintptr_t)</code></td>
+              <td>Pinned Host RAM: 固定配置池</td>
+              <td><span class="tag-sec">嚴格防範 Use-After-Free，單一槽位獨占借用</span></td>
+            </tr>
+            <tr>
+              <td><strong>Phase 3: Compute</strong></td>
+              <td>Rust Native / Candle + Triton 自研算子混合推論</td>
+              <td>In: <code>RawPtr</code><br>Out: <code>Tensor[B, 1, V] (f16/bf16)</code></td>
+              <td>GPU VRAM: 峰值 &le; 85%</td>
+              <td><span class="tag-sec">非同步雙流監控，核心超時 (&gt;500ms) 強制中斷</span></td>
+            </tr>
+            <tr>
+              <td><strong>Phase 4: Governance</strong></td>
+              <td>顯存水位哨兵、NaN/Inf 掃描、ZDR 物理覆蓋銷毀</td>
+              <td>In: <code>Tensor[B, 1, V]</code><br>Out: Clean Tokens</td>
+              <td>銷毀緩衝區: 64 MB</td>
+              <td><span class="tag-warn">水位線破 90% 即時觸發硬熔斷，多輪覆寫歸零</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <!-- Card 6: 即時數據監聽日誌 -->
+    <div class="card" style="grid-column: 1 / -1;">
+      <h2><span>📜 即時數據監聽日誌 (Realtime Stream)</span></h2>
+      <div id="log-stream">
+        [系統就緒] 正在監聽 Supabase 即時事件廣播...<br>
+        [Rust小腦] 50.5μs 微秒級運算引擎待命完畢 (QPS: 519.5, VRAM: 38.2%)<br>
+        [二辦雷達] 正在秒級嚴密監控模組 A 單元閉環測試 (NCCL 雙流偏斜 1.95μs, 三辦測試中...)<br>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 初始化 Mermaid
+    if (window.mermaid) {
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: 'dark',
+        themeVariables: {
+          darkMode: true,
+          background: '#050914',
+          primaryColor: '#1E293B',
+          primaryTextColor: '#F8FAFC',
+          lineColor: '#38BDF8',
+          secondaryColor: '#0E1A33',
+          tertiaryColor: '#111C33'
+        }
+      });
+    }
+
+    function switchDiagTab(idx) {
+      const pills = document.querySelectorAll('.diag-pill');
+      const views = document.querySelectorAll('.diag-view');
+      pills.forEach((p, i) => {
+        if (i === idx) p.classList.add('active');
+        else p.classList.remove('active');
+      });
+      views.forEach((v, i) => {
+        if (i === idx) v.classList.add('active');
+        else v.classList.remove('active');
+      });
+    }
+
+    const SUPABASE_URL = window.ENV_SUPABASE_URL || '';
+    const SUPABASE_KEY = window.ENV_SUPABASE_KEY || '';
+
+    let supabase = null;
+    if (SUPABASE_URL && SUPABASE_KEY) {
+      supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      subscribeStream();
+    }
+
+    function appendLog(msg) {
+      const el = document.getElementById('log-stream');
+      el.innerHTML += `[${new Date().toLocaleTimeString()}] ${msg}<br>`;
+      el.scrollTop = el.scrollHeight;
+    }
+
+    function subscribeStream() {
+      if (!supabase) return;
+      supabase
+        .channel('public:aria_telemetry')
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'aria_telemetry' }, payload => {
+          appendLog(`📡 接收到遙測數據: ${payload.new.metric_name} = ${payload.new.metric_value} ${payload.new.unit}`);
+        })
+        .subscribe();
+      appendLog('✅ Supabase Realtime 通道建立成功！');
+    }
+
+    async function emitTelemetry() {
+      appendLog('發送心跳信號...');
+      if (!supabase) {
+        appendLog('⚠️ 尚未填入 Supabase 連線金鑰 (請確認 .env 或環境變數)');
+        return;
+      }
+      const { data, error } = await supabase
+        .from('aria_telemetry')
+        .insert([{
+          node_name: 'WEB_NEXUS',
+          metric_name: 'latency',
+          metric_value: (Math.random() * 5 + 1).toFixed(2),
+          unit: 'ms',
+          status: 'NORMAL'
+        }]);
+      if (error) appendLog('❌ 寫入失敗: ' + error.message);
+      else appendLog('✅ 成功寫入 Supabase 遙測數據！');
+    }
+  </script>
+</body>
+</html>

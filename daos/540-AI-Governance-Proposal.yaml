@@ -1,0 +1,7 @@
+type: ai_governance_evolution
+proposal_id: "PROP-540-AI-GOVERNANCE"
+title: "Autonomous AI-Delegated Governance & Geometric 10k-Node Mesh Activation"
+description: "Enable ml-ai-policy-1.2 automated fast-track voting and 7-tier geometric mesh scaling."
+quorum_threshold: 66.7
+auto_execution_policy: "PASS_IF_RISK_LT_0.25"
+status: "SUBMITTED_TO_DAO_DASHBOARD"

@@ -1,0 +1,133 @@
+{
+  "title": "PHANTOM GRID 基地日常樂趣短片：一人成軍的極致偷懶指南",
+  "created_at": "2026-10-01",
+  "format": "1080P 30FPS Multi-Agent Movie",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "speaker": "Jack 哥",
+      "title": "👑 總指揮官 Jack 哥 // SUPREME COMMANDER",
+      "role_badge": "👑 COMMAND HQ // SUPREME COMMANDER",
+      "color": [
+        245,
+        158,
+        11
+      ],
+      "text": "截圖丟 samples 夾了。小的們，動起來吧。",
+      "avatar": "avatar_jack.png",
+      "voice": "zh-TW-YunJheNeural",
+      "rate": "-5%",
+      "tac_title": "COMMAND HQ // COFFEE PROTOCOL",
+      "tac_lines": [
+        "[ACTION: SCREENSHOT DROP] -> samples/drop_target.png",
+        "[SYSTEM: WATCHDOG ARMED & LISTENING]",
+        "[COMMANDER STATUS: BREWING COFFEE ☕]"
+      ]
+    },
+    {
+      "scene_id": 2,
+      "speaker": "Bob",
+      "title": "🛠️ 外部特戰傭兵 Bob // VISION REVERSE",
+      "role_badge": "🛠️ EXT-MERCENARY // BOB // VISION REVERSE",
+      "color": [
+        251,
+        146,
+        60
+      ],
+      "text": "Got it boss! Layout extracted, CSS variables ready! This is insane!",
+      "avatar": "avatar_bob.png",
+      "voice": "en-US-ChristopherNeural",
+      "rate": "+10%",
+      "tac_title": "DMZ SANDBOX // BOB WORKING OVERTIME",
+      "tac_lines": [
+        "[AST PARSING: GEOMETRY & TYPOGRAPHY EXTRACTION]",
+        "[CSS GENERATED: font-weights, line-heights, hanging-indent]",
+        "[CORE INTEGRITY: 0 TOKEN LEAKAGE | ISOLATED]"
+      ]
+    },
+    {
+      "scene_id": 3,
+      "speaker": "小米",
+      "title": "👩💼 執行秘書 小米 // CUSTOMS CLEARANCE",
+      "role_badge": "👩💼 SECRETARIAT // XIAOMI // CUSTOMS",
+      "color": [
+        56,
+        189,
+        248
+      ],
+      "text": "報告統帥！草案通過海關安檢，純黑已校準為石墨灰，放行！",
+      "avatar": "avatar_xiaomi.png",
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+15%",
+      "tac_title": "CUSTOMS GATEWAY // SECURITY CLEARANCE",
+      "tac_lines": [
+        "[SCAN: CWE-1236 FORMULA INJECTION DEFENSE -> PASS]",
+        "[STYLE CHECK: Pure black replaced with graphite #2D3748]",
+        "[GATEWAY STATUS: PASS_L1_SECURITY CERTIFIED]"
+      ]
+    },
+    {
+      "scene_id": 4,
+      "speaker": "戰情官",
+      "title": "📊 第二辦公室 戰情官 // CHAOS VERIFIER",
+      "role_badge": "📊 OFFICE 2 // WAR ROOM // VERIFIER",
+      "color": [
+        52,
+        211,
+        153
+      ],
+      "text": "二辦沙盒渲染完成！二十五項極限驗收大滿貫，全數綠燈！",
+      "avatar": "avatar_office2.png",
+      "voice": "zh-TW-HsiaoYuNeural",
+      "rate": "+5%",
+      "tac_title": "WAR ROOM 8765 // SECOND OFFICE VERIFIER",
+      "tac_lines": [
+        "[HEADLESS RENDER: A4 Sheet Dry-Run -> 100% OK]",
+        "[CHAOS STRESS: 25/25 Extreme Acceptance Tests Passed]",
+        "[WAR ROOM MATRIX: 100% GREEN GRAND SLAM]"
+      ]
+    },
+    {
+      "scene_id": 5,
+      "speaker": "Jack 哥",
+      "title": "👑 總指揮官 Jack 哥 // SUPREME COMMANDER",
+      "role_badge": "👑 COMMAND HQ // SOVEREIGN SEAL",
+      "color": [
+        245,
+        158,
+        11
+      ],
+      "text": "落款完成。收工，備份回 G 槽。",
+      "avatar": "avatar_jack.png",
+      "voice": "zh-TW-YunJheNeural",
+      "rate": "-5%",
+      "tac_title": "SOVEREIGN SEAL // COMMANDER JACK SIGN-OFF",
+      "tac_lines": [
+        "[DIGITAL FINGERPRINT: PHANTOM-GRID-JACK-SOVEREIGN-SEAL-2026]",
+        "[FINAL ACTION: Theme_Grid_Certified Approved]",
+        "[VAULT ROUTE: Direct sync to G-Drive Truth]"
+      ]
+    },
+    {
+      "scene_id": 6,
+      "speaker": "小米",
+      "title": "👩💼 執行秘書 小米 // CUSTOMS CLEARANCE",
+      "role_badge": "👩💼 SECRETARIAT // MISSION ACCOMPLISHED",
+      "color": [
+        56,
+        189,
+        248
+      ],
+      "text": "收到！一鍵安裝包百分之百同步，指揮所全體休眠！",
+      "avatar": "avatar_xiaomi.png",
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+15%",
+      "tac_title": "FULL SYSTEM // 100% IN-SYNC & SLEEP",
+      "tac_lines": [
+        "[INSTALLER TEMPLATE: SHA256 Match Verified]",
+        "[DISASTER RECOVERY: 5-Minute Instant Resurrection Armed]",
+        "[COMMAND HQ: All Agents Sleep Mode | Ready for Next War]"
+      ]
+    }
+  ]
+}

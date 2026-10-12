@@ -12,6 +12,7 @@ SAFETY/GOV      : ASIL-D 腦裂分區隔離 / 瞬態抖動平滑濾波 / ZDR 節
 
 ## 圖一：系統總體拓撲圖 (System Topology)
 
+
 ```mermaid
 graph TD
     subgraph Master_Node["主控叢集節點 Leader Node"]

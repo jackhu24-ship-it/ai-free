@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: starchain-dot-parachain-bridge
+  namespace: production-mainnet
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: dot-parachain-bridge
+  template:
+    metadata:
+      labels:
+        app: dot-parachain-bridge
+    spec:
+      containers:
+        - name: bridge-worker
+          image: starchain/dot-parachain-bridge:v0.4.0
+          ports:
+            - containerPort: 9944
+          resources:
+            limits:
+              cpu: "1000m"
+              memory: "1024Mi"
+            requests:
+              cpu: "200m"
+              memory: "256Mi"

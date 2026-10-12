@@ -1,0 +1,16 @@
+{
+  "theme_name": "Silicon_Valley_Airy",
+  "font_family": "Inter, Segoe UI",
+  "font_size": {
+    "h1": "22pt",
+    "body": "10.5pt"
+  },
+  "colors": {
+    "primary": "#1A202C",
+    "body": "#000000"
+  },
+  "layout_rules": {
+    "line_height": 1.55,
+    "margin": "2.2cm"
+  }
+}

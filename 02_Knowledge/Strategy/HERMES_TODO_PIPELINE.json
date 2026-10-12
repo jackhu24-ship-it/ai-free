@@ -1,0 +1,32 @@
+[
+  {
+    "id": "todo-001",
+    "content": "Draft IMT-2030 draft (Phase-2) - 0.35 THz, 100 Gbps, 15 ns latency",
+    "status": "completed"
+  },
+  {
+    "id": "todo-002",
+    "content": "Design ReFi bridge - Verra CERT-VCS <-> Toucan / KlimaDAO / Celo - smart contract bridge",
+    "status": "completed"
+  },
+  {
+    "id": "todo-003",
+    "content": "Publish Humanoid-Cabin SDK 0.9 - README, example projects, license CI",
+    "status": "completed"
+  },
+  {
+    "id": "todo-004",
+    "content": "Deploy STARLIGHT 1km NLOS to Taipei - network measurement & video demo",
+    "status": "completed"
+  },
+  {
+    "id": "todo-005",
+    "content": "Build GreenLedger SaaS MVP - fleet tracking, carbon token issuance, UI dashboards",
+    "status": "completed"
+  },
+  {
+    "id": "todo-006",
+    "content": "Automate CI pipeline (GitHub Actions) - tests, Docker, Helm push",
+    "status": "completed"
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "audit_engine": "Quantum-3Party-TSS-Auditor-v2.2",
+  "latest_proof": {
+    "status": "QUANTUM_AUDIT_VERIFIED_ZERO_LOSS",
+    "block_height": 105240,
+    "tss_parties": 3,
+    "quantum_signature": "28c0afe2d57155e071e1f746d3a2378e8b8facfcb2adf077b137aa524ee3834f",
+    "profit_split_error_detected": "0.0000%",
+    "max_tolerable_error_pct": 1.0,
+    "audit_latency_ms": 0.058599987141788004,
+    "verified_at": "2026-09-15 01:19:49"
+  },
+  "recent_blocks": [
+    {
+      "block_height": 105240,
+      "quantum_hash": "30c1f204bbf55007313aa8549accdb43ee541ce14092669e8e23bbf5a85fc3dc",
+      "verified": true
+    },
+    {
+      "block_height": 105239,
+      "quantum_hash": "bede73b5c1c6f133be37c6274bc089aaa66c67de65417daf63c868254b1d56d3",
+      "verified": true
+    },
+    {
+      "block_height": 105238,
+      "quantum_hash": "c4e1a7b921e61cbbe8717655e6763094ca7cfb10023d9f6c934d82d4b388c7bc",
+      "verified": true
+    },
+    {
+      "block_height": 105237,
+      "quantum_hash": "b54001046ad8202ad82fec26afb5e09d39fe656f98fbe23206e247a51702d28b",
+      "verified": true
+    },
+    {
+      "block_height": 105236,
+      "quantum_hash": "41b0b638e80f8990cca5d3960d3650c082dbf65e04b3f27b30408f0690c52854",
+      "verified": true
+    },
+    {
+      "block_height": 105235,
+      "quantum_hash": "2772d6ebcdf41301a525a23693bf88167650f7895349cb1f6ed252c420395aad",
+      "verified": true
+    },
+    {
+      "block_height": 105234,
+      "quantum_hash": "7d55f98f6ffdb7528a7798f09e9767100412d88258e33d2b174e945c1ed58b6b",
+      "verified": true
+    },
+    {
+      "block_height": 105233,
+      "quantum_hash": "a5a79fc8436e8ef6ee7fb14411a12649554e14e2c251ac108e39dacafd956ae6",
+      "verified": true
+    },
+    {
+      "block_height": 105232,
+      "quantum_hash": "62c0921e7e31a9ec4c04ad23fc91e31ad8bea679dced72cda502d5645bd88b79",
+      "verified": true
+    },
+    {
+      "block_height": 105231,
+      "quantum_hash": "dfeb9dfe3e9bfe638acf981902b4bb8297deaf33f149c75d61f9b2419e9ba984",
+      "verified": true
+    }
+  ],
+  "status": "ALL_LEDGER_BLOCKS_QUANTUM_AUDITED_PASS"
+}

@@ -1,0 +1,17 @@
+global:
+  environment: production-mainnet
+
+quantumGateway:
+  enabled: true
+  bandwidthGbps: 70.0
+  replicas: 10
+  qberMax: 0.015
+
+greenStaking:
+  enabled: true
+  targetKwhPer1kNodes: 0.95
+  carbonNeutral: true
+
+qStarkEngine:
+  enabled: true
+  verificationTimeoutMs: 0.50

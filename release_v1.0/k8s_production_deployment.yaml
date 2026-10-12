@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: four-agent-prod
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: four-agent
+  template:
+    metadata:
+      labels:
+        app: four-agent
+    spec:
+      containers:
+      - name: core
+        image: ghcr.io/jackhu24/four-agent-ai-os:v1.0.0

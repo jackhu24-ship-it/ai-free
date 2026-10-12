@@ -1,0 +1,14 @@
+version: "2.0.0"
+dao_name: "StarChain Planetary DAO Funding & Delegation"
+
+funding_mechanisms:
+  escrow_release_milestones: 4
+  initial_disbursement_pct: 25.0
+  max_grant_per_proposal_usd: 500000
+  pqc_multisig_threshold: "3-of-5"
+
+delegated_voting:
+  delegation_enabled: true
+  decay_period_days: 90
+  allow_sub_delegation: false
+  min_stake_to_delegate: 100

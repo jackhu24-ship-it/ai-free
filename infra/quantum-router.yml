@@ -1,0 +1,10 @@
+version: "2.0.0"
+router_name: "StarChain-Quantum-Router-200G"
+
+routing_spec:
+  bandwidth_gbps: 200.0
+  ack_latency_target_ms: 0.070
+  qber_threshold: 0.010
+  two_tier_mesh: true
+  redundant_multipath_qubits: 4
+  buffer_drain_policy: "ZERO_QUEUING_INTERSTELLAR"

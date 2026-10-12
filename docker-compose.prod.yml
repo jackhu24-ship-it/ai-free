@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  telemetry-core:
+    image: registry.company.com/telemetry-6g:1.0.2
+    container_name: telemetry-core-prod
+    restart: always
+    environment:
+      - NODE_ENV=production
+      - APIS_FREQ_GHZ=1.5
+      - ZERO_DESKTOP=true
+    ports:
+      - "9200:9200"
+
+  l2-quantum-bridge:
+    image: registry.company.com/l2-quantum-relay:1.0.2
+    container_name: l2-quantum-prod
+    restart: always
+    environment:
+      - DOPPLER_CLOCK_SKEW_LIMIT_PS=0.5
+      - DISTANCE_KM=445000.0
+
+  swarm-sarl-hub:
+    image: registry.company.com/swarm-sarl-hub:1.0.2
+    container_name: swarm-sarl-prod
+    restart: always
+    environment:
+      - SARL_AUTONOMOUS_HEAL=true
+      - EVENTBUS_FREQ_HZ=62500

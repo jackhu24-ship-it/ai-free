@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-10-07T17:31:07.075842Z",
+  "module": "EpipolarConsistencyCritic",
+  "zdr_verified": true,
+  "sha256_fingerprint": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+  "output_shape": [
+    2,
+    5,
+    64
+  ],
+  "output_dtype": "torch.float32",
+  "metrics": {
+    "mean_residual": 0.0,
+    "ema_residual": 0.0,
+    "is_damped": 0.0,
+    "damping_applied": 1.0,
+    "fallback_count": 0.0,
+    "reset_triggered": 0.0
+  }
+}

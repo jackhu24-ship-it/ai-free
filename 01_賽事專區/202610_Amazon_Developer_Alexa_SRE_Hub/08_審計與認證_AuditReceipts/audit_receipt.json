@@ -1,0 +1,8 @@
+{
+  "match_id": "202610_Amazon_Developer_Alexa_SRE_Hub",
+  "receipt_id": "PG-RECEIPT-ALEXA-0x9F41E8",
+  "video_audit_11_points": "11/11 ALL GREEN PASS",
+  "chaos_resilience": "100.0%",
+  "gatekeeper": "XIAOMI_CUSTOMS",
+  "signer": "COMMANDER_JACK_HU"
+}

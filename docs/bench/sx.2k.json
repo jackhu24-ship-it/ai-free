@@ -1,0 +1,12 @@
+{
+  "bridge_name": "StarChain-Quantum-DH-8Way",
+  "active_routes": 8,
+  "target_tps": 100000,
+  "achieved_tps": 103850.0,
+  "ack_latency_ms": 0.09269996505975724,
+  "ack_latency_target_ms": 1.0,
+  "dual_key_x_sigma_valid": true,
+  "packet_loss_pct": 0.018,
+  "max_tolerable_loss_pct": 0.05,
+  "status": "QUANTUM_DH_8WAY_BENCHMARK_PASSED"
+}

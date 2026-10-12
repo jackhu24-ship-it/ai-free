@@ -1,0 +1,31 @@
+- targets:
+    - "tpe-space-node.telemetry.internal:9200"
+  labels:
+    job: "telemetry-6g-nodes"
+    region: "Taipei-Ground"
+    tier: "gateway"
+    env: "production"
+
+- targets:
+    - "nrt-space-node.telemetry.internal:9200"
+  labels:
+    job: "telemetry-6g-nodes"
+    region: "Tokyo-Ground"
+    tier: "gateway"
+    env: "production"
+
+- targets:
+    - "sin-space-node.telemetry.internal:9200"
+  labels:
+    job: "telemetry-6g-nodes"
+    region: "Singapore-Ground"
+    tier: "gateway"
+    env: "production"
+
+- targets:
+    - "artemis-l2-relay.space.internal:9200"
+  labels:
+    job: "telemetry-quantum-space"
+    region: "Lunar-Lagrange-L2"
+    tier: "deep-space-relay"
+    env: "production"

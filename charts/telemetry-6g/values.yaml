@@ -1,0 +1,29 @@
+replicaCount: 3
+
+image:
+  repository: registry.company.com/telemetry-6g
+  pullPolicy: IfNotPresent
+  tag: "1.0.1"
+
+service:
+  type: ClusterIP
+  port: 9200
+
+resources:
+  limits:
+    cpu: 1000m
+    memory: 1024Mi
+  requests:
+    cpu: 250m
+    memory: 256Mi
+
+canary:
+  enabled: true
+  initialWeightPct: 10
+  stepWeightPct: 30
+  evaluationIntervalMinutes: 60
+
+quantumGateways:
+  lunarL2Enabled: true
+  dopplerCompensationPs: 0.38
+  swarmSarlEnabled: true

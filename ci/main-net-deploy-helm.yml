@@ -1,0 +1,35 @@
+name: StarChain Production Main-Net Deployment Pipeline
+
+on:
+  push:
+    tags: [ 'v1.0.0-mainnet', 'v0.4.0*' ]
+  workflow_dispatch:
+
+jobs:
+  mainnet-consensus-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Mainnet Consensus Authorization
+        run: |
+          python src/mainnet_consensus_authorizer.py
+
+  mainnet-helm-rollout:
+    needs: mainnet-consensus-validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy 8-Tier 3-Node K8s Cluster
+        run: |
+          echo "Deploying to Mainnet: US-East, EU-West, AP-East with 0-Downtime Verification..."
+          helm upgrade --install starchain-mainnet ./charts/customer-demo-scheduler \
+            --namespace production-mainnet \
+            --values ./charts/customer-demo-scheduler/values-override.yaml \
+            --set global.environment=mainnet \
+            --wait --timeout 300s

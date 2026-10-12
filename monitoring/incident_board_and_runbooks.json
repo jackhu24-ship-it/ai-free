@@ -1,0 +1,24 @@
+{
+  "system": "Five-Agent AI OS SRE Incident Management",
+  "last_updated": "2026-08-29 04:03:12",
+  "severity_levels": {
+    "P1_CRITICAL": {
+      "description": "L2 量子糾纏保真度 < 98% 或 6G 核心節點中斷",
+      "response_sla": "< 5 分鐘",
+      "runbook_url": "docs/runbooks/RUNBOOK_P1_L2_QUANTUM_DISRUPTION.md",
+      "auto_action": "觸發 SNSPD 探測器電壓重置與 SARL 蜂群毫秒自癒"
+    },
+    "P2_HIGH": {
+      "description": "都卜勒時鐘抖動殘差 > 1.50 ns 或 EventBus 丟包 > 0.01%",
+      "response_sla": "< 15 分鐘",
+      "runbook_url": "docs/runbooks/RUNBOOK_P2_DOPPLER_JITTER_SPIKE.md",
+      "auto_action": "切換至備用 LEO 衛星雷射鏈路"
+    },
+    "P3_MEDIUM": {
+      "description": "節點負載 > 85% 或 預警性內存增長",
+      "response_sla": "< 1 小時",
+      "runbook_url": "docs/runbooks/RUNBOOK_P3_NODE_CAPACITY_SCALE.md",
+      "auto_action": "觸發 Kubernetes HPA 自動擴容"
+    }
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "manifest_id": "MANIFEST-4A6420E5DE6A",
+  "generated_at": "2026-10-01T17:00:16.305051",
+  "approved_by": "PHANTOM GRID 第二辦公室 (Office 2 Gatekeeper) & 執行秘書處小米",
+  "authority": "COMMAND_HQ_SOVEREIGN_AUTHORIZATION",
+  "digital_fingerprint": "SOVEREIGN-SEAL-1790845216",
+  "status": "APPROVED_FOR_CORE_SYNC",
+  "audit_results": {
+    "cache_clean_check": "PASSED (0 noise / 0 compiled artifacts)",
+    "ast_syntax_check": "100% VALID (0 SyntaxError)",
+    "security_dangerous_calls": "0 DETECTED (CLEAN)",
+    "entity_cross_reference": "100% MATCHED (ANTI-HALLUCINATION VERIFIED)"
+  },
+  "file_count": 12,
+  "files": [
+    {
+      "name": ".audit_certificate.json",
+      "rel_path": ".audit_certificate.json",
+      "line_info": "0.4 KB",
+      "size_bytes": 442,
+      "hash": "84f8930d",
+      "full_hash": "84f8930d5217c62515e4da654d3c2ddfe55d22484ff3ba5d87b223b3816a1753",
+      "audit_msg": "文檔校驗通過",
+      "entity_info": "Static Doc/Schema",
+      "passed": true
+    },
+    {
+      "name": "auto_drop_1790823341.json",
+      "rel_path": "auto_drop_1790823341.json",
+      "line_info": "0.3 KB",
+      "size_bytes": 356,
+      "hash": "35c845a0",
+      "full_hash": "35c845a02ec9aef82edac2516dc83b38b50aa71cd628023b82d662660dd4abcc",
+      "audit_msg": "文檔校驗通過",
+      "entity_info": "Static Doc/Schema",
+      "passed": true
+    },
+    {
+      "name": "auto_drop_1790823725.json",
+      "rel_path": "auto_drop_1790823725.json",
+      "line_info": "0.3 KB",
+      "size_bytes": 356,
+      "hash": "d4ace032",
+      "full_hash": "d4ace0327e0572276547e1a004956d6fccc9493d1e1497056d6cb99e5849ba54",
+      "audit_msg": "文檔校驗通過",
+      "entity_info": "Static Doc/Schema",
+      "passed": true
+    },
+    {
+      "name": "auto_test_mockup_card.json",
+      "rel_path": "auto_test_mockup_card.json",
+      "line_info": "0.4 KB",
+      "size_bytes": 395,
+      "hash": "e89b23f6",
+      "full_hash": "e89b23f60e8042616cc45358878159fbe4b6048b32db373d709a77fb77d8725e",
+      "audit_msg": "文檔校驗通過",
+      "entity_info": "Static Doc/Schema",
+      "passed": true
+    },
+    {
+      "name": "bob_sample_draft.json",
+      "rel_path": "bob_sample_draft.json",
+      "line_info": "0.3 KB",
+      "size_bytes": 292,
+      "hash": "11a07f50",
+      "full_hash": "11a07f50a3cfd446ac5a55301ab81cfd0dd750890b82236b53c263d3a3d3bf10",
+      "audit_msg": "文檔校驗通過",
+      "entity_info": "Static Doc/Schema",
+      "passed": true
+    },
+    {
+      "name": "cfg.json",
+      "rel_path": "cfg.json",
+      "line_info": "0.1 KB",
+      "size_bytes": 133,
+      "hash": "3b2eadc4",
+      "full_hash": "3b2eadc4d7eade5d64cbdcffbb083acb2634d7f54af1941e0c20d72cd29c7eb7",
+      "audit_msg": "文檔校驗通過",
+      "entity_info": "Static Doc/Schema",
+      "passed": true
+    },
+    {
+      "name": "fault_injector.py",
+      "rel_path": "fault_injector.py",
+      "line_info": "L1~L80",
+      "size_bytes": 2722,
+      "hash": "3e58ab76",
+      "full_hash": "3e58ab768f7025a089fa30bfb0c13cd62150e9c0fc16c7802bf5a1b3944c439a",
+      "audit_msg": "AST 語法合規且無敏感調用",
+      "entity_info": "Classes: ChaosFaultInjector | Defs: 0",
+      "passed": true
+    },
+    {
+      "name": "kinematics_gate.py",
+      "rel_path": "kinematics_gate.py",
+      "line_info": "L1~L79",
+      "size_bytes": 2806,
+      "hash": "c6e0c383",
+      "full_hash": "c6e0c383f620b039aaa8fa53ce0523d7545954d00d7bb25c2589834acaa6f230",
+      "audit_msg": "AST 語法合規且無敏感調用",
+      "entity_info": "Classes: PhysicalPlausibilityGate | Defs: 0",
+      "passed": true
+    },
+    {
+      "name": "lww_register_set.py",
+      "rel_path": "lww_register_set.py",
+      "line_info": "L1~L88",
+      "size_bytes": 3698,
+      "hash": "2d0e49b0",
+      "full_hash": "2d0e49b08db329a69d7e0a7429c5fbbdd35bf5740102525b0c90dcffa1a285a1",
+      "audit_msg": "AST 語法合規且無敏感調用",
+      "entity_info": "Classes: LWWRegisterSet | Defs: 0",
+      "passed": true
+    },
+    {
+      "name": "telemetry_digest.py",
+      "rel_path": "telemetry_digest.py",
+      "line_info": "L1~L89",
+      "size_bytes": 3445,
+      "hash": "fd648045",
+      "full_hash": "fd648045abe1cc6431cb7c29993a544168a9f0134476ca00b6deb08aa3fe50d3",
+      "audit_msg": "AST 語法合規且無敏感調用",
+      "entity_info": "Classes: TelemetryDigestSynthesizer | Defs: 0",
+      "passed": true
+    },
+    {
+      "name": "test_primitives.py",
+      "rel_path": "test_primitives.py",
+      "line_info": "L1~L507",
+      "size_bytes": 20220,
+      "hash": "18a0ace1",
+      "full_hash": "18a0ace11b5da54442fc853e1ea68064fad14e84f0f2cca3fe6916fddb77dda9",
+      "audit_msg": "AST 語法合規且無敏感調用",
+      "entity_info": "Classes: TestLWWRegisterSet,TestPhysicalPlausibilityGate,TestChaosFaultInjector,TestTelemetryDigestSynthesizer | Defs: 0",
+      "passed": true
+    },
+    {
+      "name": "test_tool.py",
+      "rel_path": "test_tool.py",
+      "line_info": "L1~L14",
+      "size_bytes": 488,
+      "hash": "35e85d4f",
+      "full_hash": "35e85d4f6c8705f529d3b24770d93e2a5843849ef22d5b0f2297db01c0131231",
+      "audit_msg": "AST 語法合規且無敏感調用",
+      "entity_info": "Classes: GridEnergyTracker | Defs: 1",
+      "passed": true
+    }
+  ],
+  "global_entities": [
+    {
+      "name": "ChaosFaultInjector",
+      "type": "class",
+      "status": "VERIFIED_CONCRETE",
+      "note": "非 AI 幽靈函式，具備完整 AST 定義"
+    },
+    {
+      "name": "PhysicalPlausibilityGate",
+      "type": "class",
+      "status": "VERIFIED_CONCRETE",
+      "note": "非 AI 幽靈函式，具備完整 AST 定義"
+    },
+    {
+      "name": "LWWRegisterSet",
+      "type": "class",
+      "status": "VERIFIED_CONCRETE",
+      "note": "非 AI 幽靈函式，具備完整 AST 定義"
+    },
+    {
+      "name": "TelemetryDigestSynthesizer",
+      "type": "class",
+      "status": "VERIFIED_CONCRETE",
+      "note": "非 AI 幽靈函式，具備完整 AST 定義"
+    },
+    {
+      "name": "TestLWWRegisterSet",
+      "type": "class",
+      "status": "VERIFIED_CONCRETE",
+      "note": "非 AI 幽靈函式，具備完整 AST 定義"
+    },
+    {
+      "name": "TestPhysicalPlausibilityGate",
+      "type": "class",
+      "status": "VERIFIED_CONCRETE",
+      "note": "非 AI 幽靈函式，具備完整 AST 定義"
+    },
+    {
+      "name": "TestChaosFaultInjector",
+      "type": "class",
+      "status": "VERIFIED_CONCRETE",
+      "note": "非 AI 幽靈函式，具備完整 AST 定義"
+    },
+    {
+      "name": "TestTelemetryDigestSynthesizer",
+      "type": "class",
+      "status": "VERIFIED_CONCRETE",
+      "note": "非 AI 幽靈函式，具備完整 AST 定義"
+    },
+    {
+      "name": "GridEnergyTracker",
+      "type": "class",
+      "status": "VERIFIED_CONCRETE",
+      "note": "非 AI 幽靈函式，具備完整 AST 定義"
+    },
+    {
+      "name": "calculate_grid_energy",
+      "type": "function",
+      "status": "VERIFIED_CONCRETE",
+      "note": "非 AI 幽靈函式，具備頂層執行入口"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: starchain-erc20-polkadot-bridge
+  namespace: production-mainnet
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: erc20-polkadot-bridge
+  template:
+    metadata:
+      labels:
+        app: erc20-polkadot-bridge
+    spec:
+      containers:
+        - name: liquidity-router
+          image: starchain/erc20-dot-bridge:v0.6.0
+          env:
+            - name: SLIPPAGE_TOLERANCE_PCT
+              value: "0.1"
+            - name: SWAP_DAILY_CAP
+              value: "100000"
+          resources:
+            limits:
+              cpu: "2000m"
+              memory: "2048Mi"
+            requests:
+              cpu: "500m"
+              memory: "512Mi"

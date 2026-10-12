@@ -1,0 +1,2513 @@
+[
+  {
+    "release_id": "REL-20261002-PDF-999",
+    "timestamp": "2026-10-02T14:42:33.424495",
+    "action": "COMMAND_HQ_OFFICIAL_STAMP_AND_SEAL",
+    "signer": "Commander Jack",
+    "authority": "👑 霸丸總指揮官 (Supreme Commander)",
+    "project": "PHANTOM GRID World-Class PDF Engineering Specification",
+    "version_tag": "PG-SPEC-2026-V1.0-RELEASE",
+    "status": "SEALED_AND_RELEASED",
+    "signed_count": 49,
+    "files": [
+      {
+        "file": "CHECKLIST_WORLD_CLASS_PDF.md",
+        "type": "ASSET_DOC",
+        "hash": "ff5934903f2828c7e93a6dc56b418b1f10355cff19ed46744f4e6f408e758f97"
+      },
+      {
+        "file": "check_standards.py",
+        "type": "PYTHON_MODULE",
+        "hash": "f3a74d0fbad1a3e128bd55aa712b946e175cb08d70049358b3aeb4a2391f24fb"
+      },
+      {
+        "file": "grid_shield_audit.json",
+        "type": "JSON_SCHEMA",
+        "hash": "a29086cfedd6b3576e5ee551ebc31686c61d922ec1f59c37ab06a4c163d94f6c"
+      },
+      {
+        "file": "Makefile",
+        "type": "ASSET_DOC",
+        "hash": "4db12350df0dd1d7e869f2a8cc91756211dc68be212879b4195bde7c4b7eabc9"
+      },
+      {
+        "file": "README.md",
+        "type": "ASSET_DOC",
+        "hash": "e02af51cc965cb0032cc727e9e7ef7df6c413db8dadb83c2e20cf72617e334d5"
+      },
+      {
+        "file": "RELEASE_SEAL.json",
+        "type": "JSON_SCHEMA",
+        "hash": "ef511bfb6fe44ce39c04a037fc6e1e8e20a8e1d7de301e5e8f1ceffb9233e1a6"
+      },
+      {
+        "file": ".github/workflows/build-docs.yml",
+        "type": "ASSET_DOC",
+        "hash": "03987d473fa9e6a4dbcd30764cf72da992677895e6b43185d171079721634886"
+      },
+      {
+        "file": ".vscode/settings.json",
+        "type": "JSON_SCHEMA",
+        "hash": "409816f1e56972a25d9f86132b83cf346e1844119f1bb6bfa30eeddec5043ddf"
+      },
+      {
+        "file": ".vscode/tasks.json",
+        "type": "JSON_SCHEMA",
+        "hash": "37d4f67712cb15b0605c15c2fd0f65bd0b18347cdb18cddc84b60f287f0e332f"
+      },
+      {
+        "file": "assets/fonts/Inter-Regular.ttf",
+        "type": "ASSET_DOC",
+        "hash": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+      },
+      {
+        "file": "assets/fonts/Inter-Regular.woff2",
+        "type": "ASSET_DOC",
+        "hash": "e06f6b1bc553aaea4e4668023ed0ab0a147129c3107f511bc7d03d361b0ae085"
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-Bold.ttf",
+        "type": "ASSET_DOC",
+        "hash": "d22c4f3821d725eb01210d278d95dfcfcaadc34699a06658d47c8a5cc5830ada"
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-Regular.ttf",
+        "type": "ASSET_DOC",
+        "hash": "e6fd0d7e91550b3ed2b735d4312474362c4716edc4fc0577a0f61ed782d5aed1"
+      },
+      {
+        "file": "assets/fonts/README_FONTS.md",
+        "type": "ASSET_DOC",
+        "hash": "42a08caf6914ac8351ded5ee0a7f2b4d7e14b8c3da2854ecca6b6375198b72b2"
+      },
+      {
+        "file": "assets/images/fault_injection_waveform.svg",
+        "type": "ASSET_DOC",
+        "hash": "2de89bf93576443b1b15f6854c1b649023462754d6399d4c1ab1ce6cd581bcfe"
+      },
+      {
+        "file": "assets/images/jitter_histogram.svg",
+        "type": "ASSET_DOC",
+        "hash": "7927a2fd7b2a9942aa90233c6622680fc3f6eddf637637ea9becf349783b3e1f"
+      },
+      {
+        "file": "assets/images/latency_benchmark.svg",
+        "type": "ASSET_DOC",
+        "hash": "16f117bf05e5e15f8cdfa2487223e99b95834e59149b0ea25604fb21ef9b519f"
+      },
+      {
+        "file": "assets/images/safety_fsm.svg",
+        "type": "ASSET_DOC",
+        "hash": "118e0bf87ae5c340a828d27c316e9606d97cd3a2051a9b814b65b463f60bea5b"
+      },
+      {
+        "file": "assets/images/terminal_metallography.svg",
+        "type": "ASSET_DOC",
+        "hash": "060ba69aae2bee55aed8d9d1bf3acde5b3e68c9f70ebcbf2b3524414836a73cf"
+      },
+      {
+        "file": "dist/PHANTOM_GRID_MICROTYPOGRAPHY_MANUAL.pdf",
+        "type": "ASSET_DOC",
+        "hash": "f91c0855403bdbdb16a2d41f81e06baaa67417e8b5061e33f7281953bf41ca38"
+      },
+      {
+        "file": "dist/PHANTOM_GRID_SPEC.pdf",
+        "type": "ASSET_DOC",
+        "hash": "ff8a9900711e36a33001aacd894cf6de1392056725b79537c400c7112487dd8b"
+      },
+      {
+        "file": "docs/dbc_generated_matrix.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "e4a77377fac66b0a0140a769c976fba14a6051d7f7929d15c95e48b0047e37de"
+      },
+      {
+        "file": "docs/generated_assertions.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "cd888803650dac5fded1db7ec09659e48452d7f3b7dd3cc23414676d4f2fd685"
+      },
+      {
+        "file": "docs/generated_harness.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "cf7d0812b99f85206ce15b47fe7e00c255ff5e73a6383113af0b405eb9e432a8"
+      },
+      {
+        "file": "docs/generated_metallography.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "f134e4b973c6fb768c274a74631871ce2b3b524162647491cc2d007af9caf21a"
+      },
+      {
+        "file": "docs/generated_tables.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "0892c695ce67f35fc73d4bc1b4f295f2d4eac4bade3ef641bc7cfb2377ec4537"
+      },
+      {
+        "file": "docs/generated_traceability.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "3510c2415b7f775385bec1ccc529206d8354341c6379620dbf7db444b2acc958"
+      },
+      {
+        "file": "docs/main.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "cd812b94ad4b1c73f0f27fc757f0d00fc246a6d5bc54b43688ddc22b84f19349"
+      },
+      {
+        "file": "docs/typography_manual.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "b61b8257f68c74a4ef9a778985561fe580386e419c4170ceb8175db192323156"
+      },
+      {
+        "file": "scripts/build.bat",
+        "type": "ASSET_DOC",
+        "hash": "72c6a5e2a8c14359ac225fb286da9827793bc5745943196a7dc31202b9fe6fa6"
+      },
+      {
+        "file": "scripts/build.sh",
+        "type": "ASSET_DOC",
+        "hash": "e577ffde7cc9769abf56f09f1c82ef03b7f9351e52efa835d146d41ec636142f"
+      },
+      {
+        "file": "scripts/compile_matrix.py",
+        "type": "PYTHON_MODULE",
+        "hash": "d8175c86377c9bf28cfd46037e667b12df7d948b9889e1e9d0bfc4ce7b287262"
+      },
+      {
+        "file": "scripts/compile_typst.py",
+        "type": "PYTHON_MODULE",
+        "hash": "92cd96c98406a62cda9c9c5fab5921d38de39b1eb419121eaa55d7f65a57b342"
+      },
+      {
+        "file": "scripts/generate_assertions.py",
+        "type": "PYTHON_MODULE",
+        "hash": "5f37667db104af1f0a4c41874ff0d6578ec8ec9e991cf41d6543d691c2bd66fa"
+      },
+      {
+        "file": "scripts/generate_charts.py",
+        "type": "PYTHON_MODULE",
+        "hash": "e97486804b65e311e0d3d8c2e538b692c3120bc83fc877e72e88b4e066a461c7"
+      },
+      {
+        "file": "scripts/generate_fsm.py",
+        "type": "PYTHON_MODULE",
+        "hash": "33f81ecaa0a1c254534e710dee9506a6f9cea393c6ca2f3220c3afd846270830"
+      },
+      {
+        "file": "scripts/generate_metallography.py",
+        "type": "PYTHON_MODULE",
+        "hash": "b922620e2b51d30cc3420fe67b434bd23dc9a47306275f5d321f0d0ff3bb25ba"
+      },
+      {
+        "file": "scripts/generate_traceability.py",
+        "type": "PYTHON_MODULE",
+        "hash": "3f68eb381b12560a27af60c518eca5b5a070b9b149b6c55253526bbdb1093de3"
+      },
+      {
+        "file": "scripts/parse_dbc.py",
+        "type": "PYTHON_MODULE",
+        "hash": "18125290d5ab204c79345d5a489ca1aa800b258522207b5bdfa07941a184c89c"
+      },
+      {
+        "file": "scripts/setup.ps1",
+        "type": "ASSET_DOC",
+        "hash": "0c20724e9b12a43c7f4d95cc0849f8ae91b705fa4940c08258c6a54e799101dc"
+      },
+      {
+        "file": "scripts/setup.py",
+        "type": "PYTHON_MODULE",
+        "hash": "19270bc54b68995bb027bb0c4671ece17695bb17d5b259f403d0b061c9826240"
+      },
+      {
+        "file": "scripts/setup.sh",
+        "type": "ASSET_DOC",
+        "hash": "1197aaa124748c0d1bcc49c392fb61ece0c5071e5e07ea79b579ba75e77103a2"
+      },
+      {
+        "file": "scripts/simulate_digital_twin.py",
+        "type": "PYTHON_MODULE",
+        "hash": "8838fac0eca4a7ef31eebfafaa7a0c32b73de7f795ef4cf3878822153d0cb543"
+      },
+      {
+        "file": "scripts/verify_spec.py",
+        "type": "PYTHON_MODULE",
+        "hash": "4681e18ea16cb613ab340a8a6415b266a52990b91295bd41bae8b3887d805569"
+      },
+      {
+        "file": "templates/phantom_core.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "0f43b8bd920f06465531a8424368b41c5c158c41f521e1b7c4fbdb861a09f03a"
+      },
+      {
+        "file": "templates/phantom_final_patch.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "0b71080fe949ed00e67a6434c61ad011ae58c57e2e045cdb00c729244ea92b91"
+      },
+      {
+        "file": "templates/phantom_print.css",
+        "type": "ASSET_DOC",
+        "hash": "0413f5c0e2595a4749beff203e5fce5b41d9eeb9a5d5f49158dcb6ef79f00dca"
+      },
+      {
+        "file": "templates/phantom_table.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "8df74cb772cadd7a945c0312fea835a21043d53c6a5929eaffbad4c101bbf300"
+      },
+      {
+        "file": "templates/phantom_theme.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "e30e8552e212c141f85bc524c9d05f7d4edb74c3cebc7b7e5289367ac25f568e"
+      }
+    ]
+  },
+  {
+    "release_id": "REL-20261002-PDF-999",
+    "timestamp": "2026-10-02T14:39:47.405319",
+    "action": "COMMAND_HQ_OFFICIAL_STAMP_AND_SEAL",
+    "signer": "Commander Jack",
+    "authority": "👑 霸丸總指揮官 (Supreme Commander)",
+    "project": "PHANTOM GRID World-Class PDF Engineering Specification",
+    "version_tag": "PG-SPEC-2026-V1.0-RELEASE",
+    "status": "SEALED_AND_RELEASED",
+    "signed_count": 48,
+    "files": [
+      {
+        "file": "CHECKLIST_WORLD_CLASS_PDF.md",
+        "type": "ASSET_DOC",
+        "hash": "ff5934903f2828c7e93a6dc56b418b1f10355cff19ed46744f4e6f408e758f97"
+      },
+      {
+        "file": "check_standards.py",
+        "type": "PYTHON_MODULE",
+        "hash": "7c37ceb4ebe84c44a861856c92f2de8feb5908b47f1b2ad20c62eb1873ee808f"
+      },
+      {
+        "file": "grid_shield_audit.json",
+        "type": "JSON_SCHEMA",
+        "hash": "a5ce10a62fa073ad2246b7f3b47fa11079b62cb9a3c1d096235f2b8489b73569"
+      },
+      {
+        "file": "Makefile",
+        "type": "ASSET_DOC",
+        "hash": "4db12350df0dd1d7e869f2a8cc91756211dc68be212879b4195bde7c4b7eabc9"
+      },
+      {
+        "file": "README.md",
+        "type": "ASSET_DOC",
+        "hash": "e02af51cc965cb0032cc727e9e7ef7df6c413db8dadb83c2e20cf72617e334d5"
+      },
+      {
+        "file": "RELEASE_SEAL.json",
+        "type": "JSON_SCHEMA",
+        "hash": "7f1ffe6a21e395dd3da91b45320872905f5f6bd2eddf7c9398ef461b8c7b04c2"
+      },
+      {
+        "file": ".github/workflows/build-docs.yml",
+        "type": "ASSET_DOC",
+        "hash": "03987d473fa9e6a4dbcd30764cf72da992677895e6b43185d171079721634886"
+      },
+      {
+        "file": ".vscode/settings.json",
+        "type": "JSON_SCHEMA",
+        "hash": "48b404daa84c28bb985705f4b9eced3ce9fb38011ba154897b210074c778c69a"
+      },
+      {
+        "file": ".vscode/tasks.json",
+        "type": "JSON_SCHEMA",
+        "hash": "d05bf837579ee70c250904428b8d7d960efa488b282b59d003c5f70f02b03b7d"
+      },
+      {
+        "file": "assets/fonts/Inter-Regular.ttf",
+        "type": "ASSET_DOC",
+        "hash": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+      },
+      {
+        "file": "assets/fonts/Inter-Regular.woff2",
+        "type": "ASSET_DOC",
+        "hash": "e06f6b1bc553aaea4e4668023ed0ab0a147129c3107f511bc7d03d361b0ae085"
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-Bold.ttf",
+        "type": "ASSET_DOC",
+        "hash": "d22c4f3821d725eb01210d278d95dfcfcaadc34699a06658d47c8a5cc5830ada"
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-Regular.ttf",
+        "type": "ASSET_DOC",
+        "hash": "e6fd0d7e91550b3ed2b735d4312474362c4716edc4fc0577a0f61ed782d5aed1"
+      },
+      {
+        "file": "assets/fonts/README_FONTS.md",
+        "type": "ASSET_DOC",
+        "hash": "42a08caf6914ac8351ded5ee0a7f2b4d7e14b8c3da2854ecca6b6375198b72b2"
+      },
+      {
+        "file": "assets/images/fault_injection_waveform.svg",
+        "type": "ASSET_DOC",
+        "hash": "3547ba28884a4402e72377ede87eecd07b2fd1ad04c6fe5224c11b25fac4ce44"
+      },
+      {
+        "file": "assets/images/jitter_histogram.svg",
+        "type": "ASSET_DOC",
+        "hash": "df4641058456ea1df60ade6dbaabcf81b84f1a3180af7e0507d8052b09d10ac4"
+      },
+      {
+        "file": "assets/images/latency_benchmark.svg",
+        "type": "ASSET_DOC",
+        "hash": "2bd8b5e67a1aa2965ebb7177a480665b9587f934e62bfe7e9159f42f8773b52c"
+      },
+      {
+        "file": "assets/images/safety_fsm.svg",
+        "type": "ASSET_DOC",
+        "hash": "5c295e7e281156dc67550a3ba59614c5bca3a80d62753a8ead5998c69f0d440d"
+      },
+      {
+        "file": "assets/images/terminal_metallography.svg",
+        "type": "ASSET_DOC",
+        "hash": "060ba69aae2bee55aed8d9d1bf3acde5b3e68c9f70ebcbf2b3524414836a73cf"
+      },
+      {
+        "file": "dist/PHANTOM_GRID_MICROTYPOGRAPHY_MANUAL.pdf",
+        "type": "ASSET_DOC",
+        "hash": "eb6dbc9ad3f14a266f34d05fb0b14ed500b8756cb856f910d6247cc2b40eb062"
+      },
+      {
+        "file": "dist/PHANTOM_GRID_SPEC.pdf",
+        "type": "ASSET_DOC",
+        "hash": "902613e0685fe0fc7673a345343dd65e902151ddea30dde0075707a9d0806105"
+      },
+      {
+        "file": "docs/dbc_generated_matrix.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "e4a77377fac66b0a0140a769c976fba14a6051d7f7929d15c95e48b0047e37de"
+      },
+      {
+        "file": "docs/generated_assertions.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "cd888803650dac5fded1db7ec09659e48452d7f3b7dd3cc23414676d4f2fd685"
+      },
+      {
+        "file": "docs/generated_harness.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "cf7d0812b99f85206ce15b47fe7e00c255ff5e73a6383113af0b405eb9e432a8"
+      },
+      {
+        "file": "docs/generated_metallography.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "35d646e91bfb45a0b223015ab530c631dce6c7d8cb50824ae5bfec6967588a15"
+      },
+      {
+        "file": "docs/generated_tables.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "0892c695ce67f35fc73d4bc1b4f295f2d4eac4bade3ef641bc7cfb2377ec4537"
+      },
+      {
+        "file": "docs/generated_traceability.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "1480e68c8ca4e6117d929ec7f2c47a90fc0a9e19fdb8c6220229e8cfb7221d9a"
+      },
+      {
+        "file": "docs/main.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "5acd1ba5096b24ee9f1e19525746be68ba14b681724826f1b135304d0de7addc"
+      },
+      {
+        "file": "docs/typography_manual.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "6806a335b54626f8d6b165e7c19249f842ba6b76be68a99b14cbf3c853b84fb7"
+      },
+      {
+        "file": "scripts/build.bat",
+        "type": "ASSET_DOC",
+        "hash": "72c6a5e2a8c14359ac225fb286da9827793bc5745943196a7dc31202b9fe6fa6"
+      },
+      {
+        "file": "scripts/build.sh",
+        "type": "ASSET_DOC",
+        "hash": "e577ffde7cc9769abf56f09f1c82ef03b7f9351e52efa835d146d41ec636142f"
+      },
+      {
+        "file": "scripts/compile_matrix.py",
+        "type": "PYTHON_MODULE",
+        "hash": "6235d68314083fd6a7a173b7cbdc0567960cd771522b5f0c76bd94e28a95e9e0"
+      },
+      {
+        "file": "scripts/compile_typst.py",
+        "type": "PYTHON_MODULE",
+        "hash": "204fd84a594285012dea302fddd379d14e063bb2c81a41b35bb0ae32077fd7e6"
+      },
+      {
+        "file": "scripts/generate_assertions.py",
+        "type": "PYTHON_MODULE",
+        "hash": "84d2b47cd2b82ab627a1cdec246c7d6c07024655c800689130ee88d5a84da2e6"
+      },
+      {
+        "file": "scripts/generate_charts.py",
+        "type": "PYTHON_MODULE",
+        "hash": "f1a9ecdfc6edc1ca910a74152bcac49196aa8b26f9a53003ea043160ca072739"
+      },
+      {
+        "file": "scripts/generate_fsm.py",
+        "type": "PYTHON_MODULE",
+        "hash": "01b3020a6a25878bead8ff1c99d919f1971167c5198ea6f96be8b32ea1f2bd74"
+      },
+      {
+        "file": "scripts/generate_metallography.py",
+        "type": "PYTHON_MODULE",
+        "hash": "3042c6a361beec62251118a65b97ba52b7a6370a7f4561bbb8ea9a6e9a11de32"
+      },
+      {
+        "file": "scripts/generate_traceability.py",
+        "type": "PYTHON_MODULE",
+        "hash": "d05d62fb83fd6ed29f7eb59128ff3c7b868de2f240489ce10a643acef9353f92"
+      },
+      {
+        "file": "scripts/parse_dbc.py",
+        "type": "PYTHON_MODULE",
+        "hash": "81eeb070c0ee5ecba07520135d3f73ff9e15e63b47778eef8a9aabdf30cd1c8e"
+      },
+      {
+        "file": "scripts/setup.ps1",
+        "type": "ASSET_DOC",
+        "hash": "0c20724e9b12a43c7f4d95cc0849f8ae91b705fa4940c08258c6a54e799101dc"
+      },
+      {
+        "file": "scripts/setup.py",
+        "type": "PYTHON_MODULE",
+        "hash": "d8c62c71b17e121309fbd55109928c5b549ed6bcd36e13d44ee727cfa96a5f56"
+      },
+      {
+        "file": "scripts/setup.sh",
+        "type": "ASSET_DOC",
+        "hash": "1197aaa124748c0d1bcc49c392fb61ece0c5071e5e07ea79b579ba75e77103a2"
+      },
+      {
+        "file": "scripts/simulate_digital_twin.py",
+        "type": "PYTHON_MODULE",
+        "hash": "740545a7946497b644d50980797d817fc37f6d452d4ca845f1cc9012d01ebceb"
+      },
+      {
+        "file": "scripts/verify_spec.py",
+        "type": "PYTHON_MODULE",
+        "hash": "6dc0dff42e845245b9a13b7347f4586fcbe5c132277a80c37021b9b8ecc61df6"
+      },
+      {
+        "file": "templates/phantom_core.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "8358701c0f122601d147b2cfd3b438204700ac17aa356ad011215abca364dbe8"
+      },
+      {
+        "file": "templates/phantom_print.css",
+        "type": "ASSET_DOC",
+        "hash": "0413f5c0e2595a4749beff203e5fce5b41d9eeb9a5d5f49158dcb6ef79f00dca"
+      },
+      {
+        "file": "templates/phantom_table.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "3f730c3ba60aed514ce28fe08e92ea17752424949e9fc3df875f0c11437bd2fe"
+      },
+      {
+        "file": "templates/phantom_theme.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "c543afffc0bd5dc4148d90bfae2e9ecd8906615c7e3b75c3084aaebe52b42a1a"
+      }
+    ]
+  },
+  {
+    "release_id": "REL-20261002-PDF-999",
+    "timestamp": "2026-10-02T14:31:27.236389",
+    "action": "COMMAND_HQ_OFFICIAL_STAMP_AND_SEAL",
+    "signer": "Commander Jack",
+    "authority": "👑 霸丸總指揮官 (Supreme Commander)",
+    "project": "PHANTOM GRID World-Class PDF Engineering Specification",
+    "version_tag": "PG-SPEC-2026-V1.0-RELEASE",
+    "status": "SEALED_AND_RELEASED",
+    "signed_count": 49,
+    "files": [
+      {
+        "file": "CHECKLIST_WORLD_CLASS_PDF.md",
+        "type": "ASSET_DOC",
+        "hash": "ff5934903f2828c7e93a6dc56b418b1f10355cff19ed46744f4e6f408e758f97"
+      },
+      {
+        "file": "check_standards.py",
+        "type": "PYTHON_MODULE",
+        "hash": "6dabe3fe6776d356bbf086ef82dacdbdb6313a81b7018e491aba2569583d9528"
+      },
+      {
+        "file": "grid_shield_audit.json",
+        "type": "JSON_SCHEMA",
+        "hash": "05c77ea41b6cab8637fd6e82ff9e8ac1a50faab89968cb5366b730a010448d6e"
+      },
+      {
+        "file": "Makefile",
+        "type": "ASSET_DOC",
+        "hash": "4db12350df0dd1d7e869f2a8cc91756211dc68be212879b4195bde7c4b7eabc9"
+      },
+      {
+        "file": "README.md",
+        "type": "ASSET_DOC",
+        "hash": "e02af51cc965cb0032cc727e9e7ef7df6c413db8dadb83c2e20cf72617e334d5"
+      },
+      {
+        "file": "RELEASE_SEAL.json",
+        "type": "JSON_SCHEMA",
+        "hash": "9d33d3e6824c64d2a03f2b2e1a9c7a181a999461353cf0a9a0f967048fec063c"
+      },
+      {
+        "file": ".github/workflows/build-docs.yml",
+        "type": "ASSET_DOC",
+        "hash": "03987d473fa9e6a4dbcd30764cf72da992677895e6b43185d171079721634886"
+      },
+      {
+        "file": ".vscode/settings.json",
+        "type": "JSON_SCHEMA",
+        "hash": "a898711d8ed4cc6840c38ec98b10a2e58666ed7d5cd4be9f137e454f3aa71fb8"
+      },
+      {
+        "file": ".vscode/tasks.json",
+        "type": "JSON_SCHEMA",
+        "hash": "e1a9979d92fe5a2d9d06111b54fd94a9402808815c9c9e3940d1590544f718b6"
+      },
+      {
+        "file": "assets/fonts/Inter-Regular.ttf",
+        "type": "ASSET_DOC",
+        "hash": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+      },
+      {
+        "file": "assets/fonts/Inter-Regular.woff2",
+        "type": "ASSET_DOC",
+        "hash": "e06f6b1bc553aaea4e4668023ed0ab0a147129c3107f511bc7d03d361b0ae085"
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-Bold.ttf",
+        "type": "ASSET_DOC",
+        "hash": "d22c4f3821d725eb01210d278d95dfcfcaadc34699a06658d47c8a5cc5830ada"
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-Regular.ttf",
+        "type": "ASSET_DOC",
+        "hash": "e6fd0d7e91550b3ed2b735d4312474362c4716edc4fc0577a0f61ed782d5aed1"
+      },
+      {
+        "file": "assets/fonts/README_FONTS.md",
+        "type": "ASSET_DOC",
+        "hash": "42a08caf6914ac8351ded5ee0a7f2b4d7e14b8c3da2854ecca6b6375198b72b2"
+      },
+      {
+        "file": "assets/images/fault_injection_waveform.svg",
+        "type": "ASSET_DOC",
+        "hash": "f92b406699f98f6b02ba79c89abecb0ea6ec4638e0707fc9ce2093901bff1008"
+      },
+      {
+        "file": "assets/images/jitter_histogram.svg",
+        "type": "ASSET_DOC",
+        "hash": "c1e5c10c5e4322311468ff637e95d6cc825aeb4f4c4d2e9664c04435954237d0"
+      },
+      {
+        "file": "assets/images/latency_benchmark.svg",
+        "type": "ASSET_DOC",
+        "hash": "67c0c3344783dc42b9ed5be1ea7b15c24884f0f0159bf41018cb2d8d138ff0b8"
+      },
+      {
+        "file": "assets/images/safety_fsm.svg",
+        "type": "ASSET_DOC",
+        "hash": "eb92a413db64cc128cda7bdbcf66f85167aee24912e293afdffb5afe2b01cfbc"
+      },
+      {
+        "file": "assets/images/terminal_metallography.svg",
+        "type": "ASSET_DOC",
+        "hash": "060ba69aae2bee55aed8d9d1bf3acde5b3e68c9f70ebcbf2b3524414836a73cf"
+      },
+      {
+        "file": "dist/PHANTOM_GRID_MICROTYPOGRAPHY_MANUAL.pdf",
+        "type": "ASSET_DOC",
+        "hash": "94f8004a0f766b40f88a62ead3eb7db4ce9ebadc556cb1a9d2eee9c4ac90f9c1"
+      },
+      {
+        "file": "dist/PHANTOM_GRID_SPEC.pdf",
+        "type": "ASSET_DOC",
+        "hash": "2411d4c89cc7f8419dd1e48847e13a236162ad317f0c5a0955683dcbaf7e5630"
+      },
+      {
+        "file": "dist/test.pdf",
+        "type": "ASSET_DOC",
+        "hash": "c559354d177d94ab39887c2f9150d91c6dd8a91cc47b532bb59a55e4be45edad"
+      },
+      {
+        "file": "docs/dbc_generated_matrix.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "e4a77377fac66b0a0140a769c976fba14a6051d7f7929d15c95e48b0047e37de"
+      },
+      {
+        "file": "docs/generated_assertions.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "cd888803650dac5fded1db7ec09659e48452d7f3b7dd3cc23414676d4f2fd685"
+      },
+      {
+        "file": "docs/generated_harness.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "cf7d0812b99f85206ce15b47fe7e00c255ff5e73a6383113af0b405eb9e432a8"
+      },
+      {
+        "file": "docs/generated_metallography.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "6bfb240750ee8b534472e8f005595d4de0bb5daae8204eed0aec89caf0ea677c"
+      },
+      {
+        "file": "docs/generated_tables.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "0892c695ce67f35fc73d4bc1b4f295f2d4eac4bade3ef641bc7cfb2377ec4537"
+      },
+      {
+        "file": "docs/generated_traceability.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "e04f58af8dc93b464c40b8890f1d1be4fb63981d3520e254e0b0614f53142c6a"
+      },
+      {
+        "file": "docs/main.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "35543db299c64a256cbeca9ae760d4372d192d4a5b92ff531530990431efc62c"
+      },
+      {
+        "file": "docs/typography_manual.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "e585aeaaf7a5f1bc1c6ff66bd6673f9ae02b78f5581164f8dc46d7e45dbadf93"
+      },
+      {
+        "file": "scripts/build.bat",
+        "type": "ASSET_DOC",
+        "hash": "72c6a5e2a8c14359ac225fb286da9827793bc5745943196a7dc31202b9fe6fa6"
+      },
+      {
+        "file": "scripts/build.sh",
+        "type": "ASSET_DOC",
+        "hash": "e577ffde7cc9769abf56f09f1c82ef03b7f9351e52efa835d146d41ec636142f"
+      },
+      {
+        "file": "scripts/compile_matrix.py",
+        "type": "PYTHON_MODULE",
+        "hash": "997680d2748041515c2a1c29dfd837c5f861549c9366812cdc53166907001f90"
+      },
+      {
+        "file": "scripts/compile_typst.py",
+        "type": "PYTHON_MODULE",
+        "hash": "14529fd10fc44c0475819adcc607329cefabafd00b6a810cbb454b7fb54c9ac2"
+      },
+      {
+        "file": "scripts/generate_assertions.py",
+        "type": "PYTHON_MODULE",
+        "hash": "5dc03633b27170df6a80b87735a897faba561c19d6bedf98bec5acbf1e4488ff"
+      },
+      {
+        "file": "scripts/generate_charts.py",
+        "type": "PYTHON_MODULE",
+        "hash": "8b7c929638519f237fca7ab045550940e8efa7cb3dcbe059146a35859b19a4ea"
+      },
+      {
+        "file": "scripts/generate_fsm.py",
+        "type": "PYTHON_MODULE",
+        "hash": "d9542c18b6d1a820acb0923f4f3f88828b1bfc3bbc1335d3f136a0466ce24297"
+      },
+      {
+        "file": "scripts/generate_metallography.py",
+        "type": "PYTHON_MODULE",
+        "hash": "856e8cbc42eacb1f3afa27c08321f7beead61b3362432ce7ad0afeaf5c4b990e"
+      },
+      {
+        "file": "scripts/generate_traceability.py",
+        "type": "PYTHON_MODULE",
+        "hash": "20231a1821784b0ca95437e11ece54510f0ceec1863a59d4f39de947d1a511ba"
+      },
+      {
+        "file": "scripts/parse_dbc.py",
+        "type": "PYTHON_MODULE",
+        "hash": "e188989d40739c3ad4de2f2929888f2b2f5cb40d8f50dcd8c3563bb74b751074"
+      },
+      {
+        "file": "scripts/setup.ps1",
+        "type": "ASSET_DOC",
+        "hash": "0c20724e9b12a43c7f4d95cc0849f8ae91b705fa4940c08258c6a54e799101dc"
+      },
+      {
+        "file": "scripts/setup.py",
+        "type": "PYTHON_MODULE",
+        "hash": "f66ecd9a962186f78748a5adc1a35dbafe09e3ac75360be862fae58b6616cd7d"
+      },
+      {
+        "file": "scripts/setup.sh",
+        "type": "ASSET_DOC",
+        "hash": "1197aaa124748c0d1bcc49c392fb61ece0c5071e5e07ea79b579ba75e77103a2"
+      },
+      {
+        "file": "scripts/simulate_digital_twin.py",
+        "type": "PYTHON_MODULE",
+        "hash": "48fef8a0714e5b67c1ec9f8d3c91eda899e23fbbd5b83b720128cdfccd8c93e7"
+      },
+      {
+        "file": "scripts/verify_spec.py",
+        "type": "PYTHON_MODULE",
+        "hash": "24ade1af63c4de1f1fd0366d1ebcc469e755fd59acf5114033c984cbdcba65c4"
+      },
+      {
+        "file": "templates/phantom_core.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "d53e188d89d456ef79b46ba895cf4c89514283ec220dd3a1558dc79697f25555"
+      },
+      {
+        "file": "templates/phantom_print.css",
+        "type": "ASSET_DOC",
+        "hash": "9f3673ded65dc449cb18aa36b44b633a4c71345278b0e6e21ee2b368971b74f4"
+      },
+      {
+        "file": "templates/phantom_table.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "7feb0b91502910a3c4efb9d03ce8940c69f1b08d4f84afc645ca15fc99cfd957"
+      },
+      {
+        "file": "templates/phantom_theme.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "ec5762a36650242651f9e76b2cdeb7ff1b9562e71f63979f1c474f8584af373c"
+      }
+    ]
+  },
+  {
+    "release_id": "REL-20261002-PDF-999",
+    "timestamp": "2026-10-02T14:25:30.801864",
+    "action": "COMMAND_HQ_OFFICIAL_STAMP_AND_SEAL",
+    "signer": "Commander Jack",
+    "authority": "👑 霸丸總指揮官 (Supreme Commander)",
+    "project": "PHANTOM GRID World-Class PDF Engineering Specification",
+    "version_tag": "PG-SPEC-2026-V1.0-RELEASE",
+    "status": "SEALED_AND_RELEASED",
+    "signed_count": 45,
+    "files": [
+      {
+        "file": "CHECKLIST_WORLD_CLASS_PDF.md",
+        "type": "ASSET_DOC",
+        "hash": "ff5934903f2828c7e93a6dc56b418b1f10355cff19ed46744f4e6f408e758f97"
+      },
+      {
+        "file": "check_standards.py",
+        "type": "PYTHON_MODULE",
+        "hash": "ad9dc0a8f0509b35f3b94a5810757ca164cee9b87d533e01f0d6ddfac0dd9535"
+      },
+      {
+        "file": "Makefile",
+        "type": "ASSET_DOC",
+        "hash": "4db12350df0dd1d7e869f2a8cc91756211dc68be212879b4195bde7c4b7eabc9"
+      },
+      {
+        "file": "README.md",
+        "type": "ASSET_DOC",
+        "hash": "e02af51cc965cb0032cc727e9e7ef7df6c413db8dadb83c2e20cf72617e334d5"
+      },
+      {
+        "file": "RELEASE_SEAL.json",
+        "type": "JSON_SCHEMA",
+        "hash": "2930ee9e75bd1464fa9c49e7b86632eca359b88078b6ab4aba7bfc8111157a5d"
+      },
+      {
+        "file": ".github/workflows/build-docs.yml",
+        "type": "ASSET_DOC",
+        "hash": "03987d473fa9e6a4dbcd30764cf72da992677895e6b43185d171079721634886"
+      },
+      {
+        "file": ".vscode/settings.json",
+        "type": "JSON_SCHEMA",
+        "hash": "e5c49805cda0e1a972e2726272b42d2438d4ed698eb37bff2b1542bb3c37b874"
+      },
+      {
+        "file": ".vscode/tasks.json",
+        "type": "JSON_SCHEMA",
+        "hash": "90968205d055293e41531f9939f630d5f2be2c30be800cae9acbca6701881248"
+      },
+      {
+        "file": "assets/fonts/Inter-Regular.ttf",
+        "type": "ASSET_DOC",
+        "hash": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+      },
+      {
+        "file": "assets/fonts/Inter-Regular.woff2",
+        "type": "ASSET_DOC",
+        "hash": "e06f6b1bc553aaea4e4668023ed0ab0a147129c3107f511bc7d03d361b0ae085"
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-Bold.ttf",
+        "type": "ASSET_DOC",
+        "hash": "d22c4f3821d725eb01210d278d95dfcfcaadc34699a06658d47c8a5cc5830ada"
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-Regular.ttf",
+        "type": "ASSET_DOC",
+        "hash": "e6fd0d7e91550b3ed2b735d4312474362c4716edc4fc0577a0f61ed782d5aed1"
+      },
+      {
+        "file": "assets/fonts/README_FONTS.md",
+        "type": "ASSET_DOC",
+        "hash": "42a08caf6914ac8351ded5ee0a7f2b4d7e14b8c3da2854ecca6b6375198b72b2"
+      },
+      {
+        "file": "assets/images/fault_injection_waveform.svg",
+        "type": "ASSET_DOC",
+        "hash": "ea4ce6037bd92ce5efda86faf659a8efa35c000c6258d1110cd93090669dd538"
+      },
+      {
+        "file": "assets/images/jitter_histogram.svg",
+        "type": "ASSET_DOC",
+        "hash": "ed7d69d92ad6a67fb653c76428617bdd607d246669be9a3a093a975205e5c78f"
+      },
+      {
+        "file": "assets/images/latency_benchmark.svg",
+        "type": "ASSET_DOC",
+        "hash": "385333eea1f4c53d8ded9f01005808492ac011943486a0ee24046adb4b908c29"
+      },
+      {
+        "file": "assets/images/safety_fsm.svg",
+        "type": "ASSET_DOC",
+        "hash": "624e606a59a0c4be133d649dc3350e6c9896f98e1e21830899b9d66feaa7dd02"
+      },
+      {
+        "file": "assets/images/terminal_metallography.svg",
+        "type": "ASSET_DOC",
+        "hash": "060ba69aae2bee55aed8d9d1bf3acde5b3e68c9f70ebcbf2b3524414836a73cf"
+      },
+      {
+        "file": "dist/PHANTOM_GRID_MICROTYPOGRAPHY_MANUAL.pdf",
+        "type": "ASSET_DOC",
+        "hash": "7a3d8452307c92b31b363199efee19cdfebaa80f61f222de2950da6685ebd7f6"
+      },
+      {
+        "file": "dist/PHANTOM_GRID_SPEC.pdf",
+        "type": "ASSET_DOC",
+        "hash": "71650c8dcf32f22904c6a1a95371be3a5744daefee477d58898907da3f0e9a7c"
+      },
+      {
+        "file": "docs/dbc_generated_matrix.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "e4a77377fac66b0a0140a769c976fba14a6051d7f7929d15c95e48b0047e37de"
+      },
+      {
+        "file": "docs/generated_assertions.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "cd888803650dac5fded1db7ec09659e48452d7f3b7dd3cc23414676d4f2fd685"
+      },
+      {
+        "file": "docs/generated_harness.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "cf7d0812b99f85206ce15b47fe7e00c255ff5e73a6383113af0b405eb9e432a8"
+      },
+      {
+        "file": "docs/generated_metallography.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "ec37296b1fcde579f6c01c6ce2e76c5bd0d25e73f66d45a0378f7ee0961bc29b"
+      },
+      {
+        "file": "docs/generated_tables.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "0892c695ce67f35fc73d4bc1b4f295f2d4eac4bade3ef641bc7cfb2377ec4537"
+      },
+      {
+        "file": "docs/generated_traceability.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "f492f85169c8359d546c13c039e90e86ef71a1a942ee072bc861fe172a7027ea"
+      },
+      {
+        "file": "docs/main.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "10e192a95b85411125a33cd9b354b20315eade96842e320de0f64bd1e8af250b"
+      },
+      {
+        "file": "docs/typography_manual.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "38df4bde6a04adcef413f8c47dd7a9188986b4339a40e5478e655fa0a956e1db"
+      },
+      {
+        "file": "scripts/build.bat",
+        "type": "ASSET_DOC",
+        "hash": "72c6a5e2a8c14359ac225fb286da9827793bc5745943196a7dc31202b9fe6fa6"
+      },
+      {
+        "file": "scripts/build.sh",
+        "type": "ASSET_DOC",
+        "hash": "e577ffde7cc9769abf56f09f1c82ef03b7f9351e52efa835d146d41ec636142f"
+      },
+      {
+        "file": "scripts/compile_matrix.py",
+        "type": "PYTHON_MODULE",
+        "hash": "03e77d7d2cda7a24fb81e735b68e528c01ba505a6cc727e1de2acc59b997e037"
+      },
+      {
+        "file": "scripts/compile_typst.py",
+        "type": "PYTHON_MODULE",
+        "hash": "86a47f866d022838cb83495e23d01c756258d0103c943d0b1e5214aa722f207e"
+      },
+      {
+        "file": "scripts/generate_assertions.py",
+        "type": "PYTHON_MODULE",
+        "hash": "4a59c8ae47343e216d5f58df8f898c717c1aec862e41fbb148e5909609c2e884"
+      },
+      {
+        "file": "scripts/generate_charts.py",
+        "type": "PYTHON_MODULE",
+        "hash": "bf6324f76b136da268461e2c39e52e921f3aecfaef98c7ab911056e8e7854156"
+      },
+      {
+        "file": "scripts/generate_fsm.py",
+        "type": "PYTHON_MODULE",
+        "hash": "0110867306d967998ad4348cb4ed36be6dbb5ed85bc19683fe85da2255f0443c"
+      },
+      {
+        "file": "scripts/generate_metallography.py",
+        "type": "PYTHON_MODULE",
+        "hash": "68c1e879c7b3b6826dfa74e041daee32930f6cc461a7b6a0504f3acd2550023d"
+      },
+      {
+        "file": "scripts/generate_traceability.py",
+        "type": "PYTHON_MODULE",
+        "hash": "4fe684b2baae88e12df38508218d9882ebb79fd40c127fae15bf6f7421c56451"
+      },
+      {
+        "file": "scripts/parse_dbc.py",
+        "type": "PYTHON_MODULE",
+        "hash": "667a3bfedd548f445ebd2a3df273decb773f7ba548eeb152a212da37218e2fd0"
+      },
+      {
+        "file": "scripts/setup.ps1",
+        "type": "ASSET_DOC",
+        "hash": "0c20724e9b12a43c7f4d95cc0849f8ae91b705fa4940c08258c6a54e799101dc"
+      },
+      {
+        "file": "scripts/setup.py",
+        "type": "PYTHON_MODULE",
+        "hash": "33e219fa9b4a68be910b49cd3efa8b752f7bc73895b0cac4d69837e065d6fb24"
+      },
+      {
+        "file": "scripts/setup.sh",
+        "type": "ASSET_DOC",
+        "hash": "1197aaa124748c0d1bcc49c392fb61ece0c5071e5e07ea79b579ba75e77103a2"
+      },
+      {
+        "file": "scripts/simulate_digital_twin.py",
+        "type": "PYTHON_MODULE",
+        "hash": "01cdea90d88b8fbc86ab7b1b40cafcac04b87c5e5942269df5bdcfbb6920d8ba"
+      },
+      {
+        "file": "scripts/verify_spec.py",
+        "type": "PYTHON_MODULE",
+        "hash": "f5a423ce5c1e3f7b92d6446089da339fbb3868663bc15f16a458b5dcada690a9"
+      },
+      {
+        "file": "templates/phantom_table.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "8ea580cbc7f624b6be95ed84e204a405d36da136bc7a76ec727e1aa553605a8e"
+      },
+      {
+        "file": "templates/phantom_theme.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "d34dda74d9ffb93a5b8402c61859f94782267fdca3eedba13f8beb048eff0a7d"
+      }
+    ]
+  },
+  {
+    "release_id": "REL-20261002-PDF-999",
+    "timestamp": "2026-10-02T14:21:21.052049",
+    "action": "COMMAND_HQ_OFFICIAL_STAMP_AND_SEAL",
+    "signer": "Commander Jack",
+    "authority": "👑 霸丸總指揮官 (Supreme Commander)",
+    "project": "PHANTOM GRID World-Class PDF Engineering Specification",
+    "version_tag": "PG-SPEC-2026-V1.0-RELEASE",
+    "status": "SEALED_AND_RELEASED",
+    "signed_count": 43,
+    "files": [
+      {
+        "file": "CHECKLIST_WORLD_CLASS_PDF.md",
+        "type": "ASSET_DOC",
+        "hash": "ff5934903f2828c7e93a6dc56b418b1f10355cff19ed46744f4e6f408e758f97"
+      },
+      {
+        "file": "check_standards.py",
+        "type": "PYTHON_MODULE",
+        "hash": "704f5e48a1d39be846c7da48e4e7801ab91b26cf41d35279d203b9ca24a632e6"
+      },
+      {
+        "file": "Makefile",
+        "type": "ASSET_DOC",
+        "hash": "4db12350df0dd1d7e869f2a8cc91756211dc68be212879b4195bde7c4b7eabc9"
+      },
+      {
+        "file": "README.md",
+        "type": "ASSET_DOC",
+        "hash": "e02af51cc965cb0032cc727e9e7ef7df6c413db8dadb83c2e20cf72617e334d5"
+      },
+      {
+        "file": "RELEASE_SEAL.json",
+        "type": "JSON_SCHEMA",
+        "hash": "a90f5873079663a4ce161d87e848a1bc5824441aa43382d82366cddb53c58966"
+      },
+      {
+        "file": ".github/workflows/build-docs.yml",
+        "type": "ASSET_DOC",
+        "hash": "03987d473fa9e6a4dbcd30764cf72da992677895e6b43185d171079721634886"
+      },
+      {
+        "file": ".vscode/settings.json",
+        "type": "JSON_SCHEMA",
+        "hash": "c6862c4def8bb8f60500c61ff076b2844b5ba6dc958aa54612882fe4db1112de"
+      },
+      {
+        "file": ".vscode/tasks.json",
+        "type": "JSON_SCHEMA",
+        "hash": "22b4d32754a3cb2f872309d183ea1958deeaf9ba3a3bc530a1e7ce447df4b43f"
+      },
+      {
+        "file": "assets/fonts/Inter-Regular.ttf",
+        "type": "ASSET_DOC",
+        "hash": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+      },
+      {
+        "file": "assets/fonts/Inter-Regular.woff2",
+        "type": "ASSET_DOC",
+        "hash": "e06f6b1bc553aaea4e4668023ed0ab0a147129c3107f511bc7d03d361b0ae085"
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-Bold.ttf",
+        "type": "ASSET_DOC",
+        "hash": "d22c4f3821d725eb01210d278d95dfcfcaadc34699a06658d47c8a5cc5830ada"
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-Regular.ttf",
+        "type": "ASSET_DOC",
+        "hash": "e6fd0d7e91550b3ed2b735d4312474362c4716edc4fc0577a0f61ed782d5aed1"
+      },
+      {
+        "file": "assets/fonts/README_FONTS.md",
+        "type": "ASSET_DOC",
+        "hash": "42a08caf6914ac8351ded5ee0a7f2b4d7e14b8c3da2854ecca6b6375198b72b2"
+      },
+      {
+        "file": "assets/images/fault_injection_waveform.svg",
+        "type": "ASSET_DOC",
+        "hash": "8c24fa1c3c61a118192f876aad7c2230e72228b1bc2005f0b6c29d8baee093e2"
+      },
+      {
+        "file": "assets/images/jitter_histogram.svg",
+        "type": "ASSET_DOC",
+        "hash": "d0f59c58c288790d9b57afe355579ad14783b60f518dd9dd4f378210642f784f"
+      },
+      {
+        "file": "assets/images/latency_benchmark.svg",
+        "type": "ASSET_DOC",
+        "hash": "ba63dadc059d327213986316e3633efd51537630027254c065a059edd97cc481"
+      },
+      {
+        "file": "assets/images/safety_fsm.svg",
+        "type": "ASSET_DOC",
+        "hash": "b3135250e9bef759cd9b87432ec32d83d31b326b6a26ab54ecb9cfc3c55be32a"
+      },
+      {
+        "file": "assets/images/terminal_metallography.svg",
+        "type": "ASSET_DOC",
+        "hash": "060ba69aae2bee55aed8d9d1bf3acde5b3e68c9f70ebcbf2b3524414836a73cf"
+      },
+      {
+        "file": "dist/PHANTOM_GRID_SPEC.pdf",
+        "type": "ASSET_DOC",
+        "hash": "34eb72fb44bde3bc332f14386f8f3dc96dc0789cc8bdf649a82cb4fa1683a50b"
+      },
+      {
+        "file": "docs/dbc_generated_matrix.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "e4a77377fac66b0a0140a769c976fba14a6051d7f7929d15c95e48b0047e37de"
+      },
+      {
+        "file": "docs/generated_assertions.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "cd888803650dac5fded1db7ec09659e48452d7f3b7dd3cc23414676d4f2fd685"
+      },
+      {
+        "file": "docs/generated_harness.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "cf7d0812b99f85206ce15b47fe7e00c255ff5e73a6383113af0b405eb9e432a8"
+      },
+      {
+        "file": "docs/generated_metallography.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "b6c3f07e9534e05041c7c9743d1b0085e2db972ae6fdec29f3c2b781180b41e9"
+      },
+      {
+        "file": "docs/generated_tables.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "0892c695ce67f35fc73d4bc1b4f295f2d4eac4bade3ef641bc7cfb2377ec4537"
+      },
+      {
+        "file": "docs/generated_traceability.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "fb7ee7b4086eb68e569a40ae6823457f158f345e81956283bd7486c4423e2acc"
+      },
+      {
+        "file": "docs/main.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "377a35ea1f2b6ae56fc8dffcc80c5a4cb3b7a7eb9ddf83c7806cdf3e6b4d92ad"
+      },
+      {
+        "file": "scripts/build.bat",
+        "type": "ASSET_DOC",
+        "hash": "72c6a5e2a8c14359ac225fb286da9827793bc5745943196a7dc31202b9fe6fa6"
+      },
+      {
+        "file": "scripts/build.sh",
+        "type": "ASSET_DOC",
+        "hash": "e577ffde7cc9769abf56f09f1c82ef03b7f9351e52efa835d146d41ec636142f"
+      },
+      {
+        "file": "scripts/compile_matrix.py",
+        "type": "PYTHON_MODULE",
+        "hash": "bd1278d40e2c76c7fd375cad28614b3f77f8416ed3c049d3817fd6f409e8dda9"
+      },
+      {
+        "file": "scripts/compile_typst.py",
+        "type": "PYTHON_MODULE",
+        "hash": "61b6794d0ad8839edaf5294253f4a646c87f66c95f51a717642d89ed001459b7"
+      },
+      {
+        "file": "scripts/generate_assertions.py",
+        "type": "PYTHON_MODULE",
+        "hash": "2facf68e44ab174c65d9d55f2135a43aeffa495d3f4b122ab685042ca7df8eae"
+      },
+      {
+        "file": "scripts/generate_charts.py",
+        "type": "PYTHON_MODULE",
+        "hash": "ac93328fb23f9216711fb5c9192f7b5ff93d48b88a7b9b820d19c76ecf647539"
+      },
+      {
+        "file": "scripts/generate_fsm.py",
+        "type": "PYTHON_MODULE",
+        "hash": "3f1688f3d368d325c1b605252648f37ef013f7bdc062577d0085fe88a5c78e1f"
+      },
+      {
+        "file": "scripts/generate_metallography.py",
+        "type": "PYTHON_MODULE",
+        "hash": "26b974ef18df97603d524a0c7653b64601e8b2d59079c6c7704b54f2f3f41714"
+      },
+      {
+        "file": "scripts/generate_traceability.py",
+        "type": "PYTHON_MODULE",
+        "hash": "beae23002c32b4ee1dcf4bd6a9b35ef16c9074118222bc2a460ddf55a77ae204"
+      },
+      {
+        "file": "scripts/parse_dbc.py",
+        "type": "PYTHON_MODULE",
+        "hash": "16d6a4c53165a490273fcfc677506eae771cac88165faea7cf91fb10555b7278"
+      },
+      {
+        "file": "scripts/setup.ps1",
+        "type": "ASSET_DOC",
+        "hash": "0c20724e9b12a43c7f4d95cc0849f8ae91b705fa4940c08258c6a54e799101dc"
+      },
+      {
+        "file": "scripts/setup.py",
+        "type": "PYTHON_MODULE",
+        "hash": "b7d9aaec6fb9d4c295d54ef161360bc24f738a2d3ee5f128129e9484252d7001"
+      },
+      {
+        "file": "scripts/setup.sh",
+        "type": "ASSET_DOC",
+        "hash": "1197aaa124748c0d1bcc49c392fb61ece0c5071e5e07ea79b579ba75e77103a2"
+      },
+      {
+        "file": "scripts/simulate_digital_twin.py",
+        "type": "PYTHON_MODULE",
+        "hash": "4c4be0d231f0dbb6e55b6f033fe3fdd0f3a1f491e07449721215d693066f5bd1"
+      },
+      {
+        "file": "scripts/verify_spec.py",
+        "type": "PYTHON_MODULE",
+        "hash": "4be2cdad997425aa4a77a11295439d56ee1a289161db46b5a17789e9303a931f"
+      },
+      {
+        "file": "templates/phantom_table.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "341adfe596ec66c89dfb84393805b08e559a1862c7796df8beab51adfe3fc044"
+      },
+      {
+        "file": "templates/phantom_theme.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "f6663ba9ba43ecdbc9c752837c5698bb88d0c13b0a187cd93d88bdbc5c4d72b8"
+      }
+    ]
+  },
+  {
+    "release_id": "REL-20261002-PDF-999",
+    "timestamp": "2026-10-02T14:15:53.806163",
+    "action": "COMMAND_HQ_OFFICIAL_STAMP_AND_SEAL",
+    "signer": "Commander Jack",
+    "authority": "👑 霸丸總指揮官 (Supreme Commander)",
+    "project": "PHANTOM GRID World-Class PDF Engineering Specification",
+    "version_tag": "PG-SPEC-2026-V1.0-RELEASE",
+    "status": "SEALED_AND_RELEASED",
+    "signed_count": 36,
+    "files": [
+      {
+        "file": "CHECKLIST_WORLD_CLASS_PDF.md",
+        "type": "ASSET_DOC",
+        "hash": "ff5934903f2828c7e93a6dc56b418b1f10355cff19ed46744f4e6f408e758f97"
+      },
+      {
+        "file": "check_standards.py",
+        "type": "PYTHON_MODULE",
+        "hash": "4084da5ab3bbad81957c65b69ff47bd9f6a589a70f22bb434bb2b419d1e6d69a"
+      },
+      {
+        "file": "Makefile",
+        "type": "ASSET_DOC",
+        "hash": "d67b7a92a0b83219d7831c5213929887f6ed395bf6f237fd0b814e7191c055d7"
+      },
+      {
+        "file": "README.md",
+        "type": "ASSET_DOC",
+        "hash": "e02af51cc965cb0032cc727e9e7ef7df6c413db8dadb83c2e20cf72617e334d5"
+      },
+      {
+        "file": "RELEASE_SEAL.json",
+        "type": "JSON_SCHEMA",
+        "hash": "c533488be54d8d7c418cee22784bf654f105157153113cc06786ddaab157a936"
+      },
+      {
+        "file": ".github/workflows/build-docs.yml",
+        "type": "ASSET_DOC",
+        "hash": "03987d473fa9e6a4dbcd30764cf72da992677895e6b43185d171079721634886"
+      },
+      {
+        "file": ".vscode/settings.json",
+        "type": "JSON_SCHEMA",
+        "hash": "665742755963a4db0589399498ab232a75386a576be66bd559746a6aba366a12"
+      },
+      {
+        "file": ".vscode/tasks.json",
+        "type": "JSON_SCHEMA",
+        "hash": "2608533a95cf7b29e2c6581b0450593e87bb7ed45da376ecb76d26ff4609fa0c"
+      },
+      {
+        "file": "assets/fonts/Inter-Regular.ttf",
+        "type": "ASSET_DOC",
+        "hash": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+      },
+      {
+        "file": "assets/fonts/Inter-Regular.woff2",
+        "type": "ASSET_DOC",
+        "hash": "e06f6b1bc553aaea4e4668023ed0ab0a147129c3107f511bc7d03d361b0ae085"
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-Bold.ttf",
+        "type": "ASSET_DOC",
+        "hash": "d22c4f3821d725eb01210d278d95dfcfcaadc34699a06658d47c8a5cc5830ada"
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-Regular.ttf",
+        "type": "ASSET_DOC",
+        "hash": "e6fd0d7e91550b3ed2b735d4312474362c4716edc4fc0577a0f61ed782d5aed1"
+      },
+      {
+        "file": "assets/fonts/README_FONTS.md",
+        "type": "ASSET_DOC",
+        "hash": "42a08caf6914ac8351ded5ee0a7f2b4d7e14b8c3da2854ecca6b6375198b72b2"
+      },
+      {
+        "file": "assets/images/jitter_histogram.svg",
+        "type": "ASSET_DOC",
+        "hash": "b38ed96ed0ccb63b6d237f7f9cbfb13e415ba39dd2478436f59335a76677c153"
+      },
+      {
+        "file": "assets/images/latency_benchmark.svg",
+        "type": "ASSET_DOC",
+        "hash": "3365cef04e0b0a2ddd73d627796e21e9ef3a4cb825ff186155367a623eb62356"
+      },
+      {
+        "file": "assets/images/safety_fsm.svg",
+        "type": "ASSET_DOC",
+        "hash": "aeb0b150eed4fd3b5c27523249dcbbe42f21814061904f38f64d1a9cf32190da"
+      },
+      {
+        "file": "assets/images/terminal_metallography.svg",
+        "type": "ASSET_DOC",
+        "hash": "078c7454cac85cf5b820d0b1a07de94ce9350ae6a81bf71a8d0a9c5f04d4944c"
+      },
+      {
+        "file": "dist/PHANTOM_GRID_SPEC.pdf",
+        "type": "ASSET_DOC",
+        "hash": "5fae9e67bd142952bd1695bdace1797b55e707fc9a0cf0f77c5ad1995ff7dda2"
+      },
+      {
+        "file": "docs/dbc_generated_matrix.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "e4a77377fac66b0a0140a769c976fba14a6051d7f7929d15c95e48b0047e37de"
+      },
+      {
+        "file": "docs/generated_metallography.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "b6c3f07e9534e05041c7c9743d1b0085e2db972ae6fdec29f3c2b781180b41e9"
+      },
+      {
+        "file": "docs/generated_tables.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "0892c695ce67f35fc73d4bc1b4f295f2d4eac4bade3ef641bc7cfb2377ec4537"
+      },
+      {
+        "file": "docs/main.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "1a30c950daf6b3dddb14c7a7da5e6364260d7aa3b80e0c6ee4b4f02344676c75"
+      },
+      {
+        "file": "scripts/build.bat",
+        "type": "ASSET_DOC",
+        "hash": "e0a5f5b420a94e3ebe340807392d7c4263137b8c0bc972b6f91d00cdc5bc1c65"
+      },
+      {
+        "file": "scripts/build.sh",
+        "type": "ASSET_DOC",
+        "hash": "cb33e4067b3976ec78bf4c2d4dbe24eb5e329968d1d82b6800822072def3e47e"
+      },
+      {
+        "file": "scripts/compile_matrix.py",
+        "type": "PYTHON_MODULE",
+        "hash": "4097e9a40aded9433ff75c442a569c9fafc305cc777a40fdbbfa4401f2061b1f"
+      },
+      {
+        "file": "scripts/compile_typst.py",
+        "type": "PYTHON_MODULE",
+        "hash": "399a41f26d40a7f4b142bf7c86f4451955454a9e274ee7efa8415c6d2ac7a86a"
+      },
+      {
+        "file": "scripts/generate_charts.py",
+        "type": "PYTHON_MODULE",
+        "hash": "8ba98f359acb857fdb4a0f84b07d4e46e7235b4d97abce1b7dbc9f1e6b37372b"
+      },
+      {
+        "file": "scripts/generate_fsm.py",
+        "type": "PYTHON_MODULE",
+        "hash": "6121b5cc966be099ae08c8ebf3b99fb3af981d05ca57cd5b24dae567892bc415"
+      },
+      {
+        "file": "scripts/generate_metallography.py",
+        "type": "PYTHON_MODULE",
+        "hash": "1b486d09a81f1fa18694f2adf0c536702be55ca0601bc193560866124beb9163"
+      },
+      {
+        "file": "scripts/parse_dbc.py",
+        "type": "PYTHON_MODULE",
+        "hash": "744ccf009e68303135453459105d013c85a0798a8fcc23b8faaea66ed1786fcd"
+      },
+      {
+        "file": "scripts/setup.ps1",
+        "type": "ASSET_DOC",
+        "hash": "0c20724e9b12a43c7f4d95cc0849f8ae91b705fa4940c08258c6a54e799101dc"
+      },
+      {
+        "file": "scripts/setup.py",
+        "type": "PYTHON_MODULE",
+        "hash": "c0e083ef2232443bd54a442aaaf463d0e5cbb7e7fdf9f49f97be5af037307a19"
+      },
+      {
+        "file": "scripts/setup.sh",
+        "type": "ASSET_DOC",
+        "hash": "1197aaa124748c0d1bcc49c392fb61ece0c5071e5e07ea79b579ba75e77103a2"
+      },
+      {
+        "file": "scripts/verify_spec.py",
+        "type": "PYTHON_MODULE",
+        "hash": "ed7ac814f56f93b09cb8692db228cd691767505546becbf71dabe6c4f9efd208"
+      },
+      {
+        "file": "templates/phantom_table.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "7c94d835a040936a6cdd15e012c17852733bc12025308ae221d778f97dba8556"
+      },
+      {
+        "file": "templates/phantom_theme.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "f4e69b1d9ae43198f7c48fe86952152664065ae160857c8a99c672bee3a4e3af"
+      }
+    ]
+  },
+  {
+    "release_id": "REL-20261002-PDF-999",
+    "timestamp": "2026-10-02T14:09:50.675296",
+    "action": "COMMAND_HQ_OFFICIAL_STAMP_AND_SEAL",
+    "signer": "Commander Jack",
+    "authority": "👑 霸丸總指揮官 (Supreme Commander)",
+    "project": "PHANTOM GRID World-Class PDF Engineering Specification",
+    "version_tag": "PG-SPEC-2026-V1.0-RELEASE",
+    "status": "SEALED_AND_RELEASED",
+    "signed_count": 33,
+    "files": [
+      {
+        "file": "CHECKLIST_WORLD_CLASS_PDF.md",
+        "type": "ASSET_DOC",
+        "hash": "ff5934903f2828c7e93a6dc56b418b1f10355cff19ed46744f4e6f408e758f97"
+      },
+      {
+        "file": "check_standards.py",
+        "type": "PYTHON_MODULE",
+        "hash": "139a131675e20af97b9a51033ce0b403852dd57da53f7eefc33ea88cf3696efb"
+      },
+      {
+        "file": "Makefile",
+        "type": "ASSET_DOC",
+        "hash": "dfa690c88c405a714c1d028d663fef8f41a3c4846f03b11faff3b9d27feb72ce"
+      },
+      {
+        "file": "README.md",
+        "type": "ASSET_DOC",
+        "hash": "e02af51cc965cb0032cc727e9e7ef7df6c413db8dadb83c2e20cf72617e334d5"
+      },
+      {
+        "file": "RELEASE_SEAL.json",
+        "type": "JSON_SCHEMA",
+        "hash": "18751a6aaa1e1656a15d0e27e6b1d97d8bd89b231153b3a961917771dcff1801"
+      },
+      {
+        "file": ".github/workflows/build-docs.yml",
+        "type": "ASSET_DOC",
+        "hash": "03987d473fa9e6a4dbcd30764cf72da992677895e6b43185d171079721634886"
+      },
+      {
+        "file": ".vscode/settings.json",
+        "type": "JSON_SCHEMA",
+        "hash": "feefb43e39d4a8fece8a575ab99c024f735253b0752a08bc4ede43fbc239183e"
+      },
+      {
+        "file": ".vscode/tasks.json",
+        "type": "JSON_SCHEMA",
+        "hash": "eb622951595553c11a71ea99db644966a89665c5b7fddbf5e5ad044a3d3cd0b7"
+      },
+      {
+        "file": "assets/fonts/Inter-Regular.ttf",
+        "type": "ASSET_DOC",
+        "hash": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+      },
+      {
+        "file": "assets/fonts/Inter-Regular.woff2",
+        "type": "ASSET_DOC",
+        "hash": "e06f6b1bc553aaea4e4668023ed0ab0a147129c3107f511bc7d03d361b0ae085"
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-Bold.ttf",
+        "type": "ASSET_DOC",
+        "hash": "d22c4f3821d725eb01210d278d95dfcfcaadc34699a06658d47c8a5cc5830ada"
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-Regular.ttf",
+        "type": "ASSET_DOC",
+        "hash": "e6fd0d7e91550b3ed2b735d4312474362c4716edc4fc0577a0f61ed782d5aed1"
+      },
+      {
+        "file": "assets/fonts/README_FONTS.md",
+        "type": "ASSET_DOC",
+        "hash": "42a08caf6914ac8351ded5ee0a7f2b4d7e14b8c3da2854ecca6b6375198b72b2"
+      },
+      {
+        "file": "assets/images/jitter_histogram.svg",
+        "type": "ASSET_DOC",
+        "hash": "a3f9563e220f5cd52fc0183b7245260181de9a59d727cc01d54b5f22150ee572"
+      },
+      {
+        "file": "assets/images/latency_benchmark.svg",
+        "type": "ASSET_DOC",
+        "hash": "8b1024597f38b19853528ca6e05f0845c1a5c4a798ab0b34ac30e868eb3d8f4a"
+      },
+      {
+        "file": "assets/images/safety_fsm.svg",
+        "type": "ASSET_DOC",
+        "hash": "b94798694cefc9954d5bba01f0a414e8e33ec42591be489dbda327cd6d0bd39f"
+      },
+      {
+        "file": "dist/PHANTOM_GRID_SPEC.pdf",
+        "type": "ASSET_DOC",
+        "hash": "ed1df37586c153a4c11d63eb9a8ea6816929b73fd2adf5bbe90353a00403d000"
+      },
+      {
+        "file": "docs/dbc_generated_matrix.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "e4a77377fac66b0a0140a769c976fba14a6051d7f7929d15c95e48b0047e37de"
+      },
+      {
+        "file": "docs/generated_tables.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "0892c695ce67f35fc73d4bc1b4f295f2d4eac4bade3ef641bc7cfb2377ec4537"
+      },
+      {
+        "file": "docs/main.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "c852814e5a5af51cb0095cfc17c6b703e0501e3e37c030df189cee1e513be35e"
+      },
+      {
+        "file": "scripts/build.bat",
+        "type": "ASSET_DOC",
+        "hash": "181fa327928195cfd64aeaecd1751aa2349e18024a9ff7ee4f7fb01d0a4f3d32"
+      },
+      {
+        "file": "scripts/build.sh",
+        "type": "ASSET_DOC",
+        "hash": "c1d79f69d1d80b5ce4936b7becd58a0be0cadd0f5072a83153f04e4343e17ef6"
+      },
+      {
+        "file": "scripts/compile_matrix.py",
+        "type": "PYTHON_MODULE",
+        "hash": "cdfffd8ab38ac724ac1eb1c78208a6304b9da66677a920ac7ddac1b339419b4f"
+      },
+      {
+        "file": "scripts/compile_typst.py",
+        "type": "PYTHON_MODULE",
+        "hash": "6c6a68ad498a92019bdfa91a36083016ed11eec90f1ad13b86db2c35534572d0"
+      },
+      {
+        "file": "scripts/generate_charts.py",
+        "type": "PYTHON_MODULE",
+        "hash": "095c2ddb02abfaf992b0944311f2d68e0d5cb4ca16ff834763fc61aca83d980f"
+      },
+      {
+        "file": "scripts/generate_fsm.py",
+        "type": "PYTHON_MODULE",
+        "hash": "c44c0d1fadd8de9551d2442578b11a7f3c6abcaa3ee1564d7868c052e94bacda"
+      },
+      {
+        "file": "scripts/parse_dbc.py",
+        "type": "PYTHON_MODULE",
+        "hash": "9f4d0ced397ec7daf81168d9223fd7b865facd4647b56bdd16fe4cda4eb5de4e"
+      },
+      {
+        "file": "scripts/setup.ps1",
+        "type": "ASSET_DOC",
+        "hash": "0c20724e9b12a43c7f4d95cc0849f8ae91b705fa4940c08258c6a54e799101dc"
+      },
+      {
+        "file": "scripts/setup.py",
+        "type": "PYTHON_MODULE",
+        "hash": "929deb1c81eef4b720d9079ea237253811a4f50b0c0370880b9963cf2535bfb6"
+      },
+      {
+        "file": "scripts/setup.sh",
+        "type": "ASSET_DOC",
+        "hash": "1197aaa124748c0d1bcc49c392fb61ece0c5071e5e07ea79b579ba75e77103a2"
+      },
+      {
+        "file": "scripts/verify_spec.py",
+        "type": "PYTHON_MODULE",
+        "hash": "4af4f3945e2fadcbbcc2cb9956be8cd15b716e09467f118a48bf4850036d5aeb"
+      },
+      {
+        "file": "templates/phantom_table.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "f3ef6487b68ed7b27a51abdc087792d1c3f0d012fd3e5de6a65096f64f525736"
+      },
+      {
+        "file": "templates/phantom_theme.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "2483d3cce66d2b55dec818009b01984b03fa0c808fe0740e020817de8079fb60"
+      }
+    ]
+  },
+  {
+    "release_id": "REL-20261002-PDF-999",
+    "timestamp": "2026-10-02T13:47:24.423411",
+    "action": "COMMAND_HQ_OFFICIAL_STAMP_AND_SEAL",
+    "signer": "Commander Jack",
+    "authority": "👑 霸丸總指揮官 (Supreme Commander)",
+    "project": "PHANTOM GRID World-Class PDF Engineering Specification",
+    "version_tag": "PG-SPEC-2026-V1.0-RELEASE",
+    "status": "SEALED_AND_RELEASED",
+    "signed_count": 30,
+    "files": [
+      {
+        "file": "CHECKLIST_WORLD_CLASS_PDF.md",
+        "type": "ASSET_DOC",
+        "hash": "ff5934903f2828c7e93a6dc56b418b1f10355cff19ed46744f4e6f408e758f97"
+      },
+      {
+        "file": "check_standards.py",
+        "type": "PYTHON_MODULE",
+        "hash": "f2225dab905cbd3dea8a0db9e2318d5da64828876480ce13bf68899f9bfe0461"
+      },
+      {
+        "file": "Makefile",
+        "type": "ASSET_DOC",
+        "hash": "92d19359f7d996894face097fb6c93855431deabe31c5165a6d5f5635a61e50f"
+      },
+      {
+        "file": "README.md",
+        "type": "ASSET_DOC",
+        "hash": "e02af51cc965cb0032cc727e9e7ef7df6c413db8dadb83c2e20cf72617e334d5"
+      },
+      {
+        "file": "RELEASE_SEAL.json",
+        "type": "JSON_SCHEMA",
+        "hash": "c01c70f3a0a2cf6c0f3e59e750301bfd890a21806d0a273d4c8c3e422aa30843"
+      },
+      {
+        "file": ".github/workflows/build-docs.yml",
+        "type": "ASSET_DOC",
+        "hash": "03987d473fa9e6a4dbcd30764cf72da992677895e6b43185d171079721634886"
+      },
+      {
+        "file": ".vscode/settings.json",
+        "type": "JSON_SCHEMA",
+        "hash": "b08fa2e6bd91b6ec7f69bf0798888bf068287eb4dc4a8ff3b2db1585ee00777c"
+      },
+      {
+        "file": ".vscode/tasks.json",
+        "type": "JSON_SCHEMA",
+        "hash": "e5d0fab46d5ddb15f25afd0993215dbda84ca8c609a10b3b8644808c64e57387"
+      },
+      {
+        "file": "assets/fonts/Inter-Regular.ttf",
+        "type": "ASSET_DOC",
+        "hash": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+      },
+      {
+        "file": "assets/fonts/Inter-Regular.woff2",
+        "type": "ASSET_DOC",
+        "hash": "e06f6b1bc553aaea4e4668023ed0ab0a147129c3107f511bc7d03d361b0ae085"
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-Bold.ttf",
+        "type": "ASSET_DOC",
+        "hash": "d22c4f3821d725eb01210d278d95dfcfcaadc34699a06658d47c8a5cc5830ada"
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-Regular.ttf",
+        "type": "ASSET_DOC",
+        "hash": "e6fd0d7e91550b3ed2b735d4312474362c4716edc4fc0577a0f61ed782d5aed1"
+      },
+      {
+        "file": "assets/fonts/README_FONTS.md",
+        "type": "ASSET_DOC",
+        "hash": "42a08caf6914ac8351ded5ee0a7f2b4d7e14b8c3da2854ecca6b6375198b72b2"
+      },
+      {
+        "file": "assets/images/latency_benchmark.svg",
+        "type": "ASSET_DOC",
+        "hash": "3745a7e4c0df7cb8328e3330899b35e30bc91edf007c1573335fa3f6471cc26c"
+      },
+      {
+        "file": "assets/images/safety_fsm.svg",
+        "type": "ASSET_DOC",
+        "hash": "1ecc24c1a38035a2075a4b68682747864902059903200b95c557d57b6b648bb9"
+      },
+      {
+        "file": "dist/PHANTOM_GRID_SPEC.pdf",
+        "type": "ASSET_DOC",
+        "hash": "09cffed7abd38367b5c4818478032a4b0d0b63a37e0e7b3f7ef134c93ce3fdaa"
+      },
+      {
+        "file": "docs/generated_tables.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "0892c695ce67f35fc73d4bc1b4f295f2d4eac4bade3ef641bc7cfb2377ec4537"
+      },
+      {
+        "file": "docs/main.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "887e7bb3880ce937384eba3d36f98021dcf2e207698014579a8e3f903de87eb5"
+      },
+      {
+        "file": "scripts/build.bat",
+        "type": "ASSET_DOC",
+        "hash": "8cca826056f9ad42a1cbe8a6da7b3b17f58d032197ec90a364006ad6b792fcb8"
+      },
+      {
+        "file": "scripts/build.sh",
+        "type": "ASSET_DOC",
+        "hash": "87ffd50eff2c88cff1dffc0434d294a7ec41da8df9b14112b005f72a70cd9baf"
+      },
+      {
+        "file": "scripts/compile_matrix.py",
+        "type": "PYTHON_MODULE",
+        "hash": "b81b62f8d433333c8c2e58dd89821084c51c2aae57b37bbb8814c5e3c752e9ed"
+      },
+      {
+        "file": "scripts/compile_typst.py",
+        "type": "PYTHON_MODULE",
+        "hash": "b6f59e29abdcf1783c39204a7f1b62c3c4033d045e0a61c655aa7c45e576aeb2"
+      },
+      {
+        "file": "scripts/generate_charts.py",
+        "type": "PYTHON_MODULE",
+        "hash": "02ac3e143855b57a7a9fb4bbd6e32a1b864e28db27e01fa72617a769218dc38d"
+      },
+      {
+        "file": "scripts/generate_fsm.py",
+        "type": "PYTHON_MODULE",
+        "hash": "f0f6a7a28ff8f80f0d3f69c5ec69258a45cbc08f538e4f5813000133e0e5c855"
+      },
+      {
+        "file": "scripts/setup.ps1",
+        "type": "ASSET_DOC",
+        "hash": "0c20724e9b12a43c7f4d95cc0849f8ae91b705fa4940c08258c6a54e799101dc"
+      },
+      {
+        "file": "scripts/setup.py",
+        "type": "PYTHON_MODULE",
+        "hash": "865cd12ab2d26b239d589afc744ac890fe471ba2d27f414e6cfbe790ddfc7106"
+      },
+      {
+        "file": "scripts/setup.sh",
+        "type": "ASSET_DOC",
+        "hash": "1197aaa124748c0d1bcc49c392fb61ece0c5071e5e07ea79b579ba75e77103a2"
+      },
+      {
+        "file": "scripts/verify_spec.py",
+        "type": "PYTHON_MODULE",
+        "hash": "055242541ca83c6cf9ff9416dfc9600f8cbb73fec1f8a0abe1a70914937963d8"
+      },
+      {
+        "file": "templates/phantom_table.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "cad7aa2a1c6262c2b2dc2de732686beb29a476e72217230ce5993279a5cde91c"
+      },
+      {
+        "file": "templates/phantom_theme.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "8606431341cfb757119b8390e899a37b688a6452325a5d047970535b713ef539"
+      }
+    ]
+  },
+  {
+    "release_id": "REL-20261002-PDF-999",
+    "timestamp": "2026-10-02T13:44:48.684445",
+    "action": "COMMAND_HQ_OFFICIAL_STAMP_AND_SEAL",
+    "signer": "Commander Jack",
+    "authority": "👑 霸丸總指揮官 (Supreme Commander)",
+    "project": "PHANTOM GRID World-Class PDF Engineering Specification",
+    "version_tag": "PG-SPEC-2026-V1.0-RELEASE",
+    "status": "SEALED_AND_RELEASED",
+    "signed_count": 26,
+    "files": [
+      {
+        "file": "CHECKLIST_WORLD_CLASS_PDF.md",
+        "type": "ASSET_DOC",
+        "hash": "ff5934903f2828c7e93a6dc56b418b1f10355cff19ed46744f4e6f408e758f97"
+      },
+      {
+        "file": "check_standards.py",
+        "type": "PYTHON_MODULE",
+        "hash": "075e18e68bcda4950c58daffbb953eab0a839c54769a1afbce95d4f3b92f7c1d"
+      },
+      {
+        "file": "Makefile",
+        "type": "ASSET_DOC",
+        "hash": "a86f093bbe999436dcc68e0d444c74eb4d564bf7c3b7c8c0970fb275610577b1"
+      },
+      {
+        "file": "README.md",
+        "type": "ASSET_DOC",
+        "hash": "e02af51cc965cb0032cc727e9e7ef7df6c413db8dadb83c2e20cf72617e334d5"
+      },
+      {
+        "file": "RELEASE_SEAL.json",
+        "type": "JSON_SCHEMA",
+        "hash": "4b92e0e74ef372fa6dcda78403de8926483b53862a7efd15ecbef2e076889502"
+      },
+      {
+        "file": ".github/workflows/build-docs.yml",
+        "type": "ASSET_DOC",
+        "hash": "03987d473fa9e6a4dbcd30764cf72da992677895e6b43185d171079721634886"
+      },
+      {
+        "file": ".vscode/settings.json",
+        "type": "JSON_SCHEMA",
+        "hash": "a14f251ec8e2ee647440459735ead22ef1c530cd8a54bab6d9c5576087b99e16"
+      },
+      {
+        "file": ".vscode/tasks.json",
+        "type": "JSON_SCHEMA",
+        "hash": "8d52ae7bef33da0d83d7c0b6e29f88afceb1f2a69b6dc33e2d1e1ac1bd653961"
+      },
+      {
+        "file": "assets/fonts/Inter-Regular.ttf",
+        "type": "ASSET_DOC",
+        "hash": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+      },
+      {
+        "file": "assets/fonts/Inter-Regular.woff2",
+        "type": "ASSET_DOC",
+        "hash": "e06f6b1bc553aaea4e4668023ed0ab0a147129c3107f511bc7d03d361b0ae085"
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-Bold.ttf",
+        "type": "ASSET_DOC",
+        "hash": "d22c4f3821d725eb01210d278d95dfcfcaadc34699a06658d47c8a5cc5830ada"
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-Regular.ttf",
+        "type": "ASSET_DOC",
+        "hash": "e6fd0d7e91550b3ed2b735d4312474362c4716edc4fc0577a0f61ed782d5aed1"
+      },
+      {
+        "file": "assets/fonts/README_FONTS.md",
+        "type": "ASSET_DOC",
+        "hash": "42a08caf6914ac8351ded5ee0a7f2b4d7e14b8c3da2854ecca6b6375198b72b2"
+      },
+      {
+        "file": "assets/images/latency_benchmark.svg",
+        "type": "ASSET_DOC",
+        "hash": "ac207f51f1545d9146f84d5412b3dc00e3b121886f5ad41b5a6404d5e5437070"
+      },
+      {
+        "file": "dist/PHANTOM_GRID_SPEC.pdf",
+        "type": "ASSET_DOC",
+        "hash": "896eb73dfecb2644d7a3dd9d8918efb08bb717d575f6bf24b190e396d2caeac8"
+      },
+      {
+        "file": "docs/main.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "b8d0b1122c729a1835c8e241b3ded1f84de31f35e1038de0f4dbc95d91c54e52"
+      },
+      {
+        "file": "scripts/build.bat",
+        "type": "ASSET_DOC",
+        "hash": "20e5205da396ea67db716624081f75e6d220323467275d27566d07c9fed0ce84"
+      },
+      {
+        "file": "scripts/build.sh",
+        "type": "ASSET_DOC",
+        "hash": "ee2ee4b3e79825243e2365999feed321b9336092bbac6b106e97784ffdb3cea3"
+      },
+      {
+        "file": "scripts/compile_typst.py",
+        "type": "PYTHON_MODULE",
+        "hash": "56c514798ce5c703b38bb346c46a91f71c6a7099fe69a338764d8e2acca23dfd"
+      },
+      {
+        "file": "scripts/generate_charts.py",
+        "type": "PYTHON_MODULE",
+        "hash": "8587fcc6bf7066180593c7dd4f81f41a4252959dfe9d3dc7b23c0dc89cef5ee2"
+      },
+      {
+        "file": "scripts/setup.ps1",
+        "type": "ASSET_DOC",
+        "hash": "0c20724e9b12a43c7f4d95cc0849f8ae91b705fa4940c08258c6a54e799101dc"
+      },
+      {
+        "file": "scripts/setup.py",
+        "type": "PYTHON_MODULE",
+        "hash": "aac1d4791ad14d42e674c3ecac94114e12c3225baf8bd24a0a66550e3d6fee38"
+      },
+      {
+        "file": "scripts/setup.sh",
+        "type": "ASSET_DOC",
+        "hash": "1197aaa124748c0d1bcc49c392fb61ece0c5071e5e07ea79b579ba75e77103a2"
+      },
+      {
+        "file": "scripts/verify_spec.py",
+        "type": "PYTHON_MODULE",
+        "hash": "9432677cdb532749c60bea7a83d28a7f8822b97997b8b501f5d7fbd9f6cd928b"
+      },
+      {
+        "file": "templates/phantom_table.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "cc1414d544d045996990a8bdff8001f696ef0144b3d39d59410fa4b44c7adb6c"
+      },
+      {
+        "file": "templates/phantom_theme.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "10e918913fec17326ad26aa109f208224dfd98cdb8799255c983de5b490d9783"
+      }
+    ]
+  },
+  {
+    "release_id": "REL-20261002-PDF-999",
+    "timestamp": "2026-10-02T13:42:28.173286",
+    "action": "COMMAND_HQ_OFFICIAL_STAMP_AND_SEAL",
+    "signer": "Commander Jack",
+    "authority": "👑 霸丸總指揮官 (Supreme Commander)",
+    "project": "PHANTOM GRID World-Class PDF Engineering Specification",
+    "version_tag": "PG-SPEC-2026-V1.0-RELEASE",
+    "status": "SEALED_AND_RELEASED",
+    "signed_count": 25,
+    "files": [
+      {
+        "file": "CHECKLIST_WORLD_CLASS_PDF.md",
+        "type": "ASSET_DOC",
+        "hash": "ff5934903f2828c7e93a6dc56b418b1f10355cff19ed46744f4e6f408e758f97"
+      },
+      {
+        "file": "check_standards.py",
+        "type": "PYTHON_MODULE",
+        "hash": "e1747606a15dbfa1526ea67c404244152dc51b9d5b06e527b18c11071ed2dd66"
+      },
+      {
+        "file": "Makefile",
+        "type": "ASSET_DOC",
+        "hash": "b8f5e87179985358c1041ce45002169af1a224510de52dacafbe46609a9b003e"
+      },
+      {
+        "file": "README.md",
+        "type": "ASSET_DOC",
+        "hash": "e02af51cc965cb0032cc727e9e7ef7df6c413db8dadb83c2e20cf72617e334d5"
+      },
+      {
+        "file": "RELEASE_SEAL.json",
+        "type": "JSON_SCHEMA",
+        "hash": "57b90fbee20560d344dccbadc2ca87a7e4520777f26d37d9521520b88154e4d9"
+      },
+      {
+        "file": ".github/workflows/build-docs.yml",
+        "type": "ASSET_DOC",
+        "hash": "03987d473fa9e6a4dbcd30764cf72da992677895e6b43185d171079721634886"
+      },
+      {
+        "file": ".vscode/settings.json",
+        "type": "JSON_SCHEMA",
+        "hash": "7ed7fe4730990e9f3dd462df696b732651b8120a2fe2150b613b37f313a61bf9"
+      },
+      {
+        "file": ".vscode/tasks.json",
+        "type": "JSON_SCHEMA",
+        "hash": "3e449fcc950bbe465713f475d77fdb91d868bbec1575ebe74f917ec647c642d8"
+      },
+      {
+        "file": "assets/fonts/Inter-Regular.ttf",
+        "type": "ASSET_DOC",
+        "hash": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+      },
+      {
+        "file": "assets/fonts/Inter-Regular.woff2",
+        "type": "ASSET_DOC",
+        "hash": "e06f6b1bc553aaea4e4668023ed0ab0a147129c3107f511bc7d03d361b0ae085"
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-Bold.ttf",
+        "type": "ASSET_DOC",
+        "hash": "d22c4f3821d725eb01210d278d95dfcfcaadc34699a06658d47c8a5cc5830ada"
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-Regular.ttf",
+        "type": "ASSET_DOC",
+        "hash": "e6fd0d7e91550b3ed2b735d4312474362c4716edc4fc0577a0f61ed782d5aed1"
+      },
+      {
+        "file": "assets/fonts/README_FONTS.md",
+        "type": "ASSET_DOC",
+        "hash": "42a08caf6914ac8351ded5ee0a7f2b4d7e14b8c3da2854ecca6b6375198b72b2"
+      },
+      {
+        "file": "assets/images/latency_benchmark.svg",
+        "type": "ASSET_DOC",
+        "hash": "e658a73476f5aa919873b74cb3f8d4dee4c8821d7182ec7f539766d216045b95"
+      },
+      {
+        "file": "dist/PHANTOM_GRID_SPEC.pdf",
+        "type": "ASSET_DOC",
+        "hash": "5f6f9c0450288342ae2a67faefebd35c99f060e3a2170837f12377fb3f43c4a2"
+      },
+      {
+        "file": "docs/main.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "fb71b92dfafeb011c99fde6dfdad1eb95780e059221b8c9e1df1614bf4cc3d5d"
+      },
+      {
+        "file": "scripts/build.bat",
+        "type": "ASSET_DOC",
+        "hash": "6f356a335aff95cd42ef162151ae23686dc69a718bcfc7f8c871dd780ba2f1f0"
+      },
+      {
+        "file": "scripts/build.sh",
+        "type": "ASSET_DOC",
+        "hash": "04a70121dcb6ea93741676ff83afdcb1ac949dfcce7e3d84d01ded9a2fe5b0ee"
+      },
+      {
+        "file": "scripts/compile_typst.py",
+        "type": "PYTHON_MODULE",
+        "hash": "9d4bffe1f3de2ffc81bb06c89c7c3378e147673cdb879340cffde8df02d1282f"
+      },
+      {
+        "file": "scripts/generate_charts.py",
+        "type": "PYTHON_MODULE",
+        "hash": "a05fb778630558996f74dd91ffba086abe3e16d0119f1ac7b880746a0045cddf"
+      },
+      {
+        "file": "scripts/setup.ps1",
+        "type": "ASSET_DOC",
+        "hash": "0c20724e9b12a43c7f4d95cc0849f8ae91b705fa4940c08258c6a54e799101dc"
+      },
+      {
+        "file": "scripts/setup.py",
+        "type": "PYTHON_MODULE",
+        "hash": "370caa1f946c1c472ac2c31577a6941e4f0d82f4eeb8132ebab63b4c827f17e2"
+      },
+      {
+        "file": "scripts/setup.sh",
+        "type": "ASSET_DOC",
+        "hash": "1197aaa124748c0d1bcc49c392fb61ece0c5071e5e07ea79b579ba75e77103a2"
+      },
+      {
+        "file": "templates/phantom_table.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "6dfd36b918eb8ccf2a7da4a0d09e9607c72a71a4e2db35ccee668a3ab8be7741"
+      },
+      {
+        "file": "templates/phantom_theme.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "d6a5a0c6347d060e583170cb9fd958bac969b2b72a6e0b97d9d250cf1c219bf4"
+      }
+    ]
+  },
+  {
+    "release_id": "REL-20261002-PDF-999",
+    "timestamp": "2026-10-02T13:24:54.266818",
+    "action": "COMMAND_HQ_OFFICIAL_STAMP_AND_SEAL",
+    "signer": "Commander Jack",
+    "authority": "👑 霸丸總指揮官 (Supreme Commander)",
+    "project": "PHANTOM GRID World-Class PDF Engineering Specification",
+    "version_tag": "PG-SPEC-2026-V1.0-RELEASE",
+    "status": "SEALED_AND_RELEASED",
+    "signed_count": 24,
+    "files": [
+      {
+        "file": "CHECKLIST_WORLD_CLASS_PDF.md",
+        "type": "ASSET_DOC",
+        "hash": "ff5934903f2828c7e93a6dc56b418b1f10355cff19ed46744f4e6f408e758f97"
+      },
+      {
+        "file": "check_standards.py",
+        "type": "PYTHON_MODULE",
+        "hash": "0dc94a6ae7d1d7c3a0a25c7fb01ed7dbaf6ca4489b2ca26847f6d2059aa28381"
+      },
+      {
+        "file": "Makefile",
+        "type": "ASSET_DOC",
+        "hash": "b8f5e87179985358c1041ce45002169af1a224510de52dacafbe46609a9b003e"
+      },
+      {
+        "file": "README.md",
+        "type": "ASSET_DOC",
+        "hash": "e02af51cc965cb0032cc727e9e7ef7df6c413db8dadb83c2e20cf72617e334d5"
+      },
+      {
+        "file": "RELEASE_SEAL.json",
+        "type": "JSON_SCHEMA",
+        "hash": "9b97a3327f8f19117a0f8a2ca63df02c7f5a7fe67a5ea97ae84b7dcdc462fa87"
+      },
+      {
+        "file": ".github/workflows/build-docs.yml",
+        "type": "ASSET_DOC",
+        "hash": "03987d473fa9e6a4dbcd30764cf72da992677895e6b43185d171079721634886"
+      },
+      {
+        "file": ".vscode/settings.json",
+        "type": "JSON_SCHEMA",
+        "hash": "0f424a2fd278431a0452730c68e8d673b93c116fea266fc5b3617b9a00897845"
+      },
+      {
+        "file": ".vscode/tasks.json",
+        "type": "JSON_SCHEMA",
+        "hash": "261d68244a23ac296f23c12860ab2992e64bcd0bdd72b8d67315bfa088306330"
+      },
+      {
+        "file": "assets/fonts/Inter-Regular.ttf",
+        "type": "ASSET_DOC",
+        "hash": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+      },
+      {
+        "file": "assets/fonts/Inter-Regular.woff2",
+        "type": "ASSET_DOC",
+        "hash": "e06f6b1bc553aaea4e4668023ed0ab0a147129c3107f511bc7d03d361b0ae085"
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-Bold.ttf",
+        "type": "ASSET_DOC",
+        "hash": "d22c4f3821d725eb01210d278d95dfcfcaadc34699a06658d47c8a5cc5830ada"
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-Regular.ttf",
+        "type": "ASSET_DOC",
+        "hash": "e6fd0d7e91550b3ed2b735d4312474362c4716edc4fc0577a0f61ed782d5aed1"
+      },
+      {
+        "file": "assets/fonts/README_FONTS.md",
+        "type": "ASSET_DOC",
+        "hash": "42a08caf6914ac8351ded5ee0a7f2b4d7e14b8c3da2854ecca6b6375198b72b2"
+      },
+      {
+        "file": "assets/images/latency_benchmark.svg",
+        "type": "ASSET_DOC",
+        "hash": "e658a73476f5aa919873b74cb3f8d4dee4c8821d7182ec7f539766d216045b95"
+      },
+      {
+        "file": "dist/PHANTOM_GRID_SPEC.pdf",
+        "type": "ASSET_DOC",
+        "hash": "85abbfe3154f973b83ea5c592e2be9d86e67dd4e8809c9bb999e726a2b1139bf"
+      },
+      {
+        "file": "docs/main.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "aabf6b230d60eb9e5644dee89fc7873a4d873273357074e77513aea6bf669d60"
+      },
+      {
+        "file": "scripts/build.bat",
+        "type": "ASSET_DOC",
+        "hash": "6f356a335aff95cd42ef162151ae23686dc69a718bcfc7f8c871dd780ba2f1f0"
+      },
+      {
+        "file": "scripts/build.sh",
+        "type": "ASSET_DOC",
+        "hash": "04a70121dcb6ea93741676ff83afdcb1ac949dfcce7e3d84d01ded9a2fe5b0ee"
+      },
+      {
+        "file": "scripts/compile_typst.py",
+        "type": "PYTHON_MODULE",
+        "hash": "c4bbcfa916945f15db3d290f864aac663f52a747b65932f11be56cc6834472ed"
+      },
+      {
+        "file": "scripts/generate_charts.py",
+        "type": "PYTHON_MODULE",
+        "hash": "99385fd58c1ceed35b3b3ae5707a22d2eaa0f29bf0fe4f2931c1d2ad60e14976"
+      },
+      {
+        "file": "scripts/setup.ps1",
+        "type": "ASSET_DOC",
+        "hash": "0c20724e9b12a43c7f4d95cc0849f8ae91b705fa4940c08258c6a54e799101dc"
+      },
+      {
+        "file": "scripts/setup.py",
+        "type": "PYTHON_MODULE",
+        "hash": "3ca73c878b91f4c29c0a38d86af45bc505ee39edc88e708244540a62595fd4b6"
+      },
+      {
+        "file": "scripts/setup.sh",
+        "type": "ASSET_DOC",
+        "hash": "1197aaa124748c0d1bcc49c392fb61ece0c5071e5e07ea79b579ba75e77103a2"
+      },
+      {
+        "file": "templates/phantom_theme.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "8b787c0666ebd6e2c299a2c8c41a206fa44d0421b94a39ba039670accb23d887"
+      }
+    ]
+  },
+  {
+    "release_id": "REL-20261002-PDF-999",
+    "timestamp": "2026-10-02T12:54:13.618875",
+    "action": "COMMAND_HQ_OFFICIAL_STAMP_AND_SEAL",
+    "signer": "Commander Jack",
+    "authority": "👑 霸丸總指揮官 (Supreme Commander)",
+    "project": "PHANTOM GRID World-Class PDF Engineering Specification",
+    "version_tag": "PG-SPEC-2026-V1.0-RELEASE",
+    "status": "SEALED_AND_RELEASED",
+    "signed_count": 14,
+    "files": [
+      {
+        "file": "CHECKLIST_WORLD_CLASS_PDF.md",
+        "type": "ASSET_DOC",
+        "hash": "ff5934903f2828c7e93a6dc56b418b1f10355cff19ed46744f4e6f408e758f97"
+      },
+      {
+        "file": "check_standards.py",
+        "type": "PYTHON_MODULE",
+        "hash": "3675da5c7b6035ceeebb3107eeac6e8843fb7b41ebdc2efa1a54a0f6800f3753"
+      },
+      {
+        "file": "Makefile",
+        "type": "ASSET_DOC",
+        "hash": "bf800b0d3f7611fdfd201fcec8530423e42fa0e5dd0fc03aad7b56e96f0f3c87"
+      },
+      {
+        "file": "README.md",
+        "type": "ASSET_DOC",
+        "hash": "e02af51cc965cb0032cc727e9e7ef7df6c413db8dadb83c2e20cf72617e334d5"
+      },
+      {
+        "file": ".github/workflows/build-docs.yml",
+        "type": "ASSET_DOC",
+        "hash": "03987d473fa9e6a4dbcd30764cf72da992677895e6b43185d171079721634886"
+      },
+      {
+        "file": ".vscode/settings.json",
+        "type": "JSON_SCHEMA",
+        "hash": "ef673c528e112fa89c042ec96780822e5c027f697718377d0c19eddb3bd36bab"
+      },
+      {
+        "file": ".vscode/tasks.json",
+        "type": "JSON_SCHEMA",
+        "hash": "f098709b70af3cfb5c68c677192b2bfa726bcfdecaef1d088a6ace29eade5212"
+      },
+      {
+        "file": "assets/fonts/README_FONTS.md",
+        "type": "ASSET_DOC",
+        "hash": "42a08caf6914ac8351ded5ee0a7f2b4d7e14b8c3da2854ecca6b6375198b72b2"
+      },
+      {
+        "file": "assets/images/latency_benchmark.svg",
+        "type": "ASSET_DOC",
+        "hash": "2a2df3f0c77a17646fca0ef56bf61ee558ea931c368a813abd43275e501795ca"
+      },
+      {
+        "file": "docs/main.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "57014de78ebb2361ba0346f4607dad4f63cc15d00104c5d1bffc3b3cf36f5f46"
+      },
+      {
+        "file": "scripts/build.bat",
+        "type": "ASSET_DOC",
+        "hash": "ec285c5359ddbf9749a7ffae380c2acb16f6cc2f9ea6bb7efd22790d946a706f"
+      },
+      {
+        "file": "scripts/build.sh",
+        "type": "ASSET_DOC",
+        "hash": "aeceb8c1ec018767de33d44163aa4afb13098af7a887c31bbfd61b0a8cfbac55"
+      },
+      {
+        "file": "scripts/generate_charts.py",
+        "type": "PYTHON_MODULE",
+        "hash": "5bc71a5a33716ed4341a04476e096e911d444f13065f58bda70b02a961fa0a8c"
+      },
+      {
+        "file": "templates/phantom_theme.typ",
+        "type": "TYPST_TEMPLATE",
+        "hash": "cb001f6e46d1a14c9d41dfdc65ccbb0c41a54630474e1e574527f44cfaa84ec0"
+      }
+    ]
+  },
+  {
+    "release_id": "RELEASE-v1.2.0-RELEASE-1790844295",
+    "timestamp": "2026-10-01T16:44:55.312457",
+    "action": "COMMAND_HQ_SOVEREIGN_SIGN_AND_STAMP",
+    "signer": "Commander Jack",
+    "authority": "👑 霸丸總指揮官 (Supreme Commander)",
+    "version_tag": "v1.2.0-RELEASE",
+    "status": "SEALED_AND_RELEASED",
+    "signed_count": 9,
+    "files": [
+      {
+        "file_name": "auto_drop_1790823341.json",
+        "type": "JSON_SCHEMA",
+        "seal_hash": "7ae1cc5bf6cfde23",
+        "signed_by": "Commander Jack",
+        "timestamp": "2026-10-01 16:44:55",
+        "version_tag": "v1.2.0-RELEASE",
+        "status": "SEALED_AND_RELEASED"
+      },
+      {
+        "file_name": "auto_drop_1790823725.json",
+        "type": "JSON_SCHEMA",
+        "seal_hash": "c8f3462da20ba98a",
+        "signed_by": "Commander Jack",
+        "timestamp": "2026-10-01 16:44:55",
+        "version_tag": "v1.2.0-RELEASE",
+        "status": "SEALED_AND_RELEASED"
+      },
+      {
+        "file_name": "auto_test_mockup_card.json",
+        "type": "JSON_SCHEMA",
+        "seal_hash": "e4eac139cfd3b7e5",
+        "signed_by": "Commander Jack",
+        "timestamp": "2026-10-01 16:44:55",
+        "version_tag": "v1.2.0-RELEASE",
+        "status": "SEALED_AND_RELEASED"
+      },
+      {
+        "file_name": "bob_sample_draft.json",
+        "type": "JSON_SCHEMA",
+        "seal_hash": "146183d944fbc106",
+        "signed_by": "Commander Jack",
+        "timestamp": "2026-10-01 16:44:55",
+        "version_tag": "v1.2.0-RELEASE",
+        "status": "SEALED_AND_RELEASED"
+      },
+      {
+        "file_name": "fault_injector.py",
+        "type": "PYTHON_MODULE",
+        "seal_hash": "3e58ab768f7025a0",
+        "signed_by": "Commander Jack",
+        "timestamp": "2026-10-01 16:44:55",
+        "version_tag": "v1.2.0-RELEASE",
+        "status": "SEALED_AND_RELEASED"
+      },
+      {
+        "file_name": "kinematics_gate.py",
+        "type": "PYTHON_MODULE",
+        "seal_hash": "c6e0c383f620b039",
+        "signed_by": "Commander Jack",
+        "timestamp": "2026-10-01 16:44:55",
+        "version_tag": "v1.2.0-RELEASE",
+        "status": "SEALED_AND_RELEASED"
+      },
+      {
+        "file_name": "lww_register_set.py",
+        "type": "PYTHON_MODULE",
+        "seal_hash": "2d0e49b08db329a6",
+        "signed_by": "Commander Jack",
+        "timestamp": "2026-10-01 16:44:55",
+        "version_tag": "v1.2.0-RELEASE",
+        "status": "SEALED_AND_RELEASED"
+      },
+      {
+        "file_name": "telemetry_digest.py",
+        "type": "PYTHON_MODULE",
+        "seal_hash": "fd648045abe1cc64",
+        "signed_by": "Commander Jack",
+        "timestamp": "2026-10-01 16:44:55",
+        "version_tag": "v1.2.0-RELEASE",
+        "status": "SEALED_AND_RELEASED"
+      },
+      {
+        "file_name": "test_primitives.py",
+        "type": "PYTHON_MODULE",
+        "seal_hash": "18a0ace11b5da544",
+        "signed_by": "Commander Jack",
+        "timestamp": "2026-10-01 16:44:55",
+        "version_tag": "v1.2.0-RELEASE",
+        "status": "SEALED_AND_RELEASED"
+      }
+    ]
+  },
+  {
+    "release_id": "RELEASE-v1.2.0-RELEASE-1790843901",
+    "timestamp": "2026-10-01T16:38:21.529300",
+    "action": "COMMAND_HQ_SOVEREIGN_SIGN_AND_STAMP",
+    "signer": "Commander Jack",
+    "authority": "👑 霸丸總指揮官 (Supreme Commander)",
+    "version_tag": "v1.2.0-RELEASE",
+    "status": "SEALED_AND_RELEASED",
+    "signed_count": 5,
+    "files": [
+      {
+        "file_name": "fault_injector.py",
+        "rel_path": "fault_injector.py",
+        "seal_hash": "3e58ab768f7025a0",
+        "signed_by": "Commander Jack",
+        "timestamp": "2026-10-01 16:38:21",
+        "version_tag": "v1.2.0-RELEASE",
+        "status": "SEALED_AND_RELEASED"
+      },
+      {
+        "file_name": "kinematics_gate.py",
+        "rel_path": "kinematics_gate.py",
+        "seal_hash": "c6e0c383f620b039",
+        "signed_by": "Commander Jack",
+        "timestamp": "2026-10-01 16:38:21",
+        "version_tag": "v1.2.0-RELEASE",
+        "status": "SEALED_AND_RELEASED"
+      },
+      {
+        "file_name": "lww_register_set.py",
+        "rel_path": "lww_register_set.py",
+        "seal_hash": "2d0e49b08db329a6",
+        "signed_by": "Commander Jack",
+        "timestamp": "2026-10-01 16:38:21",
+        "version_tag": "v1.2.0-RELEASE",
+        "status": "SEALED_AND_RELEASED"
+      },
+      {
+        "file_name": "telemetry_digest.py",
+        "rel_path": "telemetry_digest.py",
+        "seal_hash": "fd648045abe1cc64",
+        "signed_by": "Commander Jack",
+        "timestamp": "2026-10-01 16:38:21",
+        "version_tag": "v1.2.0-RELEASE",
+        "status": "SEALED_AND_RELEASED"
+      },
+      {
+        "file_name": "test_primitives.py",
+        "rel_path": "test_primitives.py",
+        "seal_hash": "18a0ace11b5da544",
+        "signed_by": "Commander Jack",
+        "timestamp": "2026-10-01 16:38:21",
+        "version_tag": "v1.2.0-RELEASE",
+        "status": "SEALED_AND_RELEASED"
+      }
+    ]
+  },
+  {
+    "release_id": "RELEASE-v1.2.0-RELEASE-1790843807",
+    "timestamp": "2026-10-01T16:36:47.266503",
+    "action": "COMMAND_HQ_SOVEREIGN_SIGN_AND_STAMP",
+    "signer": "Commander Jack",
+    "authority": "👑 霸丸總指揮官 (Supreme Commander)",
+    "version_tag": "v1.2.0-RELEASE",
+    "status": "SEALED_AND_RELEASED",
+    "signed_count": 5,
+    "files": [
+      {
+        "file_name": "fault_injector.py",
+        "rel_path": "fault_injector.py",
+        "seal_hash": "3e58ab768f7025a0",
+        "signed_by": "Commander Jack",
+        "timestamp": "2026-10-01 16:36:47",
+        "version_tag": "v1.2.0-RELEASE",
+        "status": "SEALED_AND_RELEASED"
+      },
+      {
+        "file_name": "kinematics_gate.py",
+        "rel_path": "kinematics_gate.py",
+        "seal_hash": "c6e0c383f620b039",
+        "signed_by": "Commander Jack",
+        "timestamp": "2026-10-01 16:36:47",
+        "version_tag": "v1.2.0-RELEASE",
+        "status": "SEALED_AND_RELEASED"
+      },
+      {
+        "file_name": "lww_register_set.py",
+        "rel_path": "lww_register_set.py",
+        "seal_hash": "2d0e49b08db329a6",
+        "signed_by": "Commander Jack",
+        "timestamp": "2026-10-01 16:36:47",
+        "version_tag": "v1.2.0-RELEASE",
+        "status": "SEALED_AND_RELEASED"
+      },
+      {
+        "file_name": "telemetry_digest.py",
+        "rel_path": "telemetry_digest.py",
+        "seal_hash": "fd648045abe1cc64",
+        "signed_by": "Commander Jack",
+        "timestamp": "2026-10-01 16:36:47",
+        "version_tag": "v1.2.0-RELEASE",
+        "status": "SEALED_AND_RELEASED"
+      },
+      {
+        "file_name": "test_primitives.py",
+        "rel_path": "test_primitives.py",
+        "seal_hash": "18a0ace11b5da544",
+        "signed_by": "Commander Jack",
+        "timestamp": "2026-10-01 16:36:47",
+        "version_tag": "v1.2.0-RELEASE",
+        "status": "SEALED_AND_RELEASED"
+      }
+    ]
+  },
+  {
+    "release_id": "REL-20261002-SOVEREIGN-348",
+    "status": "OFFICIALLY_SEALED",
+    "blueprint_id": "BP-20261002130227",
+    "asset_bundle_id": "ASSET-20261002130227",
+    "graduation_certificate": "CERT-GRADUATION-20261002-130228",
+    "pipeline": "Office2(Draft) -> CommandHQ(Assets) -> Office3(Execution & Seal)",
+    "commander": "Jack Hu (Supreme Commander)",
+    "sovereign_seal": "aaba20d685517cb125b3247a45b2f72f8f1459a6f2b41c30bf18fe9748f8fe1d",
+    "timestamp": "2026-10-02T13:02:28.065235"
+  },
+  {
+    "event": "BOB_RESTORED_TO_DUTY",
+    "status": "BOB_PIPELINE_ACTIVE",
+    "commander": "Jack Hu (Supreme Commander)",
+    "pipeline": "Office2(Draft) -> CommandHQ(00_INBOX) -> Bob(01_WORKSPACE -> 02_OUTBOX) -> Customs -> Office3(Verify) -> Commander(Seal)",
+    "timestamp": "2026-10-02T13:09:34.075663",
+    "sovereign_note": "特戰工兵 Bob 已修復完畢，全軍常態恢復調用外部免費算力！"
+  },
+  {
+    "release_id": "REL-20261002-SOVEREIGN-922",
+    "status": "OFFICIALLY_SEALED",
+    "blueprint_id": "BP-20261002131201",
+    "asset_bundle_id": "ASSET-20261002131201",
+    "graduation_certificate": "CERT-GRADUATION-20261002-131202",
+    "pipeline": "Office2(Draft) -> CommandHQ(Assets) -> Office3(Execution & Seal)",
+    "commander": "Jack Hu (Supreme Commander)",
+    "sovereign_seal": "2d479825e5798e3516a10bc3bbdc4bfba4824259653334a150916d75aba49d42",
+    "timestamp": "2026-10-02T13:12:02.322918"
+  },
+  {
+    "event": "BOB_RESTORED_TO_DUTY",
+    "status": "BOB_PIPELINE_ACTIVE",
+    "commander": "Jack Hu (Supreme Commander)",
+    "pipeline": "Office2(Draft) -> CommandHQ(00_INBOX) -> Bob(01_WORKSPACE -> 02_OUTBOX) -> Customs -> Office3(Verify) -> Commander(Seal)",
+    "timestamp": "2026-10-02T15:01:15.991501",
+    "sovereign_note": "特戰工兵 Bob 已修復完畢，全軍常態恢復調用外部免費算力！"
+  }
+]

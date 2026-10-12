@@ -1,0 +1,20 @@
+name: WASM Edge AI Benchmark CI
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 12 * * *'
+
+jobs:
+  wasm-ai-bench:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Benchmark WASM Edge Inference
+        run: |
+          python src/wasm_ai_engine.py

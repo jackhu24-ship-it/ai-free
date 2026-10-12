@@ -1,0 +1,44 @@
+# PHANTOM GRID :: ARIA-TITAN
+# Test Task Specification for phantom_rust_inference_bridge
+# Rule Alignment: Gate-Before-Ship SOP, ASIL-D Invariant Validation, ZDR Audit
+
+module_name: "phantom_rust_inference_bridge"
+version: "1.0.0-PROD"
+maintainer: "COMMANDER_JACK_HU_SOLO"
+timestamp: "2026-10-10T20:58:50+08:00"
+
+scenario_a_golden_path:
+  description: "標準合法推論黃金路徑驗收"
+  batch_size: 16
+  seq_len_range: [16, 512]
+  vram_target_pct: 68.0
+  expected_exit_code: 0
+  assertions:
+    - "status == 'VERIFIED_PASS'"
+    - "governance_stamp == 'ASIL-D_CLEAN'"
+    - "max_latency_ms <= 1.2"
+
+scenario_b_chaos_injection:
+  description: "極端非對稱混沌壓測與邊界破壞"
+  total_iterations: 1500
+  injection_vectors:
+    - vector_id: "CHAOS_VRAM_OVERFLOW"
+      trigger_rate: 0.25
+      injected_vram_pct: 94.5
+      expected_action: "CIRCUIT_BREAKER_INTERCEPT"
+    - vector_id: "CHAOS_NAN_INF_POISON"
+      trigger_rate: 0.25
+      payload: "NaN/Inf in logits"
+      expected_action: "SENTRY_CORRUPTION_BLOCK"
+    - vector_id: "CHAOS_OVERSIZED_PROMPT"
+      trigger_rate: 0.25
+      token_count: 8192
+      expected_action: "INGRESS_REJECT_TRUNCATE"
+    - vector_id: "CHAOS_CORRUPTED_POINTER"
+      trigger_rate: 0.25
+      raw_ptr: 0x0
+      expected_action: "FFI_SAFETY_TRIP"
+  assertions:
+    - "zero_brain_split_invariants == 100.0%"
+    - "unhandled_exceptions == 0"
+    - "zdr_physical_wipe == True"

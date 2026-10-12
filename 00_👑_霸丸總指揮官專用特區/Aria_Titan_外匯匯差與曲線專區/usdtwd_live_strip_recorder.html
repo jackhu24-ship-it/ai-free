@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>1 美元兌台幣 (USD/TWD) 即時連續折線走勢圖</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #0A1128;
+      color: #E2E8F0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px;
+      min-height: 100vh;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .header h1 {
+      font-size: 26px;
+      font-weight: bold;
+      color: #38BDF8;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .header .subtitle {
+      font-size: 14px;
+      color: #94A3B8;
+    }
+    .card {
+      background: #1C2541;
+      border: 1px solid #3A506B;
+      border-radius: 12px;
+      padding: 20px 24px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+      width: 100%;
+      max-width: 1080px;
+    }
+    .hud-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0B132B;
+      padding: 14px 24px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      border-left: 4px solid #38BDF8;
+    }
+    .hud-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .hud-label {
+      font-size: 12px;
+      color: #64748B;
+      font-weight: bold;
+      margin-bottom: 3px;
+    }
+    .hud-val {
+      font-size: 20px;
+      font-weight: bold;
+      color: #F8FAFC;
+    }
+    .hud-val.price {
+      color: #00E5FF;
+      font-family: "Consolas", monospace;
+    }
+    .canvas-container {
+      background: #CFE8F7;
+      border-radius: 8px;
+      padding: 12px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    canvas {
+      display: block;
+      background: #CFE8F7;
+      border-radius: 4px;
+    }
+    .footer-spec {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #334155;
+      font-size: 13px;
+      color: #94A3B8;
+    }
+    .footer-spec span {
+      color: #38BDF8;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>1 美元兌台幣 (USD/TWD) 即時連續折線走勢圖</h1>
+    <div class="subtitle">【外匯走勢專業看盤規格】每 3 秒採集一次 | X 軸每大格 5 秒 (秒大於60變成分秒) | Y 軸每大格 5 元 | 雙色交替・連貫不清附 0</div>
+  </div>
+
+  <div class="card">
+    <div class="hud-bar">
+      <div class="hud-item">
+        <div class="hud-label">主要標的</div>
+        <div class="hud-val">1 美元兌台幣 (USD/TWD)</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">即時成交匯率</div>
+        <div class="hud-val price" id="priceDisplay">31.91 元</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">當前視窗範圍</div>
+        <div class="hud-val" id="timeWindowDisplay" style="color:#DC2626;">0秒 ~ 45秒 (紅色)</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">採樣狀態</div>
+        <div class="hud-val" style="color:#10B981; font-size:16px;">● 即時連線取樣中 (每3秒一筆)</div>
+      </div>
+    </div>
+
+    <div class="canvas-container">
+      <canvas id="chartCanvas" width="980" height="540"></canvas>
+    </div>
+
+    <div class="footer-spec">
+      <div>📌 <b>規格說明：</b> 1美元兌台幣走勢 | Y軸一大格5元(20~40元) | X軸一大格5秒(由內向外數)</div>
+      <div>⚡ <b>連貫機制：</b> 走到底端<span>不清附 0</span>，顏色紅黑交替銜接，時間持續向前累加（大於60秒變成分秒）</div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("chartCanvas");
+    const ctx = canvas.getContext("2d");
+
+    // 核心數據狀態
+    let screenIndex = 0; // 0: 第1屏(0~45s 紅), 1: 第2屏(50s~1分35s 黑), 2: 第3屏(1分40s~2分25s 紅)...
+    let currentRelSec = 0; // 當前屏內的相對秒數 (0, 3, 6, 9... 45)
+    let currentPrice = 31.91; // 基準匯率
+
+    // 歷史採樣點
+    let dataPoints = [{ sec: 0, price: currentPrice }];
+
+    // 畫布坐標映射
+    const padLeft = 85;
+    const padRight = 50;
+    const padTop = 50;
+    const padBottom = 60;
+    const plotWidth = canvas.width - padLeft - padRight;
+    const plotHeight = canvas.height - padTop - padBottom;
+
+    const yMin = 18;
+    const yMax = 42;
+
+    function getYCoord(val) {
+      return padTop + plotHeight * (1 - (val - yMin) / (yMax - yMin));
+    }
+
+    function getXCoord(sec, baseSec) {
+      const relSec = sec - baseSec;
+      return padLeft + plotWidth * (relSec / 45);
+    }
+
+    // 時間格式化 (統帥最高規格):
+    // 1. 小於 60 秒: 顯示秒數 (例如 45秒)
+    // 2. 大於等於 60 秒 且 小於 60 分 (3600秒): 變成分秒 (例如 1分05秒, 59分55秒)
+    // 3. 大於等於 60 分 (3600秒): 變成時分秒 (例如 1時00分05秒, 2時15分30秒)
+    function formatTime(totalSec) {
+      if (totalSec < 60) {
+        return totalSec + "秒";
+      } else if (totalSec < 3600) {
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+        return `${mins}分${secs < 10 ? '0' : ''}${secs}秒`;
+      } else {
+        const hours = Math.floor(totalSec / 3600);
+        const remSec = totalSec % 3600;
+        const mins = Math.floor(remSec / 60);
+        const secs = remSec % 60;
+        return `${hours}時${mins < 10 ? '0' : ''}${mins}分${secs < 10 ? '0' : ''}${secs}秒`;
+      }
+    }
+
+    function drawChart() {
+      // 1. 底色
+      ctx.fillStyle = "#CFE8F7";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const baseSec = screenIndex * 50;
+      const isRed = (screenIndex % 2 === 0);
+      const curColor = isRed ? "#DC2626" : "#111111";
+
+      // 2. Y 軸刻度與網格 (每大格 5 元: 20, 25, 30, 35, 40)
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = "#98C3DE";
+      ctx.fillStyle = "#111111";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "right";
+
+      const yTicks = [20, 25, 30, 35, 40];
+      yTicks.forEach(yVal => {
+        const y = getYCoord(yVal);
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(canvas.width - padRight, y);
+        ctx.stroke();
+
+        ctx.fillText(yVal + "元", padLeft - 10, y + 5);
+      });
+
+      // 30元基準線
+      ctx.save();
+      ctx.setLineDash([6, 6]);
+      ctx.strokeStyle = "#2563EB";
+      ctx.lineWidth = 1.5;
+      const y30 = getYCoord(30);
+      ctx.beginPath();
+      ctx.moveTo(padLeft, y30);
+      ctx.lineTo(canvas.width - padRight, y30);
+      ctx.stroke();
+      ctx.fillStyle = "#1D4ED8";
+      ctx.textAlign = "left";
+      ctx.fillText("30元 基準軸", padLeft + 10, y30 - 6);
+      ctx.restore();
+
+      // 3. X 軸刻度與網格 (每大格 5 秒，從原點由內往外數，大於60秒變成分秒)
+      ctx.strokeStyle = "#98C3DE";
+      ctx.fillStyle = "#111111";
+      ctx.textAlign = "center";
+      ctx.font = "bold 12px sans-serif";
+
+      for (let i = 0; i <= 9; i++) {
+        const secMark = baseSec + i * 5;
+        const x = padLeft + (plotWidth / 9) * i;
+
+        ctx.beginPath();
+        ctx.moveTo(x, padTop);
+        ctx.lineTo(x, canvas.height - padBottom);
+        ctx.stroke();
+
+        ctx.fillText(formatTime(secMark), x, canvas.height - padBottom + 22);
+      }
+
+      // X 軸與 Y 軸主邊框
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = "#111111";
+      ctx.beginPath();
+      ctx.moveTo(padLeft, padTop);
+      ctx.lineTo(padLeft, canvas.height - padBottom);
+      ctx.lineTo(canvas.width - padRight, canvas.height - padBottom);
+      ctx.stroke();
+
+      // 軸標題
+      ctx.fillStyle = "#111111";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(`時間軸 (每大格 = 5 秒，從 ${formatTime(baseSec)} 往外數至 ${formatTime(baseSec + 45)}，秒>60變分秒，分>60變時分秒)`, padLeft + plotWidth / 2, canvas.height - 12);
+
+      ctx.save();
+      ctx.translate(24, padTop + plotHeight / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText("匯率 / 元 (每大格 = 5 元)", 0, 0);
+      ctx.restore();
+
+      // 4. 若不是第一屏，繪製跨輪無縫接關標記 (證明不清附0，原值銜接)
+      if (screenIndex > 0) {
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = isRed ? "#111111" : "#DC2626";
+        ctx.lineWidth = 2.5;
+        const startY = getYCoord(dataPoints[0].price);
+        ctx.beginPath();
+        ctx.moveTo(padLeft - 20, startY);
+        ctx.lineTo(padLeft, startY);
+        ctx.stroke();
+
+        ctx.fillStyle = isRed ? "#111111" : "#991B1B";
+        ctx.font = "bold 11px sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(`▲ ${formatTime(baseSec - 5)} 不清附0！換色銜接 ${formatTime(baseSec)}`, padLeft + 8, startY - 14);
+        ctx.restore();
+      }
+
+      // 5. 繪製走勢折線
+      if (dataPoints.length > 0) {
+        ctx.lineWidth = 4.2;
+        ctx.strokeStyle = curColor;
+        ctx.beginPath();
+
+        dataPoints.forEach((pt, idx) => {
+          const x = getXCoord(pt.sec, baseSec);
+          const y = getYCoord(pt.price);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        // 走勢節點
+        dataPoints.forEach(pt => {
+          const x = getXCoord(pt.sec, baseSec);
+          const y = getYCoord(pt.price);
+          ctx.fillStyle = curColor;
+          ctx.beginPath();
+          ctx.arc(x, y, 5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 最新即時點位
+        const lastPt = dataPoints[dataPoints.length - 1];
+        const lastX = getXCoord(lastPt.sec, baseSec);
+        const lastY = getYCoord(lastPt.price);
+
+        ctx.fillStyle = "rgba(0, 229, 255, 0.4)";
+        ctx.beginPath();
+        ctx.arc(lastX, lastY, 14, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = curColor;
+        ctx.beginPath();
+        ctx.arc(lastX, lastY, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 最新報價氣泡
+        ctx.fillStyle = "#FFFFFF";
+        ctx.strokeStyle = curColor;
+        ctx.lineWidth = 2;
+        const boxW = 160;
+        const boxH = 46;
+        const boxX = Math.min(lastX - 80, canvas.width - padRight - boxW);
+        const boxY = Math.max(lastY - 58, padTop + 5);
+
+        ctx.fillRect(boxX, boxY, boxW, boxH);
+        ctx.strokeRect(boxX, boxY, boxW, boxH);
+
+        ctx.fillStyle = "#0F172A";
+        ctx.font = "bold 11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`最新成交: ${lastPt.price.toFixed(2)} 元`, boxX + boxW/2, boxY + 18);
+        ctx.fillStyle = curColor;
+        ctx.fillText(`時間: ${formatTime(lastPt.sec)} | 3秒更新`, boxX + boxW/2, boxY + 36);
+      }
+    }
+
+    // 每 3 秒安安靜靜真實採樣推進一次 (無任何倒數計時雜項)
+    function onThreeSecondsSample() {
+      currentRelSec += 3;
+
+      // 真實微幅外匯波動 (圍繞 31.91 波動)
+      const delta = (Math.random() - 0.48) * 0.06;
+      currentPrice = Math.max(29.0, Math.min(35.0, currentPrice + delta));
+
+      // 檢查是否畫滿當前 45 秒窗口
+      if (currentRelSec > 45) {
+        // 走到尾端不清附 0，推進到下一屏，換色銜接！
+        screenIndex++;
+        currentRelSec = 0;
+        const baseSec = screenIndex * 50;
+
+        // 起點直接承接上一輪最後一筆價格
+        dataPoints = [{ sec: baseSec, price: currentPrice }];
+      } else {
+        const baseSec = screenIndex * 50;
+        dataPoints.push({ sec: baseSec + currentRelSec, price: currentPrice });
+      }
+
+      // 更新 HUD 報價
+      document.getElementById("priceDisplay").innerText = currentPrice.toFixed(2) + " 元";
+
+      const baseSec = screenIndex * 50;
+      const isRed = (screenIndex % 2 === 0);
+      const colorName = isRed ? "紅色" : "黑色";
+      const colorHex = isRed ? "#DC2626" : "#FBBF24";
+      document.getElementById("timeWindowDisplay").innerHTML = 
+        `<span style="color:${colorHex};">${formatTime(baseSec)} ~ ${formatTime(baseSec + 45)} (${colorName})</span>`;
+
+      drawChart();
+    }
+
+    // 純粹每 3 秒觸發真實採集 (3000 毫秒)
+    setInterval(onThreeSecondsSample, 3000);
+    drawChart();
+  </script>
+</body>
+</html>

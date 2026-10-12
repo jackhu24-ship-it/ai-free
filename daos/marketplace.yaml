@@ -1,0 +1,13 @@
+version: "2.0.0"
+marketplace_name: "StarChain-Interplanetary-Marketplace"
+
+trading_rules:
+  auto_currency_conversion: true
+  supported_settlement_tokens:
+    - "STAR"
+    - "DOT"
+    - "FTM"
+    - "SOL"
+    - "USDC"
+  daily_transaction_capacity: 100000
+  recommendation_model_auc_target: 0.92

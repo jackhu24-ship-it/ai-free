@@ -1,0 +1,5 @@
+apiVersion: v2
+name: cyber-galaxy-stack
+description: StarChain Cyber-Galaxy Quantum Gateway, Green Staking and q-STARK Helm Stack
+version: 0.9.0
+appVersion: "v0.9.0-GA"

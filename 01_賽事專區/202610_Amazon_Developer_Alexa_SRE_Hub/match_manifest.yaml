@@ -1,0 +1,15 @@
+match_id: 202610_Amazon_Developer_Alexa_SRE_Hub
+tournament_title: "Amazon Developer Hackathon 2026: Build, Ship, Shape"
+participation_mode: "Solo Closed (PHANTOM GRID)"
+notice: "本次為 Amazon Developer 官方黑客松，由 Devpost 承辦，重點審核 Alexa+ MCP 服務、Bedrock 工具呼叫、公開 GitHub、1440P 演示影片、線上訪問指南與官方必填之 Product Feedback。"
+
+required_deliverables:
+  - 01_專案企劃與架構_Specs
+  - 02_核心代碼庫_SourceCode
+  - 03_封面圖_CoverImage_16x9
+  - 04_簡報投影片_Slides_PDF
+  - 05_方案B演示影片_DemoVideo_1440P
+  - 06_線上Demo部署_LiveApp
+  - 07_官方提交文案_SubmissionPackage
+
+optional_deliverables: []

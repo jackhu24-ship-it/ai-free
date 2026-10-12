@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  gcp-asia-east1-node:
+    image: registry.company.com/telemetry-6g:1.0.2
+    container_name: gcp-tpe-node
+    restart: always
+    environment:
+      - CLOUD_PROVIDER=GCP
+      - REGION=asia-east1
+      - ZERO_COPY_XDP=true
+    ports:
+      - "9201:9200"
+
+  aws-ap-northeast1-node:
+    image: registry.company.com/telemetry-6g:1.0.2
+    container_name: aws-nrt-node
+    restart: always
+    environment:
+      - CLOUD_PROVIDER=AWS
+      - REGION=ap-northeast-1
+      - ZERO_COPY_XDP=true
+    ports:
+      - "9202:9200"
+
+  azure-southeastasia-node:
+    image: registry.company.com/telemetry-6g:1.0.2
+    container_name: azure-sin-node
+    restart: always
+    environment:
+      - CLOUD_PROVIDER=Azure
+      - REGION=southeastasia
+      - ZERO_COPY_XDP=true
+    ports:
+      - "9203:9200"

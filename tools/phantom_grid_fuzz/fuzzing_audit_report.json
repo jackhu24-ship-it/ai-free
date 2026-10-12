@@ -1,0 +1,53 @@
+{
+  "tool": "phantom_grid_fuzz",
+  "version": "1.0.0-PROD",
+  "timestamp": "2026-10-02T21:17:58+0800",
+  "stats": {
+    "total_packets_sent": 60,
+    "someip_fuzz_count": 40,
+    "doip_probe_count": 20,
+    "anomalies_detected": 25,
+    "blocked_attacks": 40,
+    "avg_latency_ms": 0.12,
+    "max_latency_ms": 0.85
+  },
+  "findings_count": 4,
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "protocol": "SOME/IP",
+      "cve_or_id": "PG-SEC-2026-SOMEIP-01",
+      "target": "ZonalGateway (Service 0x1000)",
+      "title": "SOME/IP Length Field Mismatch Integer Overflow Risk",
+      "description": "Fuzzer injected 32-bit oversized length (0xFFFFFFFF) header. Target parser correctly trapped anomaly.",
+      "mitigation": "Enforce strict wire length check prior to memory buffer allocation; discard frames exceeding MTU."
+    },
+    {
+      "severity": "HIGH",
+      "protocol": "DoIP",
+      "cve_or_id": "PG-SEC-2026-DOIP-02",
+      "target": "Diagnostic Gateway (ISO 13400-2)",
+      "title": "Unauthorized Routing Activation with Reserved Source Address",
+      "description": "Tester attempted routing activation using reserved SA 0xFFFF. Gateway denied activation with code 0x00.",
+      "mitigation": "Maintain strict SA whitelist in DoIP gateway configuration table; drop unauthorized activation packets."
+    },
+    {
+      "severity": "HIGH",
+      "protocol": "UDSonIP",
+      "cve_or_id": "PG-SEC-2026-UDS-03",
+      "target": "ADAS Domain Controller (SA 0x0E10)",
+      "title": "Unauthenticated Diagnostic ECU HardReset Injection",
+      "description": "Fuzzer injected UDS HardReset (0x11 0x01) over DoIP diagnostic channel. Target rejected with NRC 0x33.",
+      "mitigation": "Bind safety-critical UDS services (0x11, 0x34) to authenticated security sessions (Level 0x03+)."
+    },
+    {
+      "severity": "MEDIUM",
+      "protocol": "DoIP",
+      "cve_or_id": "PG-SEC-2026-DOIP-04",
+      "target": "Gateway Header Parser",
+      "title": "DoIP Header Pattern Format Integrity Verification",
+      "description": "Header inverse protocol version byte mutation correctly produced DoIP Header NACK 0x00.",
+      "mitigation": "Strictly adhere to ISO 13400-2 Section 7.2 inverse version comparison before routing dispatch."
+    }
+  ]
+}

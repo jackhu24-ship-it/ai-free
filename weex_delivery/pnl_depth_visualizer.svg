@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" width="1000" height="650" role="img" aria-label="PHANTOM GRID Quant Sentinel">
+  <rect width="1000" height="650" fill="#080C14"/>
+  <line x1="0" y1="0" x2="0" y2="650" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="50" y1="0" x2="50" y2="650" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="100" y1="0" x2="100" y2="650" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="150" y1="0" x2="150" y2="650" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="200" y1="0" x2="200" y2="650" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="250" y1="0" x2="250" y2="650" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="300" y1="0" x2="300" y2="650" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="350" y1="0" x2="350" y2="650" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="400" y1="0" x2="400" y2="650" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="450" y1="0" x2="450" y2="650" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="500" y1="0" x2="500" y2="650" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="550" y1="0" x2="550" y2="650" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="600" y1="0" x2="600" y2="650" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="650" y1="0" x2="650" y2="650" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="700" y1="0" x2="700" y2="650" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="750" y1="0" x2="750" y2="650" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="800" y1="0" x2="800" y2="650" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="850" y1="0" x2="850" y2="650" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="900" y1="0" x2="900" y2="650" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="950" y1="0" x2="950" y2="650" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="0" y1="0" x2="1000" y2="0" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="0" y1="50" x2="1000" y2="50" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="0" y1="100" x2="1000" y2="100" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="0" y1="150" x2="1000" y2="150" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="0" y1="200" x2="1000" y2="200" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="0" y1="250" x2="1000" y2="250" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="0" y1="300" x2="1000" y2="300" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="0" y1="350" x2="1000" y2="350" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="0" y1="400" x2="1000" y2="400" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="0" y1="450" x2="1000" y2="450" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="0" y1="500" x2="1000" y2="500" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="0" y1="550" x2="1000" y2="550" stroke="#1B2A47" stroke-width="0.5"/>
+  <line x1="0" y1="600" x2="1000" y2="600" stroke="#1B2A47" stroke-width="0.5"/>
+  <text x="35" y="45" font-family="sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF">PHANTOM GRID™ :: TITANIUM QUANTUM SENTINEL</text>
+  <text x="35" y="68" font-family="monospace" font-size="11" fill="#00A3E0">WEEX AI WARS II  |  L3 Microsecond Matching Engine ✕ Anti-MEV Sentinel ✕ Avellaneda-Stoikov HFT</text>
+  <rect x="35" y="90" width="580" height="250" rx="6" fill="#0D1526" stroke="#1A2A44" stroke-width="1.2"/>
+  <text x="50" y="115" font-family="sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF">累計權益曲線 (Cumulative Equity Growth USD)</text>
+  <polygon points="55,310 55.0,308.7 60.4,309.3 65.8,310.0 71.2,308.2 76.6,306.0 82.0,305.2 87.4,306.4 92.8,304.5 98.2,303.7 103.6,303.9 109.0,299.4 114.4,302.5 119.8,296.6 125.2,297.6 130.6,278.0 136.0,273.5 141.4,272.6 146.8,278.6 152.2,273.8 157.6,282.1 163.0,263.5 168.4,252.9 173.8,237.9 179.2,261.7 184.6,260.8 190.0,265.8 195.4,258.2 200.8,242.7 206.2,230.9 211.6,232.4 217.0,223.8 222.4,245.7 227.8,261.3 233.2,258.4 238.6,283.9 244.0,289.6 249.4,290.4 254.8,266.0 260.2,265.4 265.6,254.6 271.0,249.5 276.4,235.4 281.8,230.4 287.2,222.3 292.6,204.6 298.0,217.1 303.4,221.0 308.8,215.9 314.2,219.0 319.6,220.9 325.0,226.8 330.4,226.6 335.8,207.9 341.2,212.0 346.6,203.1 352.0,232.1 357.4,234.0 362.8,220.8 368.2,215.9 373.6,252.5 379.0,251.9 384.4,253.9 389.8,255.1 395.2,241.6 400.6,250.1 406.0,252.0 411.4,245.9 416.8,246.7 422.2,250.0 427.6,243.6 433.0,242.9 438.4,240.3 443.8,242.6 449.2,241.5 454.6,247.3 460.0,242.1 465.4,248.4 470.8,243.2 476.2,246.6 481.6,246.7 487.0,238.8 492.4,249.2 497.8,241.4 503.2,231.2 508.6,183.4 514.0,183.2 519.4,147.7 524.8,147.0 530.2,147.6 535.6,151.6 541.0,149.5 546.4,152.7 551.8,162.6 557.2,163.8 562.6,143.1 568.0,135.3 573.4,133.0 578.8,133.8 584.2,133.6 589.6,130.5 595.0,130.0 595,310" fill="#0057A8" fill-opacity="0.25"/>
+  <polyline points="55.0,308.7 60.4,309.3 65.8,310.0 71.2,308.2 76.6,306.0 82.0,305.2 87.4,306.4 92.8,304.5 98.2,303.7 103.6,303.9 109.0,299.4 114.4,302.5 119.8,296.6 125.2,297.6 130.6,278.0 136.0,273.5 141.4,272.6 146.8,278.6 152.2,273.8 157.6,282.1 163.0,263.5 168.4,252.9 173.8,237.9 179.2,261.7 184.6,260.8 190.0,265.8 195.4,258.2 200.8,242.7 206.2,230.9 211.6,232.4 217.0,223.8 222.4,245.7 227.8,261.3 233.2,258.4 238.6,283.9 244.0,289.6 249.4,290.4 254.8,266.0 260.2,265.4 265.6,254.6 271.0,249.5 276.4,235.4 281.8,230.4 287.2,222.3 292.6,204.6 298.0,217.1 303.4,221.0 308.8,215.9 314.2,219.0 319.6,220.9 325.0,226.8 330.4,226.6 335.8,207.9 341.2,212.0 346.6,203.1 352.0,232.1 357.4,234.0 362.8,220.8 368.2,215.9 373.6,252.5 379.0,251.9 384.4,253.9 389.8,255.1 395.2,241.6 400.6,250.1 406.0,252.0 411.4,245.9 416.8,246.7 422.2,250.0 427.6,243.6 433.0,242.9 438.4,240.3 443.8,242.6 449.2,241.5 454.6,247.3 460.0,242.1 465.4,248.4 470.8,243.2 476.2,246.6 481.6,246.7 487.0,238.8 492.4,249.2 497.8,241.4 503.2,231.2 508.6,183.4 514.0,183.2 519.4,147.7 524.8,147.0 530.2,147.6 535.6,151.6 541.0,149.5 546.4,152.7 551.8,162.6 557.2,163.8 562.6,143.1 568.0,135.3 573.4,133.0 578.8,133.8 584.2,133.6 589.6,130.5 595.0,130.0" fill="none" stroke="#00A3E0" stroke-width="2.5"/>
+  <text x="60" y="300" font-family="monospace" font-size="10" fill="#8892B0">$100,000</text>
+  <text x="490" y="140" font-family="monospace" font-size="12" font-weight="bold" fill="#1E824C">+$416.7 (+0.42%)</text>
+  <rect x="635" y="90" width="330" height="250" rx="6" fill="#0D1526" stroke="#1A2A44" stroke-width="1.2"/>
+  <text x="650" y="115" font-family="sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF">高頻量化核心指標 (Quant KPIs)</text>
+  <text x="650" y="142" font-family="sans-serif" font-size="10.5" fill="#8892B0">夏普比率 (Sharpe Ratio):</text>
+  <text x="945" y="142" text-anchor="end" font-family="monospace" font-size="11" font-weight="bold" fill="#F39C12">45.79</text>
+  <text x="650" y="168" font-family="sans-serif" font-size="10.5" fill="#8892B0">索提諾比率 (Sortino Ratio):</text>
+  <text x="945" y="168" text-anchor="end" font-family="monospace" font-size="11" font-weight="bold" fill="#F39C12">82.64</text>
+  <text x="650" y="194" font-family="sans-serif" font-size="10.5" fill="#8892B0">最大回撤 (Max Drawdown):</text>
+  <text x="945" y="194" text-anchor="end" font-family="monospace" font-size="11" font-weight="bold" fill="#C0392B">-0.18%</text>
+  <text x="650" y="220" font-family="sans-serif" font-size="10.5" fill="#8892B0">交易勝率 (Win Rate):</text>
+  <text x="945" y="220" text-anchor="end" font-family="monospace" font-size="11" font-weight="bold" fill="#1E824C">54.0%</text>
+  <text x="650" y="246" font-family="sans-serif" font-size="10.5" fill="#8892B0">獲利因子 (Profit Factor):</text>
+  <text x="945" y="246" text-anchor="end" font-family="monospace" font-size="11" font-weight="bold" fill="#00A3E0">1.29</text>
+  <text x="650" y="272" font-family="sans-serif" font-size="10.5" fill="#8892B0">撮合延遲 (Mean Latency):</text>
+  <text x="945" y="272" text-anchor="end" font-family="monospace" font-size="11" font-weight="bold" fill="#FFFFFF">15.9 μs</text>
+  <text x="650" y="298" font-family="sans-serif" font-size="10.5" fill="#8892B0">Anti-MEV 攔截防禦:</text>
+  <text x="945" y="298" text-anchor="end" font-family="monospace" font-size="11" font-weight="bold" fill="#1E824C">0 筆威脅阻絕</text>
+  <rect x="35" y="360" width="930" height="250" rx="6" fill="#0D1526" stroke="#1A2A44" stroke-width="1.2"/>
+  <text x="50" y="385" font-family="sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF">L3 深度訂單簿分佈 (Order Book Market Depth - Direct Labeling)</text>
+  <polygon points="500,580 460,577.9 420,573.8 380,567.7 340,559.5 300,549.2 260,536.9 220,522.6 180,506.2 140,487.7 100,467.2 60,444.6 20,420.0 60,580" fill="#1E824C" fill-opacity="0.35"/>
+  <polyline points="500,580 460,577.9 420,573.8 380,567.7 340,559.5 300,549.2 260,536.9 220,522.6 180,506.2 140,487.7 100,467.2 60,444.6 20,420.0" fill="none" stroke="#1E824C" stroke-width="2"/>
+  <polygon points="500,580 540,577.9 580,573.8 620,567.7 660,559.5 700,549.2 740,536.9 780,522.6 820,506.2 860,487.7 900,467.2 940,444.6 980,420.0 940,580" fill="#C0392B" fill-opacity="0.35"/>
+  <polyline points="500,580 540,577.9 580,573.8 620,567.7 660,559.5 700,549.2 740,536.9 780,522.6 820,506.2 860,487.7 900,467.2 940,444.6 980,420.0" fill="none" stroke="#C0392B" stroke-width="2"/>
+  <line x1="500" y1="400" x2="500" y2="585" stroke="#FFFFFF" stroke-dasharray="4,4" stroke-width="1.2"/>
+  <text x="500" y="398" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#FFFFFF">MID SPREAD</text>
+  <text x="220" y="440" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E824C">▲ 買盤深度 (Cumulative Bids)</text>
+  <text x="700" y="440" font-family="sans-serif" font-size="12" font-weight="bold" fill="#C0392B">▼ 賣盤深度 (Cumulative Asks)</text>
+  <text x="965" y="638" text-anchor="end" font-family="monospace" font-size="9" fill="#4A5568">PHANTOM GRID™ ✕ WEEX AI WARS II | PG-ARCH-QUANT-HFT-2026</text>
+</svg>

@@ -1,0 +1,15 @@
+version: "7.0.0"
+layer_name: "Geometric-Expansion-Mesh"
+
+topology:
+  total_nodes: 10000
+  tier_count: 7
+  grid_coordinates:
+    grid_x: 59.872
+    grid_y: 114.205
+    grid_z: 33.918
+
+resilience:
+  hotspot_recovery_interruption_pct: 0.02
+  dynamic_grpc_routing: true
+  auto_rebalance_sla_pct: 99.9999

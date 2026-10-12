@@ -1,0 +1,206 @@
+{
+  "project": "PHANTOM GRID :: TITANIUM MAAS ROUTING & DISPATCH BRAIN",
+  "commander": "Jack Hu",
+  "target": "2026 和泰 AI 黑客松 (Hotai AI Hackathon 2026)",
+  "standard": "PG-ARCH-MAAS-ROUTING-2026",
+  "timestamp_utc": "2026-10-02T13:35:13.444729+00:00",
+  "network_nodes_count": 11,
+  "network_edges_count": 42,
+  "sample_itinerary": {
+    "origin_id": "TPE_MAIN",
+    "origin_name": "台北車站 (Taipei Main Station)",
+    "destination_id": "HC_SCIENCE_PARK",
+    "destination_name": "新竹科學園區 (HSP Core Hub)",
+    "departure_time_str": "08:30",
+    "preference": "balanced",
+    "total_distance_km": 75.7,
+    "total_time_min": 49.2,
+    "total_cost_ntd": 340.0,
+    "total_carbon_g": 2511.4,
+    "saved_carbon_g": 10584.7,
+    "green_karma_points": 221,
+    "segments": [
+      {
+        "mode": "HSR",
+        "from_node": "台北車站 (Taipei Main Station)",
+        "to_node": "板橋新板特區樞紐",
+        "distance_km": 8.4,
+        "time_min": 7.0,
+        "cost_ntd": 40.0,
+        "carbon_g_co2": 285.6,
+        "baseline_car_carbon_g": 1453.2,
+        "instructions": "搭乘 HSR 由 台北車站 (Taipei Main Station) 前往 板橋新板特區樞紐 (約 7 分鐘, 8.4 km)"
+      },
+      {
+        "mode": "HSR",
+        "from_node": "板橋新板特區樞紐",
+        "to_node": "高鐵桃園青埔站",
+        "distance_km": 31.0,
+        "time_min": 14.0,
+        "cost_ntd": 130.0,
+        "carbon_g_co2": 1054.0,
+        "baseline_car_carbon_g": 5363.0,
+        "instructions": "搭乘 HSR 由 板橋新板特區樞紐 前往 高鐵桃園青埔站 (約 14 分鐘, 31.0 km)"
+      },
+      {
+        "mode": "HSR",
+        "from_node": "高鐵桃園青埔站",
+        "to_node": "新竹六家高鐵站",
+        "distance_km": 28.5,
+        "time_min": 11.0,
+        "cost_ntd": 130.0,
+        "carbon_g_co2": 969.0,
+        "baseline_car_carbon_g": 4930.5,
+        "instructions": "搭乘 HSR 由 高鐵桃園青埔站 前往 新竹六家高鐵站 (約 11 分鐘, 28.5 km)"
+      },
+      {
+        "mode": "IRENT_SCOOTER",
+        "from_node": "新竹六家高鐵站",
+        "to_node": "新竹科學園區 (HSP Core Hub)",
+        "distance_km": 7.8,
+        "time_min": 17.2,
+        "cost_ntd": 40.0,
+        "carbon_g_co2": 202.8,
+        "baseline_car_carbon_g": 1349.4,
+        "instructions": "搭乘 IRENT_SCOOTER 由 新竹六家高鐵站 前往 新竹科學園區 (HSP Core Hub) (約 17 分鐘, 7.8 km)"
+      }
+    ]
+  },
+  "fleet_rebalancing_actions": [
+    {
+      "station_id": "TPE_MAIN",
+      "station_name": "台北車站 (Taipei Main Station)",
+      "current_cars": 25,
+      "target_cars": 40,
+      "delta": -15,
+      "status": "DEFICIT",
+      "incentive_karma": 50,
+      "discount_rate_pct": 0.0,
+      "recommended_action": "缺車警戒：提供還車雙倍 50 綠能點數與 yoxi 轉乘金，吸引鄰近用戶跨區還車"
+    },
+    {
+      "station_id": "TPE_CITYHALL",
+      "station_name": "市府轉運站 / 信義商圈",
+      "current_cars": 20,
+      "target_cars": 32,
+      "delta": -12,
+      "status": "DEFICIT",
+      "incentive_karma": 50,
+      "discount_rate_pct": 0.0,
+      "recommended_action": "缺車警戒：提供還車雙倍 50 綠能點數與 yoxi 轉乘金，吸引鄰近用戶跨區還車"
+    },
+    {
+      "station_id": "TPE_NANGANG",
+      "station_name": "南港展覽館 / 轉運中心",
+      "current_cars": 22,
+      "target_cars": 36,
+      "delta": -14,
+      "status": "DEFICIT",
+      "incentive_karma": 50,
+      "discount_rate_pct": 0.0,
+      "recommended_action": "缺車警戒：提供還車雙倍 50 綠能點數與 yoxi 轉乘金，吸引鄰近用戶跨區還車"
+    },
+    {
+      "station_id": "NTPC_BANQIAO",
+      "station_name": "板橋新板特區樞紐",
+      "current_cars": 18,
+      "target_cars": 34,
+      "delta": -16,
+      "status": "DEFICIT",
+      "incentive_karma": 50,
+      "discount_rate_pct": 0.0,
+      "recommended_action": "缺車警戒：提供還車雙倍 50 綠能點數與 yoxi 轉乘金，吸引鄰近用戶跨區還車"
+    },
+    {
+      "station_id": "TY_QINGPU",
+      "station_name": "高鐵桃園青埔站",
+      "current_cars": 15,
+      "target_cars": 28,
+      "delta": -13,
+      "status": "DEFICIT",
+      "incentive_karma": 50,
+      "discount_rate_pct": 0.0,
+      "recommended_action": "缺車警戒：提供還車雙倍 50 綠能點數與 yoxi 轉乘金，吸引鄰近用戶跨區還車"
+    },
+    {
+      "station_id": "TY_AIRPORT",
+      "station_name": "桃園國際機場 T2",
+      "current_cars": 12,
+      "target_cars": 24,
+      "delta": -12,
+      "status": "DEFICIT",
+      "incentive_karma": 50,
+      "discount_rate_pct": 0.0,
+      "recommended_action": "缺車警戒：提供還車雙倍 50 綠能點數與 yoxi 轉乘金，吸引鄰近用戶跨區還車"
+    },
+    {
+      "station_id": "HC_HSR",
+      "station_name": "新竹六家高鐵站",
+      "current_cars": 16,
+      "target_cars": 32,
+      "delta": -16,
+      "status": "DEFICIT",
+      "incentive_karma": 50,
+      "discount_rate_pct": 0.0,
+      "recommended_action": "缺車警戒：提供還車雙倍 50 綠能點數與 yoxi 轉乘金，吸引鄰近用戶跨區還車"
+    },
+    {
+      "station_id": "HC_SCIENCE_PARK",
+      "station_name": "新竹科學園區 (HSP Core Hub)",
+      "current_cars": 10,
+      "target_cars": 30,
+      "delta": -20,
+      "status": "DEFICIT",
+      "incentive_karma": 50,
+      "discount_rate_pct": 0.0,
+      "recommended_action": "缺車警戒：提供還車雙倍 50 綠能點數與 yoxi 轉乘金，吸引鄰近用戶跨區還車"
+    },
+    {
+      "station_id": "TXG_WURI",
+      "station_name": "台中烏日高鐵站",
+      "current_cars": 20,
+      "target_cars": 32,
+      "delta": -12,
+      "status": "DEFICIT",
+      "incentive_karma": 50,
+      "discount_rate_pct": 0.0,
+      "recommended_action": "缺車警戒：提供還車雙倍 50 綠能點數與 yoxi 轉乘金，吸引鄰近用戶跨區還車"
+    },
+    {
+      "station_id": "TXG_CIVIC",
+      "station_name": "台中七期新市政中心",
+      "current_cars": 15,
+      "target_cars": 28,
+      "delta": -13,
+      "status": "DEFICIT",
+      "incentive_karma": 50,
+      "discount_rate_pct": 0.0,
+      "recommended_action": "缺車警戒：提供還車雙倍 50 綠能點數與 yoxi 轉乘金，吸引鄰近用戶跨區還車"
+    },
+    {
+      "station_id": "KHH_ZOUYING",
+      "station_name": "高雄左營高鐵站",
+      "current_cars": 25,
+      "target_cars": 32,
+      "delta": -7,
+      "status": "DEFICIT",
+      "incentive_karma": 50,
+      "discount_rate_pct": 0.0,
+      "recommended_action": "缺車警戒：提供還車雙倍 50 綠能點數與 yoxi 轉乘金，吸引鄰近用戶跨區還車"
+    }
+  ],
+  "verified_green_certificate": {
+    "certificate_id": "PG-HOTAI-CO2-B43985F42ED4AF1A",
+    "standard": "ISO 14064-1 / GHG Protocol Scope 3 Category 7",
+    "beneficiary": "PHANTOM GRID Sovereign Fleet",
+    "origin": "台北車站 (Taipei Main Station)",
+    "destination": "新竹科學園區 (HSP Core Hub)",
+    "travel_distance_km": 75.7,
+    "actual_carbon_emissions_g_co2": 2511.4,
+    "avoided_carbon_emissions_g_co2": 10584.7,
+    "emission_reduction_percentage": 80.8,
+    "green_karma_earned": 221,
+    "verifier_signature": "ed4e4655a6072eb9586df264455a3a7696ab3ee1438ecc7118d5029f64260e6e",
+    "timestamp_utc": "2026-10-02T13:35:13.444729+00:00"
+  }
+}

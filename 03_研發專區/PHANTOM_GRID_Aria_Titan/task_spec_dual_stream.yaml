@@ -1,0 +1,13 @@
+task_name: PHANTOM_DUAL_STREAM_SCHEDULER_VERIFICATION
+spec_version: 1.0.0
+standard: ASIL_D_DUAL_STREAM_CONCURRENT
+max_switch_overhead_us: 5.0
+scenarios:
+  - id: Scenario_A_Golden_Overlap
+    name: "Golden Overlap Dual-Stream Pipeline"
+    switch_overhead_threshold_us: 5.0
+    expect_success: true
+  - id: Scenario_B_Chaos_Jitter
+    name: "Chaos Jitter (Asymmetric 2ms Jitter Resilience)"
+    jitter_ms: 2.0
+    expect_zdr_sanitized: true

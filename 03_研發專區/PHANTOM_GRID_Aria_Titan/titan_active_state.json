@@ -1,0 +1,49 @@
+{
+  "commander": "JACK HU",
+  "active_project_id": "2",
+  "selected_stock": "NVDA",
+  "live_prices": {
+    "USD/TWD": 31.91,
+    "EUR/TWD": 35.743,
+    "EUR/USD": 1.1206,
+    "NVDA": 229.28,
+    "TSLA": 382.7,
+    "AAPL": 336.64,
+    "BTC": 82580.0
+  },
+  "strategy_val": "USD/TWD 31.910",
+  "benchmark_val": "EUR/TWD 35.743",
+  "latency_ms": 0.28,
+  "sharpe_ratio": "三角基差 +0.043%",
+  "max_drawdown": "年化波幅 5.1%",
+  "workload": {
+    "quant": 100,
+    "coding": 70,
+    "research": 85,
+    "ops": 90
+  },
+  "rust_engine": {
+    "status": "ONLINE",
+    "latency_us": 50.5,
+    "throughput_qps": 519.5,
+    "operators": 6
+  },
+  "governance": {
+    "vram_usage_pct": 38.2,
+    "nan_sentry": "ARMED",
+    "zdr_mode": "READY_0x00"
+  },
+  "office_2_radar": {
+    "status": "SEALED_AND_ARCHIVED",
+    "current_campaign": "GATE_BEFORE_SHIP_ALL_PASSED",
+    "module_1_renderer": "NEURAL_APPEARANCE (PASSED)",
+    "module_2_multigpu": "NCCL_OVERLAP_85PCT (PASSED)",
+    "module_3_critic": "DYNAMIC_DAMPING_<3MS (PASSED)",
+    "module_4_zdr_dist": "DISTRIBUTED_SHRED_0PCT (PASSED)",
+    "slides_pdf_audit": "6/6_PYTEST_ALL_GREEN (PG-RECEIPT-SOLANA-DVP-0x9F4A2B7C)",
+    "exit_gate_status": "ALL_7_AUDIT_GATES_PASSED_100PCT_GREEN",
+    "last_heartbeat": "KNOCK_OFF_COMPLETE"
+  },
+  "is_running": true,
+  "updated_at": "2026-10-11 10:32:00"
+}

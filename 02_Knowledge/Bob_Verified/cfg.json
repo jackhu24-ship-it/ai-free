@@ -1,0 +1,6 @@
+{
+  "system_name": "PHANTOM_GRID_DISPATCH",
+  "cluster_tier": "OMEGA_TIER",
+  "retry_limit": 5,
+  "heartbeat_interval_ms": 100
+}

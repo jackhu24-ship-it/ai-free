@@ -1,0 +1,20 @@
+name: Green Auto-Scale Benchmark CI
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 10 * * 3'
+
+jobs:
+  autoscale-bench:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run Auto-Scale Benchmark
+        run: |
+          python src/energy_budger.py

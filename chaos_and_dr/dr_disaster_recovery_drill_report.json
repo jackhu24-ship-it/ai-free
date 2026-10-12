@@ -1,0 +1,6 @@
+{
+  "drill_scenario": "Dual-Region Multi-Cloud Outage",
+  "rpo": 0,
+  "rto": 4.2,
+  "status": "DR_RECOVERY_SUCCESS_99.999_SLA"
+}

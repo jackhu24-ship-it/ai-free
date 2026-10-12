@@ -1,0 +1,99 @@
+{
+  "manifest_id": "MANIFEST-28D1873AECE3",
+  "generated_at": "2026-10-02T21:16:42.556377",
+  "approved_by": "PHANTOM GRID 第二辦公室 (Office 2 Gatekeeper) & 執行秘書處小米",
+  "authority": "COMMAND_HQ_SOVEREIGN_AUTHORIZATION",
+  "digital_fingerprint": "SOVEREIGN-SEAL-1790947002",
+  "status": "APPROVED_FOR_CORE_SYNC",
+  "audit_results": {
+    "cache_clean_check": "PASSED (0 noise / 0 compiled artifacts)",
+    "ast_syntax_check": "100% VALID (0 SyntaxError)",
+    "security_dangerous_calls": "0 DETECTED (CLEAN)",
+    "entity_cross_reference": "100% MATCHED (ANTI-HALLUCINATION VERIFIED)"
+  },
+  "file_count": 4,
+  "files": [
+    {
+      "name": "phantom_grid_chaos.py",
+      "rel_path": "phantom_grid_chaos\\phantom_grid_chaos.py",
+      "line_info": "L1~L363",
+      "size_bytes": 17017,
+      "hash": "be0c2b71",
+      "full_hash": "be0c2b71452a564727d28117ec837d772833d56077fab3c5c6f1996be2e9bc63",
+      "audit_msg": "AST 語法合規且無敏感調用",
+      "entity_info": "Classes: ChaosVerifierEngine | Defs: 1",
+      "passed": true
+    },
+    {
+      "name": "test_phantom_grid_chaos.py",
+      "rel_path": "phantom_grid_chaos\\test_phantom_grid_chaos.py",
+      "line_info": "L1~L65",
+      "size_bytes": 2392,
+      "hash": "39eb5116",
+      "full_hash": "39eb51164eb6e2138aee3dcf003c69694332ba91160ed285f6e3f0dbfadb3316",
+      "audit_msg": "AST 語法合規且無敏感調用",
+      "entity_info": "Classes: TestChaosVerifier | Defs: 0",
+      "passed": true
+    },
+    {
+      "name": "phantom_grid_doc.py",
+      "rel_path": "phantom_grid_doc\\phantom_grid_doc.py",
+      "line_info": "L1~L338",
+      "size_bytes": 18297,
+      "hash": "1173a0fd",
+      "full_hash": "1173a0fdd26c14dcb7bb4b50f622f78fde5aa2673cd7cdafa6839d37593e6316",
+      "audit_msg": "AST 語法合規且無敏感調用",
+      "entity_info": "Classes: TitaniumDocEngine | Defs: 1",
+      "passed": true
+    },
+    {
+      "name": "test_phantom_grid_doc.py",
+      "rel_path": "phantom_grid_doc\\test_phantom_grid_doc.py",
+      "line_info": "L1~L87",
+      "size_bytes": 3227,
+      "hash": "811cd674",
+      "full_hash": "811cd6747b5832063e47ae478dbbd9c4a1a259b6c95b9fbe3cb9c653a74666a0",
+      "audit_msg": "AST 語法合規且無敏感調用",
+      "entity_info": "Classes: TestTitaniumDocEngine | Defs: 0",
+      "passed": true
+    }
+  ],
+  "global_entities": [
+    {
+      "name": "ChaosVerifierEngine",
+      "type": "class",
+      "status": "VERIFIED_CONCRETE",
+      "note": "非 AI 幽靈函式，具備完整 AST 定義"
+    },
+    {
+      "name": "TestChaosVerifier",
+      "type": "class",
+      "status": "VERIFIED_CONCRETE",
+      "note": "非 AI 幽靈函式，具備完整 AST 定義"
+    },
+    {
+      "name": "TitaniumDocEngine",
+      "type": "class",
+      "status": "VERIFIED_CONCRETE",
+      "note": "非 AI 幽靈函式，具備完整 AST 定義"
+    },
+    {
+      "name": "TestTitaniumDocEngine",
+      "type": "class",
+      "status": "VERIFIED_CONCRETE",
+      "note": "非 AI 幽靈函式，具備完整 AST 定義"
+    },
+    {
+      "name": "main",
+      "type": "function",
+      "status": "VERIFIED_CONCRETE",
+      "note": "非 AI 幽靈函式，具備頂層執行入口"
+    },
+    {
+      "name": "main",
+      "type": "function",
+      "status": "VERIFIED_CONCRETE",
+      "note": "非 AI 幽靈函式，具備頂層執行入口"
+    }
+  ]
+}

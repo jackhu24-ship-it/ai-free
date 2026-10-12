@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-10-08T00:11:40.997839Z",
+  "module": "VideoReverseGeometryExtractor",
+  "zdr_verified": true,
+  "sha256_fingerprint": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376",
+  "output_shape": [
+    1,
+    5,
+    4,
+    4
+  ],
+  "output_dtype": "torch.float32",
+  "metrics": {
+    "mean_curvature": 1.3333333730697632,
+    "is_damped": 1.0,
+    "total_frames": 5.0
+  }
+}

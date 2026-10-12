@@ -1,0 +1,26 @@
+name: Continuous Security Audit & Financial Reporting Cron
+
+on:
+  schedule:
+    - cron: '0 0 1,15 * *'  # Run bi-weekly on the 1st and 15th of each month
+  workflow_dispatch:
+
+jobs:
+  run-audit-and-finance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Bi-Weekly SAS-I&F Audit
+        run: |
+          python tools/continuous_sas_audit_scheduler.py
+
+      - name: Run Monthly Financial Board
+        run: |
+          python src/monthly_cost_financial_board.py

@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-10-07T17:33:08.164927Z",
+  "module": "PHANToM_Geometric_E2E",
+  "zdr_verified": true,
+  "sha256_fingerprint": "28428490073f76e43c305aaab4e610742e83efabe08952335fdad8ac22fa36f1",
+  "output_shape": [
+    2,
+    6,
+    64,
+    3
+  ],
+  "output_dtype": "torch.float32",
+  "metrics": {
+    "anchor_ema_res": 9.765625145519152e-05,
+    "geodesic_curv": 2.2418976186600048e-07,
+    "epipolar_loss": 0.0,
+    "anchor_damped": 0.0,
+    "geodesic_damped": 0.0,
+    "critic_damped": 0.0
+  }
+}

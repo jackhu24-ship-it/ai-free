@@ -1,0 +1,28 @@
+task_id: TASK-6B404BFC
+timestamp: '2026-10-08T00:54:30.483157+00:00'
+generated_by: gemini-brain-heuristic-offline
+intent: 執行四維時空特徵幾何錨定與 50GB 顯存熔斷驗收
+spec_first_constraints:
+  orthogonal_rotation_det_R: 1.0
+  max_geodesic_curvature_kappa: 0.08
+  vram_limit_gb: 50.0
+  vram_chunk_threshold_gb: 35.0
+  zdr_residual_target: 0.0
+office_pipeline:
+  office_1_governance_audit:
+    module: ZDRAuditManager
+    action: zero_() in-place tensor wipe and SHA-256 fingerprinting
+    required_audit_log: logs/audit/latest_spec_run.json
+  office_2_infra_scheduling:
+    module: src.models.vram_guard_scheduler.VRAMGuardDynamicScheduler
+    action: Verify memory ceiling < 50GB; trigger chunking if > 35GB
+    stream_scheduler: MultiGPUAsyncDualStreamScheduler
+  office_3_neural_execution:
+    module: DiTGeometricGuidanceAdapter
+    anchor: SpatiotemporalAnchor4D
+    kernel: SRAMFusedSpatiotemporalKernel
+    critic: EpipolarConsistencyCritic
+validation_commands:
+- pytest tests/test_brain_bridge.py -q
+- pytest tests/test_nostr_mqtt_ota_engine.py -q
+status: SPEC_COMPILED_READY_FOR_LOCAL_DISPATCH

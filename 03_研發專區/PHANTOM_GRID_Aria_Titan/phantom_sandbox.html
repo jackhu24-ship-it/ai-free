@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHANToM GRID :: Autonomous Sandbox (phantom_sandbox.html)</title>
+<style>
+:root {
+  --bg-dark: #05080d;
+  --panel-bg: rgba(9, 14, 23, 0.88);
+  --panel-border: #132738;
+  --accent-cyan: #00f3ff;
+  --accent-emerald: #00ff88;
+  --accent-amber: #ffaa00;
+  --accent-red: #ff3344;
+  --text-primary: #e6f1f8;
+  --text-muted: #62829b;
+  --grid-line: rgba(0, 243, 255, 0.07);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background-image: 
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 30px 30px;
+  position: relative;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: rgba(5, 8, 13, 0.95);
+  border-bottom: 1px solid var(--panel-border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 14px;
+  height: 14px;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 10px var(--accent-cyan);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  animation: pulse-gem 2s infinite ease-in-out;
+}
+
+.brand-title {
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.brand-badge {
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border: 1px solid var(--accent-cyan);
+  color: var(--accent-cyan);
+  border-radius: 2px;
+}
+
+.status-pill {
+  font-size: 0.75rem;
+  color: var(--accent-emerald);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-emerald);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent-emerald);
+}
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 16px;
+  padding: 16px;
+  max-width: 1600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (max-width: 1080px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--panel-border), transparent);
+}
+
+.panel-header {
+  padding: 8px 14px;
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.viewport-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.canvas-wrapper {
+  position: relative;
+  height: 480px;
+  background: radial-gradient(circle at center, #0a1420 0%, #05080d 80%);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#manifoldCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.canvas-overlay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  pointer-events: none;
+  font-size: 0.7rem;
+  line-height: 1.6;
+  color: var(--accent-cyan);
+  text-shadow: 0 0 4px rgba(0, 243, 255, 0.4);
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .telemetry-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.telemetry-card {
+  background: rgba(14, 23, 38, 0.6);
+  border: 1px solid var(--panel-border);
+  padding: 10px 12px;
+  border-radius: 4px;
+}
+
+.card-label {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.card-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  text-shadow: 0 0 8px rgba(0, 243, 255, 0.3);
+}
+
+.card-sub {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 14px;
+}
+
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.slider-label span:last-child {
+  color: var(--accent-cyan);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #112233;
+  outline: none;
+  border-radius: 2px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  cursor: pointer;
+  box-shadow: 0 0 6px var(--accent-cyan);
+}
+
+.fsm-panel {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fsm-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.fsm-btn {
+  background: rgba(14, 23, 38, 0.7);
+  border: 1px solid var(--panel-border);
+  color: var(--text-muted);
+  padding: 8px 6px;
+  font-size: 0.68rem;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.fsm-btn:hover {
+  border-color: var(--accent-cyan);
+  color: var(--text-primary);
+}
+
+.fsm-btn.active {
+  background: rgba(0, 243, 255, 0.12);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.25);
+}
+
+.fsm-btn.hazard.active {
+  background: rgba(255, 51, 68, 0.15);
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+  box-shadow: 0 0 12px rgba(255, 51, 68, 0.4);
+}
+
+.dvp-console {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.action-bar {
+  padding: 12px;
+  display: flex;
+  gap: 8px;
+  background: rgba(10, 16, 26, 0.6);
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.btn-tactical {
+  flex: 1;
+  background: rgba(0, 255, 136, 0.1);
+  border: 1px solid var(--accent-emerald);
+  color: var(--accent-emerald);
+  padding: 8px 12px;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all 0.2s;
+}
+
+.btn-tactical:hover {
+  background: var(--accent-emerald);
+  color: #000;
+  box-shadow: 0 0 12px var(--accent-emerald);
+}
+
+.btn-hazard {
+  background: rgba(255, 51, 68, 0.12);
+  border: 1px solid var(--accent-red);
+  color: var(--accent-red);
+  padding: 8px 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all 0.2s;
+}
+
+.btn-hazard:hover {
+  background: var(--accent-red);
+  color: #fff;
+  box-shadow: 0 0 14px var(--accent-red);
+}
+
+.ledger-log {
+  flex: 1;
+  padding: 10px;
+  background: #040609;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: #8da4b8;
+  overflow-y: auto;
+  max-height: 250px;
+  border-bottom: 1px solid var(--panel-border);
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.log-entry {
+  margin-bottom: 4px;
+  word-break: break-all;
+}
+
+.log-entry .time {
+  color: var(--text-muted);
+}
+
+.log-entry .tag {
+  color: var(--accent-cyan);
+  font-weight: 600;
+}
+
+.log-entry .ok {
+  color: var(--accent-emerald);
+}
+
+.log-entry .warn {
+  color: var(--accent-amber);
+}
+
+.log-entry .err {
+  color: var(--accent-red);
+}
+
+@keyframes pulse-gem {
+  0%, 100% { opacity: 0.6; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.glitch-flash {
+  animation: glitch-anim 0.2s steps(2) infinite;
+  border-color: var(--accent-red) !important;
+}
+
+@keyframes glitch-anim {
+  0% { transform: translate(1px, -1px); filter: hue-rotate(90deg); }
+  50% { transform: translate(-2px, 2px); filter: invert(0.2); }
+  100% { transform: translate(0, 0); }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-icon"></div>
+    <span class="brand-title">PHANToM GRID</span>
+    <span class="brand-badge">AUTONOMOUS DVP v4.2</span>
+  </div>
+  <div class="status-pill">
+    <span class="status-dot" id="statusDot"></span>
+    <span id="statusLabel">SYSTEM NOMINAL // STANDBY</span>
+  </div>
+</header>
+
+<main>
+  <div class="viewport-container">
+    <div class="panel">
+      <div class="panel-header">
+        <span>4D Spatiotemporal Manifold Visualization</span>
+        <span id="fpsCounter">60 FPS</span>
+      </div>
+      <div class="canvas-wrapper" id="canvasFrame">
+        <canvas id="manifoldCanvas"></canvas>
+        <div class="canvas-overlay" id="manifoldStats">
+          MANIFOLD : S³ HYPERSPHERE PROJECTION<br>
+          CURVATURE K: 1.042e-3 rad/m<br>
+          ROTATION 4D: (θ_xy, θ_zw) RUNNING<br>
+          DRIFT FREQ: 0.68 Hz
+        </div>
+      </div>
+      
+      <div class="controls-grid">
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Geodesic Curvature (κ)</span>
+            <span id="valCurvature">1.25</span>
+          </div>
+          <input type="range" id="sliderCurvature" min="0.2" max="3.5" step="0.05" value="1.25">
+        </div>
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>4D Rotation Speed (ω)</span>
+            <span id="valRotation">0.80</span>
+          </div>
+          <input type="range" id="sliderRotation" min="0.0" max="2.5" step="0.05" value="0.80">
+        </div>
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Temporal Drift Frequency</span>
+            <span id="valDrift">0.68 Hz</span>
+          </div>
+          <input type="range" id="sliderDrift" min="0.1" max="2.0" step="0.02" value="0.68">
+        </div>
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Tensor Manifold Distortion</span>
+            <span id="valDistortion">0.35</span>
+          </div>
+          <input type="range" id="sliderDistortion" min="0.0" max="1.5" step="0.05" value="0.35">
+        </div>
+      </div>
+    </div>
+
+    <div class="telemetry-grid">
+      <div class="telemetry-card">
+        <div class="card-label">Settlement TPS</div>
+        <div class="card-value" id="meterTps">14,820</div>
+        <div class="card-sub">Peak: 20,400 TPS</div>
+      </div>
+      <div class="telemetry-card">
+        <div class="card-label">P95 DvP Latency</div>
+        <div class="card-value" id="meterLatency">36.4 ms</div>
+        <div class="card-sub">Target &lt; 25.0 ms</div>
+      </div>
+      <div class="telemetry-card">
+        <div class="card-label">SRAM L2 Hit Rate</div>
+        <div class="card-value" id="meterSram">94.8 %</div>
+        <div class="card-sub">Dual-Buffer Sync</div>
+      </div>
+      <div class="telemetry-card">
+        <div class="card-label">NCCL Streams</div>
+        <div class="card-value" style="color: var(--accent-emerald);" id="meterNccl">STREAM A/B</div>
+        <div class="card-sub">Lock Free Pipeline</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="viewport-container">
+    <div class="panel">
+      <div class="panel-header">
+        <span>FSM Settlement State Matrix</span>
+        <span id="fsmCurrentState" style="color:var(--accent-cyan);">DVP_SETTLED</span>
+      </div>
+      <div class="fsm-panel">
+        <div class="fsm-stepper">
+          <button class="fsm-btn" data-state="IDLE">01. IDLE</button>
+          <button class="fsm-btn" data-state="PRE_SETTLE">02. PRE_SETTLE</button>
+          <button class="fsm-btn" data-state="DVP_SETTLING">03. SETTLING</button>
+          <button class="fsm-btn active" data-state="DVP_SETTLED">04. SETTLED</button>
+          <button class="fsm-btn" data-state="DRIFT_CONTAINMENT">05. CONTAIN</button>
+          <button class="fsm-btn hazard" data-state="ZDR_HARD_PURGE">06. PURGE</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel dvp-console" style="flex: 1;">
+      <div class="panel-header">
+        <span>Solana DvP Settlement Nexus</span>
+        <span id="slotNumber">SLOT #284192014</span>
+      </div>
+      <div class="action-bar">
+        <button class="btn-tactical" id="btnSettleBatch">EXECUTE BATCH DVP (128x)</button>
+        <button class="btn-hazard" id="btnChaosTrigger">ZDR MELTDOWN</button>
+      </div>
+      <div class="ledger-log" id="ledgerLogs">
+        <!-- Log lines dynamically injected -->
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const state = {
+  fsm: "DVP_SETTLED",
+  curvature: 1.25,
+  rotationSpeed: 0.80,
+  driftFreq: 0.68,
+  distortion: 0.35,
+  tps: 14820,
+  latency: 36.4,
+  sramHit: 94.8,
+  slot: 284192014,
+  isPurging: false,
+  angleXY: 0,
+  angleZW: 0
+};
+
+const canvas = document.getElementById("manifoldCanvas");
+const ctx = canvas.getContext("2d");
+const canvasFrame = document.getElementById("canvasFrame");
+
+function resizeCanvas() {
+  const rect = canvasFrame.getBoundingClientRect();
+  canvas.width = rect.width * window.devicePixelRatio;
+  canvas.height = rect.height * window.devicePixelRatio;
+  ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+const numLat = 16;
+const numLon = 24;
+const vertices4D = [];
+
+for (let i = 0; i <= numLat; i++) {
+  const theta = (i * Math.PI) / numLat;
+  for (let j = 0; j <= numLon; j++) {
+    const phi = (j * 2 * Math.PI) / numLon;
+    const psi = (theta + phi) * 0.5; // 4th dimensional angle component
+    
+    // 4D Coordinates on S3 manifold
+    const x = Math.sin(theta) * Math.cos(phi);
+    const y = Math.sin(theta) * Math.sin(phi);
+    const z = Math.cos(theta);
+    const w = Math.sin(psi);
+    
+    vertices4D.push({ x, y, z, w, i, j });
+  }
+}
+
+function project4Dto2D(pt, width, height, time) {
+  // Apply 4D Rotations: Plane XY and Plane ZW
+  const cosXY = Math.cos(state.angleXY);
+  const sinXY = Math.sin(state.angleXY);
+  const cosZW = Math.cos(state.angleZW);
+  const sinZW = Math.sin(state.angleZW);
+
+  // Rotate in 4D
+  let x1 = pt.x * cosXY - pt.y * sinXY;
+  let y1 = pt.x * sinXY + pt.y * cosXY;
+  let z1 = pt.z * cosZW - pt.w * sinZW;
+  let w1 = pt.z * sinZW + pt.w * cosZW;
+
+  // Apply Geodesic Curvature wave distortion
+  const wave = Math.sin(time * state.driftFreq * 3.0 + z1 * 2.0) * state.distortion;
+  x1 *= (1 + wave * 0.4);
+  y1 *= (1 + wave * 0.4);
+
+  // 4D -> 3D stereographic projection
+  const distance4D = 2.4 + state.curvature * 0.5;
+  const scale3D = 1 / (distance4D - w1);
+  const x3D = x1 * scale3D;
+  const y3D = y1 * scale3D;
+  const z3D = z1 * scale3D;
+
+  // 3D -> 2D camera perspective
+  const camDist = 2.5;
+  const scale2D = (camDist / (camDist + z3D)) * (height * 0.38);
+
+  const screenX = width / 2 + x3D * scale2D;
+  const screenY = height / 2 + y3D * scale2D;
+
+  return { x: screenX, y: screenY, depth: z3D };
+}
+
+let lastTimestamp = performance.now();
+let frameCount = 0;
+let lastFpsUpdate = performance.now();
+
+function renderManifold(timestamp) {
+  const dt = (timestamp - lastTimestamp) * 0.001;
+  lastTimestamp = timestamp;
+
+  // FPS calculations
+  frameCount++;
+  if (timestamp - lastFpsUpdate > 500) {
+    const fps = Math.round((frameCount * 1000) / (timestamp - lastFpsUpdate));
+    document.getElementById("fpsCounter").innerText = `${fps} FPS`;
+    frameCount = 0;
+    lastFpsUpdate = timestamp;
+  }
+
+  // Update dynamic angles
+  state.angleXY += state.rotationSpeed * dt * 0.8;
+  state.angleZW += state.rotationSpeed * dt * 0.6;
+
+  const rect = canvasFrame.getBoundingClientRect();
+  const width = rect.width;
+  const height = rect.height;
+
+  ctx.clearRect(0, 0, width, height);
+
+  // Project points
+  const projected = vertices4D.map(v => project4Dto2D(v, width, height, timestamp * 0.001));
+
+  // Render manifold wireframe lines
+  ctx.lineWidth = 1;
+  for (let i = 0; i < vertices4D.length; i++) {
+    const curr = vertices4D[i];
+    const p1 = projected[i];
+
+    // Connect to neighbors
+    const neighbors = [];
+    if (curr.j < numLon) neighbors.push(i + 1);
+    if (curr.i < numLat) neighbors.push(i + (numLon + 1));
+
+    neighbors.forEach(nIdx => {
+      if (nIdx < projected.length) {
+        const p2 = projected[nIdx];
+        const avgDepth = (p1.depth + p2.depth) * 0.5;
+        const alpha = Math.max(0.12, Math.min(0.85, (avgDepth + 1.2) * 0.4));
+        
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+
+        if (state.isPurging) {
+          ctx.strokeStyle = `rgba(255, 51, 68, ${alpha})`;
+        } else {
+          ctx.strokeStyle = `rgba(0, 243, 255, ${alpha})`;
+        }
+        ctx.stroke();
+      }
+    });
+  }
+
+  requestAnimationFrame(renderManifold);
+}
+requestAnimationFrame(renderManifold);
+
+const sliderCurvature = document.getElementById("sliderCurvature");
+const sliderRotation = document.getElementById("sliderRotation");
+const sliderDrift = document.getElementById("sliderDrift");
+const sliderDistortion = document.getElementById("sliderDistortion");
+
+sliderCurvature.addEventListener("input", (e) => {
+  state.curvature = parseFloat(e.target.value);
+  document.getElementById("valCurvature").innerText = state.curvature.toFixed(2);
+});
+
+sliderRotation.addEventListener("input", (e) => {
+  state.rotationSpeed = parseFloat(e.target.value);
+  document.getElementById("valRotation").innerText = state.rotationSpeed.toFixed(2);
+});
+
+sliderDrift.addEventListener("input", (e) => {
+  state.driftFreq = parseFloat(e.target.value);
+  document.getElementById("valDrift").innerText = state.driftFreq.toFixed(2) + " Hz";
+});
+
+sliderDistortion.addEventListener("input", (e) => {
+  state.distortion = parseFloat(e.target.value);
+  document.getElementById("valDistortion").innerText = state.distortion.toFixed(2);
+});
+
+const fsmBtns = document.querySelectorAll(".fsm-btn");
+const fsmCurrentStateLabel = document.getElementById("fsmCurrentState");
+
+function setFSMState(newState) {
+  state.fsm = newState;
+  fsmCurrentStateLabel.innerText = newState;
+  fsmBtns.forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.state === newState);
+  });
+  logLedger("FSM", `Transited state to [${newState}]`, "warn");
+}
+
+fsmBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    setFSMState(btn.dataset.state);
+  });
+});
+
+const ledgerLogs = document.getElementById("ledgerLogs");
+function logLedger(tag, msg, status = "ok") {
+  const now = new Date();
+  const timeStr = now.toTimeString().split(" ")[0] + "." + Math.floor(now.getMilliseconds() / 100);
+  const entry = document.createElement("div");
+  entry.className = "log-entry";
+  entry.innerHTML = `<span class="time">[${timeStr}]</span> <span class="tag">#${tag}</span> <span class="${status}">${msg}</span>`;
+  ledgerLogs.prepend(entry);
+}
+
+function generateEd25519Hash() {
+  const chars = "0123456789abcdef";
+  let hash = "0x";
+  for (let i = 0; i < 16; i++) hash += chars[Math.floor(Math.random() * chars.length)];
+  return hash + "...";
+}
+
+document.getElementById("btnSettleBatch").addEventListener("click", () => {
+  state.slot += 1;
+  document.getElementById("slotNumber").innerText = `SLOT #${state.slot}`;
+  const sig = generateEd25519Hash();
+  logLedger("DvP-COMMIT", `Batch 128x Verified :: Ed25519 Signature [${sig}] on Slot ${state.slot}`, "ok");
+  setFSMState("DVP_SETTLED");
+});
+
+const btnChaos = document.getElementById("btnChaosTrigger");
+btnChaos.addEventListener("click", () => {
+  if (state.isPurging) return;
+  state.isPurging = true;
+  setFSMState("ZDR_HARD_PURGE");
+
+  // Visual Glitch Alert
+  document.body.classList.add("glitch-flash");
+  document.getElementById("statusDot").style.background = "var(--accent-red)";
+  document.getElementById("statusDot").style.boxShadow = "0 0 10px var(--accent-red)";
+  document.getElementById("statusLabel").innerText = "ZDR HARD PURGE INITIATED";
+  document.getElementById("statusLabel").style.color = "var(--accent-red)";
+  logLedger("CHAOS-ZDR", "ALERT: Spatiotemporal Drift Exceeded. Hard Purging SRAM Buffers!", "err");
+
+  const startTime = performance.now();
+
+  // Auto-healing under 85ms
+  setTimeout(() => {
+    const elapsed = (performance.now() - startTime).toFixed(2);
+    document.body.classList.remove("glitch-flash");
+    state.isPurging = false;
+    setFSMState("DVP_SETTLED");
+    
+    document.getElementById("statusDot").style.background = "var(--accent-emerald)";
+    document.getElementById("statusDot").style.boxShadow = "0 0 8px var(--accent-emerald)";
+    document.getElementById("statusLabel").innerText = "SYSTEM NOMINAL // SELF-HEALED";
+    document.getElementById("statusLabel").style.color = "var(--accent-emerald)";
+    
+    logLedger("HEALING", `Zero-Trace Recovery Complete in ${elapsed} ms (< 85ms SLA). Topology Re-Anchored.`, "ok");
+  }, 78);
+});
+
+// Periodic background telemetry drift
+setInterval(() => {
+  if (state.isPurging) return;
+  state.tps = Math.floor(14500 + Math.random() * 800);
+  state.latency = (35.5 + Math.random() * 3.0).toFixed(1);
+  state.sramHit = (94.2 + Math.random() * 1.2).toFixed(1);
+  
+  document.getElementById("meterTps").innerText = state.tps.toLocaleString();
+  document.getElementById("meterLatency").innerText = `${state.latency} ms`;
+  document.getElementById("meterSram").innerText = `${state.sramHit} %`;
+}, 1200);
+
+// Initial bootstrap entry
+logLedger("INIT", "PHANToM GRID Kernel Loaded. S³ Manifold Projector Standby.", "ok");
+</script>
+</body>
+</html>

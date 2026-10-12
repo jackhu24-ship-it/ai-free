@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "total_runs": 1500,
+  "total_passed": 1500,
+  "pass_rate_pct": 100.0,
+  "elapsed_sec": 0.377,
+  "matrix_breakdown": {
+    "network_rpc": 400,
+    "ast_anti_poison": 400,
+    "quant_damping": 400,
+    "layout_geometry": 300
+  },
+  "receipt_id": "PG-RECEIPT-0x84E1A90B",
+  "signer": "COMMANDER_JACK_HU",
+  "system_seal": "ASIL-D-1500-CHAOS-VERIFIED",
+  "timestamp": 1791714839.3003113
+}

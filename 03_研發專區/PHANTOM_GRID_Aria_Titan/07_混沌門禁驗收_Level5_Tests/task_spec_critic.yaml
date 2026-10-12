@@ -1,0 +1,9 @@
+﻿schema_version: "2.4.0-phantom"
+task_name: "phantom_dynamic_critic_arbiter_acceptance"
+environment: "production-sealed-hpc"
+performance_targets:
+  max_eval_latency_ms: 3.0
+  damping_stepped_levels: [1.00, 1.35, 2.00]
+governance_policies:
+  circuit_breaker_threshold: 0.15
+  zdr_wipe_enforced: true

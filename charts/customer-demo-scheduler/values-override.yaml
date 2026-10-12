@@ -1,0 +1,25 @@
+# Fine-Tuned Production Overrides for Multi-Cloud Deployment
+replicaCount: 6
+
+resources:
+  limits:
+    cpu: 2000m
+    memory: 2048Mi
+  requests:
+    cpu: 200m
+    memory: 512Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 20
+  targetCPUUtilizationPercentage: 70
+
+metricsServer:
+  enabled: true
+  kubeProxyVersion: "v1.27.3"
+
+env:
+  ENVIRONMENT: "production-global"
+  LOG_LEVEL: "INFO"
+  EMERGENCY_SPECTRAL_WEBHOOK_ENABLED: "true"

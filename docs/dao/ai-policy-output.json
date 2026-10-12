@@ -1,0 +1,10 @@
+{
+  "policy_version": "ml-ai-policy-1.2",
+  "risk_score": 0.134,
+  "delegation_decision": "AUTO_APPROVE_VOTE_YES",
+  "voting_acceleration_pct": 30.0,
+  "sentiment_drift_pct": 0.08,
+  "inference_latency_ms": 0.8551000388339162,
+  "latency_sla_passed": true,
+  "status": "AI_POLICY_PREDICTION_SUCCESS"
+}

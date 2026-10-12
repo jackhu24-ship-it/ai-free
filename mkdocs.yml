@@ -1,0 +1,16 @@
+site_name: StarChain Cyber-Galaxy Documentation
+site_url: https://docs.getstarchain.com
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: teal
+    accent: cyan
+
+nav:
+  - 🏠 Home: index.md
+  - 🌌 Quantum Gateway: docs/quantum_gateway.md
+  - 🧠 WASM-Edge AI: docs/wasm_ai.md
+  - 🌱 Green Staking: docs/green_staking.md
+  - 🔒 q-STARK Contracts: docs/qstark.md
+  - 📚 API Reference: docs/cyber_galaxy_api_reference.md

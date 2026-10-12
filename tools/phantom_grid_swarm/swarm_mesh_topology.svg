@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="900" height="600" viewBox="0 0 900 600">
+  <!-- Background -->
+  <rect width="900" height="600" fill="#0d0d1a"/>
+  <!-- Grid dots -->
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+    <circle cx="1" cy="1" r="0.8" fill="#1a2040" opacity="0.5"/>
+  </pattern>
+  <rect width="900" height="600" fill="url(#grid)"/>
+  <!-- Mesh edges -->
+  <line x1="378.0" y1="108.0" x2="560.6" y2="240.67" stroke="#334466" stroke-width="2.0" opacity="0.7"/>
+  <text x="469.3" y="174.3" text-anchor="middle" fill="#556688" font-size="9" font-family="monospace">13.1ms</text>
+  <line x1="378.0" y1="108.0" x2="490.85" y2="455.33" stroke="#334466" stroke-width="3.8" opacity="0.7"/>
+  <text x="434.4" y="281.7" text-anchor="middle" fill="#556688" font-size="9" font-family="monospace">1.5ms</text>
+  <line x1="378.0" y1="108.0" x2="265.15" y2="455.33" stroke="#334466" stroke-width="3.1" opacity="0.7"/>
+  <text x="321.6" y="281.7" text-anchor="middle" fill="#556688" font-size="9" font-family="monospace">6.2ms</text>
+  <line x1="378.0" y1="108.0" x2="195.4" y2="240.67" stroke="#334466" stroke-width="3.2" opacity="0.7"/>
+  <text x="286.7" y="174.3" text-anchor="middle" fill="#556688" font-size="9" font-family="monospace">5.2ms</text>
+  <line x1="560.6" y1="240.67" x2="490.85" y2="455.33" stroke="#334466" stroke-width="1.8" opacity="0.7"/>
+  <text x="525.7" y="348.0" text-anchor="middle" fill="#556688" font-size="9" font-family="monospace">15.0ms</text>
+  <line x1="560.6" y1="240.67" x2="265.15" y2="455.33" stroke="#334466" stroke-width="1.9" opacity="0.7"/>
+  <text x="412.9" y="348.0" text-anchor="middle" fill="#556688" font-size="9" font-family="monospace">13.9ms</text>
+  <line x1="560.6" y1="240.67" x2="195.4" y2="240.67" stroke="#334466" stroke-width="1.3" opacity="0.7"/>
+  <text x="378.0" y="240.7" text-anchor="middle" fill="#556688" font-size="9" font-family="monospace">18.0ms</text>
+  <line x1="490.85" y1="455.33" x2="265.15" y2="455.33" stroke="#334466" stroke-width="3.6" opacity="0.7"/>
+  <text x="378.0" y="455.3" text-anchor="middle" fill="#556688" font-size="9" font-family="monospace">2.7ms</text>
+  <line x1="490.85" y1="455.33" x2="195.4" y2="240.67" stroke="#334466" stroke-width="2.7" opacity="0.7"/>
+  <text x="343.1" y="348.0" text-anchor="middle" fill="#556688" font-size="9" font-family="monospace">9.0ms</text>
+  <line x1="265.15" y1="455.33" x2="195.4" y2="240.67" stroke="#334466" stroke-width="3.8" opacity="0.7"/>
+  <text x="230.3" y="348.0" text-anchor="middle" fill="#556688" font-size="9" font-family="monospace">1.6ms</text>
+  <!-- Nodes -->
+  <circle cx="378.0" cy="108.0" r="16" fill="#001a33" stroke="#00d4ff" stroke-width="2.5"/>
+  <text x="378.0" y="112.0" text-anchor="middle" fill="#00d4ff" font-size="9" font-family="monospace" font-weight="bold">NODE-A</text>
+  <text x="378.0" y="137.0" text-anchor="middle" fill="#00d4ff" font-size="8" font-family="monospace">P:52 [ALIVE]</text>
+  <circle cx="560.6" cy="240.67" r="22" fill="#ffd700" stroke="#ffaa00" stroke-width="2.5"/>
+  <text x="560.6" y="244.67" text-anchor="middle" fill="#ffd700" font-size="9" font-family="monospace" font-weight="bold">NODE-B</text>
+  <text x="560.6" y="275.66999999999996" text-anchor="middle" fill="#ffd700" font-size="8" font-family="monospace">P:77 [LEADER]</text>
+  <circle cx="490.85" cy="455.33" r="16" fill="#001a33" stroke="#00d4ff" stroke-width="2.5"/>
+  <text x="490.85" y="459.33" text-anchor="middle" fill="#00d4ff" font-size="9" font-family="monospace" font-weight="bold">NODE-C</text>
+  <text x="490.85" y="484.33" text-anchor="middle" fill="#00d4ff" font-size="8" font-family="monospace">P:32 [ALIVE]</text>
+  <circle cx="265.15" cy="455.33" r="16" fill="#001a33" stroke="#00d4ff" stroke-width="2.5"/>
+  <text x="265.15" y="459.33" text-anchor="middle" fill="#00d4ff" font-size="9" font-family="monospace" font-weight="bold">NODE-D</text>
+  <text x="265.15" y="484.33" text-anchor="middle" fill="#00d4ff" font-size="8" font-family="monospace">P:12 [ALIVE]</text>
+  <circle cx="195.4" cy="240.67" r="16" fill="#001a33" stroke="#00d4ff" stroke-width="2.5"/>
+  <text x="195.4" y="244.67" text-anchor="middle" fill="#00d4ff" font-size="9" font-family="monospace" font-weight="bold">NODE-E</text>
+  <text x="195.4" y="269.66999999999996" text-anchor="middle" fill="#00d4ff" font-size="8" font-family="monospace">P:50 [ALIVE]</text>
+  <!-- Legend -->
+  <rect x="730" y="32" width="155" height="80" rx="6" fill="#0d0d1a" stroke="#334466" stroke-width="1" opacity="0.9"/>
+  <circle cx="748" cy="50" r="7" fill="#ffd700" opacity="0.9"/>
+  <text x="762" y="54" fill="#ffd700" font-size="11" font-family="monospace">Leader</text>
+  <circle cx="748" cy="72" r="7" fill="#00d4ff" opacity="0.9"/>
+  <text x="762" y="76" fill="#00d4ff" font-size="11" font-family="monospace">Alive</text>
+  <circle cx="748" cy="94" r="7" fill="#ff4444" opacity="0.9"/>
+  <text x="762" y="98" fill="#ff4444" font-size="11" font-family="monospace">Dead</text>
+  <!-- CRDT state panel -->
+  <rect x="10" y="515" width="290" height="76" rx="4" fill="#0a0a1e" stroke="#334466" opacity="0.92"/>
+  <text x="18" y="533" fill="#57a0d4" font-size="10" font-family="monospace">CRDT Node : NODE-A</text>
+  <text x="18" y="553" fill="#57a0d4" font-size="10" font-family="monospace">Live Keys : 2</text>
+  <text x="18" y="573" fill="#57a0d4" font-size="10" font-family="monospace">VClock    : {'NODE-A': 2}</text>
+  <!-- HUD top bar -->
+  <rect x="0" y="0" width="900" height="32" fill="#060612" opacity="0.92"/>
+  <text x="10" y="21" fill="#00d4ff" font-size="13" font-family="monospace" font-weight="bold">
+    PHANTOM GRID™ SWARM MESH — 2026-10-02T11:30:43Z
+  </text>
+  <text x="890" y="21" text-anchor="end" fill="#57606a"
+        font-size="10" font-family="monospace">
+    Nodes:5  Alive:5  Leader:NODE-B  |  CRDT LWW + BFT
+  </text>
+</svg>

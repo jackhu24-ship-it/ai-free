@@ -1,0 +1,22 @@
+version: "1.0.0"
+dao_name: "StarChain Planetary DAO"
+governance_token: "STAR"
+total_supply: "1,000,000,000"
+
+voting_parameters:
+  proposal_threshold_tokens: 100000
+  voting_period_days: 7
+  quorum_threshold_pct: 66.7
+  execution_timelock_hours: 24
+
+treasury_vault:
+  address: "0x7F48E219BA38812CD91238491028340192840192"
+  pqc_multisig_threshold: "3-of-5"
+
+sub_councils:
+  - name: "Technical Steering Committee (Five-Agent)"
+    lead: "Agent_Lead_小幫手"
+  - name: "Deep-Space Science Council"
+    lead: "Agent_Science_小馬"
+  - name: "Security & PQC Audit Council"
+    lead: "Agent_Security_小Ｏ"

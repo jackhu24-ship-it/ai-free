@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-10-08T00:18:07.121713Z",
+  "module": "OrchestratorMetricsDashboard",
+  "zdr_verified": true,
+  "sha256_fingerprint": "cbc5b7272ee0fe9e3cc55ad06c0bbd9d8b101cc89a02b5d384df5f171223904b",
+  "output_shape": [
+    3
+  ],
+  "output_dtype": "torch.float32",
+  "metrics": {
+    "step": 3.0,
+    "vram_gb": 51.2,
+    "vram_peak_gb": 51.2,
+    "curvature": 0.05,
+    "mean_curvature": 0.5066666666666667,
+    "is_damped": 0.0,
+    "status": "CIRCUIT_BREAKER_TRIPPED"
+  }
+}

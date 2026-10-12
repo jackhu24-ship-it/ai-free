@@ -1,0 +1,214 @@
+{
+ "weapons": [
+  {
+   "no": "前期",
+   "name": "TITANIUM AUTOMOTIVE SECURE GATEWAY & PROTOCOL FUZZER",
+   "dir": "phantom_grid_auto",
+   "cli": "pg-auto",
+   "date": "約 2026-10-02",
+   "function": "車載安全閘道與協定模糊測試",
+   "counters": "車用協定漏洞、閘道越權",
+   "seal": null
+  },
+  {
+   "no": "前期",
+   "name": "CHAOS VERIFIER",
+   "dir": "phantom_grid_chaos",
+   "cli": "pg-chaos",
+   "date": "約 2026-10-02",
+   "function": "極限混沌壓測驗證器",
+   "counters": "未知邊界缺陷、過擬合假通過",
+   "seal": null
+  },
+  {
+   "no": "前期",
+   "name": "NEON AUDIO SPECTRUM VISUALIZER & HUD ENGINE",
+   "dir": "phantom_grid_cinema",
+   "cli": "pg-cinema",
+   "date": "約 2026-10-02",
+   "function": "音訊頻譜與 HUD 波形視覺引擎",
+   "counters": "影片製作視覺素材短缺",
+   "seal": null
+  },
+  {
+   "no": "前期",
+   "name": "TITANIUM DOC ENGINE",
+   "dir": "phantom_grid_doc",
+   "cli": "pg-doc",
+   "date": "約 2026-10-02",
+   "function": "離線文件產生引擎",
+   "counters": "文件排版與交付工時",
+   "seal": null
+  },
+  {
+   "no": "前期",
+   "name": "BLACK-BOX EVENT DATA RECORDER",
+   "dir": "phantom_grid_edr",
+   "cli": "pg-edr",
+   "date": "約 2026-10-02",
+   "function": "車輛黑盒子事件記錄器",
+   "counters": "事故鑑識無證據、事件遺失",
+   "seal": null
+  },
+  {
+   "no": "前期",
+   "name": "SOME-IP / DoIP PEN-TESTER",
+   "dir": "phantom_grid_fuzz",
+   "cli": "pg-fuzz",
+   "date": "約 2026-10-02",
+   "function": "SOME-IP/DoIP 滲透與模糊測試",
+   "counters": "車載乙太網路服務漏洞",
+   "seal": null
+  },
+  {
+   "no": "前期",
+   "name": "MOBILITY & MAAS DISPATCH BRAIN",
+   "dir": "phantom_grid_mobility",
+   "cli": "pg-mobility",
+   "date": "約 2026-10-02",
+   "function": "移動即服務車隊調度",
+   "counters": "車隊閒置、派車低效",
+   "seal": null
+  },
+  {
+   "no": "前期",
+   "name": "AUTONOMOUS COGNITIVE PILOT & SRE BRAIN",
+   "dir": "phantom_grid_pilot",
+   "cli": "pg-pilot",
+   "date": "約 2026-10-02",
+   "function": "自主認知領航與 SRE 決策",
+   "counters": "營運事故、人工值班疲勞",
+   "seal": null
+  },
+  {
+   "no": "前期",
+   "name": "QUANTUM SENTINEL & L3 MATCHING ENGINE",
+   "dir": "phantom_grid_quant",
+   "cli": "pg-quant",
+   "date": "約 2026-10-02",
+   "function": "L3 撮合引擎與哨兵監控",
+   "counters": "撮合延遲、異常交易",
+   "seal": null
+  },
+  {
+   "no": "前期",
+   "name": "ZERO-DAY KERNEL SECURITY SHIELD",
+   "dir": "phantom_grid_shield",
+   "cli": "pg-shield",
+   "date": "約 2026-10-02",
+   "function": "核心層零日防護",
+   "counters": "零日提權、核心層入侵",
+   "seal": null
+  },
+  {
+   "no": "前期",
+   "name": "SWARM CRDT FLEET MESH DISPATCHER",
+   "dir": "phantom_grid_swarm",
+   "cli": "pg-swarm",
+   "date": "約 2026-10-02",
+   "function": "CRDT 群體網狀調度",
+   "counters": "斷網分區、多節點狀態衝突",
+   "seal": null
+  },
+  {
+   "no": "前期",
+   "name": "TWIN SIMULATOR",
+   "dir": "phantom_grid_twin",
+   "cli": "pg-twin",
+   "date": "約 2026-10-02",
+   "function": "數位孿生模擬器",
+   "counters": "實機試錯成本",
+   "seal": null
+  },
+  {
+   "no": "前期",
+   "name": "3D NEURAL TWIN VISUALIZER",
+   "dir": "phantom_grid_vision",
+   "cli": "pg-vision",
+   "date": "約 2026-10-02",
+   "function": "3D 神經孿生視覺化",
+   "counters": "複雜拓撲難以呈現",
+   "seal": null
+  },
+  {
+   "no": 12,
+   "name": "CRDT CLOCK & PEER SYNC",
+   "dir": "phantom_grid_crdt",
+   "cli": "pg-crdt",
+   "date": "2026-10-03",
+   "function": "CRDT 同步與時鐘/延遲異常偵測",
+   "counters": "分散式資料衝突、時鐘漂移、離群延遲",
+   "seal": "REL-20261003-016-SEALED"
+  },
+  {
+   "no": 13,
+   "name": "SOVEREIGN VAULT COLD BACKUP",
+   "dir": "phantom_grid_vault",
+   "cli": "pg-vault",
+   "date": "2026-10-03",
+   "function": "Merkle 樹冷備份與 1 秒無損還原",
+   "counters": "資料毀損、勒索/災難性遺失",
+   "seal": "REL-20261003-017-SEALED"
+  },
+  {
+   "no": 14,
+   "name": "C-V2X / DSRC RADIO CONSTELLATION",
+   "dir": "phantom_grid_radio",
+   "cli": "pg-radio",
+   "date": "2026-10-03",
+   "function": "車聯網物理層通訊與星座圖生成",
+   "counters": "V2X 訊號品質盲區、封包欄位溢位",
+   "seal": "REL-20261003-018-SEALED"
+  },
+  {
+   "no": 15,
+   "name": "BATTERY NEURAL PREDICTOR",
+   "dir": "phantom_grid_bms",
+   "cli": "pg-bms",
+   "date": "2026-10-03",
+   "function": "Thevenin 電池模型、SOH/RUL 預測、熱失控熔斷",
+   "counters": "電池衰退誤判、熱失控",
+   "seal": "REL-20261003-019-SEALED"
+  },
+  {
+   "no": 16,
+   "name": "TELEMETRY RING INGESTOR",
+   "dir": "phantom_grid_telemetry",
+   "cli": "pg-telemetry",
+   "date": "2026-10-03",
+   "function": "環形緩衝遙測攝入、CAN FD CRC-16、抖動消除(實測約 7.4 萬幀/秒)",
+   "counters": "遙測資料遺失、封包位元錯誤、時間戳亂序",
+   "seal": "REL-20261003-020-SEALED"
+  },
+  {
+   "no": 17,
+   "name": "SECURE BOOT & OTA SIGNER",
+   "dir": "phantom_grid_firmware",
+   "cli": "pg-firmware",
+   "date": "2026-10-03",
+   "function": "Ed25519 簽章驗證、差分補丁、防回滾",
+   "counters": "惡意韌體、降版攻擊、補丁被竄改",
+   "seal": "REL-20261003-021-SEALED"
+  },
+  {
+   "no": 18,
+   "name": "DETERMINISTIC TOOL CORE",
+   "dir": "phantom_grid_agent",
+   "cli": "pg-agent",
+   "date": "2026-10-03",
+   "function": "強型別參數驗證、確定性狀態機、工具護欄(未註冊/遞迴/預算/路徑穿越)",
+   "counters": "AI 幻覺工具調用、越權操作、路徑穿越、遞迴死循環",
+   "seal": "REL-20261003-022-SEALED"
+  },
+  {
+   "no": 19,
+   "name": "SOVEREIGN UNIFIED CITADEL",
+   "dir": "phantom_grid_master",
+   "cli": "pg",
+   "date": "2026-10-03",
+   "function": "全域總裝司令台、十九神兵路由聚合、即時主權大盤健康審計、星系拓撲直出",
+   "counters": "多神兵入口混亂、分散工具無統一監控、無法一鍵巡檢",
+   "seal": "REL-20261003-023-SEALED"
+  }
+ ]
+}

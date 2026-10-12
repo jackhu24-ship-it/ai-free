@@ -1,0 +1,24 @@
+﻿{
+    "version":  "1.0.0-PROD",
+    "test_suite_passed":  187,
+    "tool_name":  "phantom_grid_twin",
+    "commander_seal_id":  "SEAL-JACK-HU-PG-TWIN-20261002",
+    "artifacts":  {
+                      "test_phantom_grid_twin.py":  "18A494436201F8193F2BAB1B5AEAC996308C5191A0C58C29A9D28696FD797732",
+                      "phantom_grid_twin.py":  "0C5FE6522D4A09E6753044B77C616FD8E8BDBA67971CCAB2E578CCCD430D2410"
+                  },
+    "pass_rate":  "100.0%",
+    "cli_alias":  "pg-twin",
+    "release_id":  "REL-20261002-PG-TWIN-BOB-FORGED-002",
+    "commander":  "Jack Hu",
+    "golden_standards":  [
+                             "USCAR21_REV4_CRIMP_METALLOGRAPHY",
+                             "CAN_FD_BIT_TIMING_REGISTER_MATRIX",
+                             "ISO26262_ASIL_D_FAULT_WAVEFORM"
+                         ],
+    "builder":  "Special Ops Engineer Bob (GPU Accelerated)",
+    "customs_verifier":  "Secretary Xiaomi (AST \u0026 Vehicle Physics Verified)",
+    "sealed_at":  "2026-10-02T18:36:23+08:00",
+    "test_suite_total":  187,
+    "seal_status":  "SOVEREIGN_AUTHORITY_SEALED"
+}
