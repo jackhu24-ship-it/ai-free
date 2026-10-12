@@ -4,11 +4,8 @@ Path: tests/test_base_phantom_module_closure.py
 """
 
 import pytest
-from src.engine.modules.base import (
-    BasePhantomModule,
-    GeometryContractError,
-    VRAMGuardBreachError
-)
+
+from src.engine.modules.base import BasePhantomModule, GeometryContractError, VRAMGuardBreachError
 
 
 class MockPhantomOperator(BasePhantomModule):
@@ -32,10 +29,7 @@ class MockPhantomOperator(BasePhantomModule):
 def test_base_phantom_module_normal_lifecycle():
     """Validates nominal lifecycle execution and ZDR audit receipt."""
     op = MockPhantomOperator(name="NominalOp")
-    payload = {
-        "quaternion": [1.0, 0.0, 0.0, 0.0],
-        "val": 20.0
-    }
+    payload = {"quaternion": [1.0, 0.0, 0.0, 0.0], "val": 20.0}
     res = op(payload)
 
     assert res["status"] == "SUCCESS"
@@ -49,8 +43,8 @@ def test_base_phantom_module_geometry_contract_error():
     """Validates Phase 1 interception of distorted quaternion."""
     op = MockPhantomOperator(name="StrictGeometryOp")
     bad_payload = {
-        "quaternion": [2.0, 0.0, 0.0, 0.0], # norm = 2.0 != 1.0
-        "val": 10.0
+        "quaternion": [2.0, 0.0, 0.0, 0.0],  # norm = 2.0 != 1.0
+        "val": 10.0,
     }
     with pytest.raises(GeometryContractError) as exc:
         op(bad_payload)
@@ -61,8 +55,8 @@ def test_base_phantom_module_vram_breach_error():
     """Validates Phase 2 circuit breaker when memory exceeds limit bytes."""
     op = MockPhantomOperator(name="VRAMProtectedOp", vram_limit_bytes=1000)
     over_payload = {
-        "estimated_bytes": 5000, # Exceeds 1000 limit
-        "val": 5.0
+        "estimated_bytes": 5000,  # Exceeds 1000 limit
+        "val": 5.0,
     }
     with pytest.raises(VRAMGuardBreachError) as exc:
         op(over_payload)

@@ -7,12 +7,13 @@ Covers:
 - TaskArithmeticMerger (3.0)
 """
 
-import pytest
 import numpy as np
-from src.evolution.room_v1_sandbox.thought_mcts_scheduler import ThoughtMCTSScheduler, ThoughtNode
+
 from src.evolution.room_v1_sandbox.dpo_experience_flywheel import DPOExperienceFlywheel
+from src.evolution.room_v1_sandbox.thought_mcts_scheduler import ThoughtMCTSScheduler, ThoughtNode
 from src.evolution.room_v2_world_model.latent_world_model import LatentWorldModelPredictor
 from src.evolution.room_v3_collective.task_arithmetic_merger import TaskArithmeticMerger
+
 
 def test_thought_mcts_scheduler_1_0():
     scheduler = ThoughtMCTSScheduler(prune_threshold=0.3)
@@ -20,6 +21,7 @@ def test_thought_mcts_scheduler_1_0():
 
     # Mock candidate step evaluation
     candidates = ["Step 1: subtract 2 -> x = 3", "Step 1: add 2 -> x = 7 (error)"]
+
     def verifier(text: str) -> float:
         return 0.9 if "subtract" in text else 0.1
 
@@ -36,6 +38,7 @@ def test_thought_mcts_scheduler_1_0():
     assert backtracked == root
     assert len(root.children) == 1
 
+
 def test_dpo_experience_flywheel_1_0():
     flywheel = DPOExperienceFlywheel()
     pair = flywheel.record_experience(
@@ -43,7 +46,7 @@ def test_dpo_experience_flywheel_1_0():
         prompt="Fix division by zero",
         rejected_code="def f(x): return 1/x",
         chosen_code="def f(x): return 1/x if x != 0 else 0",
-        error_diagnostic="ZeroDivisionError"
+        error_diagnostic="ZeroDivisionError",
     )
 
     assert "sha256" in pair
@@ -54,6 +57,7 @@ def test_dpo_experience_flywheel_1_0():
     # ZDR clean
     res = flywheel.zdr_clean()
     assert res == 0.0
+
 
 def test_latent_world_model_2_0():
     np.random.seed(42)
@@ -78,21 +82,18 @@ def test_latent_world_model_2_0():
     assert res == 0.0
     assert sample == [0.0, 0.0, 0.0]
 
+
 def test_task_arithmetic_merger_3_0():
     merger = TaskArithmeticMerger(adversary_tolerance=0.20, norm_threshold=4.0)
     base = [0.0] * 10
 
     # Legitimate task vectors from 2 agents
-    tau_1 = [0.5] * 10   # norm ~= 1.58 <= 4.0
-    tau_2 = [0.8] * 10   # norm ~= 2.53 <= 4.0
+    tau_1 = [0.5] * 10  # norm ~= 1.58 <= 4.0
+    tau_2 = [0.8] * 10  # norm ~= 2.53 <= 4.0
     # Adversarial poisoned vector from malicious agent
-    tau_adv = [5.0] * 10 # norm ~= 15.8 > 4.0
+    tau_adv = [5.0] * 10  # norm ~= 15.8 > 4.0
 
-    agents = [
-        ("Agent_Geometry", tau_1),
-        ("Agent_Optics", tau_2),
-        ("Agent_Poisoner", tau_adv)
-    ]
+    agents = [("Agent_Geometry", tau_1), ("Agent_Optics", tau_2), ("Agent_Poisoner", tau_adv)]
 
     result = merger.merge(base, agents, scaling_factor=0.5)
     # The poisoner should be filtered out

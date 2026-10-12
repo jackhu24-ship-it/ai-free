@@ -10,6 +10,7 @@ Covers:
 """
 
 import pytest
+
 from src.engine.pipeline.full_mesh_connectivity_orchestrator import FullMeshConnectivityOrchestrator
 
 
@@ -21,7 +22,7 @@ def test_full_mesh_connectivity_end_to_end_pass():
         task_id="CONN_TEST_4D_202610",
         prompt="Spiral Transit in High-Velocity Geometric Corridor",
         quaternion=[1.0, 0.0, 0.0, 0.0],
-        total_steps=10
+        total_steps=10,
     )
 
     assert res["status"] == "ALL_PASS_FULL_MESH_CERTIFIED"
@@ -43,7 +44,6 @@ def test_full_mesh_connectivity_ingress_rejection():
     # Distorted quaternion with norm != 1.0 (e.g. [2.0, 0.0, 0.0, 0.0])
     with pytest.raises(ValueError) as exc:
         orchestrator.run_full_mesh_pipeline(
-            task_id="BAD_QUAT_TEST",
-            quaternion=[2.0, 0.0, 0.0, 0.0]
+            task_id="BAD_QUAT_TEST", quaternion=[2.0, 0.0, 0.0, 0.0]
         )
     assert "相機四元數未正規化" in str(exc.value)

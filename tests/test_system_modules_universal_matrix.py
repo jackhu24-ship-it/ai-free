@@ -11,12 +11,13 @@ Covers:
 import hashlib
 import hmac
 import json
+
 import pytest
 
-from src.engine.modules.album_anchor_parser import AlbumAnchorParserCore
-from src.engine.modules.reverse_analyzer import ReverseVideoAnalyzerCore
 from src.engine.kernels.gaussian_partition_kernel import GaussianPartitionBiasEngineCore
+from src.engine.modules.album_anchor_parser import AlbumAnchorParserCore
 from src.engine.modules.director_agent import DirectorAgentCore
+from src.engine.modules.reverse_analyzer import ReverseVideoAnalyzerCore
 from src.gateway.schemas.multisig_gate import MultisigGate
 
 

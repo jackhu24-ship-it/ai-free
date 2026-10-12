@@ -6,7 +6,6 @@ tests/test_brain_bridge.py
 =============================================================================
 """
 
-import pytest
 from scripts.brain_bridge import get_brain_context, run_bridge_session
 
 
@@ -21,6 +20,7 @@ def test_get_brain_context():
 def test_run_bridge_session_without_key_warning(capsys):
     # 當沒有 GEMINI_API_KEY 且非 dry-run 時輸出告警
     import os
+
     old_key = os.environ.pop("GEMINI_API_KEY", None)
     try:
         result = run_bridge_session("測試無金鑰提示", dry_run=False, load_env=False)

@@ -8,35 +8,32 @@ Covers:
 """
 
 import json
-import pytest
+
 from scripts.safe_mcp_config_injector import LosslessMCPConfigInjector
 from src.engine.zero_touch_event_bus import ZeroTouchEventBus
 from src.guards.adaptive_memory_os import AdaptiveTrimmingMemoryOS
 from src.models.mcu_digital_twin import MCUDigitalTwinVerifier
 
+
 def test_lossless_mcp_config_injector():
     injector = LosslessMCPConfigInjector()
-    existing_config = json.dumps({
-        "mcpServers": {
-            "existing_server": {
-                "command": "node",
-                "args": ["server.js"]
-            }
-        }
-    })
+    existing_config = json.dumps(
+        {"mcpServers": {"existing_server": {"command": "node", "args": ["server.js"]}}}
+    )
 
     # Non-destructive merge
     merged = injector.merge_config(
         existing_json_str=existing_config,
         server_name="phantom_grid_hub",
         command="python",
-        args=["C:\\repo\\server.py"]
+        args=["C:\\repo\\server.py"],
     )
 
     servers = merged["mcpServers"]
     assert "existing_server" in servers
     assert "phantom_grid_hub" in servers
     assert servers["phantom_grid_hub"]["command"] == "python"
+
 
 def test_zero_touch_event_bus():
     bus = ZeroTouchEventBus()
@@ -59,6 +56,7 @@ def test_zero_touch_event_bus():
     assert len(bus.dead_letter_queue) == 1
     assert "Handler crash" in bus.dead_letter_queue[0]["error"]
 
+
 def test_adaptive_trimming_memory_os():
     mem = AdaptiveTrimmingMemoryOS(max_l1_lines=10, trim_ratio=0.5)
 
@@ -79,6 +77,7 @@ def test_adaptive_trimming_memory_os():
     assert "L3_STATUTE::STATUTE_RULE_28" in entry
     assert len(mem.l3_cold_catalog) == 1
 
+
 def test_mcu_digital_twin_verifier():
     verifier = MCUDigitalTwinVerifier(mcu_model="PIC16F18313")
 
@@ -89,7 +88,9 @@ def test_mcu_digital_twin_verifier():
     assert len(res_safe["violations"]) == 0
 
     # Unsafe PWM configuration (Pin not set to output)
-    res_unsafe = verifier.configure_pwm(frequency_hz=1000, duty_cycle_percent=50.0, pin_a_output=False)
+    res_unsafe = verifier.configure_pwm(
+        frequency_hz=1000, duty_cycle_percent=50.0, pin_a_output=False
+    )
     assert res_unsafe["safe_to_burn"] is False
     assert len(res_unsafe["violations"]) > 0
     assert "未被配置為輸出" in res_unsafe["violations"][0]

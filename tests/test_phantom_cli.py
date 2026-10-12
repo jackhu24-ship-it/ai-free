@@ -8,7 +8,6 @@ tests/test_phantom_cli.py
 
 import subprocess
 import sys
-import pytest
 
 
 def test_phantom_cli_help():

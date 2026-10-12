@@ -9,11 +9,12 @@ Covers:
 """
 
 import math
+
 import pytest
 
-from src.guards.atomic_vram_manager import AtomicVRAMManager
 from src.engine.modules.minimum_snap_filter import MinimumSnapKinematicFilter
 from src.engine.modules.spatial_temporal_cross_attention import SpatialTemporalCrossAttentionCore
+from src.guards.atomic_vram_manager import AtomicVRAMManager
 
 
 def test_scenario1_golden_baseline_vram_lifecycle():
@@ -83,7 +84,7 @@ def test_scenario5_minimum_snap_interpolation():
     filter_engine = MinimumSnapKinematicFilter(max_velocity=2.0)
     valid_waypoints = [
         {"timestamp_ms": 0, "position": [0.0, 0.0, 0.0]},
-        {"timestamp_ms": 2000, "position": [1.0, 0.5, 2.0]}, # dist ~ 2.29m in 2s = 1.15m/s <= 2.0
+        {"timestamp_ms": 2000, "position": [1.0, 0.5, 2.0]},  # dist ~ 2.29m in 2s = 1.15m/s <= 2.0
     ]
     samples = filter_engine.sample_trajectory_7th_order(valid_waypoints, total_samples=50)
     assert len(samples) == 50

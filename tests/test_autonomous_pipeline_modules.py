@@ -8,10 +8,12 @@ Covers:
 """
 
 import pytest
+
 from scripts.fixed_seven_file_scaffolder import FixedSevenFileModuleScaffolder
 from src.engine.autonomous_brain_dispatcher import AutonomousBrainDispatcher
-from src.pipelines.golden_four_step_pipeline import GoldenFourStepOfflinePipeline
 from src.governance.one_second_audit_signer import OneSecondAuditReceiptSigner
+from src.pipelines.golden_four_step_pipeline import GoldenFourStepOfflinePipeline
+
 
 def test_fixed_seven_file_module_scaffolder():
     scaffolder = FixedSevenFileModuleScaffolder(workspace_root=".")
@@ -28,24 +30,24 @@ def test_fixed_seven_file_module_scaffolder():
     assert "rigidity_anchor_zdr_audit.py" in files["zdr_audit"]
     assert "rigidity_anchor_task_spec.yaml" in files["task_spec_yaml"]
 
+
 def test_autonomous_brain_dispatcher():
     dispatcher = AutonomousBrainDispatcher()
 
     # Case 1: Mathematical / tensor algorithm -> MODULE
     res_mod = dispatcher.classify_requirement(
-        title="Spatiotemporal Rigidity Anchor",
-        description="4D 剛體流形幾何約束與張量去噪算子"
+        title="Spatiotemporal Rigidity Anchor", description="4D 剛體流形幾何約束與張量去噪算子"
     )
     assert res_mod["category"] == "MODULE"
     assert "src/engine" in res_mod["target_shelf"]
 
     # Case 2: Workflow / SOP -> SKILL
     res_skill = dispatcher.classify_requirement(
-        title="Offline CI Deployment SOP",
-        description="跨辦公室協同流程與多步驟一鍵部署指南"
+        title="Offline CI Deployment SOP", description="跨辦公室協同流程與多步驟一鍵部署指南"
     )
     assert res_skill["category"] == "SKILL"
     assert "skills" in res_skill["target_shelf"]
+
 
 def test_golden_four_step_offline_pipeline():
     pipeline = GoldenFourStepOfflinePipeline(module_name="epipolar_critic")
@@ -55,15 +57,13 @@ def test_golden_four_step_offline_pipeline():
     assert res["ready_for_commander_tea_sign"] is True
     assert "[ ALL 4 TASKS PASSED - PRODUCTION READY ]" in res["final_signal"]
 
+
 def test_one_second_audit_receipt_signer():
     signer = OneSecondAuditReceiptSigner(commander_name="Jack Hu")
 
     # Generate receipt
     receipt = signer.generate_audit_receipt(
-        module_name="epipolar_critic",
-        tests_passed=4,
-        total_tests=4,
-        zdr_residual=0.0
+        module_name="epipolar_critic", tests_passed=4, total_tests=4, zdr_residual=0.0
     )
     assert receipt["all_green"] is True
     assert receipt["zdr_passed"] is True
@@ -76,10 +76,7 @@ def test_one_second_audit_receipt_signer():
 
     # Reject on failed tests
     bad_receipt = signer.generate_audit_receipt(
-        module_name="flawed_kernel",
-        tests_passed=3,
-        total_tests=4,
-        zdr_residual=0.5
+        module_name="flawed_kernel", tests_passed=3, total_tests=4, zdr_residual=0.5
     )
     with pytest.raises(ValueError):
         signer.sign_release_seal(bad_receipt)

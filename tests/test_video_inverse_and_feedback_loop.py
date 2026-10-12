@@ -5,15 +5,16 @@ Covers:
 - CriticDynamicFeedbackLoop (33% step check, PROCEED, ADJUST_BIAS, ROLLBACK_RESAMPLE)
 """
 
-import pytest
+from src.guards.critic_dynamic_feedback_loop import AgentDecision, CriticDynamicFeedbackLoop
 from src.pipelines.video_inverse_engineering_pipeline import VideoInverseEngineeringPipeline
-from src.guards.critic_dynamic_feedback_loop import CriticDynamicFeedbackLoop, AgentDecision
 
 
 def test_video_inverse_engineering_pipeline():
     """Validates the 4-phase inverse pipeline producing standard YAML spec."""
     pipeline = VideoInverseEngineeringPipeline()
-    res = pipeline.run_inverse_pipeline(source_video_name="cinematic_reference_01.mp4", duration_sec=5.0)
+    res = pipeline.run_inverse_pipeline(
+        source_video_name="cinematic_reference_01.mp4", duration_sec=5.0
+    )
 
     spec = res["spec_dict"]
     yaml_text = res["yaml_text"]

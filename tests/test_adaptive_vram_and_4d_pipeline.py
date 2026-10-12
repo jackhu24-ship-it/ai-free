@@ -7,6 +7,7 @@ Covers:
 """
 
 import pytest
+
 from src.guards.adaptive_vram_guard import AdaptiveVRAMGuard
 from src.pipelines.four_d_autonomous_production_pipeline import FourDAutonomousProductionPipeline
 
@@ -64,7 +65,7 @@ def test_four_d_autonomous_production_pipeline_sop_full_cycle():
         waypoints=valid_waypoints,
         operator_key_hex=op_key,
         auditor_key_hex=aud_key,
-        total_steps=30
+        total_steps=30,
     )
 
     assert res["status"] == "SUCCESS_CLOSED_LOOP"

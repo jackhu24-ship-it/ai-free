@@ -6,11 +6,8 @@ Covers:
 - LatentSafetyController Adaptive CFG Annealing (66% step energy stabilization)
 """
 
-import math
-import pytest
-
-from src.guards.lie_algebra_se3_guard import LieAlgebraSE3GuardCore
 from src.guards.latent_safety_controller import LatentSafetyController
+from src.guards.lie_algebra_se3_guard import LieAlgebraSE3GuardCore
 
 
 def test_lie_algebra_se3_guard_geodesic_continuity():
@@ -23,7 +20,7 @@ def test_lie_algebra_se3_guard_geodesic_continuity():
     quats = [
         [1.0, 0.0, 0.0, 0.0],
         [1.0, 0.0, 0.0, 0.0],
-        [0.7071, 0.7071, 0.0, 0.0], # Violent twist
+        [0.7071, 0.7071, 0.0, 0.0],  # Violent twist
         [1.0, 0.0, 0.0, 0.0],
         [1.0, 0.0, 0.0, 0.0],
     ]
@@ -67,20 +64,26 @@ def test_latent_safety_controller_cfg_annealing():
     controller = LatentSafetyController(max_l2_energy_threshold=4.5, default_cfg=7.5)
 
     total_steps = 30
-    check_step = int(total_steps * 0.66) # Step 19
+    check_step = int(total_steps * 0.66)  # Step 19
 
     # Non-check step -> NOMINAL
-    res_step10 = controller.compute_cfg_annealing(step_idx=10, total_steps=total_steps, latent_l2_energy=6.0)
+    res_step10 = controller.compute_cfg_annealing(
+        step_idx=10, total_steps=total_steps, latent_l2_energy=6.0
+    )
     assert res_step10["status"] == "NOMINAL"
     assert res_step10["adjusted_cfg"] == 7.5
 
     # Check step with normal energy (3.2 <= 4.5) -> PASS_CLEAN
-    res_normal = controller.compute_cfg_annealing(step_idx=check_step, total_steps=total_steps, latent_l2_energy=3.2)
+    res_normal = controller.compute_cfg_annealing(
+        step_idx=check_step, total_steps=total_steps, latent_l2_energy=3.2
+    )
     assert res_normal["status"] == "PASS_CLEAN"
     assert res_normal["adjusted_cfg"] == 7.5
 
     # Check step with high energy (6.0 > 4.5) -> CFG_ANNEALED_STABILIZED
-    res_high = controller.compute_cfg_annealing(step_idx=check_step, total_steps=total_steps, latent_l2_energy=6.0)
+    res_high = controller.compute_cfg_annealing(
+        step_idx=check_step, total_steps=total_steps, latent_l2_energy=6.0
+    )
     assert res_high["status"] == "CFG_ANNEALED_STABILIZED"
     # CFG should be annealed down: 7.5 * (4.5 / 6.0) = 5.62
     assert res_high["adjusted_cfg"] < 7.5
