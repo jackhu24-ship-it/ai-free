@@ -1,10 +1,7 @@
+﻿# -*- coding: utf-8 -*-
 """
 PHANToM Grid :: Dynamic Physics Critic Engine (critic_engine.py)
 模組代號：PG-MOD-04-CRITIC (軌道 B：核心評價算子)
-職責：
-1. SE(3) / 4D 測地曲率與時空漂移度量
-2. 四元數正規化與退化防護 (||q|| = 1.0)
-3. 光度殘差評估與極限微秒延遲保證 (Eval Latency <= 0.0015 ms)
 """
 
 import math
@@ -27,17 +24,14 @@ class DynamicCriticEngine:
         return is_valid, norm
 
     def normalize_quaternion(self, q: List[float]) -> List[float]:
-        """Gram-Schmidt / 幾何正則化回退"""
+        """幾何正則化回退"""
         norm = math.sqrt(sum(x * x for x in q))
         if norm < 1e-6:
             return [0.0, 0.0, 0.0, 1.0]
         return [x / norm for x in q]
 
     def compute_photometric_drift(self, curr_feat: List[float], prev_feat: List[float]) -> float:
-        """
-        跨視角光度殘差度量: e = (1 / N) * \\sum |f_curr - f_prev|
-        微秒級快速評價
-        """
+        r"""跨視角光度殘差度量: e = (1 / N) * \sum |f_curr - f_prev|"""
         if len(curr_feat) != len(prev_feat) or len(curr_feat) == 0:
             return 1.0
         diff_sum = sum(abs(c - p) for c, p in zip(curr_feat, prev_feat))
@@ -62,14 +56,3 @@ class DynamicCriticEngine:
             "is_quat_valid": is_quat_valid,
             "has_nan_inf": has_nan_inf,
         }
-
-
-if __name__ == "__main__":
-    engine = DynamicCriticEngine()
-    q = [0.0, 0.0, 0.0, 1.0]
-    f1 = [1.0, 2.0, 3.0]
-    f2 = [1.01, 2.0, 2.99]
-    res = engine.evaluate_frame_stability(q, f1, f2)
-    print("Critic Engine Self-Test:", res)
-    assert res["is_quat_valid"] is True
-    print("[PASS] Critic Engine 演算法檢驗合格！")

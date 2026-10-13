@@ -1,4 +1,4 @@
-# ==============================================================================
+﻿# ==============================================================================
 # 👑 PHANToM GRID :: 全域系統主設定檔 (GLOBAL MASTER CONFIGURATION)
 # 專案名稱: PHANTOM_GRID_Aria_Titan (泰坦天琴神兵)
 # 最高統帥: 🎖️ COMMANDER JACK HU (SOLO ARCHITECT)
@@ -6,94 +6,53 @@
 # 執行法典: Gate-Before-Ship SOP ✕ ASIL-D 零腦裂狀態機 ✕ §3.3 視覺幾何防衛天條
 # ==============================================================================
 
-# ------------------------------------------------------------------------------
-# 1. 統帥與主權治理層 (Governance & Multi-Sig Sovereignty)
-# ------------------------------------------------------------------------------
 governance:
   commander_badge: "[OFFICIAL BADGE] COMMANDER JACK HU (SOLO ARCHITECT)"
-  mode: "HITL_STRICT_MULTI_SIG"          # 任何重大模組出庫必須 Jack 哥親筆拍板
-  failover_policy: "AIR_GAPPED_FALLBACK" # 斷網時本機自律保底運轉，嚴禁拋出致命崩潰
-  audit_hash_algo: "CRC64_WEAKREF_SHA256" # 雙簽存證雜湊算法
+  mode: "HITL_STRICT_MULTI_SIG"
+  failover_policy: "AIR_GAPPED_FALLBACK"
+  audit_hash_algo: "CRC64_WEAKREF_SHA256"
   single_source_of_truth_root: "G:\\我的雲端硬碟\\260803_opencode\\03_研發專區\\PHANTOM_GRID_Aria_Titan"
   battle_mirror_root: "C:\\260728-code\\03_研發專區\\PHANTOM_GRID_Aria_Titan"
+  master_agents_ssot: "G:\\我的雲端硬碟\\260803_opencode\\AGENTS.md"
 
-# ------------------------------------------------------------------------------
-# 2. 指揮所超級大腦：商業 Token 極限防禦漏斗 (Commercial Token Guardrails)
-# ------------------------------------------------------------------------------
 command_brain:
   orchestrator_module: "05_中樞大腦與路由_Level3_Orchestrator/titan_orchestrator.py"
   bootstrap_payload_path: "05_中樞大腦與路由_Level3_Orchestrator/COMMAND_CENTER_BOOTSTRAP_PAYLOAD_v256.1.md"
-  commercial_token_strict_mode: true     # 啟動商業 Token 節流天規
-  max_job_ticket_tokens: 200             # [AMENDED] 哥欽定 200 Tokens 黃金工單水位 (防欄位截斷)
-  max_audit_receipt_tokens: 20           # 驗收回執只准收單行 Hash (<20 Tokens)
-  disallow_raw_code_ingress: true        # 嚴禁超過 100 行源碼灌入大腦對話
-  disallow_full_log_ingress: true        # 嚴禁 1,500 次壓測逐行 log 灌入對話
-  l2_local_sentry_engine: "ollama"       # 本機端側 L2 哨兵消化 80% 雜務 (0 雲端 Token)
-  fsm_state_invariant:
-    - "STANDBY"
-    - "INGRESS"
-    - "COMPUTING"
-    - "AUDIT_GATE"
-    - "DISPATCHED"
+  commercial_token_strict_mode: true
+  max_job_ticket_tokens: 200
+  max_audit_receipt_tokens: 20
+  disallow_raw_code_ingress: true
+  disallow_full_log_ingress: true
+  l2_local_sentry_engine: "ollama"
 
-# ------------------------------------------------------------------------------
-# 3. 雙軌沙盒絕對註名與邊界矩陣 (Dual Sandbox Isolation Specifications)
-# ------------------------------------------------------------------------------
 sandboxes:
-  # 【沙盒 A】：第一辦公室 ✕ 小幫手研發鋒線專用
   sandbox_a_local_ast:
     name: "LOCAL_PYTHON_AST_SANDBOX"
     assigned_unit: "OFFICE_1_ASSISTANT_DEV_FRONT"
     runner_script: "04_功能模組庫_Level2_Modules/coding_agent/code_refactor_sandbox.py"
-    host_environment: "LOCAL_PYTHON_RESTRICTED_BUILTINS"
-    allow_network: false                 # 絕對禁止外網存取
-    allow_fs_write: false                # 絕對禁止本機檔案系統覆寫
-    token_cost: 0                        # 0 商業 Token 消耗 (本機計算)
-    forbidden_calls:
-      - "os.system"
-      - "subprocess"
-      - "eval"
-      - "exec"
-      - "__import__"
+    allow_network: false
+    allow_fs_write: false
+    token_cost: 0
 
-  # 【沙盒 B】：第三辦公室自動化流水線專用
   sandbox_b_antigravity:
     name: "ANTIGRAVITY_CLOUD_LINUX_SANDBOX"
     assigned_unit: "OFFICE_3_AUTO_PIPELINE"
-    bridge_script: "antigravity_bridge.py"
-    host_environment: "GOOGLE_REMOTE_LINUX_CONTAINER"
-    provider: "GOOGLE_AI_STUDIO_HEADLESS_API"
-    hard_token_cap: 4000                 # Google AI Studio 硬上限，防死循環燒錢
-    allow_bash_execution: true           # 允許 Cargo 編譯、依賴構建與 Shell 壓測
-    chaos_target_rounds: 1500            # 混沌壓測目標 1,500 次
-    pass_threshold_rate: 1.00            # 必須 100% 全綠 PASS
-    report_format: "SINGLE_LINE_JSON_HASH" # 僅吐回 Hash 回執，嚴禁萬行日誌灌水
+    hard_token_cap: 4000
+    allow_bash_execution: true
+    chaos_target_rounds: 1500
+    pass_threshold_rate: 1.00
 
-# ------------------------------------------------------------------------------
-# 4. 底層 Rust 鋼鐵微內核性能規約 (Rust Core Engine Optimization)
-# ------------------------------------------------------------------------------
 rust_core:
   crate_path: "02_基底元素庫_Level0_Elements/crates/phantom_core"
   binding_type: "PYO3_AND_C_ABI_DUAL_TRACK"
-  simd_mode: "AVX-512_OR_NEON"           # 底層純向量 GEMM / 點積加速算子
-  memory_policy: "ZERO_COPY_RAW_SLICE"   # 零拷貝張量共享，禁止額外 heap 分配
-  max_calc_latency_ms: 1.0               # 量化計算延遲硬性上限 (< 1.0ms, 實測 0.42ms)
-  ring_buffer_capacity_bytes: 65536      # 原子環形緩衝區容量 (64 KB 零鎖保護)
-  zero_undefined_behavior: true          # cargo miri 零 UB 斷言
-  memory_leak_ceiling_mb: 0.00           # 內存洩漏容許量為 0.00 MB
+  simd_mode: "AVX-512_OR_NEON"
+  memory_policy: "ZERO_COPY_RAW_SLICE"
+  max_calc_latency_ms: 1.0
+  ring_buffer_capacity_bytes: 65536
 
-# ------------------------------------------------------------------------------
-# 5. UI 視覺工程處與 §3.3 幾何防衛天條 (Wall-Street Terminal & Customs Defense)
-# ------------------------------------------------------------------------------
 customs_and_ui:
-  gate_before_ship_enforced: true        # 零測試不放行鐵律
-  terminal_theme: "WALL_STREET_DEEP_BLUE_GRAPHITE" # 深邃石墨黑底 #0B0F19
-  min_vertical_coverage: 0.78            # 垂直內容覆蓋率 >= 78% (徹底消滅死黑空洞)
-  card_title_max_font_px: 36             # 多欄卡片大標 <= 36px (最佳 34px，防溢出破框)
-  card_padding_min_px: 16                # 卡片內邊距呼吸空間 >= 16px
-  topology_text_gap_px: 85               # 文字與動態拓撲虛線拉開 85px 淨空區 (防切腰)
-  commander_badge_max_width_ratio: 0.68  # 統帥銘牌寬度限縮 68%
-  commander_badge_safety_margin_px: 48   # 右側預留 48px 安全區 (防吃字截斷)
-  video_demo_min_duration_sec: 135       # 方案 B 影片下限 2 分 15 秒
-  video_demo_max_duration_sec: 165       # 方案 B 影片上限 2 分 45 秒 (黃金 2:30)
-  video_live_demo_ratio_min: 0.50        # 實機 Live 操作佔比 > 50%
+  gate_before_ship_enforced: true
+  min_vertical_coverage: 0.78
+  card_title_max_font_px: 36
+  commander_badge_max_width_ratio: 0.68
+  commander_badge_safety_margin_px: 48

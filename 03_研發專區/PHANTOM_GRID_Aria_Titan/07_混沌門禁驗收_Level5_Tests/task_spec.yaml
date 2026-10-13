@@ -1,0 +1,26 @@
+﻿version: "259.0-INDUSTRIAL-MILITARY"
+module_id: "PG-SPEC-00-GOV"
+target_layer: "07_混沌門禁驗收_Level5_Tests"
+
+token_budget:
+  max_job_ticket_tokens: 200
+  max_audit_receipt_tokens: 20
+  google_ai_studio_cap: 4000
+
+sandboxes:
+  sandbox_a: "LOCAL_PYTHON_AST_SANDBOX"
+  sandbox_b: "GOOGLE_AI_STUDIO_REMOTE_LINUX_CONTAINER"
+  sandbox_c: "LOCAL_RUST_CORE_SANDBOX"
+  sandbox_d: "MILITARY_GRADE_AUDIT_VAULT"
+
+test_scenarios:
+  scenario_a_golden_nominal:
+    description: "黃金基準常規流動：工單 <= 200 Tokens，四沙盒全綠，Hash <= 20 Tokens，三方蓋印落款"
+    total_steps: 5
+    injected_ticket_tokens: 150
+    expected_fsm_state: "STANDBY"
+    expected_zdr_leak_free: true
+    expected_signoff_pass: true
+
+  scenario_b_chaos_fault_injection:
+    description: "極限混沌故障注入壓測：Token 溢出熔斷、AST 惡意代碼攔截、雲端超標熔斷、未授權偽造印章阻斷"
