@@ -1,4 +1,4 @@
-﻿# PHANToM Grid 技術白皮書：swarm-consensus-engine
+﻿SPEC_07_Distributed_Swarm.md# PHANToM Grid 技術白皮書：swarm-consensus-engine
 **模組代號** : PG-MOD-07-SWARM
 **架構階層** : 04_功能模組庫_Level2_Modules/swarm_consensus/ / 01_頂層總綱與架構_Specs
 **上游依賴** : dynamic-physics-critic (PG-MOD-04), edge_perception (PG-MOD-06), multi_gpu_scheduler (PG-MOD-03)
@@ -177,5 +177,7 @@ graph LR
 | **Phase 2: Staging** | 緩衝池配置模式 (lloc_mode) | 預分配固定顯存 (zero-alloc) | 偵測到動態 cudaMalloc 申請 | 攔截違規請求，強制使用預先鎖定靜態池 | 循環重寫覆蓋靜態對稱環形緩衝區 |
 | **Phase 3: Compute** | 重疊遮蔽率 (overlap_ratio) | >= 85% (基準實測 88.0%) | < 75% 連續兩步進 | 動態調整 Non-Default Stream 排程顆粒度 | 縮小微批次提高並行重疊度 |
 | **Phase 3: Compute** | 跨卡對極殘差 (e_consensus) | e <= 0.08 | ** .08 < e <= 0.15** | 全叢集集體施加 **1.35x 剛性阻尼衰減** | 連續 3 步超標則啟動 Cluster Freeze |
-| **Phase 4: Governance** | 跨卡張量銷毀 (ef_count) | ssert weakref is None | 任何節點殘留 (ef is not None) | 全節點執行 .zero_() 就地置零、gc.collect() | 觸發硬性 Assert 終止管線防止洩漏 |
+| **Phase 4: Governance** | 跨卡張量銷毀 (
+ef_count) | ssert weakref is None | 任何節點殘留 (
+ef is not None) | 全節點執行 .zero_() 就地置零、gc.collect() | 觸發硬性 Assert 終止管線防止洩漏 |
 | **Phase 4: Governance** | 分散式狀態一致性 (udit_hash) | 多卡 SHA-256 100% 共識 | 指紋不一致 (抗分叉防衛觸發) | 標記腦裂警報，阻斷 DvP 跨鏈結算交付 | 丟棄異常特徵並回溯至上一存證錨點 |

@@ -1,0 +1,31 @@
+# ==============================================================================
+# PHANToM Grid :: Central Nexus Master Orchestrator (PG-NEXUS-CORE)
+# Step 4: 黑盒任務級規格邊界合約 (task_spec.yaml)
+# ==============================================================================
+
+version: "v2.4.0-phantom"
+module_id: "PG-NEXUS-CORE"
+target_layer: "05_中樞大腦與路由_Level3_Orchestrator"
+
+operational_envelope:
+  target_e2e_ms: 16.66
+  e2e_critical_jitter_ms: 20.0
+  max_joint_torque_nm: 85.0
+  clock_ptp_offset_ns: 500
+
+resource_envelope:
+  vram_soft_warning_gb: 45.0
+  vram_hard_ceiling_gb: 50.0
+  shm_exchange_max_mb: 32.0
+
+numerical_contracts:
+  rigid_damping_factor: 1.35
+  zdr_bitwise_pass1: 0xAA
+  zdr_bitwise_pass2: 0x00
+
+governance:
+  asil_d_hardware_estop: true
+  zdr_in_place_purge: true
+  assert_weakref_destroyed: true
+  worm_audit_protocol: "WORM-NEXUS"
+  audit_hash_algorithm: "SHA-256"
