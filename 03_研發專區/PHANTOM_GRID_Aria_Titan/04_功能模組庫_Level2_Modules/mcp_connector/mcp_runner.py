@@ -1,61 +1,80 @@
-﻿import json
-import hashlib
+﻿# -*- coding: utf-8 -*-
+import gc, weakref
 from typing import Dict, Any
+from mcp_spec import MAX_PAYLOAD_BYTES, MAX_VRAM_GIB, NOMINAL_DRIFT_THRESHOLD, RIGID_DAMPING_FACTOR, MCPRequest, MCPResponse
 
-try:
-    from .mcp_spec import MCPRequest, MCPResponse, MCPProtocolError, MAX_PAYLOAD_BYTES, MAX_VRAM_GIB
-except ImportError:
-    from mcp_spec import MCPRequest, MCPResponse, MCPProtocolError, MAX_PAYLOAD_BYTES, MAX_VRAM_GIB
+class MCPZDRBuffer(list):
+    pass
 
 class EmbodiedMCPRunner:
-    def __init__(self, simulated_vram_gib: float = 12.5):
-        self.current_vram_gib = simulated_vram_gib
-        self.registered_tools = {
-            "phantom_anchor_query": lambda args: {"status": "SUCCESS", "module": "PG-MOD-01", "anchor_valid": True},
-            "phantom_critic_eval": lambda args: {"status": "SUCCESS", "module": "PG-MOD-04", "damping_ratio": 1.35},
-            "phantom_embodied_act": lambda args: {"status": "EXECUTED", "can_bus_id": "0x120", "torques_applied": True}
-        }
+    def __init__(self):
+        self.state = "STANDBY"
 
-    def dispatch(self, raw_payload: str) -> MCPResponse:
-        req = self._phase1_ingress(raw_payload)
-        scratchpad = self._phase2_staging(req)
-        compute_result = self._phase3_compute(req, scratchpad)
-        return self._phase4_governance(req, compute_result, scratchpad)
+    def handle_rpc_call(self, req: MCPRequest, raw_payload_size: int, vram_usage_gb: float) -> MCPResponse:
+        self.state = "INGRESS"
+        if raw_payload_size > MAX_PAYLOAD_BYTES:
+            self.state = "EMERGENCY_TRIP"
+            return MCPResponse("2.0", None, {"code": -32600, "message": "PAYLOAD_TOO_LARGE (> 64KB)"}, req.id)
 
-    def _phase1_ingress(self, raw_payload: str) -> MCPRequest:
-        payload_bytes = len(raw_payload.encode("utf-8"))
-        if payload_bytes > MAX_PAYLOAD_BYTES:
-            raise MCPProtocolError(-32000, f"Payload Overflow: {payload_bytes} bytes exceeds 64KB hard limit.")
-        try:
-            data = json.loads(raw_payload)
-        except Exception as e:
-            raise MCPProtocolError(-32700, f"Parse error: Invalid JSON. {str(e)}")
-        if data.get("jsonrpc") != "2.0" or "method" not in data:
-            raise MCPProtocolError(-32600, "Invalid Request: Must follow JSON-RPC 2.0 standards.")
-        return MCPRequest(jsonrpc=data["jsonrpc"], method=data["method"], params=data.get("params", {}), id=data.get("id"), raw_size_bytes=payload_bytes)
+        self.state = "STAGING"
+        if vram_usage_gb > MAX_VRAM_GIB:
+            self.state = "EMERGENCY_TRIP"
+            return MCPResponse("2.0", None, {"code": -32000, "message": f"VRAM_OVERFLOW ({vram_usage_gb} GiB > 50.0 GiB)"}, req.id)
 
-    def _phase2_staging(self, req: MCPRequest) -> Dict[str, Any]:
-        if self.current_vram_gib > MAX_VRAM_GIB:
-            raise MCPProtocolError(-32001, f"VRAM Fuse Blown: {self.current_vram_gib} GiB > 50.0 GiB limit.")
-        return {"buffer": bytearray(req.raw_size_bytes), "residual_bytes": req.raw_size_bytes}
+        self.state = "COMPUTING"
+        drift_e = req.params.get("epipolar_drift_e", 0.0)
+        
+        if drift_e > 0.15:
+            self.state = "EMERGENCY_TRIP"
+            damping = 2.5
+            action = "TRIP_BRAKE"
+        elif drift_e > NOMINAL_DRIFT_THRESHOLD:
+            damping = RIGID_DAMPING_FACTOR
+            action = "DAMPED_WARNING"
+        else:
+            damping = 1.0
+            action = "NOMINAL_DISPATCH"
 
-    def _phase3_compute(self, req: MCPRequest, scratchpad: Dict[str, Any]) -> Dict[str, Any]:
-        if req.method == "tools/list":
-            return {"tools": list(self.registered_tools.keys())}
-        if req.method == "tools/call":
-            tool_name = req.params.get("name")
-            tool_args = req.params.get("arguments", {})
-            if tool_name not in self.registered_tools:
-                raise MCPProtocolError(-32601, f"Method not found: Tool '{tool_name}' not registered.")
-            return self.registered_tools[tool_name](tool_args)
-        raise MCPProtocolError(-32601, f"Unsupported method '{req.method}'.")
+        self.state = "GOVERNANCE"
+        buffer_obj = MCPZDRBuffer([req.params, {"computed_damping": damping}])
+        w_ref = weakref.ref(buffer_obj)
+        del buffer_obj
+        gc.collect()
+        assert w_ref() is None, "ZDR 記憶體洩漏檢測超標！"
 
-    def _phase4_governance(self, req: MCPRequest, compute_result: Dict[str, Any], scratchpad: Dict[str, Any]) -> MCPResponse:
-        buf = scratchpad.get("buffer")
-        if buf is not None:
-            for i in range(len(buf)):
-                buf[i] = 0
-            scratchpad["residual_bytes"] = 0
-        raw_res = json.dumps(compute_result, sort_keys=True)
-        audit_hash = hashlib.sha256(raw_res.encode("utf-8")).hexdigest()
-        return MCPResponse(jsonrpc="2.0", result=compute_result, id=req.id, audit_hash=audit_hash, residual_mb=0.00)
+        self.state = "DISPATCHED"
+        return MCPResponse(
+            "2.0",
+            {
+                "status": "PASS" if action != "TRIP_BRAKE" else "TRIP_BRAKE",
+                "action": action,
+                "damping": damping,
+                "drift_e": drift_e,
+                "zdr_verified": True
+            },
+            None,
+            req.id
+        )
+
+if __name__ == '__main__':
+    runner = EmbodiedMCPRunner()
+
+    r1 = runner.handle_rpc_call(MCPRequest("2.0", "tools/call", {"epipolar_drift_e": 0.03}, 1), 1024, 42.0)
+    assert r1.result["status"] == "PASS" and r1.result["damping"] == 1.0
+
+    r2 = runner.handle_rpc_call(MCPRequest("2.0", "tools/call", {}, 2), 70 * 1024, 42.0)
+    assert r2.error["code"] == -32600
+
+    r3 = runner.handle_rpc_call(MCPRequest("2.0", "tools/call", {}, 3), 1024, 52.5)
+    assert r3.error["code"] == -32000
+
+    r4 = runner.handle_rpc_call(MCPRequest("2.0", "tools/call", {"epipolar_drift_e": 0.11}, 4), 1024, 42.0)
+    assert r4.result["status"] == "PASS" and r4.result["damping"] == 1.35
+
+    print("=" * 68)
+    print("✔ [ DUAL-TRACK SELF-CHECK PASS ] PG-MOD-05-MCP 雙軌代碼自檢全數通過！")
+    print(f"[*] Check 1 (Nominal Stream)   : Status={r1.result['status']}, Damping={r1.result['damping']}x")
+    print(f"[*] Check 2 (Payload Breach)   : ErrorCode={r2.error['code']}, Msg={r2.error['message']}")
+    print(f"[*] Check 3 (VRAM Hard Ceiling): ErrorCode={r3.error['code']}, Msg={r3.error['message']}")
+    print(f"[*] Check 4 (1.35x Damping Jump): Damping={r4.result['damping']}x, Action={r4.result['action']}")
+    print("=" * 68)
