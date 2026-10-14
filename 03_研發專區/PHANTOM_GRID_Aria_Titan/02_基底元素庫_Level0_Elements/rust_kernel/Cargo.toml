@@ -1,0 +1,10 @@
+﻿[package]
+name = "phantom_rust_kernel"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "phantom_sram_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
