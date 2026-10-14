@@ -1,0 +1,10 @@
+﻿PHANToM GRID ARIA TITAN - OFFICIAL ARCHIVE SEAL
+===================================================
+Archive File : PHANTOM_GRID_FINAL_SEAL.zip
+Generated At : 2026-10-14 21:50:00
+Authority    : COMMANDER JACK HU X EXECUTIVE SECRETARY XIAOMI
+Receipt ID   : PG-RECEIPT-SEAL-0x9F4C2A1E8D03
+Algorithm    : SHA256
+Checksum     : E2E5F6E5C3D7F8E309D9C7CD5F3FEE1DCAD4B18E4D8E065B992E8C3D3D459EDC
+Status       : PHYSICALLY FROZEN & RATIFIED
+===================================================
