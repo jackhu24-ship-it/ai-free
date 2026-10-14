@@ -1,6 +1,6 @@
 PHANToM GRID :: ARIA-TITAN 合體模組實體放置詳細路徑拓撲
 
-Plaintext
+
 
 PHANToM\_GRID\_Aria\_Titan/
 
@@ -16,7 +16,7 @@ PHANToM\_GRID\_Aria\_Titan/
 
 │          ├── Cargo.toml                           # 宣告 crate-type = \["cdylib", "rlib"]
 
-│          └── src/ 
+│          └── src/
 
 │                       ├── lib.rs                      # C-ABI 導出介面 (#\[no\_mangle] pub extern "C")
 
@@ -71,6 +71,4 @@ PHANToM\_GRID\_Aria\_Titan/
 └── specs/                                           # 系統白皮書與架構規範
 
 &#x20;           ── spec\_c\_abi\_nexus.md                    # 零拷貝 C-ABI 介面定義白皮書
-
-
 

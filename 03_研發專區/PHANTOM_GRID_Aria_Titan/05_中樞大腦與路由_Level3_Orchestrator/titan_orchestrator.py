@@ -1,4 +1,9 @@
-﻿# -*- coding: utf-8 -*-
+﻿import os, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import path_accelerator
+path_accelerator.engage_fast_route()
+# -*- coding: utf-8 -*-
 """
 PHANToM GRID :: ARIA-TITAN (Level 3 Orchestrator)
 模組名稱：中樞大腦與專家路由 (titan_orchestrator.py)

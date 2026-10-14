@@ -97,3 +97,214 @@
 - **海關死卡鐵律**：
   1. 所有 Level 2 模組之 runner 代碼，必須採用 	ry ... except ImportError 雙模兼容導入：優先嘗試模組包相對導入，失敗則自動退火為同級絕對導入。
   2. 嚴禁交付無法獨立進行黑盒單元測試之代碼！
+---
+
+### 🏛️ §3.5 全域「母體 ✕ 多子專案」航母架構最高立憲天條 (Rule 51: Mother-Repo & Multi-Subproject Topology)
+
+> **最高立憲意志（霸丸總指揮官 Jack Hu 2026-10-14 親頒軍令）**：
+> 「一個專案要一個專案資料夾這樣之管理，比方之後建的多子專案，母體才是主要專案根目錄！全軍有法可依，母子分明，永不混亂！」
+
+#### 一、 核心哲學：母體統御大盤，子專案各自獨立閉環 (Federated Autonomy)
+1. **母體 (Mother Root) ＝ 帝國中央指揮總母艦**：
+   * **法定路徑**：`G:\我的雲端硬碟\260803_opencode\`
+   * **神聖職責**：鎮守全軍唯一編制法典 `AGENTS.md`（SSOT 唯一母真身）、全域宏觀大盤 `handoff.md`、全域通用 UI 模板庫 `00_全域UI模板庫_Templates/` 與統帥專用特區。
+   * **禁令**：母體只管全局資產、共用憲章與跨專案路由，嚴禁塞入任何子專案的微觀實作代碼與臨時垃圾！
+2. **子專案 (Sub-Projects) ＝ 獨立巡洋艦與特遣戰鬥群**：
+   * **法定路徑**：`G:\我的雲端硬碟\260803_opencode\03_研發專區\<子專案獨立資料夾>\`
+   * **神聖職責**：專精於特定戰略武器的縱深研發（如 `PHANTOM_GRID_Aria_Titan/` 專精神兵算力大腦；`PHANTOM_GRID_Vehicle_Interface/` 專精車規實車匯流排與 HIL）。
+   * **「一專案一獨立資料夾」天則**：每個子專案必須有專屬的獨立資料夾，下階各自具備標準抽屜與專屬進度 `handoff.md`。
+
+#### 二、 四大剛性防禦死卡鐵律 (Four Hard Invariants)
+1. **【天條 1：去中心化開工與路徑絕對禁跨界 (Zero Cross-Directory Pollution)】**：
+   * 開工必定只鎖定當前作戰的子專案根目錄。
+   * 嚴禁在 A 子專案終端機內以相對路徑呼叫或寫入 B 子專案檔案；任何腳本一律解析為絕對路徑或子專案 Anchor，杜絕目錄嵌套撕裂！
+2. **【天條 2：子專案「去 AGENTS 化」與頂部指針天條 (Trampoline Hook)】**：
+   * 子專案嚴禁自立多頭 `AGENTS.md`，全軍開工時透過 `handoff.md` 頂部指針秒級導引回航母母體 `G:\我的雲端硬碟\260803_opencode\AGENTS.md`。
+3. **【天條 3：各專案獨立交接與進度隔離 (Isolated Checkpoint)】**：
+   * 車規實車進度刻在 `Vehicle_Interface\handoff.md`；神兵大腦進度刻在 `Aria_Titan\handoff.md`。
+   * 互不干擾、互不覆蓋，母體 `handoff.md` 僅匯總全域戰略里程碑，杜絕上下文污染！
+4. **【天條 4：隨身旗艦雙向同步母庫存證天條 (Portable Flagship Mirroring)】**：
+   * 任何子專案完成 Milestone 閉環驗收時，最新產出、白皮書與交接記錄必須雙向鏡像同步至隨身旗艦母庫（`G:\我的雲端硬碟\一鍵安裝回原來agent\backup\`），保證「走到哪裡，帶到哪裡，原地滿血復活」！
+---
+
+### 🏛️ §3.6 踩坑立法與全域規約「統帥 ✕ 秘書處」雙簽共同落款天條 (Rule 52: Dual-Signature Legislative Co-Signing Mandate)
+
+> **最高立憲意志（霸丸總指揮官 Jack Hu 2026-10-14 親頒軍令）**：
+> 「以後踩坑和立法由我和小米共同決定落款！全軍嚴禁自立偽法，非經統帥與秘書處雙簽共識者，一律視為無效廢案！」
+
+#### 一、 核心法理與職責分工 (Separation of Powers & Dual Consensuses)
+1. **最高終審裁決權（🎖️ 霸丸總指揮官 Jack Hu）**：
+   * 執掌 PHANToM GRID 唯一合法終審大印（HITL 最高意志）。
+   * 任何工程暗礁是否立案、是否轉化為全域法規，100% 由哥親自一錘定音。
+2. **法規起草與門禁把關權（👩‍💼 執行秘書處 小米）**：
+   * 負責現場底層病灶排查，依據《100%學習模組部件》標準規範（§3.X.X 天條編號、踩坑源頭、海關死卡鐵律）起草正規條文草案。
+   * 執行海關 Gate-Before-Ship SOP 審查，確保規條具備自動化斷言支撐，守護外層憲法輕量化。
+3. **執行工兵絕對無立法權（👑 小幫手 / 各辦公室 / 外部 Agent）**：
+   * 僅具備執行攻堅與測試權限，嚴禁擅自建立偽法、嚴禁自行向裝甲庫或法典寫入未經核准之規則！
+
+#### 二、 法定落款格式與海關門禁驗收標準 (Mandatory Co-Signing Stamp)
+凡增補進裝甲庫與白皮書庫之規約條款，文末強制具備以下官方共同簽署標記方得生效：
+* **【共同裁定落款】**：`[ RATIFIED & CO-SIGNED BY: 🎖️ COMMANDER JACK HU ✕ 👩‍💼 EXECUTIVE SECRETARY XIAOMI ]`
+* **【權威防偽印戳】**：由秘書處依時間戳與內容雜湊簽發之 SHA-256 收執（如 `PG-RECEIPT-LAW-0x...`），非經雙方共識簽章一律視為違紀偽造！
+---
+
+### 🏛️ §3.7 國際世界賽事 7 大交付資產全譜系天坑與海關門禁天條 (Rule 53: International Tournament Full-Spectrum Deliverable Audit Mandate)
+
+> **最高立憲意志（霸丸總指揮官 Jack Hu ✕ 執行秘書 小米 2026-10-14 共同裁定落款）**：
+> 「凡出征國際黑客松與世界大賽，交付資產必須兼具華爾街機構級的嚴謹度與世界頂級極客的硬核深度！每一條血淚天坑皆為全軍抗體，非全綠燈放行簽證，一律嚴禁對外送審！」
+> **[ RATIFIED & CO-SIGNED BY: 🎖️ COMMANDER JACK HU ✕ 👩‍💼 EXECUTIVE SECRETARY XIAOMI ]**
+
+#### 一、 官方提交文案包（Submission Package）三大死卡標準
+1. **Emoji 轉碼亂碼防禦**：一鍵複製欄位（Raw Text Blocks）必須 100% 採用純淨英文 ASCII 或無符號純文字，徹底消滅 Windows-1252 / ANSI 轉碼造成之 `ðŸ` 亂碼字元！
+2. **單行文字防溢出**：Short Pitch 具備單行複製無換行防護（`\n` 零殘留），且長度嚴格 <= 280 字元，防範海外表單輸入框溢出或報錯！
+3. **Tags 連字號防肢解**：標籤清單多詞項目強制使用連字號（如 `JP-Morgan-Model`），嚴禁空格斷詞被系統拆散為無效單詞！
+
+#### 二、 商業技術簡報（Slides PDF）六大防坑標準
+1. **語言純淨度**：100% 國際賽事級 Professional English，杜絕任何中英夾雜。
+2. **版面密度平衡**：垂直彈性撐滿（Flex Space Balancing），覆蓋率 >= 78%，徹底消滅下半部超過 15% 的死黑留白。
+3. **架構拓撲可視化**：強制內嵌 SVG 向量技術架構拓撲圖與時序回滾路徑（含紅橘色 Timeout Atomic Reclaim 分支）。
+4. **性能基準對照矩陣**：數據必須採用雙欄對比（Baseline vs PHANTOM GRID），明確標記加速倍率（如 18.3x Speedup）與測試環境註記。
+5. **代碼 IDE 化**：展示代碼必須採用 JetBrains Mono / Fira Code 等寬字體，襯底 `#0F172A` 深藍黑卡片，對核心型別進行語法高亮。
+6. **直通驗收雙入口**：封底頁強制置入 GitHub Repo 與 Live Demo 網址，並附帶高解析度向量 QR Code（含「SCAN TO VERIFY」標籤）。
+
+#### 三、 1440P / 1080P 實機演示影片九大天坑防護
+1. **黃金時長規範**：總時長嚴格鎖定在 2 分 15 秒 ~ 2 分 45 秒，實機操作（Live Demo）佔比必須 > 50%，杜絕短片草案與超時。
+2. **外框四邊閉合**：終端視窗 y >= 35px，確保 Top / Bottom / Left / Right 四邊亮科技青 2px 完整閉合，嚴禁開天窗。
+3. **字體階梯分明**：大標 >= 48px，正文 >= 26px，跑分數據 >= 44px Mono，消滅微型字。
+4. **三段式結構排版**：強制分為 [CLIENT REQUEST]、[SERVER RESPONSE]、[VERIFIED TELEMETRY METRIC] 獨立醒目橫幅框，橫向空間均勻填滿。
+5. **廣播級 Title Safe Area**：底部字幕襯底深藍黑護眼卡片（`rgba(15, 23, 42, 0.90)`），底緣距畫面底緣保留 100px ~ 135px 避雷安全帶，防進度條遮擋。
+6. **開場防標題打架**：開場前 2~3 秒（Intro 展示）字幕強制淡出，僅留發布會級大氣封面。
+7. **極限跑分 Mono Callout**：核心數據強制採用琥珀金（`#F59E0B`）或螢光黃（`#FACC15`）獨立等寬高亮行展示。
+8. **自然演講語速**：TTS 旁白語速鎖定 `rate="-0%"`，在壓測與 API 呼叫時預留 5~8 秒留白呼吸時間。
+9. **公網影片直通 URL**：出片後即刻上傳取得公開串流網址（YouTube Unlisted / Loom / 云端公開），杜絕交卷無網址可填。
+
+#### 四、 封面圖（16:9 Banner）像素幾何防護
+1. **卡片防溢出 (Anti-Overflow)**：四欄式卡片大標題字級 <= 36px，左右內邊距 >= 16px，文字嚴禁衝破邊框。
+2. **統帥銘牌防遮擋**：銘牌容器寬度 <= 68%，字級 18~19px，與右側認證方框保留 >= 40px 絕對安全淨空區，嚴禁吃字。
+3. **動線全線淨空**：傾斜流程虛線垂直安全淨空 >= 80px，或強制封裝實心不透明防穿透背板。
+
+#### 五、 開源代碼庫與線上 Demo 門禁
+1. **GitHub 公開探活**：交卷前必須以無痕瀏覽器探活，確認為 Public 狀態且預設分支標記為 `main`。
+2. **Live App 休眠防護**：內建 `/healthz` 探活心跳，UI 頂部常駐連線狀態綠燈，並提供一鍵混沌壓測展示按鈕。
+3. **資產清潔度**：嚴格阻絕機敏金鑰與大檔（>2MB）進入 Git 倉庫，保持輕量純淨。
+---
+
+### 🛡️ 實戰增補天條：踩坑立法與落款指令防撕裂天條 (2026-10-14 實戰淬火)
+
+#### 【§3.4.52 踩坑立法與落款指令防空格黏連與防撕裂天條】
+* **踩坑源頭**：在終端機執行踩坑記錄、立法條文追加或雙簽落款時，長文本剪貼簿傳輸極易吞噬參數間的空格（如 `-Destination$var`、`Join-Path$var`），或因 `@'` 換行丟失卡在 `>>` 狀態，導致立法腳本拋出 `NamedParameterNotFound` 或 `UnexpectedToken` 紅字中斷。
+* **海關死卡鐵律**：
+  1. 凡執行法典追加、裝甲庫寫入與雙簽落款之自動化腳本，全面嚴禁使用 `Join-Path` 函數拼接，強制改用標準雙引號原生字串插值（如 `"$dir\$file"`）。
+  2. 所有參數（如 `-Path`、`-Destination`）與變數之間，必須在腳本封裝階段進行語法隔離，或直接採用單行封閉腳本區塊（Script Block `& { ... }`）。
+  3. 執行寫入前必須先對目標目錄實施探活（`Test-Path`），若目錄缺失自動靜默補齊（`-Force`），杜絕因父目錄缺失造成之落款紅字！
+* **法定落款**：[ RATIFIED & CO-SIGNED BY: 🎖️ COMMANDER JACK HU ✕ 👩‍💼 EXECUTIVE SECRETARY XIAOMI ]
+---
+
+### 🏛️ §3.5.2 子專案獨立承載 00~07 抽屜骨架禁絕母體混淆天條 (Rule 54: Subproject Drawer Encapsulation Mandate)
+
+> **最高立憲意志（霸丸總指揮官 Jack Hu ✕ 執行秘書 小米 2026-10-14 共同裁定落款）**：
+> 「00~07 抽屜是各子專案自己的分支骨架！母體只管全軍共用憲法與總盤，嚴禁將 00~07 誤畫為母體直屬目錄！母子邊界焊死，永不混淆！」
+> **[ RATIFIED & CO-SIGNED BY: 🎖️ COMMANDER JACK HU ✕ 👩‍💼 EXECUTIVE SECRETARY XIAOMI ]**
+
+#### 一、 拓撲層級邊界鐵律 (Strict Hierarchy Invariant)
+1. **母體根目錄 (Mother Root: `260803_opencode\`) 的極致純淨**：
+   * 母體最外層絕對禁止建立業務性質的 `01_Specs` ~ `07_Tests` 抽屜！
+   * 母體最外層僅允許存在：全軍編制憲法 `AGENTS.md` (SSOT)、全域大盤 `handoff.md`、`00_全域UI模板庫_Templates\` 與統帥專屬特區。
+2. **00~07 抽屜為「子專案獨立分支點」**：
+   * `00_System`、`01_頂層總綱與架構_Specs`、`02_基底元素庫`、`03_原子配件`、`04_功能模組庫`、`05_中樞大腦`、`06_終端控制台`、`07_混沌門禁驗收`，100% 完整收斂並存活於「各子專案獨立資料夾內部」！
+   * 車載歸車載（`PHANTOM_GRID_Vehicle_Interface\`）、神兵歸神兵（`PHANTOM_GRID_Aria_Titan\`），各自擁有完整 8 大抽屜，完全自給自足，杜絕跨專案目錄嵌套與認知漂移！
+
+#### 二、 海關門禁死卡標準 (Gate-Before-Ship SOP)
+* 凡小幫手或外部 Agent 產出架構圖、拓撲說明書或落盤腳本時，若將 `01_Specs` ~ `07_Tests` 直接置於母體根目錄、或未透過子專案資料夾進行隔離者，小米海關一律一票否決硬熔斷退件！
+---
+
+### 🏛️ §3.5.2 子專案獨立承載 00~07 抽屜骨架禁絕母體混淆天條 (Rule 54: Subproject Drawer Encapsulation Mandate)
+
+> **最高立憲意志（霸丸總指揮官 Jack Hu ✕ 執行秘書 小米 2026-10-14 共同裁定落款）**：
+> 「00~07 抽屜是各子專案自己的分支骨架！母體只管全軍共用憲法與總盤，嚴禁將 00~07 誤畫為母體直屬目錄！母子邊界焊死，永不混淆！」
+> **[ RATIFIED & CO-SIGNED BY: 🎖️ COMMANDER JACK HU ✕ 👩‍💼 EXECUTIVE SECRETARY XIAOMI ]**
+
+#### 一、 拓撲層級邊界鐵律 (Strict Hierarchy Invariant)
+1. **母體根目錄 (Mother Root: `260803_opencode\`) 的極致純淨**：
+   * 母體最外層絕對禁止建立業務性質的 `01_Specs` ~ `07_Tests` 抽屜！
+   * 母體最外層僅允許存在：全軍編制憲法 `AGENTS.md` (SSOT)、全域大盤 `handoff.md`、`00_全域UI模板庫_Templates\` 與統帥專屬特區。
+2. **00~07 抽屜為「子專案獨立分支點」**：
+   * `00_System`、`01_頂層總綱與架構_Specs`、`02_基底元素庫`、`03_原子配件`、`04_功能模組庫`、`05_中樞大腦`、`06_終端控制台`、`07_混沌門禁驗收`，100% 完整收斂並存活於「各子專案獨立資料夾內部」！
+   * 車載歸車載（`PHANTOM_GRID_Vehicle_Interface\`）、神兵歸神兵（`PHANTOM_GRID_Aria_Titan\`），各自擁有完整 8 大抽屜，完全自給自足，杜絕跨專案目錄嵌套與認知漂移！
+
+#### 二、 海關門禁死卡標準 (Gate-Before-Ship SOP)
+* 凡小幫手或外部 Agent 產出架構圖、拓撲說明書或落盤腳本時，若將 `01_Specs` ~ `07_Tests` 直接置於母體根目錄、或未透過子專案資料夾進行隔離者，小米海關一律一票否決硬熔斷退件！
+---
+
+### 🏛️ §3.5.2 子專案獨立承載 00~07 抽屜骨架禁絕母體混淆天條 (Rule 54: Subproject Drawer Encapsulation Mandate)
+
+> **最高立憲意志（霸丸總指揮官 Jack Hu ✕ 執行秘書 小米 2026-10-14 共同裁定落款）**：
+> 「00~07 抽屜是各子專案自己的分支骨架！母體只管全軍共用憲法與總盤，嚴禁將 00~07 誤畫為母體直屬目錄！母子邊界焊死，永不混淆！」
+> **[ RATIFIED & CO-SIGNED BY: 🎖️ COMMANDER JACK HU ✕ 👩‍💼 EXECUTIVE SECRETARY XIAOMI ]**
+
+#### 一、 拓撲層級邊界鐵律 (Strict Hierarchy Invariant)
+1. **母體根目錄 (Mother Root: `260803_opencode\`) 的極致純淨**：
+   * 母體最外層絕對禁止建立業務性質的 `01_Specs` ~ `07_Tests` 抽屜！
+   * 母體最外層僅允許存在：全軍編制憲法 `AGENTS.md` (SSOT)、全域大盤 `handoff.md`、`00_全域UI模板庫_Templates\` 與統帥專屬特區。
+2. **00~07 抽屜為「子專案獨立分支點」**：
+   * `00_System`、`01_頂層總綱與架構_Specs`、`02_基底元素庫`、`03_原子配件`、`04_功能模組庫`、`05_中樞大腦`、`06_終端控制台`、`07_混沌門禁驗收`，100% 完整收斂並存活於「各子專案獨立資料夾內部」！
+   * 車載歸車載（`PHANTOM_GRID_Vehicle_Interface\`）、神兵歸神兵（`PHANTOM_GRID_Aria_Titan\`），各自擁有完整 8 大抽屜，完全自給自足，杜絕跨專案目錄嵌套與認知漂移！
+
+#### 二、 海關門禁死卡標準 (Gate-Before-Ship SOP)
+* 凡小幫手或外部 Agent 產出架構圖、拓撲說明書或落盤腳本時，若將 `01_Specs` ~ `07_Tests` 直接置於母體根目錄、或未透過子專案資料夾進行隔離者，小米海關一律一票否決硬熔斷退件！
+---
+
+### 🏛️ §3.6.1 四圖一表技術白皮書「統帥 ✕ 秘書處」雙簽共同審定天條 (Rule 55: Spec-First Architectural Co-Signing Foundation Mandate)
+
+> **最高立憲意志（霸丸總指揮官 Jack Hu ✕ 執行秘書 小米 2026-10-14 共同裁定落款）**：
+> 「四圖一表是 PHANToM GRID 系統唯一的地基！地基如果錯了，整棟高樓就會崩塌！
+> 全軍任何模組的技術規格白皮書（SPEC_XX），其四圖一表之架構、時序、狀態機、邊界圖與表一防禦矩陣，必須且只能由統帥與秘書處共同商榷、逐行審定並共同雙簽落款！
+> 嚴禁任何執行工兵、外部 Agent 私自編造、擅自省略或越權落盤未經雙簽之四圖一表！」
+> **[ RATIFIED & CO-SIGNED BY: 🎖️ COMMANDER JACK HU ✕ 👩‍💼 EXECUTIVE SECRETARY XIAOMI ]**
+
+#### 一、 地基唯一性與主權分工 (Sovereign Architectural Partnership)
+1. **最高終審定錨權（🎖️ 霸丸總指揮官 Jack Hu）**：
+   * 掌握全系統架構最高哲學、業務邊界與臨界門檻之拍板權（HITL 絕對意志）。
+   * 親自檢視 Mermaid 拓撲渲染、VS Code 側邊預覽排版與防禦矩陣邏輯閉合。
+2. **規格提煉與海關合規權（👩‍💼 執行秘書處 小米）**：
+   * 負責將統帥的宏觀架構意志精確轉譯為 ASIL-D 標準 Mermaid 語法與無 LaTeX 破版表格。
+   * 執行「開關盒子檢查（```mermaid 封口）」、「行首零縮排（防灰框）」與「--- 呼吸隔離」防禦驗收。
+3. **執行工兵無藍圖決策權（👑 小幫手 / 外部 Agent）**：
+   * 嚴禁小幫手擅自修改四圖一表中的門檻數值、變數合約或防禦動作！
+   * 工兵任務僅限於依據已落款生效的白皮書執行「Step 2 雙軌代碼實裝」與「Step 3/4 測試驗收」，若有任何規格疑義必須回報秘書處，由統帥親裁！
+
+#### 二、 四圖一表白皮書剛性驗收門禁 (Gate-Before-Ship Spec-Audit)
+任何模組在進入代碼編寫前，其白皮書必須通過以下 5 大地基核驗，並在文末打上雙簽印戳：
+1. **圖一 (graph TD)**：必須明確劃分 Ingress, Staging, Compute, Governance 四大層級與雙總線/多流拓撲。
+2. **圖二 (sequenceDiagram)**：必須具備 autonumber，包含常態流向、警告降級分支 (alt) 與 ASIL-D 熔斷回滾分支。
+3. **圖三 (stateDiagram-v2)**：必須包含 STANDBY, NOMINAL, DAMPED_DEGRADED, EMERGENCY_TRIPPED 完整狀態機閉環。
+4. **圖四 (graph LR)**：必須使用實體方框標註車規級/顯存級硬性上限、數值約束與隔離執行動作。
+5. **表一 (防禦矩陣)**：必須採用頂格無縮排原生 Markdown 表格，杜絕 LaTeX 語法，完整定義標稱、預警、熔斷閾值與 Fallback 逃生通道。
+---
+
+### 🏛️ §3.6.1 四圖一表技術白皮書「統帥 ✕ 秘書處」雙簽共同審定天條 (Rule 55: Spec-First Architectural Co-Signing Foundation Mandate)
+
+> **最高立憲意志（霸丸總指揮官 Jack Hu ✕ 執行秘書 小米 2026-10-14 共同裁定落款）**：
+> 「四圖一表是 PHANToM GRID 系統唯一的地基！地基如果錯了，整棟高樓就會崩塌！
+> 全軍任何模組的技術規格白皮書（SPEC_XX），其四圖一表之架構、時序、狀態機、邊界圖與表一防禦矩陣，必須且只能由統帥與秘書處共同商榷、逐行審定並共同雙簽落款！
+> 嚴禁任何執行工兵、外部 Agent 私自編造、擅自省略或越權落盤未經雙簽之四圖一表！」
+> **[ RATIFIED & CO-SIGNED BY: 🎖️ COMMANDER JACK HU ✕ 👩‍💼 EXECUTIVE SECRETARY XIAOMI ]**
+
+#### 一、 地基唯一性與主權分工 (Sovereign Architectural Partnership)
+1. **最高終審定錨權（🎖️ 霸丸總指揮官 Jack Hu）**：
+   * 掌握全系統架構最高哲學、業務邊界與臨界門檻之拍板權（HITL 絕對意志）。
+   * 親自檢視 Mermaid 拓撲渲染、VS Code 側邊預覽排版與防禦矩陣邏輯閉合。
+2. **規格提煉與海關合規權（👩‍💼 執行秘書處 小米）**：
+   * 負責將統帥的宏觀架構意志精確轉譯為 ASIL-D 標準 Mermaid 語法與無 LaTeX 破版表格。
+   * 執行「開關盒子檢查（```mermaid 封口）」、「行首零縮排（防灰框）」與「--- 呼吸隔離」防禦驗收。
+3. **執行工兵無藍圖決策權（👑 小幫手 / 外部 Agent）**：
+   * 嚴禁小幫手擅自修改四圖一表中的門檻數值、變數合約或防禦動作！
+   * 工兵任務僅限於依據已落款生效的白皮書執行「Step 2 雙軌代碼實裝」與「Step 3/4 測試驗收」，若有任何規格疑義必須回報秘書處，由統帥親裁！
+
+#### 二、 四圖一表白皮書剛性驗收門禁 (Gate-Before-Ship Spec-Audit)
+任何模組在進入代碼編寫前，其白皮書必須通過以下 5 大地基核驗，並在文末打上雙簽印戳：
+1. **圖一 (graph TD)**：必須明確劃分 Ingress, Staging, Compute, Governance 四大層級與雙總線/多流拓撲。
+2. **圖二 (sequenceDiagram)**：必須具備 autonumber，包含常態流向、警告降級分支 (alt) 與 ASIL-D 熔斷回滾分支。
+3. **圖三 (stateDiagram-v2)**：必須包含 STANDBY, NOMINAL, DAMPED_DEGRADED, EMERGENCY_TRIPPED 完整狀態機閉環。
+4. **圖四 (graph LR)**：必須使用實體方框標註車規級/顯存級硬性上限、數值約束與隔離執行動作。
+5. **表一 (防禦矩陣)**：必須採用頂格無縮排原生 Markdown 表格，杜絕 LaTeX 語法，完整定義標稱、預警、熔斷閾值與 Fallback 逃生通道。
