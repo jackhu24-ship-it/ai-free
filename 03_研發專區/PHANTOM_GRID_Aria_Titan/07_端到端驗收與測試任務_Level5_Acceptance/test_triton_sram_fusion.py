@@ -1,4 +1,4 @@
-﻿"""
+"""
 PHANToM GRID - SPEC_16 Verification Suite: Triton SRAM Geometric Fusion Operator Test
 Test Cases:
 1. Normal Fusion & Latency Gate (<= 50us)
@@ -7,6 +7,10 @@ Test Cases:
 4. ZDR Zero Residual Memory Destruction Test
 """
 import sys
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 import os
 
 # Add Level 0 drawer to path

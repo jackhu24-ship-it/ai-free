@@ -1,6 +1,11 @@
-﻿# -*- coding: utf-8 -*-
-import gc, weakref
+# -*- coding: utf-8 -*-
+import sys, os, gc, weakref
 from typing import Dict, Any
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 from mcp_spec import MAX_PAYLOAD_BYTES, MAX_VRAM_GIB, NOMINAL_DRIFT_THRESHOLD, RIGID_DAMPING_FACTOR, MCPRequest, MCPResponse
 
 class MCPZDRBuffer(list):

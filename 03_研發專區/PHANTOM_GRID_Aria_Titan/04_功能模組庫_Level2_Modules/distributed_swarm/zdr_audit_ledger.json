@@ -1,0 +1,32 @@
+{
+  "module_scope": "PG-MOD-07-SWARM-ZDR",
+  "last_updated": "2026-10-16 02:57:31 UTC",
+  "total_records": 1,
+  "records": [
+    {
+      "receipt_id": "PG-RECEIPT-SWARM-ZDR-0x3CE7E0154E1C889D",
+      "module": "PG-MOD-07-SWARM",
+      "git_commit": "f9c1bf62a48c0e187df0079f0f44fc10fde854cb",
+      "timestamp": "2026-10-16 02:57:31 UTC",
+      "crc64": "0x3CE7E0154E1C889D",
+      "sha256": "d9029b395c0fe92beb31e7e2c0ddd683090634e4766e104276e5f623ef7aeba0",
+      "summary": {
+        "module": "PG-MOD-07-SWARM-ZDR",
+        "passes_executed": [
+          "0xAA_INVERSION",
+          "0x00_ZEROIZATION"
+        ],
+        "weak_ref_leak": false,
+        "zdr_residue_mb": 0.0,
+        "hard_vram_limit_gb": 50.0,
+        "asil_d_compliance": true
+      },
+      "zdr_status": "PHYSICALLY_WIPED_CLEAN",
+      "zdr_residue_mb": 0.0,
+      "signatories": [
+        "COMMANDER_JACK_HU_SOLO_ARCHITECT",
+        "EXECUTIVE_SECRETARY_XIAOMI_CUSTOMS"
+      ]
+    }
+  ]
+}

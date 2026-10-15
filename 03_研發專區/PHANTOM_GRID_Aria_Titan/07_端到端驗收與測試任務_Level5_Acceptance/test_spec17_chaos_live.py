@@ -1,7 +1,11 @@
-﻿"""
+"""
 PHANToM GRID - SPEC_17 Acceptance Suite: PTP Synchronization & Chaos Injection Test
 """
 import sys
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 import os
 
 current_dir = os.path.dirname(os.path.abspath(__file__))

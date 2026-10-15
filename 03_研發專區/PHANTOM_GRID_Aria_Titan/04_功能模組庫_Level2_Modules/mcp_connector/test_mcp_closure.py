@@ -1,5 +1,10 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 import sys, os, gc, weakref
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 from mcp_spec import MCPRequest, MCPResponse
 from mcp_runner import EmbodiedMCPRunner, MCPZDRBuffer
 

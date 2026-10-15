@@ -10,6 +10,10 @@ PHANToM Grid - Milestone 271: PG-NEXUS-CORE-M271 一鍵全管線端到端總裝�
 """
 
 import sys
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 import time
 import math
 import hashlib

@@ -1,8 +1,13 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """
 PG-MOD-14-ETH-PTP: SOME/IP & gPTP Protocol Engine Runner
 實裝 Phase 1 Ingress 至 Phase 4 Governance 完整閉環
 """
+import sys
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 import time
 import hashlib
 import gc

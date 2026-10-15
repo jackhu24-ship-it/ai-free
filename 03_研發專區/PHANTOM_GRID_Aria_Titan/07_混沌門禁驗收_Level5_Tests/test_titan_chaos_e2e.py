@@ -1,4 +1,4 @@
-﻿"""
+"""
 PHANToM GRID :: ARIA-TITAN (Level 5 Chaos Torture Test)
 模組名稱：1,500 次極限混沌門禁驗收 (test_titan_chaos_e2e.py)
 """
@@ -15,13 +15,26 @@ ROOT_DIR = os.path.abspath(os.path.join(CURRENT_DIR, ".."))
 ORCH_DIR = os.path.join(ROOT_DIR, "05_中樞大腦與路由_Level3_Orchestrator")
 CRITIC_DIR = os.path.join(ROOT_DIR, "04_功能模組庫_Level2_Modules", "dynamic_critic")
 
-# 優先掛載 dynamic_critic 防止 runner.py 撞名
+import importlib.util
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
+
+# 載入 dynamic_critic 的 runner
+critic_runner_path = os.path.join(CRITIC_DIR, "runner.py")
+spec_critic = importlib.util.spec_from_file_location("dynamic_critic_runner_mod", critic_runner_path)
+critic_mod = importlib.util.module_from_spec(spec_critic)
+# 先將 critic 目錄加入 sys.path 以滿足其內部的 relative / engine 引用
 if CRITIC_DIR not in sys.path:
     sys.path.insert(0, CRITIC_DIR)
+spec_critic.loader.exec_module(critic_mod)
+DynamicCriticRunner = critic_mod.DynamicCriticRunner
+
 if ORCH_DIR not in sys.path:
     sys.path.insert(0, ORCH_DIR)
 
-from runner import DynamicCriticRunner
 from titan_orchestrator import TitanOrchestrator
 
 

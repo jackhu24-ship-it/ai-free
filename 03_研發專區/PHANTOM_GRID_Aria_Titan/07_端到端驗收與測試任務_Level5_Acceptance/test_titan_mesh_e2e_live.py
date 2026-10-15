@@ -1,4 +1,4 @@
-﻿"""
+"""
 PHANToM GRID - SPEC_15/16 Titan Full-Stack E2E Live Integration Loop
 Integrates:
 - Level 0: Triton SRAM Geometric Fusion Kernel
@@ -6,6 +6,10 @@ Integrates:
 - Level 4: Vehicle Tactical Telemetry Display
 """
 import sys
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 import os
 import time
 

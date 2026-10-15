@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """
 PHANToM Grid :: Dynamic Physics Critic Runner (runner.py)
 模組代號：PG-MOD-04-CRITIC (軌道 A：四階段生命週期 Runner)
@@ -6,9 +6,13 @@ PHANToM Grid :: Dynamic Physics Critic Runner (runner.py)
 
 import gc
 import time
+import math
 import hashlib
 from typing import List, Dict, Any
-from .critic_engine import DynamicCriticEngine
+try:
+    from .critic_engine import DynamicCriticEngine
+except ImportError:
+    from critic_engine import DynamicCriticEngine
 
 VRAM_SOFT_WARNING_GB = 45.0
 VRAM_HARD_CEILING_GB = 50.0
@@ -96,3 +100,17 @@ class DynamicCriticRunner:
         p3 = self._phase3_compute(p1["sanitized_quat"], curr_feat, prev_feat)
         p4 = self._phase4_governance(p3)
         return {"phase1": p1, "phase2": p2, "phase3": p3, "phase4": p4}
+
+    def run_step(self, vram_usage_gb: float, pose_quat: List[float], curr_feat: List[float], prev_feat: List[float]) -> Dict[str, Any]:
+        """相容 test_titan_chaos_e2e 的呼叫介面"""
+        step_res = self.step(pose_quat=pose_quat, curr_feat=curr_feat, prev_feat=prev_feat, vram_usage_gb=vram_usage_gb)
+        fsm_state = step_res["phase3"]["fsm_state"]
+        damping = step_res["phase3"]["damping_factor"]
+        is_frozen = (fsm_state == "FREEZE") or any(math.isnan(x) for x in curr_feat)
+        return {
+            "status": "SUCCESS",
+            "zdr_purged": step_res["phase4"]["zdr_residual_mb"] == 0.00,
+            "anchor_frozen": is_frozen,
+            "action": f"{fsm_state} (DAMP: {damping}x)",
+            "step_res": step_res
+        }

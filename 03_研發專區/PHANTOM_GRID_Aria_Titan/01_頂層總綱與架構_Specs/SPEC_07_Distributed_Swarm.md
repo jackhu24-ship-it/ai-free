@@ -1,183 +1,186 @@
-﻿SPEC_07_Distributed_Swarm.md# PHANToM Grid 技術白皮書：swarm-consensus-engine
+﻿# PHANToM Grid 技術白皮書：distributed-swarm-engine
 **模組代號** : PG-MOD-07-SWARM
-**架構階層** : 04_功能模組庫_Level2_Modules/swarm_consensus/ / 01_頂層總綱與架構_Specs
-**上游依賴** : dynamic-physics-critic (PG-MOD-04), edge_perception (PG-MOD-06), multi_gpu_scheduler (PG-MOD-03)
-**下游介面** : 05_中樞大腦與路由 (titan_orchestrator.py), 全域 Solana DvP 結算合約, 跨主機 NCCL 通訊環
-**規範版本** : v2.4.0-phantom
+**架構階層** : 04_功能模組庫_Level2_Modules/distributed_swarm/
+**上游依賴** : nexus_master_brain (SPEC_13), spatial_temporal_anchor (SPEC_04), rust_sram_bridge (SPEC_18), flight_recorder_audit (SPEC_19)
+**下游介面** : 異質算力叢集 (Heterogeneous Cluster Nodes) / Solana DvP 結算合約 / 跨節點 NCCL 零拷貝調用總線
+**規範版本** : v2.5.0-phantom-titan
+**安全等級** : ISO 26262 ASIL-D 零腦裂架構
 
 ---
+
+### 📁 模組實體檔案結構樹狀圖 (方案 A: 架構抽屜宣告)
+
+```text
+PHANToM_GRID_Aria_Titan\
+├── 01_頂層總綱與架構_Specs\
+│   └── SPEC_07_Distributed_Swarm.md                 # [本檔案] 分散式異質叢集與 DvP 共識白皮書
+├── 02_基底元素庫_Level0_Elements\
+│   └── swarm_nccl_protocol.py                       # Level 0: NCCL/RDMA 跨節點雙流底層通訊原語
+├── 03_原子小配件_Level1_Parts\
+│   ├── bft_fsm_engine.py                            # Level 1: 零腦裂拜占庭容錯 (BFT) 狀態機配件
+│   └── dvp_atomic_committer.py                      # Level 1: Solana DvP 雙階段原子級結算鎖
+├── 04_功能模組庫_Level2_Modules\
+│   └── distributed_swarm\
+│       ├── swarm_spec.py                            # Level 2 軌道一: Pydantic 幾何合約與拓撲定義
+│       ├── swarm_runner.py                          # Level 2 軌道二: Triton 雙流重疊排程與四階段 Runner
+│       ├── test_closure.py                          # 閉環 1: 遮蔽率 > 85% 驗證與 BFT 腦裂熔斷單元測試
+│       ├── pipeline_integration.py                  # 閉環 2: 主管線掛載與 Non-Default Stream 雙流事件握手
+│       └── zdr_audit.py                             # 閉環 3: Scratchpad 就地清零與 S3 審計日誌存證
+└── 05_任務驗收庫_Level3_Tasks\
+    └── task_pg_mod_07_swarm\
+        ├── task_spec.yaml                           # Level 3 驗收: 50GB 顯存配額與 32 節點壓測規格
+        └── run_test_task.py                         # Level 3 驗收: Scenario A (基準) & B (混沌腦裂) 黑盒測試
+
+```
 
 ### 圖一：系統總體架構與拓撲圖 (graph TD)
 
 ```mermaid
-graph TD
-    subgraph SwarmNodes["[分散式異質叢集節點群 Rank 0..N]"]
-        Node0["叢集主導節點 (Leader Rank 0)<br/>NCCL Root / Solana RPC 接口"]
-        Node1["協同節點 A (Follower Rank 1)<br/>Edge Worker / Non-Default Stream"]
-        NodeN["協同節點 N (Follower Rank N)<br/>異質算力節點 / Pinned Pool"]
+   graph TD
+    subgraph Client_Ingress ["外部調用端 & 閘門層 (Phase 1: Ingress)"]
+        Client[Client API / Solana RPC Trigger] -->|SwarmTaskPayload| IngressGate[Pydantic V2 Ingress Validator]
+        IngressGate -->|Signature Verified| TokenBucket[多簽驗證 & Token Bucket 流量閥]
     end
-    subgraph Phase1["[Phase 1: Ingress & Distributed Handshake]"]
-        P1_NetCheck{"NCCL 心跳哨兵 & 網絡延遲檢驗 (Ping <= 10ms)"}
-        P1_RingRing["靜態無鎖通訊環 (Static NCCL Communicator)"]
-        P1_Topology["異質節點拓撲對齊 (P2P / NVLink / RDMA Direct)"]
-    end
-    subgraph Phase2["[Phase 2: Staging & Global VRAMGuard]"]
-        VRAM_Collective{"全域集體顯存守護 (單卡警戒 45GB / 全域硬紅線 50GB)"}
-        P2_ZeroAlloc["零動態分配靜態緩衝池 (Zero-Alloc Static Comm Pool)"]
-        P2_Tripwire["集體熔斷阻斷器 (Collective Tripwire: 阻斷腦裂)"]
-    end
-    subgraph Phase3["[Phase 3: Compute - 雙流重疊排程與共識聚合]"]
-        Stream_Compute["Stream 0: 本地去噪與幾何計算"]
-        Stream_Comm["Stream 1: NCCL AllReduce 異步梯度傳輸"]
-        Event_Sync{"CUDA 非阻塞事件握手 (cudaStreamWaitEvent)"}
-        Overlap_Meter["通訊遮蔽率計量器 (Target > 85%)"]
-        FSM_Arbiter{"共識 FSM 仲裁器 (跨卡殘差 e_consensus)"}
-        Stream_Compute --> Event_Sync
-        Stream_Comm --> Event_Sync
-        Event_Sync --> Overlap_Meter
-        Overlap_Meter --> FSM_Arbiter
-    end
-    subgraph Phase4["[Phase 4: Governance, DvP 結算與分散式 ZDR]"]
-        DvP_Settler["全域 DvP / FSM 原子結算器 (Solana 狀態機原子落地)"]
-        Dist_ZDR["跨節點 ZDR 原地清零銷毀器 (Multi-Rank zero_() 驗收)"]
-        Dist_Audit["跨主機 SHA-256 狀態一致性審計 (Anti-Fork Proof / 合規存證)"]
-    end
-    Node0 --> P1_NetCheck
-    Node1 --> P1_NetCheck
-    NodeN --> P1_NetCheck
-    P1_NetCheck -->|正常連通| P1_RingRing
-    P1_RingRing --> P1_Topology
-    P1_Topology --> VRAM_Collective
-    VRAM_Collective -->|< 50.0 GB| P2_ZeroAlloc
-    VRAM_Collective -->|>= 50.0 GB| P2_Tripwire
-    P2_Tripwire -->|觸發集群熔斷| Dist_ZDR
-    P2_ZeroAlloc --> Stream_Compute
-    P2_ZeroAlloc --> Stream_Comm
-    FSM_Arbiter -->|e <= 0.08| DvP_Settler
-    FSM_Arbiter -->|0.08 < e <= 0.15| Dist_ZDR
-    DvP_Settler --> Dist_ZDR
-    Dist_ZDR --> Dist_Audit
-```
 
----
+    subgraph Dual_Stream_Scheduler ["雙流重疊排程與跨節點引擎 (Phase 2: Staging)"]
+        TokenBucket --> StreamFork[Dual-Stream Scheduler Fork]
+        StreamFork -->|Task Slices| ComputeStream[CUDA Compute Stream]
+        StreamFork -->|Sync Packets| CommStream[NCCL / RDMA Comm Stream]
+        ComputeStream -.->|Event Record / Wait| CommStream
+        CommStream --> RingBuffer[Pinned Host Memory Ring Buffer]
+    end
+
+    subgraph BFT_Consensus_Core ["拜占庭 FSM 與 DvP 原子核 (Phase 3: Compute & Settle)"]
+        RingBuffer --> BFT_FSM[Byzantine FSM Engine]
+        ComputeStream --> FusedOp[Triton Fused Swarm Attention]
+        BFT_FSM -->|State Proposals| QuorumGate{Quorum >= 2f + 1 ?}
+        QuorumGate -- Yes --> AtomicCommit[DvP Atomic Settlement]
+        QuorumGate -- No (Split-Brain Risk) --> SlashBreaker[Slashing & Rollback Fallback]
+        FusedOp --> AtomicCommit
+    end
+
+    subgraph Governance_ZDR ["治理、安全隔離與審計 (Phase 4: Governance)"]
+        AtomicCommit --> S3Audit[S3 Append-Only State Log]
+        AtomicCommit --> ZDRDestroy[ZDR Zero-Fill Scratchpad]
+        SlashBreaker --> ZDRDestroy
+        ZDRDestroy --> FinalAuditCommit[Audit Hash Commit & Telemetry]
+    end
+
+```
 
 ### 圖二：全生命週期時序互動流向圖 (sequenceDiagram)
 
 ```mermaid
-sequenceDiagram
+   sequenceDiagram
     autonumber
-    actor DiT as DiT 排程主中樞 (Leader Rank 0)
-    participant GW as 叢集入口閘門 (Phase 1 Ingress)
-    participant Guard as 全域顯存哨兵 (Global VRAMGuard)
-    participant Staging as 靜態對稱記憶池 (Phase 2 Staging)
-    participant S0 as Stream 0 (本地計算流)
-    participant S1 as Stream 1 (NCCL 通訊流)
-    participant FSM as 拜占庭共識仲裁 (Phase 3 FSM)
-    participant ZDR as 跨節點銷毀與結算 (Phase 4 Governance)
-    DiT->>GW: 提交多卡跨步排程與異質拓撲配置
-    GW->>Guard: 輪詢全叢集節點顯存水位 (警戒 45GB / 熔斷 50GB)
-    alt 任一節點顯存 >= 50.0 GB 或網路心跳逾時
-        Guard-->>GW: 拋出集群飽和異常 (VRAM Meltdown)
-        GW->>ZDR: 強制執行集體清理退避
-        ZDR-->>DiT: 503 叢集降級為單卡隔離模式
-    else 顯存受控且連線綠燈
-        Guard->>Staging: 鎖定對稱通訊緩衝區 (Zero-Alloc Static Pool)
-        Staging->>S0: 派發本地神經特徵計算 (Local Compute)
-        Staging->>S1: 派發異步 NCCL AllReduce 幾何漂移指標
-        Note over S0,S1: 雙流非同步並行執行，實現通訊延遲隱藏 (>85%)
-        S0->>S0: 標記計算完成事件 Event_Comp
-        S1->>S1: 標記傳輸完成事件 Event_Comm
-        S0->>S1: 跨流非阻塞事件同步 (StreamWaitEvent)
-        S1->>FSM: 提交全局聚合對極誤差 e_consensus
-        alt 誤差正常收斂 (e <= 0.08)
-            FSM->>FSM: 認定共識達成，維持 1.0x 標準增益
-        else 跨節點抖動 (0.08 < e <= 0.15)
-            FSM->>FSM: 全叢集廣播 1.35x 剛性幾何阻尼衰減
-        else 節點嚴重離群 (e > 0.15 或拜占庭分叉)
-            FSM->>FSM: 觸發 Cluster Freeze，阻斷異常節點權重更新
-        end
-        FSM->>ZDR: 交付跨卡對齊張量與 DvP 結算憑據
-        ZDR->>ZDR: 所有 Rank 原地 zero_() 抹除中介張量
-        ZDR->>ZDR: 驗證弱引用歸零 (assert ref is None)
-        ZDR->>ZDR: 計算跨節點 SHA-256 狀態一致性指紋
-        ZDR-->>DiT: 200 OK 簽發 DvP 跨鏈結算與審計放行收執
-    end
-```
+    participant C as Swarm Client / Orchestrator
+    participant GW as Pydantic Ingress Gateway
+    participant DS as Dual-Stream Scheduler
+    participant GPU as Triton GPU Worker (Compute Stream)
+    participant NCCL as NCCL / RDMA Engine (Comm Stream)
+    participant BFT as Byzantine FSM (Quorum Engine)
+    participant ZDR as ZDR & Audit Governance
 
----
+    C->>GW: 提交 Swarm 協同任務 (TaskSpec, Batch, Epoch, Signatures)
+    GW->>GW: 驗證多簽、Payload Schema 與顯存配額預估 (< 50GB)
+    GW->>DS: 派發切片任務至雙流排程佇列
+    
+    rect rgb(20, 30, 45)
+    note right of DS: 雙流並行通訊重疊排程 (Overlap > 85%)
+    DS->>NCCL: 啟動跨節點 P2P / All-Reduce (Comm Stream)
+    DS->>GPU: 非同步排程張量注意力核心計算 (Compute Stream)
+    GPU-->>NCCL: cudaEventRecord(compute_ready)
+    NCCL-->>GPU: cudaStreamWaitEvent(comm_complete)
+    end
+
+    NCCL->>BFT: 送交各節點 Intermediate State Hashes
+    BFT->>BFT: 執行 FSM 狀態投票 ($n \ge 3f + 1$)
+    
+    alt 達成共識 (Quorum 達成無分叉)
+        BFT->>GPU: 發動 DvP 原子狀態 Commit
+        GPU->>ZDR: 產出 Settlement Block 與 State Snapshot
+    else 異常漂移或超時 (Heartbeat Timeout / Discrepancy)
+        BFT->>BFT: 觸發 1.35x 阻尼衰減 / 拒絕非法節點 Proposal
+        BFT->>ZDR: 宣告 Rollback，發送 Slashing 警報
+    end
+
+    ZDR->>ZDR: 執行 scratchpad zero_() 與弱引用銷毀
+    ZDR-->>C: 返回終態簽名與 Execution Summary (Zero-Brain Split Verified)
+
+```
 
 ### 圖三：動態數值與阻尼狀態轉移圖 (stateDiagram-v2)
 
 ```mermaid
-stateDiagram-v2
-    [*] --> CLUSTER_STANDBY : 叢集開機 / NCCL 通訊環初始化
-    CLUSTER_STANDBY --> INGRESS_VERIFY : 接收多卡步進排程
-    INGRESS_VERIFY --> DUAL_STREAM_EXEC : 節點顯存 < 50GB 且通訊握手健康
-    INGRESS_VERIFY --> COLLECTIVE_MELTDOWN : 任一節點超標 (>=50GB) 或網路死鎖
-    state DUAL_STREAM_EXEC {
-        [*] --> OverlapParallel : 啟動雙流重疊
-        OverlapParallel --> OverlapCheck : 測量通訊遮蔽率
+   stateDiagram-v2
+    [*] --> STATE_IDLE: 節點初始化完成
+
+    STATE_IDLE --> STATE_INGRESS: 收到跨節點 Swarm 任務
+    STATE_INGRESS --> STATE_DUAL_STREAM: 驗章通過且 VRAMGuard 安全 (< 50GB)
+    STATE_INGRESS --> STATE_REJECT: 驗簽失敗 / 顯存預算超標
+    
+    STATE_DUAL_STREAM --> STATE_OVERLAP_EXEC: 雙流非同步啟動 (Compute || Comm)
+    
+    state STATE_OVERLAP_EXEC {
+        [*] --> Compute_Triton
+        --
+        [*] --> Comm_NCCL
     }
-    DUAL_STREAM_EXEC --> CONSENSUS_NOMINAL : 殘差 e <= 0.08 且 遮蔽率 >= 85%
-    DUAL_STREAM_EXEC --> COLLECTIVE_DAMPING : 0.08 < e <= 0.15 或 節點延遲抖動
-    state COLLECTIVE_DAMPING {
-        [*] --> BroadcastDamp : 廣播 1.35x 剛性集群阻尼收縮
+
+    STATE_OVERLAP_EXEC --> STATE_BFT_PROPOSE: 階層計算完成 & Event 同步
+
+    state STATE_BFT_PROPOSE {
+        [*] --> PrePrepare
+        PrePrepare --> Prepare: 廣播節點狀態摘要
+        Prepare --> Commit: 收到 >= 2f+1 簽名
+        Commit --> [*]
     }
-    COLLECTIVE_DAMPING --> DRIFT_ESCALATION : 連續 3 步共識發散
-    state DRIFT_ESCALATION {
-        [*] --> ClusterFreeze : 凍結全域權重更新，啟動隔離安全快照
-    }
-    CONSENSUS_NOMINAL --> GOVERNANCE_ZDR : 共識聚合成功
-    COLLECTIVE_DAMPING --> GOVERNANCE_ZDR : 阻尼調整完成
-    DRIFT_ESCALATION --> GOVERNANCE_ZDR : 凍結降級完畢
-    COLLECTIVE_MELTDOWN --> GOVERNANCE_ZDR : 熔斷清零處置
-    state GOVERNANCE_ZDR {
-        [*] --> MultiGpuZero : 各卡原地 zero_() 實體銷毀
-        MultiGpuZero --> AntiForkVerify : 檢查弱引用與抗分叉指紋
-        AntiForkVerify --> SettlementSeal : 簽發全域 DvP / SHA-256 收執
-    }
-    GOVERNANCE_ZDR --> CLUSTER_STANDBY : 歸還對稱緩衝池，重置狀態機
+
+    STATE_BFT_PROPOSE --> STATE_DAMPING: 節點狀態散度漂移 (0.05 < Div <= 0.15)
+    STATE_DAMPING --> STATE_OVERLAP_EXEC: 注入 1.35x 步長阻尼並收縮權重
+
+    STATE_BFT_PROPOSE --> STATE_CIRCUIT_BREAKER: 檢測到雙花分叉 / 腦裂超時 (> 200ms)
+    STATE_CIRCUIT_BREAKER --> STATE_ZDR_PURGE: 凍結狀態機，執行零殘留清空
+
+    STATE_BFT_PROPOSE --> STATE_DVP_SETTLE: 共識完畢且狀態對齊
+    STATE_DVP_SETTLE --> STATE_ZDR_PURGE: 生成 Merkle Proof 並掛載 S3
+    
+    STATE_ZDR_PURGE --> STATE_IDLE: 顯存釋放、Audit Hash 寫入，重回待命
+    STATE_REJECT --> [*]
+
 ```
 
----
-
-### 圖四：多卡集體顯存守護、安全邊界與防禦隔離圖 (graph LR)
+### 圖四：安全邊界、顯存熔斷與異質網路防護隔離圖 (graph LR)
 
 ```mermaid
-graph LR
-    subgraph VRAMGuard_Collective["[多卡集體顯存守護 (Collective VRAMGuard)]"]
-        VG1["單卡軟預警: 45.0 GiB (90%)<br/>觸發靜態緩衝池非同步回收"]
-        VG2["全域硬熔斷: 50.0 GiB (100%)<br/>任一節點超標即全集群安全拒絕"]
+   graph LR
+    subgraph Network_Boundary ["異質節點通訊邊界 (Network Fortress)"]
+        NodeTraffic[Inbound Node Traffic] -->|gRPC / NCCL TLS| DDOSFilter[動態流量清洗 & 防重放攻擊]
+        DDOSFilter -->|驗簽通過| TokenGate[Byzantine Node Registry]
     end
-    subgraph Comm_Safety_Contract["[分散式通訊安全與共識邊界]"]
-        C1["通訊遮蔽率底線: Overlap Ratio >= 85%"]
-        C2["死鎖防護超時: Event Sync <= 10.0ms"]
-        C3["Rank 數值一致性: max(|Rank_i - Rank_j|) <= 1e-4"]
+
+    subgraph Memory_Safety_Ring ["顯存安全熔斷 (VRAMGuard 50GB Limit)"]
+        TokenGate --> VRAMMonitor{即時分配顯存}
+        VRAMMonitor -->|< 40GB| NormalZone[綠色安全區: 全通量雙流]
+        VRAMMonitor -->|40GB - 48GB| WarningZone[黃色警告區: 降載 Batch, 限制 Prefetch]
+        VRAMMonitor -->|> 50GB| HardTrip[紅色熔斷: OOM-Kill 逃生, 立即 ZDR 銷毀]
     end
-    subgraph Isolation_Action["[防護隔離與處置動作]"]
-        IA1["1.35x 全域剛性阻尼衰減同步"]
-        IA2["Cluster Freeze 凍結歷史緩衝區"]
-        IA3["跨節點 ZDR 原地清零與弱引用銷毀"]
+
+    subgraph BFT_State_Isolation ["狀態一致性防禦 (Zero-Split-Brain Sandbox)"]
+        NormalZone --> StateCheck{狀態雜湊偏差 e}
+        WarningZone --> StateCheck
+        StateCheck -->|e <= 0.01| FastPath[快路結算 Commit]
+        StateCheck -->|0.01 < e <= 0.05| DampingPath[自適應 1.35x 阻尼平滑修正]
+        StateCheck -->|e > 0.05| IsolationBay[拜占庭節點踢除 & Slashing 懲罰]
     end
-    VG1 --> IA1
-    VG2 --> IA3
-    C1 --> IA1
-    C2 --> IA2
-    C3 --> IA3
+
 ```
 
----
+### 📊 表一：系統資源調配、臨界邊界與防禦矩陣表
 
-### 表一：系統資源調配、臨界邊界與防禦矩陣表
-
-| 階段別 (Phase) | 核心監控指標 (Metric) | 正常規格 (Nominal) | 臨界超標門檻 (Critical) | 自動防禦處置動作 (Action) | Fallback 逃生路徑 |
+| 管線階段 (Phase) | 核心監控指標 | 正常工作規格 (Green Zone) | 臨界警告門檻 (Yellow Alert) | 硬熔斷/防禦動作 (Red Tripped) | Fallback 逃生路徑與 ZDR 處置 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Phase 1: Ingress** | 多卡顯存水位 (max_vram_peak) | <= 45.0 GiB | **> 50.0 GiB (硬熔斷)** | 觸發集群級硬熔斷，拒絕批次並阻斷注入 | 丟棄當前批次，復用前一安全幀快照 |
-| **Phase 1: Ingress** | NCCL 連通心跳 (ping_dt) | Ping 正常 (<= 5 ms) | 逾時 > 100 ms 或連線中斷 | 判定集群腦裂，強制中斷任務並隔離節點 | 自動降級為本機單卡隔離運算模式 |
-| **Phase 2: Staging** | 緩衝池配置模式 (lloc_mode) | 預分配固定顯存 (zero-alloc) | 偵測到動態 cudaMalloc 申請 | 攔截違規請求，強制使用預先鎖定靜態池 | 循環重寫覆蓋靜態對稱環形緩衝區 |
-| **Phase 3: Compute** | 重疊遮蔽率 (overlap_ratio) | >= 85% (基準實測 88.0%) | < 75% 連續兩步進 | 動態調整 Non-Default Stream 排程顆粒度 | 縮小微批次提高並行重疊度 |
-| **Phase 3: Compute** | 跨卡對極殘差 (e_consensus) | e <= 0.08 | ** .08 < e <= 0.15** | 全叢集集體施加 **1.35x 剛性阻尼衰減** | 連續 3 步超標則啟動 Cluster Freeze |
-| **Phase 4: Governance** | 跨卡張量銷毀 (
-ef_count) | ssert weakref is None | 任何節點殘留 (
-ef is not None) | 全節點執行 .zero_() 就地置零、gc.collect() | 觸發硬性 Assert 終止管線防止洩漏 |
-| **Phase 4: Governance** | 分散式狀態一致性 (udit_hash) | 多卡 SHA-256 100% 共識 | 指紋不一致 (抗分叉防衛觸發) | 標記腦裂警報，阻斷 DvP 跨鏈結算交付 | 丟棄異常特徵並回溯至上一存證錨點 |
+| **Phase 1: Ingress** | 封包合法性、Signature 驗證延遲 | 延遲 < 2.0 ms，格式通過率 100% | 單節點重試次數 >= 3 次 | 立即阻斷該 IP/節點連線，記號拉黑 | 拒絕請求，不分配 GPU Tensor 顯存 |
+| **Phase 2: Staging** | 雙流通訊遮蔽率 (Ratio)、VRAM 佔用 | Overlap Ratio >= 85%，顯存 < 40 GB | 75% <= Ratio < 85% 或 顯存 >= 45 GB | 暫停非關鍵 prefetch，將 NCCL 通訊分組降階 | 強制執行顯存垃圾回收，回退至單流串行保全機制 |
+| **Phase 3: Compute** | Triton 核心延遲、數值極值、FSM 票數 | 運算時間 < 15 ms，無 NaN/Inf，Quorum >= 2f+1 | 梯度散度 Delta >= 0.05，節點延遲抖動 > 50 ms | 觸發動態 1.35x 阻尼係數，收縮更新步長 | 隔離未簽名節點；若 Quorum 不足則拒絕狀態遷移 |
+| **Phase 4: Settle & ZDR** | DvP 結算原子性、中介張量殘留、審計 Commit | 結算 100% 成功，Scratchpad 記憶體 0 殘留 | 跨節點二階段提交 ACK 延遲 > 150 ms | 終止 DvP 交易，全域調度回滾 (Atomic Rollback) | 啟動 zero_() 暴力實體擦除，將失敗 Trace 寫入 S3 |

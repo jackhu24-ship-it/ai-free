@@ -1,5 +1,12 @@
-﻿import os, sys
+import os, sys
 from pathlib import Path
+
+if sys.stdout.encoding and sys.stdout.encoding.lower() != 'utf-8':
+    try:
+        sys.stdout.reconfigure(encoding='utf-8')
+    except Exception:
+        pass
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import path_accelerator
 path_accelerator.engage_fast_route()
@@ -9,11 +16,10 @@ PHANToM GRID :: ARIA-TITAN (Level 3 Orchestrator)
 模組名稱：中樞大腦與專家路由 (titan_orchestrator.py)
 """
 
-import os
-import sys
 import time
 import hashlib
 from typing import Dict, Any, List
+
 
 # 自動掛載上游模組路徑
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))

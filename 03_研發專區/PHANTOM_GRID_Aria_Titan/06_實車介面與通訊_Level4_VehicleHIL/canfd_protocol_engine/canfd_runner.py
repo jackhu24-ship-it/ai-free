@@ -1,9 +1,14 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """
 PG-MOD-14-HIL: CAN-FD Protocol Engine Runner
 車規等級：ISO 26262 ASIL-D / ISO 11898-2 / IEEE 802.1AS
 實裝 Phase 1 Ingress 到 Phase 4 Governance 完整閉環
 """
+import sys
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8')
 import time
 import hashlib
 import gc
