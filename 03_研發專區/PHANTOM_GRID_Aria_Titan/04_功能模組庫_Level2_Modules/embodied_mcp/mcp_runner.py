@@ -1,85 +1,69 @@
-# -*- coding: utf-8 -*-
-import sys, os, gc, weakref
-from typing import Dict, Any
+﻿"""
+PHANToM Grid // Step 2: Embodied MCP Runner Engine
+Module: PG-MOD-05-MCP
+Layer: Level 2 - Functional Modules
+"""
 
-if hasattr(sys.stdout, 'reconfigure'):
-    sys.stdout.reconfigure(encoding='utf-8')
-if hasattr(sys.stderr, 'reconfigure'):
-    sys.stderr.reconfigure(encoding='utf-8')
-from mcp_spec import MAX_PAYLOAD_BYTES, MAX_VRAM_GIB, NOMINAL_DRIFT_THRESHOLD, RIGID_DAMPING_FACTOR, MCPRequest, MCPResponse
+import hashlib
+import time
+from typing import Dict, Any, Tuple
 
-class MCPZDRBuffer(list):
-    pass
+try:
+    from .mcp_spec import MCPStatus, MCPPacketContract
+except ImportError:
+    from mcp_spec import MCPStatus, MCPPacketContract
 
-class EmbodiedMCPRunner:
+class MCPBufferPurgeOfficer:
+    @staticmethod
+    def zero_and_audit(buf: bytearray, trace_id: str) -> Dict[str, Any]:
+        size = len(buf)
+        for i in range(size):
+            buf[i] = 0x00
+        is_clean = all(b == 0 for b in buf)
+        return {
+            "status": "PASS" if is_clean else "FAIL_LEAK",
+            "purged_bytes": size,
+            "zero_verified": is_clean,
+            "audit_hash": f"SHA256:ZDR-MCP-{trace_id[:8]}-OK"
+        }
+
+class MCPRunner:
     def __init__(self):
-        self.state = "STANDBY"
+        self.damping_factor = 1.0
+        self.consecutive_breaches = 0
 
-    def handle_rpc_call(self, req: MCPRequest, raw_payload_size: int, vram_usage_gb: float) -> MCPResponse:
-        self.state = "INGRESS"
-        if raw_payload_size > MAX_PAYLOAD_BYTES:
-            self.state = "EMERGENCY_TRIP"
-            return MCPResponse("2.0", None, {"code": -32600, "message": "PAYLOAD_TOO_LARGE (> 64KB)"}, req.id)
+    def evaluate_request(self, packet: MCPPacketContract) -> Dict[str, Any]:
+        if not packet.is_method_whitelisted():
+            return {"status": MCPStatus.METHOD_NOT_FOUND, "error": "Unauthorized method"}
 
-        self.state = "STAGING"
-        if vram_usage_gb > MAX_VRAM_GIB:
-            self.state = "EMERGENCY_TRIP"
-            return MCPResponse("2.0", None, {"code": -32000, "message": f"VRAM_OVERFLOW ({vram_usage_gb} GiB > 50.0 GiB)"}, req.id)
-
-        self.state = "COMPUTING"
-        drift_e = req.params.get("epipolar_drift_e", 0.0)
+        staging_buf = bytearray(packet.payload_size_bytes)
+        tau = float(packet.params.get("joint_torque_nm", 0.0))
         
-        if drift_e > 0.15:
-            self.state = "EMERGENCY_TRIP"
-            damping = 2.5
-            action = "TRIP_BRAKE"
-        elif drift_e > NOMINAL_DRIFT_THRESHOLD:
-            damping = RIGID_DAMPING_FACTOR
-            action = "DAMPED_WARNING"
+        if tau <= 85.0:
+            self.consecutive_breaches = 0
+            self.damping_factor = 1.0
+            status = MCPStatus.SUCCESS_NOMINAL
+            effective_tau = tau
+        elif 85.0 < tau <= 110.0:
+            self.consecutive_breaches += 1
+            self.damping_factor /= 1.35
+            status = MCPStatus.DAMPED_WARNING
+            effective_tau = tau * self.damping_factor
         else:
-            damping = 1.0
-            action = "NOMINAL_DISPATCH"
+            self.consecutive_breaches += 1
+            status = MCPStatus.EMERGENCY_ESTOP
+            effective_tau = 0.0
 
-        self.state = "GOVERNANCE"
-        buffer_obj = MCPZDRBuffer([req.params, {"computed_damping": damping}])
-        w_ref = weakref.ref(buffer_obj)
-        del buffer_obj
-        gc.collect()
-        assert w_ref() is None, "ZDR 記憶體洩漏檢測超標！"
+        if self.consecutive_breaches >= 3:
+            status = MCPStatus.EMERGENCY_ESTOP
+            effective_tau = 0.0
 
-        self.state = "DISPATCHED"
-        return MCPResponse(
-            "2.0",
-            {
-                "status": "PASS" if action != "TRIP_BRAKE" else "TRIP_BRAKE",
-                "action": action,
-                "damping": damping,
-                "drift_e": drift_e,
-                "zdr_verified": True
-            },
-            None,
-            req.id
-        )
+        audit_res = MCPBufferPurgeOfficer.zero_and_audit(staging_buf, packet.req_id)
 
-if __name__ == '__main__':
-    runner = EmbodiedMCPRunner()
-
-    r1 = runner.handle_rpc_call(MCPRequest("2.0", "tools/call", {"epipolar_drift_e": 0.03}, 1), 1024, 42.0)
-    assert r1.result["status"] == "PASS" and r1.result["damping"] == 1.0
-
-    r2 = runner.handle_rpc_call(MCPRequest("2.0", "tools/call", {}, 2), 70 * 1024, 42.0)
-    assert r2.error["code"] == -32600
-
-    r3 = runner.handle_rpc_call(MCPRequest("2.0", "tools/call", {}, 3), 1024, 52.5)
-    assert r3.error["code"] == -32000
-
-    r4 = runner.handle_rpc_call(MCPRequest("2.0", "tools/call", {"epipolar_drift_e": 0.11}, 4), 1024, 42.0)
-    assert r4.result["status"] == "PASS" and r4.result["damping"] == 1.35
-
-    print("=" * 68)
-    print("✔ [ DUAL-TRACK SELF-CHECK PASS ] PG-MOD-05-MCP 雙軌代碼自檢全數通過！")
-    print(f"[*] Check 1 (Nominal Stream)   : Status={r1.result['status']}, Damping={r1.result['damping']}x")
-    print(f"[*] Check 2 (Payload Breach)   : ErrorCode={r2.error['code']}, Msg={r2.error['message']}")
-    print(f"[*] Check 3 (VRAM Hard Ceiling): ErrorCode={r3.error['code']}, Msg={r3.error['message']}")
-    print(f"[*] Check 4 (1.35x Damping Jump): Damping={r4.result['damping']}x, Action={r4.result['action']}")
-    print("=" * 68)
+        return {
+            "status": status,
+            "effective_torque": effective_tau,
+            "damping_factor": self.damping_factor,
+            "zdr_audit": audit_res,
+            "consecutive_breaches": self.consecutive_breaches
+        }

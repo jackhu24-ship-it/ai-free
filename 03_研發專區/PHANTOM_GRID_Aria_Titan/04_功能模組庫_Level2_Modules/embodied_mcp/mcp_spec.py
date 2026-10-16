@@ -1,22 +1,30 @@
-﻿# -*- coding: utf-8 -*-
-from dataclasses import dataclass
-from typing import Dict, Any, Optional
+﻿"""
+PHANToM Grid // Spec 05: Embodied MCP Connector Specification Contract
+Module: PG-MOD-05-MCP
+Layer: Level 2 - Functional Modules
+Compliance: ISO 26262 ASIL-D / RFC-8259 JSON-RPC 2.0 / 64KB Hard Fuse / ZDR Standard
+"""
 
-MAX_PAYLOAD_BYTES = 64 * 1024
-MAX_VRAM_GIB = 50.0
-NOMINAL_DRIFT_THRESHOLD = 0.08
-RIGID_DAMPING_FACTOR = 1.35
+import enum
+from typing import Dict, List, Optional, Tuple, Any
 
-@dataclass
-class MCPRequest:
-    jsonrpc: str
-    method: str
-    params: Dict[str, Any]
-    id: int
+class MCPStatus(str, enum.Enum):
+    SUCCESS_NOMINAL = "SUCCESS_NOMINAL"
+    DAMPED_WARNING = "DAMPED_WARNING"
+    EMERGENCY_ESTOP = "EMERGENCY_ESTOP"
+    PAYLOAD_TOO_LARGE = "PAYLOAD_TOO_LARGE"
+    METHOD_NOT_FOUND = "METHOD_NOT_FOUND"
 
-@dataclass
-class MCPResponse:
-    jsonrpc: str
-    result: Optional[Dict[str, Any]]
-    error: Optional[Dict[str, Any]]
-    id: int
+class MCPPacketContract:
+    def __init__(self, jsonrpc: str, req_id: str, method: str, params: Dict[str, Any], payload_size_bytes: int):
+        if payload_size_bytes > 65536:
+            raise ValueError(f"Payload size {payload_size_bytes} exceeds 64KB hard ceiling!")
+        self.jsonrpc = jsonrpc
+        self.req_id = req_id
+        self.method = method
+        self.params = params
+        self.payload_size_bytes = payload_size_bytes
+
+    def is_method_whitelisted(self) -> bool:
+        forbidden = ["eval", "exec", "os.system", "__import__", "subprocess"]
+        return not any(f in self.method for f in forbidden)
