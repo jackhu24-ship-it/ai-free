@@ -51,6 +51,7 @@
 | **MOD-12** | 邊緣自適應控制器 (HAL) | `01_頂層總綱與架構_Specs/SPEC_12_Edge_Adaptive_Controller.md` | `04_功能模組庫_Level2_Modules/edge_adaptive_controller/` | 1kHz 伺服閉環、SVD 奇異阻尼、HAL_LOCKDOWN |
 | **MOD-13** | 中央總裝編排大腦 | `01_頂層總綱與架構_Specs/SPEC_13_Nexus_Master_Orchestrator.md` | `05_中樞大腦與路由_Level3_Orchestrator/` | PG-NEXUS-CORE 完全體、微秒級 E2E、全域 2-Pass ZDR |
 | **MOD-14** | 車規級實車介面 (HIL) | `01_頂層總綱與架構_Specs/SPEC_14_Vehicle_Interface_HIL.md` | `04_功能模組庫_Level2_Modules/canfd_protocol_engine/` | CAN-FD 矩陣、SOME/IP 乙太網、gPTP 802.1AS |
+| **MOD-CAD-01** | 接插件排版與縮放模組 | `02_模組專區_Level2_CommonModules/cad_modules/autocad_pinout_engine/SPEC_CAD_PINOUT_ENGINE.md` | `02_模組專區_Level2_CommonModules/cad_modules/autocad_pinout_engine/` | 空腳過濾、自適應等比縮放、AutoCAD 2021 AutoLISP 直通、4大擴充Hook |
 
 ---
 
@@ -74,3 +75,11 @@
 | **SB-B** | 雲端 Antigravity 橋接器 | `05_中樞大腦與路由_Level3_Orchestrator/antigravity_bridge.py` | 遠端容器橋接、1,500 次混沌壓測、單行 Hash 回執 | ⚡ 第三辦公室 |
 | **TS-GATE-A** | 沙盒 A 本地門禁自測 | `07_混沌門禁驗收_Level5_Tests/sandbox_a_local_ast_test.py` | 驗證沙盒 A 語法防投毒與單元隔離 (EXIT_CODE: 0) | 一辦 ✕ 小幫手 |
 | **TS-GATE-B** | 沙盒 B 雲端門禁驗收 | `07_混沌門禁驗收_Level5_Tests/sandbox_b_antigravity_e2e.py` | 驗收沙盒 B 1,500 次混沌壓測與單行憑證 | ⚡ 第三辦公室 |
+
+---
+
+### 五、通用單件工具模組庫 (02_模組專區_Level2_CommonModules/)
+
+| 元素代號 | 模組名稱 | 階層抽屜路徑 | 核心功能與特性 | 調用時機與提示詞觸發關鍵語 |
+| :--- | :--- | :--- | :--- | :--- |
+| **MOD-CAD-01** | 接插件引腳過濾與縮放排版引擎 | `02_模組專區_Level2_CommonModules/cad_modules/autocad_pinout_engine/` | 引腳鄰域標籤辨識、空腳 100% 自動排除、同編號線條串接、等比縮放對齊固定表格、預留 4 大外掛擴充接口 | **[關鍵語]** 「同編號串接」、「插頭引腳排版」、「空腳過濾」、「縮放填表」 |

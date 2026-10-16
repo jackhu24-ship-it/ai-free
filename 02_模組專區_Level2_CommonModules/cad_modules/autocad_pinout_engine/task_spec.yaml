@@ -1,0 +1,56 @@
+# ==============================================================================
+# PHANToM Grid :: AutoCAD Pinout Engine (PG-MOD-CAD-01-PINOUT)
+# Step 4: 黑盒任務級規格邊界合約 (task_spec.yaml)
+# ==============================================================================
+
+version: "v2.4.0-phantom"
+module_id: "PG-MOD-CAD-01-PINOUT"
+target_layer: "02_模組專區_Level2_CommonModules/cad_modules/autocad_pinout_engine"
+
+resource_envelope:
+  vram_soft_warning_gb: 45.0
+  vram_hard_ceiling_gb: 50.0
+  per_connector_latency_budget_ms: 10.0
+
+geometric_contracts:
+  min_pin_pitch_mm: 2.54
+  nominal_pin_radius_mm: 0.90
+  nominal_leadout_len_mm: 8.0
+  text_height_mm: 2.50
+  scale_factor_range:
+    min: 0.05
+    max: 20.0
+  rigid_damping_scalar: 1.35
+  text_overlap_volume_tolerance_mm3: 0.00
+
+filtering_contracts:
+  default_empty_keywords:
+    - "NC"
+    - "N/A"
+    - "RESERVED"
+    - "DNU"
+    - "UNUSED"
+    - "NOT CONNECTED"
+    - "空置"
+    - "空腳"
+    - "預留"
+    - "NONE"
+    - "NULL"
+
+embody_output:
+  target_cad_version: "AutoCAD 2021"
+  script_format: "AutoLISP (.lsp)"
+  command_trigger: "c:DrawPinoutAuto"
+  aci_layers_required:
+    - "PINOUT_PIN"
+    - "PINOUT_PWR"
+    - "PINOUT_GND"
+    - "PINOUT_SIG"
+    - "PINOUT_TEXT"
+
+governance:
+  zdr_in_place_purge: true
+  zdr_residual_ceiling_mb: 0.000000
+  audit_hash_algorithm: "SHA-256"
+  worm_receipt_prefix: "PG-RECEIPT-CAD-"
+  iso_compliance: "ASIL-D"
