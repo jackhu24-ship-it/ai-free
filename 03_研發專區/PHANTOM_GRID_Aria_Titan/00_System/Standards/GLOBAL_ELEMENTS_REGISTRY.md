@@ -57,7 +57,10 @@
 | **MOD-14-ORCH** | 車載雙總線中樞調度器 | `03_研發專區/PHANTOM_GRID_Vehicle_Interface/01_頂層總綱與架構_Specs/SPEC_15_Vehicle_Orchestrator.md` | `03_研發專區/PHANTOM_GRID_Vehicle_Interface/05_中樞大腦與路由_Level3_Orchestrator/` | 雙總線事件路由、ASIL-D 確定性狀態機、gPTP 1.25x 溫飄阻尼、50ms FTTI 熔斷、ZDR 0.00MB |
 | **MOD-16-TUI** | 華爾街深色終端戰情儀表板 | `01_頂層總綱與架構_Specs/SPEC_16_Terminal_TUI_Dashboard.md` | `06_終端控制台_Level4_CLI/` | 華爾街暗夜三欄量化佈局、ANSI 24-bit TrueColor、雙緩衝無撕裂、垂直覆蓋率 >= 78%、統帥銘牌隔離帶、60 FPS 確定性刷新、ZDR 0.00MB |
 | **MOD-CAD-01** | 接插件排版與縮放模組 | `02_模組專區_Level2_CommonModules/cad_modules/autocad_pinout_engine/SPEC_CAD_PINOUT_ENGINE.md` | `02_模組專區_Level2_CommonModules/cad_modules/autocad_pinout_engine/` | 空腳過濾、自適應等比縮放、AutoCAD 2021 AutoLISP 直通、4大擴充Hook |
+| **MOD-14-ETH-PTP** | 車載乙太網 SOME/IP 與 gPTP 引擎 | `03_研發專區/PHANTOM_GRID_Vehicle_Interface/01_頂層總綱與架構_Specs/SPEC_02_Ethernet_SOMEIP_PTP_Contract.md` | `03_研發專區/PHANTOM_GRID_Vehicle_Interface/04_功能模組庫_Level2_Modules/ethernet_someip_engine/` | 100Mbps 點雲零拷貝穿透、1400B MTU 滿載保護、gPTP 1.25x 溫飄阻尼、孤島計時模式、秒級自癒、ZDR 0.00MB |
+| **MOD-CAD-02** | 總成圖同編號端子連連看引擎 | `02_模組專區_Level2_CommonModules/cad_modules/autocad_multipoint_harness_router/SPEC_CAD_MULTIPOINT_ROUTER.md` | `02_模組專區_Level2_CommonModules/cad_modules/autocad_multipoint_harness_router/` | 曼哈頓 90 度正交繞線、同編號網表聚類、2000 圖元熔斷、安全邊界內縮 2.0mm、0.05x 下限安全鉗位、ZDR 0.00MB |
 | **MOD-CINEMA-SUPREME** | 殿堂級好萊塢電影視效擴充 | `02_模組專區_Level2_CommonModules/cinema_extension/SPEC_22_SUPREME_HOLLYWOOD.md` | `02_模組專區_Level2_CommonModules/cinema_extension/` | 4K CinemaScope 2.39:1、ACES 2.0、好采鳥 180° 防護、NCCL 雙流 85%+、1.35x 幾何阻尼、ZDR 0.00MB |
+
 
 ---
 

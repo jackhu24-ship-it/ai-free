@@ -1,7 +1,20 @@
 # 交接檔（handoff.md）
 > 任何 Agent、任何電腦接手前必讀；收工時必更新。本檔只放交接必需的精簡資訊。
 
-## ⏯️ 目前做到哪 (2026-10-17 22:50 CST 工規 CAD 雙模組 Step 2 雙軌實裝、Step 3 五大閉環與 Step 4 黑盒驗收全滿貫 · 雙 WORM 永久鎖定)
+## ⏯️ 目前做到哪 (2026-10-18 00:22 CST SPEC_02 車載乙太網 SOME/IP 穿透與 gPTP 時鐘同步四階段全閉環驗收 · 雙 WORM 永久鎖定)
+
+### 👑 【PHANTOM GRID :: ETH-SOMEIP-PTP】SPEC_02 車載乙太網 SOME/IP 穿透引擎與 gPTP 時鐘同步四階段全閉環驗收 (Milestone 289)
+- **海關雙簽放行憑證**：`PG-RECEIPT-ETH-SOMEIP-0x20261018PTP` (COMMANDER JACK HU ✕ SECRETARY XIAOMI)
+- **實體模組路徑**：`03_研發專區/PHANTOM_GRID_Vehicle_Interface/04_功能模組庫_Level2_Modules/ethernet_someip_engine/` (及 Level 5 混沌門禁 `07_混沌門禁驗收_Level5_Tests/`)
+- **核心架構與戰果**：
+  1. **規格白皮書 (Step 1)**：`SPEC_02_Ethernet_SOMEIP_PTP_Contract.md` 四圖一表（車載感測 Grandmaster 拓撲、802.1AS 同步時序、gPTP 溫飄/孤島狀態機、表一臨界邊界矩陣）。
+  2. **雙軌代碼 (Step 2)**：`someip_spec.py` ✕ `someip_runner.py`（1400B MTU 滿載保護、未授權 Service ID 邊界硬阻斷、1.25x 晶振溫飄阻尼、1.35x 網關擁塞降級阻尼、2.0x 孤島單機計時模式、0xAA->0x00 物理銷毀）。
+  3. **三大閉環驗收 (Step 3 `test_someip_closure.py` 3/3 PASS)**：Service ID 邊界授權閉環、gPTP 偏差與網關擁塞動態阻尼狀態機閉環、端到端延遲 (0.0022ms <= 10.0ms) 與 ZDR 0.00MB 殘留物理銷毀閉環。
+  4. **黑盒雙場景終審 (Step 4 `run_test_task.py` PASS)**：Task A 100Mbps 4D 點雲 1,000 幀穿透（平均延遲 0.0024ms，峰值延遲 0.0143ms，總耗時 753.80ms）、Task B gPTP 溫飄 (800ns -> 1.25x) ➔ Grandmaster 斷線孤島計時 (2500ns -> 2.0x) ➔ 納秒級自癒重置 (80ns -> 1.0x)。
+  5. **Level 5 混沌門禁驗收 (`test_hil_ethernet_ptp_e2e.py` PASS)**：1,000 幀點雲穿透、gPTP 溫飄與孤島計時熔斷自癒、未授權 Service 攔截 3/3 全綠通過！
+- **雙 WORM 金庫鎖定**：已完整固化入 `handoff.md` 與 `G:\我的雲端硬碟\260803_opencode\handoff.md`，字節級一致性 100% 確保。
+
+---
 
 ### 👑 【PHANTOM GRID :: CAD-DUAL-MODULES】MOD-CAD-01 ✕ MOD-CAD-02 Step 2~4 全線大滿貫驗收 (Milestone 288)
 - **海關雙簽放行憑證**：`PG-RECEIPT-CAD-ALL-0x20261017DUALCAD` (COMMANDER JACK HU ✕ SECRETARY XIAOMI)
