@@ -1,7 +1,26 @@
 # 交接檔（handoff.md）
 > 任何 Agent、任何電腦接手前必讀；收工時必更新。本檔只放交接必需的精簡資訊。
 
-## ⏯️ 目前做到哪 (2026-10-17 19:30 CST 五大核心戰位 ✕ 特級金質功臣勳章雙簽授封金冊立憲 · 雙 WORM 永久鎖定)
+## ⏯️ 目前做到哪 (2026-10-17 22:50 CST 工規 CAD 雙模組 Step 2 雙軌實裝、Step 3 五大閉環與 Step 4 黑盒驗收全滿貫 · 雙 WORM 永久鎖定)
+
+### 👑 【PHANTOM GRID :: CAD-DUAL-MODULES】MOD-CAD-01 ✕ MOD-CAD-02 Step 2~4 全線大滿貫驗收 (Milestone 288)
+- **海關雙簽放行憑證**：`PG-RECEIPT-CAD-ALL-0x20261017DUALCAD` (COMMANDER JACK HU ✕ SECRETARY XIAOMI)
+- **雙模組實體結構與驗收結果**：
+  1. 🔌 **PG-MOD-CAD-01：AutoCAD 引腳過濾與等比縮放排版引擎 (`autocad_pinout_engine/`)**
+     - **Step 1 規格白皮書**：`SPEC_CAD_PINOUT_ENGINE.md` 四圖一表與 10 大標準分類抽屜就緒。
+     - **Step 2 雙軌代碼**：`pinout_spec.py` ✕ `pinout_runner.py`（圖元選集硬熔斷、5.0mm 鄰域探測、4 大 Hook 插槽、ZDR 物理置零）。
+     - **Step 3 五大閉環驗收 (`test_pinout_closure.py` 5/5 PASS)**：空腳過濾閉環、2000 圖元超標硬熔斷閉環、ZDR 0.00MB 殘留閉環、幾何縮放邊界閉環、Hook 熱插拔閉環。
+     - **Step 4 黑盒雙場景終審 (`run_test_task.py` PASS)**：Scenario A 黃金 24 Pin 接插件常規排版（1.376ms）、Scenario B 三維極限混沌故障注入（2500 突波熔斷、7.5mm 幾何漂移阻尼平滑、12 顆全空腳 100% 物理過濾）。
+     - **鋼印收執**：`PG-RECEIPT-CAD-0x9BC1771E3B545F4B`。
+  2. 📐 **PG-MOD-CAD-02：總成圖同編號端子自動串接與縮放填格引擎 (`autocad_multipoint_harness_router/`)**
+     - **Step 1 規格白皮書**：`SPEC_CAD_MULTIPOINT_ROUTER.md` ✕ 4 張專屬 Mermaid 架構圖資抽屜 (`diagrams/`)。
+     - **Step 2 雙軌代碼**：`multipoint_router_spec.py` ✕ `multipoint_router_runner.py`（曼哈頓 90 度正交繞線、同編號網表聚類、安全邊界內縮 2.0mm、0.05x 下限安全鉗位、ZDR 雙重覆寫）。
+     - **Step 3 五大閉環驗收 (`test_router_closure.py` 5/5 PASS)**：同編號網表聚類與空腳拋棄閉環、曼哈頓 90 度正交路徑幾何閉環、等比縮放安全鉗位與單元格居中對位閉環、2000 圖元門禁硬熔斷閉環、ZDR 0.000000 MB 物理覆寫閉環。
+     - **Step 4 黑盒雙場景終審 (`run_test_task.py` PASS)**：Scenario A 32 點總成圖線束正交連連看（12 段正交線、縮放 0.2912x、耗時 0.216ms）、Scenario B 三維極限混沌故障注入（2500 圖元熔斷拒絕、8000mm 超大跨度 0.05x 鉗位、20 顆空腳 100% 物理過濾）。
+     - **鋼印收執**：`PG-RECEIPT-ROUTER-0x37926DE97C01B378`。
+- **雙 WORM 金庫鎖定**：已完整固化入 `handoff.md` 與 `G:\我的雲端硬碟\260803_opencode\handoff.md`，字節級一致性 100% 確保。
+
+---
 
 ### 👑 【PHANTOM GRID :: MEDAL-MAPPING】核心戰位 ✕ 特級金質功臣勳章雙簽授封金冊立憲 (Milestone 287)
 - **海關雙簽放行憑證**：`PG-RECEIPT-MEDAL-MAP-0x20261017STATIONS` (COMMANDER JACK HU ✕ SECRETARY XIAOMI)
