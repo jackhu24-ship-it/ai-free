@@ -1,0 +1,8 @@
+﻿phase,metric_variable,nominal_spec,critical_limit,action_taken,fallback_protocol
+Phase 1: Ingress,joint_torque_nm,<= 45.0 Nm,> 85.0 Nm,立即切斷馬達使能啟動電子抱閘,切換至被動彈簧阻尼安全位
+Phase 1: Ingress,end_effector_acc_mps2,<= 5.0 m/s²,> 12.0 m/s²,限制速度指令上限觸發硬鉗位,回退至安全低速點動模式
+Phase 2: Staging,critic_compute_latency_ms,<= 0.0010 ms,> 0.0015 ms,跳過高階曲率展開採用一階線性逼近,保持上一幀位姿幾何阻尼
+Phase 3: Compute,geodesic_residual_e,e <= 0.08,0.08 < e <= 0.15,動態注入 1.35x 剛性幾何阻尼平滑運動,縮減步長啟動3幀滑動均值
+Phase 3: Compute,consecutive_drift_count,0 幀,>= 3 幀,判定幾何解算失效觸發硬熔斷抱閘,切入唯讀安全孤島模式
+Phase 4: Governance,critic_residual_mb,0.00 MB,> 0.00 MB,執行 0xAA->0x00 雙重位元覆寫清零,拋出 CRITICAL 異常終止進程
+Phase 4: Governance,critic_worm_audit_hash,SHA-256 通過,外部篡改或指紋不符,鎖死控制器匯流排拒絕派發,終止通訊並觸發告警自毀

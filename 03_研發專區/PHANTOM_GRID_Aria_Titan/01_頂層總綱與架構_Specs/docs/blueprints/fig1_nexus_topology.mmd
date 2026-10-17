@@ -1,0 +1,62 @@
+﻿graph TD
+    subgraph L0_Sensors_and_Buses["[L0: 感知與雙總線 Ingress]"]
+        CAN_FD["CAN-FD 總線<br/>(64B 動力/轉向底盤流)"]
+        SOME_IP["Ethernet SOME/IP<br/>(128B 點雲/感知封包)"]
+        PTP_Clock["IEEE 1588v2 PTP<br/>納秒時鐘基準源"]
+    end
+
+    subgraph L1_Ingress_Gate["[L1: 入口安全門閥與時空對齊]"]
+        PTP_Aligner["納秒時序鎖相機<br/>(Skew <= 5.0ms)"]
+        VRAM_Sentinel["顯存警戒哨兵<br/>(45GB 預警 / 50GB 熔斷)"]
+        Ring_Pool["靜態零拷貝環形緩衝池<br/>(Zero-Alloc Staging Pool)"]
+    end
+
+    subgraph L2_Nexus_Brain["[L2: 泰坦中樞大腦與雙流並行引擎]"]
+        direction TB
+        subgraph Stream_Alpha["CUDA Stream Alpha (幾何與光追)"]
+            MOD01["MOD-01: 4D 時空幾何錨定"]
+            MOD02["MOD-02: 神經外觀渲染器"]
+            MOD22["MOD-22: 好萊塢視效管線"]
+        end
+        subgraph Stream_Beta["CUDA Stream Beta (排程與通訊)"]
+            MOD14["MOD-14: 車載總線調度中樞"]
+            NCCL_AllReduce["多卡 NCCL 雙流通訊排程"]
+            PPM_Snapshot["PPM 快照與 WAL 預寫日誌"]
+        end
+        Stream_Alpha <-->|跨流無鎖事件握手 cudaStreamWaitEvent| Stream_Beta
+    end
+
+    subgraph L3_Critic_FSM["[L3: 物理 Critic 仲裁與自適應阻尼]"]
+        Critic_Arbiter["動態 Critic 仲裁器<br/>(曲率殘差 e 度量)"]
+        Damping_FSM["1.35x / 1.25x 剛性幾何阻尼狀態機"]
+        FTTI_Brake["FTTI <= 50ms 硬熔斷抱閘 (E-STOP)"]
+    end
+
+    subgraph L4_Governance["[L4: 物理銷毀與防偽存證金庫]"]
+        ZDR_Purge["ZDR 雙重位元覆寫 (0xAA -> 0x00)"]
+        WeakRef_Gate["弱引用斷言 (assert weakref is None)"]
+        WORM_Vault["WORM-NEXUS 不可篡改 SHA-256 數位鋼印"]
+    end
+
+    CAN_FD --> PTP_Aligner
+    SOME_IP --> PTP_Aligner
+    PTP_Clock --> PTP_Aligner
+
+    PTP_Aligner --> VRAM_Sentinel
+    VRAM_Sentinel --> Ring_Pool
+
+    Ring_Pool --> Stream_Alpha
+    Ring_Pool --> Stream_Beta
+
+    Stream_Alpha --> Critic_Arbiter
+    Stream_Beta --> Critic_Arbiter
+
+    Critic_Arbiter -->|e <= 0.08| Damping_FSM
+    Critic_Arbiter -->|0.08 < e <= 0.15| Damping_FSM
+    Critic_Arbiter -->|e > 0.15 或通訊超時| FTTI_Brake
+
+    Damping_FSM --> ZDR_Purge
+    FTTI_Brake --> ZDR_Purge
+
+    ZDR_Purge --> WeakRef_Gate
+    WeakRef_Gate --> WORM_Vault

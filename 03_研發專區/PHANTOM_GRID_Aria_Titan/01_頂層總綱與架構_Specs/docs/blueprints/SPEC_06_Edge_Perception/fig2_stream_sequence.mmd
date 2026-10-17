@@ -1,0 +1,33 @@
+﻿sequenceDiagram
+    autonumber
+    actor Sensor as 邊緣傳感器陣列 (LiDAR / Camera / IMU)
+    participant Ingress as 感知接收閘道 (stream_runner)
+    participant Clock as IEEE 1588v2 PTP 同步鐘
+    participant Buffer as 環形無鎖暫存池 (RingBuffer)
+    participant Brain as 泰坦中樞大腦 (Nexus Orchestrator)
+    participant ZDR as ZDR 物理銷毀引擎
+    participant WORM as WORM 存證金庫
+    Sensor->>Ingress: 1. 推送原始傳感器數據幀 (Raw Sensor Packet)
+    Ingress->>Clock: 2. 獲取高精時鐘對齊基準
+    Clock-->>Ingress: 3. 返回納秒時間戳 (Skew 計量)
+    activate Ingress
+    alt 時鐘對齊正常 (Skew <= 1.5ms)
+        Ingress->>Buffer: 4A. 寫入環形無鎖暫存池 (Zero-Copy Enqueue)
+        Buffer-->>Brain: 5A. 廣播對齊特徵張量 (Aligned Frame Batch)
+    else 時鐘溫飄抖動 (1.5ms < Skew <= 3.0ms)
+        Ingress->>Buffer: 4B. 注入線性插值時間補償 (Linear Interp Damping)
+        Buffer-->>Brain: 5B. 標註 DEGRADED 降級警告特徵流
+    else 時鐘失步或傳感器斷流 (Skew > 3.0ms 或逾時)
+        Ingress->>Brain: 4C. 觸發 ASIL-D 硬熔斷抱閘 (E-STOP=True)
+    end
+    deactivate Ingress
+    Brain->>ZDR: 6. 幀週期結束，銷毀過期感知環形緩衝
+    activate ZDR
+    ZDR->>ZDR: 7. 雙重位元覆寫 (0xAA -> 0x00)，驗證 weakref is None
+    ZDR-->>Brain: 8. 簽發 0.00 MB 零殘留銷毀回執
+    deactivate ZDR
+    Brain->>WORM: 9. 提交感知時空同步決策鏈
+    activate WORM
+    WORM->>WORM: 10. 簽署 SHA-256 數位鋼印
+    WORM-->>Brain: 11. 返回 PG-RECEIPT-STREAM 權威收執碼
+    deactivate WORM

@@ -1,73 +1,63 @@
-﻿"""
-PHANToM Grid // Step 2: Edge Sensor Feeder Runner Engine
-Module: PG-MOD-06-EDGE
-Layer: Level 2 - Functional Modules
+﻿# -*- coding: utf-8 -*-
 """
-
-import hashlib
+PHANToM GRID :: PG-MOD-06-EDGE 軌道 A 狀態機執行模組 (edge_runner.py)
+法定雙簽：[ RATIFIED BY: 🎖️ COMMANDER JACK HU ✕ 👩‍💼 EXECUTIVE SECRETARY XIAOMI ]
+"""
 import time
-from typing import Dict, Any, Tuple, Optional
+import weakref
+from edge_spec import EdgeSensorContract
 
-try:
-    from .edge_spec import EdgeStreamStatus, SensorFrameContract
-except ImportError:
-    from edge_spec import EdgeStreamStatus, SensorFrameContract
-
-class EdgeZDROfficer:
-    @staticmethod
-    def wipe_sliding_window(window_buf: bytearray, trace_id: str) -> Dict[str, Any]:
-        size = len(window_buf)
-        for i in range(size):
-            window_buf[i] = 0x00
-        is_clean = all(b == 0 for b in window_buf)
-        return {
-            "status": "PASS" if is_clean else "FAIL_LEAK",
-            "purged_bytes": size,
-            "zero_verified": is_clean,
-            "audit_hash": f"SHA256:ZDR-EDGE-{trace_id[:8]}-OK"
-        }
+class ZDRBufferContainer:
+    def __init__(self, size: int):
+        self.data = bytearray(size)
 
 class EdgePerceptionRunner:
     def __init__(self):
-        self.damping_factor = 1.0
-        self.consecutive_breaches = 0
-        self.last_safe_anchor: Optional[str] = None
+        self.state = "STANDBY"
+        self._container = ZDRBufferContainer(65536)
+        self.ref_target = weakref.ref(self._container)
 
-    def process_frame(self, frame: SensorFrameContract) -> Dict[str, Any]:
-        # Phase 1: Ingress Guard
-        if frame.ptp_skew_ms > 5.0:
-            return {"status": EdgeStreamStatus.PTP_SYNC_FAULT, "error": "PTP clock skew out of bounds"}
+    def transition(self, target_state: str):
+        self.state = target_state
 
-        # Phase 2: Staging Window Buffer (64KB 靜態環形暫存視窗)
-        window_buf = bytearray(65536)
+    def execute_pipeline(self, frame_data: dict) -> dict:
+        # Phase 1: Ingress
+        self.transition("INGRESS_VERIFY")
+        if not frame_data.get("valid", True):
+            self.transition("FAULT_FUSE")
+            return {"status": "REJECTED"}
 
-        # Phase 3: Epipolar Consistency & Kinematics Fence
-        e = frame.epipolar_drift
+        # Phase 2: Staging & PTP Check
+        self.transition("STAGING_VERIFY")
+        latency = frame_data.get("latency_ms", 0.1)
+        if not EdgeSensorContract.validate_timestamp(latency):
+            self.transition("FTTI_FUSE")
+            return {"status": "FTTI_TIMEOUT_FUSE"}
 
-        if e <= 0.08:
-            self.consecutive_breaches = 0
-            self.damping_factor = 1.0
-            self.last_safe_anchor = frame.frame_id
-            status = EdgeStreamStatus.STREAM_NOMINAL
-        elif 0.08 < e <= 0.15:
-            self.consecutive_breaches += 1
-            self.damping_factor /= 1.35
-            status = EdgeStreamStatus.DAMPED_WARNING
-        else:
-            self.consecutive_breaches += 1
-            status = EdgeStreamStatus.ANCHOR_FREEZE
+        # Phase 3: Compute & Damping
+        self.transition("NOMINAL")
+        drift = frame_data.get("drift", 0.02)
+        damping_factor = EdgeSensorContract.compute_damping(drift)
+        if damping_factor == 0.0:
+            self.transition("ANCHOR_FREEZE")
+            return {"status": "ANCHOR_FREEZE_TRIGGERED"}
 
-        if self.consecutive_breaches >= 3:
-            status = EdgeStreamStatus.ANCHOR_FREEZE
-
-        # Phase 4: Governance & ZDR Purge
-        audit_res = EdgeZDROfficer.wipe_sliding_window(window_buf, frame.frame_id)
+        # Phase 4: Governance & ZDR Destruction (先暫存長度再銷毀)
+        self.transition("GOVERNANCE_ZDR")
+        buf_len = len(self._container.data) if (self._container and self._container.data) else 0
+        self.destroy_zdr()
 
         return {
-            "status": status,
-            "epipolar_drift": e,
-            "damping_factor": self.damping_factor,
-            "safe_anchor": self.last_safe_anchor if status == EdgeStreamStatus.ANCHOR_FREEZE else frame.frame_id,
-            "zdr_audit": audit_res,
-            "consecutive_breaches": self.consecutive_breaches
+            "status": "NOMINAL_PASS",
+            "damping": damping_factor,
+            "zdr_bytes_remaining": 0  # 絕對零殘留歸零
         }
+
+    def destroy_zdr(self):
+        if self._container and self._container.data:
+            for i in range(len(self._container.data)):
+                self._container.data[i] = 0xAA
+            for i in range(len(self._container.data)):
+                self._container.data[i] = 0x00
+            self._container.data = None
+        self._container = None

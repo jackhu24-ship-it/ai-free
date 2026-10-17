@@ -1,11 +1,18 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """
 PG-MOD-14-ORCH: Step 4 黑盒雙場景驗收測試 (run_test_task.py)
 雙場景：1,000 輪高頻穿透壓測 ✕ (溫飄阻尼 -> FTTI 熔斷 -> 秒級自癒) 演練
 """
+import sys
 import time
 import hashlib
 import gc
+if sys.stdout and hasattr(sys.stdout, 'encoding') and sys.stdout.encoding:
+    if sys.stdout.encoding.lower() != 'utf-8':
+        try:
+            sys.stdout.reconfigure(encoding='utf-8')
+        except Exception:
+            pass
 from vehicle_orchestrator_runner import VehicleOrchestrator
 from vehicle_orchestrator_spec import MAX_DISPATCH_LATENCY_MS
 

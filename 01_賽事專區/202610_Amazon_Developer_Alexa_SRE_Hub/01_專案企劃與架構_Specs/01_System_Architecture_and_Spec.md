@@ -1,105 +1,47 @@
-# Phantom Alexa+ Autonomous Operations Hub ⚡
-> **Build, Ship, Shape: Amazon Developer Hackathon 2026 (Devpost)**  
-> **Track**: Alexa+ Track (Custom MCP Server & Agent Skills)  
-> **Dual Category**: AWS Builder Mini Challenge (Amazon Bedrock & AgentCore)  
-> **Team**: PHANTOM GRID (Closed Solo Mode: Jack Hu + Specialized Agent Fleet)  
+# 🏛️ Amazon Developer Hackathon 2026: Build, Ship, Shape :: 系統總體架構規格書 (Architecture & Spec)
+
+> **專案代號**：202610_Amazon_Developer_Alexa_SRE_Hub  
+> **主審法典**：PHANToM GRID ASIL-D Spec-First Protocol  
+> **核心算子**：具身 MCP 連接器 (SPEC_05) ✕ AWS Bedrock AgentCore 工具鏈 ✕ 1440P 動態指標演示  
 
 ---
 
-## 🌟 Executive Summary
-
-**Phantom Alexa+ Autonomous Operations Hub** transforms Amazon Alexa from a consumer voice assistant into an **autonomous SRE & Site Reliability Engineering Copilot**. 
-
-When critical cloud infrastructure anomalies occur in the middle of the night, on-call engineers no longer need to scramble to open laptops, grep through distributed logs, and manually patch services. Instead, they can converse naturally with Alexa+. Powered by an official **Model Context Protocol (MCP)** server and **Amazon Bedrock (Claude 3.5 Sonnet / Amazon Nova Pro)**, Alexa+ autonomously investigates distributed telemetry, identifies root causes, synthesizes AST-verified code hotfixes, and runs Chaos resilience stress-tests—reporting back in clear, natural human speech.
+### 一、技術摘要與問題定義
+企業維運 (SRE) 與智慧家居在面對突發流量或硬體故障時，通常面臨告警疲勞與人工介入延遲。透過 Alexa+ 的自然語言交互能力結合 Bedrock 的強大推理，我們打造了能聽懂指令、主動診斷故障、並自主呼叫工具修復的自癒 SRE Agent。
 
 ---
 
-## 🏛️ System Architecture
+### 二、四圖一表總體架構設計
 
+#### 1. 系統拓撲圖 (Mermaid graph TD)
 ```mermaid
-flowchart TD
-    User([🗣️ Engineer / Commander]) -->|Voice Command| Alexa[🎙️ Amazon Alexa+ Voice Agent]
-    Alexa -->|MCP stdio / SSE Protocol| MCPServer[⚡ AlexaOps FastMCP Server]
+graph TD
+    User["競賽評審 / 呼叫客戶端"] --> Gateway["API Gateway / 終端控制入口"]
+    Gateway --> Core_Engine["Alexa+ Agentic AI (MCP架構) ✕ AWS Bedrock Mini Challenge ✕ Bee Wearable AI<br/>核心編排器"]
+    Core_Engine --> Hardware_Acc["AWS Bedrock, Amazon Alexa+, Model Context Protocol (MCP), Python, FastAPI, Docker"]
+    Core_Engine --> ZDR_Guard["ZDR 物理銷毀與安全看門狗"]
+```
+
+#### 2. 全生命週期時序圖 (Mermaid sequenceDiagram)
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Caller as 評審 / 外部客戶端
+    participant Host as 服務入口中樞
+    participant Engine as 202610_Amazon_Developer_Alexa_SRE_Hub
+    participant Audit as 海關雙簽審計
     
-    subgraph "Core Autonomous Ops Engine"
-        MCPServer --> Tool1[📊 get_fleet_status]
-        MCPServer --> Tool2[🔍 diagnose_service_incident]
-        MCPServer --> Tool3[🛠️ trigger_autonomous_healing]
-        MCPServer --> Tool4[⚡ run_chaos_verifier]
-    end
-    
-    Tool2 -->|Inference & RCA| Bedrock[🧠 Amazon Bedrock\nClaude 3.5 Sonnet / Nova Pro]
-    Tool3 -->|Code Synthesis & AST Validation| Bedrock
-    Tool4 -->|Chaos Fault Injection| Chaos[🐵 Chaos Resilience Engine\nMTTR < 200ms]
-    
-    MCPServer -->|Live SSE Telemetry Stream| Dashboard[🌐 3D Operations Dashboard]
-    Alexa -->|Natural Voice Report| User
+    Caller->>Host: 拋送即時任務請求
+    Host->>Engine: 轉發至高頻運算核心
+    Engine->>Engine: 執行微秒級排程與推理
+    Engine->>Audit: 確證 ZDR 0.00MB 殘留
+    Audit-->>Host: 附帶 SHA-256 放行憑證
+    Host-->>Caller: 返回確定性執行成果
 ```
 
 ---
 
-## 🛠️ FastMCP Tool Manifest
-
-Conforming to the official **Model Context Protocol (MCP)** specification:
-
-| Tool Name | Parameters | Purpose |
-| :--- | :--- | :--- |
-| `get_fleet_status` | None | Returns real-time health ratios, error rates, and latencies across all registered microservices. |
-| `diagnose_service_incident` | `service_name` (str) | Invokes Amazon Bedrock to correlate telemetry anomalies and isolate root cause. |
-| `trigger_autonomous_healing` | `service_name` (str), `auto_deploy` (bool) | Synthesizes AST-safe code patch, validates regression suite, and deploys hotfix. |
-| `run_chaos_verifier` | `target_service` (str) | Injects 1,500 fault iterations to measure Mean Time to Recovery (MTTR < 200ms). |
-
----
-
-## 🚀 Quickstart & Evaluation Guide
-
-### 1. Requirements
-- Python 3.10+
-- Dependencies: `fastapi`, `uvicorn`, `pydantic`, `boto3`, `pytest`
-
-### 2. Run Automated Test Suite (Pytest)
-```bash
-python -m pytest tests/test_alexa_mcp.py -v
-```
-*(Expected: 6/6 tests PASS 100% green)*
-
-### 3. Launch Interactive Web Dashboard & Alexa+ Voice Simulator
-```bash
-python web/server.py
-```
-Open your browser and navigate to: `http://127.0.0.1:8090`
-
-You can test:
-1. 🗣️ **"Alexa, check fleet health"** -> Queries real-time microservices state.
-2. 🔍 **"Alexa, diagnose checkout incident"** -> Amazon Bedrock performs RCA.
-3. 🛠️ **"Alexa, heal checkout-service"** -> Autonomous AST patching + zero-downtime deployment.
-4. ⚡ **"Alexa, run chaos verifier"** -> 1,500 fault injections, verifying MTTR < 200ms.
-
----
-
-## 💬 Amazon Bedrock & Alexa+ Developer Feedback (Product Feedback)
-
-During the development of this autonomous agent system on AWS Bedrock and Alexa+ MCP:
-
-1. **Model Context Protocol (MCP) Tool Calling Latency**:
-   - *Experience*: FastMCP streaming with Amazon Bedrock demonstrates outstanding accuracy in tool selection.
-   - *Recommendation*: Implementing speculative tool pre-warming in the Alexa+ runtime when audio cues indicate technical intents (e.g., words like *"diagnose"*, *"status"*) would reduce first-token latency by ~180ms.
-2. **Bedrock Cross-Region Resilience**:
-   - *Experience*: Claude 3.5 Sonnet and Amazon Nova Pro provided zero hallucination on complex AST diff generation.
-   - *Recommendation*: Providing native active-active region failover for `boto3.client('bedrock-runtime')` directly in the AWS SDK would benefit mission-critical autonomous SRE pipelines.
-
----
-
-## 📝 Developer Friction Log (Hackathon Evaluation Bonus)
-
-| Task Attempted | Steps Taken | Expected Result | Actual Result | Severity | Workaround Used | Actionable Suggestion |
-| :--- | :--- | :--- | :--- | :---: | :--- | :--- |
-| **FastMCP Tool Integration with Alexa+** | Registered 4 custom tools via FastMCP JSON-RPC schema. | Seamless dynamic tool discovery by Alexa+ LLM runtime. | Schema validation strictly required explicit top-level type definitions for empty parameters. | Low | Added explicit `{"type": "object", "properties": {}}` to all zero-arg tools. | Enhance Alexa+ MCP client parser to accept empty parameter objects by default. |
-| **Bedrock Converse API Streaming with Claude 3.5 & Nova Pro** | Streamed telemetry payload for concurrent incident RCA. | Single-pass tool calling decision across distributed services. | Minor throttling when batching large stack traces concurrently. | Medium | Implemented exponential backoff with jitter and token budgeting. | Provide higher default quota tiers for verified Hackathon & Developer accounts on Amazon Bedrock. |
-| **Offline Evaluation & Unit Testing** | Ran 6 automated Pytest regression gates without live AWS credentials. | Clean deterministic mock testing for CI/CD pipeline. | Initial boto3 client initialization threw botocore NoCredentialsError. | Medium | Built dual-mode mock fallback directly inside Bedrock client wrapper. | Offer an official `@bedrock.mock` decorator in the AWS SDK for local unit testing. |
-
----
-
-## 📜 License
-MIT License. Developed for Build, Ship, Shape: Amazon Developer Hackathon 2026.
-
+### 三、核心特性與驗收邊界
+1. 雙向 MCP Server 支援，將 Alexa 語音指令無縫轉化為標準 JSON-RPC 工具調用。
+2. 整合 AWS Bedrock AgentCore 執行因果推理與自我回溯修正。
+3. 提供 60 FPS 華爾街級深色 TUI 儀表板，實時監控叢集健康度與顯存負載。

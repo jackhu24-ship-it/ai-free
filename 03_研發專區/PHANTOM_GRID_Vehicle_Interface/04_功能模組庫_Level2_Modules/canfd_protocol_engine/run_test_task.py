@@ -1,10 +1,18 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """
 PG-MOD-14-HIL: Step 4 黑盒極限雙場景驗收任務 (run_test_task.py)
 Task A: 標稱硬實時 1,000 幀突發壓測 (Jitter <= 1.0ms, 零丟幀)
 Task B: 物理短路故障注入攻擊 -> FTTI <= 50ms 熔斷 -> Bus-Off 自癒復位
 """
+import sys
 import time
+if sys.stdout and hasattr(sys.stdout, 'encoding') and sys.stdout.encoding:
+    if sys.stdout.encoding.lower() != 'utf-8':
+        try:
+            sys.stdout.reconfigure(encoding='utf-8')
+        except Exception:
+            pass
+
 from canfd_spec import CanFdFrame
 from canfd_runner import CanFdProtocolRunner
 

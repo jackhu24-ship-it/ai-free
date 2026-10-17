@@ -1,0 +1,35 @@
+﻿graph TD
+    subgraph L0_State_Ingress["[L0: 泰坦狀態輸入流]"]
+        State_Stream["高頻位姿與動力學狀態流<br/>(1kHz State Stream)"]
+        Tx_Batch["WAL 預寫日誌事務包<br/>(Write-Ahead Logging Tx)"]
+    end
+    subgraph L1_TMR_Vault["[L1: 三重模組冗餘與同態校驗核]"]
+        Vault_Bank_A["金庫通道 A (Primary Active)"]
+        Vault_Bank_B["金庫通道 B (Secondary Active)"]
+        Vault_Bank_C["金庫通道 C (Shadow Witness)"]
+        TMR_Voter["多數決多通道表決器<br/>(2-out-of-3 同態雜湊對齊)"]
+    end
+    subgraph L2_Snapshot_Storage["[L2: 增量快照與 WAL 物理隔離池]"]
+        WAL_Ring_Buffer["無鎖環形 WAL 暫存隊列<br/>(Zero-Alloc Circular Ring)"]
+        Incremental_Snap["增量快照引擎 (Copy-on-Write)"]
+        FTTI_Watchdog["FTTI <= 50ms 狀態快照看門狗"]
+    end
+    subgraph L3_Governance["[L3: 物理銷毀與防偽存證金庫]"]
+        ZDR_Purge["ZDR 雙重位元覆寫 (0xAA -> 0x00)"]
+        WeakRef_Gate["弱引用斷言 (assert weakref is None)"]
+        WORM_Vault["WORM-VAULT SHA-256 存證鋼印"]
+    end
+    State_Stream --> Tx_Batch
+    Tx_Batch --> Vault_Bank_A
+    Tx_Batch --> Vault_Bank_B
+    Tx_Batch --> Vault_Bank_C
+    Vault_Bank_A --> TMR_Voter
+    Vault_Bank_B --> TMR_Voter
+    Vault_Bank_C --> TMR_Voter
+    TMR_Voter -->|同態雜湊一致| WAL_Ring_Buffer
+    WAL_Ring_Buffer --> Incremental_Snap
+    TMR_Voter -->|狀態分叉歧異| FTTI_Watchdog
+    Incremental_Snap --> ZDR_Purge
+    FTTI_Watchdog --> ZDR_Purge
+    ZDR_Purge --> WeakRef_Gate
+    WeakRef_Gate --> WORM_Vault

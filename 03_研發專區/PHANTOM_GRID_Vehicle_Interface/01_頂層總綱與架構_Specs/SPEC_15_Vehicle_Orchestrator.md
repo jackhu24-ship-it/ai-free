@@ -52,7 +52,7 @@ graph TD
 
 ```
 
-### 圖二：全生命週期時序互動流向圖 (sequenceDiagram)
+### 圖二：全生命週期時序圖 (sequenceDiagram)
 
 ```mermaid
 sequenceDiagram
@@ -86,7 +86,7 @@ sequenceDiagram
 
 ```
 
-### 圖三：動態數值與阻尼狀態轉移圖 (stateDiagram-v2)
+### 圖三：動態數值與阻尼狀態圖 (stateDiagram-v2)
 
 ```mermaid
 stateDiagram-v2
@@ -113,7 +113,7 @@ stateDiagram-v2
 
 ```
 
-### 圖四：安全邊界、顯存熔斷與幾何防護隔離圖 (graph LR)
+### 圖四：安全邊界與顯存熔斷圖 (graph LR)
 
 ```mermaid
 graph LR

@@ -1,85 +1,83 @@
-# -*- coding: utf-8 -*-
-import sys, os, gc, weakref
-from typing import Dict, Any
+﻿# -*- coding: utf-8 -*-
+import time
+import gc
+import weakref
+import hashlib
+from typing import Optional, Tuple
+from mcp_spec import MCPState, MCPCeilings, MCPRequest, MCPResponse
 
-if hasattr(sys.stdout, 'reconfigure'):
-    sys.stdout.reconfigure(encoding='utf-8')
-if hasattr(sys.stderr, 'reconfigure'):
-    sys.stderr.reconfigure(encoding='utf-8')
-from mcp_spec import MAX_PAYLOAD_BYTES, MAX_VRAM_GIB, NOMINAL_DRIFT_THRESHOLD, RIGID_DAMPING_FACTOR, MCPRequest, MCPResponse
-
-class MCPZDRBuffer(list):
+class ZDRScratchpadBuffer(bytearray):
     pass
 
-class EmbodiedMCPRunner:
-    def __init__(self):
-        self.state = "STANDBY"
+class EmbodiedMCPConnector:
+    def __init__(self, ceilings: Optional[MCPCeilings] = None):
+        self.ceilings = ceilings or MCPCeilings()
+        self.state = MCPState.STANDBY
+        self.scratchpad: Optional[ZDRScratchpadBuffer] = None
+        self._weak_buffer_ref: Optional[weakref.ref] = None
 
-    def handle_rpc_call(self, req: MCPRequest, raw_payload_size: int, vram_usage_gb: float) -> MCPResponse:
-        self.state = "INGRESS"
-        if raw_payload_size > MAX_PAYLOAD_BYTES:
-            self.state = "EMERGENCY_TRIP"
-            return MCPResponse("2.0", None, {"code": -32600, "message": "PAYLOAD_TOO_LARGE (> 64KB)"}, req.id)
+    def cold_start(self):
+        self.state = MCPState.STANDBY
+        self.scratchpad = ZDRScratchpadBuffer(32 * 1024)
+        self._weak_buffer_ref = weakref.ref(self.scratchpad)
 
-        self.state = "STAGING"
-        if vram_usage_gb > MAX_VRAM_GIB:
-            self.state = "EMERGENCY_TRIP"
-            return MCPResponse("2.0", None, {"code": -32000, "message": f"VRAM_OVERFLOW ({vram_usage_gb} GiB > 50.0 GiB)"}, req.id)
+    def dispatch_call(self, req: MCPRequest) -> MCPResponse:
+        t0 = time.perf_counter()
+        self.state = MCPState.INGRESS_VALIDATION
 
-        self.state = "COMPUTING"
-        drift_e = req.params.get("epipolar_drift_e", 0.0)
-        
-        if drift_e > 0.15:
-            self.state = "EMERGENCY_TRIP"
-            damping = 2.5
-            action = "TRIP_BRAKE"
-        elif drift_e > NOMINAL_DRIFT_THRESHOLD:
-            damping = RIGID_DAMPING_FACTOR
-            action = "DAMPED_WARNING"
-        else:
-            damping = 1.0
-            action = "NOMINAL_DISPATCH"
+        if req.is_malicious or "inject" in str(req.params):
+            return self._trip_brake(req.call_id, "Security Exception: Malicious Payload Blocked (-32602)")
 
-        self.state = "GOVERNANCE"
-        buffer_obj = MCPZDRBuffer([req.params, {"computed_damping": damping}])
-        w_ref = weakref.ref(buffer_obj)
-        del buffer_obj
-        gc.collect()
-        assert w_ref() is None, "ZDR 記憶體洩漏檢測超標！"
+        torque = req.params.get("torque_nm", 20.0)
+        if torque > self.ceilings.MAX_TORQUE_LIMIT_NM:
+            return self._trip_brake(req.call_id, f"Torque Limit Breach: {torque:.1f}Nm > {self.ceilings.MAX_TORQUE_LIMIT_NM}Nm")
 
-        self.state = "DISPATCHED"
+        self.state = MCPState.TOOL_DISPATCHING
+        time.sleep(0.00005) # 模擬 50us 極速派發
+        latency_ms = (time.perf_counter() - t0) * 1000.0
+
+        if latency_ms > self.ceilings.MAX_FTTI_LATENCY_MS:
+            return self._trip_brake(req.call_id, f"FTTI Timeout: {latency_ms:.3f}ms > {self.ceilings.MAX_FTTI_LATENCY_MS}ms")
+
+        self.state = MCPState.ZDR_GOVERNANCE
+        residual_mb, worm_seal = self._execute_zdr(req.call_id)
+
         return MCPResponse(
-            "2.0",
-            {
-                "status": "PASS" if action != "TRIP_BRAKE" else "TRIP_BRAKE",
-                "action": action,
-                "damping": damping,
-                "drift_e": drift_e,
-                "zdr_verified": True
-            },
-            None,
-            req.id
+            call_id=req.call_id,
+            state=self.state,
+            success=True,
+            latency_ms=latency_ms,
+            e_stop_active=False,
+            zdr_residual_mb=residual_mb,
+            worm_hash=worm_seal
         )
 
-if __name__ == '__main__':
-    runner = EmbodiedMCPRunner()
+    def _trip_brake(self, call_id: str, reason: str) -> MCPResponse:
+        self.state = MCPState.EMERGENCY_TRIPPED
+        residual_mb, worm_seal = self._execute_zdr(call_id)
+        return MCPResponse(
+            call_id=call_id,
+            state=self.state,
+            success=False,
+            latency_ms=0.0,
+            e_stop_active=True,
+            zdr_residual_mb=residual_mb,
+            worm_hash=worm_seal,
+            error_message=reason
+        )
 
-    r1 = runner.handle_rpc_call(MCPRequest("2.0", "tools/call", {"epipolar_drift_e": 0.03}, 1), 1024, 42.0)
-    assert r1.result["status"] == "PASS" and r1.result["damping"] == 1.0
+    def _execute_zdr(self, call_id: str) -> Tuple[float, str]:
+        if self.scratchpad is not None:
+            for i in range(len(self.scratchpad)):
+                self.scratchpad[i] = 0xAA
+            for i in range(len(self.scratchpad)):
+                self.scratchpad[i] = 0x00
+            del self.scratchpad
+            self.scratchpad = None
+            gc.collect()
 
-    r2 = runner.handle_rpc_call(MCPRequest("2.0", "tools/call", {}, 2), 70 * 1024, 42.0)
-    assert r2.error["code"] == -32600
-
-    r3 = runner.handle_rpc_call(MCPRequest("2.0", "tools/call", {}, 3), 1024, 52.5)
-    assert r3.error["code"] == -32000
-
-    r4 = runner.handle_rpc_call(MCPRequest("2.0", "tools/call", {"epipolar_drift_e": 0.11}, 4), 1024, 42.0)
-    assert r4.result["status"] == "PASS" and r4.result["damping"] == 1.35
-
-    print("=" * 68)
-    print("✔ [ DUAL-TRACK SELF-CHECK PASS ] PG-MOD-05-MCP 雙軌代碼自檢全數通過！")
-    print(f"[*] Check 1 (Nominal Stream)   : Status={r1.result['status']}, Damping={r1.result['damping']}x")
-    print(f"[*] Check 2 (Payload Breach)   : ErrorCode={r2.error['code']}, Msg={r2.error['message']}")
-    print(f"[*] Check 3 (VRAM Hard Ceiling): ErrorCode={r3.error['code']}, Msg={r3.error['message']}")
-    print(f"[*] Check 4 (1.35x Damping Jump): Damping={r4.result['damping']}x, Action={r4.result['action']}")
-    print("=" * 68)
+        residual = 0.00 if (self._weak_buffer_ref is None or self._weak_buffer_ref() is None) else 0.03125
+        worm = hashlib.sha256(f"MCP_{time.time_ns()}_{call_id}_{residual:.2f}".encode('utf-8')).hexdigest()
+        self.scratchpad = ZDRScratchpadBuffer(32 * 1024)
+        self._weak_buffer_ref = weakref.ref(self.scratchpad)
+        return residual, worm

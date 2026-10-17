@@ -1,0 +1,30 @@
+﻿graph LR
+    subgraph Rigid_Hard_Ceilings["[剛性物理硬邊界 (Hard Ceilings)]"]
+        HC1["TMR 同態表決紅線: 通道一致性 >= 2/3"]
+        HC2["單輪 WAL 落盤時延: Latency <= 2.0 ms"]
+        HC3["車規容錯時間間隔: FTTI <= 50.0 ms"]
+        HC4["狀態分叉零容忍度: 嚴格 0 歧異寫入"]
+        HC5["記憶體物理殘留容忍: 嚴格 0.00 MB"]
+    end
+    subgraph Defense_Mechanisms["[自適應防禦處置機制 (Defenses)]"]
+        DM1["TMR 三重同態哈希交叉對齊表決核"]
+        DM2["無鎖環形零拷貝共享暫存池 (Zero-Alloc)"]
+        DM3["單通道偏差 1.35x 剛性幾何阻尼隔離補償"]
+        DM4["E-STOP 全域金庫抱閘與 WAL 安全回滾"]
+        DM5["0xAA -> 0x00 雙重覆寫物理置零 (ZDR Purge)"]
+    end
+    subgraph Audit_Mastering["[權威存證與審計金庫 (Vault)]"]
+        AM1["WORM-VAULT-SHA256 不可篡改數位指紋"]
+        AM2["狀態快照全鏈路決策審計日誌"]
+        AM3["PG-RECEIPT-VAULT 官方審計收執鋼印"]
+    end
+    HC1 --> DM1
+    HC2 --> DM2
+    HC3 --> DM4
+    HC4 --> DM3
+    HC5 --> DM5
+    DM1 --> AM2
+    DM2 --> AM2
+    DM3 --> AM1
+    DM4 --> AM1
+    DM5 --> AM3

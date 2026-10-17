@@ -1,0 +1,37 @@
+﻿graph LR
+    subgraph Hollywood_Industry_Ceilings["[好萊塢與國際賽事畫幅邊界]"]
+        HIC1["4K CinemaScope: 3840 x 1600 (嚴格 2.39:1 變形寬銀幕)"]
+        HIC2["時序與時鐘差: 24.000 FPS / Audio-Video Drift <= 1.0 ms"]
+        HIC3["色彩動態範圍: ACES 2.0 (ACEScg / AP1) / HDR10 1000 nits"]
+        HIC4["賽事安全抬升帶: Title Safe Area >= 110px 避雷安全帶"]
+    end
+
+    subgraph Compute_and_Hardware_Boundaries["[微內核算力與記憶體硬邊界]"]
+        CHB1["顯存哨兵硬熔斷線: 50.0 GiB (VRAM_FilmGuard)"]
+        CHB2["測地曲率漂移門限: e <= 0.08 (超標觸發 1.35x 阻尼)"]
+        CHB3["通訊排程遮蔽率: NCCL 雙流重疊掩蓋率 >= 85%"]
+        CHB4["記憶體殘留容忍度: 嚴格 0.00 MB (assert weakref is None)"]
+    end
+
+    subgraph Defense_and_Mastering_Channels["[防護、降級與母帶通道]"]
+        DMC1["好采鳥 1.35x 剛性幾何阻尼自適應平滑 (Damping Curve)"]
+        DMC2["啟動 Tiled-Rendering 分塊渲染或 ProRes 422 靜態代理"]
+        DMC3["雙重物理覆寫 (0xAA -> 0x00) 抹除片上 Scratchpad"]
+        DMC4["SMPTE 2067-2 IMF / Apple ProRes 4444 XQ 無損封箱"]
+        DMC5["WORM 唯讀硬體鎖與不可竄改 SHA-256 數位簽章鋼印"]
+    end
+
+    HIC1 --> DMC1
+    HIC2 --> DMC3
+    HIC3 --> DMC4
+    HIC4 --> DMC1
+
+    CHB1 --> DMC2
+    CHB2 --> DMC1
+    CHB3 --> DMC1
+    CHB4 --> DMC3
+
+    DMC1 --> DMC3
+    DMC2 --> DMC3
+    DMC3 --> DMC4
+    DMC4 --> DMC5

@@ -1,10 +1,17 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """
 PG-VEHICLE-CLI: 實車介面子專案專屬 Level 4 控制台門面 (vehicle_cli.py)
 100% 自給自足，零跨專案依賴，直接對齊車載 CAN-FD / SOME/IP / Orchestrator
 """
 import sys
 import time
+
+if sys.stdout and hasattr(sys.stdout, 'encoding') and sys.stdout.encoding:
+    if sys.stdout.encoding.lower() != 'utf-8':
+        try:
+            sys.stdout.reconfigure(encoding='utf-8')
+        except Exception:
+            pass
 
 def render_vehicle_dashboard():
     width = 120

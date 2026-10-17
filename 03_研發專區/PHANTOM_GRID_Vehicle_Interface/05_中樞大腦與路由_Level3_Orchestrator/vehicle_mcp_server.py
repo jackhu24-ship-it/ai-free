@@ -24,6 +24,21 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
+_CUR_DIR = os.path.dirname(os.path.abspath(__file__))
+_PROJ_DIR = os.path.abspath(os.path.join(_CUR_DIR, ".."))
+_ROOT_DIR = os.path.abspath(os.path.join(_CUR_DIR, "..", "..", ".."))
+
+for _p in [
+    _ROOT_DIR,
+    os.path.join(_PROJ_DIR, "03_原子小配件_Level1_Parts"),
+    os.path.join(_PROJ_DIR, "04_功能模組庫_Level2_Modules", "autonomous_healer"),
+    os.path.join(_PROJ_DIR, "04_功能模組庫_Level2_Modules", "canfd_protocol_engine"),
+    os.path.join(_PROJ_DIR, "04_功能模組庫_Level2_Modules", "ethernet_someip_engine"),
+    os.path.join(_PROJ_DIR, "04_功能模組庫_Level2_Modules", "vehicle_orchestrator"),
+]:
+    if _p not in sys.path and os.path.exists(_p):
+        sys.path.insert(0, _p)
+
 from aegis_emc_canceller import ActiveAntiNoiseCanceller, CancellationResult, EMCInjectionSpec
 from autonomous_healer import AutonomousHealer, HealingDecision, HealingLevel
 from digital_twin_state import DigitalTwinMirrorEngine, DigitalTwinState

@@ -1,0 +1,39 @@
+stateDiagram-v2
+    [*] --> MCP_STANDBY: 系統初始化 / RPC 管道建立 / 工具清冊加載
+
+    MCP_STANDBY --> RPC_INGRESS: 接收 tools/call 請求
+    
+    state RPC_INGRESS {
+        [*] --> ValidateJSONRPC
+        ValidateJSONRPC --> CheckSchema: 格式合規 (2.0)
+        ValidateJSONRPC --> ParseError: 格式畸形或非法注入
+        CheckSchema --> QueueStaged: 參數在動力學安全範圍內
+        CheckSchema --> PayloadViolation: 參數越界或未授權工具
+    }
+
+    RPC_INGRESS --> TOOL_DISPATCH: 驗證通過，微秒級派發執行
+    RPC_INGRESS --> EMERGENCY_TRIPPED: 注入攻擊或重大違規
+
+    state TOOL_DISPATCH {
+        [*] --> ExecActuator: 呼叫底層 HAL / 伺服
+        ExecActuator --> LatencyWatch: 響應時延 <= 5.0ms
+        LatencyWatch --> SuccessResponse: 執行合格
+    }
+
+    TOOL_DISPATCH --> EMERGENCY_TRIPPED: 逾時超標 (>50ms FTTI) 或硬體故障
+
+    state EMERGENCY_TRIPPED {
+        [*] --> TripESTOP: 啟動電子安全抱閘 (E-STOP=True)
+        TripESTOP --> SafePark: 伺服切入被動阻尼安全停泊位
+    }
+
+    TOOL_DISPATCH --> ZDR_GOVERNANCE: 工具執行成功交付
+    EMERGENCY_TRIPPED --> ZDR_GOVERNANCE: 故障抱閘處置完畢
+
+    state ZDR_GOVERNANCE {
+        [*] --> BitwiseScrub: 雙程物理覆寫 (0xAA -> 0x00)
+        BitwiseScrub --> AssertZeroResidual: assert weakref is None (0.00MB)
+        AssertZeroResidual --> SealSHA256: 簽署 WORM-MCP 數位鋼印
+    }
+
+    ZDR_GOVERNANCE --> MCP_STANDBY: 推進至下一工具調用週期

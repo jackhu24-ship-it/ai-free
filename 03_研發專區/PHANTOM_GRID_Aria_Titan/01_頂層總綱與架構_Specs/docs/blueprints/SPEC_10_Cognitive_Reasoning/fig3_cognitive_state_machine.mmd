@@ -1,0 +1,32 @@
+﻿stateDiagram-v2
+    [*] --> COGNITIVE_STANDBY: 系統初始化 / 決策樹預加載 / 貝葉斯權重對齊
+    COGNITIVE_STANDBY --> REASONING_INGRESS: 接收多模態認知上下文
+    state REASONING_INGRESS {
+        [*] --> ComputeEntropy
+        ComputeEntropy --> ValidateConfidence: 評估模型信心指數 (Score)
+        ValidateConfidence --> DecisionNominal: Score >= 0.85 (高信心直通)
+        ValidateConfidence --> DecisionDamped: 0.65 <= Score < 0.85 (謹慎阻尼)
+        ValidateConfidence --> CognitiveMeltdown: Score < 0.65 (認知崩潰熔斷)
+    }
+    REASONING_INGRESS --> DECISION_COMMITTED: 決策安全合規，派發動作
+    REASONING_INGRESS --> DAMPED_DEGRADED: 觸發 1.35x 保守決策阻尼
+    REASONING_INGRESS --> EMERGENCY_TRIPPED: 觸發 ASIL-D 緊急安全煞停
+    state DAMPED_DEGRADED {
+        [*] --> ApplyConservativeBias: 注入保守運動學偏置
+        ApplyConservativeBias --> MonitorEntropyStability: 連續追蹤 3 輪信心
+    }
+    DAMPED_DEGRADED --> DECISION_COMMITTED: 信心回升，重返標稱決策態
+    DAMPED_DEGRADED --> EMERGENCY_TRIPPED: 信心持續潰散，升級抱閘
+    state EMERGENCY_TRIPPED {
+        [*] --> TriggerESTOP: 啟動全車安全抱閘 (E-STOP=True)
+        TriggerESTOP --> FallbackSafePark: 切入備用安全停車態
+    }
+    DECISION_COMMITTED --> ZDR_GOVERNANCE: 動作派發結算完畢
+    DAMPED_DEGRADED --> ZDR_GOVERNANCE: 降級輪次結算完畢
+    EMERGENCY_TRIPPED --> ZDR_GOVERNANCE: 故障處置結算完畢
+    state ZDR_GOVERNANCE {
+        [*] --> BitwiseScrub: 雙程物理覆寫 (0xAA -> 0x00)
+        BitwiseScrub --> AssertZeroResidual: assert weakref is None (0.00MB)
+        AssertZeroResidual --> SealSHA256: 簽署 WORM-COGNITIVE 數位鋼印
+    }
+    ZDR_GOVERNANCE --> COGNITIVE_STANDBY: 推進至下一認知推理週期

@@ -1,0 +1,36 @@
+﻿sequenceDiagram
+    autonumber
+    actor Leader as 主調度節點 (Leader Node)
+    participant Engine as 共識引擎 (swarm_runner)
+    participant Quorum as BFT 投票計數器
+    participant DvP as DvP 原子結算單元
+    participant Critic as 物理 Critic (MOD-04)
+    participant ZDR as ZDR 物理銷毀引擎
+    participant WORM as WORM 存證金庫
+    Leader->>Engine: 1. 提交全域位姿調度提案 (Proposal Batch)
+    Engine->>Critic: 2. 幾何動力學邊界預先核驗
+    Critic-->>Engine: 3. 測地曲率驗證合規 (e <= 0.08)
+    Engine->>Quorum: 4. 向異質節點廣播提案並收集投票
+    activate Quorum
+    alt 票數達標且無延遲 (Quorum >= 67%, Latency <= 2.0ms)
+        Quorum-->>Engine: 5A. 簽發共識成功證明 (Consensus Proof)
+        Engine->>DvP: 6A. 觸發 DvP 原子結算 (位姿鎖定與授權派發)
+        DvP-->>Leader: 7A. 交付 COMMITTED 結算憑據
+    else 網路抖動或節點微失步 (2.0ms < Latency <= 5.0ms)
+        Quorum-->>Engine: 5B. 觸發 1.35x 時間窗自適應擴展阻尼
+        Engine-->>Leader: 6B. 返回 DAMPED 降級警告
+    else 拜占庭背叛或票數不足 (Quorum < 67% 或逾時)
+        Quorum-->>Engine: 5C. 裁定共識失敗，觸發硬熔斷抱閘
+        Engine-->>Leader: 6C. 下達 EMERGENCY_TRIPPED 凍結指令
+    end
+    deactivate Quorum
+    Leader->>ZDR: 8. 共識輪次完結，請求銷毀提案記憶體暫存
+    activate ZDR
+    ZDR->>ZDR: 9. 雙重位元覆寫 (0xAA -> 0x00)，驗證 weakref is None
+    ZDR-->>Leader: 10. 簽發 0.00 MB 零殘留銷毀回執
+    deactivate ZDR
+    Leader->>WORM: 11. 提交共識存證鏈
+    activate WORM
+    WORM->>WORM: 12. 簽署 SHA-256 數位鋼印
+    WORM-->>Leader: 13. 返回 PG-RECEIPT-SWARM 權威收執碼
+    deactivate WORM

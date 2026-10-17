@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """
 PG-MOD-14-ETH-PTP: Step 3 三大閉環整合驗收測試 (test_someip_closure.py)
 1. 數值與 Service ID 邊界授權閉環
@@ -6,6 +6,13 @@ PG-MOD-14-ETH-PTP: Step 3 三大閉環整合驗收測試 (test_someip_closure.py
 3. 端到端硬實時延遲與 ZDR 物理銷毀閉環
 """
 import sys
+if sys.stdout and hasattr(sys.stdout, 'encoding') and sys.stdout.encoding:
+    if sys.stdout.encoding.lower() != 'utf-8':
+        try:
+            sys.stdout.reconfigure(encoding='utf-8')
+        except Exception:
+            pass
+
 from someip_spec import SomeIpPacket, SomeIpProtocolException
 from someip_runner import SomeIpProtocolRunner
 

@@ -1,0 +1,48 @@
+G:\我的雲端硬碟\260803_opencode\                                            # 🌐【全域唯一母體根目錄 (Mother Root)】
+│
+├── 📜 AGENTS.md                                                           # 👑 全軍母法典 (SSOT，情境 1/3 指針，鎖定 185 行)
+├── 🌐 handoff.md                                                          # 🌐 全域主權交接宏觀大盤
+│
+├── ⚙️ 02_模組專區_Level2_CommonModules\                                    # 👈 🌟【母體下：通用單件工具模組專區】
+│   │
+│   ├── 📐 cad_modules\                                                    # 📐【工規 CAD 類別專用大抽屜】
+│   │   └── autocad_pinout_engine\                                         # 🔌【PG-MOD-CAD-01: 接插件排版與縮放模組真身】
+│   │       ├── SPEC_CAD_PINOUT_ENGINE.md                                  # [Step 1] 白皮書真身 (四圖一表 + 方案 A 樹狀圖)
+│   │       ├── pinout_spec.py                                             # [Step 2 軌道 B] 規格契約、幾何容差與 4 大擴充 Hook 定義
+│   │       ├── pinout_runner.py                                           # [Step 2 軌道 A] 四階段狀態機 Runner ✕ 擴充插槽掛載核心
+│   │       ├── pin_filter_and_scale.lsp                                   # [Step 2 具身端] AutoCAD 2021 原生 AutoLISP 執行腳本
+│   │       ├── test_pinout_closure.py                                     # [Step 3] 五大工程閉環測試 (空腳過濾/熔斷/ZDR/擴充插槽)
+│   │       ├── task_spec.yaml                                             # [Step 4] 任務級黑盒驗收規格邊界合約
+│   │       ├── run_test_task.py                                           # [Step 4] 端到端黑盒雙場景 (黃金常規 ✕ 三大混沌故障) 驗收腳本
+│   │       └── keywords_recipe.md                                         # 🎯 統帥提示詞/關鍵語意圖解析對照表
+│   │
+│   ├── 📄 document_modules\                                               # 📑【文件出版與解析工具類別】
+│   │   ├── pdf_vector_engine\                                             # 向量 PDF 核心編譯引擎
+│   │   └── high_spec_pdf_parser\                                          # 高規格車規 PDF 解析器
+│   │
+│   └── 🎬 media_modules\                                                  # 🎬【影音渲染與轉碼工具類別】
+│       └── cinema_4k_engine\                                              # 4K 好萊塢視效與轉碼管線
+│
+└── 03_研發專區\                                                           # 🔬【大型複合系統研發母港】
+    │
+    ├── ⚔️ PHANTOM_GRID_Aria_Titan\                                        # ⚔️ 專案 A：泰坦神兵算力大腦 (多模組總裝旗艦)
+    │   ├── handoff.md                                                     # 泰坦獨立進度斷點
+    │   ├── AGENTS.md                                                      # 泰坦作戰大綱
+    │   ├── phantom_global_config.yaml                                     # 全域主設定檔
+    │   ├── Cargo.toml                                                     # Rust 頂層工作區
+    │   │
+    │   ├── 00_System\Standards\                                           # 🏛️【全域標準庫真身所在地！】
+    │   │   ├── GLOBAL_ELEMENTS_REGISTRY.md                                # 📚 全域資產真理大總表 (登記 MOD-CAD-01 指針)
+    │   │   └── CORE_PITFALLS_LEDGER.md                                    # 🛡️ 避坑裝甲庫 (排版幾何天條與終端防爆規範)
+    │   │
+    │   ├── 01_頂層總綱與架構_Specs\                                       # 系統級四圖一表白皮書 (SPEC_00~19)
+    │   ├── 02_基底元素庫_Level0_Elements\                                 # Level 0 底層微內核 (crates/phantom_core)
+    │   ├── 03_原子小配件_Level1_Parts\                                    # Level 1 原子小配件
+    │   ├── 04_功能模組庫_Level2_Modules\                                  # Level 2 核心業務模組
+    │   ├── 05_中樞大腦與路由_Level3_Orchestrator\                         # Level 3 泰坦中樞大腦
+    │   ├── 06_終端控制台_Level4_CLI\                                     # Level 4 戰情儀表板與 CLI
+    │   └── 07_混沌門禁驗收_Level5_Tests\                                  # Level 5 雙沙盒與 1,500 次混沌驗收
+    │
+    └── 🚗 PHANTOM_GRID_Vehicle_Interface\                                 # 🚗 專案 B：車載介面專案 (雙總線實車 HIL)
+        ├── handoff.md                                                     # 車載專屬交接檔
+        └── 01~07 七大專屬研發抽屜...

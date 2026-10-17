@@ -1,8 +1,13 @@
 {
+  "receipt_id": "PG-RECEIPT-AMAZON-0x82CB16C9F0EA7986",
   "match_id": "202610_Amazon_Developer_Alexa_SRE_Hub",
-  "receipt_id": "PG-RECEIPT-ALEXA-0x9F41E8",
-  "video_audit_11_points": "11/11 ALL GREEN PASS",
-  "chaos_resilience": "100.0%",
-  "gatekeeper": "XIAOMI_CUSTOMS",
-  "signer": "COMMANDER_JACK_HU"
+  "title": "Amazon Developer Hackathon 2026: Build, Ship, Shape",
+  "status": "RATIFIED_READY_FOR_DEPLOYMENT",
+  "vram_limit_gb": 50.0,
+  "zdr_residue_mb": 0.0,
+  "coverage_pct": 87.5,
+  "ratified_by": [
+    "🎖️ COMMANDER JACK HU (SOLO ARCHITECT)",
+    "👩‍💼 EXECUTIVE SECRETARY XIAOMI (CUSTOMS & AUDIT)"
+  ]
 }

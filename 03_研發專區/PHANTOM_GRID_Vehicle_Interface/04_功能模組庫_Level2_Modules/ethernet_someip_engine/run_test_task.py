@@ -1,10 +1,18 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """
 PG-MOD-14-ETH-PTP: Step 4 黑盒極限雙場景驗收任務 (run_test_task.py)
 Task A: 100Mbps 高頻寬 4D 點雲 1,000 幀零拷貝穿透 (延遲 <= 10.0ms, 零記憶體殘留)
 Task B: gPTP 晶振溫飄 (800ns) -> 孤島計時熔斷 (2500ns) -> 納秒級自癒恢復閉環
 """
+import sys
 import time
+if sys.stdout and hasattr(sys.stdout, 'encoding') and sys.stdout.encoding:
+    if sys.stdout.encoding.lower() != 'utf-8':
+        try:
+            sys.stdout.reconfigure(encoding='utf-8')
+        except Exception:
+            pass
+
 from someip_spec import SomeIpPacket
 from someip_runner import SomeIpProtocolRunner
 

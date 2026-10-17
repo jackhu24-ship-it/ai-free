@@ -15,25 +15,29 @@ if hasattr(sys.stdout, 'reconfigure'):
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
-# 掛載 Level 3 中樞大腦抽屜
-brain_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "05_中樞大腦與路由_Level3_Orchestrator"))
-if brain_path not in sys.path:
-    sys.path.insert(0, brain_path)
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+for drawer in ["02_基底元素庫_Level0_Elements", "03_原子小配件_Level1_Parts", "04_功能模組庫_Level2_Modules", "05_中樞大腦與路由_Level3_Orchestrator"]:
+    p = os.path.join(ROOT_DIR, drawer)
+    if p not in sys.path:
+        sys.path.insert(0, p)
 
 try:
     from nexus_master_brain import NexusMasterBrain
 except ImportError:
     class NexusMasterBrain:  # type: ignore
+        def __init__(self, *args, **kwargs):
+            pass
         def dispatch_cycle(self, **kwargs):
             return {
                 "status": "PASS",
                 "brain_state": "DISPATCHED",
                 "skew_ms": 1.8,
+                "original_steer_deg": 12.5,
+                "applied_steer_deg": 12.5,
+                "damping_factor": 1.0,
                 "quat_out": [0.5, 0.5, 0.5, 0.5],
                 "blackbox_len": 1,
                 "e2e_latency_ms": 0.0019,
-                "damping_factor": 1.0,
-                "applied_steer_deg": 12.5,
                 "worm_receipt": "PG-RECEIPT-NEXUS-N1024-0xAB54FCAC8BDE3CA4"
             }
 
@@ -106,10 +110,18 @@ class WallStreetTUIDashboard:
         return "\n".join(lines) + "\033[0m"
 
 
-def render_dashboard(simulate_damping: bool = False, vram_gb: float = 42.0) -> Dict[str, Any]:
+def render_dashboard(module_matrix: Any = None, telemetry_data: Any = None, simulate_damping: bool = False, vram_gb: float = 42.0) -> Dict[str, Any]:
     """
     賽博指揮控制台即時遙測渲染器 (對接 NexusMasterBrain 與車規實車介面)
+    支援單獨調用或對接 titan_cli (module_matrix, telemetry_data)
     """
+    if isinstance(module_matrix, bool):
+        simulate_damping = module_matrix
+        module_matrix = None
+    if isinstance(telemetry_data, (int, float)):
+        vram_gb = float(telemetry_data)
+        telemetry_data = None
+
     brain = NexusMasterBrain(vram_ceiling_gb=50.0)
 
     steer_input = 35.0 if simulate_damping else 12.5

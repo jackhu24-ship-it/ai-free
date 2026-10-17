@@ -1,0 +1,29 @@
+# ==============================================================================
+# PHANToM Grid :: Dynamic Physics Critic (PG-MOD-04-CRITIC)
+# Step 4: 黑盒任務級規格邊界合約 (task_spec.yaml)
+# ==============================================================================
+
+version: "v2.4.0-phantom"
+module_id: "PG-MOD-04-CRITIC"
+target_layer: "04_功能模組庫_Level2_Modules/critic_agent"
+
+resource_envelope:
+  vram_soft_warning_gb: 45.0
+  vram_hard_ceiling_gb: 50.0
+  eval_latency_max_ms: 0.10
+
+numerical_contracts:
+  quaternion_norm_target: 1.0
+  quaternion_tolerance: 1e-4
+  photometric_drift_nominal: 0.08
+  photometric_drift_critical: 0.15
+  rigid_damping_level_1: 1.35
+  max_drift_ceiling_factor: 2.5
+  consecutive_drift_freeze_threshold: 3
+
+governance:
+  zdr_in_place_purge: true
+  zdr_residual_ceiling_mb: 0.000000
+  audit_hash_algorithm: "SHA-256"
+  worm_receipt_prefix: "PG-RECEIPT-CRITIC-"
+  iso_compliance: "ASIL-D"

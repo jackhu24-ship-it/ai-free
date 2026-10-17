@@ -123,7 +123,7 @@ stateDiagram-v2
 
 ```
 
-### 圖四：安全邊界、顯存熔斷與排版隔離圖 (Security Boundaries & Circuit Breaker)
+### 圖四：安全邊界與顯存熔斷圖 (Security Boundary & Circuit Breaker)
 
 ```mermaid 
 graph LR

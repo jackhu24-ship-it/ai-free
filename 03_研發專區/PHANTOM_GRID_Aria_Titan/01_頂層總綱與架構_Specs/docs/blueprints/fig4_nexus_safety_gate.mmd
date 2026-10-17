@@ -1,0 +1,34 @@
+﻿graph LR
+    subgraph Hard_Ceilings["[剛性物理硬邊界 (Hard Ceilings)]"]
+        HC1["顯存哨兵紅線: 50.0 GiB (VRAMGuard)"]
+        HC2["車規容錯時間間隔: FTTI <= 50.0 ms"]
+        HC3["跨總線調度延遲: Latency <= 0.05 ms"]
+        HC4["PTP 時鐘偏差門禁: Skew <= 5.0 ms"]
+        HC5["記憶體殘留容忍度: 嚴格 0.00 MB"]
+    end
+
+    subgraph Defense_Mechanisms["[自適應防禦處置機制 (Defenses)]"]
+        DM1["Phase 1 靜態預分配零申請機制 (Zero-Alloc)"]
+        DM2["1.35x 剛性幾何阻尼 ✕ 1.25x 溫飄抑制狀態機"]
+        DM3["跨流 NCCL 非同步遮蔽動態調頻 (重疊率 >= 85%)"]
+        DM4["E-STOP 電子抱閘與安全孤島隔離協議"]
+        DM5["0xAA -> 0x00 雙重覆寫物理置零 (ZDR Purge)"]
+    end
+
+    subgraph Audit_Mastering["[權威存證與審計金庫 (Vault)]"]
+        AM1["WORM-NEXUS-SHA256 不可篡改數位指紋"]
+        AM2["ASIL-D 決策日誌與 Merkle 樹狀態快照"]
+        AM3["PG-RECEIPT-NEXUS 官方審計收執鋼印"]
+    end
+
+    HC1 --> DM1
+    HC2 --> DM4
+    HC3 --> DM3
+    HC4 --> DM2
+    HC5 --> DM5
+
+    DM1 --> AM2
+    DM2 --> AM2
+    DM3 --> AM2
+    DM4 --> AM1
+    DM5 --> AM3

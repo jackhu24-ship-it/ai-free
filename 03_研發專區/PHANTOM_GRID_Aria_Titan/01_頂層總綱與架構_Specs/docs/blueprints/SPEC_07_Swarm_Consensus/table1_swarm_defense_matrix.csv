@@ -1,0 +1,8 @@
+﻿phase,metric_variable,nominal_spec,critical_limit,action_taken,fallback_protocol
+Phase 1: Ingress,node_signature_valid,100% 通過 ECDSA 校驗,偽造簽章或重放封包,丟棄提案通報異常節點,記錄安全事件並阻斷連線
+Phase 1: Ingress,quorum_vote_ratio,>= 67% 達成 Quorum,< 67% 無法達成共識,拒絕推進狀態機觸發回滾,保持上一輪確認系統位姿
+Phase 2: Staging,consensus_latency_ms,<= 1.0 ms 極速收斂,> 2.0 ms 且 <= 5.0 ms 網路抖動,注入 1.35x 時間窗擴展阻尼平滑,採用最後已知合法共識配置
+Phase 3: Compute,dvp_atomicity_rate,100% 雙向原子同調,狀態鎖定與授權派發單邊落空,啟動二階段回滾還原快照,轉入 ASIL-D 唯讀停泊模式
+Phase 3: Compute,swarm_ftti_latency_ms,<= 15.0 ms 即時反應,> 50.0 ms 超出 ASIL-D 上限,觸發硬熔斷抱閘 E-STOP=True,鎖死全車伺服切入安全孤島
+Phase 4: Governance,swarm_buffer_residual_mb,0.00 MB,> 0.00 MB 記憶體殘留,執行 0xAA->0x00 雙重覆寫清零強制GC,拋出 CRITICAL 終止進程
+Phase 4: Governance,swarm_worm_audit_hash,SHA-256 通過,外部篡改或指紋不符,鎖死控制器匯流排拒絕派發,終止通訊並觸發告警自毀

@@ -1,0 +1,50 @@
+﻿stateDiagram-v2
+    [*] --> NEXUS_STANDBY: 系統冷啟動 / 靜態緩衝池預分配 / PTP 鎖相
+
+    NEXUS_STANDBY --> INGRESS_SYNC: 接收首批跨總線封包與時空錨點
+    
+    state INGRESS_SYNC {
+        [*] --> CheckPTPSkew
+        CheckPTPSkew --> CheckVRAM: 時鐘差 Skew <= 5.0ms
+        CheckPTPSkew --> ClockSyncError: 時鐘失步 (> 5.0ms)
+        CheckVRAM --> QueueAllocated: 顯存 <= 45.0 GiB
+        CheckVRAM --> MeltdownTrip: 顯存 >= 50.0 GiB
+    }
+
+    INGRESS_SYNC --> ROUTING_NOMINAL: 驗收通過，啟動雙流非同步排程
+    INGRESS_SYNC --> EMERGENCY_TRIPPED: 時鐘失步或顯存超標硬熔斷
+
+    state ROUTING_NOMINAL {
+        [*] --> DualStreamExec: Alpha (光追) ✕ Beta (路由)
+        DualStreamExec --> EventSync: cudaStreamWaitEvent 握手
+        EventSync --> MetricAudit: 延遲 <= 0.05ms 且 e <= 0.08
+    }
+
+    ROUTING_NOMINAL --> DAMPED_DEGRADED: 0.08 < e <= 0.15 或 抖動激增
+    ROUTING_NOMINAL --> EMERGENCY_TRIPPED: 延遲 > 0.05ms 或 FTTI 超標 (> 50ms)
+
+    state DAMPED_DEGRADED {
+        [*] --> ApplyDamping: 注入 1.35x 幾何阻尼與 1.25x 溫飄抑制
+        ApplyDamping --> VerifyConvergence: 觀測 3 個週期是否收斂
+    }
+
+    DAMPED_DEGRADED --> ROUTING_NOMINAL: 抖動平滑收斂 (e <= 0.08)
+    DAMPED_DEGRADED --> EMERGENCY_TRIPPED: 連續 3 週期未收斂，安全抱閘
+
+    state EMERGENCY_TRIPPED {
+        [*] --> TriggerESTOP: 啟動電子安全抱閘 (E-STOP=True)
+        TriggerESTOP --> SafeIsland: 降級為唯讀安全孤島
+        SafeIsland --> ZDR_EmergencyPurge: 強制清除動態指令隊列
+    }
+
+    ROUTING_NOMINAL --> ZDR_GOVERNANCE: 週期運算合格交付
+    DAMPED_DEGRADED --> ZDR_GOVERNANCE: 阻尼平滑合格交付
+    EMERGENCY_TRIPPED --> ZDR_GOVERNANCE: 故障抱閘處置完畢
+
+    state ZDR_GOVERNANCE {
+        [*] --> BitwiseWipe: 雙程位元覆寫 (0xAA -> 0x00)
+        BitwiseWipe --> AssertZeroResidual: assert weakref is None (0.00MB)
+        AssertZeroResidual --> SealSHA256: 簽署 WORM-NEXUS 鋼印
+    }
+
+    ZDR_GOVERNANCE --> NEXUS_STANDBY: 推進至下一調度週期

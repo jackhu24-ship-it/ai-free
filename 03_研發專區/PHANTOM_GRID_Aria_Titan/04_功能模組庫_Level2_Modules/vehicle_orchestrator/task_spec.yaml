@@ -1,0 +1,41 @@
+# -*- coding: utf-8 -*-
+# PHANToM Grid :: 第十三站 車載雙總線中樞調度器 (PG-MOD-14-ORCH) 任務級驗收規格契約
+task_id: "PG-TASK-SPEC-15-ORCH"
+module_id: "PG-MOD-14-ORCH"
+description: "車載雙總線中樞調度器 (CAN-FD ✕ SOME/IP ✕ ASIL-D FSM) 雙場景黑盒壓測與門禁驗收規格"
+author: "Jack Hu (Solo Architect) ✕ Secretary Xiaomi"
+
+test_matrix:
+  scenario_1_nominal:
+    description: "1,000 輪跨總線零拷貝穿透壓測"
+    frame_count: 1000
+    assertions:
+      max_dispatch_latency_ms: 0.05
+      nominal_time_delta_ns: 100
+      expected_state: "ROUTING_NOMINAL"
+      estop_triggered: false
+      zdr_residue_mb: 0.000000
+
+  scenario_2_chaos:
+    description: "溫飄阻尼 ➔ FTTI 熔斷 ➔ 自癒復位演練"
+    injections:
+      - stage: "DRIFT"
+        time_delta_ns: 2500
+        expected_state: "DAMPED_DEGRADED"
+        expected_damping: 1.25
+      - stage: "FTTI_MELTDOWN"
+        bus_loss_ms: 60.0
+        expected_state: "EMERGENCY_TRIPPED"
+        expected_estop: true
+      - stage: "AUTO_HEAL"
+        bus_loss_ms: 0.0
+        expected_state: "ROUTING_NOMINAL"
+        expected_damping: 1.0
+        expected_estop: false
+    assertions:
+      self_healing_verified: true
+      zdr_residue_mb: 0.000000
+
+audit_receipt:
+  issuer: "SECRETARY XIAOMI ✕ COMMANDER JACK HU"
+  receipt_pattern: "^PG-RECEIPT-ORCH-0x[0-9A-F]+$"

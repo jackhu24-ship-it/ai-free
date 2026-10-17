@@ -1,0 +1,49 @@
+# -*- coding: utf-8 -*-
+# PHANToM Grid :: 第十二站 車規實車介面 (PG-MOD-14-HIL) 任務級驗收規格契約
+task_id: "PG-TASK-SPEC-14-HIL"
+module_id: "PG-MOD-14-HIL"
+description: "車規級實車介面與通訊引擎 (CAN-FD ✕ SOME/IP ✕ gPTP) 雙場景黑盒壓測與門禁驗收規格"
+author: "Jack Hu (Solo Architect) ✕ Secretary Xiaomi"
+
+test_matrix:
+  scenario_1_nominal:
+    description: "500 幀 CAN-FD 標稱即時通訊壓測"
+    frame_count: 500
+    assertions:
+      max_payload_dlc: 64
+      max_cycle_time_ms: 10.0
+      p99_latency_ceiling_ms: 2.0
+      nominal_bus_load: 0.65
+      nominal_gptp_offset_ns: 100
+      expected_state: "NOMINAL_REALTIME_FLOW"
+      estop_triggered: false
+      zdr_residue_mb: 0.000000
+
+  scenario_2_chaos:
+    description: "極限 DLC 溢位、總線擁塞、時鐘溫飄與物理短路混沌注入"
+    injections:
+      - frame: 50
+        type: "DLC_OVERFLOW"
+        payload_bytes: 65
+        expected_action: "CanFdIngressException"
+      - frame: 100
+        type: "BUS_CONGESTION"
+        bus_load: 0.92
+        expected_damping: 1.35
+      - frame: 150
+        type: "GPTP_DRIFT"
+        gptp_offset_ns: 650
+        expected_damping: 1.25
+      - frame: 200
+        type: "PHYSICAL_SHORT_CIRCUIT"
+        expected_state: "HARDWARE_MELTDOWN"
+        expected_estop: true
+        max_ftti_ms: 50.0
+    assertions:
+      fault_containment_verified: true
+      estop_lockdown_verified: true
+      zdr_residue_mb: 0.000000
+
+audit_receipt:
+  issuer: "SECRETARY XIAOMI ✕ COMMANDER JACK HU"
+  receipt_pattern: "^PG-RECEIPT-CANFD-0x[0-9A-F]+$"

@@ -1,0 +1,34 @@
+﻿graph LR
+    subgraph Rigid_Hard_Ceilings["[剛性物理硬邊界 (Hard Ceilings)]"]
+        HC1["關節極限扭矩紅線: Torque <= 85.0 Nm"]
+        HC2["車規容錯時間間隔: FTTI <= 50.0 ms"]
+        HC3["測地漂移殘差極限: e <= 0.15"]
+        HC4["片上 SRAM 運算延遲: Latency <= 0.0015 ms"]
+        HC5["記憶體物理殘留容忍: 嚴格 0.00 MB"]
+    end
+
+    subgraph Defense_Mechanisms["[自適應防禦處置機制 (Defenses)]"]
+        DM1["SRAM 靜態零申請環形緩衝 (Zero-Alloc)"]
+        DM2["1.35x 剛性幾何物理阻尼動態抑制"]
+        DM3["連續 3 幀發散硬熔斷保護協議"]
+        DM4["E-STOP 電子硬抱閘與關節阻抗鎖定"]
+        DM5["0xAA -> 0x00 雙重覆寫物理清零 (ZDR Purge)"]
+    end
+
+    subgraph Audit_Mastering["[權威存證與審計金庫 (Vault)]"]
+        AM1["WORM-CRITIC-SHA256 不可篡改數位指紋"]
+        AM2["ASIL-D 軌跡仲裁決策審計日誌"]
+        AM3["PG-RECEIPT-CRITIC 官方審計收執鋼印"]
+    end
+
+    HC1 --> DM4
+    HC2 --> DM4
+    HC3 --> DM2
+    HC4 --> DM1
+    HC5 --> DM5
+
+    DM1 --> AM2
+    DM2 --> AM2
+    DM3 --> AM1
+    DM4 --> AM1
+    DM5 --> AM3

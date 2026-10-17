@@ -1,0 +1,30 @@
+﻿graph TD
+    subgraph L0_Cognitive_Ingress["[L0: 多模態認知輸入流]"]
+        Nexus_Task["MOD-09 中央編排任務流"]
+        Sensor_Context["MOD-06 具身感知上下文"]
+        Critic_Feedback["MOD-04 物理批判仲裁反饋"]
+    end
+    subgraph L1_Cognitive_Core["[L1: 泰坦認知推理與不確定性核]"]
+        Uncertainty_Gate["不確定性量化哨兵<br/>(Confidence Score >= 0.85)"]
+        Bayesian_Arbiter["貝葉斯決策樹與 1.35x 阻尼調節器"]
+    end
+    subgraph L2_Action_Planning["[L2: 安全動作規劃與執行池]"]
+        MCP_Executor["MOD-05 具身 MCP 工具執行"]
+        Safety_Valence["ASIL-D 倫理與安全價值閘道"]
+        Actuator_Command["車載具身運動控制指令"]
+    end
+    subgraph L3_Governance["[L3: 物理銷毀與防偽存證金庫]"]
+        ZDR_Purge["ZDR 雙重位元覆寫 (0xAA -> 0x00)"]
+        WeakRef_Gate["弱引用斷言 (assert weakref is None)"]
+        WORM_Vault["WORM-COGNITIVE SHA-256 存證鋼印"]
+    end
+    Nexus_Task --> Uncertainty_Gate
+    Sensor_Context --> Uncertainty_Gate
+    Critic_Feedback --> Uncertainty_Gate
+    Uncertainty_Gate --> Bayesian_Arbiter
+    Bayesian_Arbiter --> MCP_Executor
+    Bayesian_Arbiter --> Safety_Valence
+    Safety_Valence --> Actuator_Command
+    Actuator_Command --> ZDR_Purge
+    ZDR_Purge --> WeakRef_Gate
+    WeakRef_Gate --> WORM_Vault

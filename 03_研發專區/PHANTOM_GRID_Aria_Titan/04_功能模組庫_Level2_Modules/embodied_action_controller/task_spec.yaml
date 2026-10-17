@@ -1,0 +1,32 @@
+# ==============================================================================
+# PHANToM Grid :: Embodied Action Controller (PG-MOD-11-ACT)
+# Step 4: 黑盒任務級規格邊界合約 (task_spec.yaml)
+# ==============================================================================
+
+version: "v2.4.0-phantom"
+module_id: "PG-MOD-11-ACT"
+target_layer: "04_功能模組庫_Level2_Modules/embodied_action_controller"
+
+resource_envelope:
+  max_payload_bytes: 65536
+  vram_soft_warning_gb: 45.0
+  vram_hard_ceiling_gb: 50.0
+
+performance_contracts:
+  nominal_action_cycle_latency_ms: 1.0
+  p99_latency_ceiling_ms: 2.0
+  control_loop_frequency_hz: 1000
+
+numerical_contracts:
+  jacobian_condition_nominal: 10.0
+  jacobian_condition_critical: 25.0
+  rigid_damping_factor: 1.35
+  max_joint_torque_nm: 85.0
+  max_jerk_rad_s3: 15.0
+
+safety_invariants:
+  ftti_estop_timeout_ms: 50.0
+  estop_lockdown_enabled: true
+  zdr_in_place_purge: true
+  assert_weakref_destroyed: true
+  audit_hash_algorithm: "SHA-256"

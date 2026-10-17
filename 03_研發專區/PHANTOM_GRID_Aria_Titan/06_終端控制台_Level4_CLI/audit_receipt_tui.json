@@ -1,0 +1,19 @@
+{
+  "receipt_id": "PG-RECEIPT-TUI-0x1AF930A727E20B19",
+  "task_id": "PG-TASK-SPEC-16-TUI",
+  "module_id": "PG-TITAN-TUI",
+  "timestamp": "2026-10-17 17:16:10 CST",
+  "metrics": {
+    "total_frames_rendered": 1000,
+    "avg_latency_ms": 0.0085,
+    "max_latency_ms": 0.1113,
+    "vertical_coverage_pct": 87.5,
+    "fps_capacity": 117156.4,
+    "zdr_residual_mb": 0.0
+  },
+  "status": "ALL_TESTS_PASSED",
+  "signatories": [
+    "🎖️ COMMANDER JACK HU (SOLO ARCHITECT)",
+    "👩‍💼 EXECUTIVE SECRETARY XIAOMI (CUSTOMS & AUDIT)"
+  ]
+}

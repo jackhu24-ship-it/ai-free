@@ -1,8 +1,16 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """
 PG-MOD-14-ORCH: Step 3 三大閉環驗收測試 (test_orchestrator_closure.py)
 嚴審：跨總線穿透 / 溫飄阻尼平滑 / ASIL-D 故障熔斷與 ZDR 銷毀
 """
+import sys
+if sys.stdout and hasattr(sys.stdout, 'encoding') and sys.stdout.encoding:
+    if sys.stdout.encoding.lower() != 'utf-8':
+        try:
+            sys.stdout.reconfigure(encoding='utf-8')
+        except Exception:
+            pass
+
 import pytest
 from vehicle_orchestrator_runner import VehicleOrchestrator
 from vehicle_orchestrator_spec import (

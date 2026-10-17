@@ -1,0 +1,40 @@
+﻿stateDiagram-v2
+    [*] --> CRITIC_STANDBY: 系統初始化 / SRAM 緩衝預分配
+
+    CRITIC_STANDBY --> METRIC_EVALUATION: 裝載位姿與動力學特徵張量
+    
+    state METRIC_EVALUATION {
+        [*] --> CheckKinematics: 扭矩 Torque <= 85Nm & 加速度 a <= 12m/s²
+        CheckKinematics --> GeodesicCompute: 動力學正常
+        CheckKinematics --> OverloadTrip: 碰撞或扭矩過載
+        GeodesicCompute --> ResidualMeasure: 解算流形殘差 e
+    }
+
+    METRIC_EVALUATION --> CRITIC_NOMINAL: e <= 0.08 (標稱平滑)
+    METRIC_EVALUATION --> DAMPED_DEGRADED: 0.08 < e <= 0.15 (抖動漂移)
+    METRIC_EVALUATION --> EMERGENCY_TRIPPED: e > 0.15 或 OverloadTrip
+
+    state DAMPED_DEGRADED {
+        [*] --> InjectRigidDamping: 注入 1.35x 剛性阻尼係數
+        InjectRigidDamping --> MonitorConvergence: 連續追蹤 3 幀幾何收斂性
+    }
+
+    DAMPED_DEGRADED --> CRITIC_NOMINAL: 抖動平滑收斂回 e <= 0.08
+    DAMPED_DEGRADED --> EMERGENCY_TRIPPED: 連續 3 幀未收斂，升級抱閘
+
+    state EMERGENCY_TRIPPED {
+        [*] --> HardBrake: 啟動電子安全抱閘 (E-STOP=True)
+        HardBrake --> IsolateHAL: 鎖死關節伺服，隔離驅動
+    }
+
+    CRITIC_NOMINAL --> ZDR_GOVERNANCE: 週期正常結算
+    DAMPED_DEGRADED --> ZDR_GOVERNANCE: 阻尼自癒結算
+    EMERGENCY_TRIPPED --> ZDR_GOVERNANCE: 故障處置結算
+
+    state ZDR_GOVERNANCE {
+        [*] --> BitwiseScrub: 雙程物理覆寫 (0xAA -> 0x00)
+        BitwiseScrub --> AssertZeroResidual: assert weakref is None (0.00MB)
+        AssertZeroResidual --> SealSHA256: 簽署 WORM-CRITIC 數位鋼印
+    }
+
+    ZDR_GOVERNANCE --> CRITIC_STANDBY: 推進至下一物理仲裁週期

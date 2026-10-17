@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """
 Test Suite: Vehicle MCP Server JSON-RPC Stdio Simulation Workflow
 Simulates Commander Agent resolving high-temperature anomalies via MCP JSON-RPC:
@@ -60,13 +60,15 @@ def test_vehicle_mcp_jsonrpc_three_step_flow():
 
     input_payload = "\n".join(json.dumps(r) for r in requests) + "\n"
 
+    server_script = Path(__file__).resolve().parent.parent / "05_中樞大腦與路由_Level3_Orchestrator" / "vehicle_mcp_server.py"
     proc = subprocess.Popen(
-        [sys.executable, "vehicle_mcp_server.py", "--stdio"],
+        [sys.executable, str(server_script), "--stdio"],
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,
         encoding="utf-8",
+        errors="replace",
     )
 
     out, err = proc.communicate(input=input_payload)

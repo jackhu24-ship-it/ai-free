@@ -1,0 +1,31 @@
+﻿stateDiagram-v2
+    [*] --> SWARM_STANDBY: 系統初始化 / 節點拓撲握手 / 投票權證加載
+    SWARM_STANDBY --> PROPOSAL_INGRESS: 接收全域位姿調度提案
+    state PROPOSAL_INGRESS {
+        [*] --> VerifyProposal
+        VerifyProposal --> BroadcastVote: 簽名合規且無重放
+        VerifyProposal --> RejectBadProposal: 格式畸形或非法節點
+        BroadcastVote --> CollectQuorum: 收集各節點認可投票
+    }
+    PROPOSAL_INGRESS --> CONSENSUS_COMMITTED: 投票率 >= 67% 且耗時 <= 2.0ms
+    PROPOSAL_INGRESS --> DAMPED_DEGRADED: 耗時 2.0ms ~ 5.0ms (抖動阻尼)
+    PROPOSAL_INGRESS --> EMERGENCY_TRIPPED: 投票率 < 67% 或超時 (拜占庭熔斷)
+    state DAMPED_DEGRADED {
+        [*] --> ExtendQuorumWindow: 注入 1.35x 時間窗阻尼平滑
+        ExtendQuorumWindow --> MonitorConsensusStability: 連續追蹤 3 輪投票
+    }
+    DAMPED_DEGRADED --> CONSENSUS_COMMITTED: 網路收斂，重新達成標稱共識
+    DAMPED_DEGRADED --> EMERGENCY_TRIPPED: 連續 3 輪未收斂，升級抱閘
+    state EMERGENCY_TRIPPED {
+        [*] --> FreezeCluster: 啟動全域叢集狀態凍結 (E-STOP=True)
+        FreezeCluster --> IsolateFaultyNodes: 隔離惡意或超時節點
+    }
+    CONSENSUS_COMMITTED --> ZDR_GOVERNANCE: 提案原子交付結算完畢
+    DAMPED_DEGRADED --> ZDR_GOVERNANCE: 降級輪次結算完畢
+    EMERGENCY_TRIPPED --> ZDR_GOVERNANCE: 故障處置完畢
+    state ZDR_GOVERNANCE {
+        [*] --> BitwiseScrub: 雙程物理覆寫 (0xAA -> 0x00)
+        BitwiseScrub --> AssertZeroResidual: assert weakref is None (0.00MB)
+        AssertZeroResidual --> SealSHA256: 簽署 WORM-SWARM 數位鋼印
+    }
+    ZDR_GOVERNANCE --> SWARM_STANDBY: 推進至下一輪叢集共識週期

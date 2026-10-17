@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """
 PG-MOD-14-HIL: Step 3 三大閉環整合驗收測試 (test_canfd_closure.py)
 1. 數值與 DLC 邊界閉環
@@ -6,6 +6,13 @@ PG-MOD-14-HIL: Step 3 三大閉環整合驗收測試 (test_canfd_closure.py)
 3. ASIL-D 物理短路熔斷與 ZDR 物理銷毀閉環
 """
 import sys
+if sys.stdout and hasattr(sys.stdout, 'encoding') and sys.stdout.encoding:
+    if sys.stdout.encoding.lower() != 'utf-8':
+        try:
+            sys.stdout.reconfigure(encoding='utf-8')
+        except Exception:
+            pass
+
 from canfd_spec import CanFdFrame, CanFdIngressException
 from canfd_runner import CanFdProtocolRunner
 

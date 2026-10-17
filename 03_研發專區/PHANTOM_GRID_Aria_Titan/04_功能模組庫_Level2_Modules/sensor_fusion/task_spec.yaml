@@ -1,0 +1,31 @@
+# ==============================================================================
+# PHANToM Grid :: Sensor Fusion Engine (PG-MOD-12-FUSION)
+# Step 4: 黑盒任務級規格邊界合約 (task_spec.yaml)
+# ==============================================================================
+
+version: "v2.4.0-phantom"
+module_id: "PG-MOD-12-FUSION"
+target_layer: "04_功能模組庫_Level2_Modules/sensor_fusion"
+
+resource_envelope:
+  max_payload_bytes: 65536
+  vram_soft_warning_gb: 45.0
+  vram_hard_ceiling_gb: 50.0
+
+performance_contracts:
+  nominal_fusion_latency_ms: 1.0
+  p99_latency_ceiling_ms: 5.0
+  max_ptp_skew_ms: 1.0
+
+numerical_contracts:
+  epipolar_residual_nominal: 0.08
+  epipolar_residual_critical: 0.15
+  rigid_damping_factor: 1.35
+  confidence_min_threshold: 0.85
+
+safety_invariants:
+  ptp_clock_desync_drop: true
+  ftti_estop_timeout_ms: 50.0
+  zdr_in_place_purge: true
+  assert_weakref_destroyed: true
+  audit_hash_algorithm: "SHA-256"

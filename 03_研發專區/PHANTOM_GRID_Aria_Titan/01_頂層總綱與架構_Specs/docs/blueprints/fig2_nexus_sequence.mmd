@@ -1,0 +1,49 @@
+﻿sequenceDiagram
+    autonumber
+    actor Task as 頂層業務工單 / 車載主控系統
+    participant Gateway as Ingress 閘門與 PTP 鎖相
+    participant VRAM as 顯存哨兵 (FilmGuard)
+    participant S_Alpha as Stream Alpha (4D/渲染/好萊塢)
+    participant S_Beta as Stream Beta (車載/通訊/PPM)
+    participant Critic as 動態 Critic 仲裁器
+    participant FTTI as FTTI 熔斷抱閘器
+    participant ZDR as ZDR 物理銷毀中樞
+    participant WORM as WORM 存證金庫
+
+    Task->>Gateway: 1. 注入跨總線事件包與時空錨定序列
+    Gateway->>Gateway: 2. 納秒時鐘校正 (PTP Skew <= 5.0ms)
+    Gateway->>VRAM: 3. 審查全系統顯存水位 (< 45.0 GiB)
+    VRAM-->>Gateway: 4. 顯存水位核准通過 (VRAM Safe)
+
+    par 雙流非同步並發排程 (NCCL Overlapped >= 85%)
+        Gateway->>S_Alpha: 5A. 執行 4D 李代數流形解算與神經光追
+    and
+        Gateway->>S_Beta: 5B. 執行 CAN-FD ✕ SOME/IP 微秒級路由與 PPM 狀態推進
+    end
+
+    S_Alpha->>S_Beta: 6. 跨流事件無鎖同步 (cudaStreamWaitEvent)
+    S_Alpha->>Critic: 7. 提交測地曲率度量 e 與幾何張量
+    S_Beta->>Critic: 8. 提交總線穿透延遲指標 (<= 0.05ms)
+
+    activate Critic
+    alt 系統收斂良好 (e <= 0.08 且 Latency <= 0.05ms)
+        Critic-->>Task: 9A. 標稱全速放行，進入下一週期 (1.0x)
+    else 輕微抖動或溫飄 (0.08 < e <= 0.15)
+        Critic-->>Task: 9B. 注入 1.35x 剛性幾何阻尼自適應平滑
+    else 致命故障 (e > 0.15 或 跨總線中斷 > 50ms)
+        Critic->>FTTI: 9C. 觸發 ASIL-D 硬熔斷，下達 E-STOP 緊急抱閘
+        FTTI-->>Task: 9D. 切換至安全降級孤島模式
+    end
+    deactivate Critic
+
+    Task->>ZDR: 10. 週期結束，請求銷毀中介計算緩衝區
+    activate ZDR
+    ZDR->>ZDR: 11. 雙重位元覆寫 (0xAA -> 0x00)，驗證 weakref is None
+    ZDR-->>Task: 12. 簽發 0.00 MB 零殘留銷毀收執
+    deactivate ZDR
+
+    Task->>WORM: 13. 提交全週期決策序列與狀態日誌
+    activate WORM
+    WORM->>WORM: 14. 簽署不可篡改 SHA-256 數位鋼印
+    WORM-->>Task: 15. 返回 PG-RECEIPT-NEXUS 權威收執碼
+    deactivate WORM

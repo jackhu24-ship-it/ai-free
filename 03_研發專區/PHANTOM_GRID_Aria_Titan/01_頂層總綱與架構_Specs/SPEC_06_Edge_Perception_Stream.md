@@ -1,34 +1,40 @@
-# PHANToM Grid 技術白皮書：邊緣具身感知資料流與零拷貝環形快取 (PG-MOD-06-PERCEPTION)
+# PHANToM GRID :: SPEC_06_Edge_Perception_Stream (PG-MOD-06-STREAM)
+## 泰坦邊緣多模態感知資料流與微秒級時間戳同步微內核白皮書
 
-**模組代號**：PG-MOD-06-PERCEPTION
-**架構階層**：04_功能模組庫_Level2_Modules/edge_perception_stream/
-**上游依賴**：4d-spatiotemporal-anchor (SPEC_01), rust_sram_bridge (SPEC_18), dual_stream_ptp_aligner (SPEC_17)
-**下游介面**：embodied-mcp-connector (SPEC_05), nexus_master_brain (SPEC_13)
-**規範版本**：v2.6.0-phantom-titan
-**安全等級**：ISO 26262 ASIL-D 確定性感知管線 / FTTI <= 50ms / ZDR 0.00MB
-**法定落款**：[ RATIFIED & CO-SIGNED BY: 🎖️ COMMANDER JACK HU ✕ 👩‍💼 EXECUTIVE SECRETARY XIAOMI ]
+- **模組代號**：PG-MOD-06-STREAM (MOD-06)
+- **內部標記**：SPEC_06_Edge_Perception_Stream
+- **專案基準**：`G:\我的雲端硬碟\260803_opencode\03_研發專區\PHANTOM_GRID_Aria_Titan\`
+- **四圖一表藍圖抽屜**：`docs/blueprints/SPEC_06_Edge_Perception/`
+- **安全等級**：ISO 26262 ASIL-D 零容錯 / 容錯時間間隔 FTTI <= 50ms
+- **時鐘同調**：IEEE 1588v2 PTP 納秒級對時 / 時鐘溫飄 Skew <= 1.5ms
+- **物理銷毀**：0.00 MB ZDR 雙程位元置零 (0xAA -> 0x00)
+- **法定落款**：[ RATIFIED & CO-SIGNED BY: 🎖️ COMMANDER JACK HU ✕ 👩‍💼 EXECUTIVE SECRETARY XIAOMI ]
 
 ---
 
 ### 📁 模組實體檔案結構樹狀圖 (方案 A: 架構抽屜宣告)
 
-```text
-PHANTOM_GRID_Aria_Titan\
+```plaintext
+G:\我的雲端硬碟\260803_opencode\03_研發專區\PHANTOM_GRID_Aria_Titan\
+│
+├── 00_System\Standards\
+│   └── GLOBAL_ELEMENTS_REGISTRY.md                     # 全域主真理源大總表指針
+│
 ├── 01_頂層總綱與架構_Specs\
-│   └── SPEC_06_Edge_Perception_Stream.md        # [本檔案] 邊緣感知四圖一表架構白皮書
-├── 02_基底元素庫_Level0_Elements\
-│   └── perception_ring_buffer.py                # Level 0: 零拷貝環形點雲/影像張量快取
-├── 03_原子小配件_Level1_Parts\
-│   └── ptp_stream_demux.py                      # Level 1: gPTP 納秒級時鐘標籤多路解複用器
-├── 04_功能模組庫_Level2_Modules\
-│   └── edge_perception_stream\
-│       ├── __init__.py                          # 模組外放入口
-│       ├── perception_spec.py                   # Level 2 軌道 B: 協定規格、資料契約與常數
-│       ├── perception_runner.py                 # Level 2 軌道 A: 四階段狀態機與 1.35x 剛性阻尼
-│       └── test_closure.py                      # Level 2: 三大工程閉環單元測試
-└── 07_混沌門禁驗收_Level5_Tests\
-    └── test_perception_e2e_isolation.py        # Level 5: 雙場景 1,500 次混沌壓測與 ZDR 銷毀驗收
-
+│   ├── docs\blueprints\SPEC_06_Edge_Perception\        # 📐 專屬獨立圖紙抽屜 (防覆蓋)
+│   │   ├── fig1_stream_topology.mmd                    # 【圖一】獨立拓撲圖原始碼
+│   │   ├── fig2_stream_sequence.mmd                    # 【圖二】獨立時序圖原始碼
+│   │   ├── fig3_stream_state_machine.mmd               # 【圖三】獨立狀態機原始碼
+│   │   ├── fig4_stream_safety_gate.mmd                 # 【圖四】獨立安全防護原始碼
+│   │   └── table1_stream_defense_matrix.csv            # 【表一】獨立 CSV 防禦矩陣
+│   └── SPEC_06_Edge_Perception_Stream.md               # [本檔案] 白皮書母本 (SSOT)
+│
+└── 04_功能模組庫_Level2_Modules\edge_perception\
+    ├── __init__.py                                     # 導出感知流介面
+    ├── stream_spec.py                                  # 軌道 B: 契約常數、時鐘抖動門禁與幀格式
+    ├── stream_runner.py                                # 軌道 A: 四階段狀態機、環形緩衝與 ZDR 銷毀
+    ├── test_stream_closure.py                          # Step 3: 三大閉環整合驗收測試
+    └── run_stream_test_task.py                         # Step 4: 雙場景黑盒極限驗收與鋼印簽發
 
 ```
 
@@ -36,126 +42,186 @@ PHANTOM_GRID_Aria_Titan\
 
 ```mermaid
    graph TD
-    Sensor_Ingress["📡 邊緣感測器陣列 (4K Camera / 128-Beam LiDAR)"] --> Demux["⚡ Level 1: PTP 時鐘解複用器 (ptp_stream_demux.py)"]
-    
-    subgraph VRAMGuard["Global VRAMGuard Ceiling (50.0 GiB)"]
-        Demux -->|"VRAM < 45GB Nominal"| Buffer["🧪 Level 0: 零拷貝環形快取 (perception_ring_buffer.py)"]
-        Demux -->|"> 50GB Alert"| CircuitTrip["Hard Circuit Breaker (拒絕幀輸入 & 降採樣)"]
+    subgraph L0_Sensor_Ingress["[L0: 邊緣傳感器多源輸入流]"]
+        LiDAR_Stream["3D 激光雷達點雲流<br/>(10Hz / 128線 零拷貝共享內存)"]
+        Camera_Stream["4K 雙目立體相機視覺流<br/>(60FPS NV12 硬件解碼)"]
+        IMU_PTP_Stream["高頻 IMU 慣導感知流<br/>(1kHz IEEE 1588v2 PTP 標記)"]
     end
 
-    subgraph CoreEngine["PG-MOD-06 感知雙軌引擎 (Level 2)"]
-        Buffer --> SpecB["📜 軌道 B: 感知協定規格契約 (perception_spec.py)"]
-        SpecB --> RunnerA["⚙️ 軌道 A: 四階段狀態機執行器 (perception_runner.py)"]
-        RunnerA --> GeodesicFilter["📐 測地曲率與對極幾何融合過濾器 (Epipolar Drift e <= 0.08)"]
+    subgraph L1_Alignment_Engine["[L1: 時間戳硬同調與空間投影核]"]
+        PTP_Time_Gate["PTP 時鐘門禁哨兵<br/>(Skew <= 1.5ms 硬性對齊)"]
+        Spatial_Extrinsic["外參標定與動態去畸變<br/>(SE3 剛體變換矩陣)"]
+        Ring_Buffer_Pool["環形無鎖暫存池 (Ring-Buffer)<br/>(64 幀 O(1) 循環快取)"]
     end
 
-    GeodesicFilter --> Orchestrator["🧠 Level 3: 泰坦中樞大腦 (SPEC_13)"]
-    GeodesicFilter --> MCP["🔌 Level 2: 具身 MCP 連接器 (SPEC_05)"]
-    
-    subgraph GovernanceChain["Phase 4: 治理與 ZDR 物理銷毀"]
-        RunnerA --> MemoryPurge["🔒 ZDR: 雙重覆寫置零 (0xAA -> 0x00) & gc.collect()"]
-        MemoryPurge --> AuditProof["📜 WORM: SHA-256 狀態指紋與 PG-RECEIPT-06 簽發"]
+    subgraph L2_Downstream_Routing["[L2: 特徵分發與中樞中繼]"]
+        Nexus_Dispatch["PG-NEXUS-CORE (MOD-13)<br/>中央編排大腦微秒分發"]
+        Critic_Observer["MOD-04 物理 Critic<br/>幾何連續性即時核驗"]
+        MCP_Sensor_Tool["MOD-05 具身 MCP<br/>tool_read_sensor 工具流"]
     end
+
+    subgraph L3_Governance["[L3: 物理銷毀與防偽存證金庫]"]
+        ZDR_Purge["ZDR 雙重位元覆寫 (0xAA -> 0x00)"]
+        WeakRef_Gate["弱引用斷言 (assert weakref is None)"]
+        WORM_Vault["WORM-STREAM SHA-256 存證鋼印"]
+    end
+
+    LiDAR_Stream --> PTP_Time_Gate
+    Camera_Stream --> PTP_Time_Gate
+    IMU_PTP_Stream --> PTP_Time_Gate
+
+    PTP_Time_Gate --> Spatial_Extrinsic
+    Spatial_Extrinsic --> Ring_Buffer_Pool
+
+    Ring_Buffer_Pool --> Nexus_Dispatch
+    Ring_Buffer_Pool --> Critic_Observer
+    Ring_Buffer_Pool --> MCP_Sensor_Tool
+
+    Ring_Buffer_Pool --> ZDR_Purge
+    ZDR_Purge --> WeakRef_Gate
+    WeakRef_Gate --> WORM_Vault
 
 ```
 
-### 圖二：全生命週期時序互動流向圖 (sequenceDiagram)
+### 圖二：全生命週期時序圖 (sequenceDiagram)
 
 ```mermaid
    sequenceDiagram
     autonumber
-    actor Sensor as 📡 邊緣感測器端
-    participant Demux as ⚡ PTP 時鐘解複用
-    participant Runner as ⚙️ 感知狀態機 (Runner A)
-    participant RustBridge as 🦀 Rust SRAM Bridge (SPEC_18)
-    participant FSM as 🧠 泰坦中樞大腦 (SPEC_13)
-    participant ZDR as 🔒 ZDR 物理銷毀引擎
+    actor Sensor as 邊緣傳感器陣列 (LiDAR / Camera / IMU)
+    participant Ingress as 感知接收閘道 (stream_runner)
+    participant Clock as IEEE 1588v2 PTP 同步鐘
+    participant Buffer as 環形無鎖暫存池 (RingBuffer)
+    participant Brain as 泰坦中樞大腦 (Nexus Orchestrator)
+    participant ZDR as ZDR 物理銷毀引擎
+    participant WORM as WORM 存證金庫
 
-    Sensor->>Demux: 注入影像/點雲資料幀 (Timestamp: T0, Payload <= 64KB)
-    Demux->>Runner: 檢驗時間標籤偏差 (|T0 - PTP_REF| <= 2.0ms)
-    alt 時間戳偏差 > 2.0ms (時鐘失步)
-        Runner->>Runner: 觸發時鐘漂移熔斷 (Drop Frame & 切入單調計時器)
-    else 時間戳正常且 CRC 通過
-        Runner->>RustBridge: 零拷貝傳遞張量指標 (Zero-Copy Pointer)
-        RustBridge->>RustBridge: SIMD 四元數坐標變換 + 對極線幾何投影
-        RustBridge-->>Runner: 返回對極幾何殘差指標 epipolar_drift_e
-        alt 0.08 < epipolar_drift_e <= 0.15 (幾何微漂移)
-            Runner->>Runner: 狀態機躍遷 DAMPED_WARNING (啟用 1.35x 剛性阻尼抑制)
-        else epipolar_drift_e > 0.15 連續 3 幀 (幾何破裂)
-            Runner->>Runner: 觸發 ANCHOR_FREEZE 抱閘鎖死 (FTTI <= 50ms 安全停機)
-        else epipolar_drift_e <= 0.08 (標稱正常)
-            Runner->>Runner: 維持 NOMINAL_RUNNING (1.0x 標稱跟隨)
-        end
-        Runner->>FSM: 跨模組移交標準化感知特徵張量 (Latency <= 0.50ms)
+    Sensor->>Ingress: 1. 推送原始傳感器數據幀 (Raw Sensor Packet)
+    Ingress->>Clock: 2. 獲取高精時鐘對齊基準
+    Clock-->>Ingress: 3. 返回納秒時間戳 (Skew 計量)
+
+    activate Ingress
+    alt 時鐘對齊正常 (Skew <= 1.5ms)
+        Ingress->>Buffer: 4A. 寫入環形無鎖暫存池 (Zero-Copy Enqueue)
+        Buffer-->>Brain: 5A. 廣播對齊特徵張量 (Aligned Frame Batch)
+    else 時鐘溫飄抖動 (1.5ms < Skew <= 3.0ms)
+        Ingress->>Buffer: 4B. 注入線性插值時間補償 (Linear Interp Damping)
+        Buffer-->>Brain: 5B. 標註 DEGRADED 降級警告特徵流
+    else 時鐘失步或傳感器斷流 (Skew > 3.0ms 或逾時)
+        Ingress->>Brain: 4C. 觸發 ASIL-D 硬熔斷抱閘 (E-STOP=True)
     end
-    Runner->>ZDR: 觸發中介暫存區物理清毀
-    ZDR->>ZDR: 執行 (0xAA -> 0x00) 雙重置零並斷言 weakref is None
-    ZDR-->>Runner: 確認記憶體殘留嚴格等於 0.000000 MB
+    deactivate Ingress
+
+    Brain->>ZDR: 6. 幀週期結束，銷毀過期感知環形緩衝
+    activate ZDR
+    ZDR->>ZDR: 7. 雙重位元覆寫 (0xAA -> 0x00)，驗證 weakref is None
+    ZDR-->>Brain: 8. 簽發 0.00 MB 零殘留銷毀回執
+    deactivate ZDR
+
+    Brain->>WORM: 9. 提交感知時空同步決策鏈
+    activate WORM
+    WORM->>WORM: 10. 簽署 SHA-256 數位鋼印
+    WORM-->>Brain: 11. 返回 PG-RECEIPT-STREAM 權威收執碼
+    deactivate WORM
 
 ```
 
-### 圖三：ASIL-D 確定性感知狀態機躍遷圖 (stateDiagram-v2)
+### 圖三：ASIL-D 確定性調度狀態機與熔斷轉移圖 (stateDiagram-v2)
 
 ```mermaid
    stateDiagram-v2
-    [*] --> STANDBY: 系統通電初始化 / 靜態環形池預分配
-    STANDBY --> INGRESS: 偵測到感測器流輸入 (Capture <= 0.20ms)
+    [*] --> STREAM_STANDBY: 系統初始化 / 環形隊列預分配 / PTP 對時
+
+    STREAM_STANDBY --> INGRESS_STREAMING: 傳感器數據流裝載
     
-    INGRESS --> COMPUTING: PTP 偏差 <= 2.0ms 且 CRC 校驗通過
-    INGRESS --> FAULT_LOCK: 時鐘漂移 > 2.0ms 或 Payload > 64KB 損毀
-    
-    COMPUTING --> DAMPED_COMPUTE: 對極漂移 0.08 < e <= 0.15 (觸發 1.35x 剛性阻尼)
-    DAMPED_COMPUTE --> AUDIT_GATE: 幾何融合平滑收斂完成
-    COMPUTING --> AUDIT_GATE: 標稱特徵萃取完成 (e <= 0.08, 1.0x 阻尼)
-    
-    COMPUTING --> FAULT_LOCK: e > 0.15 連續 3 幀 (ANCHOR_FREEZE 抱閘鎖死)
-    
-    AUDIT_GATE --> DISPATCHED: ZDR 物理覆寫清零完畢 (殘留 0.00MB)
-    AUDIT_GATE --> FAULT_LOCK: 記憶體洩漏 > 0.00MB 或 SHA-256 簽章分叉
-    
-    DISPATCHED --> STANDBY: 幀生命週期交付結束，等待下一幀
-    FAULT_LOCK --> STANDBY: FTTI <= 50ms 原地復歸或切入安全停車 Safe-State
-    
+    state INGRESS_STREAMING {
+        [*] --> CheckSkew: 計算 PTP 時鐘溫飄 Skew
+        CheckSkew --> AlignmentNormal: Skew <= 1.5ms (高精對齊)
+        CheckSkew --> TimeInterpDamped: 1.5ms < Skew <= 3.0ms (抖動補償)
+        CheckSkew --> ClockDesyncTrip: Skew > 3.0ms (失步熔斷)
+    }
+
+    INGRESS_STREAMING --> STREAM_NOMINAL: 對齊完畢，微秒級廣播
+    INGRESS_STREAMING --> DAMPED_DEGRADED: 觸發時間插值阻尼
+    INGRESS_STREAMING --> EMERGENCY_TRIPPED: 時鐘失步或傳感器硬體故障
+
+    state DAMPED_DEGRADED {
+        [*] --> InterpolateFrame: 動態時空插值重對齊
+        InterpolateFrame --> MonitorJitter: 追蹤連續 3 幀抖動情況
+    }
+
+    DAMPED_DEGRADED --> STREAM_NOMINAL: 時鐘重新收斂 (Skew <= 1.5ms)
+    DAMPED_DEGRADED --> EMERGENCY_TRIPPED: 連續 3 幀未收斂，升級熔斷
+
+    state EMERGENCY_TRIPPED {
+        [*] --> TripESTOP: 啟動電子安全抱閘 (E-STOP=True)
+        TripESTOP --> IsolateSensor: 隔離故障傳感器通道
+    }
+
+    STREAM_NOMINAL --> ZDR_GOVERNANCE: 週期正常結算
+    DAMPED_DEGRADED --> ZDR_GOVERNANCE: 降級補償結算
+    EMERGENCY_TRIPPED --> ZDR_GOVERNANCE: 故障抱閘處置結算
+
+    state ZDR_GOVERNANCE {
+        [*] --> BitwiseScrub: 雙程物理覆寫 (0xAA -> 0x00)
+        BitwiseScrub --> AssertZeroResidual: assert weakref is None (0.00MB)
+        AssertZeroResidual --> SealSHA256: 簽署 WORM-STREAM 數位鋼印
+    }
+
+    ZDR_GOVERNANCE --> STREAM_STANDBY: 推進至下一感知處理週期
+
 ```
 
-### 圖四：安全邊界、顯存熔斷與排版隔離防衛圖 (graph LR)
+### 圖四：全域安全邊界與多層級防禦隔離圖 (graph LR)
 
 ```mermaid
    graph LR
-    subgraph VRAM_Ceiling["顯存邊界隔離 (VRAMGuard)"]
-        V1["軟警戒線: 45.0 GiB (90%)<br/>觸發環形緩衝區垃圾回收"]
-        V2["硬熔斷線: 50.0 GiB (100%)<br/>硬性拒絕 Ingress 並啟動降採樣"]
+    subgraph Rigid_Hard_Ceilings["[剛性物理硬邊界 (Hard Ceilings)]"]
+        HC1["PTP 時鐘最大容忍溫飄: Skew <= 1.5 ms"]
+        HC2["感知吞吐環形隊列延遲: Latency <= 2.0 ms"]
+        HC3["車規容錯時間間隔: FTTI <= 50.0 ms"]
+        HC4["傳感器斷流丟包容忍度: 嚴格 0 幀丟失"]
+        HC5["記憶體物理殘留容忍: 嚴格 0.00 MB"]
     end
 
-    subgraph Numerical_Boundary["數值防護合約"]
-        N1["四元數容差: ||q|| - 1.0 <= 1e-4 正交流形"]
-        N2["單幀負載門檻: Payload <= 64 KB"]
-        N3["對極殘差指標: e <= 0.08 (警戒線 0.15)"]
-        N4["時鐘同步偏差: clock_skew <= 2.0 ms"]
+    subgraph Defense_Mechanisms["[自適應防禦處置機制 (Defenses)]"]
+        DM1["IEEE 1588v2 納秒級硬標籤動態濾波"]
+        DM2["無鎖環形零拷貝共享暫存池 (Zero-Alloc)"]
+        DM3["連續 3 幀溫飄插值平滑與降級保護"]
+        DM4["E-STOP 電子硬抱閘與感知隔離斷路器"]
+        DM5["0xAA -> 0x00 雙重覆寫物理置零 (ZDR Purge)"]
     end
 
-    subgraph Isolation_Action["隔離執行動作"]
-        A1["1.35x 自適應剛性阻尼抑制抖動"]
-        A2["Anchor Freeze 凍結上一幀安全緩衝區"]
-        A3["ZDR 物理銷毀: zero_() 原地置零 0.00MB"]
-        A4["WORM 審計: SHA-256 不可篡改收執簽章"]
+    subgraph Audit_Mastering["[權威存證與審計金庫 (Vault)]"]
+        AM1["WORM-STREAM-SHA256 不可篡改數位指紋"]
+        AM2["多源感知對齊決策鏈審計日誌"]
+        AM3["PG-RECEIPT-STREAM 官方審計收執鋼印"]
     end
 
-    Numerical_Boundary --> Isolation_Action
-    VRAM_Ceiling --> Isolation_Action
+    HC1 --> DM1
+    HC2 --> DM2
+    HC3 --> DM4
+    HC4 --> DM3
+    HC5 --> DM5
+
+    DM1 --> AM2
+    DM2 --> AM2
+    DM3 --> AM1
+    DM4 --> AM1
+    DM5 --> AM3
 
 ```
 
 ---
 
-### 表一：系統資源調配、臨界邊界與防禦矩陣表
+### 表一：泰坦邊緣感知資料流資源調配與臨界防禦矩陣表
 
-| 階段別 (Phase) | 核心監控指標與變數合約 | 標稱標準規格 (Nominal) | 臨界超標門檻 (Critical Limit) | 自動防禦處置動作 (Action) | Fallback 逃生路徑 |
+| 階段別 (Phase) | 核心監測指標與合約變數 | 正常標稱規格 (Nominal) | 臨界超標門檻 (Critical Limit) | 自動防禦處置動作 (Action) | Fallback 逃生路徑 (Fallback Protocol) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Phase 1: Ingress**<br/>感測器資料進港 | **感測幀擷取延遲**<br/>(`capture_latency_ms`) | <= 0.20 ms | **> 0.50 ms**<br/>(資料流阻塞滯後) | 丟棄該逾時殘幀，啟用前一有效幀前饋外推，避免阻塞主循環。 | 切入慣導航位推算 (Dead Reckoning) |
-| **Phase 1: Ingress**<br/>時空同步門禁 | **PTP 時鐘偏差**<br/>(`clock_skew_ms`) | <= 0.50 ms | **> 2.00 ms**<br/>(感測器失去硬時鐘同步) | 標記時間戳不可信，強制切換至軟體濾波同步時鐘。 | 退回本地單調計時器 (Monotonic Clock) |
-| **Phase 2: Staging**<br/>顯存安全天花板 | **點雲運算顯存水位**<br/>(`vram_peak_gb`) | <= 45.0 GiB | **> 50.0 GiB**<br/>(觸發顯存防暴走硬牆) | 觸發顯存看門狗熔斷，強制縮減點雲採樣解析度 (Downsample)。 | 降級為稀疏關鍵點雲模式 |
-| **Phase 3: Compute**<br/>幾何漂移與阻尼 | **對極幾何殘差指標**<br/>(`epipolar_drift_e`) | e <= 0.08 | **0.08 < e <= 0.15**<br/>(外觀與幾何產生微漂移) | 啟動自適應剛性阻尼，強制施加 **1.35x 阻尼衰減** 縮小位置更動。 | 具身終端平滑限速 |
-| **Phase 3: Compute**<br/>幾何破裂抱閘 | **連續嚴重幾何發散**<br/>(`drift_breach_count`) | 連續超標 < 3 幀 | **e > 0.15 連續 3 幀**<br/>(幾何特徵崩解) | 觸發 ANCHOR_FREEZE 抱閘鎖死，中斷位姿推進，下發安全停機。 | 切入 ASIL-D 安全原地煞停模式 |
-| **Phase 4: Governance**<br/>記憶體物理銷毀 | **ZDR 中介緩衝殘留**<br/>(`zdr_residual_quota`) | 0.00 MB<br/>(`ref is None`) | **> 0.00 MB**<br/>(`ref is not None`) | 執行雙重覆寫 (0xAA -> 0x00) 原地置零，強制 `gc.collect()` 銷毀。 | 觸發硬性 Assert 阻斷進程 |
-| **Phase 4: Governance**<br/>審計合法性驗證 | **WORM 存證簽章**<br/>(`sha256_audit_seal`) | SHA-256 雜湊有效 | 雜湊校驗不符 / 分叉 | 阻斷特徵交付，簽發 WORM 事故存證日誌，通報海關拒簽。 | 凍結輸出並切入審計模式 |
+| **Phase 1: Ingress**<br/>時鐘同調與時間戳核驗 | **PTP 時鐘偏差計量**<br/>(`ptp_clock_skew_ms`) | <= 0.8 ms (精準同步) | **> 1.5 ms**<br/>(時鐘溫飄嚴重) | 啟動動態時空插值重採樣補償。 | 降級為本地最後已知時鐘基準 |
+| **Phase 1: Ingress**<br/>幀同步間隔監控 | **傳感器幀間隔抖動**<br/>(`sensor_frame_jitter_ms`) | <= 1.0 ms (穩定發送) | **> 3.0 ms**<br/>(總線壅塞或傳感器掉幀) | 動態調整環形緩衝讀取指針，消除延時。 | 啟用前一幀外推預測模型 |
+| **Phase 2: Staging**<br/>隊列吞吐延遲 | **環形緩衝排隊時延**<br/>(`ring_buffer_latency_ms`) | <= 0.5 ms (微秒轉發) | **> 2.0 ms**<br/>(緩衝積壓) | 拋棄過期歷史特徵幀，保持最新時間窗。 | 重置無鎖隊列讀寫指針 |
+| **Phase 3: Compute**<br/>空間幾何連續性核驗 | **特徵點雲空間殘差**<br/>(`pointcloud_residual_e`) | e <= 0.05 (標稱連續) | **0.05 < e <= 0.12**<br/>(幾何突變抖動) | 注入 1.35x 剛性空間阻尼平滑位姿更新。 | 採用滑動平均濾波 |
+| **Phase 3: Compute**<br/>車規級硬熔斷抱閘 | **感知中斷容錯間隔**<br/>(`stream_ftti_latency_ms`) | <= 15.0 ms (即時流轉) | **> 50.0 ms**<br/>(超出 ASIL-D 容錯上限) | 觸發硬熔斷抱閘 (E-STOP=True)，煞車鎖死。 | 鎖死驅動，切入安全停車態 |
+| **Phase 4: Governance**<br/>物理銷毀與零殘留 | **隊列緩衝區記憶體殘留**<br/>(`stream_buffer_residual_mb`) | 0.00 MB (`weakref is None`) | **> 0.00 MB**<br/>(記憶體洩漏或指針殘留) | 執行 0xAA -> 0x00 雙重覆寫清零強制 GC。 | 拋出 CRITICAL 終止進程 |
+| **Phase 4: Governance**<br/>不可篡改審計存證 | **感知時序鏈 SHA-256**<br/>(`stream_worm_audit_hash`) | 簽章通過且寫入 WORM 庫 | 外部篡改或指紋不符 | 鎖死控制器匯流排，簽發違規日誌並拒絕派發。 | 終止通訊並觸發告警自毀 |

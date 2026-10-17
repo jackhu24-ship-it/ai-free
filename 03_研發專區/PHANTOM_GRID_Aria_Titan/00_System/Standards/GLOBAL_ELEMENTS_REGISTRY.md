@@ -47,11 +47,17 @@
 | **MOD-08** | 多狀態冗餘保險庫 | `01_頂層總綱與架構_Specs/SPEC_08_PPM_Redundancy_Vault.md` | `04_功能模組庫_Level2_Modules/ppm_redundancy_vault/` | 32 步環形池、95ms 原地回滾、Nonce 防重放 |
 | **MOD-09** | 3D 提詞與串流可視化 | `01_頂層總綱與架構_Specs/SPEC_09_Teleprompter_Visualizer.md` | `04_功能模組庫_Level2_Modules/teleprompter_streamer/` | Screen Estate Maxima、60 FPS 零丟幀、ZDR 覆寫 |
 | **MOD-10** | 全系統調度核心 | `01_頂層總綱與架構_Specs/SPEC_10_System_Orchestrator.md` | `04_功能模組庫_Level2_Modules/system_orchestrator/` | 微秒級無鎖 IPC、看門狗毒丸熔斷 |
+| **MOD-10-COG** | 雙速認知推理引擎 | `01_頂層總綱與架構_Specs/SPEC_10_Cognitive_Reasoning.md` | `04_功能模組庫_Level2_Modules/cognitive_reasoning/` | 雙速神經認知、碰撞逃逸錐、Kinematics Gate 幽靈剎車防護、1.35x 剛性阻尼、ZDR 0.00MB |
 | **MOD-11** | 叢集時鐘同步器 (PTP) | `01_頂層總綱與架構_Specs/SPEC_11_Distributed_PTP_Sync.md` | `04_功能模組庫_Level2_Modules/distributed_ptp_sync/` | IEEE 1588v2、卡爾曼溫飄、1.35x Slew 阻尼 |
+| **MOD-11-ACT** | 具身動作控制器 | `01_頂層總綱與架構_Specs/SPEC_11_Embodied_Action_Controller.md` | `04_功能模組庫_Level2_Modules/embodied_action_controller/` | 6-DOF 動力學、SVD 奇異點防禦、1.35x 剛性阻尼、ESTOP 抱閘、ZDR 0.00MB |
 | **MOD-12** | 邊緣自適應控制器 (HAL) | `01_頂層總綱與架構_Specs/SPEC_12_Edge_Adaptive_Controller.md` | `04_功能模組庫_Level2_Modules/edge_adaptive_controller/` | 1kHz 伺服閉環、SVD 奇異阻尼、HAL_LOCKDOWN |
-| **MOD-13** | 中央總裝編排大腦 | `01_頂層總綱與架構_Specs/SPEC_13_Nexus_Master_Orchestrator.md` | `05_中樞大腦與路由_Level3_Orchestrator/` | PG-NEXUS-CORE 完全體、微秒級 E2E、全域 2-Pass ZDR |
+| **MOD-12-FUSION** | 多模態感測器融合引擎 | `01_頂層總綱與架構_Specs/SPEC_12_Sensor_Fusion.md` | `04_功能模組庫_Level2_Modules/sensor_fusion/` | 相機/光達/雷達 EKF 融合、PTP 時鐘偏差門禁、1.35x 幾何阻尼、ZDR 0.00MB |
+| **MOD-13** | 中央總裝編排大腦 | `01_頂層總綱與架構_Specs/SPEC_13_Nexus_Master_Orchestrator.md` | `04_功能模組庫_Level2_Modules/nexus_master_orchestrator/` | PG-NEXUS-CORE 完全體、微秒級 E2E、全域 2-Pass ZDR (0.00MB) |
 | **MOD-14** | 車規級實車介面 (HIL) | `01_頂層總綱與架構_Specs/SPEC_14_Vehicle_Interface_HIL.md` | `04_功能模組庫_Level2_Modules/canfd_protocol_engine/` | CAN-FD 矩陣、SOME/IP 乙太網、gPTP 802.1AS |
+| **MOD-14-ORCH** | 車載雙總線中樞調度器 | `03_研發專區/PHANTOM_GRID_Vehicle_Interface/01_頂層總綱與架構_Specs/SPEC_15_Vehicle_Orchestrator.md` | `03_研發專區/PHANTOM_GRID_Vehicle_Interface/05_中樞大腦與路由_Level3_Orchestrator/` | 雙總線事件路由、ASIL-D 確定性狀態機、gPTP 1.25x 溫飄阻尼、50ms FTTI 熔斷、ZDR 0.00MB |
+| **MOD-16-TUI** | 華爾街深色終端戰情儀表板 | `01_頂層總綱與架構_Specs/SPEC_16_Terminal_TUI_Dashboard.md` | `06_終端控制台_Level4_CLI/` | 華爾街暗夜三欄量化佈局、ANSI 24-bit TrueColor、雙緩衝無撕裂、垂直覆蓋率 >= 78%、統帥銘牌隔離帶、60 FPS 確定性刷新、ZDR 0.00MB |
 | **MOD-CAD-01** | 接插件排版與縮放模組 | `02_模組專區_Level2_CommonModules/cad_modules/autocad_pinout_engine/SPEC_CAD_PINOUT_ENGINE.md` | `02_模組專區_Level2_CommonModules/cad_modules/autocad_pinout_engine/` | 空腳過濾、自適應等比縮放、AutoCAD 2021 AutoLISP 直通、4大擴充Hook |
+| **MOD-CINEMA-SUPREME** | 殿堂級好萊塢電影視效擴充 | `02_模組專區_Level2_CommonModules/cinema_extension/SPEC_22_SUPREME_HOLLYWOOD.md` | `02_模組專區_Level2_CommonModules/cinema_extension/` | 4K CinemaScope 2.39:1、ACES 2.0、好采鳥 180° 防護、NCCL 雙流 85%+、1.35x 幾何阻尼、ZDR 0.00MB |
 
 ---
 
@@ -83,3 +89,4 @@
 | 元素代號 | 模組名稱 | 階層抽屜路徑 | 核心功能與特性 | 調用時機與提示詞觸發關鍵語 |
 | :--- | :--- | :--- | :--- | :--- |
 | **MOD-CAD-01** | 接插件引腳過濾與縮放排版引擎 | `02_模組專區_Level2_CommonModules/cad_modules/autocad_pinout_engine/` | 引腳鄰域標籤辨識、空腳 100% 自動排除、同編號線條串接、等比縮放對齊固定表格、預留 4 大外掛擴充接口 | **[關鍵語]** 「同編號串接」、「插頭引腳排版」、「空腳過濾」、「縮放填表」 |
+| **MOD-CINEMA-SUPREME** | 殿堂級好萊塢電影視效工業擴充模組 | `02_模組專區_Level2_CommonModules/cinema_extension/` | 4K CinemaScope 2.39:1、ACES 2.0 色彩空間、好采鳥 180° 越軸防護、多卡 NCCL 雙流遮蔽 (85%+)、1.35x 剛性幾何阻尼、OpenUSD / Live Link MCP 橋接、ZDR 0.00MB 雙程置零 | **[關鍵語]** 「好萊塢視效」、「4K院線渲染」、「電影級運鏡」、「ACES 2.0」、「好采鳥導演」 |

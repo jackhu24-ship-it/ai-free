@@ -1,0 +1,36 @@
+﻿sequenceDiagram
+    autonumber
+    actor Nexus as 泰坦中樞大腦 (Nexus Core)
+    participant Vault as 冗餘金庫網關 (vault_runner)
+    participant TMR as TMR 三重表決器
+    participant WAL as 增量快照 WAL 引擎
+    participant Critic as 物理 Critic (MOD-04)
+    participant ZDR as ZDR 物理銷毀引擎
+    participant WORM as WORM 存證金庫
+    Nexus->>Vault: 1. 提交關鍵位姿狀態事務 (Commit State Tx)
+    Vault->>Critic: 2. 幾何收斂性預先核驗
+    Critic-->>Vault: 3. 測地曲率驗證合規 (e <= 0.08)
+    Vault->>TMR: 4. 並行分發狀態至 A/B/C 三通道並收集同態摘要
+    activate TMR
+    alt 三通道同態哈希完全一致 (3/3 Consensus, Skew <= 1.0ms)
+        TMR-->>Vault: 5A. 簽發 TMR 完美一致性證明 (Strict Sync)
+        Vault->>WAL: 6A. 寫入增量 WAL 零拷貝環形池 (O(1) Flush)
+        WAL-->>Nexus: 7A. 交付 COMMITTED 狀態落盤回執
+    else 單通道微偏離 (2/3 Majority, 漂移差值 <= 1.35x)
+        TMR-->>Vault: 5B. 標記單通道降級，注入 1.35x 幾何平滑補償
+        Vault-->>Nexus: 6B. 返回 DAMPED 降級同步警報
+    else 雙通道嚴重分叉或校驗失敗 (<2/3 或逾時)
+        TMR-->>Vault: 5C. 裁定狀態分裂，觸發 ASIL-D 硬熔斷抱閘
+        Vault-->>Nexus: 6C. 下達 EMERGENCY_TRIPPED 狀態回滾
+    end
+    deactivate TMR
+    Nexus->>ZDR: 8. 狀態落盤完成，銷毀事務暫存區
+    activate ZDR
+    ZDR->>ZDR: 9. 雙重位元覆寫 (0xAA -> 0x00)，驗證 weakref is None
+    ZDR-->>Nexus: 10. 簽發 0.00 MB 零殘留銷毀回執
+    deactivate ZDR
+    Nexus->>WORM: 11. 提交狀態快照審計鏈
+    activate WORM
+    WORM->>WORM: 12. 簽署 SHA-256 數位鋼印
+    WORM-->>Nexus: 13. 返回 PG-RECEIPT-VAULT 權威收執碼
+    deactivate WORM
