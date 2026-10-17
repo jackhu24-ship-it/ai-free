@@ -86,7 +86,9 @@
 
 ### 五、通用單件工具模組庫 (02_模組專區_Level2_CommonModules/)
 
-| 元素代號 | 模組名稱 | 階層抽屜路徑 | 核心功能與特性 | 調用時機與提示詞觸發關鍵語 |
-| :--- | :--- | :--- | :--- | :--- |
-| **MOD-CAD-01** | 接插件引腳過濾與縮放排版引擎 | `02_模組專區_Level2_CommonModules/cad_modules/autocad_pinout_engine/` | 引腳鄰域標籤辨識、空腳 100% 自動排除、同編號線條串接、等比縮放對齊固定表格、預留 4 大外掛擴充接口 | **[關鍵語]** 「同編號串接」、「插頭引腳排版」、「空腳過濾」、「縮放填表」 |
-| **MOD-CINEMA-SUPREME** | 殿堂級好萊塢電影視效工業擴充模組 | `02_模組專區_Level2_CommonModules/cinema_extension/` | 4K CinemaScope 2.39:1、ACES 2.0 色彩空間、好采鳥 180° 越軸防護、多卡 NCCL 雙流遮蔽 (85%+)、1.35x 剛性幾何阻尼、OpenUSD / Live Link MCP 橋接、ZDR 0.00MB 雙程置零 | **[關鍵語]** 「好萊塢視效」、「4K院線渲染」、「電影級運鏡」、「ACES 2.0」、「好采鳥導演」 |
+| 模組代號 | 模組名稱 | 白皮書規格書路徑 (四圖一表) | 實體代碼目錄 (Level 2) | 核心特性與邊界常數 | 調用時機 / 觸發情境 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **MOD-CAD-01** | 單插頭引腳過濾與縮放排版引擎 | `02_模組專區_Level2_CommonModules/cad_modules/autocad_pinout_engine/SPEC_CAD_PINOUT_ENGINE.md` | `02_模組專區_Level2_CommonModules/cad_modules/autocad_pinout_engine/` | 未標註空腳 100% 拋棄、0.05x 縮放鉗位、ZDR 殘留 0.00MB | **[CAD 接插件專用]** 單插頭引腳過濾、空腳剔除並縮小塞入定義表格 |
+| **MOD-CAD-02** | 總成圖多點連連看與單元格排版引擎 | `02_模組專區_Level2_CommonModules/cad_modules/autocad_multipoint_harness_router/SPEC_CAD_MULTIPOINT_ROUTER.md` | `02_模組專區_Level2_CommonModules/cad_modules/autocad_multipoint_harness_router/` | 同編號正交連線、沙盒無損鏡像、居中落格、選集 2000 硬熔斷 | **[CAD 總成圖專用]** 總成圖端子連連看、相同數字自動串接並等比縮小填入小格子 |
+| **MOD-CINEMA-SUPREME** | 殿堂級好萊塢電影視效工業擴充模組 | `02_模組專區_Level2_CommonModules/cinema_extension/SPEC_22_SUPREME_HOLLYWOOD.md` | `02_模組專區_Level2_CommonModules/cinema_extension/` | 4K CinemaScope 2.39:1、ACES 2.0 色彩空間、好采鳥 180° 越軸防護、多卡 NCCL 雙流遮蔽 (85%+)、1.35x 剛性幾何阻尼、OpenUSD / Live Link MCP 橋接、ZDR 0.00MB 雙程置零 | **[電影級視效]** 「好萊塢視效」、「4K院線渲染」、「電影級運鏡」、「ACES 2.0」、「好采鳥導演」 |
+| **MOD-22** | 好萊塢電影級視效工業擴充模組 | `02_模組專區_Level2_CommonModules/cinema_extension/` | `02_模組專區_Level2_CommonModules/cinema_extension/` | 2.39:1 CinemaScope、OTIO/USD 軌道、ACES 2.0、50GB 熔斷、ZDR 銷毀 | **[電影級擴充/好采鳥共接]** 劇本分鏡自動拆解、好萊塢虛擬製片與高階視效管線共接調用 |

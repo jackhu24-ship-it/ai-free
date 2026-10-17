@@ -1,37 +1,24 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """
-PHANToM GRID :: embodied_mcp_bridge.py
-虛擬製片橋接器 (Live Link / OSC / MCP 協定封裝)
-- 即時對齊虛擬攝影棚相機內外參
-- 安全傳輸至 UE5 / Maya / LED 牆控制主機
+PHANToM GRID :: 虛擬製片與 MCP 協定橋接器 (embodied_mcp_bridge.py)
 """
-
-import json
-from typing import Dict, Any
-from .supreme_cinema_spec import CameraKeyframe
-
+from typing import Dict, Any, List
 
 class EmbodiedMCPBridge:
-    def __init__(self, endpoint_url: str = "mcp://virtual-studio.phantom.grid"):
-        self.endpoint_url = endpoint_url
+    """好萊塢 OpenUSD 虛擬相機與 Live Link 協定橋接核心"""
 
-    def format_live_link_packet(self, shot_id: str, keyframe: CameraKeyframe) -> str:
-        packet = {
-            "protocol": "PHANTOM_MCP_LIVELINK_V1",
+    def export_usd_camera_schema(
+        self,
+        shot_id: str,
+        cam_pose: List[float],
+        lens_mm: float
+    ) -> Dict[str, Any]:
+        """精確對齊 runner 調用契約：封裝 UsdGeom.Camera 參數包"""
+        return {
+            "schema": "UsdGeom.Camera",
             "shot_id": shot_id,
-            "frame": keyframe.frame_index,
-            "transform": {
-                "translation": keyframe.position,
-                "rotation_quat": keyframe.rotation_quaternion
-            },
-            "lens": {
-                "focal_length": keyframe.focal_length_mm,
-                "fstop": keyframe.aperture_fstop
-            }
+            "focalLength": lens_mm,
+            "horizontalAperture": 22.0,
+            "transform_matrix_6dof": cam_pose,
+            "live_link_ready": True
         }
-        return json.dumps(packet, ensure_ascii=False)
-
-    def dispatch_mcp_event(self, event_name: str, payload: Dict[str, Any]) -> bool:
-        if not self.endpoint_url:
-            return False
-        return True

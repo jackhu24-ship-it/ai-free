@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """
 👑 PHANToM GRID :: SUPREME HOLLYWOOD CINEMA EXTENSION (PG-MOD-CINEMA-SUPREME)
 Step 4: 任務級黑盒雙場景驗收腳本 (run_test_task.py)
@@ -17,7 +17,7 @@ if sys.stdout and hasattr(sys.stdout, 'encoding') and sys.stdout.encoding:
             pass
 
 try:
-    from .supreme_cinema_spec import (
+    from supreme_cinema_spec import (
         CinemaShotIngress,
         CameraKeyframe,
         ColorSpaceACES,
@@ -26,7 +26,7 @@ try:
         NCCL_MIN_OVERLAP_RATIO,
         MAX_AV_SYNC_DRIFT_MS,
     )
-    from .supreme_cinema_runner import SupremeCinemaRunner
+    from supreme_cinema_runner import SupremeCinemaRunner
 except ImportError:
     from supreme_cinema_spec import (
         CinemaShotIngress,

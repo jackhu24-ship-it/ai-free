@@ -1,38 +1,28 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """
-PHANToM GRID :: dynamic_critic_arbiter.py
-片上神經光追品質仲裁器 (Dynamic Critic Arbiter)
-- 監測對極測地曲率度量殘差 e
-- 若 0.08 < e <= 0.15: 注入 1.35x 剛性幾何阻尼自癒平滑
-- 若 e > 0.15: 標記致命發散
+PHANToM GRID :: 片上動態品質仲裁器 (dynamic_critic_arbiter.py)
 """
-
-from typing import Tuple
-
+from typing import Dict, Any
+from supreme_cinema_spec import HollywoodCinemaSpecs
 
 class DynamicCriticArbiter:
-    def __init__(self, damping_factor: float = 1.35):
-        self.nominal_drift_limit: float = 0.08
-        self.critical_drift_limit: float = 0.15
-        self.damping_factor: float = damping_factor
-        self.consecutive_divergence_count: int = 0
+    def __init__(self, specs: HollywoodCinemaSpecs):
+        self.specs = specs
 
-    def evaluate_geodesic_residual(
-        self, raw_drift_residual: float
-    ) -> Tuple[float, bool, str]:
-        if raw_drift_residual <= self.nominal_drift_limit:
-            self.consecutive_divergence_count = 0
-            return raw_drift_residual, False, "NOMINAL_STABLE"
-
-        elif self.nominal_drift_limit < raw_drift_residual <= self.critical_drift_limit:
-            # 注入 1.35x 幾何物理阻尼收斂
-            corrected_drift = raw_drift_residual / self.damping_factor
-            self.consecutive_divergence_count = 0
-            return corrected_drift, True, "GEOMETRIC_DAMPED_CONVERGED"
-
+    def arbitrate(self, geodesic_drift: float, av_sync_drift_ms: float) -> Dict[str, Any]:
+        if geodesic_drift <= self.specs.GEODESIC_DRIFT_NOMINAL:
+            active_damping = 1.0
+            quality = "PRISTINE_4K"
+        elif self.specs.GEODESIC_DRIFT_NOMINAL < geodesic_drift <= self.specs.GEODESIC_DRIFT_CRITICAL:
+            active_damping = self.specs.TEMPORAL_DAMPING_FACTOR
+            quality = "DAMPED_STABILIZED"
         else:
-            self.consecutive_divergence_count += 1
-            if self.consecutive_divergence_count >= 5:
-                return raw_drift_residual, False, "CRITICAL_CIRCUIT_BREAK_MELTDOWN"
-            emergency_drift = raw_drift_residual / (self.damping_factor * 1.5)
-            return emergency_drift, True, "CRITICAL_DRIFT_SUPPRESSED"
+            active_damping = 2.0
+            quality = "FALLBACK_FREEZE"
+
+        return {
+            "render_quality": quality,
+            "active_damping": active_damping,
+            "geodesic_drift": geodesic_drift,
+            "resample_audio": av_sync_drift_ms > self.specs.MAX_AV_SYNC_DRIFT_MS
+        }
