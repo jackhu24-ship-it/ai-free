@@ -102,23 +102,28 @@ def draw_section_mid_dual_cards(draw, fonts, left_title: str, left_items: list, 
     iy = card_y + 105
     for idx, (h, d) in enumerate(left_items):
         is_active = (active_item_idx == idx)
+        clean_h = h.lstrip("• ")
         if is_active:
             # 呼吸跳動: 亮金呼吸高光
             r = int(250 + (255 - 250) * pulse)
             g = int(204 + (245 - 204) * pulse)
             b = int(21 + (140 - 21) * pulse)
             title_color = (r, g, b)
-            prefix = "▶ "
+            # 純幾何箭頭指標 (0% Mojibake)
+            tri_y = iy + 8
+            draw.polygon([(68, tri_y), (82, tri_y + 10), (68, tri_y + 20)], fill=(r, g, b))
             # 呼吸下劃光線
-            h_w = fonts["item_title"].getbbox(prefix + h)[2] - fonts["item_title"].getbbox(prefix + h)[0]
+            h_w = fonts["item_title"].getbbox(clean_h)[2] - fonts["item_title"].getbbox(clean_h)[0]
             line_w = int(2 + 2 * pulse)
-            draw.line([(90, iy + 42), (90 + h_w, iy + 42)], fill=(r, g, b), width=line_w)
+            draw.line([(90, iy + 44), (90 + h_w, iy + 44)], fill=(r, g, b), width=line_w)
+            body_color = TEXT_WHITE
         else:
             title_color = GOLD_ACCENT
-            prefix = "• "
+            draw.text((70, iy), "•", fill=GOLD_ACCENT, font=fonts["item_title"])
+            body_color = TEXT_MUTED
 
-        draw.text((90, iy), prefix + h.lstrip("• "), fill=title_color, font=fonts["item_title"])
-        draw.text((90, iy + 46), d, fill=TEXT_WHITE if is_active else TEXT_MUTED, font=fonts["item_body"])
+        draw.text((90, iy), clean_h, fill=title_color, font=fonts["item_title"])
+        draw.text((90, iy + 46), d, fill=body_color, font=fonts["item_body"])
         iy += 122
 
     # -----------------
@@ -132,22 +137,26 @@ def draw_section_mid_dual_cards(draw, fonts, left_title: str, left_items: list, 
     iy = card_y + 105
     for idx, (h, d) in enumerate(right_items):
         is_active = (active_item_idx == (idx + len(left_items)))
+        clean_h = h.lstrip("• ")
         if is_active:
             # 呼吸跳動: 電光青呼吸高光
             r = int(56 + (160 - 56) * pulse)
             g = int(189 + (240 - 189) * pulse)
             b = int(248 + (255 - 248) * pulse)
             title_color = (r, g, b)
-            prefix = "▶ "
-            h_w = fonts["item_title"].getbbox(prefix + h)[2] - fonts["item_title"].getbbox(prefix + h)[0]
+            tri_y = iy + 8
+            draw.polygon([(rx + 10, tri_y), (rx + 24, tri_y + 10), (rx + 10, tri_y + 20)], fill=(r, g, b))
+            h_w = fonts["item_title"].getbbox(clean_h)[2] - fonts["item_title"].getbbox(clean_h)[0]
             line_w = int(2 + 2 * pulse)
-            draw.line([(rx + 30, iy + 42), (rx + 30 + h_w, iy + 42)], fill=(r, g, b), width=line_w)
+            draw.line([(rx + 30, iy + 44), (rx + 30 + h_w, iy + 44)], fill=(r, g, b), width=line_w)
+            body_color = TEXT_WHITE
         else:
             title_color = CYAN_ACCENT
-            prefix = "• "
+            draw.text((rx + 10, iy), "•", fill=CYAN_ACCENT, font=fonts["item_title"])
+            body_color = TEXT_MUTED
 
-        draw.text((rx + 30, iy), prefix + h.lstrip("• "), fill=title_color, font=fonts["item_title"])
-        draw.text((rx + 30, iy + 46), d, fill=TEXT_WHITE if is_active else TEXT_MUTED, font=fonts["item_body"])
+        draw.text((rx + 30, iy), clean_h, fill=title_color, font=fonts["item_title"])
+        draw.text((rx + 30, iy + 46), d, fill=body_color, font=fonts["item_body"])
         iy += 122
 
 
