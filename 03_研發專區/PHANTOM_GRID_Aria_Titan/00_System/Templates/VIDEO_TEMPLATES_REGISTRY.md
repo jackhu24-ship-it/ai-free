@@ -13,8 +13,9 @@
 | :--- | :--- | :--- | :--- | :--- | :---: |
 | **`TEMPLATE-01`** | **極客終端日誌旗艦模板**<br>*(Cyber Terminal Hacker)* | `template_01_terminal_logs.py` | • Rust 微內核 / Triton 高性能算子<br>• CLI Sovereign 控制台<br>• 純後端 DAG 協同與編譯管線<br>• 演算法純性能競速（Kaggle/Colosseum） | • 終端標題 `30pt` 科技青<br>• 日誌串流 `25pt`（Consolas 步進 70px）<br>• 右側四卡 `36pt` 垂直四等分<br>• 底部中間 `42pt` 純白單行逐字稿 | **v3.0**<br>`[✅ ACTIVE]` |
 | **`TEMPLATE-02`** | **雙欄動態遙測示波旗艦模板**<br>*(Spatial Telemetry & 60Hz Oscilloscope)* | `template_02_dynamic_telemetry_hud.py` | • WebXR / VR / AR 空間運算<br>• 具身物理與機器人（Robotics）<br>• 萬能操控之手外部軟體連動<br>• 產品級交互（Productivity / Agentic UX） | • 雙欄 55% : 45% 剛性互鎖<br>• 左欄焦點卡標題 `32px`、內文 `26px`<br>• 戰情 HUD 鐡灰標籤 **`26px`**、數值 **`32px`**<br>• **60Hz 示波儀實時波形滾動**<br>• 提詞框 `38px`、避雷銘牌 `35px`<br>• **零閃光 (-ss 0.350)** | **v4.0**<br>`[✅ ACTIVE]` |
-| *(動態預留)*<br>**`TEMPLATE-03`** | **3D 數位孿生與空間高斯流形模板**<br>*(3DGS / Spatial NeRF Manifold)* | *(動態擴充中)* | • 3D 空間重建 (3DGS)<br>• 點雲地圖導航與環境掃描<br>• 空間視訊投影展示 | • 滿版 3D Viewport 70% + 懸浮 Glassmorphism 儀表 30% | *(研發排程中)* |
-| *(動態預留)*<br>**`TEMPLATE-04`** | **具身物理雙臂力控閉環模板**<br>*(FM-VLA Tactile Force Control)* | *(動態擴充中)* | • 6-DOF 扭矩即時閉環<br>• 觸覺滑移預測與夾爪物理反饋<br>• 邊緣端 32Hz 即時伺服 | • 左側力反饋 3D 向量箭頭 + 右側雙臂關節角實時熱力圖 | *(研發排程中)* |
+| **`TEMPLATE-03`** | **華爾街暗黑雙卡與眉頭導引旗艦模板**<br>*(Dark Titan TUI & Eyebrow HUD with Speech Breathing Pulse)* | `template_03_dark_titan_tui.py` | • AWS Kiro IDE / 暗黑黑客松 (Kiroween)<br>• Spec-Driven 硬規則規格驅動架構<br>• 雙卡對比論證 (危機 vs 防禦 / 舊體系 vs 新規格)<br>• 華爾街級 TUI 控制台與多卡併發遙測 | • 上部：左徽章 `27pt` 粗體紫框、**眉頭導引藍字 `16pt` 粗體**、**主標題 `48pt` 滿血白字**<br>• 中部：雙卡覆蓋率 85%、**條目標題 `35pt` 粗體（加 8）**、**條目說明 `25pt` 常規體（加 5）**、步進 `122px`、**當前播報條目 60Hz 正弦波「呼吸跳動」動態高亮 (Breathing Pulse Highlight)**<br>• 下部：**銘牌背景 100% 動態填滿** (`tag_w + 36px`)、純白字幕 `36pt` 粗體、底部 $\ge 105\text{px}$ 避雷帶 | **v1.0**<br>`[✅ ACTIVE]` |
+| *(動態預留)*<br>**`TEMPLATE-04`** | **3D 數位孿生與空間高斯流形模板**<br>*(3DGS / Spatial NeRF Manifold)* | *(動態擴充中)* | • 3D 空間重建 (3DGS)<br>• 點雲地圖導航與環境掃描<br>• 空間視訊投影展示 | • 滿版 3D Viewport 70% + 懸浮 Glassmorphism 儀表 30% | *(研發排程中)* |
+| *(動態預留)*<br>**`TEMPLATE-05`** | **具身物理雙臂力控閉環模板**<br>*(FM-VLA Tactile Force Control)* | *(動態擴充中)* | • 6-DOF 扭矩即時閉環<br>• 觸覺滑移預測與夾爪物理反饋<br>• 邊緣端 32Hz 即時伺服 | • 左側力反饋 3D 向量箭頭 + 右側雙臂關節角實時熱力圖 | *(研發排程中)* |
 
 ---
 
