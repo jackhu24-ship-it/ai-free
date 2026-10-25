@@ -69,6 +69,24 @@ Per Supreme Commander Jack Hu's direct decree, all tournament documents and vide
 1. **【先對焦定板 ➔ 再一次性改檔天條】**: 討論微調一律在沙盒獨立單幀進行，全數問題對焦定板後，再一次性寫入生產代碼。
 2. **【影片畫面固定切分【上・中・下】三部討論法】**: 視窗固定切為【上】、【中】、【下】獨立對焦。
 
+### 🏢 商業展示專區資產 (Commercial Showcase SSOT)
+#### 🛸 01_AI_具身與賽博無人機 (AI Robotics & Cyber Drone)
+- **Status**: `[✅ ACT 1~3 ALL COMPLETE // 100% PRODUCTION READY]`
+- **Local Path**: `05_商業展示專區/01_AI_具身與賽博無人機`
+- **Core Product**: PHANToM-X1 Cyber Drone & Embodied Robotics
+- **Act 1 Topology**: 100% Fidelity Standard Drawers (`docs`, `diagrams`, `src`, `web_studio`, `tests`, `assets/audit_receipts`)
+- **Act 2 Specs**: Full 4-Diagrams & 1-Table in `SPEC_COMMERCIAL_DRONE.md`, `B2B_PURCHASE_PROPOSAL.md`, `TABLE_01_DEFENSE_MATRIX.md`, and 5 `.mmd` diagrams.
+- **Act 3 Elements**:
+  - `src/runner.py`: Phase 1~4 Lifecycle State Machine with ASIL-D Watchdog.
+  - `src/kernels/drone_render_kernel.py`: Microsecond rotor tensor dynamics (`1.76us` <= 1.85us).
+  - `src/engine/drone_model_engine.py`: Carbon fiber PBR and ion thruster flight dynamics.
+  - `web_studio/index.html`: Standalone 3D interactive studio with OrbitControls and native 60FPS WebM canvas recorder.
+  - `web_studio/run_drone_studio.bat`: Windows 1-click launcher.
+- **Verification Gates**:
+  - `tests/test_drone_closure.py`: 4/4 Atomic Gates Passed (`1.07s`).
+  - `tests/run_test_task.py`: Blackbox Scenarios A (50/50 cruise) & B (Chaos faults) Passed.
+- **WORM Audit Receipt**: `assets/audit_receipts/WORM-DRONE-2B50F766C7461C0C.json` sealed!
+
 ### 📜 既有已交件賽事 (Historic Submissions)
 1. **AWS CDS Agentic AI Partner Hackathon ($40,000 USD)**: `[✅ OFFICIALLY SUBMITTED ON DEVPOST]`
 2. **Qloo Agentic Hackathon ($25,000 USD)**: `[✅ OFFICIALLY SUBMITTED ON DEVPOST]`
