@@ -42,6 +42,24 @@ Per Supreme Commander Jack Hu's direct decree, all tournament documents and vide
 - **Official Copy Package**: `07_官方提交文案_SubmissionPackage/Devpost_Official_Submission_Copy.md` ready for 1-click submission.
 - **Current Action**: Static surveillance waiting for Devpost portal submission input to open on Oct 30.
 
+### 🥉 UGREEN Hackathon 2026 on AI NAS: Bring Your Skills to UGOS ($46,000 USD)
+- **Status**: `[🚀 PHASE 1: SCAFFOLDING COMPLETE // SPEC-FIRST ACTIVE DEVELOPMENT]`
+- **Portal URL**: `https://ugreenhackathon.devpost.com/`
+- **Registration**: Solo Developer (Supreme Commander Jack Hu)
+- **Prize Pool**: $46,000 USD (Gold: $20,000 / Silver: $10,000 / Bronze: $6,000 / Creative: $5,000 x 2)
+- **Round 1 Deadline**: **2026-11-16 15:45 GMT+8 (22 days remaining)**
+- **Round 1 Scope**: Pre-test Skill Package (ZIP) + Project Proposal (PDF, <500 words). **Zero physical NAS hardware required!**
+- **Round 2 Scope**: Top 30 finalists allocated remote access to real UGREEN AI NAS iDX6011 Pro.
+- **Local Drawer**: `01_賽事專區/202611_UGREEN_AI_NAS_Hackathon` (Project: Private Edge Sovereign Agent)
+- **Target Track**: Workflow & Innovation
+- **Core Architecture**:
+  - **Uliya Native Skill**: Markdown-orchestrated `SKILL.md` interfacing with UGOS local photo/file/knowledge agents.
+  - **Rust Edge Microkernel**: Zero-copy low-latency inference on resource-constrained NAS CPU.
+  - **ZDR Privacy Shield**: 2-Pass memory scrub (0xAA -> 0x00) ensuring absolute local privacy for NAS private cloud.
+- **Action Items**:
+  1. Office 2 (Xiaoshen) preparing Spec-First Four Diagrams & One Table whitepaper + 500-word proposal PDF.
+  2. Office 3 (Xiaoma & Xiaokai) building Uliya-compatible `SKILL.md` skill package.
+
 ### 🏛️ 全軍母帶模板庫 (Master Video Templates Ledger)
 - **`TEMPLATE-01`**: Terminal Logs & Teleprompter (`template_01_terminal_logs.py`)
 - **`TEMPLATE-02`**: Dynamic Telemetry HUD & 60Hz Oscilloscope (`template_02_dynamic_telemetry_hud.py`)
