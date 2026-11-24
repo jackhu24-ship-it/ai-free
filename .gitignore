@@ -51,7 +51,6 @@ firebase_deploy/
 # ─────────────────────────────────────────────
 # 🔴 檔案類型：PDF／簡報／試算表／影像／音樂（一律不上傳）
 # ─────────────────────────────────────────────
-*.pdf
 *.ppt
 *.pptx
 *.pps
@@ -128,6 +127,27 @@ __pycache__/
 *.gdoc
 *.gsheet
 *.gslides
+
+# ─────────────────────────────────────────────
+# 🟢 全域設計系統模板總庫白名單豁免 (Design Skeletons & Tokens)
+# ─────────────────────────────────────────────
+!00_DESIGN_SKELETONS/
+!00_DESIGN_SKELETONS/**
 *.gdoc
 *.gsheet
 *.gslides
+
+# ─────────────────────────────────────────────
+# 🟢 全域設計系統模板總庫白名單豁免 (Design Skeletons & Tokens)
+# ─────────────────────────────────────────────
+!00_DESIGN_SKELETONS/
+!00_DESIGN_SKELETONS/**
+
+# Cargo temp target
+target_tmp/
+target/
+**/target/
+**/scratch/
+
+# LAW-ENG-09 mirror sandbox (transient, never commit)
+mirror_sandbox/
