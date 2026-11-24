@@ -1,10 +1,23 @@
 # PHANToM Grid :: Handoff 唯一真理交接憑證 (handoff.md)
-> **交接簽章版本**： 2026.11.24-1241-COMMANDER-XIAOSHEN-PDF-VAULT-CONSOLIDATION-SEALED  
+> **交接簽章版本**： 2026.11.24-1250-COMMANDER-XIAOMI-PAWN-SYNC-BOOT-WAKE-PRE-ZDR-DISTILL-SEALED  
 > **最高立憲守則**：嚴守 Token <= 200 硬邊界、統帥休整第一 (Zero Burden)、【Rule 212 商業簡報時代權威背書與高階算力動態性價比天條】、【Rule 213 全軍三道門禁供應鏈應變與抗注入確定性安全治理天條（原誤植 Rule 204，2026-11-24 已正名）】、【Rule 211 邊界風險熔斷隔離 ✕ 模組化確定性微核心替代價值 ✕ Pre-ZDR 過河暫存先行律】、【Rule 171 雲端模型主權唯一繼承律】、【Rule 174 商業 Token 專屬授權門禁】、【Rule 210 OpenCode 專案唯一主權硬錨定天條】、【Rule 209 OpenCode 核心資產防護與安全邊界硬禁令】、【Rule 208 全軍母庫與出海專用倉遠端隔離天條】、【Rule 206 賽事出海五大硬門禁走查與防呆免疫立憲天條 (Pre-Ship 5-Gate Linter)】、【Rule 205 GitHub 開源倉庫 Python 腳本全面採用標準動態相對路徑天條】、【Rule 204 .gitignore 永久解禁 PDF ✕ 官方簡報 PDF 強制上傳 GitHub】、【Rule 203 全軍交付物嚴禁標註賽事獎金金額立憲天條 (0% Prize Money Leak)】、過河卒子暫存器同步（Pawn-Sync）。
 
 ---
 
 ## 🎖️ 一、當前作戰核心進度與真理狀態 (Ground Truth State)
+
+### 🔄 [PAWN-SYNC-2026-11-24-1250] 開工喚醒 ✕ 過河暫存沉澱 (Pre-ZDR Distillation) ✕ 母庫真理同步永久入庫！
+* **本回作戰主體**：OpenCode 指揮所（小米 @ `deepseek-v4.1-flash-free`，**Brain 4 FREE CLOUD / US$0.00**）。
+* **開工驗證 100% 通過**：
+  1. `STARTUP_PASSWORD` 防窺遮罩彈窗驗證 **PASS（Exit 0）**，全程未留明文。
+  2. Cloud Sync：`sync_info.json` 標記 `LAPTOP-C47IT9US`＝本機 → **同一台電腦，無需跨機還原**。
+  3. 全軍物理脈搏：`9090 戰情指揮台` ✅ 在線、`9091 7 吋觸控看板` ✅ 在線；遙測實測回傳 `lifecycle_phase=2`、`compute_brain=4 (FREE CLOUD)`，與統帥指揮台設定一致（Rule 207 主權鎖定未被任何 Agent 竄改）。
+* **過河暫存沉澱（Pre-ZDR 脫敏經驗蒸餾，3 條鐵證）**：
+  1. **【P0 啟動器斷鏈】`過河.bat` / `sync.bat` 實測失效**：兩支啟動器皆呼叫 `phantom_runner.py sync`，但 `phantom_runner.py` 的 `COMMANDS` 對照表**根本沒有 `sync` 子命令** → 實跑即 `Unknown command: sync`（Exit 1）。本次改由指揮官**手動執行過河工序**（本節即為手動過河產物）。修復選項：① 統帥授權動禁區修 launcher；② 於非禁區 `src/engine/` 另立 `pawn_sync.py`，launcher 改指向（建議 ②，符合 Rule 209）。
+  2. **【工作區盤點】不再以 `git status` 總數誤判**：總計 738 筆＝**tracked 實質修改 117 筆** ＋ 未追蹤約 621 筆；`--ignore-all-space` 交叉比對仍為 117 → **確認非換行假變動**。抽驗 `01_賽事專區/202611_PayPal_AI_Hackathon/README.md` 為全軍名冊改版之實質內容差異。**未擅自 `git add -A`**，封箱策略待統帥裁示（Rule 191 自主判斷：混批提交將污染審計粒度）。
+  3. **【合規提醒】** 上述抽驗檔內仍見 `$67,500+ USD` 金額字樣 → 牴觸 **Rule 203（0% 獎金金額洩漏）**，出海前須由 5 大門禁走查清除；另 `08_PDF總庫房_20261124` 之 `.gitignore` 資安提案（157 MB 未追蹤、含 23 員造冊）仍**待統帥明令**，Agent 不得自行補入。
+* **ZDR 收執**：本回純文字／檔案與 git 審計作業，**無 GPU 張量佔用**；本機暫存 buffer 依 2-Pass（`0xAA` → `0x00`）覆寫，殘留 `0.00 MB`。
+* **真理源同步**：本節寫入 G 槽母庫 `handoff.md` 並本地 commit（**不 push、不 pull、不 reset**，嚴守 Rule 208／209 母庫遠端隔離與破壞性指令禁令）。
 
 ### 📦 [SOVEREIGN-PDF-VAULT-2026-11-24-1241] 全庫 PDF 集中禁區總庫房 ✕ 157.32 MB 保護性收攏（全 COPY 零 MOVE）永久入庫！
 * **最高統帥定音指示**：
