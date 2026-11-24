@@ -1,10 +1,39 @@
 # PHANToM Grid :: Handoff 唯一真理交接憑證 (handoff.md)
-> **交接簽章版本**： 2026.11.24-0915-COMMANDER-XIAOMI-RECON-FORENSICS-RULE204-213-SEALED  
+> **交接簽章版本**： 2026.11.24-1241-COMMANDER-XIAOSHEN-PDF-VAULT-CONSOLIDATION-SEALED  
 > **最高立憲守則**：嚴守 Token <= 200 硬邊界、統帥休整第一 (Zero Burden)、【Rule 212 商業簡報時代權威背書與高階算力動態性價比天條】、【Rule 213 全軍三道門禁供應鏈應變與抗注入確定性安全治理天條（原誤植 Rule 204，2026-11-24 已正名）】、【Rule 211 邊界風險熔斷隔離 ✕ 模組化確定性微核心替代價值 ✕ Pre-ZDR 過河暫存先行律】、【Rule 171 雲端模型主權唯一繼承律】、【Rule 174 商業 Token 專屬授權門禁】、【Rule 210 OpenCode 專案唯一主權硬錨定天條】、【Rule 209 OpenCode 核心資產防護與安全邊界硬禁令】、【Rule 208 全軍母庫與出海專用倉遠端隔離天條】、【Rule 206 賽事出海五大硬門禁走查與防呆免疫立憲天條 (Pre-Ship 5-Gate Linter)】、【Rule 205 GitHub 開源倉庫 Python 腳本全面採用標準動態相對路徑天條】、【Rule 204 .gitignore 永久解禁 PDF ✕ 官方簡報 PDF 強制上傳 GitHub】、【Rule 203 全軍交付物嚴禁標註賽事獎金金額立憲天條 (0% Prize Money Leak)】、過河卒子暫存器同步（Pawn-Sync）。
 
 ---
 
 ## 🎖️ 一、當前作戰核心進度與真理狀態 (Ground Truth State)
+
+### 📦 [SOVEREIGN-PDF-VAULT-2026-11-24-1241] 全庫 PDF 集中禁區總庫房 ✕ 157.32 MB 保護性收攏（全 COPY 零 MOVE）永久入庫！
+* **最高統帥定音指示**：
+  - 「先把那個pdf放在這吧 `G:\我的雲端硬碟\260803_opencode\00_👑_霸丸總指揮官專用特區`」
+  - 範圍裁定：「全部 98 筆 PDF（159.64 MB）」
+* **執行成果（已驗收）**：**95 筆 / 157.32 MB，95 OK / 0 失敗**，逐筆大小核對相符。
+  - 落地位置：`00_👑_霸丸總指揮官專用特區\08_PDF總庫房_20261124\`，**保留原相對路徑**，一一對應可回查。
+  - 清單：`C:\Users\user\Downloads\261124\_recon_20261124\pdf_集中搬移清單.csv`（95 列，結果欄全 OK）。
+  - 腳本：`C:\Users\user\AppData\Local\Temp\opencode\pdf_vault_v2.py`（具冪等性，重跑已存在且同大小者自動 SKIP）。
+* **設計決策：全 COPY、零 MOVE（三條硬理由）**：
+  1. **Rule 204 / Rule 206 五門禁**：81 筆（103.16 MB）位於各賽事 `04_Slides_PDF` 與 `00_System\Permanent_Tournaments_Vault`，原位置必須存在，搬走等同自廢門禁。
+  2. **Rule 208 出海倉隔離**：10 筆位於巢狀獨立倉（Qloo／AWS／Match3／YouCam／MetaVR／AbuDhabi 等），搬移會掏空他人 repo。
+  3. **模組自足與活體交付**：其餘 14 筆含 `04_功能模組庫` 的 `output_artifacts` 交付物、`01_賽事專區\00_緊急P0` 交件區簡報、Level5 驗收件，搬移會打斷模組自足性。
+  - 代價：多佔 157 MB（母庫 5.15 GB 的 3%），換取零風險與零門禁衝擊。
+* **最大 4 筆（庫房核心資產）**：
+  - `03_研發專區\向量大祌1.pdf` 27.40 MB
+  - `00_👑\03_全軍名冊與密鑰帳號\PHANTOMGRID_全軍23員官方正式造冊檔案.pdf` 19.51 MB
+  - `11_人員資料庫\02_官方造冊手冊與PDF\...全軍23員官方正式造冊檔案.pdf` 19.51 MB（與上者同檔雙份）
+  - `01_賽事專區\202611_Google_Gemma4_...\04_Slides_PDF\slides.pdf` 3.70 MB
+* **🔴 資安缺口（已提案、統帥未裁示、未執行）**：
+  - 母庫 GitHub 為 **PUBLIC**；`00_👑_霸丸總指揮官專用特區/` **完全沒有任何 ignore 保護**，且 `*.pdf` 已依 Rule 204 解禁。
+  - 結論：157 MB（含 39 MB 全軍 23 員造冊）現為**裸的未追蹤檔**，任何一次 `git add -A` 即上公開網。
+  - 提案補丁（僅封庫房單一路徑，**不動 `*.pdf` 解禁**）：
+    ```gitignore
+    00_👑_霸丸總指揮官專用特區/08_PDF總庫房_20261124/
+    ```
+  - **未經統帥明令，Agent 不得自行補入**（避免再觸 Rule 204 誤讀之誤）。
+* **今日五筆 commit 總覽**：`387e788`（B+A 結構遷移封存）→ `f2a1c79`（Rule 213 正名 + AGENTS4 首次入庫）→ `bb8662e`（.gitignore 註解對齊 Rule 204）→ `cca5a14`（handoff 真本 5,484 行首次封存）→ 本筆（PDF 庫房紀錄）。
+* **➡️ 下次開工第一步**：核對 `08_PDF總庫房_20261124` 是否 95 筆 / 157.32 MB；並確認 `pdf_集中搬移清單.csv` 結果欄全 OK（本日已驗，理論無需重做）。
 
 ### 🔍 [SOVEREIGN-ASSET-FORENSICS-2026-11-24-0915] 開工資產全面體檢 ✕ 129 筆「假失檔」真相還原 ✕ Rule 204/213 撞號正名 永久入庫！
 * **最高統帥定音指示**：
@@ -37,9 +66,10 @@
 * **回滾錨點**：tag `checkpoint-pre-recon-20261124`。
 * **目前狀態**：HEAD `bb8662e`｜ahead **72** / behind **244**（`upstream-ple/master`，**未 push**）｜工作區 dirty **738** 筆（10,496 個未追蹤檔案尚未分批入庫）。
 * **待統帥裁示之待辦**：
+  - [ ] **【最高優先・資安】** 禁區 PDF 總庫房補 ignore（`00_👑_霸丸總指揮官專用特區/08_PDF總庫房_20261124/`），防 157 MB 機密裸檔被 `git add -A` 帶上 PUBLIC 母庫。
   - [ ] 兩支 BAT 補 `chcp 65001 >nul`（保中文不亂碼）。
-  - [ ] PDF 已解禁但 84 筆 / 148.15 MB 尚未入庫，是否分批納入 Git。
-  - [ ] 遠端 ahead 72 / behind 244 之分岐處置（未 push）。
+  - [ ] PDF 已解禁且已集中禁區庫房（95 筆 / 157.32 MB，全 COPY 原位未動），是否再分批納入 Git 仍需決策。
+  - [ ] 遠端 ahead 73 / behind 244 之分岐處置（未 push）。
   - [ ] 3.32 GB 釋出檔與 `.git` 5.34 GB 瘦身（需 `git filter-repo` 歷史改寫，高危，須統帥明令）。
 
 
