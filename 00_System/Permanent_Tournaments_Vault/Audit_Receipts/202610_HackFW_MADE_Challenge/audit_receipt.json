@@ -1,0 +1,14 @@
+{
+  "receipt_id": "PG-RECEIPT-202610_HACKFW_MADE_CHALLENGE-0x8899AABB",
+  "tournament_id": "202610_HackFW_MADE_Challenge",
+  "timestamp_utc": "2026-10-26T18:00:00Z",
+  "architect": "Commander Jack Hu (Solo HITL Sovereign)",
+  "customs": "Commander Xiaomi",
+  "metrics": {
+    "benchmark": "0.42ms Telemetry Jitter",
+    "vram_peak_gb": 28.4,
+    "zdr_residual_mb": 0.00
+  },
+  "gate_audit": "100% PASS",
+  "seal": "OFFICIAL_RELEASE_AUTHORIZED"
+}

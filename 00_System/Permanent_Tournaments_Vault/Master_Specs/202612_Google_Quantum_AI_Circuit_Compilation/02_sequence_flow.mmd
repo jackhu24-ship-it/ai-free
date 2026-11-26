@@ -1,0 +1,17 @@
+sequenceDiagram
+ autonumber
+ participant K as Kaggle Runtime
+ participant R as Runner (Track A)
+ participant C as Quantum Core (Track B)
+ participant M as Memory Guard (50GB)
+ participant Z as ZDR Purge
+
+ K->>R: Load evaluation dataset (/kaggle/input/google-quantum-ai-circuit-compilation/circuits/)
+ R->>M: Pre-flight VRAM ceiling check (< 50GB)
+ R->>C: Task (Clifford+T)
+ C->>C: Execute T- Optimization
+ C->>C: Utilized Z3 SMT 
+ C->>R: Return 
+ R->>K: WriteStandard (compiled_circuits/ & certificate)
+ R->>Z: Trigger ZDR 0xAA -> 0x00 physical purge
+ Z-->>K: Confirm residual memory is 0.00 MB

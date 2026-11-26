@@ -1,0 +1,14 @@
+flowchart LR
+    subgraph HostEnv ["Kaggle Offline Isolated Sandbox"]
+        Dataset["/kaggle/input/arc-prize-2026/arc-agi_test_challenges.json"]
+        SubmissionFile["submission.json mapping each task ID and test pair to top 2 candidate predictions."]
+    end
+    subgraph PhantomShield ["PHANToM Grid Core Security Layer"]
+        ASILD["ASIL-D Zero Brain-Split FSM"]
+        VRAMGuard["50GB Hard Circuit Breaker"]
+        ZDRDestructor["ZDR 2-Pass Memory Purger"]
+    end
+    Dataset --> ASILD
+    ASILD --> VRAMGuard
+    VRAMGuard --> ZDRDestructor
+    ZDRDestructor --> SubmissionFile

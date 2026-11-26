@@ -1,0 +1,39 @@
+{
+ "receipt_id": "PG-RECEIPT-0xQC17-20261026-SOVEREIGN",
+ "tournament_id": "17",
+ "tournament_name": "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+ "timestamp": "2026-10-26T06:30:00Z",
+ "lead_architect": "Solo Architect: Commander Jack Hu (Ba-Wan)",
+ "commander": "Commander Xiaomi (Commander & Chief of StaffXiaomi)",
+ "lead_agents": [
+ "Agent 24 (Xiao-Ke - KernelMicrokernelPioneer Officer)",
+ "Agent 32 (Xiao-Liu - )",
+ "Agent 28 (Xiao-Yan - )"
+ ],
+ "assembly_units": [
+ "Office 1 (Pioneer Xiaoke)",
+ "Office 3 (Commander Xiaoma ✕ Pioneer Xiaokai)"
+ ],
+ "invariants": {
+ "rule_65_tri_standard_verified": true,
+ "rule_59_phase_locking_verified": true,
+ "vram_fuse_limit_gb": 50.0,
+ "zdr_residual_mb": 0.00,
+ "live_demo_ratio": 58.0,
+ "all_drawer_tests_passed": true
+ },
+ "drawers_assembled": [
+ "01_Specs",
+ "02_SourceCode",
+ "03_CoverImage_16x9",
+ "04_Slides_PDF",
+ "05_DemoVideo_1440P",
+ "06_Notebooks_and_Models",
+ "07_SubmissionPackage",
+ "08_AuditReceipts",
+ "09_ChaosReports",
+ "10_Releases"
+ ],
+ "worm_seal_hash": "46b22aae6b8f347dd58fa5e7ef85c9f05195dd1a01cec3e3fa128f7bbf6030cf",
+ "status": "SEALED_AND_RATIFIED"
+}

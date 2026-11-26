@@ -1,0 +1,6 @@
+metric_id,specification,target_limit,defense_level,breaker_action
+M-01,GPU Peak VRAM,<= 50.0 GB,Hard Invariant,Immediate Cache Eviction & Process Kill
+M-02,Task Residual Memory,0.00 MB (ZDR),Physical Zeroing,0xAA -> 0x00 Double Overwrite Wipe
+M-03,Inference Runtime Limit,< 8.0 hr (9hr Max),Timeout Defense,1.0hr Emergency Packaging Margin
+M-04,Submission File Legality,100% Format Compliant,Official Gate,Strict Parquet Schema Validation
+M-05,Participation Cost,$0.00 / Solo Eligible,Constitutional Gate,Prohibit Paid Dependencies or Forced Teams

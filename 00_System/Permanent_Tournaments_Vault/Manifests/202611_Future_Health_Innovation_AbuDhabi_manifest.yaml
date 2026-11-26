@@ -1,0 +1,60 @@
+tournament_id: 202611_Future_Health_Innovation_AbuDhabi
+tournament_name: Future Health Digital Innovation Challenge
+organizer: Abu Dhabi (ADPHC) in collaboration with Microsoft, Inception (G42), MBZUAI,
+  Hack2skill
+target_platform: Hack2skill / Dubai GITEX Global
+prize_pool_usd: 105000
+prizes:
+  first_place: 50000
+  second_place: 35000
+  third_place: 20000
+ip_policy: 100% Retain IP (Zero Fees)
+deadlines:
+  registration_deadline: '2026-11-10'
+  submission_deadline: '2026-11-20'
+  gitex_dubai_finals: 2026-12-07 ~ 2026-12-11
+tracks:
+- Fertility
+- Population Health (ADPHC Focus: Precision Screening, Early Warning, Worker Safety,
+    Cognitive Assessment)
+- Wellbeing
+target_deliverables:
+- 01_Specs
+- 02_Algorithms
+- 03_Prototype_Software
+- 04_Slides_PDF
+- 05_DemoVideo_1440P
+- 06_GitHub_Public_Repo
+- 07_Submission_Package
+status: SUBMITTED
+team_name: PHANToM-GRID
+team_leader: HU JIUN REN (jackhu24@gmail.com)
+dashboard_team_url: https://hack2skill.com/event/futurehealthchallenge/dashboard/team-management?utm_source=hack2skill&utm_medium=homepage
+dashboard_submissions_url: https://hack2skill.com/event/futurehealthchallenge/dashboard/submissions
+github_public_repo: https://github.com/jackhu24-ship-it/phantom-grid-abudhabi-future-health
+video_demo_1440p: file:///G:/???脩垢蝖祉?/260803_opencode/01_鞈賭?撠?/202611_Future_Health_Innovation_AbuDhabi/05_DemoVideo_1440P/PHANTOM_GRID_202611_Future_Health_Innovation_AbuDhabi_Demo.mp4
+official_confirmation:
+  platform_received_time: '2026-10-31 08:42:03'
+  platform_final_update_time: '2026-10-31 08:42:30'
+  status: OFFICIALLY_ACCEPTED_AND_UPDATED
+  email_subject: Submission Updated for Future Health Digital Innovation Challenge
+  audit_receipt: 08_AuditReceipts/OFFICIAL_EMAIL_RECEIPT_HACK2SKILL.json
+official_timeline:
+  build_starts: '2026-10-16'
+  registration_closes: '2026-11-10'
+  submissions_close: '2026-11-20'
+  evaluation_period: 2026-11-20 to 2026-11-30
+  gitex_awards_stage: 2026-12-07 to 2026-12-11
+official_rubric:
+- 01 Health impact and clinical relevance
+- 02 Technical depth and architecture
+- 03 Working solution and demonstration quality
+- 04 Responsible AI, safety and data governance
+- 05 Scalability and deployment readiness
+- 06 Commercial viability and path to pilot
+official_prizes:
+  total: ',000 USD'
+  first_place: ',000 USD'
+  second_place: ',000 USD'
+  third_place: ',000 USD'
+  stage: Awards at GITEX 2026 (Dubai/Abu Dhabi)

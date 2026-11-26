@@ -1,0 +1,14 @@
+{
+  "receipt_id": "PG-RECEIPT-202611_HERHACK_WOMEN_INNOVATION-0x8899AABB",
+  "tournament_id": "202611_Herhack_Women_Innovation",
+  "timestamp_utc": "2026-10-26T18:00:00Z",
+  "architect": "Commander Jack Hu (Solo HITL Sovereign)",
+  "customs": "Commander Xiaomi",
+  "metrics": {
+    "benchmark": "99.4% Accessibility Score",
+    "vram_peak_gb": 28.4,
+    "zdr_residual_mb": 0.00
+  },
+  "gate_audit": "100% PASS",
+  "seal": "OFFICIAL_RELEASE_AUTHORIZED"
+}

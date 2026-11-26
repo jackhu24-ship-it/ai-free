@@ -1,0 +1,14 @@
+match_id: 202610_Crypto_Worlds_Fair_Solana_DvP
+notice: "Product Showcase tournament: Primary evaluation on LiveApp interaction, Pitch Deck, and core FSM code; video classified as non-blocking optional deliverable."
+optional_deliverables:
+- 01_Specs
+- 05_DemoVideo_1440P
+participation_mode: Solo Closed (PHANTOM GRID)
+required_deliverables:
+- 02_SourceCode
+- 03_CoverImage_16x9
+- 04_Slides_PDF
+- 06_LiveApp
+- 07_SubmissionPackage
+- 05_DemoVideo_1440P
+tournament_title: "Crypto World's Fair 2026 (Product Showcase)"

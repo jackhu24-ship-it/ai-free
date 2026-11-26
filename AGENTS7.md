@@ -936,20 +936,13 @@ C:\Users\User\phantom_ssot_local\【比賽英文專案名】\
 4. **實體 FHD 攝像頭即時視覺中樞（Live Vision Ingress Invariant）**：
    - 7 吋 HUD 點擊「📷 啟動攝像頭」或哥以聲紋指令呼叫「啟動攝像頭」，即刻點亮 `USB2.0 FHD UVC WebCam`，60 FPS 低延遲渲染，支援拍照快照（Snapshot）原子落盤至本機 `phantom_ssot_local/snapshots/`。
 
-#### 三、 裝甲防坑指針 (PITFALL-105 ✕ PITFALL-111)
+#### 三、 裝甲防坑指針 (PITFALL-105)
 > ⚠️ **PITFALL-105（無聲紋校驗之無差別語音搶話之坑）**：  
 > - **病灶**：一般語音助理因缺乏聲紋辨識（Speaker Verification），將背景影片或旁人交談誤判為主人指令，胡亂搭話干擾統帥。  
 > - **硬裝甲對策**：  
 >   1. **32 維頻譜特徵向量正規化**：採 Web Audio API 提取單位長度頻譜特徵向量，消滅音量大小漂移造成的誤判。  
 >   2. **82.0% 剛性餘弦相似度門禁**：$\text{Cosine Similarity} < 0.82$ 一律視為未授權雜音，執行硬性攔截。  
 >   3. **2.5 秒時序自鎖自癒（Latch Window）**：認證成功後保持 2.5 秒合法指令接收窗口，超時自動回鎖，防禦非授權尾隨攻擊。
->
-> ⚠️ **PITFALL-111（工作樹整包反向覆蓋母庫 ✕ 交接真理源腦裂之坑 / Rule 252）**：  
-> - **病灶**：跨平台工作樹整包覆蓋 G 槽母庫，或 `handoff.md` 被較舊副本整份覆寫，抹除 WORM 過河收執與雙方獨有進度段。  
-> - **硬裝甲對策**：  
->   1. 工作樹回流唯一通道為 `scripts/execute_pawn_sync.py`（白名單＋時間戳新覆舊＋`.pawn_tmp` 原子替換）。  
->   2. `handoff.md` 一律走 `scripts/handoff_guard.py --merge` 零章節遺失聯集；提交前 `--check-git` 拒絕相對 HEAD 之降級。  
->   3. 同名 `SOVEREIGN-CROSSING` 收執以「bracket tag + 標題時鐘」區分，3 張 WORM 收執一張都不能少。
 
 #### 四、 一句話終極心傳
 > 🎯 **非哥聲音物理靜默 ➔ 82% 聲紋雙重核可 ➔ 攝像頭一秒點亮 ➔ 統帥主權絕對尊崇！**

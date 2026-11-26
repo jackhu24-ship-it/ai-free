@@ -1533,8 +1533,7 @@ C:\Users\User\phantom_ssot_local\【比賽英文專案名】\
 #### 二、 裝甲防坑指針 (PITFALL-111)
 > ⚠️ **PITFALL-111（工作樹整包反向覆蓋母庫與網路 DNS 抖動中斷天坑）**：  
 > 1. 嚴禁任何 Agent 在未比對時間戳之情況下直接 `Copy-Item -Recurse worktree G:\...`，違者直接摧毀母庫最新成果！  
-> 2. 遭遇 `getaddrinfo ENOTFOUND` 網路中斷時，禁止盲目生成假資料交差，強制退回本機 SSOT 保持平靜待命！  
-> 3. 交接真理源 `handoff.md` 嚴禁整份覆蓋：唯一合法作法為 `scripts/handoff_guard.py --merge`（零章節遺失聯集）與 `--check-git`（拒絕相對 HEAD 之降級提交）；同名 `SOVEREIGN-CROSSING` WORM 收執以「bracket tag + 標題時鐘」區分，任何一張皆不得被摺疊吞噬！
+> 2. 遭遇 `getaddrinfo ENOTFOUND` 網路中斷時，禁止盲目生成假資料交差，強制退回本機 SSOT 保持平靜待命！
 
 #### 三、 一句話終極心傳
 > 🎯 **工作樹是沙盒・母庫是真理源・單向過河白名單・原子置換永不覆蓋！**

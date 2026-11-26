@@ -1,0 +1,6 @@
+Metric_ID,Specification,Target_Limit,Defense_Level,Action_On_Violation
+M-01,GPU Peak VRAM Usage,<= 50.0 GB,Hard Fuse Invariant,Immediate Cache Eviction & Process Terminate
+M-02,Task Finish Memory Residue,0.00 MB (ZDR),Physical Zeroing,Double Overwrite 0xAA -> 0x00
+M-03,Inference Wall Time,< 8.0 hr (Limit 9hr),Timeout Protection,Reserve 1.0 hr Emergency Safety Window
+M-04,Submission File Compliance,100% Strict Format,Official Gate,Validate Schema & Halt Invalid Entries
+M-05,Cost and Entry Barrier,$0.00 / Solo Eligible,Constitutional Invariant,Strictly Prohibit Paid APIs & Forced Teams

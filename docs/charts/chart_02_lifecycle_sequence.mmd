@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    participant Sense as Sensory & Afferent Layer
+    participant Spinal as Spinal Reflex & Probe (<= 1.85us)
+    participant Brain as Dual-Brain & Physics-LoRA (r=4, alpha=8)
+    participant Act as Edge Microsecond Actuator
+    participant WORM as WORM Audit & 2-Pass ZDR Vault
+
+    Sense->>Spinal: 1000Hz PTP-Aligned Telemetry (<= 1.85us)
+    alt Nociceptive Threshold Exceeded
+        Spinal->>Act: Trigger Spinal Reflex, Cut PWM & Apply 1.35x Damping
+        Act->>WORM: Execute 2-Pass ZDR Wipe (0.00MB Residual) & Issue Trip Receipt
+    else Within Safe Envelope
+        Spinal->>Brain: Forward Proprioceptive State & Residual e_t
+        opt Residual Exceeded or Physical Drift
+            Brain->>Brain: Static SRAM Online Fine-Tune (Loss < 0.05)
+        end
+        Brain->>Act: Dispatch Target Trajectory & Feedforward Compensation
+        Act->>Sense: Execute Closed-Loop Actuation & Feedback State
+        Act->>WORM: End Session with 2-Pass Wipe (0.00MB Residual) & WORM Seal
+    end

@@ -1,0 +1,14 @@
+flowchart LR
+    subgraph HostEnv ["Kaggle Offline Isolated Sandbox"]
+        Dataset["/kaggle/input/gemma-4-developer-agent-competition/tasks.jsonl (contains issue descriptions, repo commit hashes, and base worktrees across fastapi, rich, requests, httpx)."]
+        SubmissionFile["submission.json containing task_id and patch mapped per task."]
+    end
+    subgraph PhantomShield ["PHANToM Grid Core Security Layer"]
+        ASILD["ASIL-D Zero Brain-Split FSM"]
+        VRAMGuard["50GB Hard Circuit Breaker"]
+        ZDRDestructor["ZDR 2-Pass Memory Purger"]
+    end
+    Dataset --> ASILD
+    ASILD --> VRAMGuard
+    VRAMGuard --> ZDRDestructor
+    ZDRDestructor --> SubmissionFile

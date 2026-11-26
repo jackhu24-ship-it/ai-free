@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> STATE_INIT
+    STATE_INIT --> STATE_PRE_FLIGHT : NVML Hardware Audit
+    STATE_PRE_FLIGHT --> STATE_RUNNING : Invariants Pass
+    STATE_RUNNING --> STATE_FAULT_TRIP : VRAM > 50GB
+    STATE_FAULT_TRIP --> STATE_ZDR_PURGE : Circuit Breaker Triggered
+    STATE_RUNNING --> STATE_ZDR_PURGE : Computation Complete
+    STATE_ZDR_PURGE --> STATE_AUDIT_SEAL : Memory Zeroed (0.00MB)
+    STATE_AUDIT_SEAL --> [*]

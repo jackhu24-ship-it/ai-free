@@ -541,18 +541,17 @@ flowchart TD
       - 兩大看板實體共接、訊息雙向互通互鎖，為統帥提供全方位立體化的指揮與監視神盾！
 
 47. **工作樹與母庫單向原子對位 ✕ 嚴禁整包反向覆蓋 ✕ 網路抖動離線防死鎖立憲天條 (Rule 252 / WORKTREE-ANTI-OVERWRITE-ATOMIC-CROSSING-INVARIANT)**：
-    - 奉最高統帥 Jack Hu（霸丸哥）親裁聖諭立憲：**「把此次腦裂寫入 PITFALL-111 裝甲 ( 防止工作樹再次覆蓋母庫；原令稱 PITFALL-106，該號已由視覺串流空轉占用，依單調遞增鐵律順延為 111 )。執行做下去」、「這個有需要設定成全域設定嗎??小米」➔「好~小米去執行吧」**！
+    - 奉最高統帥 Jack Hu（霸丸哥）親裁聖諭立憲：**「把此次腦裂寫入 PITFALL-106 裝甲 ( 防止工作樹再次覆蓋母庫 )。執行做下去」、「這個有需要設定成全域設定嗎??小米」➔「好~小米去執行吧」**！
     - **最高立憲宗旨**：徹底拔除全軍在跨平台協同（Antigravity、OpenCode、Claude Code）中「工作樹腦裂反向覆蓋母庫」、「舊版程式覆蓋新版母庫」與「網路 DNS 抖動中斷（getaddrinfo ENOTFOUND）致使半成品外洩或進程死鎖」之致命架構風險！確立「工作樹永遠只是臨時前線沙盒，唯一合法回流只有過河卒子白名單原子對位」之最高主權互鎖憲法！
     - **第一鐵律（工作樹從屬律與嚴禁整包反向覆蓋 / Strict Worktree Subordination Invariant）**：
       1. 任何平台所建立之 Worktree（工作樹）永遠定義為「臨時鋒線演練沙盒（Staging Buffer）」，絕非唯一真理源。
       2. **全軍徹底嚴禁任何 Agent 執行整資料夾反向覆蓋母庫（如 `Copy-Item -Recurse worktree/* G:\...`）**！凡整包無差別覆蓋者，海關門禁一律判定為「一級越權破壞」，即刻啟動物理阻斷！
     - **第二鐵律（過河卒子唯一白名單原子對位律 / Single-Track Whitelist Atomic Handoff）**：
       1. 工作樹欲將成果固化回母庫，**唯一合法途徑必須透過 `execute_pawn_sync.py`**！
-      2. 每次同步前強制執行四道檢驗：
+      2. 每次同步前強制執行三道檢驗：
          - ① **時間戳與版本審查**：工作樹檔案修改時間必須嚴格晚於母庫對應檔案，落後版本 100% 拒絕同步！
          - ② **白名單精準對位**：只同步合法宣告之模組、技能與文獻，排除所有暫存檔、快取檔與 `.git` 鎖定檔。
          - ③ **`.crossing_tmp` 原子替換**：寫入前先建立暫存，驗證無損後原子替換，確保母庫在任何瞬間絕不處於損毀狀態。
-         - ④ **交接檔零章節遺失聯集**：`handoff.md` 嚴禁整份覆蓋，唯一合法作法為 `scripts/handoff_guard.py --merge`（零刪除聯集）與 `--check-git`（拒絕相對 HEAD 之降級提交）；區塊唯一識別採「bracket tag + 標題時鐘」，確保同名 `SOVEREIGN-CROSSING` WORM 收執永不摺疊吞噬。
     - **第三鐵律（網路 DNS 抖動 ENOTFOUND 離線防死鎖律 / Offline Network Fault-Tolerance Invariant）**：
       1. 凡 Agent 在任何平台遇 `Can't reach opencode.ai`、`getaddrinfo ENOTFOUND` 或外網 API 抖動逾時，**絕對禁止在未聯網的情況下盲目產生假文件覆蓋母庫**！
       2. 遭遇外網中斷時，強制暫停當前雲端工序，**無縫退回本機 SSOT（`C:\Users\user\phantom_ssot_local\`）與本機雙大腦（Rust 肌肉 ✕ Ollama 眼睛）** 保持熱機，全軍絕不死鎖！

@@ -1,0 +1,10 @@
+graph LR
+    Ingress[Sensory & Control Stream] --> ReflexGate{Spinal Reflex <= 1.85us?}
+    ReflexGate -->|Exceeded| HardTrip[Cut PWM + 1.35x Damping]
+    ReflexGate -->|Nominal| LoRAGate{Physics-LoRA Loss < 0.05?}
+    LoRAGate -->|Pass| ClosedLoop[Execute Closed-Loop & Compensation]
+    LoRAGate -->|Diverged| DampingGuard[Engage 1.35x Damping & Fallback]
+    HardTrip --> ZDR[2-Pass 0xAA -> 0x00 Physical Wipe]
+    DampingGuard --> ZDR
+    ClosedLoop -->|Session End| ZDR
+    ZDR --> Audit[0.00MB Residual Check & WORM Receipt]

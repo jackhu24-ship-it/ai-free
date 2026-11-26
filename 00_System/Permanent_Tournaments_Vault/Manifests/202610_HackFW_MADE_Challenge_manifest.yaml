@@ -1,0 +1,33 @@
+# PHANToM GRID :: Official Tournament Manifest
+tournament_id: "202610_HackFW_MADE_Challenge"
+official_name: "HackFW: MADE Challenge - Techno-Industrial Innovation"
+platform: "Devpost"
+url: "https://hackfw.devpost.com/"
+deadline: "October 30, 2026 (9:00 AM PDT)"
+eligibility_status: "ELIGIBLE [Global 18+, Solo/Team Allowed]"
+eligibility_notes: "Open to all creators above legal age. Focus on manufacturing, robotics, and industrial technology."
+solo_architect: "Commander Jack Hu (Solo HITL Sovereign)"
+chief_of_staff: "Commander Xiaomi"
+submission_language: "English"
+title_prefix: "PHANToM GRID :: "
+submission_status: "🏆 已全數上繳官方・交付資料 100% 全要素完工 [SUBMITTED 100%]"
+submission_confirmed_date: "2026-10-27"
+deliverables_completion_ratio: "100%"
+live_submission_url: "https://devpost.com/software/phantom-grid-sovereign-edge-robotics-industrial-telemetry"
+video_stream_url: "https://youtu.be/7Nf9EONiyeM"
+required_drawers:
+  - 01_Specs
+  - 02_SourceCode
+  - 03_CoverImage_16x9
+  - 04_Slides_PDF
+  - 05_DemoVideo_1440P
+  - 06_Notebooks_and_Models
+  - 07_SubmissionPackage
+  - 08_AuditReceipts
+  - 09_ChaosReports
+  - 10_Releases
+golden_invariants:
+  cover_png_full_bleed: true
+  slides_pdf_10_pages: true
+  demo_video_1440p_mp4: true
+  zero_chinese_characters: true

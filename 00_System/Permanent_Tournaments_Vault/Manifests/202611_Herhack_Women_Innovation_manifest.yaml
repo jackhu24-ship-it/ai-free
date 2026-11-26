@@ -1,0 +1,28 @@
+# PHANToM GRID :: Official Tournament Manifest
+tournament_id: "202611_Herhack_Women_Innovation"
+official_name: "Herhack: Empowering Women Through Technology, Innovation & Impact"
+platform: "Devpost"
+url: "https://herhack.devpost.com/"
+deadline: "November 10, 2026 (8:45 PM PST)"
+eligibility_status: "RESTRICTED [Students Only, 2-5 Members Required]"
+eligibility_notes: "Official rules restrict participation to currently enrolled students in teams of 2 to 5 members."
+solo_architect: "Commander Jack Hu (Solo HITL Sovereign)"
+chief_of_staff: "Commander Xiaomi"
+submission_language: "English"
+title_prefix: "PHANToM GRID :: "
+required_drawers:
+  - 01_Specs
+  - 02_SourceCode
+  - 03_CoverImage_16x9
+  - 04_Slides_PDF
+  - 05_DemoVideo_1440P
+  - 06_Notebooks_and_Models
+  - 07_SubmissionPackage
+  - 08_AuditReceipts
+  - 09_ChaosReports
+  - 10_Releases
+golden_invariants:
+  cover_png_full_bleed: true
+  slides_pdf_10_pages: true
+  demo_video_1440p_mp4: true
+  zero_chinese_characters: true

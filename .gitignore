@@ -170,6 +170,8 @@ snapshots/
 memory/sovereign_*
 
 # 2. 本機 SSOT 收工冷備份與歷史快照 (僅限本機與 G 槽私有，永久禁止入庫 Git)
+99_*/
+**/99_*/**
 99_本機SSOT收工冷備份_Local_Snapshot/
 **/99_本機SSOT收工冷備份_Local_Snapshot/**
 audit_ledger/

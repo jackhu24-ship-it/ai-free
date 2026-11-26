@@ -1,0 +1,11 @@
+stateDiagram-v2
+ [*] --> STANDBY: Core Initialization Complete
+ STANDBY --> INGEST: OpenQASM 3.0 / Qualtran 
+ INGEST --> OPTIMIZING: Clifford+T 
+ OPTIMIZING --> EQUIVALENCE_CHECK: Z3 SMT 
+ EQUIVALENCE_CHECK --> FUSE_CHECK: Dynamic VRAM Monitoring
+ FUSE_CHECK --> EQUIVALENCE_CHECK: Memory Nominal (< 50GB)
+ FUSE_CHECK --> CIRCUIT_BREAKER: Memory Exceeded (>= 50GB)
+ EQUIVALENCE_CHECK --> WRITE_SUBMISSION: Generate 
+ WRITE_SUBMISSION --> ZDR_PURGE: 2-Pass Physical Memory Purge (0.00MB)
+ ZDR_PURGE --> [*]: Mission Completed & Verified
