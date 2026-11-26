@@ -1,0 +1,71 @@
+[
+  {
+    "skill_id": "SKILL-ZDR-2PASS",
+    "domain": "Security & Governance",
+    "rule": "Overwrite sensitive buffers 0xAA -> 0x00 (0.00 MB residue) after distilling sanitized lessons.",
+    "verified_count": 1
+  },
+  {
+    "skill_id": "SKILL-FFB9B521",
+    "domain": "verified_task",
+    "rule": "Verified clean execution pattern for verified_task (0.00 MB ZDR compliant)",
+    "verified_count": 1,
+    "last_verified": "2026-11-25 03:00:11"
+  },
+  {
+    "skill_id": "SKILL-ZERO-DRIFT-VOICE-PATCH",
+    "domain": "Hollywood Cinema & Timeline Protection",
+    "rule": "Time-stretch retake voice clips with ffmpeg atempo to match original duration <= 10ms without shifting animation cues.",
+    "verified_count": 1,
+    "last_verified": "2026-11-26 03:15:30"
+  },
+  {
+    "skill_id": "SKILL-CONTACT-SHEET-AUDIT",
+    "domain": "Rule 172 Human-Eye Craftsmanship",
+    "rule": "Extract 8~16 frames into 4x2 high-contrast contact sheet with timestamps and scene badges for 3-second full layout review.",
+    "verified_count": 1,
+    "last_verified": "2026-11-26 03:15:30"
+  },
+  {
+    "skill_id": "SKILL-MULTIMODAL-VISION-WEB-FUSION",
+    "domain": "Multimodal Agent & Knowledge Ingress",
+    "rule": "Stream 320x240 compressed JPEG frame with prompt, ground against Wikipedia/DuckDuckGo, synthesize with Groq LPU in < 2.8s.",
+    "verified_count": 1,
+    "last_verified": "2026-11-26 03:15:30"
+  },
+  {
+    "skill_id": "SKILL-GSAP-SEEK-DRIVEN-MOTION",
+    "domain": "Deterministic Hollywood Motion & Typography",
+    "rule": "Drive all 2D vector elements and cameras via pure mathematical renderAt(t) with GSAP CustomEase curves and Title Safe 80% boundary.",
+    "verified_count": 1,
+    "last_verified": "2026-11-26 13:26:11"
+  },
+  {
+    "skill_id": "SKILL-THREEJS-SPATIAL-HARNESS",
+    "domain": "3D Physical Simulation & Harness Inspection",
+    "rule": "Render automotive wiring topology in Three.js with real-time projected HTML labels (PV.z < 1 clipping), 60FPS seek-driven camera dive.",
+    "verified_count": 1,
+    "last_verified": "2026-11-26 13:26:11"
+  },
+  {
+    "skill_id": "SKILL-WORKTREE-ANTI-OVERWRITE",
+    "domain": "Rule 252 Master SSOT Protection & Atomic Handoff",
+    "rule": "Never recursively copy worktree to master; enforce single-track whitelist pawn-sync with timestamp validation and offline failover.",
+    "verified_count": 1,
+    "last_verified": "2026-11-26 15:16:42"
+  },
+  {
+    "skill_id": "SKILL-BIOMETRIC-GIT-FIREWALL",
+    "domain": "Rule 253 Sovereign Biometric & Cold Snapshot Physical Privacy",
+    "rule": "Hardlock sovereign face snapshots, voiceprints, facial landmarks, and 99_ snapshot in .gitignore. Zero leak to public git.",
+    "verified_count": 1,
+    "last_verified": "2026-11-26 21:47:05"
+  },
+  {
+    "skill_id": "SKILL-BALANCED-PDF-LAYOUT",
+    "domain": "Rule 172 Engineering Craftsmanship Pre-Delivery Audit",
+    "rule": "Enforce balanced 2-page ReportLab layout with explicit PageBreak() and balanced character ratio to prevent orphan text.",
+    "verified_count": 1,
+    "last_verified": "2026-11-26 21:47:05"
+  }
+]

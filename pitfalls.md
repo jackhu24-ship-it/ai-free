@@ -980,4 +980,20 @@
 ### 坑位 43：工作樹整包反向覆蓋母庫與網路 DNS 抖動中斷天坑 (PITFALL-111)
 - **錯誤現象**：在外部分支或平台（如 OpenCode、不同 worktree）執行任務時，Agent 誤下遞迴複製將老舊工作樹直接覆蓋 G 槽母庫，摧毀母庫最新進度；或遇 `getaddrinfo ENOTFOUND` 網路中斷時陷入無限重試或產生殘缺半成品。
 - **根本病灶**：缺乏工作樹從屬地位隔離，未落實單向過河卒子白名單檢驗與離線優雅降級。
-- **海關死卡天條 (Rule 252)**：工作樹永遠定義為臨時演練沙盒，唯一合法回流途徑必須調用 `scripts/execute_pawn_sync.py` 經時間戳驗證（新覆舊）與 `.crossing_tmp` 原子置換（`handoff.md` 章節零遺失聯集由 `scripts/handoff_guard.py` 把關，同名 WORM 收執以標題時鐘區分、永不摺疊；提交前 `--check-git` 拒絕任何章節降級）！外網中斷時立即退回本機 SSOT 保持熱機，絕不污染母庫！
+- **海關死卡天條 (Rule 252)**：工作樹永遠定義為臨時演練沙盒，唯一合法回流途徑必須調用 `execute_pawn_sync.py` 經時間戳驗證（新覆舊）與 `.crossing_tmp` 原子置換！外網中斷時立即退回本機 SSOT 保持熱機，絕不污染母庫！
+
+
+### 坑位 44：Git 盲目提交將洩漏統帥真身生物計量資料（臉照/聲紋/五官網格）天坑 (PITFALL-112)
+- **錯誤現象**：在包含機敏資料之工作區或母庫執行 `git status` / `git add .` 時，未受保護之統帥真身臉照（`sovereign_jack_face.jpg`）、32 維聲紋指紋（`sovereign_voiceprint.json`）與五官標註數據險遭推送到公開 GitHub 倉庫（`ai-free.git`），造成災難級隱私外洩威脅！
+- **根本病灶**：`.gitignore` 僅攔截通用媒體副檔名（`*.mp4`, `*.wav`），未將特定命名之生物計量特徵檔、`snapshots/` 目錄以及 `99_本機SSOT收工冷備份_Local_Snapshot/` 設為強制物理忽略。
+- **海關死卡天條 (Rule 253)**：凡涉及最高統帥個人肖像、聲紋、臉部特徵網格與冷備份快照，強制在 `.gitignore` 設置頂級物理防火牆（`*sovereign_jack_face*`、`*voiceprint*`、`*landmarks*`、`snapshots/`、`99_本機SSOT收工冷備份_Local_Snapshot/`），Git 暴露數必須精確為 `0`！
+
+### 坑位 45：Windows PowerShell 行內多命令連接符號 `&&` 解析報錯天坑 (PITFALL-113)
+- **錯誤現象**：在 Windows PowerShell 5.1 命令列中執行 `cmd1 && cmd2` 鏈式操作時，報錯 `ParserError: The token '&&' is not a valid statement separator in this version`。
+- **根本病灶**：Windows PowerShell 5.1 語法原生不支援 bash 式之 `&&` 短路連接符，僅接受分號 `;` 作為多語句分隔符號。
+- **海關死卡天條**：在 PowerShell 環境下鏈接多道命令時，一律強制使用分號 `;` 作為陳述句分隔符，或改寫為 Python 腳本封裝調用執行。
+
+### 坑位 46：工程說明書 PDF 出圖單頁/雙頁排版失衡與孤行穿透天坑 (PITFALL-114)
+- **錯誤現象**：產出 2 頁式 PDF 說明書時，第一頁塞了 1,838 字元，第二頁僅有 357 字元，且末尾表格遭腰斬切開，排版嚴重下垂且不美觀。
+- **根本病灶**：過度依賴 ReportLab 自動換頁流排版，未在語義分段處施加人工工藝控制與頁面平衡約束。
+- **海關死卡天條 (Rule 172)**：落實工匠級先驗自檢！雙頁式出圖必須在核心語義邊界明確插入 `PageBreak()`，控制 Page 1 與 Page 2 字元比率於 45%~55% 區間（實測 1,347 字元 vs 1,509 字元），徹底杜絕文字孤行與表格腰斬！
