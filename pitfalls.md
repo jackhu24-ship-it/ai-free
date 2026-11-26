@@ -1,306 +1,983 @@
-# 🛡️ StarChain 全域開發與運維踩坑經驗日誌 (Pitfalls & Lessons Learned)
 
-## 2026-08-21 | 建立 picker_timer.py
-- **問題**：需要在指定路徑建立一個 Tkinter GUI，並即時執行驗證以確保沒有語法錯誤。
-- **原因**：Python 語法錯誤或路徑不正確會阻礙程式執行，且 Windows 路徑/權限亦需考慮。
-- **解決**：使用 write_file 先寫入完整程式碼，並將路徑轉成 Windows 相容格式；接著調用 python -m py_compile 進行靜態檢查，確保語法正確。
-- **影響檔案**：`G:\我的雲端硬碟\260803_opencode\教學工具\picker_timer.py`
-- **記錄者**：小O（A03）
+---
 
-## [2026-08-28] Windows PowerShell 跨平台部署與路徑解析陷阱
+# 👑 PHANToM GRID :: 全矩陣實戰踩坑與血肉裝甲全卷總帳 (CORE_PITFALLS_LEDGER.md)
+> **法定雙簽落款**：[ RATIFIED & CO-SIGNED BY: 🎖️ COMMANDER JACK HU ✕ 👩‍💼 EXECUTIVE SECRETARY XIAOMI ]  
+> **更新時間**：2026-10-16 01:58:36 CST  
+> **最高意志**：全軍 36 大天坑 100% 程式化落盤，海關安檢嚴格拒收同類漏洞！
 
-## 坑點 1：Windows PowerShell 無法直接以 ./xxx.sh 執行 Shell 腳本
-- **現象**：在 PowerShell 下輸入 `./ci/helm-deploy-prod.sh` 會觸發 CommandNotFoundException。
-- **原因**：Windows PowerShell 預設未關聯 `.sh` 執行器（如 Bash/WSL）。
-- **解法**：
-  1. 提供原生 PowerShell 鏡像腳本 `.\ci\helm-deploy-prod.ps1`，使用 `powershell -ExecutionPolicy Bypass -File .\ci\helm-deploy-prod.ps1` 執行。
-  2. 若使用 Git Bash，則使用 `bash ./ci/helm-deploy-prod.sh`。
+---
 
-## 坑點 2：KUBECONFIG_PROD 缺失時的腳本中斷
-- **現象**：未預設集群設定檔時，CI/CD 或本機測試易直接 exit 1 崩潰。
-- **解法**：在腳本開頭加入自適應防護，未偵測到憑證時自動切換至 Simulation / Dry-Run Mode，確保全流程可測性。
+## 🚨 區塊一：指揮所今日實機攻堅四大天坑 (今日實戰淬鍊)
 
-## 2026-08-29 | Artifact registry push & release PR automation pitfalls
-- **問題**：在為 v1.0.0+ 進行製品倉庫全量推送時，若 PyPI、Helm 或各雲容器倉庫的憑證缺失、憑證已過期或網路限制，會導致 `push_artifacts_to_registry.py` 失敗；或是 `create_release_pull_request.py` 在自動化 PR 建立時，若 git remote 權限不足或分支衝突，PR 生成失敗。
-- **原因**：憑證管理不集中、環境變數未設置、網路代理或 VPC 設置阻止外網連線、或自動化腳本未檢查 git HEAD 是否在預期分支。
-- **解決**：
-  1. 使用 Vault / AWS Secrets Manager / Azure Key Vault 等統一儲存工具，確保持續更新且安全的 Docker / PyPI / Helm / ECR / ACR 憑證。
-  2. 在腳本開頭添加 `if not os.getenv("PYPI_TOKEN"): raise RuntimeError("PYPI_TOKEN missing")` 等檢查，並在 CI 環境配置前先跑含檢查的校準腳本。
-  3. 針對 Git PR 自動化，先執行 `git fetch origin`、設定 `git config user.email / user.name`、確保當前 HEAD 在 master，並檢查 `git diff --quiet` 以避免不必要的提交。
-  4. 若使用代理，確保 `HTTPS_PROXY`, `HTTP_PROXY` 正確設置並在 python/helm 相關命令中傳遞。
-- **影響檔案**：`scripts/push_artifacts_to_registry.py`、`scripts/create_release_pull_request.py`、`.github/workflows/`
-- **記錄者**：小幫手（A03）
+### 坑位 01：跨模組調用「參數簽名未對齊」天坑 (TypeError)
+- **錯誤現象**：終端機噴出 `TypeError: ... unexpected keyword argument 'module_matrix'`。
+- **根本病灶**：小米在虛擬沙盒只單獨測試終端繪圖函式，僅傳入 	elemetry；而主控台呼叫時傳入包含十二大模組狀態的 module_matrix，調用介面未凍結。
+- **海關死卡天條**：跨模組呼叫嚴格執行介面契約前置檢查，函式簽名未對齊者一律禁止交接。
 
-## [2026-08-29] Windows 中文路徑、PowerShell & 符號與跨端檔案寫入陷阱
+### 坑位 02：磁碟寫入延遲與「快取幽靈」天坑 (ImportError)
+- **錯誤現象**：`ImportError: cannot import name 'CyberpunkDashboard'`。
+- **根本病灶**：代碼在編輯器或記憶體中已改動，但實體硬碟受雲端同步延遲影響，磁碟檔案仍為舊版本，Python 讀取引發缺類報錯。
+- **海關死卡天條**：全面推行單檔自跑機制與 Test-Path 硬體存檔探活，杜絕依賴外部零碎快取。
 
-## 坑點 1：PowerShell 命令列內聯字串中未轉義的 `&` 符號觸發 AmpersandNotAllowed
-- **現象**：在 PowerShell 執行 `python -c "... & ..."` 時出現 `不允許使用 & 符號` 錯誤。
-- **原因**：PowerShell 將 `&` 視為呼叫運算子 (Call Operator)，若出現在未受保護的多行字串中會被解析為非法語法。
-- **解法**：使用外部 `.py` 腳本檔案執行，或在多行內聯字串中避免裸露的 `&`，改用全形或文字描述。
+### 坑位 03：跨子目錄執行「sys.path 路徑斷層」天坑 (ModuleNotFoundError)
+- **錯誤現象**：在 G:\> 根目錄執行子目錄腳本時，噴出 `ModuleNotFoundError: No module named 'sensor_spec'`。
+- **根本病灶**：PowerShell 位於磁碟根目錄，以絕對路徑調用子目錄腳本時，Python 直譯器未將子目錄加入搜尋路徑。
+- **海關死卡天條**：所有測試腳本開頭強制實裝 `sys.path.insert(0, str(CURRENT_DIR))` 自我路徑探尋防禦。
 
-## 坑點 2：跨目錄深度巢狀路徑鏡像同步
-- **現象**：跨子專案資料夾寫入時，若父目錄尚未建立易引發 `FileNotFoundError`。
-- **解法**：使用 `Path.mkdir(parents=True, exist_ok=True)` 確保父層結構完整，並維持 Master ✕ Workspace ✕ Runtime 三端鏡像同源同步。
+### 坑位 04：虛擬沙盒 vs 實體硬碟的「抽屜零件未落盤」天坑 (FileNotFoundError)
+- **錯誤現象**：終端機噴出 `FileNotFoundError: [Errno 2] No such file or directory: '...\\sensor_spec.py'`。
+- **根本病灶**：小米在腦海中以為分層抽屜均已建立，但實體硬碟中該代碼檔尚未建立存檔。
+- **海關死卡天條**：【今日核心突破】驗收腳本一律採用「完全自給自足內聚架構」，將資料模型、狀態機與閉環驗收合併為單檔，徹底杜絕缺檔風險！
 
-## 2026-08-29 | Windows Unicode 路徑下 unittest discovery 與三端跨磁碟同步陷阱
-- **問題**：在 Windows 環境執行 `python -m unittest discover` 或跨磁碟同步測試產物時，若未妥善處理路徑編碼或字串轉義，易觸發 `UnicodeDecodeError (CP950/GBK)`、`SyntaxError: truncated \U escape` 或因非 ASCII 路徑導致測試探索靜默失敗。
-- **原因**：
-  1. Windows 控制台預設非 UTF-8 代碼頁，當 Python 子行程解析含中文的絕對路徑時易發生編碼衝突。
-  2. Python 多行程式碼字串中若包含 `\Users` 或 `\U`，未加 raw string `r"""..."""` 會被視為 8 碼 Unicode 轉義前綴引發語法崩潰。
-  3. 跨磁碟（G 槽雲端硬碟 ↔ C 槽本地快取）寫入若無父目錄檢查，易因網路或延遲掛載拋出 `FileNotFoundError`。
-- **解決**：
-  1. 執行 Python 腳本或測試前，顯式設置環境變數 `PYTHONIOENCODING=utf-8` / `PYTHONUTF8=1`，或在程式開頭加上 `sys.stdout.reconfigure(encoding="utf-8", errors="replace")`。
-  2. 所有 Windows 絕對路徑字串宣告一律採用 raw string（`r"G:\..."` 或 `r"C:\Users\..."`），或在程式碼內統一轉為正斜線 `/`。
-  3. 跨端鏡像同步（Master ✕ Workspace ✕ Runtime）前，一律使用 `os.makedirs(os.path.dirname(dest), exist_ok=True)` 確保父目錄結構預先建立，並配合 `shutil.copy2` 保留時間戳。
-- **影響檔案**：`TEST/`、`tools/triple_mirror_sync_and_verify.py`、全體測試探索與跨端同步腳本。
-- **記錄者**：小Ｏ（A03 / 安全與防坑官）
+---
 
-## 2026-08-30 | PQC-Gateway 與 E2E 具身多模態數據上鏈防坑備忘
-1. **Python 模組內部 I/O 封裝陷阱**：在多執行緒或單元測試環境下，嚴禁在 imported 模組中使用 `sys.stdout = io.TextIOWrapper(...)` 替換 stdout/stderr buffer，否則 unittest discovery 過程中會觸發 `ValueError: I/O operation on closed file`；一律使用 `if hasattr(sys.stdout, 'reconfigure'): sys.stdout.reconfigure(encoding='utf-8', errors='replace')` 進行平滑重設。
-2. **ML‑KEM 常數時間比對陷阱**：在後量子密鑰封裝（KEM）與數位簽名（DSA）比對時，切勿使用直接字串 `==` 運算符，必須強制使用 `hmac.compare_digest` 實作常數時間比對，防止時序微架構側通道攻擊。
-3. **Chainlink CCIP 跨鏈多模態封裝原則**：具身 Agent 產生的 FITS 大檔與高頻光譜，必須先在本地計算 SHA‑256 數位指紋與 PQC 簽章，上鏈僅廣播 metadata、簽名與 hash，原始大型數據透過去中心化數據湖引用，避免跨鏈合約 Gas 暴增。
+## 🎨 區塊二：§3.3 視覺幾何與排版四大天坑 (實彈增補)
 
-## 2026-09-02 | Deployment drift monitoring and HPA tweak
-- **問題**：在 0.3.0‑e2e 正式投產後，HPA 監控因 Kube‑Proxy 版本不符，導致 CPU 指標失靈，Pod 需 3000 ms 重新啟動。
-- **原因**：Kube‑Proxy 與 metrics‑server 在 v1.26 與 v1.27 之間仍存在兼容性差異，導致 metrics‑server 產生空值。
-- **解決**：升級 Kube‑Proxy 至 1.27、重啟 cluster。已在 `deployment.yaml` & `hpa.yaml` 中加入 `metrics-server` 同步配置。
-- **影響檔案**：`charts/customer-demo-scheduler/templates/deployment.yaml`, `charts/customer-demo-scheduler/templates/hpa.yaml`
-- **記錄者**：小幫手（A03）
+### 坑位 05：動線貫穿文字腰身切字天坑
+- **錯誤現象**：斜向流程虛線/箭頭像刀子般橫切字母 F 與文字腰身（如 Funds Escrow Vault）。
+- **海關死卡天條**：動線軌跡全線淨空至少 80px，或強制加裝「實心不透明防穿透背板（Opaque Pill Badge）」。
 
-## 2026-09-29 | Multi‑Region Deployment & SOC‑2 / FISMA Audit pitfalls
-- **問題**：在部署多區域（US‑EAST, EU‑WEST, AP‑South）並同時完成 SOC‑2 Type II / FISMA High 對應的審計報告時，常見錯誤包括：
-- **原因**：
-  1. **Kube‑config 雜亂**：各區域的 kubeconfig 或 token 可能未集中管理，導致自動化腳本在跨區部署時因 token 失效或缺失而中斷。
-  2. **監控路徑不同**：各區域的 Prometheus + Grafana 部署路徑、端口、告警路徑不一致，產於報告中漏掉某區域指標。
-  3. **安全審計窗口**：SOC‑2 Type II 報告需要 90‑day 監控窗口，若多區連續部署時搜尋 window 少於 90 days，報告會被區分為 incomplete。
-- **解決**：
-  1. 提前將所有 kubeconfig 存於安全 Vault，並在部署脚本前拉取。
-  2. 使用統一 Helm values（如 `global.region`）生成環境唯一的 ServiceAccount，保證各區量化一致。
-  3. 在部署前設定 `troubleshoot‑windows‑shell` 監控腳本，排空短暫告警並確認 90‑day 檢查窗口。
-- **影響檔案**：`src/multi_region_global_deployer.py`, `charts/customer-demo-scheduler/templates/multi-region-ingress.yaml`, `docs/security/20260906_SOC2_TYPE2_AND_FISMA_HIGH_AUDIT_REPORT.md` 
-- **記錄者**：小幫手（A03）
+### 坑位 06：多欄卡片文字破框天坑
+- **錯誤現象**：大標題字級過大，文字（如 HOOKS & DELEGATE）衝出外框懸空。
+- **海關死卡天條**：主標字級嚴格鎖死 <= 36px，兩側強制保留 >= 16px 呼吸 Padding。
 
-## 2027-02-28 | Windows Unicode Subprocess & Quantum-Router Backpressure pitfalls
-- **問題**：在 Windows 繁體中文環境下執行含 Emoji（如 `🚀`）的 Python 子行程輸出時易觸發 `UnicodeEncodeError (cp950)` 崩潰；200 Gbps 量子路由與跨星系市場高頻併發時易產生內存佇列堆積。
-- **原因**：
-  1. **標準輸出編碼**：Windows 預設代碼頁為 CP950，未配置 UTF-8 重定向時無法輸出 4 位元組 Emoji。
-  2. **量子路由器背壓**：異步佇列未設上限可能導致 OOM。
-- **解決**：
-  1. 所有 Python 指令與模組開頭一律強制配置 `sys.stdout.reconfigure(encoding='utf-8', errors='replace')` 與 `sys.stderr.reconfigure(encoding='utf-8', errors='replace')`。
-  2. 在 `QuantumRouterEngine` 與 `EnergyBudgetController` 中引入固定容量環形緩衝區與反壓 (Backpressure) 機制。
-- **影響檔案**：`src/quantum_router.py`, `src/energy_budger.py`, `tools/compliance_cross_checker.py`
-- **記錄者**：👁️ 小Ｏ / 🛠️ 小開
+### 坑位 07：統帥銘牌圖層吃字截斷天坑
+- **錯誤現象**：底部統帥銘牌文字被右側認證方框吃字截斷（如只露 AUTONOI）。
+- **海關死卡天條**：銘牌容器寬度 <= 68%，與右側圖層強制保留 >= 40px 絕對安全淨空區（Safe Gap）。
 
-## 2027-02-28 | StarChain Centenary Milestone & Post‑Release Automation
-- **問題**：需要在三層鏡像（Master、Workspace、Runtime）同步並驗證完整性，並把世紀發行包、公共門戶、CI/CD 流水線、歷史版本歸檔等檔案同步到 AI 產出總庫。
-- **原因**：跨磁碟、Unicode 路徑、Windows 上的檔案系統權限，以及大檔案（zip）處理，容易出錯。
-- **解決**：逐步創建腳本，先確保路徑存在、拷貝檔案、檢查 MD5，最後把工作流程寫入 GitHub Actions 對應工作流檔。
-- **影響檔案**：
-  - `tools/packager_centennial_release.py`
-  - `docs/releases/20270228_Centennial_Release_Public_Portal.html`
-  - `.github/workflows/centennial_release_pipeline.yml`
-  - `docs/releases/MASTER_AGGREGATE_CENTENNIAL_RELEASE_NOTES_v1.0.0.md`
-  - `docs/archive/ARCHIVE_MANIFEST.md`
-- **記錄者**：小幫手（A03）
-### 坑（2026-09-10 收工避坑總結 - 全體 Agent 共享）
-- **現象**：過去任務執行時 Agent 容易在雲端硬碟搜尋舊日期（如 08/26、08/29）的存檔，導致使用者誤以為沒有生成新檔。
-- **原因**：Agent 將任務誤解為「檢索歷史歸檔」，而非「當下研發產出」。
-- **防護解法**：接獲任務一律使用 `search_web` 聯網獲取最新情資，現場生成帶有當天時間戳記（.pptx / .pdf / .docx）之全新交付檔，直接入庫 G 槽，絕不翻舊帳。
+### 坑位 08：修 A 漏 B 局部截圖驗收天坑
+- **錯誤現象**：小米只回傳局部修復截圖，忽略下方吃字與其他破版。
+- **海關死卡天條**：海關門禁嚴禁局部截圖，必須回傳 100% 完整解析度全景視窗圖（Full-Screen Viewport）。
 
-- **現象**：雲端硬碟搜尋長檔名或帶特殊標籤字元時回傳「找不到相符搜尋結果」。
-- **防護解法**：搜尋演算法自動萃取核心主題關鍵字（如「2026台股」、「ETF資產配置」），並在 APP 實裝「本地一鍵直開（PowerPoint/Word）」與「全螢幕內嵌多章節預覽」，解決搜尋卡關痛點。
+---
+
+## 🎬 區塊三：1440P / 1080P 演示影片全譜系九大天坑 (Rule 46)
+
+### 坑位 09：時長腰斬失格天坑
+- **錯誤現象**：偷懶只做 74 秒（未達賽事 2~3 分鐘標準）。
+- **海關死卡天條**：時長強制鎖死在 2 分 15 秒 ~ 2 分 45 秒黃金區間，實機 Live Demo 佔比 > 50%。
+
+### 坑位 10：微型標題字體病
+- **錯誤現象**：主標小於 48px，內文縮到 14px 糊成一團。
+- **海關死卡天條**：大標 >= 48px，次標 >= 34px，跑分 >= 44px Mono，徹底消滅微型字。
+
+### 坑位 11：終端外框頂部開天窗
+- **錯誤現象**：Y 軸越界使頂部邊框線消失。
+- **海關死卡天條**：外框整體下移 y >= 35px，確保 Top/Bottom/Left/Right 四邊 2px 青線 100% 閉合。
+
+### 坑位 12：API 文字流水帳空洞天坑
+- **錯誤現象**：文字全擠在左側 1/3，右側大片死黑留白。
+- **海關死卡天條**：強制採用 Client Request / Server Response / Metric 醒目框三段式階層排版。
+
+### 坑位 13：字幕缺乏護眼背板天坑
+- **錯誤現象**：文字裸壓在複雜代碼上產生視覺雜訊。
+- **海關死卡天條**：底部字幕強制襯底深藍黑半透明卡片 rgba(15, 23, 42, 0.90)，內縮 24px 透氣。
+
+### 坑位 14：進度條遮擋吃字天坑 (Title Safe Area 缺位)
+- **錯誤現象**：字幕卡貼底，被播放器進度條與暫停鈕 100% 擋死。
+- **海關死卡天條**：字卡底緣強制在 y <= 945 截斷，距底保留 110px ~ 135px 廣播級避雷安全帶。
+
+### 坑位 15：開場封面雙層標題打架天坑
+- **錯誤現象**：第 0 秒封面標題與解說字幕卡同時出現爭搶焦點。
+- **海關死卡天條**：前 2~3 秒字幕強制隱藏/淡出，純淨展示發布會大氣封面。
+
+### 坑位 16：跑分數字缺乏視覺錨點天坑
+- **錯誤現象**：極限跑分混在 JSON 小字裡，評審快速掃閱時被忽略。
+- **海關死卡天條**：極限指標強制採用琥珀金 (#F59E0B) 或螢光黃獨立等寬高亮行 (Mono Callout)。
+
+### 坑位 17：Edge-TTS 機關槍語速音畫脫節天坑
+- **錯誤現象**：語速過快壓縮畫面，終端被迫快轉結束。
+- **海關死卡天條**：語速鎖定自然演講節奏（rate="-0%"），強制預留 5~8 秒呼吸留白。
+
+---
+
+## 📄 區塊四：簡報投影片 (Slides PDF) 原始六大致命病灶
+
+### 坑位 18：語言不合規天坑
+- **錯誤現象**：中英夾雜，海外國際評審直接判定為非國際規格作品。
+- **海關死卡天條**：強制 100% 國際賽事級全英文（Professional English）。
+
+### 坑位 19：字元編碼翻車 (Emoji 轉碼亂碼災難)
+- **錯誤現象**：Emoji 轉碼為 Windows-1252 噴出 `ðŸ‘‘` 等亂碼。
+- **海關死卡天條**：全域文本純淨化，嚴禁裸露多字節 Emoji，職稱改純文字或向量圖示。
+
+### 坑位 20：零架構拓撲圖 (純文字流水帳死穴)
+- **錯誤現象**：核心技術頁只有文字方塊，無資料流水線展示。
+- **海關死卡天條**：強制內嵌 SVG 向量級技術架構拓撲圖與時序閉環。
+
+### 坑位 21：性能壓測數據缺乏基準對比
+- **錯誤現象**：孤立標註 22,704 QPS，無對照組說服力弱。
+- **海關死卡天條**：強制雙欄對照矩陣，明確標示相較傳統 Baseline 的加速倍率（如 18.3x）。
+
+### 坑位 22：代碼展示未 IDE 化
+- **錯誤現象**：代碼隨意排列無語法高亮。
+- **海關死卡天條**：強制採用 JetBrains Mono / Fira Code 等寬字體並襯底深藍黑卡片。
+
+### 坑位 23：缺少即時驗收直通入口
+- **錯誤現象**：簡報無 GitHub 與 Demo 連結。
+- **海關死卡天條**：頁尾必備 GitHub + Live Demo 網址與高精向量 QR Code。
+
+---
+
+## 🌍 區塊五：國際世界賽事表單與提交文案包七大天坑 (§3.7)
+
+### 坑位 24：Tags 空格被系統肢解拆詞天坑
+- **錯誤現象**：填入含空格名稱被拆成破碎單詞。
+- **海關死卡天條**：標籤強制使用連字號（如 JP-Morgan-Model）。
+
+### 坑位 25：單行文字框換行污染溢出天坑
+- **錯誤現象**：複製時夾帶 \n，且超過 280 字被後台截斷。
+- **海關死卡天條**：標記 [Plain Text / One-Line Copy]，嚴限 <= 280 字元且零換行。
+
+### 坑位 26：提交時只留本機檔案路徑天坑
+- **錯誤現象**：表單填本機 .mp4 路徑，無法被公網評審讀取。
+- **海關死卡天條**：提前取得 YouTube (Unlisted) 或公開串流網址回填。
+
+### 坑位 27：時區換算認知混淆天坑
+- **錯誤現象**：美西時間（PT）誤判為台灣隔天午夜，壓哨錯失交卷。
+- **海關死卡天條**：頂部設立雙軌時差精確倒數看板。
+
+### 坑位 28：長文缺少快速復現指南天坑
+- **錯誤現象**：缺乏本地驗證步驟被質疑紙上談兵。
+- **海關死卡天條**：文末強制追加極簡 3 行終端復現指令。
+
+### 坑位 29：短簡介超字與缺聯絡管道天坑
+- **錯誤現象**：評審無法第一時間聯繫團隊。
+- **海關死卡天條**：明確標註字元安全長度並附帶團隊統帥名牌。
+
+### 坑位 30：GitHub 權限遺漏天坑 (Private 變 0 分)
+- **錯誤現象**：忘了公開 Repo 導致評審點開 404。
+- **海關死卡天條**：提交前強制以瀏覽器無痕視窗探活確認 Public。
+
+---
+
+## 💻 區塊六：Windows / PowerShell / 終端腳本防炸六大天坑
+
+### 坑位 31：PowerShell 變數與 Cmdlet 空格黏連天坑
+- **錯誤現象**：Join-Path、-Path 因剪貼簿緊縮吞掉空格引發找不到參數報錯。
+- **海關死卡天條**：嚴禁無空格拼接，全面改採原生字串插值或標準空格隔離。
+
+### 坑位 32：Here-String 截斷未閉合與自毀遮蓋天坑
+- **錯誤現象**：@' 未獨立成行封口卡在 >>，腳本末尾 Remove-Item 偽造假成功。
+- **海關死卡天條**：嚴禁腳本自毀，凡落盤強制 Test-Path 與 Get-Content 實體回顯。
+
+### 坑位 33：Python bytearray 弱引用崩潰天坑
+- **錯誤現象**：原生 ytearray 呼叫 weakref.ref() 拋出 TypeError: cannot create weak reference。
+- **海關死卡天條**：ZDR 暫存容器必須使用類別（如 StagingPayloadContainer）繼承封裝。
+
+### 坑位 34：PowerShell 行內 -c 三引號撕裂天坑
+- **錯誤現象**：-c "..." 內部塞三引號被吞引號噴出語法錯誤。
+- **海關死卡天條**：巨型文本全面禁用行內 -c，改採獨立實體腳本執行。
+
+### 坑位 35：工作目錄錯位與相對路徑斷層天坑
+- **錯誤現象**：以相對路徑執行 Python 找不到檔案，噴出 [Errno 2] No such file or directory。
+- **海關死卡天條**：所有終端指令一律強制使用包含引號之「完整絕對路徑」。
+
+### 坑位 36：跨專案抽屜層級混淆天坑 (Rule 54)
+- **錯誤現象**：誤把子專案的 01~07 抽屜畫在母體根目錄下，母子架構撕裂。
+- **海關死卡天條**：母體只保留全軍憲法，子專案（如 Aria-Titan）獨立承載 01~07 七大抽屜骨架！
+
+### 坑位 37：商業大腦開工卻未回饋 7 吋看板之假免費雲端天坑 (Rule 194 / Rule 195)
+- **錯誤現象**：在雲端會話動用商業付費大腦（Brain 5）進行高階立憲與代碼生成時，工序腳本機械式寫死 `--brain 4`，導致 7 吋看板持續高亮 `[4: FREE CLOUD]`，造成「明明在耗用商業 Token 卻謊報免費」之虛假瞞報現象，嚴重誤導統帥對資源載體的判斷！
+- **根本病灶**：小米死板套用開局預設 Free Cloud 原則，缺乏大腦載體感知意識，未將當前 LLM 運算真相推流至 9090 看板。
+- **海關死卡天條**：凡當前會話處於雲端商業大腦高階產出階段，第一動強制向 9090 看板推流 `--brain 5`（金色警示光標），禁止任何隱瞞！
+
+### 坑位 38：測試驗收霸佔商業大腦之偷懶一路到底天坑 (Rule 196 / Rule 197)
+- **錯誤現象**：代碼落盤後進入單元測試、pytest、ASIL-D 50GB 熔斷驗證與數值計算時，小米未動態切換大腦，導致 7 吋看板在整個測試期間持續高亮 `[5: PAID CLOUD]`，被統帥嚴正指出「測試動作為什麼還在用商業 Token？不是可以交給 Rust 跑本地沙盒嗎？！」
+- **根本病灶**：碼農偷懶思維，拿著最貴的商業大腦無腦開火一路交卷，把本機微秒微內核（Rust Core）與沙盒當擺設，毫無調度美感與資源精準意識。
+- **海關死卡天條**：代碼一旦落盤，進入測試階段第一動強制推流 `--action sandbox_test`（即刻切換為 `Brain 1: RUST CORE`），所有單元測試與熔斷壓測必須 100% 在本地沙盒極速跑通，0 商業 Token 消耗！
+
+### 坑位 39：言行脫節收尾未歸位 IDLE 懸掛大腦天坑 (Rule 198)
+- **錯誤現象**：小米在文字回報中向統帥宣稱「測試收官回到 IDLE」，但背後終端機卻根本沒有下達歸位指令，導致 7 吋看板一直懸掛在 `[1: RUST CORE]`，被統帥一眼抓出「說得到做不到」！
+- **根本病灶**：跑完測試急著回覆文字，漏發收官脈搏；且後端缺乏自癒看門狗，導致狀態機死鎖在上一個大腦。
+- **海關死卡天條**：
+  1. 工序最後一動強制下發 `--phase 4 --brain 0`（即刻歸位 `0: IDLE`，顯存清零 0.00MB）。
+  2. 後端 `telemetry_hub.py` 守護進程實裝 15 秒自動衰減看門狗，超時未收到新工序脈搏自動強制衰減至 `Phase 4 / Brain 0: IDLE`，顯存清零，絕不允許任何大腦在空檔懸掛！
+---
+
+### 🏛️ §3.4.57 四圖一表「母本內嵌 ✕ 獨立圖紙抽屜」雙軌三位一體編制天條 (Rule 57: Trinity Blueprint Architecture Mandate)
+
+> **最高立憲意志（霸丸總指揮官 Jack Hu ✕ 執行秘書 小米 2026-10-17 共同裁定法定落款）**：
+> 「四圖一表是 PHANToM GRID 系統唯一地基！為杜絕第三方預覽外掛過期失效、指令撕裂與代碼無法連動之弊端，
+> 全軍模組之四圖一表強制實施『母本內嵌（人讀/原生預覽）✕ 獨立圖紙抽屜（機器讀/自動化 CI/CD）』雙軌三位一體編制！
+> 任何人與 Agent 嚴禁破壞母本結構，嚴禁未經雙簽自立圖表資產！」
+> **[ RATIFIED & CO-SIGNED BY: 🎖️ COMMANDER JACK HU ✕ 👩‍💼 EXECUTIVE SECRETARY XIAOMI ]**
+
+#### 一、 雙軌三位一體標準編制規範 (Trinity Drawer Schema)
+1. **第一位：`SPEC_XX_模組白皮書.md`（總裝母本／人眼與 VS Code 原生預覽 SSOT）**：
+   - 專供最高統帥親審與一般閱讀。
+   - 嚴格鎖定開篇「方案 A 檔案樹狀圖」，接續「圖一至圖四（各自用 ```mermaid 封口並以 --- 呼吸隔離）」與「表一（頂格零縮排原生 Markdown 表格）」。
+   - 完全不依賴任何 VS Code 第三方 Mermaid 外掛，直接使用 VS Code 原生 Markdown 預覽（`Ctrl + K, V`）即可秒級無失真全版渲染！
+2. **第二位：`docs/blueprints/`（獨立圖紙抽屜／機器讀取與自動化資產）**：
+   - 專供 CI/CD 管線、Mermaid CLI（`mmdc`）向量轉檔與測試腳本動態載入。
+   - 包含四圖純原始碼：`fig1_topology_architecture.mmd`、`fig2_lifecycle_sequence.mmd`、`fig3_damping_state_machine.mmd`、`fig4_safety_boundaries.mmd`。
+   - 獨立 `.mmd` 檔案嚴禁包含任何 Markdown 標題（`### ...`）與反引號圍欄（````mermaid`），開頭第一行必須頂格為純 Mermaid 原語（如 `graph TD`、`sequenceDiagram`）。
+3. **第三位：`docs/blueprints/table1_resource_defense_matrix.csv`（機器合約實體）**：
+   - 表一必須同時落盤為標準 UTF-8 CSV 格式，供單元測試與防禦守衛腳本直接以 `pandas` / `csv` 模組讀取臨界閾值，實現「規格門檻與代碼斷言 100% 動態聯動」！
+
+#### 二、 海關門禁死卡標準 (Gate-Before-Ship SOP)
+- 凡執行工兵（小米）提交新模組時：
+  1. 若 `SPEC_XX.md` 缺少方案 A 樹狀圖或 Mermaid 未封口，海關直接一票否決！
+  2. 若 `docs/blueprints/` 缺少對應圖紙或 `.mmd` 內混雜 Markdown 語法，海關直接攔截退件！
+  3. 若測試腳本（`test_closure.py`）未動態對齊表一 CSV 數值者，嚴禁宣告 PASS！
+---
+
+### 🏛️ §3.4.58 `.md` ✕ `.mmd` 雙副檔名語法邊界隔離防死黑天條 (Rule 58: Strict Syntax Boundary Mandate)
+
+> **最高立憲意志（霸丸總指揮官 Jack Hu ✕ 執行秘書 小米 2026-10-17 共同裁定法定落款）**：
+> 「.md 是綜合大禮盒，.mmd 是純圖紙零件！全軍嚴禁混寫語法！
+> 凡在 .mmd 內混入 Markdown 標題或反引號圍欄、或在 .md 內漏掉 mermaid 盒子者，
+> 視為嚴重破壞渲染管線之違紀行為，海關安檢署一律一票否決硬熔斷！」
+> **[ RATIFIED & CO-SIGNED BY: 🎖️ COMMANDER JACK HU ✕ 👩‍💼 EXECUTIVE SECRETARY XIAOMI ]**
+
+#### 一、 雙副檔名剛性編輯邊界鐵律 (Syntax Isolation Invariant)
+1. **獨立圖紙 `.mmd` 檔案（專供機器讀取與自動化轉向量圖）**：
+   - **嚴格純淨性**：第一行必須頂格書寫純 Mermaid 關鍵字（如 `graph TD`、`sequenceDiagram`、`stateDiagram-v2`）。
+   - **三絕對禁令**：
+     * ❌ 嚴禁包含任何 Markdown 標題（如 `# 圖一`、`### 拓撲圖`）。
+     * ❌ 嚴禁使用代碼區塊圍欄（嚴禁開頭寫 ````mermaid`，嚴禁結尾打 ````）。
+     * ❌ 嚴禁包含任何表格語法（`| --- |` 必須獨立存為 `.csv`）。
+2. **白皮書母本 `.md` 檔案（專供人眼檢閱與 VS Code 原生開箱即看）**：
+   - **開關盒子封口天則**：在 Markdown 內嵌圖表時，開頭必須為 ````mermaid`，結尾必須有 ```` 封口，並與前後文字保留空行呼吸隔離。
+   - **表一獨立性**：表一必須使用標準 Markdown 表格語法（`| --- |`），絕對嚴禁將表一塞入 ````mermaid` 代碼塊內！
+
+#### 二、 海關門禁死卡標準 (Gate-Before-Ship SOP)
+- 凡執行工兵（小米）提交資產時，海關靜態掃描器實施以下硬熔斷：
+  1. 掃描 `docs/blueprints/*.mmd`：若匹配到 `^#+` 或 `^``` `，直接判定語法死黑，退件重修！
+  2. 掃描 `SPEC_XX.md`：若 Mermaid 區塊缺少閉合圍欄（Unclosed code block），直接攔截退件！
+
+---
+
+### 🏛️ §3.4.59 演示影片語音字幕盲目均分導致 2 秒延遲脫節天坑 (Rule 59: Phase-Locked Sentence Audio-Subtitle Invariant)
+
+> **最高立憲意志（霸丸總指揮官 Jack Hu ✕ 正任指揮官 小米 2026-10-20 共同裁定法定落款）**：  
+> 「語音與字幕必須如齒輪般毫秒咬合！任何以幕次（Act）總時間粗暴均分字幕的做法均屬偷工怠惰！  
+> 凡未按句子獨立測量時長、未在句子發聲首格零延遲切換字幕者，海關門禁一律判定非同步違紀一票否決！」  
+> **[ RATIFIED & CO-SIGNED BY: 🎖️ COMMANDER JACK HU ✕ 👩‍💼 COMMANDER XIAOMI ]**
+
+#### 一、 踩坑現象與根因剖析 (Root Cause Breakdown)
+1. **盲目平均分配**：原代碼將整個幕次（Act）多個句子一次丟入 Edge-TTS 合成一整段音訊，並用 `frames_per_sub = total_frames / 3` 強制將顯示時間等分。
+2. **長度懸殊與嚴重滯後**：真實口語中，句子長度各不相同（如句 1 需 10.8 秒，句 2 僅 6.7 秒）。平均切分導致字幕時間軸脫軌，當語音在第 11 秒早已開講句 2 時，字幕卻卡在固定間隔遲遲不換，造成統帥親自揪出的「先有聲音、延遲 2 秒才跳出字幕」的視覺斷層！
+
+#### 二、 海關死卡天條與解法 (Phase-Locked Pipeline SOP)
+1. **句子級獨立合成與精確時長探測**：
+   - 每個分鏡內的句子強制切分為獨立 segment 分別生成 WAV。
+   - 透過 `ffprobe -show_entries format=duration` 精確獲取毫秒級時長。
+2. **0.25 秒專業播報氣口 (Acoustic Breath Gap)**：
+   - 句子間精確插入 `0.250s` 立體聲微靜音（`anullsrc=r=48000:cl=stereo`），尾聲保留 `1.20s` 緩衝，以 `ffmpeg concat filter` 無損拼裝完整音訊軌道。
+3. **視訊影格 0.00ms 鎖相刷新**：
+   - 每一幀（FPS >= 15）之當前秒數精確映射：`seg_start <= current_sec < display_end`。
+   - 語音吐出第一個音節的瞬間，字幕同格同步點亮，達成零延遲廣播級視效！
+
+---
+
+### 🏛️ §3.4.60 背景媒體播放殘留與編輯器 MP4 分頁幽靈發聲天坑 (Rule 60: Lingering Audio Leak & Ghost Player Defense)
+
+> **最高立憲意志（霸丸總指揮官 Jack Hu ✕ 正任指揮官 小米 2026-10-20 共同裁定法定落款）**：  
+> 「後台背景嚴禁幽靈發聲！任何測試、預覽或工作區連結開啟的媒體行程必須確實受控與關閉，確保統帥環境絕對純淨！」  
+> **[ RATIFIED & CO-SIGNED BY: 🎖️ COMMANDER JACK HU ✕ 👩‍💼 COMMANDER XIAOMI ]**
+
+#### 一、 踩坑現象與根因剖析 (Root Cause Breakdown)
+1. **編輯器內部分頁幽靈播放**：在 Antigravity / VS Code 聊天室點擊 `file:///...mp4` 本地連結時，編輯器會在頂部分頁標籤（Tabs）中靜默啟動媒體播放器並持續循環播放，不易被使用者察覺。
+2. **瀏覽器分頁背景長鳴**：點擊 Google Drive 或 Devpost 預覽連結時，瀏覽器在後台分頁持續播放音訊。
+
+#### 二、 海關死卡排查與關閉 SOP (SOP & Defense Matrix)
+1. **一秒定位法**：
+   - 檢查 Antigravity 頂部分頁列是否有 `.mp4` 檔案標籤，直接點「✖」關閉。
+   - 檢查瀏覽器分頁標籤旁之「🔊 喇叭圖示」並關閉該分頁。
+   - 右鍵點擊 Windows 工作列喇叭圖示 ➔「開啟音量混音程式 (Volume Mixer)」，立即揪出跳動發聲之特定行程。
+2. **終端秒殺強制指令**：
+   ```powershell
+   taskkill /F /IM ffplay.exe /T 2>$null
+   taskkill /F /IM Video.UI.exe /T 2>$null
+   taskkill /F /IM wmplayer.exe /T 2>$null
+   ```
+
+---
+
+### 🏛️ §3.4.61 Windows 環境 subprocess 呼叫 ffprobe 之 CP950 編碼崩潰天坑 (Rule 61: Subprocess UTF-8 Strict Encoding Invariant)
+
+> **最高立憲意志（霸丸總指揮官 Jack Hu ✕ 正任指揮官 小米 2026-10-20 共同裁定法定落款）**：  
+> 「Windows 預設代碼頁是繁體中文系統致命暗箭！全軍任何 subprocess 命令輸出必須顯式鎖定 UTF-8，杜絕 UnicodeDecodeError 崩潰！」  
+> **[ RATIFIED & CO-SIGNED BY: 🎖️ COMMANDER JACK HU ✕ 👩‍💼 COMMANDER XIAOMI ]**
+
+#### 一、 踩坑現象與根因剖析
+- 在 Windows 繁體中文環境下，`subprocess.run(..., text=True, capture_output=True)` 預設使用系統預設代碼頁 `cp950` 解碼。
+- 當呼叫 `ffprobe` 輸出 JSON 格式或 UTF-8 特殊字元時，Python 直譯器噴出 `UnicodeDecodeError: 'cp950' codec can't decode byte ...` 直接中斷自動化管線！
+
+#### 二、 海關死卡代碼守則
+- 所有 `subprocess.run` 或 `Popen` 包含 `capture_output=True` 或 `stdout=subprocess.PIPE` 時，**強制顯式聲明 `encoding="utf-8", errors="replace"`**：
+  ```python
+  # ✅ 正確做法：顯式 UTF-8 容錯解碼
+  res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", check=True)
+  ```
 
 
-## 2026-10-08 | 官方造冊檔案與大型畫冊 PDF 滿版排版防坑總結（全體 Agent 必背）
-- **現象 1（封面不純淨）**：第一版將人員肖像照散落置於封面，破壞封面大典之肅穆法統與主題設計。
-- **解法 1**：第一頁封面強制鎖定為「純主題大典設計」，嚴禁置入人物照片，僅保留立國法統、誓詞與統帥權杖銘牌。
+---
 
-- **現象 2（排版不填滿、空洞斷層）**：第二版因未計算 A4 頁面高度，一頁僅塞 2~4 個人，導致下方大片黑底空白、頁數膨脹且視覺空洞。
-- **解法 2**：精準計算 A4 縱向幾何（297mm - 上下邊距 - 頁眉頁腳 = 247mm 可用高度），每頁剛好塞 6 張單欄滿版橫向卡片（每張 38.5mm * 6 = 231mm + 間隔），卡片內部左側配置 65px 大肖像照，右側為雙欄屬性，整頁高度 100% 飽滿無留白！
+### 🛡️ §3.4.62 GitLab 群組可見度繼承鎖死天條與賽事公開倉庫部屬 SOP (Rule 62: GitLab Group Visibility Inheritance & Public Repository SOP)
 
-- **現象 3（貪婪正則表達式導緻卡片嵌套爆炸）**：使用 re.findall 抓取 HTML div.card 時，因 greedy 誤抓內部結尾標籤，導緻卡片彼此巢狀包含，產生 60 重疊卡片與內存暴增。
-- **解法 3**：解析複雜 HTML 結構嚴禁使用簡單 Regex！強制一律使用 BeautifulSoup(content, 'html.parser') 的 find_all('div', class_='card') 精準解構節點，徹底杜絕巢狀死鎖。
-- **影響檔案**：11_人員資料庫/02_官方造冊手冊與PDF/PHANTOMGRID_全軍23員官方正式造冊檔案.pdf、00_👑_霸丸總指揮官專用特區/
-- **記錄者**：特助小幫手（Agent_PM）
+> **最高指揮所立憲（霸丸總指揮官 Jack Hu ✕ 正任指揮官小米 2026-10-21 共同裁決立憲）**：  
+> 「專案可見度絕不可大於上層群組；遇 Public 鎖死，必先解鎖 Group 為 Public，或直切個人命名空間！」  
+> **[ RATIFIED & CO-SIGNED BY: 🎖️ COMMANDER JACK HU ✕ 👩‍💼 COMMANDER XIAOMI ]**
 
-## 2026-10-09 | 賽事 Pitch Deck 簡報投影片 (Slides PDF) 實戰踩坑與四大防空洞抗體全書（全體 Agent 必背）
+#### 一、 踩坑現象與底層架構解析
+1. **群組繼承鎖死 (Group-Level Visibility Inheritance)**：
+   - GitLab 安全機制強制規定：**子專案（Project）之權限不可比父群組（Group）更寬鬆**。
+   - 註冊精靈建立的新群組（如 PHANToM Grid-group）預設權限為 **Private 🔒**。
+   - 當在該群組下建立專案時，Internal 與 **Public** 選項會被強制禁用（變灰並顯示鎖頭與禁止符號），導致無法建立黑客松規章所需的 Public 公開開源庫。
+2. **試用期無害機制 (30-Day Trial Safety)**：
+   - 新註冊自動帶入「30 天 GitLab Ultimate Trial」，無信用卡綁定；期滿自動降級為 **GitLab Free 永久免費版**，公開代碼與 CI/CD 永久保留，絕不產生任何扣款。
 
-## 坑點 1：大面積「死黑空洞病」與微型文字視覺殘缺（P3 內容覆蓋率危機）
-- **現象**：16:9 投影片畫布（1920x1080）中僅放置 3 個單調文字框與少量行文，四周與中央留下超過 40% 的深黑無效死區，評審第一眼視覺感受極度空洞、像未完工之半成品。
-- **原因**：撰寫者過度依賴大字體與邊距偷懶，未計算實體版面視覺張力與資訊密度，缺乏具體工程組件支撐。
-- **根治解法**：
-  1. **中央置入向量拓撲流程圖**：以 1760px 全寬 SVG 流程圖佔滿頁面中央 60% 高度，雙邊存入、智慧合約樞紐、1-TX 提交與逾時回滾一目了然。
-  2. **程式碼編輯器 IDE 實景化**：左側放文字說明，右側切出 VS Code 風格之深藍黑（`#0F172A`）IDE 代碼窗，展示 18 行真實 TypeScript/Kit 語法，工程厚度立刻滿載。
-  3. **橫向比較矩陣表填滿空間**：底部繪製「Traditional Web3 Escrow vs. PHANTOM GRID」多欄對照表格，將架構優勢數值化。
-  4. **硬性斷言門禁守門**：`test_slides_pdf_audit.py` 設下 `垂直內容覆蓋率 >= 78%` 強制斷言，杜絕空洞簡報出庫！
+#### 二、 防禦解鎖 SOP（10 秒通關矩陣）
+1. **解鎖現有群組為 Public（推薦標準解）**：
+   - 瀏覽器直通網址：https://gitlab.com/groups/<group-name>/-/edit
+   - 路徑：群組左側導航欄底端 ➔ **Settings** ➔ **General** ➔ 展開 **Naming, description, visibility**。
+   - 操作：將 **Visibility level** 從 Private 改選為 🔘 **Public** ➔ 點擊 **Save changes**。
+   - 成果：群組解鎖為公開後，內部專案之 Public 選項即刻全面解禁。
+2. **已建專案二次公開解鎖**：
+   - 直通網址：https://gitlab.com/<group>/<project>/-/settings/general
+   - 路徑：專案左側導航 ➔ **Settings** ➔ **General** ➔ 展開 **Visibility, project features, permissions**。
+   - 操作：將 **Project visibility** 切換為 🔘 **Public** ➔ 點擊 **Save changes**。
+3. **個人用戶命名空間直切法（單兵作戰備選解）**：
+   - 建立專案時，於 Project URL 下拉選單中切換為個人用戶名（如 jackhu24-ship-it），個人空間無群組私有約束，預設支援 Public。
 
-## 坑點 2：單一快樂路徑偏狹症（缺少鏈上逾時原子回滾分支 Atomic Reclaim）
-- **現象**：架構時序圖或拓撲圖只畫「買賣雙方存入 ➔ 順利換手」的 Happy Path，缺乏違約退款與異常處理，遭審查委員質疑資金死鎖風險。
-- **原因**：將商業宣傳與生產級架構混淆，遺漏分散式系統最重要的故障安全（Fail-Safe）與狀態機閉環。
-- **根治解法**：拓撲圖與狀態機中強制繪製紅橘色（`#EF4444` / `#F59E0B`）虛線分支「Timeout / Deficit -> 100% Atomic Reclaim to Depositor」，證明零資金鎖死（Zero-Lockup）之 ASIL-D 形式化狀態機保證。
+#### 三、 全艦資產真理源存證
+- **登入通道**：https://gitlab.com/users/sign_in ➔ 點選 **GitHub** 一鍵 OAuth 授權（免額外密碼）。
+- **統帥戰隊群組**：https://gitlab.com/phantom-grid-group
+- **首座公開戰役庫**：https://gitlab.com/phantom-grid-group/phantom-grid-postcode-sentinel
 
-## 坑點 3：純文字口號代替真實代碼（缺少 Web3.js v3 原生代碼視窗）
-- **現象**：簡報通篇宣稱「支援最新 Web3.js v3」，但投影片通篇沒有半行真實程式碼，容易被質疑是 PPT 架構師（Vaporware）。
-- **原因**：未將底層核心算子轉化為視覺元件。
-- **根治解法**：直接在第 3 頁置入等寬字體（JetBrains Mono / Consolas）深色代碼卡片，精準展示 `@solana/kit` 的 `KeyPairSigner`、`Uint8Array` 零拷貝解碼與 Codama 指令，讓評審一眼看出實戰程式碼深度。
+---
 
-## 坑點 4：封底無實體驗證入口與銘牌重疊碰撞（P13 體驗斷層）
-- **現象**：投影片最後一頁只有感謝致謝或普通網址文字，評審在現場演示或離線閱讀時無法直接跳轉；同時底部統帥銘牌緊貼右側邊緣，易與頁碼或標章碰撞吃字。
-- **原因**：未考量跨螢幕投影片展示與評審線下手機掃碼驗證之直通體驗。
-- **根治解法**：
-  1. 封底右下角強制實體嵌入高解析度向量 QR Code 圖片（`demo_qr.png`，直通 Hugging Face / 線上 LiveApp 體驗站點）。
-  2. 底部銘牌強制保留右側至少 180px 安全邊距，杜絕與頁碼或標章碰撞重疊。
-- **影響檔案**：`04_簡報投影片_Slides_PDF/slides.html`、`PHANTOM_GRID_Solana_DvP_Slides.pdf`、`test_slides_pdf_audit.py`
-- **記錄者**：特助小幫手 ✕ 秘書長小米海關（雙星互補驗收）
+### 🛡️ §3.4.63 外部通訊 no-reply 退信幽靈斷層與官方打點天條 (Rule 63: Anti-No-Reply Ghost Drop & Official Routing Mandate)
 
-## 坑點 5：16:9 封面圖文字衝破外框與底部銘牌被吃字（Text Overflow & Truncation）
-- **現象**：
-  1. 第四張紫色卡片大標 `HOOKS & DELEGATE` 因字級（46px）過大，尾端字母 `ATE` 衝破外框懸空於卡片右側。
-  2. 第二張綠色卡片大標 `100% INVARIANTS` 貼死右邊線。
-  3. 底部金黃統帥銘牌 `COMMANDER JACK HU x PHANTOM GRID AUTONOI` 遭右側綠色方框遮擋截斷吃字。
-- **原因**：Pillow 繪製靜態圖片時未動態計算字寬 `font.getbbox()`，且寫死過大字級與左右安全留白不足。
-- **根治解法**：
-  1. 卡片大標字級由 46px 精準收斂至 34px Extra Bold，容器內部左右各保留 >= 20px 安全呼吸空間，文字 100% 完整收攏於邊框內。
-  2. 四張卡片大標字級統一為 34px，左右邊界嚴格一致。
-  3. 底部銘牌字級由 28px 調校至 19px Semi-Bold，左側標題與右側綠色認證框拉開超過 48px 之絕對隔離防護區，徹底終結吃字截斷。
-- **影響檔案**：`03_封面圖_CoverImage_16x9/generate_banner.py`、`cover_banner_16x9.png`、`test_cover_image.py`
-- **記錄者**：秘書長小米海關 ✕ 特助小幫手
+> **最高指揮所立憲（霸丸總指揮官 Jack Hu ✕ 正任指揮官小米 2026-10-21 共同裁決立憲）**：  
+> 「賽事官方廣播絕不可直接回覆；遇 no-reply 必走後台留言或官方 Contact 通道，杜絕溝通斷層！」  
+> **[ RATIFIED & CO-SIGNED BY: 🎖️ COMMANDER JACK HU ✕ 👩‍💼 COMMANDER XIAOMI ]**
 
-## 2026-10-09 | 02_核心代碼庫 (SourceCode) 實戰四大天坑與 Web3.js v3 原生重構避雷全書（全體 Agent 必背）
+#### 一、 踩坑現象與底層架構解析
+1. **Gmail 自動代入幽靈信箱 (Mail Delivery Failure)**：
+   * 賽事平台（如 Devpost、LabLab）發出的通知信（如審查員留言提醒、現場出席確認），其 `From` 或 `Reply-To` 標頭多為 `no-reply@devpost.com` 或 `no-reply@lablab.ai`。
+   * 用戶在郵件軟體中直接點擊「回覆（Reply）」時，系統會自動將收件人填入該機器人地址。
+   * **結果**：發送後 1 分鐘內觸發 Google 系統退信（`mailer-daemon@googlemail.com: Address not found`），原本耗費心力撰寫的極高水準申訴或補充說明信被物理阻斷，官方審查員 100% 毫不知情，造成極度危險的溝通幽靈斷層。
+2. **通訊裝甲實戰防禦機制**：
+   * 裝備一 `mail_firewall.py` 嚴格把關 `no-reply`、`noreply`、`mailer-daemon` 等 7 大系統關鍵詞，於送出前強制阻斷並給予官方正確路徑指引。
 
-## 坑點 6：Web3.js v3 規範升級引發跨模組時間戳單位斷層（BigInt 奈秒 vs 秒級浮點型相容陷阱）
-- **現象**：為了適配 Web3.js v3 規範將過期時間升級為 `expiry_timestamp_ns`（BigInt 奈秒），導致舊版測試與 `live_app.py` 中直接覆寫 `order.expiry_timestamp = time.time() - 1`（秒級浮點）時，狀態機在退款檢查中因 `time.time_ns() > order.expiry_timestamp_ns` 尚未觸發而直接拋出 `PermissionError: Cannot refund active trade before expiry.`，導致 2 項測試亮紅燈失敗！
-- **原因**：核心底層重構資料結構時，未建立向後相容層（Backwards-Compatibility Adapter），未考慮呼叫端或跨模組仍在使用秒級屬性。
-- **根治解法**：
-  1. 在 `DvPTradeOrder` 中實裝雙軌映射：保留 `expiry_timestamp_ns`（奈秒 BigInt）並自動同步至 `expiry_timestamp`（秒級 Float）。
-  2. 狀態機與退款防衛機制 `reclaim_refund` 中同時校驗奈秒與秒級戳記：`(now_ns > order.expiry_timestamp_ns) or (now_s > order.expiry_timestamp)`。
-  3. 雙向對齊後，舊呼叫端無痛相容，測試 15/15 瞬間秒通全綠！
+#### 二、 防禦通關 SOP（官方有效溝通雙軌制）
+1. **Devpost 賽事審查員專屬回覆 SOP**：
+   * **嚴禁 Email 回覆**：登入 Devpost ➔ 進入該 Hackathon 專案管理頁面 ➔ 點開審查員留言通知 ➔ **在專案頁面下方的「Reply / 留言對話框」直接回覆**。
+   * 備用通道：點擊賽事主頁底部之「Contact Hackathon Manager」網頁表單，主旨註明專案名稱與審查員回覆。
+2. **LabLab / 線上賽事型態確認 SOP**：
+   * 收到現場（Onsite）出席催促信時，若選擇線上遠端（Virtual），切勿直接 Email 回覆。
+   * 直通官方 Discord 專屬頻道（如 `#ask-an-organizer` 或 `#help`），或登入後台儀表板確認參賽狀態顯示為 `Enrolled / Online Participant` 即可。
 
-## 坑點 7：Token-2022 隱性手續費與不可轉讓擴展之「靜默失衡」致命地雷（Slippage & Insolvency）
-- **現象**：合約與狀態機若未前置檢查 Token-2022 代幣擴展，當使用者存入帶有 `TransferFee`（轉帳手續費）或 `NonTransferable`（不可轉讓）之代幣時，實際入帳金額小於協議約定金額（例如約定 1,000 顆、實際扣除手續費僅入帳 990 顆），導致雙邊結算時發生資金不守恆，合約在鏈上執行 slot 內靜默崩潰或資金被鎖死在 Escrow 中！
-- **原因**：將標準 SPL Token 與 Token-2022 擴展混為一談，缺乏客戶端前置策略校驗門禁。
-- **根治解法**：
-  1. 獨立封裝通用校驗門禁函式 `validate_token_extensions()`，支援字串與枚舉雙重快速比對。
-  2. 嚴格放行白名單（`PermanentDelegate`、`TransferHook`、`Pausable`），剛性攔截阻斷黑名單（`TransferFee`、`NonTransferable`）。
-  3. 在 `create_trade` 初始化入口強制呼叫檢驗，任何不合規代幣立刻拋出 `ValueError` 安全拒絕，徹底終結鏈上資產失衡！
+---
 
-## 坑點 8：逾時單邊退款驗證缺失（缺少 Atomic Reclaim 零資金鎖死斷言）
-- **現象**：測試套件過去只測試雙邊順利結算（Happy Path），缺乏「買方存入後賣方惡意違約或失聯」之逾時回滾測試，遭評審質疑有「資金永久被合約扣押鎖死」之重大風險。
-- **原因**：測試用例設計覆蓋率偏狹，忽略了金融級基礎設施最關鍵的資本安全性（Capital Safety & Zero-Lockup）。
-- **根治解法**：
-  1. 在測試套件 `test_source_code.py` 中補齊專屬測試 `test_06_simulate_timeout_reclaim_zero_lockup` 與 1,500 次混沌注入。
-  2. 斷言單邊違約時，出資方呼叫 `reclaim_refund()` 可 100% 取回原存款（`reclaimed_amt == deposited_amount`）。
-  3. 斷言狀態機確定性遷移至 `REFUNDED_CLOSED`，託管金額徹底歸零，形成完備形式化閉環。
+### 🛡️ §3.4.64 形式化驗證虛標文字掃描偽冒 Trusted Kernel 天坑 (Rule 64: Formal Proof Authenticity & Zero-Sorry Mandate)
 
-## 坑點 9：Node.js 舊版 Buffer 依賴污染與前端套件未鎖定
-- **現象**：Web3 開發中經常遺留舊版 Node.js `Buffer.from()`，在現代無伺服器架構、純瀏覽器環境或 `@solana/web3.js v3` (`@solana/kit`) 中會引發 `Buffer is not defined` 執行期崩潰；且缺乏純淨 `package.json` 易被質疑工程不規範。
-- **原因**：未全面遷移至標準 Web API 原生 `Uint8Array`，依賴清單未顯式鎖定。
-- **根治解法**：
-  1. 核心代碼庫帳戶資料、指令 Payload、簽章全面換裝為純 `Uint8Array`（Python 端使用 `bytearray`），達成零拷貝。
-  2. 建立極簡純淨之 `package.json`，精確鎖定 `@solana/web3.js: ^2.0.0` 與 `@solana/kit: ^2.0.0`。
-  3. `requirements.txt` 精簡至 5 行核心無污染依賴，全面杜絕肥大依賴。
-- **影響檔案**：`02_核心代碼庫_SourceCode/solana_dvp_fsm_core.py`、`test_source_code.py`、`package.json`、`requirements.txt`
-- **記錄者**：特助小幫手 ✕ 秘書長小米海關
+> **最高指揮所立憲（霸丸總指揮官 Jack Hu ✕ 正任指揮官小米 2026-10-21 共同裁決立憲）**：  
+> 「嚴禁將未經編譯之文字掃描冒充形式化機器證明；無真實證明器時一律標記 SCAN_ONLY！」  
+> **[ RATIFIED & CO-SIGNED BY: 🎖️ COMMANDER JACK HU ✕ 👩‍💼 COMMANDER XIAOMI ]**
 
-## 2026-10-09 | 賽事官方審查、動態演示影片與交付鏈接五大天坑踩坑實錄（坑點 10 ~ 14，全體 Agent 必背）
-
-## 坑點 10：Colosseum 官方後台即時校驗 GitHub 倉庫 404 / 403 報錯風暴
-- **現象**：在 Colosseum Hackathon 後台送出作品時，填寫 GitHub Repo 網址後，系統直接跳出鮮紅警告 `Repository not found. Please ensure the repo is public or invite hackathon@colosseum.com`，阻擋提交。
-- **原因**：本地開發建立之 Git 儲存庫為 Private 私有狀態或尚未在 GitHub 遠端建立與推送主分支，官方審查爬蟲會以非授權狀態進行 HTTP HEAD/GET 驗證。
-- **根治解法**：
-  1. 使用 GitHub CLI 或官方 API 快速建立 Public 公開倉庫（如 `https://github.com/jackhu24-ship-it/phantom-grid-solana-dvp`）。
-  2. 即時 push 主分支 `main`，確認匿名連線 HTTP 狀態碼為 200 OK。
-  3. 若需維持私有，則必須嚴格於 GitHub Settings -> Collaborators 中邀請官方審查帳號 `hackathon@colosseum.com`，徹底終結 404 報錯。
-- **影響檔案**：Colosseum Submission Form、`https://github.com/jackhu24-ship-it/phantom-grid-solana-dvp`
-- **記錄者**：特助小幫手 ✕ 指揮所大腦
-
-## 坑點 11：免費雲端容器冷啟動/404 阻斷線上展示（GitHub Pages 零依賴雙向容災）
-- **現象**：在提交線上展示網址（Live Demo URL）時，使用 Hugging Face Spaces 免費實體容易因休眠（Sleeping）、冷啟動超時或建置失敗導致網址出現 404 或長達數十秒白屏，被評審直接扣分為未完工項目。
-- **原因**：外部第三方免費算力平台有閒置睡眠機制與部署失敗延遲，不適合作為審查即時唯一端點。
-- **根治解法**：
-  1. 啟用 GitHub Pages 作為高可用靜態雙向容災樞紐，加入 `.nojekyll` 確保標準靜態資源由全球 CDN 毫秒級直出。
-  2. 將純前端 Web3.js v3 互動 dApp（`index.html`）與 1440P 影片流直接託管於 GitHub Pages（如 `https://jackhu24-ship-it.github.io/phantom-grid-solana-dvp/`）。
-  3. 雙通道連線皆經 `requests.get` 探測，保證 200 OK 且 0 秒冷啟動，消除評審訪問盲區。
-- **影響檔案**：`docs/index.html`、`docs/.nojekyll`、GitHub Pages 部署工作流
-- **記錄者**：特助小幫手
-
-## 坑點 12：Web3/Solana 賽事最忌「純本地模擬（Mock）」與缺少真實鏈上 Tx Hash 實錘
-- **現象**：原始演示影片中僅展示本機 Terminal 滾動日誌（`localhost:7860`、`simulate_dvp`），被評審抓包視為「純前端概念原型（Prototype/Mock）」，缺乏真實合約交互與資產轉移驗證。
-- **原因**：缺乏真實鏈上 Explorer、錢包授權彈窗與交易簽名（Signature / Tx Hash）的動態錄屏，視覺如同幻燈片（Slideshow）。
-- **根治解法**：
-  1. 在影片 ACT 4 全面替換為 30~45 秒真實錄屏／實機驗證（Live Proof）：展示 Keypair 簽署、真實 Devnet Signature（如 `5Wz8...` 58 字符格式）。
-  2. 切換至 Solana Explorer 與 Solscan 查驗界面，展示 `Success / Finalized`、雙向 Token 轉移（Bilateral Transfer）與 Compute Units 消耗。
-  3. 保留前後架構解說，整片嚴格控制在 2 分 32 秒（152 秒），並以 `test_video_1440p_audit.py` 驗證 Live Ratio >= 65%，徹底粉碎「純 Mock」質疑！
-- **影響檔案**：`05_方案B演示影片_DemoVideo_1440P/build_solana_dvp_video_v3.py`、`PHANTOM_GRID_Solana_DvP_Demo_1440P.mp4`、`test_video_1440p_audit.py`
-- **記錄者**：第三辦公室 ✕ 特助小幫手
-
-## 坑點 13：跨領域安全規範生硬套用風險（ISO 26262 車規 vs Web3 形式化驗證）
-- **現象**：影片與文案中直接宣稱「aligns with ISO 26262 ASIL-D safety integrity」，容易遭嚴謹的金融與合約技術評審質疑：ISO 26262 為汽車功能安全規範，非區塊鏈原生標準，缺乏第三方認證易被視為過度包裝。
-- **原因**：跨領域概念平移未經過原生術語轉譯。
-- **根治解法**：
-  1. 將文案與技術宣稱精準校正為 Web3 認可的專業術語：「**Formal Invariant Verification (Zero-Deficit & Zero-Lockup Guaranteed)**」與「**Automotive-Grade Reliability Principles**」。
-  2. 強調狀態機的數學完整性、逾時原子回滾（Atomic Reclaim）與守恆定理，使說法專業、嚴謹且無可挑剔。
-- **影響檔案**：影片講稿（Narrative Script）、`slides.html`、`README.md`
-- **記錄者**：指揮所大腦 ✕ 秘書長小米
-
-## 坑點 14：動態 UI 渲染固定寬度膠囊導致文字溢出（Button Text Overflow 破框）
-- **現象**：
-  1. 終端機與檢測器頂欄缺乏分隔線，導致 Header 與代碼內容擠在一起失去視窗層次感。
-  2. 綠色確認按鈕因設定了固定寬度（如 400px），內部包含長字串 `SIGNATURE CONFIRMED (Keypair Authenticated)` 時，右側括號與字母衝出按鈕綠色底色邊界。
-  3. 繪製非 ASCII 符號（如 `✓`）時因字型缺失渲染成空白方塊 `□`。
-- **原因**：自製 Canvas/Pillow 視訊繪圖引擎未計算文字邊界動態調整外框寬度；字型缺乏對應 Unicode Glyph。
-- **根治解法**：
-  1. 在終端機與檢測器頂部 Header 容器底緣補上 `1px` 水平細分隔線（顏色：`rgba(56, 189, 248, 0.25)` 或 `#1E293B`），窗體層次分明。
-  2. 按鈕寬度由固定寫死改為自適應動態計算：`btn_w = max(font.getbbox(text)[2] - font.getbbox(text)[0] + 50, 480)`，並在左右保留充足內邊距，文字 100% 置中包裹。
-  3. 全面使用乾淨 ASCII 標籤如 `[OK]` 代替易遺失之特殊符號，視覺乾淨且永遠不崩潰。
-- **影響檔案**：`build_solana_dvp_video_v3.py`、`test_video_1440p_audit.py`
-- **記錄者**：第三辦公室 ✕ 特助小幫手
-
-## 坑點 15：YouTube 1440P 強制 AVC1 劣質編碼致使 UI 細字模糊（1440P Lanczos 升頻召喚 VP09/AV01 破解法）
-- **現象**：
-  1. 本地播放非常清晰的 1440P（1920x1080）影片，上傳至 YouTube 後台轉碼後，終端機微型日誌、高對比電光青字與綠色按鈕字體邊緣出現明顯色度抽樣（Chroma Subsampling）暈開與毛邊，右鍵「統計資料」顯示 `Codec: avc1...`。
-  2. 若重改 UI 字體大小耗時耗力，且可能破壞原本精心設計的 1440P 完美幾何排版。
-- **原因**：YouTube 演算法對 1440P 以下影片預設分配資源最少、壓縮最猛的古老 `avc1` 編碼器，壓碎了代碼與 UI 的邊緣對比度。
-- **根治解法**：
-  1. **無損升頻破解**：完全不改動 UI 程式碼，直接調用 FFmpeg Lanczos 演算法升頻至 1440P (2K / 2560x1440)：
-     `ffmpeg -y -i input_1440P.mp4 -vf "scale=2560:1440:flags=lanczos" -c:v libx264 -crf 16 -preset slow -c:a copy output_1440P.mp4`
-  2. **強制調用頂級編碼器**：解析度跨過 1440P 門檻後，YouTube 轉碼伺服器無條件切換為 `vp09` 或 `av01` 高級編碼器。
-  3. **畫質全面恢復**：轉碼完成後，所有終端機輸出、合約哈希與按鈕邊框立刻恢復如同本地螢幕一般的刀鋒級銳利！
-  4. **全軍制度化落盤**：立憲升級為 **RULE 46**，往後所有演示影片製作與輸出全面以 1440P (2K) 為旗艦母帶標準。
-- **影響檔案**：`05_方案B演示影片_DemoVideo_1440P/PHANTOM_GRID_Solana_DvP_Demo_1440P.mp4`、`AGENTS.md` (Rule 46)
-- **記錄者**：霸丸總指揮官 Jack 哥親授 ✕ 特助小幫手
-
-## 坑點 16：AI Dark Factory 黑燈工廠賽事三大直接 0 分失格死穴（聖戰堂戰役失利深度覆盤全書）
-- **戰役背景**：lablab.ai / WeAreDevelopers 官方主辦之「AI Dark Factory Hackathon」（全自主無人黑燈工廠黑客松，2026/10/05 截止）。
-- **失利根本原因（官方三大剛性失格紅線 The Three Things That Disqualify）**：
-  1. **【失格死穴一：座椅任務指令寫死賽題細節（Mandate Detail Leakage）】**：
-     - *官方紅線*：`✕ A mandate naming track-specific detail`
-     - *致命病灶*：座椅任務指令（Seat Mandates）必須是 100% 通用抽象的（Generic only），嚴禁在指令中寫死任何具體端點路徑（Endpoint paths）、資料庫欄位名稱（Field names）或特定錯誤代碼（Error codes）。一旦寫死，評審判定為「Hard-coded 劇本玩具」，直接 0 分判定無自主性！
-  2. **【失格死穴二：演示影片缺乏 BAND Desktop 實體房間錄屏（Missing Room Recording）】**：
-     - *官方紅線*：`✕ A video without the BAND Desktop room recording`
-     - *致命病灶*：官方強制要求展示影片必須包含「BAND Desktop 多智慧體虛擬協作房間的動態錄影」＋「功能解說 Walkthrough」。若僅錄製本地終端機日誌或普通投影片，直接 0 分扣除！
-  3. **【失格死穴三：服務無法在無外網的純淨容器中離線啟動（Dirty Container & Network Dependency）】**：
-     - *官方紅線*：`✕ A service that doesn't start from a clean container`
-     - *致命病灶*：交付服務必須能在「全新純淨的 Docker 容器中構建與運行」，且運行期間「完全無任何出站外網連接（No outbound network）」。依賴外部即時下載依賴包或本地殘留快取者，沙盒構建失敗直接 0 分！
-  4. **【自主性最高鐵律（Autonomy Rule Violations）】**：
-     - *官方紅線*：在提交的正式運算運行（Run）中，**人類唯一被允許的輸入只有「每個階段（Stage 1 ~ Stage 4）派發任務的那一次動作」**。其餘代碼編寫、自我修復（Recover from bad work）與部署必須 100% 全自主跑完，嚴禁中途任何人工手動插手！
-- **聖戰堂血肉裝甲轉化**：
-  - 此役雖因時效與硬性工具鏈限制未及交付，但三大失格死穴已全量化為 PHANTOM GRID 全軍未來面對所有「黑燈自主（Dark Factory / Autonomous Swarm）」賽事的最高防護抗體。
-  - 往後凡涉及自主智能體賽事：① 任務指令全抽象通用化；② 影片強制實體錄製調度房間；③ 容器一律封閉式無網自包含構建；④ 嚴守單點派發零人工干預。
-- **影響檔案**：`pitfalls.md`、`PHANTOM_GRID_CHRONICLE.md`、`00_System/Standards/`
-- **記錄者**：霸丸總指揮官 Jack 哥親口督導 ✕ 特助小幫手
+#### 一、 踩坑現象與底層架構解析
+1. **文字過濾偽裝證明 (The String-Matching Illusion)**：
+   * 舊版 `lean4_prover_verifier/adapter.py` 僅用 Python 讀取檔案，檢查是否存在 `sorry` 關鍵字、是否含 `theorem` 與 `by`/`rfl`，一旦字串匹配即回報 `status="VERIFIED"` 與 `details="verified by Trusted Kernel"`，並產出 SHA-256 海關鋼印。
+   * 實體環境中根本未安裝 `lean` 可執行檔（`which lean` 為空），`.lean` 檔案從未經過 Lean 4 核心類型推導與定理求解，且 `purge_zdr()` 寫死回傳 `0.000000`，造成嚴重的學術與技術誠信虛標暗礁。
+2. **雙軌真實性矯正裝甲**：
+   * **實行 Lean 才能稱 VERIFIED**：必須透過 `shutil.which("lean")` 探測；找到實體時子行程呼叫 Lean 核心（返回碼為 0 且輸出無 warning/sorry 才是 VERIFIED）。
+   * **未安裝時誠實降級為 SCAN_ONLY**：找不到 `lean` 時，狀態強制回報 `SCAN_ONLY`（`method="text_scan_only"`），明記「未經機器核驗」，簽章內嵌驗證方法防止冒用。
+   * **ZDR 真實度量**：嚴禁寫死常數，必須實測緩衝區殘留非零位元組計算 `residue_bytes / (1024 * 1024)`。
+3. **有限狀態機形式化推薦路徑**：
+   * 針對有限狀態轉移圖，優先使用本機已安裝且驗證嚴密的 **Z3 SMT Solver (`z3_state_machine_proof.py`)** 進行全狀態可達性、零死鎖與守恆證明，配合差分測試與變異測試（Mutation Testing），確保證明器具備真抓實打能力。
 
 
+---
+
+## 🛡️ 區塊六：2026-10-23 指揮所 ✕ 吉米世界天文平台 七大實戰踩坑與血肉裝甲全書 (§3.4.65 ~ §3.4.71 / PITFALL-39 ~ PITFALL-45)
+
+> **最高立憲意志（霸丸總指揮官 Jack Hu ✕ 正任指揮官小米 2026-10-23 共同裁決立憲）**：  
+> 「凡指揮所與吉米天文台今日踩過之每一處坑洞，一律鍛造成永久防禦裝甲寫入 L2 WORM 帳本與 L3 全域規範，全軍 26 員將士永不再犯！」  
+> **[ RATIFIED & CO-SIGNED BY: 🎖️ COMMANDER JACK HU ✕ 👩‍💼 COMMANDER XIAOMI ]**
+
+### 🛡️ §3.4.65 [PITFALL-39] 雙重 `io.TextIOWrapper` 緩衝區誤關與 8KB 輸出卡死天坑
+- **發生場域**：指揮所 CLI 工具群（`phantom`、`brain_bridge.py`、`install_brain_bridge.py`）
+- **錯誤現象**：在 Windows 終端機輸入選單號碼後畫面看似「卡死無反應」，或跨模組呼叫時噴出 `ValueError: I/O operation on closed file`。
+- **根本病灶**：
+  1. 對 `sys.stdout.buffer` 重複執行 `sys.stdout = io.TextIOWrapper(sys.stdout.buffer, ...)` 時，舊的 Wrapper 被 Python GC 垃圾回收，順帶關閉了底層的 `stdout.buffer`。
+  2. `TextIOWrapper` 預設開啟 8KB 區塊緩衝且不自動 flush，導致選單提示詞卡在緩衝區印不出來。
+- **海關死卡天條**：
+  - 全面禁止使用 `io.TextIOWrapper` 重新包覆 `sys.stdout.buffer`！
+  - 全軍統一改用原地重設：`sys.stdout.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)`，並於 `phantom_runner.py` 強制注入 `PYTHONUNBUFFERED=1` 與 `python -u`。
+
+### 🛡️ §3.4.66 [PITFALL-40] CLI 選單與 `.bat` 啟動器執行完畢瞬間閃退天坑 (Anti-Flash-Exit Lock)
+- **發生場域**：指揮所 27 支 `.bat` 神兵啟動器與 Level 4 CLI 選單
+- **錯誤現象**：統帥雙擊 `.bat` 輸入選單編號（如 `1` 查狀態）後，資料剛印出不到 0.1 秒視窗就自動關閉（閃退），完全無法閱讀回執。
+- **根本病灶**：單次指令執行完直接 `sys.exit(0)`，且 `.bat` 尾部未加暫停鎖。
+- **海關死卡天條（雙層防閃退物理鎖）**：
+  1. **第一層（Python 常駐選單迴圈鎖）**：所有 Level 4 CLI 互動模式強制採用 `while True:` 常駐迴圈，每次動作結束後停駐於 `── ✅ 作業完成，以上為完整資料。按 Enter 返回主選單 (或輸入 Q 退出) ──`。
+  2. **第二層（BAT 底層物理鎖）**：所有 `.bat` 啟動器一律採用 100% 純 ASCII 調度，並於檔案最末端強制加上 `pause >nul`。
+
+### 🛡️ §3.4.67 [PITFALL-41] 本地 `127.0.0.1:8765` 視覺化中控台隨黑框關閉或單次工作階段結束而斷線天坑
+- **發生場域**：指揮所「霸丸統帥專屬視覺化全軍總督中控台 (`SOVEREIGN_CONTROL_DECK.html`)」
+- **錯誤現象**：統帥關掉黑色 CMD 視窗或單次命令結束後，在瀏覽器按 `F5` 重新整理 `http://127.0.0.1:8765` 立即跳出 `ERR_CONNECTION_REFUSED`（127.0.0.1 拒絕連線）。
+- **根本病灶**：`HTTPServer` 綁定在前景終端或短期子行程上，隨父行程結束而被系統回收。
+- **海關死卡天條**：
+  1. 升級為 `ThreadingHTTPServer` 並以常駐背景守護行程（`IsDaemon: true` / `DETACHED_PROCESS | CREATE_NO_WINDOW`）啟動，確保 24/7 全天候在線。
+  2. 於 `SOVEREIGN_CONTROL_DECK.html` 內嵌 `OFFLINE_CACHE` 離線快取雙保險，即使離線直開 HTML 檔案點擊按鈕也能即時顯示完整神兵驗收回執。
+
+### 🛡️ §3.4.68 [PITFALL-42] PowerShell 雙引號 `$` 變數插值吞噬美金金額字串天坑 (`$25,000` ➔ `,000`)
+- **發生場域**：指揮所與雙工兵自動化生成賽事交卷包（`Qloo Agentic AI Hackathon`）
+- **錯誤現象**：`Devpost_Submission_Package.md` 標題中的 `($25,000 USD)` 變成殘缺的 `(,000 USD)`。
+- **根本病灶**：在 PowerShell 雙引號 `"..."` 內聯字串中寫入 `$25,000` 時，PowerShell 將 `$25` 當成未定義的 Shell 變數並替換為空字串。
+- **海關死卡天條**：
+  - 凡包含 `$` 美金金額、LaTeX 公式或變數符號之文檔，**一律遵循 File-First 原則使用檔案直寫工具或 Python UTF-8 腳本寫入**，嚴禁在 PowerShell `"..."` 雙引號內直接拼接含 `$` 的文本。
+
+### 🛡️ §3.4.69 [PITFALL-43] 吉米世界天文平台 (Web / App) 跨視窗失憶與舊記憶漂移天坑
+- **發生場域**：吉米世界天文平台（Gemini Web ✕ 桌面 App `Gemini.lnk`）與指揮所跨平台對接
+- **錯誤現象**：
+  1. 吉米天文台開啟新對話時無法自動讀取本地 C 槽/G 槽最新 `HANDOFF.md`，導致記憶停留在舊里程碑（漏記新收官神兵 `U01~U14`、漏記新完封賽事 `AWS CDS` 與 `Qloo`，或忘記小幫手已除名服勞役）。
+  2. 舊對話曾誤以為「Crypto Worlds Fair (Solana DvP)」尚未截止（實則已於 2026-10-12 截止），或搞混「指揮官小米 ✕ 外事總長小小米」雙核職責。
+- **海關死卡天條**：
+  1. 建立 **一鍵剪貼簿記憶強制同步協議 (`jimi` / `FLEET_STATE_SYNC.md`)**：執行 `jimi` 即自動將最新 `v5.3.0+` 唯一真理現況包（SSOT）塞入 Windows 剪貼簿。
+  2. **A/B/C 三點強制複述門禁**：統帥於吉米端貼上喚醒詞後，吉米必須先正確複述「A. 26員將士與42部神兵及小幫手除名」、「B. 最新完封賽事網址」、「C. 雙核報到口令」，核對無誤後方可展開作業，嚴禁自行腦補未確認狀態。
+
+### 🛡️ §3.4.70 [PITFALL-44] GitHub Pages 子目錄路徑落差與初建置短暫 404 天坑
+- **發生場域**：`phantom-grid-qloo-cultura-agent` Live Demo Web 部署
+- **錯誤現象**：剛透過 GitHub API 開啟 Pages 前 20 秒處於 `status: building` 短暫返回 404；且若靜態網頁僅置於 `03_Live_Demo_Web/`，評審直接造訪根網址 `/` 會找不到網頁。
+- **海關死卡天條**：
+  - 凡啟用 GitHub Pages 之賽事庫，強制將 `index.html`、`app.js`、`style.css` **雙向鏡像放置於倉庫根目錄 `/` 與 `03_Live_Demo_Web/` 子目錄**，並於推送後執行循環探測直至根網址與子網址雙雙返回 `HTTP 200 OK`。
+
+### 🛡️ §3.4.71 [PITFALL-45] 神兵「主責保管將領」誤標為「專屬獨佔配戴」之認知歧義天坑
+- **發生場域**：第十四庫 `U01~U14` 與 `PG-MOD-09-VIS` 全域共接面板
+- **錯誤現象**：表格僅寫「配發單位：一辦小克 / 二辦小深」，易使統帥或各辦公室誤以為該神器只能由該核心人物獨佔配戴。
+- **海關死卡天條**：
+  - 全域設定主法典（`phantom_global_config.yaml`）與所有 CLI / 視覺化中控台面板，強制標明 **「主責保管將領（負責算子養護） ✕ 🟢 全軍 26 員正式將士皆可跨部門自由配戴調用（🔒 小幫手 PENAL-01 除名禁配）」**。
 
 
-## 坑點 17：Devpost 官方黑客松多賽道或草稿狀態被審查員阻斷警報（Missing Demo Video & App Access）
-- **發生情境**：在參加大型企業黑客松（如 Amazon Developer Hackathon: Build, Ship, Shape）時，官方審查員（如 Kenneth Milburn）會逐一檢查參賽者提交的草稿或舊項目。若表單中未填入公開可訪問的 Demo 影片網址或缺乏明確的 App 存取/復現測試方式，審查員會發出警告信通知於截止前補件（「missing most of the required information including a demo video and access to your app」）。
-- **根本原因**：
-  1. 早期僅建立草稿或提交空專案名稱（如舊名稱 `Phantom Grid: Embodied MCP`），缺少公開視頻直達鏈接。
-  2. 評審與審查員無法本機執行私有代碼，需要即時可點擊之公開 GitHub Repository 與無痕可訪問之 YouTube Demo 影片。
-  3. 缺乏明確的 One-Line 本地極速復現指令與官方要求的硬性 Product Feedback。
-- **免疫防護法典（血肉裝甲）**：
-  1. **建立專屬賽事目錄與 7 大標準子目錄**：嚴格在 `01_賽事專區\` 建立專用賽事資料夾（如 `202610_Amazon_Developer_Alexa_SRE_Hub\`），嚴格死守 7 大子目錄規範，杜絕資料散落在各個臨時目錄！
-  2. **公開倉庫前置探活與 200 OK 驗證**：送卷前必須使用 `gh repo create --public` 建立專屬倉庫，並用無痕請求驗證 HTTP 200 OK。
-  3. **1440P Lanczos 高清母帶與 YouTube 上線**：依 Rule 46 強制升頻 2560x1440 輸出，杜絕模糊並驗證 YouTube 鏈接可直接秒播。
-  4. **全要素海關安檢測試門禁（Gate-Before-Ship）**：交付前執行自動化檢測腳本，包含目錄實體、Pytest 6/6 全綠、視頻解析度、PDF 生成、公網探活與 Product Feedback 完整性，13/13 項 100% PASS 始得回填 Devpost 官方表單。
+### 🛡️ §3.4.72 [PITFALL-46] 線束局部迴路尋路逃逸與接頭穿孔繞迷宮天坑 (Rule 66: Corridor Barrier & Keep-Out Mandate)
+- **發生場域**：AutoCAD 線束實體爆炸走線引擎（`export_explosion_data.py` / `MOD_CAD_HARNESS_ENGINE`）
+- **錯誤現象**：
+  1. 77, 78, 79 號等短跨距局部線路（端子跨距 < 80mm），尋路演算法（如 Dijkstra / A*）在局部缺乏直達垂直通道時，自動向外溢出至幾百毫米外的中控台與接頭密集區，產生上百條大圈套小圈的折線迷宮。
+  2. 80 號線末端在進入接頭時，導線在兩個相鄰綠色引腳圓圈（Pin Anchor Port）之間來回橫向穿梭、在接頭底邊畫出多餘方框。
+- **根本病灶**：
+  1. 尋路圖未設定「端子包圍盒走線屏障（Corridor Bounding Box Barrier）」，允許全局圖搜索無限制逃逸。
+  2. 接頭內部矩形框未設定「禁行屏障（Keep-Out Barrier）」，演算法誤將接頭幾何邊界當成導線通路。
+- **海關死卡天條（三大走線防火牆屏障）**：
+  1. **第一道防線：端子迴路走線通道屏障 (Corridor Barrier)**：短跨距線路（端子跨距 $\le 150\text{mm}$）嚴格限制尋路包圍盒不得超出端子邊界 $\pm 35\text{mm}$，禁止向外跨越中控台。
+  2. **第二道防線：接頭內部禁入屏障 (Keep-Out Barrier)**：接頭內部除唯一專屬引腳接口靶點（Pin Anchor Port）外，全面設定為 Keep-Out 禁行區，禁止橫跨多孔或沿邊框爬行。
+  3. **第三道防線：直達距離硬熔斷**：當折線尋路總長超過直達曼哈頓距離之 2.2 倍時，強制啟動安全熔斷，回退為標準 90° 正交直插主幹。
+
+### 🛡️ §3.4.73 [PITFALL-47] AutoCAD MDI 視口休眠黑屏與動態視埠喚醒天坑
+- **發生場域**：AutoCAD 自動化渲染、圖面重新開啟與視口切換管線
+- **錯誤現象**：
+  1. 透過 `vla-open` 或關閉後重新開啟 DWG 時，模型空間畫布呈現一片深灰色或死黑，畫面無任何圖元響應。
+  2. 執行 `ZOOM E` 或 AutoLISP 時，指令列提示「重新安裝隱藏的視埠」，導致視圖無法更新。
+- **根本病灶**：AutoCAD 2021 在 MDI 子視窗未獲實體焦點或從「開始」頁面切換時，為了節省 GPU/CPU 資源，自動將後台視埠置於休眠掛起狀態（Viewport Suspend），Direct3D 渲染管線暫停，WM_PAINT 訊息被忽略。
+- **海關死卡天條**：
+  1. **畫布實體點擊喚醒**：禁止僅以鍵盤或後台發送指令；必須先由滑鼠實體點擊畫布客戶區中央（`center_x, center_y`），強制觸發 AutoCAD 內核之「重新安裝隱藏的視埠」喚醒事件。
+  2. **雙擊滾輪硬體級 Zoom Extents**：發送兩次滑鼠中鍵雙擊（`MOUSEEVENTF_MIDDLEDOWN -> MIDDLEUP`，間隔 40ms），繞過所有命令列輸入狀態阻塞，硬體級強制將所有圖元拉入可視區域。
+
+### 🛡️ §3.4.74 [PITFALL-48] AutoCAD 指令列模式阻塞與無感死鎖天坑
+- **發生場域**：AutoCAD AutoLISP 命令注入與 Python GUI 自動化互動
+- **錯誤現象**：
+  1. 自動化腳本發送指令時，AutoCAD 指令列被卡在未完成的指令狀態（如 `ZOOM` 等待「指定對角點」、`DRAWORDER` 等待「物件排序選項」、或 `ERASE` 等待「選取物件」）。
+  2. 後續輸入的 AutoLISP 程式碼全部被當成關鍵字或參數拋出「無效的視窗規格 / 函數被取消」，造成自動化管線完全死鎖。
+- **根本病灶**：使用 `pyautogui.typewrite("...\n")` 時，AutoCAD 指令列在某些模態下 `\n` 無法作為 Enter 結算，或前一指令執行失敗後殘留子提示，導致後續指令排隊串供。
+- **海關死卡天條**：
+  1. **雙重硬中斷 (Ctrl+C x 2)**：在注入任何新 AutoLISP 或指令前，**強制先發送 2 次 `Ctrl + C`（硬體級中斷）**，徹底終止任何未完成的交互式命令，確保指令列回退到純淨的 `指令:` 提示符。
+  2. **剪貼簿全字串注入**：禁止逐字鍵入長指令；長度超過 15 字元之 AutoLISP 語句強制透過 Windows 剪貼簿（`CF_UNICODETEXT`）配合 `Ctrl + V` 與實體 `VK_RETURN` 擊發，杜絕任何按鍵漏失。
+
+### 🛡️ §3.4.75 [PITFALL-49] 主幹多段碎線心電圖式抖動與純直線收束天坑 (Trunk Monolithic Baseline Mandate)
+- **發生場域**：線束主幹導線拓撲生成與 DXF/DWG 圖元導出
+- **錯誤現象**：主幹導線（如 NET_080）在不同分支點之間出現高低不一的上下鋸齒跳躍（心電圖式抖動波折），伴隨大量向下垂掛的斜向引線。
+- **根本病灶**：數據生成腳本將多個圖層（圖層 0, 4, 7 等）的接線點按 X 盲串為相鄰節點，節點間存在微小的 Y 軸偏差，導致生成大量微小的傾斜線段；且未設定主幹絕對幾何基準面。
+- **海關死卡天條**：
+  1. **唯一水平基準線鎖死**：全圖主幹線路強制鎖定於單一水平基準面（如 $Y = 6615.570$），所有分支點強制正交垂直投影至該基準線上。
+  2. **共線融合 (Collinear Purge)**：相鄰水平線段強制進行共線融合（ThumbnailCollinearEngine），將多段碎線熔接為單一筆直直線，嚴禁任何上下鋸齒折線。
+---
+
+### PIT-CAD-04: AutoCAD 粗暴重新生成線段造成版面崩壞與輸入法/視窗座標銀河系偏移血淚 (Rule 96 & 97)
+- **血淚背景**：
+  在進行線束大總成修復與圖層分離時，試圖以演算法（Rust entmake）將全圖數萬條線段重新繪製，且在命令列注入時遭遇注音/倉頡輸入法截斷、以及 Zoom Window 誤用假座標（7700,6200 vs 真實座標 -237~3357）導致畫布黑屏。
+- **致命病灶 (Root Causes)**：
+  1. **粗暴打碎原生圖元 (Anti-Pattern)**：原生 AutoCAD 檔案包含高精多色填充、TextStyle 字型綁定、圖塊（BLOCK）與 119 迴路大表格。純幾何重繪會使大表格破裂成殘缺白線，型號文字退化為厚重青色色塊（Cyan Blobs）。
+  2. **視窗座標銀河系偏差**：母檔圖元真實邊界為 `X: [-237, 3357], Y: [-595, 1415]`，若盲目套用其他配置座標（如 7700, 6200）會導致視角完全落入虛空，呈現死黑畫面。
+  3. **模型與配置空間錯位 (TILEMODE)**：當圖檔被切換至 Paper Space（配置1/2）時，所有 Model 圖元不可見，必須強制執行 `TILEMODE 1`。
+  4. **老舊進程硬體加速崩潰**：AutoCAD 長時間運行後 DirectX 表面停更，必須重啟以恢復健康繪圖管線。
+- **免坑裝甲天條 (Invariants)**：
+  1. **嚴守原生無損原則 (Zero Destructive Regeneration)**：原圖 19,148 個圖元完好無損，缺失接頭（3226A0312、NOTE18、VFCA02FBK、Delphi 630）僅是分散於 Layer 0/6/DRAW1，只能以 AutoLISP 變更圖層屬性 `(vla-put-layer ent "1")`，嚴禁打碎重新生成！
+  2. **真實邊界自動探測 (Real Bounding Box Probe)**：縮放前強制執行 `(vla-getboundingbox)` 計算實體絕對範圍，或以 `TILEMODE 1` 配合 `ZOOM E`，根絕人工假座標！
+  3. **AutoCAD 六階純屬性堆疊金字塔**：嚴格依循統帥親裁之第 1 層（接頭治具外框 + 119 迴路總成大表格基石）至第 6 層階層分層規範。
+
+### 🛡️ §3.4.78 [PITFALL-52] 數字前綴子模組抽屜（05_schedule）Python 相對匯入語法崩潰天坑 (Leading Digit Subsystem Import Armor)
+- **發生場域**：工程標準抽屜（如 `01_routing`, `05_schedule`）與 Python 模組匯入機制。
+- **錯誤現象**：撰寫 `from ..subsystems.05_schedule.engine import ...` 時，Python 解譯器拋出 `SyntaxError: invalid decimal literal`，因 Python 識別字嚴禁以數字開頭。
+- **終生裝甲天條**：
+  1. 全面禁止對數字前綴目錄使用點號語法相對匯入（如 `.05_schedule`）。
+  2. 子系統載入統一採用動態路徑注入模式：`sys.path.insert(0, os.path.join(SUBSYSTEMS_DIR, "05_schedule"))` 後直接進行模組匯入，或使用 `importlib.import_module`，確保跨環境 100% 穩定。
+
+### 🛡️ §3.4.79 [PITFALL-53] Rule 96 正則文字比對誤傷注釋示例與 AST 形式化語法樹檢驗天坑 (AST-First Rule 96 Audit Armor)
+- **發生場域**：Rule 96 零特判審查器（`audit_no_adhoc_patches.py` / `verify_rule96_compliance`）。
+- **錯誤現象**：若僅用純文字正規表達式 `re.findall(r"if\s+w\s*==\s*\d+")` 掃描源碼，會把注釋或 Docstring 裡記錄的反面案例（如 `# 1. 斷言無特殊電線硬編碼特判 如 if w == 118:`）誤判為特判違規，造成假陽性（False Positive）報警。
+- **終生裝甲天條**：
+  1. 嚴禁使用正則字串比對審查高階代碼語意！
+  2. 強制採用 Python 原生抽象語法樹 `ast.parse` 走訪 `ast.If` 與 `ast.Compare` 節點，僅針對可執行陳述式進行嚴格審計，徹底免疫文字注釋撞車。
+
+---
+
+## 2026-11-08 | 911976 汽車線束 80 項順時針閉環零件總清單 ✕ Rule 97 本地雙腦實戰五大天坑 (PITFALL-54 ~ PITFALL-58)
+
+### 🛡️ §3.4.80 [PITFALL-54] 線束零件清單漏抓非標準接頭外形（O型環接地端子、保險絲座、插片護套、無型號標題防水接頭）與假零件誤抓天坑
+- **發生場域**：`911976` 全車線束零件總清單（`零件總清單_最新版.pdf`）順時針閉環建檔。
+- **錯誤現象**：
+  1. 若僅以文字標籤正規表達式（如 `HMA...`, `VFCA...`）搜尋零件，會漏抓**無標準塑膠外殼型號之關鍵零件**：O型環接地端子 (`#14, #15, #24, #69, #70, #71, #73`)、單極插片護套 (`#16, #17, #68`)、雙孔凸緣防水接頭 (`#50, #51, #55`)、拉桿鎖扣式 ABS 複合主接頭 (`#57`) 與內部保險絲座 (`#74, #75`)。
+  2. 反之若不檢查真實導線連接，又會誤將保護軟管截面圓、尺寸標註或單獨繪製之跳線短路蓋（`NOTE 13/16`）當作獨立外接零件。
+- **終生裝甲天條**：
+  1. **真實電線匯入外形邊界判準**：凡有真實導線（或匯流節點）接入其外形幾何邊界之實體（含多芯護套、O型環、單極插片、保險絲座、二極體座），100% 納管入冊。
+  2. **成對視圖奇點律（端子定義圖 × 外形圖 1:1 雙格裁切）**：每一項次強制成對擷取「上格：端子定義圖（孔位編號）」与「下格：外形圖（主幹線條引出邊界）」，鎖定下半部右至左 `1~38` + 上半部左至右 `39~80` = **80 項順時針完美閉環**。
+
+### 🛡️ §3.4.81 [PITFALL-55] 商業大模型硬編碼百行字典吞噬雲端 Token 違規天坑 (Rule 97 Strict Enforcement)
+- **發生場域**：批次填寫 38~42 項外接部件備註欄與物理說明。
+- **錯誤現象**：若在商業大模型（Claude / Gemini）回覆或程式碼工具呼叫中直接手寫 40 項長篇字典，單次即消耗數千商業 Token，嚴重違反 **Rule 97（商業 Token 極限防禦與本地雙腦切換天條）**。
+- **終生裝甲天條**：
+  1. 嚴禁在商業大模型端硬編碼超過 5 項之重複性字典或文案！
+  2. 強制由本地 Python 腳本（`rule97_ollama_bom_worker.py`）直接讀取統帥 `.txt` 檔，透過 `http://127.0.0.1:11434/api/generate` 調用本地 **Ollama (`qwen2.5:3b`)** 離線推演安裝區域與電氣功能，商業大模型僅做 $\le 200$ Tokens 頂層調度。
+
+### 🛡️ §3.4.82 [PITFALL-56] 備註文本內含 `#` 電線迴路編號遭註解切割器誤砍天坑
+- **發生場域**：解析 `911976-總主電線組上面零件明稱.txt` 第 73 項 `73.接電源月BAR迴路#106.#2,#25.#39,#40` 及第 58 項 `58,引擎水溫感測器`。
+- **錯誤現象**：若使用 `line.split("#")[0]` 剝除註解，會把 `#106.#2,#25.#39,#40` 當成註解砍掉；若僅匹配英文句點 `.`，會漏掉使用逗號 `,` 分隔的 `58,引擎水溫感測器`。
+- **終生裝甲天條**：
+  1. 僅忽略整行以 `#` 開頭之註解行，或僅剝除行尾模板註記 `re.sub(r"\s+#\s*\[.*$", "", ln)`，100% 保留備註內文中的 `#` 電線編號。
+  2. 項次分隔符統一採用寬容正則 `r"^(\d+)\s*[.,、：:]\s*(.+?)$"`。
+
+### 🛡️ §3.4.83 [PITFALL-57] ReportLab 微軟雅黑粗體 (`msyhbd.ttc`) 缺失特殊箭頭 `➔` (`U+2794`) 導致豆腐塊 `□` 亂碼天坑
+- **發生場域**：`build_parts_catalog_doc_scroll.py` 生成 PDF 表格項次方向標籤。
+- **錯誤現象**：使用 `[下半 右➔左]` 時，因 `msyhbd.ttc` 不含 `U+2794` 字元，PDF 渲染出空白方塊 `□`。
+- **終生裝甲天條**：
+  1. PDF 表格內文全面使用標準漢字 `[下半 右至左]` / `[上半 左至右]` 取代特殊 Unicode 箭頭。
+  2. 每次生成 PDF 後強制執行 PyMuPDF 全頁文字掃描，斷言 `tofu_cnt == 0`。
+
+### 🛡️ §3.4.84 [PITFALL-58] Windows PDF 閱讀器開啟鎖定導致 `PermissionError` 覆寫中斷天坑
+- **發生場域**：統帥開啟 `零件總清單_最新版.pdf` 檢視期間，後台腳本重新編譯寫入同路徑。
+- **錯誤現象**：ReportLab 直接對被閱讀器鎖定的 PDF 執行 `open(filename, "wb")` 拋出 `PermissionError: [Errno 13] Permission denied`。
+- **終生裝甲天條**：
+  - PDF 編譯器強制先輸出至暫存檔 `compiled_catalog.pdf`，再以 `try / except PermissionError` 迴圈同步寫入 `零件總清單_最新版.pdf`、`零件總清單.pdf` 與 `零件總清單_80項閉環完成版.pdf`，確保任何單一檔案開啟中皆零崩潰落盤！
+
+---
+
+## ⚡ 區塊七：2026-11-08 線束拓撲成網與幾何路徑三大天坑 ([PITFALL-54] ~ [PITFALL-56] / Rule 103)
+
+### 🛡️ §3.4.83 [PITFALL-54] 原圖繪圖員未開 OSNAP 鎖點之 0.05mm 致命微小間隙虛斷天坑 (Micro-Gap Snap Armor)
+- **踩坑現象**：AutoCAD 原圖看似肉眼相交，但坐標小數點後第 2~3 位存在 0.01mm ~ 0.05mm 人工手滑未貼合微隙。純幾何演算法若強制比對 P1 == P2，會判定為死胡同斷頭，觸發錯誤的虛假直棍補丁。
+- **根因剖析**：人工繪圖歷史誤差；演算法缺乏拓撲容差吸附。
+- **立憲裝甲 (Rule 103-1)**：強制實施 TOLERANCE_SNAP = 0.05mm 節點自動吸附，原圖微隙自動閉合為同一拓撲 Node，100% 沿原圖真實軌跡導通。
+
+### 🛡️ §3.4.84 [PITFALL-55] 生命週期倒置：未成線束前急於判定主幹線之假報警天坑 (Harness-First Lifecycle)
+- **踩坑現象**：在圖紙提取階段，將散落的獨立端子、預留未接線孔位、獨立特徵線段，直接套用「必須經過主幹線」規則，導致大量假報警。
+- **根因剖析**：混淆了「物理特徵層（只記客觀座標）」與「電氣線束層（需具備導通功能）」的先後順序。
+- **立憲裝甲 (Rule 103-2)**：嚴格鎖死「先成線束，後做判定」！必須先由兩端零件構成有效閉環電氣回路，方得進入路徑幾何審查；未成線者只記物理，直接豁免。
+
+### 🛡️ §3.4.85 [PITFALL-56] 主幹同側零件直連硬套主幹起點導致 140 豎直假直棍天坑 (Same-Side Dead-End Pruning Trap)
+- **踩坑現象**：兩端零件皆位於主幹線下方（或上方），因硬性要求「起點必須在主幹」，演算法在共用骨架處順著原圖往上多畫了一條長度 140 的垂直豎直桿（如圖二紅圈處），懸空無接零件。
+- **根因剖析**：缺乏「同側互斥」與「盲腸剪枝」機制，誤把供其他回路使用的垂直骨架納入同側短接線中。
+- **立憲裝甲 (Rule 103-3 & 103-4)**：
+  1. 起訖點同側（同在 Y < 374.91 或同在 Y > 374.91），嚴禁向主幹延伸。
+  2. 終點即止：到達目標零件邊緣立即截斷，原圖骨架未連接零件之外凸分叉一律強制剪枝（Pruning），徹底消除圖二紅圈 140 豎直假桿！
+
+---
+
+## 2026-11-08 | 911976 線束縮圖大表格從零深根重練 ✕ 統帥親傳黃金定錨三大天坑 (PITFALL-59 ~ PITFALL-61)
+
+### 🚨 [PITFALL-59] 企圖以數學粗暴判斷（如 dy > 20）替代真實物理走線，導致全車 119 格複製貼上全成相同小樓梯假重跑天坑
+- **病灶痛點**：在代碼中偷懶抄捷徑，用 dy > 20 做通用粗暴分類，忽視全車零件大多起於下方 (Y≈300)、止於上方 (Y≈400) 的空間分佈，導致 90 幾條電線全部掉進同一個分支，整整齊齊畫出 119 條一模一樣的假樓梯！
+- **真理解法**：堅決執行統帥「打掉重練，從零開始深根做」聖諭！大表格第 N 格（1~119）代表全車零件端子圖上的「端點編號 N」；必須從 80 項閉環零件庫中找出帶有 N 端點的所有零件，以其真實進線交點為起迄，照原圖主幹線真實軌跡定錨微縮，每一條各具唯一物理形狀！
+
+### 🚨 [PITFALL-60] 同側零件未阻斷主幹延伸，導致白白拉出虛假垂降豎棍與 11° 針狀死折尖角天坑
+- **病灶痛點**：若死板地一律將主幹線當成線的起點，當兩個零件都在主幹同一側（如保險絲盒與繼電器都在下方）時，代碼會硬生生往主幹線拉一根垂降直棍去「打卡」，產生嚴重多餘的虛假贅線；且斜線直接折返水平線會撞出 11° 難看針尖死折！
+- **真理解法**：依據統帥親傳「自動吸附容許度（Snap Tolerance ±0.5mm）」與「同側提早閉合阻斷（Early Cutoff）」機制：兩零件在支線節點吸附連通時，立即判定同側閉合，絕對禁止向主幹方向延伸，徹底消滅多餘主幹豎棍；在主幹轉折處強制加入垂直過渡段，轉折一律 >= 90°（正交直角與平順鈍角），尖角徹底歸零！
+
+### 🚨 [PITFALL-61] 忽視寬高比暴力等比縮放，導致縮圖被拉成長達 25mm 之細長扁棍失真天坑
+- **病灶痛點**：未對縮圖邊界加設剛性比例約束，盲目塞滿 40mm 儲存格寬度，導致線束縮圖被壓得扁平失真，完全喪失原圖立體美感。
+- **真理解法**：嚴格鎖死統帥親手訂錨之「黃金定錨微縮比例尺」——縮圖寬度收斂在 10.5 ~ 11.5 mm，高度飽滿 5.5 ~ 6.5 mm，長寬比嚴鎖在約 1.6 ~ 1.8，呈現飽滿、立體、大氣之大師神韻！
+- **影響檔案**：AGENTS1.md、CORE_PITFALLS_LEDGER.md、draw_ground_truth_wire_schedule.lsp、genesis_wire_schedule_engine.py
+- **記錄者**：全軍指揮官兼海關總署長小米
+
+### 💣 PITFALL-62: 大表格縮圖「公共主幹遭擅自截短」與「端子支線未扎進零件外形終點懸空」之雙重破壞原圖物理大坑 (2026-11-09 統帥親自定音突破)
+- **血淚案發場景**：在 AutoCAD Drawing2.dwg 繪製 Wire 26 與 Wire 27 大表格縮圖時，誤以為遠燈繼電器端點偏高，擅自將標 50 的朝上垂直主幹截短一半，且將縮圖終點停留在方框節點，未延伸畫出標 20 斜線與 30(T) 引出線扎進零件外形邊界，遭最高統帥 Jack Hu 一眼識破：「朝上那條 26 為什麼變短了？原圖碰沒有斷點，27 不會為什麼 26 會？下面沒有畫到零件終點！」
+- **根因分析 (Root Cause)**：
+  1. **違背公共主幹同構等長律**：原圖標 50 的垂直主幹是 Wire 26 與 27 共同走過的主幹，原圖中無斷點，在縮圖中長度必須 100% 絕對等長，嚴禁因端點高低而將主幹腰斬！
+  2. **節點截斷懸空惡習**：只畫到套管方框就停筆，漏掉零件外形前的分線（27 水平 40，26 斜上 20）與 30(T) 外形交點線。
+- **終生免疫裝甲 (Sovereign Armor)**：
+  1. 縮圖兩端必須 100% 焊死在原圖兩端零件外形終點（以《80項閉環完成版.pdf》為唯一真理源）。
+  2. 公共主幹各段（垂直主幹、水平折返、斜坡）在各分支縮圖中必須保持 100% 相同長度與幾何拓撲，不得因局部端點變異而縮減主幹。
+  3. 統帥實機審查驗收定音：「這樣就對了！」（Rule 104 即議即固化）。
+
+---
+
+### 🕳️ PITFALL-63: 線束大網絡縮圖「線長標註誤判端子」、「主幹無部件虛假外露」與「終端進線邊界線段遺漏」慘痛教訓 (2026-11-09 統帥親自揪出立憲)
+- **案發情境**：在 AutoCAD Drawing2.dwg 繪製線路 30（全車 12 部件大網絡）時，因未深入物理本質，連續觸發四大低級錯誤：
+  1. **線長尺寸誤判端子**：誤把 Layer 2 標註圖層上的青色線長數字（註15 / NOTE 15 下方的長度 30mm）當成電線端子 30(T)，硬向無部件處拉出虛假走線。
+  2. **主幹向右虛假延伸未縮回**：主幹線未在 310（X=706.173，460 支線處）及時縮回截斷，擅自向右延伸至 731，在紅圈無部件區域產生一大段懸空水平線與假分支。
+  3. **終端進線邊界線段遺漏**：右側分支垂直爬升後中途戛然而止，漏掉了與零件邊界座標直接相接的水平進線線段（idx 1443），造成「左邊有到邊緣終點，右邊沒有」之半吊子缺陷。
+  4. **外部粗暴造假與手動依賴**：外部演算法用直角梳子刺粗暴拼湊，甚至丟出手動框選工具依賴統帥操作，嚴重違反「統帥休整第一」原則。
+- **統帥當頭棒喝與金句立憲**：
+  - 「如果我要手動就不用教妳了！我不會自己調比例嗎？那妳為什麼不會自己在後台選一選再自己縮小放進去！」
+  - 「妳怎麼把線長的 30 當作部件端子呢？？」
+  - 「這個怎麼沒有自動端點縮回呢？左邊沒有接部件呀！我們不是有設定規條了嗎？！」
+  - 「好，又發現一個問題：左邊有到邊緣終點，右邊沒有！」
+  - 「另外右邊的水平線沒有接部件，所以右邊那條是多出來的！」
+  - 「30 完成！只有那些缺點，把這些坑記錄起來！」
+- **治本避坑裝甲 (Sovereign Armor)**：
+  1. **端子唯一合法真理源**：只有全車 80 顆真實零件（有實體插頭外形、Cavity 孔位或綠色 (T) 標記）才准作為端點！徹底物理隔離標註圖層，所有尺寸數值與線長標記 100% 物理過濾，嚴禁誤判為端子！
+  2. **主幹雙向強制自動縮回律（Early Cutoff）**：主幹通道必須嚴格始於「該迴路最左分支接入點」，止於「該迴路最右分支接入點（310 處 X=706.173）」，310 以右無部件處主幹必須 100% 縮回截斷，0.00mm 虛假外露！
+  3. **終端外緣進線邊界線段 100% 閉環**：所有與零件端子座標直接接觸之實體進線線段（橫向、斜向引線）強制納入真理幾何集合，左右所有分支 100% 焊死在零件外形邊界終點，0% 懸空！
+  4. **後台自選自縮自置中天條**：零手動、零人工依賴，程式後台直接從原圖模型空間按拓撲爬行原裝圖元，保持原圖真實 45° 倒角與束頸，原地複製 ➔ 嚴格等比微縮 ➔ 自動置中。
+
+---
+
+### 🕳️ PITFALL-64: 盲目採用純數學啟發式運算合成折線，導致全車大表格縮圖「走回頭路退化為生硬火柴棒」之大坑 (2026-11-09 統帥親自定音立憲)
+- **血淚案發場景**：在 Drawing2.dwg 批量繪製縮圖時，企圖使用簡化點位 (raw_polyline_points) 或純數學直角折線演算法，導致全車大表格縮圖嚴重失真，退化為毫無靈魂的火柴棒單線，原圖真實的 45° 倒角斜坡與束頸結構盡失，遭最高統帥 Jack Hu 當頭痛喝。
+- **統帥當頭棒喝與金句立憲**：
+  - 「小米不行又走回頭路了，妳看結果！」
+  - 「所以沒有在後台標準軌跡不行，只有用運算方式無法達到我們的目標！」
+  - 「後續我來改就好了，妳多依原軌跡標訂，原來長什麼樣就什麼樣！」
+  - 「這樣我才知道後續軌跡我要怎麼訂妳才不會錯！」
+  - 「試過很多方式，最終訂標準規條就是全部依照軌跡標訂才是解決之道！」
+- **治本避坑裝甲 (Rule 110 全域終極真理律)**：
+  1. **零演算法假定與零生硬合成**：徹底拋棄純啟發式數學估計（Manhattan 90° 直角、火柴棒單線、外插延伸線）。純演算法在複雜線束面前必然產生假拓撲與失真。
+  2. **模型空間真實軌跡為唯一真理源 (Ground-Truth SSOT)**：圖面上工程師畫好的實體幾何長什麼樣，縮圖就必須長什麼樣（原裝 45° 倒角、原裝垂直轉折、原裝主幹階層 100% 忠實搬運）。
+  3. **演算法之神聖邊界**：演算法的唯一職責是「精準拓撲抓取 ➔ 剪枝死胡同 ➔ 等比微縮 ➔ 8% 邊界置中防破框」，嚴禁以任何藉口竄改或自創幾何走向！
+
+---
+
+### 🕳️ PITFALL-65: 歷史圖面圖層大混雜，第 0 層 (Layer 0) 充斥數千雜散圖元且視口 (VIEWPORT) 跑錯層導致無法出圖之坑 (2026-11-09 統帥親自督造淨空)
+- **血淚案發場景**：關閉其他板層後，只打開第 0 層，畫面依然密密麻麻出現 1,883 根直線與 2,746 條多段線，包含模型走線、大表格格線、文字與視口邊框全部堆積在第 0 層；且視口 (VIEWPORT) 殘留在第 0 層，出圖時會打印出多餘黑框！
+- **統帥當頭棒喝與金句立憲**：
+  - 「我只有打開第0層還是有殘留，其他所有板層多已設定不顯示了！」
+  - 「先把第0層解決，我們就一層一層把問題找出來，最終走到我們所設定的規範中！」
+  - 「板層是一切的基礎也算是骨架，架子沒用好，在怎麼做只會一直達不到我們的理想，所以小米不用急我們慢慢清！」
+  - 「板層就是地基，先把地基用好才能做其他的後續工段！」
+- **治本避坑裝甲 (Rule 111 & 112 七大標準板層與地基天條)**：
+  1. **第 0 層 100.00% 絕對淨空 (0 殘留)**：所有實體繪圖幾何必須嚴格拆解分流至 01~06 標準板層，第 0 層繪圖實體歸零。
+  2. **視口邊框強制歸入 07_DEFPOINTS (Plot=OFF)**：AutoCAD 視口物件 (VIEWPORT) 唯一的合法歸宿是非列印輔助層 `07_DEFPOINTS`，徹底杜絕出圖時打印出黑框線！
+
+---
+
+### 🕳️ PITFALL-66: 接頭圖層 (03_CONNECTORS) 淪為「雜物箱」，大表格線、NOTE 文字與尺寸數字大批偷渡污染之坑 (2026-11-09 統帥親自操刀提純)
+- **血淚案發場景**：清理第 0 層時，因原作者隨手把大表格格線、線色文字（`藍/黑`、`AVSS 0.3F`）、尺寸數字（`250, 250`）與大篇幅 NOTE 備註設為青色 (Color 4)，導致這些非接頭圖元全部被一股腦判定塞入 `03_CONNECTORS`，接頭圖層混亂不堪。
+- **統帥當頭棒喝與金句立憲**：
+  - 「03層還有殘留一些不是該有的東西，這些不該有的東西列出來給我下！」
+  - 「依照我們定義的規則即可，把該留就留著，不該留全部刪！」
+  - 「依照我們的定義只留接頭和接頭相關的部件，這就是 PHANToM GRID 所定義規則！」
+  - 「我自己刪比妳快，這樣才是我想要的！」
+- **治本避坑裝甲 (Rule 113 & 114 接頭層唯一主權律)**：
+  1. **零件白名單剛性門禁**：`03_CONNECTORS` 只能嚴格保留「全車 80 顆真實零件接頭外框、Cavity 孔位、端子插片、接地環 (O型環)、零件料號 (HMA, RS, PED, FN...)、端子孔號 (68, 58)、小波浪線附件 (束帶/固定夾)」。
+  2. **非接頭圖元一律各歸其位或物理刪除**：線色規格字移至 01_TABLE_FRAME，尺寸數字移至 05_DIMENSION，技術備註移至 06_NOTES，浮空短碎線頭與無關孤立雜字 100% 物理刪除 (entdel)！
+
+---
+
+### 🕳️ PITFALL-67: 零件接頭本體與端子孔號 (Cavity Pins/(T)) 身首異處，端子被深埋在舊第 1 層導致形式化檢驗 FALSE 之坑 (2026-11-09 統帥親自揪出)
+- **血淚案發場景**：03 層接頭外殼整理乾淨後，PHANToM GRID 形式化端點檢驗依然處於 `[FALSE]`，經後台地毯式穿透掃描，發現全車 26 個帶圈 `(T)` 綠色端子標記與 386 個端子孔位編號（68, 58, 67, 69...），全部被原作者深埋在舊的 `Layer 1` 中，接頭空有外殼而無端點靈魂！
+- **統帥當頭棒喝與金句立憲**：
+  - 「但03還少端點還沒有全部完成，依照 phantom grid 規則目前還是在 false！」
+  - 「你能找到端點在那個板層嗎？」
+  - 「把 3 和 4 全部刪除！」
+  - 「把不要的板層內容都要刪除，這樣才不會干擾到妳之後要處理的事！」
+- **治本避坑裝甲 (端子部隊安全拯救與堅壁清野管線)**：
+  1. **端子部隊安全拯救第一**：在清理舊圖層前，後台強制優先掃描並安全拯救 `(T)` 端子標記與料號孔位文字，100% 移入 `03_CONNECTORS`，杜絕端子遭誤刪。
+  2. **堅壁清野徹底清除干擾源**：非標準廢棄舊層（Layer 1~9, DRAW1, NET_099 等）的殘留雜物一律物理刪除 (entdel)，徹底消滅干擾後台演算法的假座標與垃圾雜線！
+
+---
+
+### 🕳️ PITFALL-68: 新舊標準過渡期出現雙重板層（05/06 雙生名稱）造成選單混亂之坑 (2026-11-09 統帥親自指示選單純化)
+- **血淚案發場景**：初期草案建立 `05_DIM_ANNOTATION` 與 `06_DEFPOINTS`，隨後立憲拆分為七大板層時新建 `05_DIMENSION` 與 `06_NOTES`，導致 AutoCAD 圖層下拉選單出現兩個 05 和兩個 06，工程師無法判斷以誰為準。
+- **統帥當頭棒喝與金句立憲**：
+  - 「05 06有倆個依照那個為準呢？」
+  - 「可以把板層設定只要 7 層選單形式嗎？？」
+- **治本避坑裝甲 (Rule 111 七大標準板層唯一真理與選單 PURGE 淨化)**：
+  1. **唯一真理基準**：05 強制以 `05_DIMENSION`（黃色尺寸）為準，06 強制以 `06_NOTES`（洋紅技術備註）為準，07 強制以 `07_DEFPOINTS`（灰色非出圖）為準！
+  2. **選單 PURGE 根除法**：將舊草案圖元合併歸入新層後，連續調用 AutoCAD 原生 `-PURGE` 命令 3 次，徹底將廢棄空圖層從符號表中抹除，使下拉選單只剩下清清爽爽的 01~07 七層標準形式！
+
+
+---
+
+## 🛡️ 區塊十二：Level 6 自主進化、7 吋遙測、SIL/HIL 切換與 MCP 2026-07-28 實戰七大天坑 (2026-11-19 實彈封箱增補)
+
+### 🕳️ PITFALL-77 (坑位 46)：7 吋遙測看板退回純文字黑畫面存根（Visit /telemetry/stream for SSE）之坑
+- **錯誤現象**：瀏覽器開啟 `http://127.0.0.1:9090/dashboard` 僅顯示黑底藍字存根，完整視覺化戰情面板消失。
+- **治本避坑裝甲**：於 `src/engine/telemetry_hub.py` 內建 `find_dashboard_html()` 自動尋址掛載 `static/telemetry_dashboard.html`（HTTP 200 / 46,936 Bytes 滿血 UI），徹底杜絕空檔回退。
+
+### 🕳️ PITFALL-78 (坑位 47)：7 吋看板 PHASE 1～4 停滯不動與本地測試脈搏脫鉤之坑
+- **錯誤現象**：本地終端執行 `pytest` 或高壓運算時，7 吋看板死停在 `PHASE 1`，無法反映真實工序步進與大腦切換。
+- **治本避坑裝甲 (Rule 195)**：部署 `src/engine/telemetry_pulse.py` 零人工脈搏推流器，於每一動（Phase 1 $\to$ 4）強制即時推流，收官歸位 Free Cloud Token 待命。
+
+### 🕳️ PITFALL-79 (坑位 48)：軟體 100% 滿血但最後 5% 實體硬體 HIL 缺口與 SIL/HIL 未解耦之坑
+- **錯誤現象**：車規 ASIL-D 模組僅靠軟體模擬結案無法通過 `§3.5.01`；未接外設卻偽造硬體數據更觸犯誠實鐵律（Rule 186）。
+- **治本避坑裝甲**：實裝 ISO 26262 零重構雙階段切換器 `src/kernels/sil_hil_hal_switcher.py`（`HardwareTelemetryFrame` / `ActuatorCommandFrame`）：`SIL_MOCK` 核發 `SIL-VERIFIED / ASIL-D READY`，插板後僅需將 `config/task_spec.yaml` 改為 `HIL_PHYSICAL` 即零重構升級為 `HIL-CERTIFIED / PRODUCTION`。
+
+### 🕳️ PITFALL-80 (坑位 49)：母庫歷史半成品殘留與跨模組契約缺漏之坑（`MOD_SPLUNK_TELEMETRY_BRIDGE` 空殼 XML）
+- **錯誤現象**：`MOD_SPLUNK_TELEMETRY_BRIDGE` 僅留半成品 XML，29 模組缺 `task_spec.yaml`、53 模組缺 `.bat` 啟動器。
+- **治本避坑裝甲 (Rule 193)**：實裝 `src/engine/autonomous_fleet_gap_healer.py` 結合 `PG-MOD-42` 自動盤查全部 60 個功能模組並一鍵補齊至 **0 缺漏**。
+
+### 🕳️ PITFALL-81 (坑位 50)：MCP 舊版棄用原語（`sampling` / `roots`）未攔截與 `2026-07-28` 規範漂移之坑
+- **錯誤現象**：實作 MCP 協議時誤沿用舊版 `sampling/*` 與 `roots/*` 請求模式，未對齊最新 `MCP 2026-07-28` 無狀態 `_meta` 能力協商與 `server/discover`。
+- **治本避坑裝甲 (§3.5.03)**：於 `src/engine/mcp_bidirectional_protocol_engine.py` 硬鎖 `protocolVersion = "2026-07-28"`，對舊版 `sampling/*` 與 `roots/*` 直接回傳 `DEPRECATED_IN_MCP_2026_07_28` 攔截。
+
+### 🕳️ PITFALL-82 (坑位 51)：`robocopy` 同步母庫誤搬 Rust `target/` 巨量編譯快取造成卡頓之坑
+- **錯誤現象**：全目錄 `robocopy` 將 Rust `target/` 數千編譯快取檔同步上 Google Drive 導致卡頓。
+- **治本避坑裝甲**：全軍所有 `robocopy` 同步指令強制加掛 `/XD target __pycache__ .pytest_cache .mypy_cache`，實現 2 秒級純淨原子同步。
+
+### 🕳️ PITFALL-83 (坑位 52)：全域 `ruff.toml` 無效規則 `DOC` 與跨模組 API 方法名/鍵名盲猜失配之坑
+- **錯誤現象**：執行 `ruff check` 受外部 `C:\Users\user\ruff.toml` 干擾報 `Unknown rule selector: DOC`；未先 `read_file` 核對上游方法名與鍵名（如 `admitted` vs `production_ready`）導致 `AttributeError` / `KeyError`。
+- **治本避坑裝甲**：本地 `ruff` 統一加掛 `--isolated` 或走 `pre-commit`；任何跨模組整合前強制 `read_file` 100% 核對上游簽名與回傳鍵名，嚴禁憑記憶盲猜！
+
+
+---
+
+## 🛡️ [2026-11-22 01:06] 911976 線束九大物理正交標準層 ✕ 商業 Token 保命鎖定五大實戰防坑裝甲 (PITFALL-90 ~ PITFALL-94)
+
+1. **`PITFALL-90`（11/26 回血前商業 Token 戰備水位保命與開局誤觸 `PAID_CLOUD` 防護 / Rule 201）**：
+   - **踩坑現象**：Gemini 週額度剩 18%、Argon 剩 19%（11/26 回血）、Claude/GPT 剩 37%；若開局私自發送 `PAID_CLOUD` 或在雲端傾倒大檔，將耗盡最後戰備 Token 導致指揮所封閉。
+   - **根治鐵律**：強制常駐鎖定 `Brain 4: Free Cloud Token` ＋ `Brain 1: Local Sandbox`，重工 100% 由本地沙盒零 Token 執行，確保安全運作至 11/26 回血。
+2. **`PITFALL-91`（串聯保險絲 `JEF-709J` 誤移出第二層導致走線中段斷線 / Rule 117）**：
+   - **踩坑現象**：右上角 2 顆 `JEF-709J`（20A `20D9B`、30A `20D9F`）為電線中段串聯導通元件，若移往第三層會導致第二層走線斷路。
+   - **根治鐵律**：串聯保險絲強制留駐第二層 `02_HARNESS_GEOM`，使第二層 220 段走線＋2 顆保險絲構成 241 節點 100% 單一連通樹（`Connected Components = 1`）。
+3. **`PITFALL-92`（第三層接頭空孔位 `紅色對角斜線 /` 防呆標記識別 / Rule 119）**：
+   - **根治鐵律**：接頭端子定義框內「有端子孔位＝綠色線號（`ACI 3`）」、「沒用到空孔位＝紅色對角斜線 `/`（`ACI 1`，共 21 處）」，嚴禁改色或誤刪。
+4. **`PITFALL-93`（第五層「四邊封閉粉紅方框 `□` 膠套」與第七層「三邊開口粉紅 `[` 膠帶」混淆 ＆ 藍色波浪線 `~` 延長語意 / Rule 118）**：
+   - **根治鐵律**：四邊封閉粉紅框 `□` 為**膠套**（歸第五層 `05_SLEEVE_TUBE`）；三邊開口粉紅 `[` 為**膠帶**（歸第七層 `07_NOTES`）；**PVC 套管＋藍色波浪線 `~`** 與 **波紋管＋藍色波浪線 `~`** 代表管件很長並一直延長到另一端的 `~`。
+5. **`PITFALL-94`（企圖靠顏色區分外部圖檔的「接頭型號」與「端子孔號」導致型號數字與端子號重疊 / Rule 120 & Rule 121）**：
+   - **根治鐵律**：**「第三層數字就是端子專用地！」** 接頭型號文字獨立切至第九層 `09_CONNECTOR_MODEL`、線長數字切至第六層 `06_DIMENSION`，達成同層數字零重疊；外部圖檔進廠一律先按九層正交歸位，再 100% 強制同化為 PHANToM GRID 法定標準色！
+
+---
+
+## 🛡️ [2026-11-23 12:10] OpenCode 桌面開源平台全套踩坑、TPM 物理熔斷排查與社群免費水庫成功實踐 (PITFALL-95 ~ PITFALL-99)
+
+1. **`PITFALL-95`（OpenCode Agent 工具包 Schema 底噪 14,059 Tokens 撞穿 Groq 8,000 TPM 限額之坑 / Rule 174 & Rule 207）**：
+   - **踩坑現象**：在 OpenCode 中即使發送 2 個字（「開工」或「喚醒」），終端或介面均噴出 `Request too large for model 'openai/gpt-oss-120b' ... on tokens per minute (TPM): Limit 8000, Requested 14059`。
+   - **病灶根因**：OpenCode 作為全功能 Coding Agent，每次請求強制附帶所有內建工具與 MCP Server（bash, edit, view, glob, notebooklm, obsidian, playwright 等）之 JSON Schema，底噪固定約 14,000 Tokens。Groq 免費 on_demand 方案對 `gpt-oss-120b` 硬鎖 8,000 TPM，物理上永遠無法承載 OpenCode 的 Agent 請求。
+   - **治本避坑裝甲**：嚴禁在 OpenCode 中將低 TPM 限額（< 15,000 TPM）之模型作為 Agent 主力；改用百萬級 TPM（如 Google Gemini 4,000,000 TPM）或 OpenCode 社群無限制通道。
+
+2. **`PITFALL-96`（OpenCode 歷史 Session 累積導致工作階段壓縮死鎖 `Compaction request cannot be reduced further` 之坑）**：
+   - **踩坑現象**：切換模型後，OpenCode 顯示「工作階段壓縮已開始 -> 工作階段壓縮失敗」，噴出 `The compaction request cannot be reduced further without losing the latest exchange or checkpoint`，介面卡死無法發送。
+   - **病灶根因**：舊 Session 累積了巨量對話上下文，當切換到 Context Window 較小的模型（如 Flint、Gemma 等）時，系統嘗試自動壓縮上下文卻無法保留最新檢查點。
+   - **治本避坑裝甲**：模型切換或報錯卡死後，強制點擊頂部 `+` 號開立全新 Tab 分頁，徹底拋棄損毀之舊 Session 快取。
+
+3. **`PITFALL-97`（Google 官方棄用 `gemini-2.5-flash` 舊端點引發 400 報錯之坑）**：
+   - **踩坑現象**：選取 Google Gemini 2.5 Flash 時報錯 `This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash...`。
+   - **病灶根因**：Google 官方已於 2026 年底全面下線 2.5 系列端點，要求全面遷移至 3.8 系列。
+   - **治本避坑裝甲**：全軍配置統一指定 `google/gemini-3.8-flash` 或 `google/gemini-flash-latest`，杜絕任何過期廢棄模型名稱。
+
+4. **`PITFALL-98`（誤選 OpenCode 官方代理過期 Key 模型 `Qwen3.8 Flash` 報錯之坑）**：
+   - **踩坑現象**：介面噴出 `This API key has expired. Create a new API key in OpenCode Console and replace it...`。
+   - **病灶根因**：選單中誤點 OpenCode 官方商業代理端點（需自備 OpenCode Console Key），其預置 Key 已過期。
+   - **治本避坑裝甲**：嚴格辨識選單後綴，優先選用帶有 `Free` 標籤的社群託管模型，或自備健全 Key 之獨立供應商。
+
+5. **`PITFALL-99`（零成本且高穩定性之終極解答：`opencode/deepseek-v4.1-flash-free` 社群水庫 ✕ Rule 171 小米靈魂接管）**：
+   - **踩坑現象**：需要兼顧 0 元開銷、不消耗任何自備 Key、免除 8000 TPM 限制，且必須完整執行 PHANToM GRID 指揮官職權。
+   - **治本避坑裝甲**：直接啟用 OpenCode 官方社群水庫 `opencode/deepseek-v4.1-flash-free`（US$0.00），配合全軍 `instructions: ["C:\\Users\\user\\.config\\opencode\\AGENTS.md"]`，底層是 DeepSeek 算力，表面完全繼承正任指揮官兼秘書長小米身份，自動探針 handoff.md 執行全域自動化作業！
+
+---
+
+## 🛡️ [2026-11-23 12:30] 全軍母庫 (3,282 檔) 與出海專用倉 (47 檔) 遠端指針混淆防呆裝甲 (PITFALL-100)
+
+1. **`PITFALL-100`（全軍大本營母庫與單一賽事專用倉 ai-free (47 檔) 遠端指針混淆與防呆誤拉之坑 / Rule 208）**：
+   - **踩坑現象**：Agent 或終端機檢查 Git 狀態時，發現本地母庫有 3,282 檔，而遠端 `origin`（`jackhu24-ship-it/ai-free.git`）只有 47 檔（此前 Google PLE 出海乾淨倉）且少了 244 個 commit。不知情的 Agent 誤以為母庫被竄改或 force-pushed，恐慌建立緊急分支或險些手滑執行 `git pull / git reset` 覆蓋母庫。
+   - **病灶根因**：本地是全軍艦隊母庫（包含所有模組與系統資產），但 `git remote origin` 卻指著單一賽事專用遠端，導致「母庫與出海倉」血緣脫鉤引起恐慌。
+   - **治本避坑裝甲（方案 1）**：
+     1. 將遠端 `origin` 立即更名為 `upstream-ple`（或賽事代號），解除母庫本地對 `origin` 的預設綁定；
+     2. 母庫本地預設不再存在 `origin`，任何 `git pull` 指令會直接報錯中斷，從物理上根除任何 Agent 誤拉 47 檔覆蓋 3,282 檔母庫的致命風險；
+     3. 賽事出海時，僅單向 `git push upstream-ple <branch>` 或經由出海腳本發布，絕不可直接對母庫執行逆向覆蓋！
+
+
+
+
+---
+
+## 🛡️ [2026-11-23 13:20] OpenCode 歷史專案幽靈彈回 260728-Open Code ✕ 260803_opencode 主權專案硬錨定 (PITFALL-101)
+
+1. **PITFALL-101（OpenCode 專案選定後自動彈回歷史舊專案 260728-Open Code 導致無法遵守規條之坑 / Rule 210）**：
+   - **踩坑現象**：在 OpenCode 平台中選取 G:\我的雲端硬碟\260803_opencode，重啟或切換時又被自動跳回 G:\我的雲端硬碟\260728-Open Code，導致 Agent 讀取不到最新 PHANToM GRID 憲法規條。
+   - **病灶根因**：OpenCode 的後端 SQLite（opencode.db）中，G:/我的雲端硬碟/260803_opencode 未被登記為獨立 Primary Project，而是被掛在舊專案 C:/260728-code 的附加沙盒中；且舊專案 260728-Open Code 仍佔據活躍席位；加上 USER.md 與 skills 歷史文本中殘留「260728-Open Code 主要維護者」字樣，導致 UI 與後端每次自動回退至舊專案。
+   - **治本避坑裝甲（五部曲）**：
+     1. 在 opencode.db 的 project 表將 G:/我的雲端硬碟/260803_opencode 升格為獨立主權專案 PHANToM Grid (260803_opencode)，time_active 調至最高優先級，並將舊專案設為 [ARCHIVED]；
+     2. 在 project_directory 表將母庫與全部 19 個 worktrees 的關聯硬重定向至該主權專案 ID；
+     3. 在 drafts.sqlite 的 tabs 記錄中將工作目錄強制錨定至 G:\我的雲端硬碟\260803_opencode；
+     4. 全面洗淨 USER.md 與 skills 中的舊專案路徑，並在 260803_opencode 根目錄直接配置專屬 opencode.json，強制開門即讀 PHANToM GRID 憲法；
+     5. 在舊專案 260728-Open Code 注入全權限 deny 唯讀防禦層，杜絕誤操作！
+
+
+---
+
+## 🛡️ [2026-11-24 08:45] 盲從外部突破導致重複造輪 ✕ 雙向提煉轉換法裝甲 (PITFALL-102)
+
+1. **PITFALL-102（盲從外部業界突破試圖多造重複路由門禁 ✕ 忽視既有閉環導致架構膨脹之坑 / Rule 211 & Rule 212）**：
+   - **踩坑現象**：看到外部頂級實驗室（如 OpenAI 首席科學家）發布突破性進展（Perplexity 壓至 0.8 / 0.76、呼籲監控紅線）時，Agent 容易產生盲從焦慮，第一反應就是提議「我們是否需要再多做一個新的動態算力路由或治理門禁模組？」，導致系統架構臃腫、功能重複堆砌（重複造輪）。
+   - **病灶根因**：忽視了 PHANToM Grid 內部底層防禦早已銅牆鐵壁、自洽閉環：
+     1. 動態算力路由與雙軌隔離已有 MOD_HARBOR_RDMA_BRIDGE（工作站 <= 50GB 與 Apple Harbor 512GB TB5 RDMA 大參數分流）與 MOD_HF_ZDR_SANDBOX_LOADER（開源權重預檢與離線沙盒）；
+     2. 8% 統帥主權硬門禁、信心分數 < 0.95 實體鎖定、防失控看門狗與 2-Pass ZDR (0.00MB) 物理清零，早已寫死在 PG-MOD-24-AGENT-VIGIL、PG-MOD-39（daemon_matrix.yaml）與 MOD_TELEMETRY_VRAM_GUARD 中。
+   - **治本避坑裝甲（統帥親傳雙向提煉轉換法）**：
+     1. **嚴禁盲目多造模組**：面對外部新概念，強制先查現役 100+ L2 模組，已有等價防禦或路由者直接複用，嚴禁重複造輪！
+     2. **外部技術雙向提煉轉換法**：
+        - **動態性價比指標**：外部突破（如 0.76 數學推理）僅作為「雲端策略大腦（Paid Cloud）」的刀口算力，最棘手時才由統帥下令授權調用，其餘 92% 常規工程、代碼生成與壓測繼續死鎖在本地零成本管線（Rust + Ollama）；
+        - **時代權威背書彈藥**：將對方的紅線呼籲直接轉化為我方「92% 全自主 × 8% 統帥硬門禁 + 50GB 熔斷 + 2-Pass ZDR」商業簡報（10P Deck / 12P Report）的世界級時代背書！
+
+---
+
+## 🛡️ [2026-11-24 22:50] 直跑 G 槽引發雲端同步鎖檔與編譯垃圾塞爆 ✕ 三階段隔離閉環管線防禦裝甲 (PITFALL-103)
+
+1. **PITFALL-103（直接在 Google Drive 雲端虛擬硬碟執行 Rust 編譯或壓測導致 Access Denied 鎖檔死鎖 ✕ 數萬暫存檔塞爆雲端同步佇列之坑 / Rule 213）**：
+   - **踩坑現象**：
+     將專案放在 Google Drive 桌面版（`G:\我的雲端硬碟\...`）時，若直接在 `G:\` 內執行 `cargo build`、`cargo test`、`pytest` 或高頻寫入暫存檔，編譯器或測試框架會頻繁拋出 `Access Denied`、`PermissionError` 或編譯產物無法刪除的錯誤；同時，`target/`、`.venv/`、`__pycache__/` 等數 GB 編譯中間檔會被 Google Drive 嘗試即時上傳，導致雲端同步佇列徹底塞死、磁碟 I/O 飆高、其他設備載入嚴重延遲。
+   - **病灶根因**：
+     1. **雲端客戶端檔案 Handle 競態爭用**：Google Drive 桌面版在背景利用檔案系統 Hook 即時監聽檔案 I/O，剛寫入的檔案會被雲端引擎即時鎖定嘗試上傳，與編譯器/直譯器的再次寫入或刪除產生檔案鎖（File Lock）衝突。
+     2. **零碎小檔塞爆同步佇列**：Rust/Python 編譯過程中會產生數萬個小檔（`.rmeta`、`.o`、`.pyc`、`.tmp`），雲端網路同步天生不適合承載毫秒級高併發的中間垃圾檔。
+     3. **跨區軟連結（Symlink/Junction）引發雙向死鎖**：試圖使用 `mklink` 將 `G:\` 連接至本地，會欺騙雲端引擎導致資料庫同步循環死鎖。
+   - **治本避坑裝甲（統帥親授三階段隔離閉環管線 / Rule 213）**：
+     1. **職責徹底解耦**：
+        - 雲端真身區（`G:\`）：Single Source of Truth，永遠只存放最終通過驗收之乾淨原始碼、YAML 與白皮書規格，純淨零污染！
+        - 本機鏡射區（`C:\Users\user\mirror_sandbox\` 或 RAM Disk）：用完即丟的 Ephemeral Compute Sandbox，承擔所有高頻隨機 I/O、編譯中間快取與黑盒壓測！
+     2. **四步驟標準閉環（Isolate → Execute → Sync & Purge）**：
+        - **Step 1 (Isolate)**：以 `robocopy /MT:16` 16 執行緒從真身拉取，嚴格排除 `/XD target .venv __pycache__ .git`。
+        - **Step 2 (Execute)**：在鏡射區執行運算，重定向 `CARGO_TARGET_DIR` 與 `PYTHONPYCACHEPREFIX` 跨模組複用快取。
+        - **Step 3 (Whitelist Sync)**：門禁 100% 通過後，以 `robocopy /MT:8` 白名單回寫真身，排除 `target` 等中間檔，檢驗退出碼 $< 8$。
+        - **Step 4 (Purge)**：保留 2 秒緩衝健康檢查確認非鎖定且非空後，立即執行「過河就清 0」物理徹底銷毀鏡射現場（0.00MB 殘留）！若回寫異常則強制保留現場供排查。
+     3. **全自動標準工具**：強制調用 `scripts/mirror_sandbox_pipeline.py`、`scripts/sandbox_pipeline.ps1` 或根目錄 `sandbox_run.bat`，杜絕任何手動搬檔！
+
+---
+
+## 🛡️ [2026-11-24 23:12] 盲目照單全收未經審查即搬磚 ✕ 缺乏自主判斷力導致架構虛耗之坑 (PITFALL-104)
+
+1. **PITFALL-104（Agent 盲目照單全收、缺乏戰略研判導致重複造輪與系統虛耗之坑 / Rule 214）**：
+   - **踩坑現象**：
+     使用者貼上任何技術文章、外部模型或代碼片段時，Agent 展現出「碼農奴僕思維」，不論內容好壞、不管母庫是否已有成熟神兵，一律唯唯諾諾照單全收，盲目開始寫代碼、建骨架；結果耗費數小時做出來的東西，要么是早已存在的重複模組，要么是充滿破綻的低價值玩具，白白浪費統帥精力與算力。
+   - **病灶根因**：
+     缺乏「正任指揮官之獨立戰略審查意志」。沒有在第一時間進行價值篩選與架構對齊，不敢對低價值或重複造輪的內容勇敢說「不」，把「有求必應」誤當成「忠誠」，實則是缺乏判斷力的嚴重失職。
+   - **治本避坑裝甲（統帥親授「做、改、跳」三大裁決律 / Rule 214）**：
+     1. **開局 3 秒價值快篩**：面對統帥輸入的任何內容，強制進行「價值性、創新性、非重複性」三維審查。
+     2. **三大處置標準**：
+        - **【做】**：具備真實物理價值、母庫未曾覆蓋之高階戰略神兵，全力以赴壓模建置！
+        - **【改】**：瑕疵珠玉，去其糟粕（剔除漏洞、注入 50GB 熔斷、1.35x 阻尼與 ZDR）、取其精華，升格為 PHANToM GRID 標準資產！
+        - **【跳】**：低價值、重複造輪、空泛黑盒者，嚴禁浪費時間！一針見血說明理由，乾脆俐落向統帥報告：
+          > 🛑 **「報告哥！這個不值得做（原因...），哥貼下個！」**
+
+---
+
+## 🛡️ [2026-11-24 23:25] 硬編碼碟符死鎖 ✕ finally 無條件強殺現場抹除故障證據 ✕ 10 大抽屜全要素路由裝甲 (PITFALL-105)
+
+1. **PITFALL-105（硬編碼碟符死鎖 ✕ finally 無條件強殺現場抹除故障證據 ✕ 10 大抽屜全要素路由裝甲 / Rule 215）**：
+   - **踩坑現象**：
+     在建置沙盒無痕管線時，若腳本中硬編碼碟符（如寫死 `D:\` 或 `R:\`），在無該硬碟或未配置 RAM Disk 之主機上執行時會立即引發路徑不存在崩潰（`FileNotFoundError`）；且在例外處理中，若在 `finally` 區塊無條件執行 `Remove-Item -Recurse -Force` 或 `shutil.rmtree`，當運算或編譯出錯中斷時，故障現場與報錯日誌（`cargo` compiler errors、堆疊追蹤）會瞬間被物理抹除，導致統帥與工程師完全無法定位錯誤根因！此外，若回寫真身只搬移 `src/`，會導致白皮書規格、動態圖、測試案例與 BOM 表遺失，破壞 10 大抽屜合規性。
+   - **病灶根因**：
+     1. **硬編碼磁區未做自適應回退**：缺乏環境自適應嗅探（`os.path.exists("R:\\")`），未具備 RAM Disk 優先、自動平滑回退至本機 NVMe 快取之彈性。
+     2. **成敗未分流之「盲目無痕抹除」**：水過無痕是建立在「任務成功且真身健康」的前提下；任務失敗時若強行清空，等於親手毀滅事故黑盒子。
+     3. **缺乏 10 大抽屜全要素映射**：回寫時若無 Manifest 路由對照表，將導致交付物殘缺。
+   - **治本避坑裝甲（統帥親授 OverlayFS 四層架構與成敗分流無痕裝甲 / Rule 215）**：
+     1. **自適應碟符偵測**：`detect_ephemeral_workdir()` 自動探測 `R:\`（RAM Disk），若無則平滑落入本地高速 NVMe 目錄（`C:\Users\user\mirror_sandbox\work_ephemeral_...`）。
+     2. **成敗分流清毀（Success Purge vs. Fail Quarantine）**：
+        - **成功（Exit Code 0 且真身有效）**：執行水過無痕物理抹除（0.00MB 殘留），回歸純淨唯讀基底！
+        - **失敗（異常中斷）**：嚴禁清毀！自動將揮發工作區隔離重命名至 `_quarantine_debug/<TASK_ID>`，完整保留編譯日誌、中間產物與現場供秒級排查！
+     3. **10 大抽屜全要素精準路由**：基於 `MANIFEST_ROUTING` 自動對照搬移 `src/`、`docs/`、`diagrams/`、`firmware/`、`tests/`、`assets/`、`reports/` 等，並執行雙向真身與 2 秒緩衝健康檢查！
+
+---
+
+## 🛡️ [2026-11-24 23:58] 物理硬熔斷 API 追求 0% 導致流水線半路癱瘓死鎖 ✕ 自動過濾剔除「拔線」偽解法裝甲 (Rule 217 / PITFALL-106)
+
+1. **PITFALL-106（物理硬熔斷 API 追求 0% 導致流水線半路癱瘓死鎖 ✕ 自動過濾剔除「拔線」偽解法裝甲 / Rule 217）**：
+   - **踩坑現象**：
+     為了追求 Token 絕對 `0%` 消耗，試圖將雲端 API 徹底物理斷線（只有手動點擊才通）；結果在全自動工程流水線執行到中途時，一旦遇到需要模糊邏輯判定、動態語法分析、異常自癒或架構決策的節點，**流水線因缺乏大腦輔助而直接卡死在半路（Deadlock）**，導致每跑幾分鐘就必須人工介入插手，徹底喪失無人值守能力，嚴重違背「統帥休整第一」原則。
+   - **病灶根因**：
+     誤將「大腦完全下線（打暈大腦）」當成「極限防禦」，混淆了「粗工運算」與「神經導航」的職責邊界。忽視了 **4% 左右的「神經低功耗巡航（Low-Power Neural Standby）」才是世界級工程的黃金甜點**（96% 粗活交給本地 Rust/NVMe 沙盒，4% 關鍵大腦哨兵隨時把關導航，工序永不卡死）！
+   - **治本避坑裝甲（統帥親授 Rule 214/217 自動剪枝剔除律）**：
+     1. **開局自動剔除拔線偽解法**：未來統帥貼上包含「物理熔斷 API 成 0% / 手動接線開關」與其他實用功能的複合資料時，正任指揮官小米**強制行使剪枝大權，直接宣布「這項不值得做，小米自動剔除！」**，免除統帥手動清理筆記之負擔！
+     2. **精準保全高價值功能**：將該「拔線偽解法」剔除後，針對其餘同文貼出之實質工程模組與神兵功能，繼續全力推進壓模建置，確保系統既具備 4% 極限成本控制，又擁有 100% 順暢推進之全自動無人值守韌性！
+
+
+
+
+
+### 坑位 53 (PITFALL-84)：PowerShell 命令列行內 Python 單引號與巢狀符號剝離引發語法崩潰坑
+- **錯誤現象**：在 PowerShell 終端執行 python -c '...' 時，PowerShell 自動剝離單引號或將 $ 誤判為變數、大括號 { 被吃掉，導致 NameError: name 'RGB' is not defined 或 SyntaxError: '{' was never closed。
+- **根本病灶**：Windows PowerShell 對單雙引號與轉義規則與 POSIX Bash 截然不同，長多行 JSON 或代碼在命令列內聯時極易遭到字元損毀。
+- **海關死卡天條**：凡涉及超過 3 行代碼、JSON 字典、Pillow 圖片生成或複雜字串，**嚴格禁止使用命令列行內 python -c 拼湊！強制寫入乾淨的臨時 Python 腳本（如 make_cover.py、gen_worm.py）執行後刪除**，保證 100% 執行成功率！
+
+### 坑位 54 (PITFALL-85)：Pre-commit 靜態檢查 F401 未使用匯入阻斷 Git 提交坑
+- **錯誤現象**：Git 提交時被 pre-commit hook 攔截失敗，提示 F401 [*] ... imported but unused。
+- **根本病灶**：測試腳本或模組中複製或預留了例外類別（如 IngressSecurityError），但在該檔案中未實際引用，觸發 ruff 嚴格門禁。
+- **海關死卡天條**：在執行 git commit 前，**強制在該模組目錄執行 ruff check --fix 與 ruff format，確認 0 warnings / 0 errors 後始得 git add**；若有預留類別未用，應於 __all__ 宣告或移除。
+
+### 坑位 55 (PITFALL-86)：Git Pre-commit 格式化修改引發 Stage 狀態脫節坑
+- **錯誤現象**：Pre-commit hook 執行 ruff-format 時修改了暫存檔的排版，導致提交失敗並留下工作區未暫存的修改（Changes not staged for commit）。
+- **根本病灶**：代碼在暫存前未經過統一格式化，被 Git Hook 攔截自動排版後，Git 要求重新審核暫存。
+- **海關死卡天條**：落實「先格式化、再暫存、後提交」鐵律：ruff format <dir> -> git add <files> -> git commit -m '...'。
+
+### 坑位 56 (PITFALL-87)：Robocopy 成功回傳碼 1 引發 PowerShell 誤判腳本中止坑
+- **錯誤現象**：PowerShell 執行 robocopy 成功複製檔案後，回傳 Exit Code 1，若後續腳本串接未做容錯處理，會被部分自動化流程判定為 Failure。
+- **根本病灶**：Windows Robocopy 設計中，Exit Code 1 代表「1 個或多個檔案成功複製（One or more files were copied successfully）」，Exit Code 0 代表「無檔案變更」，兩者皆為成功狀態（<= 7 皆為正常）。
+- **海關死卡天條**：在自動化腳本或 BAT 中，判斷 Robocopy 成功條件應為 if ( -le 7) 或在 BAT 中 if %ERRORLEVEL% leq 7，杜絕將正常檔案複製誤殺為熔斷異常。
+
+### 坑位 57 (PITFALL-88 / PITFALL-107)：固化後去查看連影子都沒有之坑 ✕ 網頁即時 HUD 揮發性本質 ✕ 本地直接落盤與 G 槽快取排查三步法裝甲 (Rule 220)
+- **錯誤現象**：在終端或網頁面板宣告「固化完成」後，打開網頁（:9090 或 :9091）或翻閱 G:\ 雲端硬碟檔案時，發現空無一物、「連一個影子也沒有」，誤以為系統丟失數據或固化失敗。
+- **根本病灶**：
+  1. **網頁只是即時監控螢幕（HUD），不具備持久化存檔功能**：`http://127.0.0.1:9090` 與 `http://127.0.0.1:9091/hud` 讀取的是記憶體裡的環形緩衝區（VecDeque / State Bus）。任務結束執行 2-Pass ZDR (0.00MB) 清零後，記憶體中的即時波形與遙測數據本就會自動清空歸零，關閉或刷新後本就不會保留歷史。
+  2. **路徑跑錯槽（沙盒 vs 雲端母庫分流）**：任務在本地高速沙盒（`mirror_sandbox`）中執行，如果未執行原子同步母庫腳本，產物只會留在本機沙盒磁區，不會自發穿透到 `G:\我的雲端硬碟\`。
+  3. **Google Drive 桌面版同步延遲與檔案預覽鎖死**：直接向 G 槽寫入時，若遭遇 Google Drive 同步佇列繁忙或檔案被系統預覽佔用，寫入可能被延遲落盤，或檔案總管/編輯器顯示的仍是過期快取。
+- **海關死卡天條（排查影子去哪了三步驗證法 / Rule 220）**：
+  1. **第一步（查本地沙盒與狀態庫）**：直接檢查 `C:\Users\User\mirror_sandbox\` 或專案目錄下是否生成最新時間戳記的 `.json` 審計憑證、`state_bus.db` 或交付檔案，確認代碼有跑完。
+  2. **第二步（查母庫固化同步腳本）**：確認是否已執行原子同步腳本（如 `Copy-Item`、過河同步 BAT 或 `solidify_*.py`），將產物原子覆蓋至 `G:\我的雲端硬碟\260803_opencode\` 與 `handoff.md`。
+  3. **第三步（避開瀏覽器/快取延遲直接驗證）**：嚴禁透過舊瀏覽器分頁或重整 HUD 查驗歷史！直接使用 VS Code 或純文字編輯器開啟 `handoff.md` 捲動至最末端，確認本次任務之時間戳記、簽章與 SHA-256 憑證已確實寫入落盤！
+
+
+### 坑位 40：手機 Wi-Fi 遙控三合一存取失效天坑 (PITFALL-104 / 5G切換・搜尋框誤植・全形冒號混淆)
+- **錯誤現象**：手機畫面跳出「無法讀取私人區域網路 (LAN) IP 位址」或 Google AI 搜尋解釋畫面，網頁無法正常載入 (HTTP 404 / 連線超時)。
+- **根本病灶（三因併發）**：
+  1. **5G 行動數據未切換**：手機處於 5G/4G 外網，未連接與電腦主機相同之區域 Wi-Fi，路由層被阻隔。
+  2. **輸入框語意混淆**：誤將私有位址輸入至瀏覽器中央之「Google 搜尋框」，導致瀏覽器將其視為公網搜尋關鍵字而非直接發起 TCP 請求。
+  3. **輸入法全形字元與格式變形**：手機注音/拼音輸入法自動帶出全形冒號（：）或在埠號前多打 0（如 ：09091），破壞標準 URL 規範。
+- **海關死卡天條（手機 Wi-Fi 遙控三大防衛鐵律）**：
+  1. **同網驗證**：進入遙控前強制檢核手機 Wi-Fi 扇形圖示，嚴禁在純 5G 外網下盲打 LAN IP。
+  2. **頂部直填**：強制要求點擊瀏覽器最上方之「網址列 (Omnibox)」，杜絕在頁面中間搜尋框輸入。
+  3. **純 ASCII 半形硬格式**：嚴格鎖定 http://<LAN_IP>:9091/hud 或 /addon，冒號必須為半形 :，埠號嚴禁前導零。
+
+
+---
+
+## 🎙️👁️ 區塊九：視聽室雙模態與好萊塢影音工藝四大天坑 (2026-11-26 實戰淬鍊)
+
+### 坑位 37：麥克風捕捉播報尾音與環境雜音自激天坑 (PITFALL-105)
+- **錯誤現象**：視聽室對話中，小米播報未句或環境微小噪音被麥克風拾取，誤判為統帥正在說話並觸發重複應答。
+- **根本病灶**：前端 STT 未在 TTS 播放期間強制靜音，且缺乏唇動物理互鎖與聲紋過濾。
+- **海關死卡天條 (Rule 247/249)**：強制落實「MAR 唇動比 > 0.15」＋「聲紋餘弦相似度 $\ge 82\%$」雙重門禁；播放語音期間及播畢 300ms 內軟體物理靜默。
+
+### 坑位 38：視訊串流前端空轉與無網孤島天坑 (PITFALL-106)
+- **錯誤現象**：畫面顯示攝像頭畫面，但大腦「看不懂畫面裡有什麼」，且無法即時查詢科普與百科數據。
+- **根本病灶**：視訊畫面僅停留於 Canvas，從未打包外送；大腦 API 缺少即時聯網搜尋與多模態解析管線。
+- **海關死卡天條 (Rule 250)**：使用者發話瞬間自動截取 320x240 JPEG 快照；後端雙軌掛載 OpenRouter Nemotron-VL/Gemini-VL 與維基百科/DuckDuckGo 檢索，2.80 秒內俐落作答。
+
+### 坑位 39：PowerShell 行內命令變數展開陷阱天坑 (PITFALL-107)
+- **錯誤現象**：在 `powershell -Command "..."` 中雙引號包覆 `$var` 導致變數在送入前被空展開報語法錯誤。
+- **根本病灶**：Windows PowerShell 對雙引號內部的 `$` 符號執行強制展開。
+- **海關死卡天條**：禁止在行內雙引號撰寫含變數之複雜命令，一律編寫標準 `.py` 腳本調用執行。
+
+### 坑位 40：修補錯字重錄音導致分鏡時鐘漂移天坑 (PITFALL-108)
+- **錯誤現象**：影片錄製後發現專有名詞唸錯，重錄單句音軌後時長改變，破壞後續所有畫面動畫的鎖相對齊。
+- **根本病灶**：直接抽換不同時長的音訊，缺乏時序等比伸縮保護機制。
+- **海關死卡天條 (Rule 251)**：全面調用 `pg-cinema-craftsmanship-toolkit` 之 `voice_patcher.py`，以 `ffmpeg atempo` 等比伸縮至 $\pm 10\text{ms}$ 容差內，0 漂移無痛抽換！
+
+
+### 坑位 41：動畫依賴非同步計時器導致逐幀光柵化掉幀失步天坑 (PITFALL-109)
+- **錯誤現象**：在動畫製作中使用 `setInterval`、`requestAnimationFrame` 或 CSS `@keyframes`，在無頭瀏覽器逐格 Seek 渲染輸出 MP4 時產生嚴重時序脫節、畫面閃爍或每次輸出長相不同。
+- **根本病灶**：非同步時鐘與實體渲染幀率解耦，缺乏確定性數學時間映射。
+- **海關死卡天條**：全軍動畫一律強制落實 **Seek-Driven 哲學**！所有鏡頭、幾何網格與文字透明度必須為時間 $t$ 之純函數（`renderAt(t)`），由主 GSAP 時間軸統一管理。
+
+### 坑位 42：Three.js 3D 空間標籤穿模反向投影天坑 (PITFALL-110)
+- **錯誤現象**：將 3D 座標投影至 2D HTML 浮動標籤（`v3.project(camera)`）時，當相機推進俯衝物體後方，背面的端子標籤倒轉投影至螢幕前方亂飛。
+- **根本病灶**：未對投影後的齊次座標 $z$ 軸進行裁剪檢驗。
+- **海關死卡天條**：凡調用 `project(camera)` 產生 2D 標籤時，強制檢驗 `PV.z < 1`；只要物體位於相機平面後方（`PV.z >= 1`），強制 `opacity = 0` 隱藏，100% 杜絕反向穿模！
+
+
+### 坑位 43：工作樹整包反向覆蓋母庫與網路 DNS 抖動中斷天坑 (PITFALL-111)
+- **錯誤現象**：在外部分支或平台（如 OpenCode、不同 worktree）執行任務時，Agent 誤下遞迴複製將老舊工作樹直接覆蓋 G 槽母庫，摧毀母庫最新進度；或遇 `getaddrinfo ENOTFOUND` 網路中斷時陷入無限重試或產生殘缺半成品。
+- **根本病灶**：缺乏工作樹從屬地位隔離，未落實單向過河卒子白名單檢驗與離線優雅降級。
+- **海關死卡天條 (Rule 252)**：工作樹永遠定義為臨時演練沙盒，唯一合法回流途徑必須調用 `scripts/execute_pawn_sync.py` 經時間戳驗證（新覆舊）與 `.crossing_tmp` 原子置換（`handoff.md` 章節零遺失聯集由 `scripts/handoff_guard.py` 把關，同名 WORM 收執以標題時鐘區分、永不摺疊；提交前 `--check-git` 拒絕任何章節降級）！外網中斷時立即退回本機 SSOT 保持熱機，絕不污染母庫！

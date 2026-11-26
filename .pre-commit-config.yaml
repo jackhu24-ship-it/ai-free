@@ -14,3 +14,12 @@
       - id: mypy
         args: [--ignore-missing-imports]
         files: ^(tests/|ai/|bridge/)
+
+  - repo: local
+    hooks:
+      - id: handoff-integrity-guard
+        name: handoff integrity guard (no section loss / PITFALL-111)
+        entry: python scripts/handoff_guard.py --check-git
+        language: system
+        files: ^handoff\.md$
+        pass_filenames: false
