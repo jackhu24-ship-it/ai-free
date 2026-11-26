@@ -1,0 +1,21 @@
+stateDiagram-v2
+    [*] --> STANDBY: 認知世界模型與證明器待命
+
+    STANDBY --> LATENT_ENCODING: 接收環境觀測嵌入 s(t)
+    LATENT_ENCODING --> VJEPA_PREDICTION: 抽象特徵因果預測 (未來 15 秒)
+    VJEPA_PREDICTION --> VRAM_CHECK: 顯存 小於 50GB 監控哨兵
+    
+    VRAM_CHECK --> VRAM_PRUNE: 顯存超標 (啟動特徵降維剪枝)
+    VRAM_PRUNE --> STANDBY: 熔斷回滾
+    
+    VRAM_CHECK --> THEOREM_FORMULATION: 轉化為形式化狀態機引理
+    THEOREM_FORMULATION --> LEAN4_COMPILE: Lean 4 互動定理證明編譯器
+    
+    LEAN4_COMPILE --> PROOF_FAILED: 引理存在矛盾或邏輯漏洞
+    PROOF_FAILED --> STANDBY: 熔斷回滾，觸發決策重思
+    
+    LEAN4_COMPILE --> PROOF_PASSED: 形式化證明 100% 成立 (No Sorry)
+    PROOF_PASSED --> CUSTOMS_DOUBLE_SIGN: 海關加蓋 SHA-256 雙簽印章
+    CUSTOMS_DOUBLE_SIGN --> HARDWARE_EXECUTE: 放行 Rust 微內核硬體執行
+    HARDWARE_EXECUTE --> ZDR_PURGE: 0xAA 至 0x00 物理清零銷毀
+    ZDR_PURGE --> STANDBY: 狀態歸零待命 (0.00 MB 殘留)

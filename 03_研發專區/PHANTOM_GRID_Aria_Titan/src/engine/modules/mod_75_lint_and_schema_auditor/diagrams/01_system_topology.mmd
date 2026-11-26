@@ -1,0 +1,22 @@
+graph TD
+    subgraph Target_Workspace [待審產出專案]
+        D1["docs/SPEC_*.md"]
+        D2["diagrams/*.mmd"]
+        S1["src/runner.py"]
+        K1["src/kernels/*"]
+    end
+
+    subgraph MOD_75_Auditor [MOD_75 靜態結構與排版硬門禁稽核引擎]
+        K_AST["ASTSyntaxGuard<br/>(語法與結構編譯核)"]
+        E_DOC["DocIntegrityEngine<br/>(文件真實性與交叉核對引擎)"]
+        R_RUN["SchemaAuditorRunner<br/>(四階段主權狀態機)"]
+    end
+
+    subgraph Terminal_Governance [主權門禁放行]
+        WORM["WORM 收執簽章 (PG-RECEIPT-LINT-)"]
+        ZDR["2-Pass ZDR (0.00 MB 置零)"]
+    end
+
+    Target_Workspace --> R_RUN
+    R_RUN --> K_AST & E_DOC
+    K_AST & E_DOC --> Terminal_Governance

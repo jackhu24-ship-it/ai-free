@@ -1,0 +1,12 @@
+stateDiagram-v2
+    [*] --> STANDBY: Boot Node (VRAM Clean)
+    STANDBY --> INGRESS: Anna Webhook / CLI Task Received
+    INGRESS --> CONTRACT_VERIFY: Validate Pydantic Schema
+    CONTRACT_VERIFY --> LOCAL_COMPUTE: Low-Latency Tool Execution
+    CONTRACT_VERIFY --> ERROR_REJECT: Schema Mismatch (Drop & Alert)
+    LOCAL_COMPUTE --> CHAOS_MONITOR: Watchdog Health Heartbeat
+    CHAOS_MONITOR --> SANITIZATION: Execution Complete (PASS)
+    CHAOS_MONITOR --> SAFE_STATE_LIMP: Watchdog Timeout (>50ms)
+    SAFE_STATE_LIMP --> SANITIZATION: Flush RingBuffer
+    SANITIZATION --> ZERO_RESIDUAL: 2-Pass ZDR (0xAA -> 0x00)
+    ZERO_RESIDUAL --> STANDBY: 0.00MB Leak Verified

@@ -1,3 +1,7 @@
+import sys
+import os
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 """
 🏛️ PHANTOM GRID // Amazon Developer Hackathon 2026: Build, Ship, Shape
 Official 16:9 Showcase Banner & Thumbnail Generator (1920x1080)
@@ -98,11 +102,22 @@ def generate_banner():
     draw.text((width - 530, footer_box_y + 98), "100.0% ZERO-DOWNTIME", fill=(16, 185, 129), font=font_card_v)
     draw.text((width - 530, footer_box_y + 148), "FAST-MCP PROTOCOL CERTIFIED", fill=(56, 189, 248), font=font_footer_t)
 
-    # Save to Tournament Directory
-    out_dir = r"G:\我的雲端硬碟\260803_opencode\01_賽事專區\202610_Amazon_Developer_Alexa_SRE_Hub\03_封面圖_CoverImage_16x9"
-    out_path = os.path.join(out_dir, "cover_banner_16x9.png")
-    img.save(out_path, "PNG")
-    print(f"✅ Flagship corrected banner successfully saved to: {out_path}")
+    # Save to Tournament Directory (Local + G-Drive Dual Sync)
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    local_path = os.path.join(script_dir, "cover_image_16x9.png")
+    local_banner = os.path.join(script_dir, "cover_banner_16x9.png")
+    img.save(local_path, "PNG")
+    img.save(local_banner, "PNG")
+    print(f"✅ Local banner saved to: {local_path}")
+
+    gdrive_dir = r"G:\我的雲端硬碟\260803_opencode\01_賽事專區\202610_Amazon_Developer_Alexa_SRE_Hub\03_封面圖_CoverImage_16x9"
+    try:
+        os.makedirs(gdrive_dir, exist_ok=True)
+        gdrive_path = os.path.join(gdrive_dir, "cover_image_16x9.png")
+        img.save(gdrive_path, "PNG")
+        print(f"✅ G-Drive synced banner saved to: {gdrive_path}")
+    except Exception as e:
+        print(f"⚠️ G-Drive mirror warning: {e}")
 
 if __name__ == "__main__":
     generate_banner()

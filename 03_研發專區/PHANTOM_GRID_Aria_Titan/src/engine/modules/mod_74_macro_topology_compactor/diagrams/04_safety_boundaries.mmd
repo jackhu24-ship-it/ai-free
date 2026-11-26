@@ -1,0 +1,21 @@
+graph LR
+    subgraph Cognitive_Hazard [認知過載危險區 (Banned on Slides)]
+        FullFFI[C-ABI FFI 記憶體指標]
+        DriverInterrupts[微秒級中斷調度]
+        ThirtyMicroservices[30 個微服務拓撲蜘蛛網]
+    end
+
+    subgraph Damping_Compressor [PHANToM 語義阻尼壓縮層]
+        AbstractionLayer[高階抽象映射器]
+        ThreeBoxGovernor[三箱收斂控制器]
+    end
+
+    subgraph Slide_Safe_Zone [評審簡報安全區 (Slide-Safe)]
+        MacroBox1[1. 異質即時資料源]
+        MacroBox2[2. PHANToM 主權引擎]
+        MacroBox3[3. 秒級決策與收益輸出]
+    end
+
+    Cognitive_Hazard --> AbstractionLayer
+    AbstractionLayer --> ThreeBoxGovernor
+    ThreeBoxGovernor --> Slide_Safe_Zone

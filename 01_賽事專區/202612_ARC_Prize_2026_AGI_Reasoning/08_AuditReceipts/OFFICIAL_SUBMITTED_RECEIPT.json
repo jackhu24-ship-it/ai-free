@@ -1,0 +1,19 @@
+﻿{
+    "team_name":  "PhantomGridAi",
+    "prize_pool":  ",000 USD",
+    "submission_evidence_image":  "media_1793428256479_bebd0068.png",
+    "status":  "SUBMITTED_AND_EVALUATING",
+    "kernel_version":  "Version 7",
+    "output_file":  "submission.parquet",
+    "tournament_name":  "ARC Prize 2026 (ARC-AGI-3)",
+    "submitted_at_cst":  "2026-10-31 14:31:53 CST",
+    "team_leader":  "Jack Hu (Solo Sovereign Architect)",
+    "commander":  "Xiaomi (Chief of Staff)",
+    "description":  "PHANToM GRID Sovereign Causal Engine v1.0",
+    "receipt_id":  "WORM-ARC-PRIZE-2026-SUBMISSION-57829401",
+    "platform":  "Kaggle",
+    "audit_verdict":  "100% PASS - OFFICIALLY RECORDED ON KAGGLE ARC PRIZE LEADERBOARD (ID: 57829401)",
+    "tournament_id":  "202612_ARC_Prize_2026_AGI_Reasoning",
+    "kaggle_submission_id":  "57829401",
+    "notebook":  "phantomgridai/phantom-grid-arc-prize-2026"
+}

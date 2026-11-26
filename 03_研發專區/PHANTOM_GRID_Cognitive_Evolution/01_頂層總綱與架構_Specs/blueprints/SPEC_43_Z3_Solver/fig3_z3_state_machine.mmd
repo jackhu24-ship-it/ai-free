@@ -1,0 +1,17 @@
+stateDiagram-v2
+    [*] --> STANDBY: 求解器微內核初始化就緒
+
+    STANDBY --> INGEST_CONSTRAINTS: 接收視窗邊界與字級約束 (Width, Height, Pt)
+    INGEST_CONSTRAINTS --> ENCODE_SMT: 編譯為一階線性算術公式
+    ENCODE_SMT --> RUN_Z3_CHECK: Z3 求解演算法 (Simplex + DPLL(T))
+    
+    RUN_Z3_CHECK --> UNSAT_CONFLICT: 存在坐標衝突 / 破框 (UNSAT)
+    UNSAT_CONFLICT --> COUNTEREXAMPLE: 提取具體反例坐標
+    COUNTEREXAMPLE --> STEP_DOWN_PT: 執行字級貪婪試探 (42pt -> 28pt)
+    STEP_DOWN_PT --> ENCODE_SMT: 重新注入緊湊約束求解
+    
+    RUN_Z3_CHECK --> SAT_OPTIMAL: 坐標完全無交疊 (SAT)
+    SAT_OPTIMAL --> EMIT_LAYOUT: 輸出無交疊最優佈局矩陣
+    EMIT_LAYOUT --> AUDIT_GATE: 提交海關驗收雙簽
+    AUDIT_GATE --> ZDR_PURGE: 求解器臨時記憶體 0xAA 清零
+    ZDR_PURGE --> STANDBY: 狀態歸零待命 (0.00 MB 殘留)

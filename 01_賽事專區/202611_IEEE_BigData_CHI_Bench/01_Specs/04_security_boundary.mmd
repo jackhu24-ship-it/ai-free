@@ -1,0 +1,29 @@
+flowchart LR
+    classDef host fill:#0f172a,stroke:#475569,stroke-width:2px,color:#f8fafc;
+    classDef gate fill:#1e1b4b,stroke:#6366f1,stroke-width:2px,color:#f8fafc;
+    classDef core fill:#022c22,stroke:#10b981,stroke-width:2px,color:#f8fafc;
+
+    subgraph HostEnv ["External Clinical Host Environment"]
+        EHRStream["EHR / FHIR Case Input Stream"]:::host
+        Handbook["Managed-Care Operations Handbook (1,290+ Docs)"]:::host
+        OutputPacket["Validated Benchmark Submission Packet"]:::host
+    end
+    subgraph HardenedGateway ["Hardened FastMCP Clinical Gateway"]
+        MCPProxy["FastMCP Role-Scoped Tool Proxy (87+ Tools)"]:::gate
+        PolicyFilter["Zero-Hallucination Policy Deterministic Guard"]:::gate
+    end
+    subgraph SovereignShield ["PHANToM Grid Core Security Layer"]
+        ASILD["ASIL-D Zero Brain-Split State Machine"]:::core
+        SRAMKernel["Cache-Pinned SRAM Vectorizer (1.18us)"]:::core
+        VRAMBreaker["50.0 GB Hard Memory Circuit Breaker"]:::core
+        ZDRDestructor["2-Pass ZDR Memory Purger (0xAA -> 0x00)"]:::core
+    end
+
+    EHRStream --> ASILD
+    Handbook --> PolicyFilter
+    ASILD --> MCPProxy
+    MCPProxy --> PolicyFilter
+    PolicyFilter --> SRAMKernel
+    SRAMKernel --> VRAMBreaker
+    VRAMBreaker --> ZDRDestructor
+    ZDRDestructor --> OutputPacket

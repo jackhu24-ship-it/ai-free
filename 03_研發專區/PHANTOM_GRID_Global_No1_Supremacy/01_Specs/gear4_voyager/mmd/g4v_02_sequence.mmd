@@ -1,0 +1,9 @@
+sequenceDiagram
+    participant S as seed_skills.py
+    participant R as SkillRegistry
+    participant X as sandbox_policy
+    S->>R: admit(name, code, cases)
+    R->>R: static_check
+    R->>X: run_sandboxed(runner, code, cases)
+    X-->>R: results
+    R-->>S: 入庫 或 SkillRejected

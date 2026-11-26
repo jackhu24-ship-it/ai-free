@@ -1,0 +1,16 @@
+sequenceDiagram
+    autonumber
+    participant K as Kaggle Runtime
+    participant R as Runner (Track A)
+    participant C as Core Engine (Track B)
+    participant M as Memory Guard (50GB)
+    participant Z as ZDR Purge
+
+    K->>R: Load evaluation dataset (/kaggle/input/gemma-4-developer-agent-competition/tasks.jsonl (contains issue descriptions, repo commit hashes, and base worktrees across fastapi, rich, requests, httpx).)
+    R->>M: Pre-flight VRAM ceiling check (< 50GB)
+    R->>C: Dispatch inference task ticket
+    C->>C: Execute neural reasoning and feature calculation
+    C->>R: Return prediction results
+    R->>K: Write standard submission deliverable (submission.json containing task_id and patch mapped per task.)
+    R->>Z: Trigger ZDR 0xAA -> 0x00 physical purge
+    Z-->>K: Confirm residual memory is 0.00 MB

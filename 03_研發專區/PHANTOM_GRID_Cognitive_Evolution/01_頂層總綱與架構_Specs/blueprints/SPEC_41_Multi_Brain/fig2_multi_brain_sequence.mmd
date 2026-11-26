@@ -1,0 +1,24 @@
+sequenceDiagram
+    autonumber
+    actor Supreme as 🎖️ 最高統帥 Jack Hu
+    participant CP as 👩‍💼 指揮官小米 (ASIL-D 狀態機)
+    participant Tier1 as 🧠 Tier 1: 戰略推理腦 (R1/QwQ/Sonnet)
+    participant Tier2 as 📐 Tier 2: 形式化驗證 (Lean 4 / Z3)
+    participant Tier3 as 🌍 Tier 3: 潛在因果世界模型 (V-JEPA)
+    participant Tier4 as ⚡ Tier 4: 極限邊緣 microkernel (Rust/SNN)
+
+    Supreme->>CP: 下達高階作戰指令
+    CP->>Tier1: 派發長鏈因果分解工單
+    Tier1-->>CP: 回傳候選代碼與架構策略
+    CP->>Tier2: 送交形式化安檢海關
+    alt 幾何或狀態機存在衝突/死鎖
+        Tier2-->>CP: Z3/Lean 4 攔截並反饋反例 (UNSAT)
+        CP->>Tier1: 觸發 Room 3 GRPO 重新搜索剪枝
+    else 形式化數學證明 100% 通過
+        Tier2-->>CP: 核發 SHA-256 形式化驗證放行憑證
+        CP->>Tier3: 特徵空間 15 秒因果推演驗證
+        Tier3-->>CP: 預測穩定 (顯存 小於 50GB)
+        CP->>Tier4: 派發 Rust/Triton 底層執行
+        Tier4-->>CP: 執行完畢，ZDR 物理清零 0.00 MB
+        CP-->>Supreme: 呈報作戰回執 (全綠 PASS)
+    end

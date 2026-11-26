@@ -1,0 +1,23 @@
+{
+  "release_package": "phantom_grid_gemma4_release_v1.0.0.zip",
+  "version": "v1.0.0-SOVEREIGN",
+  "sha256": "8817c59f71e30ac32cc7570d17669a00320fed6867c20de477575949ca5ee0b3",
+  "size_bytes": 41140,
+  "drawers_included": [
+    "01_Specs",
+    "02_SourceCode",
+    "03_CoverImage_16x9",
+    "04_Slides_PDF",
+    "05_DemoVideo_1440P",
+    "06_Notebooks_and_Models",
+    "07_SubmissionPackage",
+    "08_AuditReceipts",
+    "09_ChaosReports",
+    "10_Releases"
+  ],
+  "compliance": "Rule 65 Tri-Standard Full Pass",
+  "signatories": [
+    "🎖️ Supreme Commander Jack Hu (Solo HITL Sovereign)",
+    "👩‍💼 Chief of Staff Commander Xiaomi"
+  ]
+}

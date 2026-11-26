@@ -1,0 +1,13 @@
+stateDiagram-v2
+    [*] --> STANDBY: 系統啟動就緒 (ZDR 0.00MB 物理探活 / PTP 納秒時鐘同步)
+    
+    STANDBY --> INGRESS: 接收統帥指令 / 意圖解析 (WAL 預寫日誌 / L1 路由指針)
+    INGRESS --> COMPUTING: 輸入契約校驗通過 / 指揮所法定工單下達三大辦
+    COMPUTING --> AUDIT_GATE: 模組運算或裝配完成 / 50GB 顯存熔斷守門
+    AUDIT_GATE --> DISPATCHED: 指揮官小米專屬鋼印雙簽核發放行 (RELEASE_SEAL)
+    DISPATCHED --> STANDBY: 交付完成 / 執行 Rule 74 收工巡檢 / 待辦登錄 handoff.md
+
+    INGRESS --> FAULT_RECOVERY: 違規參數 / 跨權越級 / 缺少 Spec 前置規格
+    COMPUTING --> FAULT_RECOVERY: 運算超時 (3.0s) / 顯存超標 50GB / 慢速 Python 循環
+    AUDIT_GATE --> FAULT_RECOVERY: 門禁拒簽 / 缺少四圖一表 / ZDR 殘留不為 0.00MB
+    FAULT_RECOVERY --> STANDBY: WAL 狀態回滾 / 記憶體置零 / 錯誤日誌封裝報警

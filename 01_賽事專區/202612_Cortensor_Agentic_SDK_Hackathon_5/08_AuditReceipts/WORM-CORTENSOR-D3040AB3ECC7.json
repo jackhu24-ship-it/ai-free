@@ -1,0 +1,13 @@
+{
+  "receipt_id": "WORM-CORTENSOR-D3040AB3ECC7",
+  "tournament_id": "202612_Cortensor_Agentic_SDK_Hackathon_5",
+  "module_id": "PG_MOD_31_CORTENSOR_SDK",
+  "title": "PHANTOM GRID :: Cortensor Quantum-Entangled Agentic Swarm SDK & Vigil Guard",
+  "sram_latency_us": 0.88,
+  "damping_cap": 1.35,
+  "vram_limit_gb": 50.0,
+  "zdr_residual_mb": 0.0,
+  "blackbox_50_50": "PASS",
+  "chaos_10000x": "PASS",
+  "status": "OFFICIAL_COMPLIANCE_VERIFIED"
+}

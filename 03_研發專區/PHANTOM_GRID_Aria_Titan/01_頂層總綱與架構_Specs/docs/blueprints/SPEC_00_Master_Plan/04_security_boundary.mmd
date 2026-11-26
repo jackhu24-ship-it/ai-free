@@ -1,0 +1,42 @@
+flowchart TB
+    classDef boundary fill:#1e1e2e,stroke:#38bdf8,stroke-width:2px,color:#f8fafc;
+    classDef safe fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#f8fafc;
+    classDef isolated fill:#450a0a,stroke:#ef4444,stroke-width:2px,color:#fca5a5;
+    classDef bridge fill:#1f2937,stroke:#f59e0b,stroke-width:2px,color:#f59e0b;
+
+    subgraph SECURE_CORE ["🛡️ PHANToM GRID 核心防護區 (Core Sovereign Zone)"]
+        SOV_HEAD["👑 統帥唯一終審大印 ✕ 👩‍💼 指揮官小米執行大印"]
+        L1_RULES["📜 L1 核心憲法 (AGENTS.md <= 80 行) ✕ L2 業務法典"]
+        MEMORY_SAFE["🧠 50GB 顯存硬熔斷 ✕ ZDR 物理銷毀 (0xAA -> 0x00 / 0.00MB)"]
+        SOV_HEAD --- L1_RULES --- MEMORY_SAFE
+    end
+
+    subgraph OMNI_HAND_DMZ ["🖐️ 萬能操控之手安全緩衝區 (Omni-Hand DMZ Bridge)"]
+        L1_API["L1: Native API / COM (Maya, Blender, AutoCAD)"]
+        L2_MCP["L2: FastMCP JSON-RPC Gateway"]
+        L3_CLI["L3: Headless CLI (FFmpeg, Docker, Git, Python)"]
+        L4_GUI["L4: Vision Coordinate GUI (防破框幾何阻尼)"]
+    end
+
+    subgraph ISOLATED_PRISON ["⛓️ BOB 廠實體斷網封閉監獄 (Rule 73 Air-Gap Prison)"]
+        BOB_NET["🚫 物理完全斷網 (外聯通道 100% 物理切斷)"]
+        ACL_GATE["🔒 3 人唯一白名單 ACL (Jack Hu, 小米, 典獄長 IronGuard-01)"]
+        LABOR_UNIT["⛓️ 服勞役苦工單元 (小幫手 ✕ Bob 1/2/3 嚴禁自主決定)"]
+        BOB_NET --- ACL_GATE --- LABOR_UNIT
+    end
+
+    subgraph PRESENTATION_BOUNDARY ["🎬 排版與視覺幾何安全防衛帶 (Rule 59 / Rule 65)"]
+        TITLE_SAFE["廣播級 105px ~ 135px 避雷安全帶 (Title Safe Area)"]
+        FLEX_BALANCER["垂直內容覆蓋率 >= 78.0% (flex_space_balancer 消滅死黑空洞)"]
+        NAMEPLATE_GUARD["統帥銘牌寬度 <= 68% 且四周保留 >= 48px 隔離帶"]
+        TITLE_SAFE --- FLEX_BALANCER --- NAMEPLATE_GUARD
+    end
+
+    SECURE_CORE -->|受控調度| OMNI_HAND_DMZ
+    SECURE_CORE -->|單向指令下達| ISOLATED_PRISON
+    SECURE_CORE -->|輸出渲染防衛| PRESENTATION_BOUNDARY
+
+    class SOV_HEAD,L1_RULES,MEMORY_SAFE safe;
+    class L1_API,L2_MCP,L3_CLI,L4_GUI bridge;
+    class BOB_NET,ACL_GATE,LABOR_UNIT isolated;
+    class TITLE_SAFE,FLEX_BALANCER,NAMEPLATE_GUARD boundary;

@@ -1,0 +1,21 @@
+sequenceDiagram
+ autonumber
+ participant K as Kaggle Runtime
+ participant R as Runner (Track A)
+ participant C as Core Engine (Track B)
+ participant M as Memory Guard (50GB)
+ participant Z as ZDR Purge
+
+ K->>R: Load evaluation dataset (test.csv)
+ R->>M: Pre-flight VRAM ceiling check (< 50GB)
+ R->>C: Dispatch inference task ticket
+ C->>C: Execute neural reasoning and feature calculation
+ alt VRAMExceededException (VRAM >= 50GB)
+ M-->>R: Trigger ASIL-D Circuit Breaker
+ R-->>K: (Atomic Reclaim) Safe 
+ else Inference 
+ C->>R: Return prediction results
+ R->>K: Write standard submission deliverable (submission.parquet)
+ R->>Z: Trigger ZDR 0xAA -> 0x00 physical purge
+ Z-->>K: Confirm residual memory is 0.00 MB
+ end

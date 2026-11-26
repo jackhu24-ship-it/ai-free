@@ -1,0 +1,22 @@
+flowchart LR
+    subgraph Ingress Threats
+        T1["Memory Leak / Unbounded LLM Loop"]
+        T2["Sensitive Customer Data Retention"]
+        T3["Network Partition & Split-Brain Hallucination"]
+    end
+
+    subgraph ASIL-D Defense Hard Gates
+        G1{"50GB Hardware VRAM E-STOP"}
+        G2{"2-Pass ZDR Memory Sanitizer (0xAA -> 0x00)"}
+        G3{"IEEE 802.1AS Deterministic Ring Rollback"}
+    end
+
+    subgraph Sovereign Guarantees
+        R1["50ms Hard Safe-State Takeover"]
+        R2["0.00 MB Physical Memory Residual PASS"]
+        R3["Zero Split-Brain Synchronized SSOT"]
+    end
+
+    T1 --> G1 --> R1
+    T2 --> G2 --> R2
+    T3 --> G3 --> R3

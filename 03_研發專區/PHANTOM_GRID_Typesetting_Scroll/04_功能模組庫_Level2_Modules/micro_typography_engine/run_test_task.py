@@ -1,4 +1,10 @@
-﻿# -*- coding: utf-8 -*-
+import sys
+if sys.stdout and hasattr(sys.stdout, 'encoding') and sys.stdout.encoding:
+    if sys.stdout.encoding.lower() != 'utf-8':
+        try:
+            sys.stdout.reconfigure(encoding='utf-8')
+        except Exception:
+            pass
 """
 👑 PHANToM GRID :: MICRO TYPOGRAPHY SHAPER STEP 4 黑盒任務驗收
 模組抽屜: 04_功能模組庫_Level2_Modules/micro_typography_engine/run_test_task.py

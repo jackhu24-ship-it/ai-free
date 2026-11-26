@@ -1,0 +1,10 @@
+{
+  "module_id": "MOD_74_MACRO_TOPOLOGY_COMPACTOR",
+  "status": "PASS",
+  "defense_status": "READY",
+  "latency_us": 0.2,
+  "damping": 1.075,
+  "zdr_residual_mb": 0.0,
+  "worm_receipt": "WORM-MOD74-4D7E5EFD718D",
+  "tasks_passed": 4
+}

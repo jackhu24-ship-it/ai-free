@@ -1,0 +1,6 @@
+flowchart LR
+    INCOMING["Untrusted Anna Payload"] --> INGRESS_SHIELD["Ingress Contract Barrier<br/>(Pydantic v2 Strong Typing)"]
+    INGRESS_SHIELD --> VRAM_DEFENSE["VRAM Overcommitment Guard<br/>(Hard 50GB Ceiling)"]
+    VRAM_DEFENSE --> WATCHDOG_BARRIER["50ms Hardware Watchdog<br/>(ASIL-D Fail-Safe)"]
+    WATCHDOG_BARRIER --> SANITIZATION_ZDR["Physical State Destruction<br/>(2-Pass ZDR: 0.00MB)"]
+    SANITIZATION_ZDR --> VERIFIED_OUTPUT["Safe Cryptographic Return"]

@@ -33,6 +33,11 @@ if sys.stderr.encoding and sys.stderr.encoding.lower() != 'utf-8':
 current_dir = os.path.dirname(os.path.abspath(__file__))
 if current_dir not in sys.path:
     sys.path.insert(0, current_dir)
+# 動態注入 Level 2 knuth_plass_breaker 模組路徑
+proj_root = os.path.abspath(os.path.join(current_dir, '..'))
+mod_kp = os.path.join(proj_root, '04_功能模組庫_Level2_Modules', 'knuth_plass_breaker')
+if mod_kp not in sys.path:
+    sys.path.insert(0, mod_kp)
 
 from breaker_spec import (
     LINE_WIDTH_PT,

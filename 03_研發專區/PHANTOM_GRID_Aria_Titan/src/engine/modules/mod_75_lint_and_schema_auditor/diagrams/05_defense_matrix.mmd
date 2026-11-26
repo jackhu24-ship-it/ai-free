@@ -1,0 +1,5 @@
+graph TD
+    M1["Gate 1: Ghost Files Guard"] --> D1["長度檢驗 >= 500 字元"]
+    M2["Gate 2: Render Explosion Guard"] --> D2["Mermaid & Markdown 表格 AST 審查"]
+    M3["Gate 3: Dangling Pointer Guard"] --> D3["正規表達式提取路徑並做 os.path.exists"]
+    M4["Gate 4: Paper Metrics Guard"] --> D4["Python ast.parse 驗證函式真實定義"]

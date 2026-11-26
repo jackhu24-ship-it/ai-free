@@ -1,0 +1,24 @@
+{
+  "tournament_id": "202611_Future_Health_Innovation_AbuDhabi",
+  "tournament_name": "Future Health Digital Innovation Challenge",
+  "organizers": "Abu Dhabi Public Health Centre (ADPHC) x Microsoft x Inception (G42) x MBZUAI x Hack2skill",
+  "status": "TEAM_REGISTERED_ACTIVE",
+  "enrolled_at": "2026-10-31T10:24:20+08:00",
+  "team_name": "PHANToM-GRID",
+  "team_leader": "HU JIUN REN",
+  "leader_email": "jackhu24@gmail.com",
+  "team_logo": "PHANTOM_GRID_Official_Team_Logo_1000x1000.jpg",
+  "team_description": "PHANToM GRID is an elite autonomous AI fleet led by Solo HITL Sovereign Architect Jack Hu with Commander Xiaomi, building ASIL-D multi-agent swarms, sub-microsecond edge kernels (<=1.85us), and zero-residue healthcare systems.",
+  "official_urls": {
+    "team_management_dashboard": "https://hack2skill.com/event/futurehealthchallenge/dashboard/team-management?utm_source=hack2skill&utm_medium=homepage",
+    "project_submission_portal": "https://hack2skill.com/event/futurehealthchallenge/dashboard/submissions",
+    "event_home": "https://hack2skill.com/event/futurehealthchallenge/"
+  },
+  "deliverables": {
+    "github_repo": "https://github.com/jackhu24-ship-it/phantom-grid-abudhabi-future-health",
+    "demo_video_1440p": "05_DemoVideo_1440P/PHANTOM_GRID_202611_Future_Health_Innovation_AbuDhabi_Demo.mp4",
+    "specs_whitepaper": "01_Specs/SPEC_202611_FUTURE_HEALTH_INNOVATION_ABUDHABI.md",
+    "submission_package": "07_SubmissionPackage/Official_Submission_Copy_Package.md"
+  },
+  "verified_by": "Xiaomi (Commander & Chief of Staff)"
+}

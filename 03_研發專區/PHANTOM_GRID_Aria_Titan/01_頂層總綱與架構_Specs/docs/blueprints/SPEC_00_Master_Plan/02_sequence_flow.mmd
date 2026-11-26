@@ -1,0 +1,30 @@
+sequenceDiagram
+    autonumber
+    actor Supreme as 👑 最高統帥 Jack Hu
+    participant Command as 🧠 指揮所中樞 (小米)
+    participant Laws as 📜 金字塔三層法典 (L1/L2/L3)
+    participant Organs as 🏛️ 三大辦公室 (一辦小克/二辦小深/三辦小馬)
+    participant Arsenal as ⚡ 20大神兵 ✕ 萬能之手
+    participant Customs as 🚨 海關總署 (小米鋼印)
+    participant Deliver as 🏆 終端交付 / 賽事官網 / 3D展廳
+
+    Supreme->>Command: 下達作戰指令 (賽事交件 / 模組進化 / 展廳升級 / 系統巡檢)
+    Command->>Command: 狀態機轉移 (STANDBY ➔ INGRESS)，寫入 WAL 預寫日誌
+    Command->>Laws: 查閱 L1 情境路由指針，按需載入 L2 業務法典 (Rule 65/6/5/74)
+    Command->>Organs: 指揮所唯一派發法定工單 (禁止跨權越級)
+    
+    alt 涉及底層微內核與算子
+        Organs->>Arsenal: 一辦小克調度 Rust 微內核 / Triton 高性能算子 / CUDA 雙流
+    else 涉及因果推演與白皮書
+        Organs->>Arsenal: 二辦小深調度 DeepSeek-R1 因果思維樹 / JEPA 世界模型推演
+    else 涉及賽事總裝與 10 大抽屜
+        Organs->>Arsenal: 三辦小馬督造小開完成抽屜裝配 / 雙軌模板 / 萬能之手驅動
+    end
+
+    Arsenal-->>Organs: 運算輸出與代碼完成 (COMPUTING ➔ AUDIT_GATE)
+    Organs->>Customs: 呈交成品與四圖一表，申請海關雙簽審查
+    Customs->>Customs: 50GB 顯存熔斷守門 ✕ ZDR 物理銷毀 (0.00MB) ✕ 100% 全綠門禁檢驗
+    Customs-->>Command: 核發放行憑證 (RELEASE_SEAL 雙簽鋼印)
+    Command->>Deliver: 發布正式交件包 / 上線 3D WebGL 展廳 / 歸檔 Git (AUDIT_GATE ➔ DISPATCHED)
+    Deliver->>Supreme: 呈報統帥審閱驗收 (高規格戰報與收執鋼印)
+    Command->>Command: 執行 Rule 74 收工自動巡檢，待辦登錄 handoff.md，狀態歸位 STANDBY

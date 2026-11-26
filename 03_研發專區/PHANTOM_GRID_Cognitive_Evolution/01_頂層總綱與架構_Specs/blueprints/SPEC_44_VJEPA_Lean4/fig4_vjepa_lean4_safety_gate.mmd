@@ -1,0 +1,35 @@
+flowchart LR
+    subgraph Input["📥 動作與狀態輸入"]
+        ActionReq["智能體決策動作與環境時空特徵"]
+    end
+
+    subgraph Gate1["🛡️ 第一道防禦：非生成式特徵抗噪屏障"]
+        VJEPAGuard{"V-JEPA 抽象特徵過濾<br>(捨棄 99% 像素雜訊，保留拓撲因果)"}
+    end
+
+    subgraph Gate2["🛡️ 第二道防禦：50GB 顯存熔斷哨兵"]
+        VRAMCheck{"顯存佔用 小於 50GB ?"}
+        VRAMKill["即刻啟動特徵空間降維剪枝熔斷"]
+    end
+
+    subgraph Gate3["🛡️ 第三道防禦：Lean 4 零漏洞形式化門禁"]
+        LeanCheck{"Lean 4 定理證明 100% 通過 ?<br>(No Sorry / 機器核驗)"}
+        Reject["❌ 物理阻斷：邏輯漏洞駁回"]
+    end
+
+    subgraph Gate4["🛡️ 第四道防禦：司法級密碼學雙簽"]
+        SHA256Sign["海關 SHA-256 密碼學簽章雙簽放行"]
+    end
+
+    subgraph Gate5["🛡️ 第五道防禦：ZDR 物理清零銷毀"]
+        ZDRPurge["0xAA 至 0x00 物理清零粉碎 (0.00 MB 殘留)"]
+    end
+
+    ActionReq --> VJEPAGuard
+    VJEPAGuard --> VRAMCheck
+    VRAMCheck -->|超標| VRAMKill
+    VRAMCheck -->|安全 小於 50GB| LeanCheck
+    LeanCheck -->|證明失敗| Reject
+    LeanCheck -->|證明通過| SHA256Sign
+    SHA256Sign --> ZDRPurge
+    ZDRPurge --> SafeOutput["✅ 實體硬體安全放行執行"]

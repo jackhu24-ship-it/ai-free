@@ -1,0 +1,28 @@
+{
+  "$schema": "https://anna.partners/schemas/app-config-v1.json",
+  "name": "phantom-grid-anna-agent-node",
+  "displayName": "PHANToM GRID Sovereign Multi-Agent Node",
+  "version": "1.0.0",
+  "description": "Autonomous Agentic Reasoning, FastMCP Tool Interop & Edge-to-Cloud Distributed Execution for Anna Platform",
+  "author": "Jack Hu (PHANToM GRID Sovereign Architecture)",
+  "homepage": "https://anna.partners/apps/phantom-grid",
+  "main": "agent_node.py",
+  "runtime": "python3.10+",
+  "entrypoints": {
+    "cli": "python 06_LiveApp/app.py",
+    "rpc": "agent_node.py:AnnaSovereignNode.handle_rpc",
+    "fastmcp": "fastmcp_bridge.py:create_mcp_server"
+  },
+  "capabilities": [
+    "autonomous_reasoning",
+    "fastmcp_tool_execution",
+    "edge_hardware_telemetry",
+    "zero_residual_state_wipe"
+  ],
+  "governance": {
+    "vramCeilingGB": 50,
+    "watchdogTimeoutMs": 50,
+    "zdrWipePasses": 2,
+    "cjkLeakFree": true
+  }
+}

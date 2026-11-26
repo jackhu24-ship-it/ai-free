@@ -1,0 +1,19 @@
+stateDiagram-v2
+    [*] --> T0_6_SPEC_LOCK : 賽事發令 / 隊伍定錨
+    T0_6_SPEC_LOCK --> T6_24_CORE_LOOP : 四圖一表完工且白皮書落盤
+    T6_24_CORE_LOOP --> T24_48_GOLDEN_PATH : 核心單管線跑通 (Input->Output)
+    
+    state T24_48_GOLDEN_PATH {
+        [*] --> Path_Testing
+        Path_Testing --> Gate_Check : 四大門禁驗收
+        Gate_Check --> Path_Testing : 邊緣異常放推
+        Gate_Check --> Golden_Frozen : 黃金示範路徑 100% 穩定
+    }
+    
+    T24_48_GOLDEN_PATH --> T48_72_DELIVERY : 示範路徑鎖定 (Zero Bug on Demo Path)
+    T48_72_DELIVERY --> HARD_ESTOP : 顯存超載 / 逾時 / 致命例外
+    HARD_ESTOP --> ZDR_PURGE : 2-Pass 實體抹除
+    ZDR_PURGE --> [*]
+    
+    T48_72_DELIVERY --> PRODUCTION_READY : 4分鐘影片完工 + 公開部署上線 + 送件完成
+    PRODUCTION_READY --> [*]

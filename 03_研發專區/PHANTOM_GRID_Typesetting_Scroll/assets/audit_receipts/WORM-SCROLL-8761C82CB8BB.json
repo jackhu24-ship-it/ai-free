@@ -1,0 +1,10 @@
+{
+  "module_id": "MOD_TYPESETTING_SCROLL",
+  "status": "PASS",
+  "defense_status": "READY",
+  "latency_us": 0.2,
+  "damping": 1.075,
+  "zdr_residual_mb": 0.0,
+  "worm_receipt": "WORM-SCROLL-8761C82CB8BB",
+  "tasks_passed": 4
+}

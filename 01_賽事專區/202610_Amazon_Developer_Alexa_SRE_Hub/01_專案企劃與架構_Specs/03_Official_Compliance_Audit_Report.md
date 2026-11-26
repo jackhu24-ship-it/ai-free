@@ -9,7 +9,7 @@
 
 ## 一、 核心缺件項審查結論：完全具備，已全部就緒！
 
-針對主辦方 Kenneth Milburn 來信指出的兩大缺失（Demo Video 與 Access to your app），小米與特助小幫手已完成像素級核驗：
+針對主辦方 Kenneth Milburn 來信指出的兩大缺失（Demo Video 與 Access to your app），小米與特助小米已完成像素級核驗：
 
 | 官方要求項目 | 審查現況與合規性分析 | 狀態判定 |
 | :--- | :--- | :---: |

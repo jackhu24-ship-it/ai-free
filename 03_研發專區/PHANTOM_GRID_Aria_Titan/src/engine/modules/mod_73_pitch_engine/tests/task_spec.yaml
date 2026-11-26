@@ -1,0 +1,6 @@
+task_id: "MOD_73_PITCH_ENGINE_VERIFICATION"
+target_seconds: 240.0
+words_per_minute_zh: 220
+words_per_minute_en: 130
+slide_count: 8
+qna_min_pairs: 3

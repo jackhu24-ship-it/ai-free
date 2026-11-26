@@ -480,7 +480,20 @@ class AutonomousHealer:
                 action = f"Level 1 dynamic torque derating clamped to 70% (voltage={battery_voltage_mv/1000:.1f}V < {self.VOLT_LVL1_THRESHOLD_MV/1000:.1f}V)"
                 status = "DERATED_LEVEL_1_ENGAGED"
 
-            # 4. Nominal / Recovery Case
+            # 4. Hysteresis Protection & Nominal Recovery Case
+            elif self.current_level > HealingLevel.LEVEL_0_NORMAL and (
+                temperature_c > self.TEMP_RECOVERY_HYSTERESIS_C
+                or battery_voltage_mv < self.VOLT_RECOVERY_MV
+            ):
+                # Maintain current derating due to hysteresis band to prevent oscillation
+                target_level = HealingLevel.LEVEL_1_DYNAMIC_DERATING
+                trigger_metric = "hysteresis_band"
+                trigger_val = temperature_c
+                torque_limit = 70.0
+                safety_mode = "DERATED_LEVEL_1"
+                motor_degraded = True
+                action = f"Hysteresis active: maintaining derating (temp={temperature_c:.1f}°C > {self.TEMP_RECOVERY_HYSTERESIS_C}°C)"
+                status = "HYSTERESIS_HOLD"
             else:
                 target_level = HealingLevel.LEVEL_0_NORMAL
                 trigger_metric = "system_nominal"

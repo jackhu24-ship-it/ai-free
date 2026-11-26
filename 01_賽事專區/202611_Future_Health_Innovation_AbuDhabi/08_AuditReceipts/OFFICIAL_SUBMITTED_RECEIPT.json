@@ -1,0 +1,24 @@
+{
+  "submission_evidence_image": "media_1793416412377_7a0a6578.png",
+  "team_name": "PHANToM-GRID",
+  "submission_id": "6ac3d0d9a4e929a814f726ee",
+  "submission_url": "https://hack2skill.com/event/futurehealthchallenge/dashboard/submissions/6ac3d0d9a4e929a814f726ee?utm_source=hack2skill&utm_medium=homepage",
+  "live_prototype_url": "https://jackhu24-ship-it.github.io/phantom-grid-abudhabi-future-health/",
+  "scope_realignment": "EARLY_BRAIN_HEALTH_MCI_DETECTION_AND_PRIVACY_PRESERVING_EDGE",
+  "audit_verdict": "100% PASS - SCREENING FEEDBACK INCORPORATED & OFFICIALLY UPDATED ON HACK2SKILL",
+  "co_signers": [
+    "Solo Sovereign Architect: Jack Hu",
+    "Commander & Chief of Staff: Xiaomi"
+  ],
+  "initial_submitted_at_cst": "2026-10-31 11:14:05 CST",
+  "screening_updated_at_cst": "2026-11-06 22:21:02 CST",
+  "github_repo": "https://github.com/jackhu24-ship-it/phantom-grid-abudhabi-future-health",
+  "team_leader": "HU JIUN REN (jackhu24@gmail.com)",
+  "platform": "Hack2skill",
+  "receipt_id": "WORM-ABUDHABI-SUBMITTED-20261106-222102",
+  "neuro_worm_receipt": "WORM-HEALTH-ABUDHABI-NEURO-8E4B",
+  "deck_uploaded": "PHANToM_GRID_AbuDhabi_Official_Submission_Deck.pdf",
+  "status": "SUBMITTED_AND_UPDATED",
+  "tournament_id": "202611_Future_Health_Innovation_AbuDhabi",
+  "tournament_name": "Future Health Digital Innovation Challenge"
+}

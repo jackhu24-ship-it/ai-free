@@ -1,0 +1,8 @@
+sequenceDiagram
+    participant A as Agent
+    participant P as SandboxPolicy
+    participant R as run_sandboxed
+    A->>P: argv
+    P-->>A: 拒絕（不在白名單）
+    A->>R: argv（允許）
+    R-->>A: exit, stdout, timed_out

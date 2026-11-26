@@ -1,0 +1,21 @@
+tournament_id: '18'
+tournament_name: 'Name That LLM: Language Model Output Fingerprinting Challenge'
+project_title: 'PHANToM GRID :: Name That LLM: Language Model Output Fingerprinting Challenge'
+platform: Kaggle
+portal_url: 'https://www.kaggle.com/competitions/name-that-llm'
+prize_pool: '$50,000 USD'
+focus_domain: 'Authorship Attribution & Stylometric Model Fingerprinting'
+lead_agents: 'Xiaomi (Agent 02) ✕ Xiao-Wei (Agent 25) ✕ Xiao-Kai (Agent 04)'
+status: REGISTERED_IN_PREPARATION
+solo_compliant: true
+free_entry: true
+registration_fee: '$0.00'
+evaluation:
+  metric_name: 'Balanced Accuracy across 18 Candidate Frontier LLMs'
+  input_spec: '/kaggle/input/competitions/name-that-llm/test.csv (contains id and passage with 40-250 words text).'
+  output_spec: 'submission.parquet with columns id and model (matching one of 18 candidate labels).'
+rules:
+  rule_65_tri_standard: true
+  rule_74_work_end_update: true
+  vram_limit_gb: 50.0
+  zdr_zero_residue_mb: 0.0

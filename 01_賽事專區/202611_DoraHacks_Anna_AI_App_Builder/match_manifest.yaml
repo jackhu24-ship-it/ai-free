@@ -1,0 +1,27 @@
+tournament:
+  name: "DoraHacks Anna AI App Builder Program 2026"
+  short_name: "DoraHacks_Anna_AI_App_Builder"
+  platform: "DoraHacks"
+  prize_pool: "$80,000 USD / Month (Recurring Monthly Grants)"
+  submission_deadline: "2026-12-31T23:59:59Z"
+  official_url: "https://dorahacks.io/hackathon/anna-app-builder"
+  platform_partner_url: "https://anna.partners"
+  status: "READY_FOR_SUBMISSION"
+
+lead_architect:
+  name: "Jack Hu (Solo Architect)"
+  organization: "PHANToM GRID Sovereign Architecture"
+  contact: "jackhu24@gmail.com"
+  commander: "Commander Xiaomi"
+
+project:
+  title: "PHANToM GRID :: Anna Sovereign Multi-Agent Reasoning Node"
+  tagline: "Autonomous Agentic Reasoning, FastMCP Tool Interop & Edge-to-Cloud Distributed Execution for Anna Platform"
+  category: "Autonomous Agents / Anna App Ecosystem / Distributed Reasoning"
+
+deliverables:
+  drawers: 10
+  cli_target: "@anna-ai/cli compatible application package"
+  video_target: "1440P 60FPS ACES 2.0 (<= 180s)"
+  deck_target: "PHANToM_GRID_DoraHacks_Anna_AI_Official_Deck.pdf"
+  compliance: "100% CJK Leak Free / ASIL-D / 2-Pass ZDR (0.00MB)"

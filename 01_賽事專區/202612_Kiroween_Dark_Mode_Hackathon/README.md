@@ -4,7 +4,7 @@
 > **總獎金池**：**$100,000 USD (Top Prize $30,000)**  
 > **截止時間**：**2026-12-04 11:59 PM PT**  
 > **官方傳送門**：[https://kiro.devpost.com/](https://kiro.devpost.com/)  
-> **核心參賽兵種**：🎖️ Commander Jack Hu (Solo Architect) ✕ 👩‍💼 Executive Secretary Xiaomi ✕ 👑 小幫手  
+> **核心參賽兵種**：🎖️ Commander Jack Hu (Solo Architect) ✕ 👩‍💼 Executive Secretary Xiaomi ✕ 👑 小米  
 > **PHANToM GRID 核心王牌**：`華爾街深色機構級戰情大盤 (SPEC_16 / PG-TITAN-TUI) ✕ Kiro Agent Hooks 全域生態鏈 ✕ Rust 微內核 C-ABI`
 
 ---

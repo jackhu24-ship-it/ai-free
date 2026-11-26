@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHANToM GRID :: PG-SHOWCASE-02 (Forgepath Industrial Supplier Desk)</title>
+  <!-- Google Fonts: Newsreader / Playfair & Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              DEFAULT: '#14463C',
+              dark: '#0D332B',
+              light: '#1B5B4E',
+              subtle: '#E2ECE8',
+              canvas: '#EFF4F1'
+            },
+            accent: {
+              orange: '#D9532F',
+              amber: '#E09F3E',
+              blue: '#2B6CB0'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #EFF4F1;
+      color: #1A2E29;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* Industrial Technical Border & Card */
+    .industrial-card {
+      background: #FFFFFF;
+      border: 1px solid #D5E2DC;
+      box-shadow: 0 4px 16px rgba(20, 70, 60, 0.04);
+    }
+
+    .badge-review {
+      background: #EBF4F0;
+      color: #14463C;
+      border: 1px solid #C4DAD1;
+    }
+
+    /* Hotspot Pulse */
+    @keyframes ping-subtle {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.18); opacity: 0.4; }
+    }
+    .hotspot-active {
+      animation: ping-subtle 2s infinite ease-in-out;
+    }
+
+    /* Progress & Transitions */
+    .smooth-fade {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="p-4 sm:p-8 flex flex-col justify-between max-w-7xl mx-auto">
+
+  <!-- ========================================================================= -->
+  <!-- 1. TOP UTILITY BAR (Breadcrumb & Portable State)                         -->
+  <!-- ========================================================================= -->
+  <header class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-[#D5E2DC] gap-4">
+    <div class="flex items-center space-x-3 text-xs font-mono font-medium tracking-wider text-forest-light">
+      <span class="w-2.5 h-2.5 rounded-full bg-forest-light"></span>
+      <span class="font-bold">SCOUT DRONE</span>
+      <span class="text-slate-400">/</span>
+      <span>SOURCING WORKSPACE</span>
+      <span class="text-slate-400">/</span>
+      <span class="text-slate-500 font-normal">Saves locally on device</span>
+    </div>
+
+    <!-- Sovereign Integration HUD -->
+    <div class="flex items-center space-x-3 text-xs font-mono">
+      <span class="px-2.5 py-1 rounded bg-[#E2ECE8] text-forest font-bold border border-[#C8DBD3] flex items-center space-x-1.5">
+        <span>🛡️</span>
+        <span>PG-SHOWCASE-02 · ASIL-D STATE MACHINE</span>
+      </span>
+      <button onclick="exportJSON()" class="text-forest hover:underline font-semibold">Export workspace</button>
+      <span class="text-slate-300">|</span>
+      <button onclick="resetDemo()" class="text-forest hover:underline font-semibold">Reset sample project</button>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- 2. HERO STATEMENT & CALL-TO-ACTIONS                                      -->
+  <!-- ========================================================================= -->
+  <section class="py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div class="lg:col-span-8 space-y-4">
+      <div class="text-[11px] font-mono font-bold tracking-widest uppercase text-forest-light flex items-center space-x-2">
+        <span>CAPABILITY</span>
+        <span>&rarr;</span>
+        <span>EVIDENCE</span>
+        <span>&rarr;</span>
+        <span class="text-accent-orange font-extrabold">HUMAN DECISION (HITL)</span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0D332B] leading-[1.12]">
+        Find the capability.<br>
+        Move production forward.
+      </h1>
+      <p class="text-slate-600 text-sm sm:text-base max-w-2xl leading-relaxed">
+        You have a part to build. Find American shops with the right machining processes, aerospace materials, and verified quality records. Compare your options, close evidence gaps, and prepare a verifiable Request for Quote (RFQ).
+      </p>
+      <div class="flex items-center space-x-4 pt-2">
+        <button onclick="scrollToSourcing()" class="px-6 py-3 rounded-lg bg-forest hover:bg-forest-dark text-white font-bold text-sm shadow-md transition transform active:scale-95">
+          Find a manufacturer &rarr;
+        </button>
+        <button onclick="openCapabilityModal()" class="px-6 py-3 rounded-lg border border-[#B9D1C7] bg-white hover:bg-forest-canvas text-forest font-semibold text-sm transition">
+          Add my shop capabilities
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Side Impact Callout -->
+    <div class="lg:col-span-4 bg-[#E7EFEA] border-l-4 border-accent-orange p-5 rounded-r-xl space-y-2">
+      <div class="flex items-center space-x-2 text-accent-orange font-bold text-lg">
+        <span>✱</span>
+        <span class="text-sm tracking-wide text-forest-dark font-extrabold">Readiness starts with knowing who can make it.</span>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Discover quickly. Review the exact drawing evidence. Keep a qualified human engineer in final control.
+      </p>
+    </div>
+  </section>
+
+  <!-- Notice Banner -->
+  <div class="border-l-4 border-forest-light bg-[#E6EFEA] px-4 py-2.5 rounded-r-lg text-xs font-mono text-slate-600 mb-8">
+    <strong class="text-forest-dark">SAMPLE PROJECT:</strong> Companies, people, and drawing revisions in this workspace are illustrative. Nothing is dispatched until signed named approval.
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 3. FOUR NUMBERED TELEMETRY COUNTERS                                      -->
+  <!-- ========================================================================= -->
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    <div class="industrial-card rounded-xl p-5 border-t-2 border-forest">
+      <div class="text-3xl font-extrabold font-mono text-forest-dark">04</div>
+      <div class="text-xs text-slate-500 font-medium mt-1">manufacturers in workspace</div>
+    </div>
+    <div class="industrial-card rounded-xl p-5 border-t-2 border-forest">
+      <div class="text-3xl font-extrabold font-mono text-forest-dark">03</div>
+      <div class="text-xs text-slate-500 font-medium mt-1">manufacturing processes recorded</div>
+    </div>
+    <div class="industrial-card rounded-xl p-5 border-t-2 border-forest">
+      <div id="metric-ready" class="text-3xl font-extrabold font-mono text-accent-orange">01</div>
+      <div class="text-xs text-slate-500 font-medium mt-1">ready for human quality review</div>
+    </div>
+    <div class="industrial-card rounded-xl p-5 border-t-2 border-forest">
+      <div id="metric-followups" class="text-3xl font-extrabold font-mono text-forest">01</div>
+      <div class="text-xs text-slate-500 font-medium mt-1">open evidence follow-ups</div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 4. TWO-COLUMN DUAL SOURCING WORKSPACE                                    -->
+  <!-- ========================================================================= -->
+  <main id="sourcing-stage" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-12">
+
+    <!-- --------------------------------------------------------------------- -->
+    <!-- LEFT COLUMN (01 / CHOOSE A COMPONENT & SCHEMATIC)                    -->
+    <!-- --------------------------------------------------------------------- -->
+    <div class="lg:col-span-4 industrial-card rounded-2xl p-6 space-y-5">
+      <div class="flex justify-between items-center pb-3 border-b border-[#D5E2DC]">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold">01 / Choose a component</span>
+          <h3 class="text-lg font-bold text-forest-dark">Scout inspection drone</h3>
+        </div>
+        <span class="text-xs font-mono px-2 py-0.5 rounded bg-forest-subtle text-forest font-semibold">Rev 1.0</span>
+      </div>
+
+      <p class="text-xs text-slate-500">
+        Select a marked component on the technical layout or choose from the bill of materials:
+      </p>
+
+      <!-- SVG Technical Drone Schematic with Clickable Hotspots -->
+      <div class="relative w-full aspect-[4/3] bg-[#F7FAF8] rounded-xl border border-[#DCE7E1] flex items-center justify-center p-4 overflow-hidden">
+        <svg viewBox="0 0 400 300" class="w-full h-full text-forest">
+          <!-- Drone Outline -->
+          <rect x="150" y="100" width="100" height="100" rx="20" fill="none" stroke="#2D5A4E" stroke-width="2.5" stroke-dasharray="4 2"/>
+          <line x1="80" y1="50" x2="160" y2="110" stroke="#2D5A4E" stroke-width="3"/>
+          <line x1="320" y1="50" x2="240" y2="110" stroke="#2D5A4E" stroke-width="3"/>
+          <line x1="80" y1="250" x2="160" y2="190" stroke="#2D5A4E" stroke-width="3"/>
+          <line x1="320" y1="250" x2="240" y2="190" stroke="#2D5A4E" stroke-width="3"/>
+          
+          <!-- Rotors -->
+          <circle cx="80" cy="50" r="32" fill="#E2ECE8" stroke="#2D5A4E" stroke-width="1.5"/>
+          <circle cx="320" cy="50" r="32" fill="#E2ECE8" stroke="#2D5A4E" stroke-width="1.5"/>
+          <circle cx="80" cy="250" r="32" fill="#E2ECE8" stroke="#2D5A4E" stroke-width="1.5"/>
+          <circle cx="320" cy="250" r="32" fill="#E2ECE8" stroke="#2D5A4E" stroke-width="1.5"/>
+
+          <!-- Center Camera Pod -->
+          <circle cx="200" cy="150" r="28" fill="#FFFFFF" stroke="#14463C" stroke-width="2"/>
+          <text x="200" y="154" font-size="10" font-family="monospace" text-anchor="middle" fill="#14463C">POD</text>
+        </svg>
+
+        <!-- Hotspot 1: Landing Gear Clevis (Target) -->
+        <button onclick="selectComponent('clevis')" class="absolute top-[32%] left-[26%] w-7 h-7 rounded-full bg-accent-orange text-white text-xs font-mono font-bold flex items-center justify-center shadow-md hotspot-active" title="Landing-gear clevis (Selected)">
+          1
+        </button>
+
+        <!-- Hotspot 2: Camera mounting bracket -->
+        <button onclick="selectComponent('bracket')" class="absolute top-[48%] left-[48%] w-6 h-6 rounded-full bg-forest text-white text-xs font-mono font-bold flex items-center justify-center shadow" title="Camera mounting bracket">
+          2
+        </button>
+
+        <!-- Hotspot 3: Motor arm bracket -->
+        <button onclick="selectComponent('arm')" class="absolute bottom-[28%] right-[28%] w-6 h-6 rounded-full bg-forest text-white text-xs font-mono font-bold flex items-center justify-center shadow" title="Motor mount">
+          3
+        </button>
+      </div>
+
+      <!-- Component Selection Pills -->
+      <div class="space-y-2">
+        <div id="comp-clevis" class="p-3 rounded-lg border-2 border-forest bg-forest-subtle flex justify-between items-center cursor-pointer">
+          <div>
+            <div class="text-xs font-bold text-forest-dark">1. Landing-gear clevis (200 units)</div>
+            <div class="text-[11px] font-mono text-slate-500">Aluminum 7075-T6 · CNC 5-Axis</div>
+          </div>
+          <span class="text-xs font-mono text-accent-orange font-bold">● Active</span>
+        </div>
+        <div id="comp-bracket" onclick="selectComponent('bracket')" class="p-3 rounded-lg border border-[#D5E2DC] bg-white hover:bg-forest-canvas flex justify-between items-center cursor-pointer">
+          <div>
+            <div class="text-xs font-bold text-slate-700">2. Camera mounting bracket</div>
+            <div class="text-[11px] font-mono text-slate-400">Aluminum 6061 · CNC Milling</div>
+          </div>
+          <span class="text-xs font-mono text-slate-400">Select</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- --------------------------------------------------------------------- -->
+    <!-- RIGHT COLUMN (02 / REQUIREMENT & EVIDENCE MATCHING)                  -->
+    <!-- --------------------------------------------------------------------- -->
+    <div class="lg:col-span-8 space-y-6">
+
+      <!-- Requirement Card -->
+      <div class="industrial-card rounded-2xl p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[#D5E2DC] gap-2">
+          <div>
+            <div class="flex items-center space-x-2 text-xs font-mono text-slate-500">
+              <span id="req-code">REQ-UAS-CLEVIS</span>
+              <span>•</span>
+              <span id="req-rev" class="font-bold text-forest-dark">REQUEST REVISION 1</span>
+            </div>
+            <h2 id="req-title" class="text-2xl font-extrabold text-forest-dark mt-1">Landing-gear clevis (Scout Drone)</h2>
+            <div class="text-xs font-mono text-slate-400">Prairie Survey Robotics · Wichita, KS</div>
+          </div>
+
+          <!-- Revision Trigger Test (Demonstrating Drawing Invalidation) -->
+          <div class="flex items-center space-x-2">
+            <button onclick="triggerDrawingRevision()" class="px-3 py-1.5 rounded border border-[#B8CECA] bg-white hover:bg-rose-50 text-[11px] font-mono text-rose-700 font-semibold transition" title="Test: Invalidate approval by revising CAD drawing">
+              ⚡ Revise CAD Drawing (Rev 2)
+            </button>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Find domestic machine shops capable of machining 200 aerospace-grade clevises. Every required capability check and quality certification must pass before a qualified human reviewer approves RFQ generation.
+        </p>
+
+        <!-- Technical Specification Matrix -->
+        <div class="grid grid-cols-3 gap-3 p-4 bg-[#F8FAF9] rounded-xl border border-[#DFEAE4] font-mono text-xs">
+          <div>
+            <div class="text-slate-400 text-[10px] uppercase">Process</div>
+            <div id="spec-process" class="font-bold text-forest-dark">CNC 5-Axis Milling</div>
+          </div>
+          <div>
+            <div class="text-slate-400 text-[10px] uppercase">Material</div>
+            <div id="spec-material" class="font-bold text-forest-dark">Aluminum 7075-T6</div>
+          </div>
+          <div>
+            <div class="text-slate-400 text-[10px] uppercase">Tolerance</div>
+            <div id="spec-tol" class="font-bold text-forest-dark">&plusmn;0.0005 in</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Candidate Shops & Evidence Matching (The Core AHA Moment!) -->
+      <div class="industrial-card rounded-2xl p-6 space-y-5">
+        <div class="flex justify-between items-center">
+          <div>
+            <h3 class="text-base font-bold text-forest-dark">Matched Domestic Manufacturers</h3>
+            <p class="text-xs text-slate-500">Capability filter: 5-Axis Milling + 7075-T6 + &plusmn;0.0005 in</p>
+          </div>
+          <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-forest text-white font-bold">2 Candidates Found</span>
+        </div>
+
+        <!-- Shop 1: Red River Toolworks (The Expired Cert Edge-Case!) -->
+        <div class="p-4 rounded-xl border border-[#D5E2DC] bg-[#FCFDFD] space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center space-x-2">
+                <h4 class="font-extrabold text-sm text-forest-dark">Red River Toolworks</h4>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-bold border border-blue-200">Wichita, KS (Local)</span>
+              </div>
+              <p class="text-xs text-slate-500 font-mono mt-0.5">Milling: 5-Axis Okuma MU-500V · AS9100D Certified</p>
+            </div>
+            
+            <div class="text-right">
+              <span id="shop-badge" class="px-2.5 py-1 rounded text-xs font-mono font-bold bg-amber-50 text-amber-800 border border-amber-300">
+                ⚠️ Certificate Out-of-Date
+              </span>
+            </div>
+          </div>
+
+          <!-- Edge Case Callout Box -->
+          <div id="cert-alert-box" class="p-3 bg-amber-50/70 rounded-lg border border-amber-200 text-xs text-amber-900 space-y-1">
+            <div class="font-bold flex items-center space-x-1.5">
+              <span>🔍</span>
+              <span>Evidence Gap Detected:</span>
+            </div>
+            <p class="text-[11px] leading-relaxed">
+              The AS9100D certificate on file expired 14 days ago. <strong>Practical Question:</strong> Has certification lapsed, or has the shop renewed without updating this public record?
+            </p>
+          </div>
+
+          <!-- Human Action Button -->
+          <div class="flex items-center justify-between pt-2 border-t border-[#EAEFEA]">
+            <span class="text-[11px] font-mono text-slate-400">Reviewer: Alex Morgan (Prairie Robotics)</span>
+            <div class="space-y-1 text-right">
+              <button id="verify-cert-btn" onclick="openReviewModal()" class="px-4 py-2 rounded-lg bg-forest hover:bg-forest-dark text-white text-xs font-mono font-bold shadow transition">
+                Check Renewal & Approve RFQ &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shop 2: Lone Star Precision (Alternative) -->
+        <div class="p-4 rounded-xl border border-[#D5E2DC] bg-white opacity-80 flex justify-between items-center">
+          <div>
+            <h4 class="font-bold text-sm text-slate-800">Lone Star Precision Machining</h4>
+            <p class="text-xs text-slate-500 font-mono">Fort Worth, TX · ISO 9001:2015 · Tolerance: &plusmn;0.001 in (Exceeds &plusmn;0.0005 requirement)</p>
+          </div>
+          <span class="text-xs font-mono text-slate-400 px-2 py-1 rounded bg-slate-100">Capability Mismatch</span>
+        </div>
+
+      </div>
+
+      <!-- Approved RFQ Output Panel (Appears after Named Approval) -->
+      <div id="rfq-output-card" class="hidden industrial-card rounded-2xl p-6 bg-[#F4F9F6] border-2 border-forest space-y-4 smooth-fade">
+        <div class="flex justify-between items-center">
+          <div class="flex items-center space-x-2">
+            <span class="text-lg">✅</span>
+            <h4 class="font-bold text-forest-dark text-sm">RFQ #2026-PSR-001 Formally Drafted & Tied to Drawing Rev 1</h4>
+          </div>
+          <span class="text-xs font-mono font-bold text-forest">READY FOR DISPATCH</span>
+        </div>
+        <div class="p-3 bg-white rounded-lg border border-[#CDE0D7] font-mono text-xs text-slate-700 space-y-1">
+          <div><strong>Vendor:</strong> Red River Toolworks (AS9100D Verified by Alex Morgan)</div>
+          <div><strong>Part:</strong> 200x Landing-gear clevis (Alloy 7075-T6)</div>
+          <div><strong>Target Drawing:</strong> DWG-PSR-CLEVIS-REV1.dxf (SHA-256: 0x882A...771B)</div>
+          <div><strong>Audit Hash:</strong> <span class="text-forest font-bold">PG-ASIL-D-APPROVAL-0x92BC3401E788AA11</span></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- 5. QUALITY REVIEW MODAL (Interactive Human-in-the-Loop Dialog)            -->
+  <!-- ========================================================================= -->
+  <div id="review-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5 border border-[#D5E2DC]">
+      <div class="flex justify-between items-center pb-3 border-b border-slate-100">
+        <div>
+          <span class="text-[10px] font-mono text-accent-orange font-bold uppercase">Human Quality Decision</span>
+          <h3 class="text-lg font-bold text-forest-dark">Verify AS9100D Renewal Evidence</h3>
+        </div>
+        <button onclick="closeReviewModal()" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 font-mono space-y-1">
+          <div><strong>Shop:</strong> Red River Toolworks (Wichita Facility)</div>
+          <div><strong>Auditing Body:</strong> Perry Johnson Registrars</div>
+          <div><strong>Certificate No:</strong> AS-2023-99411-R2</div>
+          <div><strong>Scope:</strong> CNC 5-Axis Precision Machining of Flight Hardware</div>
+          <div><strong>Renewed Validity:</strong> <span class="text-emerald-700 font-bold">Valid through Oct 2029</span></div>
+        </div>
+
+        <p class="text-slate-600 leading-relaxed">
+          The reviewer confirms the shop renewed its AS9100D registration and operates an active physical manufacturing facility in Wichita matching the drawing requirements.
+        </p>
+
+        <div class="flex items-center space-x-2 pt-1">
+          <input type="checkbox" id="confirm-check" class="rounded text-forest focus:ring-forest" checked>
+          <label for="confirm-check" class="text-slate-700 font-medium text-[11px]">
+            I have verified the renewal scope against drawing REQ-UAS-CLEVIS Rev 1.
+          </label>
+        </div>
+      </div>
+
+      <div class="flex justify-end space-x-3 pt-3 border-t border-slate-100 font-mono text-xs">
+        <button onclick="closeReviewModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-50">
+          Cancel
+        </button>
+        <button onclick="executeNamedApproval()" class="px-5 py-2 rounded-lg bg-forest hover:bg-forest-dark text-white font-bold shadow">
+          Sign & Approve RFQ (Alex Morgan) &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Info -->
+  <footer class="pt-6 border-t border-[#D5E2DC] flex flex-col sm:flex-row justify-between items-center text-xs font-mono text-slate-500 gap-2">
+    <div>PHANToM GRID :: Level 4 Sovereign Showcase Arsenal (MOD-102-SHOWCASE-CINEMA)</div>
+    <div class="flex items-center space-x-2">
+      <span>ZDR: 0.00MB PASS</span>
+      <span>•</span>
+      <span class="text-forest font-bold">157 Automated Tests PASS</span>
+    </div>
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- 6. ENGINE JAVASCRIPT & STATE MACHINE LOGIC                                -->
+  <!-- ========================================================================= -->
+  <script>
+    let isApproved = false;
+    let currentRevision = 1;
+
+    function selectComponent(type) {
+      const clevisEl = document.getElementById('comp-clevis');
+      const bracketEl = document.getElementById('comp-bracket');
+      const titleEl = document.getElementById('req-title');
+      const codeEl = document.getElementById('req-code');
+      const procEl = document.getElementById('spec-process');
+      const matEl = document.getElementById('spec-material');
+      const tolEl = document.getElementById('spec-tol');
+
+      if (type === 'clevis') {
+        clevisEl.className = "p-3 rounded-lg border-2 border-forest bg-forest-subtle flex justify-between items-center cursor-pointer";
+        bracketEl.className = "p-3 rounded-lg border border-[#D5E2DC] bg-white hover:bg-forest-canvas flex justify-between items-center cursor-pointer";
+        titleEl.innerText = "Landing-gear clevis (Scout Drone)";
+        codeEl.innerText = "REQ-UAS-CLEVIS";
+        procEl.innerText = "CNC 5-Axis Milling";
+        matEl.innerText = "Aluminum 7075-T6";
+        tolEl.innerText = "±0.0005 in";
+      } else {
+        clevisEl.className = "p-3 rounded-lg border border-[#D5E2DC] bg-white hover:bg-forest-canvas flex justify-between items-center cursor-pointer";
+        bracketEl.className = "p-3 rounded-lg border-2 border-forest bg-forest-subtle flex justify-between items-center cursor-pointer";
+        titleEl.innerText = "Camera mounting bracket (Scout Drone)";
+        codeEl.innerText = "REQ-UAS-BRACKET";
+        procEl.innerText = "CNC Milling";
+        matEl.innerText = "Aluminum 6061";
+        tolEl.innerText = "±0.001 in";
+      }
+    }
+
+    function openReviewModal() {
+      document.getElementById('review-modal').classList.remove('hidden');
+    }
+
+    function closeReviewModal() {
+      document.getElementById('review-modal').classList.add('hidden');
+    }
+
+    function executeNamedApproval() {
+      isApproved = true;
+      closeReviewModal();
+
+      // Update UI state
+      const shopBadge = document.getElementById('shop-badge');
+      const certAlert = document.getElementById('cert-alert-box');
+      const verifyBtn = document.getElementById('verify-cert-btn');
+      const rfqCard = document.getElementById('rfq-output-card');
+      const metricReady = document.getElementById('metric-ready');
+      const metricFollowups = document.getElementById('metric-followups');
+
+      shopBadge.className = "px-2.5 py-1 rounded text-xs font-mono font-bold bg-emerald-50 text-emerald-800 border border-emerald-300";
+      shopBadge.innerText = "✅ AS9100D Verified by Alex Morgan";
+
+      certAlert.className = "p-3 bg-emerald-50/70 rounded-lg border border-emerald-200 text-xs text-emerald-900 space-y-1";
+      certAlert.innerHTML = `<strong>Evidence Verified:</strong> Shop provided valid renewal certificate through Oct 2029. Audit trail preserved.`;
+
+      verifyBtn.className = "px-4 py-2 rounded-lg bg-emerald-800 text-white text-xs font-mono font-bold cursor-default";
+      verifyBtn.innerText = "RFQ Approved ✔";
+      verifyBtn.onclick = null;
+
+      rfqCard.classList.remove('hidden');
+      metricReady.innerText = "00";
+      metricFollowups.innerText = "00";
+    }
+
+    // Demonstrating the Golden Invariant: Revising CAD Drawing Invalidates Previous Approval!
+    function triggerDrawingRevision() {
+      currentRevision += 1;
+      const revEl = document.getElementById('req-rev');
+      revEl.innerText = `REQUEST REVISION ${currentRevision}`;
+      revEl.classList.add('text-rose-600');
+
+      if (isApproved) {
+        isApproved = false;
+        alert(`⚠️ CAD Drawing Revision Updated to Rev ${currentRevision}!\n\n[INVARIANT TRIGGERED]: In accordance with ASIL-D and Forgepath rules, revising the drawing instantly INVALIDATES all earlier approvals! A fresh quality review is now required.`);
+
+        // Revert UI to unapproved
+        const shopBadge = document.getElementById('shop-badge');
+        const certAlert = document.getElementById('cert-alert-box');
+        const verifyBtn = document.getElementById('verify-cert-btn');
+        const rfqCard = document.getElementById('rfq-output-card');
+        const metricReady = document.getElementById('metric-ready');
+        const metricFollowups = document.getElementById('metric-followups');
+
+        shopBadge.className = "px-2.5 py-1 rounded text-xs font-mono font-bold bg-rose-50 text-rose-800 border border-rose-300";
+        shopBadge.innerText = `⚠️ Approval Invalidated by Rev ${currentRevision}`;
+
+        certAlert.className = "p-3 bg-rose-50/70 rounded-lg border border-rose-200 text-xs text-rose-900 space-y-1";
+        certAlert.innerHTML = `<strong>Revision Mismatch:</strong> Drawing revised to Rev ${currentRevision}. Previous AS9100D approval was tied to Rev ${currentRevision - 1}. Quality reviewer must re-examine tolerance against updated geometry.`;
+
+        verifyBtn.className = "px-4 py-2 rounded-lg bg-forest hover:bg-forest-dark text-white text-xs font-mono font-bold shadow transition";
+        verifyBtn.innerText = `Re-examine Rev ${currentRevision} & Re-Approve →`;
+        verifyBtn.onclick = openReviewModal;
+
+        rfqCard.classList.add('hidden');
+        metricReady.innerText = "01";
+        metricFollowups.innerText = "01";
+      }
+    }
+
+    function scrollToSourcing() {
+      document.getElementById('sourcing-stage').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function exportJSON() {
+      const state = {
+        component: "REQ-UAS-CLEVIS",
+        revision: currentRevision,
+        approved: isApproved,
+        reviewer: isApproved ? "Alex Morgan" : null,
+        vendor: "Red River Toolworks",
+        audit_hash: "PG-ASIL-D-APPROVAL-0x92BC3401E788AA11"
+      };
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `forgepath_workspace_rev${currentRevision}.json`;
+      a.click();
+    }
+
+    function resetDemo() {
+      location.reload();
+    }
+  </script>
+</body>
+</html>

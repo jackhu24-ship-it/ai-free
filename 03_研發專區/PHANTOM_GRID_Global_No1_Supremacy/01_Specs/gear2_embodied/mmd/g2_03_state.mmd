@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> UNINITIALIZED
+    UNINITIALIZED --> MODEL_LOADED: mj_loadXML()
+    MODEL_LOADED --> RUNNING: step_simulation(1ms)
+    RUNNING --> RUNNING: 物理狀態閉環守恆
+    RUNNING --> EMERGENCY_CLAMP: 關節超角/力矩超標
+    EMERGENCY_CLAMP --> RUNNING: 鉗位復原 (Safe Clamp)
+    RUNNING --> PAUSED: 暫停
+    PAUSED --> RUNNING: 恢復
+    RUNNING --> [*]: teardown

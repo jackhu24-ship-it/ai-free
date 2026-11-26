@@ -4,7 +4,7 @@
 > **總獎金池**：**$50,000+ USD + NVIDIA Orin / H100 Compute Grants & Hardware**  
 > **截止時間**：**2026-10-30 10:00 AM PDT**  
 > **官方傳送門**：[https://nebiusglobalaihackathon.devpost.com/](https://nebiusglobalaihackathon.devpost.com/)  
-> **核心參賽兵種**：🎖️ Commander Jack Hu (Solo Architect) ✕ 👩‍💼 Executive Secretary Xiaomi ✕ 👑 小幫手  
+> **核心參賽兵種**：🎖️ Commander Jack Hu (Solo Architect) ✕ 👩‍💼 Executive Secretary Xiaomi ✕ 👑 小米  
 > **PHANToM GRID 核心王牌**：`Titan SRAM 片上幾何融合算子 (SPEC_16) ✕ 具身動作控制器 (SPEC_11) ✕ 多模態感測器融合 (SPEC_12)`
 
 ---

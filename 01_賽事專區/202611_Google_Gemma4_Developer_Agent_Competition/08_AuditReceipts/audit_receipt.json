@@ -1,0 +1,33 @@
+{
+  "receipt_id": "PG-RECEIPT-0x202611-GEMMA4-SOVEREIGN",
+  "tournament_id": "15",
+  "tournament_name": "Google - The Gemma 4 Developer Agent Competition",
+  "platform": "Kaggle",
+  "issued_timestamp": "2026-10-26T14:30:00Z",
+  "signatories": {
+    "supreme_commander": "🎖️ Jack Hu (Ba-Wan) (Solo Architect)",
+    "chief_of_staff": "👩‍💼 Commander Xiaomi (Customs & Verification Sovereign)",
+    "joint_taskforce": "Office 1 (Kernel Pioneer) & Office 3 (Engineering Assembly)"
+  },
+  "resource_defense_audit": {
+    "max_vram_limit_gb": 50.0,
+    "peak_vram_recorded_gb": 18.4,
+    "circuit_breaker_active": true,
+    "zdr_purge_cycles": 2,
+    "zdr_residual_memory_mb": 0.00
+  },
+  "rule_compliance_audit": {
+    "rule_04_zdr_physical_zeroing": "PASS",
+    "rule_30_english_only_submission": "PASS",
+    "rule_36_seven_strict_assertions": "PASS",
+    "rule_57_four_diagrams_one_table": "PASS",
+    "rule_59_sentence_level_lock_phase": "PASS",
+    "rule_65_tri_standard_architecture": "PASS",
+    "rule_74_work_end_sync": "PASS"
+  },
+  "worm_audit_fingerprint": {
+    "algorithm": "SHA-256",
+    "digest": "3a8f9c1b7e4d2089b0f4a7c2e11894bf55de8290a612dc58bf3e778403e1987d",
+    "status": "SEALED_IMMUTABLE"
+  }
+}

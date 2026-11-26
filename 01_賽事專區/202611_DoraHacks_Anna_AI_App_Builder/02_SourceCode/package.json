@@ -1,0 +1,25 @@
+{
+  "name": "phantom-grid-anna-agent-node",
+  "version": "1.0.0",
+  "description": "PHANToM GRID Sovereign Multi-Agent Reasoning Node for Anna Platform",
+  "main": "agent_node.py",
+  "scripts": {
+    "start": "python 06_LiveApp/app.py",
+    "test": "python -m unittest discover -s . -p \"test_*.py\"",
+    "anna:build": "anna app build --config anna.config.json",
+    "anna:deploy": "anna app deploy --target production"
+  },
+  "keywords": [
+    "anna-ai",
+    "dorahacks",
+    "autonomous-agent",
+    "fastmcp",
+    "phantom-grid"
+  ],
+  "author": "Jack Hu (Solo Architect)",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "@anna-ai/cli": "^1.2.0"
+  }
+}

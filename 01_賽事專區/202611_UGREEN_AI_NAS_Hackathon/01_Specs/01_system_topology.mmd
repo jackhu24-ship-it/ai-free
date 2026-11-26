@@ -1,0 +1,30 @@
+flowchart TD
+    subgraph ClientLayer["1. Client and Ingestion Layer"]
+        Op["Operator / Auditor"] --> UI["UGREEN UGOS WebUI and Desktop App"]
+        UI --> Gate["AST Contract and Schema Gate (Anti-Injection)"]
+    end
+
+    subgraph TrackA["2. Track A: ASIL-D Orchestration State Machine"]
+        Gate --> Orch["Orchestrator Lifecycle Manager"]
+        Orch --> Policy["UGOS Permission and Sandbox Policy Enforcer"]
+        Orch --> Watchdog["50GB VRAM Hard Fuse and Loop Watchdog"]
+    end
+
+    subgraph SystemAgents["3. UGOS Native System Agents"]
+        Policy --> FA["file-agent (ug-filesystem: Non-Destructive Scan)"]
+        FA --> DA["document-agent (ug-document: Local OCR and Privacy Tiering)"]
+        DA --> KA["knowledge-agent (ug-knowledge: Encrypted Local Index)"]
+    end
+
+    subgraph TrackB["4. Track B: Edge-Native High-Throughput Engine"]
+        DA --> NPU["Local NPU Embedding Engine (120ms / Batch)"]
+        NPU --> Vault["AES-256-GCM Sovereign Knowledge Vault"]
+        KA --> Vault
+    end
+
+    subgraph DefenseLayer["5. Defense and Zero-Residual Wipe (ZDR)"]
+        Watchdog --> EStop["Emergency Stop Circuit"]
+        Vault --> ZDR["2-Pass ZDR Memory Wiper (0xAA -> 0x00 = 0.00 MB)"]
+        EStop --> ZDR
+        ZDR --> Receipt["WORM Audit Cryptographic Receipt (Zero Cloud Leak)"]
+    end

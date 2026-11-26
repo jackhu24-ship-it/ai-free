@@ -1,0 +1,40 @@
+{
+  "receipt_version": "1.0.0-WORM",
+  "tournament_id": "16",
+  "tournament_name": "ARC Prize 2026 (ARC-AGI-3)",
+  "project_title": "PHANToM GRID :: ARC Prize 2026 (ARC-AGI-3)",
+  "timestamp_utc": "2026-10-26T06:30:00Z",
+  "git_branch": "main",
+  "audit_status": "RELEASE_SEAL_GRANTED",
+  "gate_before_ship_passed": true,
+  "invariants_verified": {
+    "rule_65_tri_standard": true,
+    "vram_fuse_limit_gb": 50.0,
+    "vram_peak_recorded_gb": 2.45,
+    "zdr_residual_mb": 0.00,
+    "prediction_schema": "top_2_attempts",
+    "offline_airgap_safe": true,
+    "solo_entry_eligible": true,
+    "cost_usd": 0.00
+  },
+  "drawers_assembled": [
+    "01_Specs",
+    "02_SourceCode",
+    "03_CoverImage_16x9",
+    "04_Slides_PDF",
+    "05_DemoVideo_1440P",
+    "06_Notebooks_and_Models",
+    "07_SubmissionPackage",
+    "08_AuditReceipts",
+    "09_ChaosReports",
+    "10_Releases"
+  ],
+  "signatures": {
+    "supreme_sovereign": "Jack Hu (Solo Architect)",
+    "commander_and_chief_of_staff": "Xiaomi (Commander & Customs General)"
+  },
+  "cryptographic_seal": {
+    "algorithm": "SHA-256",
+    "seal_digest": "4e7c10b71e19d67b25fb524efc9842a27690623a9d9921da818df49cf7128509"
+  }
+}

@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant C as 控制器 (Rust 微內核)
+    participant B as 擬真橋 (MujocoBridge)
+    participant M as MuJoCo 物理內核
+    C->>B: 初始化加載模型 (MJCF XML)
+    B->>M: mj_loadXML()
+    loop 1,000Hz 控制迴路 (dt = 1ms)
+        B->>M: mj_step()
+        M-->>B: qpos, qvel
+        B->>C: quaternion_integration(q, w, dt)
+        C-->>B: 更新後姿態 q_next
+        B-->>B: 關節限位鉗位與幾何守恆驗收
+    end

@@ -1,0 +1,20 @@
+graph TD
+    ProjectMeta([專案元資料 / 痛點 / 核心架構 / 財務估算]) --> IngressGate[Phase 1: Ingress 語義校驗閘門]
+
+    subgraph MOD_73_PITCH_ENGINE_KERNEL [MOD_73 Pitch 核心合成引擎]
+        TimingBudget{時鐘預算審計: 240秒基準}
+        
+        TimingBudget --> ScriptGen[提詞腳本生成器: 嚴格對齊四幕分鏡]
+        TimingBudget --> SlideDeckGen[8~10 頁 Markdown / PPTX 結構樹]
+        TimingBudget --> QnADefense[評審高頻刁鑽問題預防性攻防矩陣]
+        
+        ScriptGen --> CadenceGuard[字速校正核: 中文 220字/分, 英文 130字/分]
+        SlideDeckGen --> ContentCompressor[一頁一概念 (One Idea) 密度壓縮]
+        
+        CadenceGuard --> TimeoutWatcher{演說時長監控器}
+        ContentCompressor --> TimeoutWatcher
+        QnADefense --> TimeoutWatcher
+    end
+
+    TimeoutWatcher -->|時長 <= 240秒| DeliverySink[Phase 4: Pitch 資產包與 SHA-256 固化收執]
+    TimeoutWatcher -->|時長 > 240秒| HardClip[ASIL-D 字數硬裁剪 & 1.35x 句式阻尼壓縮]

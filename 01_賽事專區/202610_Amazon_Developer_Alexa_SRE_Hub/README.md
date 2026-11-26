@@ -4,7 +4,7 @@
 > **總獎金池**：**$138,000 USD + AWS Bedrock & Cloud Credits**  
 > **截止時間**：**2026-10-23 11:59 PM PDT**  
 > **官方傳送門**：[https://amazonappdev2026.devpost.com/](https://amazonappdev2026.devpost.com/)  
-> **核心參賽兵種**：🎖️ Commander Jack Hu (Solo Architect) ✕ 👩‍💼 Executive Secretary Xiaomi ✕ 👑 小幫手  
+> **核心參賽兵種**：🎖️ Commander Jack Hu (Solo Architect) ✕ 👩‍💼 Executive Secretary Xiaomi ✕ 👑 小米  
 > **PHANToM GRID 核心王牌**：`具身 MCP 連接器 (SPEC_05) ✕ AWS Bedrock AgentCore 工具鏈 ✕ 1440P 動態指標演示`
 
 ---

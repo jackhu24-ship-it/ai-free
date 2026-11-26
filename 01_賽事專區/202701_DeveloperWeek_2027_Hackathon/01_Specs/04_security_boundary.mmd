@@ -1,0 +1,10 @@
+graph LR
+    subgraph Sovereign Perimeter
+        Runner[Track A Process Isolation]
+        Core[Track B Pinned Cores]
+    end
+    subgraph External Untrusted
+        Internet[Public Cloud]
+        Leakage[Telemetry Probes]
+    end
+    Sovereign Perimeter -.->|Air-Gapped Drop| External Untrusted

@@ -1,0 +1,14 @@
+graph TD
+    User["User Prompt / High-Frequency Telemetry Stream"] --> EdgeRouter{"PHANToM Hybrid Edge Router<br/>(Dispatch Latency <= 1.85us)"}
+    
+    %% Fast-Path Edge
+    EdgeRouter -->|"VRAM < 85% & Latency Sensitive"| LocalEngine["Local Microkernel / Nano<br/>(0.00ms Network Egress)"]
+    
+    %% Elastic Cloud Fallback
+    EdgeRouter -->|"VRAM >= 85% OR Complex Reasoning"| FirebaseGateway["Firebase Genkit AI Gateway<br/>(Cloud Functions / Gemini 1.5 Pro)"]
+    
+    LocalEngine --> StateSync["Deterministic Token State Sync<br/>(IEEE 802.1AS PTP)"]
+    FirebaseGateway --> StateSync
+    
+    StateSync --> CustomsGuard{"ASIL-D Customs & ZDR Guard<br/>(50GB E-STOP / 2-Pass Overwrite)"}
+    CustomsGuard --> Output["Verified Sovereign Response (0.00MB Residual)"]

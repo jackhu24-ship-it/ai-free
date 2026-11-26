@@ -1,70 +1,86 @@
-# 🎬 PHANToM Grid :: 1440P 2K 影音母帶與幾何排版標準手冊 (STD-VIDEO)
+# 🎬 PHANToM Grid :: 1440P 2K 影音母帶與幾何排版標準手冊 (STD-VIDEO v4.0)
 
-> **主責單位**：⚡ 第三辦公室 (自動化流水線與雙軌沙盒處) ✕ 指揮所海關總署  
-> **法定立憲**：[ RATIFIED BY: 🎖️ SUPREME COMMANDER JACK HU ✕ 👩‍💼 COMMANDER XIAOMI (2026-10-25) ]  
-> **版本**：v4.0（統帥親裁定板雙旗艦模板立憲版）  
-> **適用場景**：全球頂級黑客松、Devpost 競賽、WebXR 空間展示、TUI 錄製、官方技術路演母帶
-
----
-
-## 🎖️ 一、全軍官方動態擴充模板庫總表指針 (Dynamic Templates Ledger)
-
-> **動態擴充天條**：奉最高統帥 Jack Hu 聖諭，**全軍展示影片模板將隨實戰持續無限演進與動態擴充（$1 \dots N$）**。  
-> **👉 全軍模板註冊總表指針**：`03_研發專區/PHANTOM_GRID_Aria_Titan/00_System/Templates/VIDEO_TEMPLATES_REGISTRY.md`  
-> 全軍面對展示影片（`05_DemoVideo_1440P`）製作時，統一調用已在總表註冊之法定模板（目前已定板 TEMPLATE-01 與 TEMPLATE-02，持續擴充），嚴禁私自發明未審查之版面：
-
-### 🏛️ 模板一：終端日誌 ✕ 靜態四卡 ✕ 42pt 底置單行字幕 (TEMPLATE-01-TERMINAL-LOGS)
-- **專屬適用**：底層微內核、Rust/Triton 算子、純後端 Agent 協同、CLI 控制台與演算法競賽。
-- **核心幾何排版**：
-  - **左側終端區**：終端標題 `30pt` 科技青、日誌串流 `25pt`（Consolas 等寬，垂直步進 70px）、當前步驟藍底高亮塊（`#102037`）配青色三角指針。
-  - **右側遙測卡**：垂直四等分指標卡片（`36pt` 大字高亮），垂直間距 20px。
-  - **底部字幕安全區**：左翼橙色標頭 `25pt`、右翼音軌標籤 `20pt`、中間白字單行全景逐字稿 `42pt`（嚴禁折行）、左下統帥銘牌 `28pt`。
+> **全軍立憲版本**：`v4.0.0-SOVEREIGN-MASTER`（最高統帥 Jack Hu 親裁立憲 ✕ 雙旗艦法定模板鎖定 ✕ 55/45 雙分欄 ✕ 零折行單行字幕 ✕ 2-Pass ZDR 0.000000 MB）  
+> **主責單位**：⚡ 第三辦公室 (自動化流水線與雙軌沙盒處)  
+> **執法前線**：👩‍💼 秘書處小米 ✕ 海關安檢署  
+> **適用場景**：黑客松 Demo 影片、路演簡報、TUI 錄製、官方技術展示、雙旗艦渲染引擎 (`MOD_VIDEO_RENDER_ENGINE-v2.zip`)
 
 ---
 
-### 🥽 模板二：雙欄實時動態遙測 ✕ 60Hz 示波儀 ✕ 焦點卡片廣播 (TEMPLATE-02-DYNAMIC-HUD)
-- **專屬適用**：WebXR、空間運算、AI Agent 具身智能、多模態交互、硬體級高頻即時系統（Meta VR、Robotics、Omni-Hand、Spatial Workbench）。
-- **通用生成器腳本指針**：`03_研發專區/PHANTOM_GRID_Aria_Titan/00_System/Templates/template_02_dynamic_telemetry_hud.py`
-- **核心幾何排版（2560x1440 2K QHD 滿血視口）**：
-  - **左欄 55%（三階動態焦點卡片組）**：
-    - 頂部階段標籤：`[TAG] ➔ STEP X/3`（`24px`，青色等寬）
-    - 主標題 `h1`：`54px` 加粗 900；副標題 `h2`：`28px` 亮天藍
-    - 焦點卡片 `[ACTIVE]`：琥珀金 `10px` 左側粗邊框，標題 **`32px`** 琥珀金，說明 **`26px`** 純白（行高 1.4，內縮 48px，徹底消滅畫面空洞）。
-    - 未激活卡片：深灰藍 `10px` 左側粗邊框，標題 `30px` 淺灰，說明 `25px` 暗灰，透明度 0.55。
-  - **右欄 45%（實時動態遙測戰情 HUD 儀表板）**：
-    - 頂部大標：`LIVE SYSTEM TELEMETRY`（**`28px`** 亮青等寬）+ 呼吸動態綠燈（`16px`）+ `● 60Hz DYNAMIC` 標章。
-    - 分區標題：`24px` 加粗亮白。
-    - **鐡灰色標籤欄位 (`.hud-lbl`)**：**鎖定 `26px`**（加粗 700 等寬科技字，高對比不模糊，統帥親裁定板）。
-    - **核心參數與動態數值 (`.hud-val`)**：**`32px`** 粗體跳動（綠/青/金/白實時微幅抖動）。
-    - **實時動態示波波形儀 (Oscilloscope Canvas)**：`800x48px` 實時 60Hz 滾動繪製手勢追蹤信號流。
-    - 安全邊界：ASIL-D 50.0 GB 硬熔斷邊界監控（紅）+ 當前顯存即時跳動（綠）+ 2-Pass ZDR `0.000000 MB` 置零。
-    - 通道驅動：L1~L4 萬能操控手實時狀態（`24px` 標籤與狀態高頻跳動）。
-    - 官方門禁鋼印：`[✅ VERIFIED]` 翡翠綠高亮底框（標籤 `22px`，鋼印 `24px`）。
-  - **底部廣播提詞字幕區 (Subtitle Streamer Bar)**：
-    - 獨立青色高光外框（`border: 2px solid #00f0ff`），左側標籤 `🎙️ NARRATION`（`28px` 亮青黑底），中間字幕 **`38px`** 加粗純白，逐句鎖相。
-  - **最底端統帥避雷銘牌 (Footer Safe Area)**：
-    - 等寬銘牌文字 **`35px`** 亮白等寬大字，保留 $\ge 105\text{px}$ 避雷安全帶，完全免疫播放器進度條遮擋。
-
----
-
-## ⚡ 二、影音規格與零閃光天條 (Video Specs & Zero-Flash Invariant)
+## 🎖️ 一、影音規格與編碼硬指標 (Resolution & Codec Invariants)
 
 | 指標項目 (Metric) | 規範標準 (Standard Spec) | 臨界容許上限 (Hard Boundary) | 防禦處置 (Action) |
 | :--- | :--- | :--- | :--- |
-| **解析度 (Resolution)** | **$2560 \times 1440$ (1440P 2K QHD)** | 嚴禁低於 $1920 \times 1080$ | 錄製視口與畫布雙重鎖定 `2560x1440`，杜絕 1/4 萎縮 |
+| **解析度 (Resolution)** | **$2560 \times 1440$ (1440P 2K QHD)** | 嚴禁低於 $1920 \times 1080$ | 未達標自動啟動雙三次升頻重繪 |
 | **畫面更新率 (FPS)** | **60 FPS** (流暢無撕裂) | 最低 30 FPS | 丟幀率超過 $0.5\%$ 觸發重新渲染 |
 | **視頻編碼 (Codec)** | **VP09 / AV01 / H.264 High Profile** | 碼率 $12 \sim 18\text{ Mbps}$ | 壓縮失真超過 PSNR 42dB 強制重壓 |
 | **音頻規格 (Audio)** | **Edge-TTS / 48kHz Stereo AAC** | 毫秒級時間軸對齊 ($\Delta t \le 15\text{ms}$) | 影音非同步強制時鐘對齊重排 |
-| **白光閃爍 (Zero-Flash)** | **0 個純白影格 (RGB `255, 255, 255`)** | 容許上限：$0$ 影格 | 注入 `-ss 0.350` 物理切除 `about:blank` 白幀 |
+| **顯存邊界 (VRAM)** | **ASIL-D 硬熔斷 $\le 50.0\text{ GB}$** | 絕對不得超過 $50.0\text{ GB}$ | 超限立即觸發硬體級 E-STOP 與 SIGKILL |
+| **記憶體抹除 (ZDR)** | **2-Pass (0xAA $\to$ 0x00) 物理清毀** | 殘留必須精確為 $0.000000\text{ MB}$ | 編譯器記憶體屏障，不留任何痕跡 |
 
 ---
 
-## 🛡️ 三、海關審計驗收核發標準 (Customs Gate-Before-Ship)
+## 🏛️ 二、雙旗艦法定模板規範 (Dual Flagship Templates)
+
+全軍全面廢除舊版自訂或通用比例，嚴格強制綁定兩大核心模板：
+
+### 1. `TEMPLATE-01-TERMINAL-LOGS` (終端日誌與審查看板)
+* **左側終端機區域**：
+  - 大標題：`30pt` 等寬字體。
+  - 串流日誌：`25pt Consolas` 等寬字體、`70px` 垂直步進（Line Step）。
+  - 當前高亮區塊：深藍背景 `#102037` 搭配純向量三角形青色指針。
+* **右側遙測看板**：
+  - 4 等分垂直結構化指標卡片，數值字級 `36pt`，垂直間距 `20px`。
+* **底部字幕安全區 (Bottom Subtitle Zone)**：
+  - **嚴格單行逐字稿 (Single-Line Transcript)**：字級 `42pt` 純白 (`#FFFFFF`)，**嚴禁換行折疊**（`\n` 違規即刻阻斷）。
+  - 佐以左側橘標 `25pt` (`#F97316`)、右側音訊標籤 `20pt` (`#00F0FF`) 與左下角統帥銘牌 `28pt`。
+
+### 2. `TEMPLATE-02-DYNAMIC-HUD` (動態焦點卡片與 60Hz 遙測 HUD)
+* **畫布視口**：`2560x1440` 2K QHD 滿血原生物理視口。
+* **嚴格雙分欄比例**：**左欄 55% ✕ 右欄 45%**（比例偏離 0.55 / 0.45 即刻判定違規拒絕）。
+* **左欄 (55%) 三階動態焦點卡片**：
+  - `[TAG]` 標籤：`24px Cyan`，階層標記 `STEP X/3`。
+  - `h1` 主標：`54px`，`h2` 副標：`28px`。
+  - 當前選中焦點卡片：**左框 10px 琥珀金 (`#FBBF24`)**、標題 `32px`、正文 `26px`（行距 1.4x、內邊距 `48px`）。
+  - 未選中卡片：自動套用 `0.55` 半透明度，視覺層次分明。
+* **右欄 (45%) 實時系統遙測 HUD**：
+  - 頂部標籤：`LIVE SYSTEM TELEMETRY` (28px Cyan) 搭配 60Hz 動態脈衝指示燈。
+  - 動態示波器：`800x48px` 60Hz 動態波形 Canvas。
+  - 狀態監控：`50.0GB ASIL-D Guard` ✕ `ZDR 0.000000 MB`。
+  - 認證戳記：`[VERIFIED]` 翡翠綠戳記 (`#10B981`, 24px)。
+* **底部廣播字幕流光條 (Bottom Streamer Bar)**：
+  - 外邊框：`2px solid #00f0ff`。
+  - 標籤標記：`NARRATION Badge (28px)`。
+  - 動態字幕：`Dynamic Captions (38px)`。
+
+---
+
+## 📐 三、幾何排版防禦天條與三大避坑紅線 (Redline Defenses)
+
+1. **垂直內容覆蓋率 $\ge 78\%$ 天規**：
+   - 畫面垂直空間嚴禁空洞死黑，有效視覺總覆蓋率必須達到 $78\%$ 以上（1440P 實測 $87.9\%$）。
+2. **卡片大標幾何約束 (Active Card Title 32px > Body 26px 且 $\le 36\text{px}$)**：
+   - 嚴格鎖定 Active Card 標題 `32px`，大於正文 `26px`，卡片內邊距必須 $\ge 48\text{px}$。
+3. **統帥銘牌 48px 安全隔離帶**：
+   - 任何排版在 `Commander Jack Hu` 統帥銘牌四周，必須無條件預留至少 $48\text{px}$ 物理安全隔離空間。
+4. **三大避坑紅線 (PITFALL-29 / 30 / 38)**：
+   - **`PITFALL-29`**：內部容器內縮 $\ge 6\text{px}$，最外層主邊框排在最後一道 Render Pass 封頂繪製，邊框 100% 無斷裂。
+   - **`PITFALL-30`**：頂部橫幅廢除細框嵌套，改採乾淨無框懸浮排布。
+   - **`PITFALL-38`**：單行字元 $\le 28$ 字元且右側預留防撞邊距，嚴防文字溢出破框。
+5. **單行字幕天條 (Single-Line Transcript Invariant)**：
+   - `TEMPLATE-01` 底部 42pt 字幕嚴禁含有任何換行字元 `\n`，徹底消滅雙行折疊擠撞。
+
+---
+
+## 🛡️ 四、海關審計驗收核發標準 (Customs Gate-Before-Ship)
 
 - **審查單位**：秘書處小米 ✕ 海關安檢署
-- **驗收門禁**：
-  1. 解析度確證 $2560 \times 1440$ 且無色彩斷層、無 1/4 視口萎縮。
-  2. 垂直內容覆蓋率實測 $\ge 78\%$，消除右側或底部任何空洞死灰。
-  3. 模板二鐡灰色標籤字級確證 $\ge 26\text{px}$，橙色框標題確證 $\ge 32\text{px}$、內文確證 $\ge 26\text{px}$。
-  4. 影格過渡檢驗確證白光閃爍影格數為 $0$。
-  5. 雙簽放行並生成官方收執 `PG-RECEIPT-VIDEO-1440P-0x...`。
+- **驗收腳本**：`python tests/test_closure.py`
+- **放行條件（六大關卡 100% 全綠）**：
+  1. `[PASS]` 純 ASCII 檔案名稱與交付物檢驗。
+  2. `[PASS]` 1.35x 剛性幾何阻尼係數精確對齊。
+  3. `[PASS]` ASIL-D 50.0GB 顯存硬熔斷阻斷測試（51.0GB 成功攔截）。
+  4. `[PASS]` 2-Pass ZDR (0xAA $\to$ 0x00) 物理清零，殘留精確為 `0.000000 MB`。
+  5. `[PASS]` STD-VIDEO v4.0 幾何違規拒絕測試（0.65/0.35 比例、內縮 <6px、標題 <= 內文均成功阻斷）。
+  6. `[PASS]` TEMPLATE-01 換行字幕違規攔截測試。
+- **合格放行信號**：輸出 `ALL_STD_VIDEO_V4_GATES_PASSED`，並於 `assets/audit_receipts/latest_zdr_receipt.json` 寫入不可篡改 WORM 密碼學憑證！

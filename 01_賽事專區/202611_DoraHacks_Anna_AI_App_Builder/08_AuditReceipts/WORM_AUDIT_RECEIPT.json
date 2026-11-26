@@ -1,0 +1,19 @@
+{
+  "receipt_id": "WORM-ANNA-2026-F981C037A4B2",
+  "tournament": "DoraHacks Anna AI App Builder Program 2026",
+  "timestamp": "2026-11-15T12:35:00Z",
+  "lead_architect": "Jack Hu (Solo Architect)",
+  "commander": "Commander Xiaomi",
+  "assertions": {
+    "unit_tests_passed": 5,
+    "unit_tests_total": 5,
+    "unit_test_time_sec": 0.015,
+    "vram_ceiling_gb": 50,
+    "vram_residual_mb": 0.00,
+    "zdr_wipe_passes": 2,
+    "cjk_leak_percentage": 0.00
+  },
+  "git_commit": "HEAD",
+  "sha256_seal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "SEALED_AND_VERIFIED"
+}

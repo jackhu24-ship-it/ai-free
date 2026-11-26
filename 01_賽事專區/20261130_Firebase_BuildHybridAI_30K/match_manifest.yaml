@@ -1,0 +1,24 @@
+tournament:
+  name: "Google Firebase #BuildHybridAI 2026"
+  short_name: "Firebase_BuildHybridAI"
+  platform: "Devpost"
+  submission_deadline: "2026-11-30T14:00:00-08:00" # Taipei: Dec 1, 06:00 AM
+  official_url: "https://firebasehybridaihackathon.devpost.com/"
+  status: "READY_FOR_SUBMISSION"
+
+lead_architect:
+  name: "Jack Hu (Solo Architect)"
+  organization: "PHANToM GRID Sovereign Architecture"
+  contact: "jackhu24@gmail.com"
+  commander: "Commander Xiaomi"
+
+project:
+  title: "PHANToM GRID :: Firebase HybridEdge Sovereign AI Nexus"
+  tagline: "High-Frequency On-Device Reasoning with Zero-Latency Cloud Fallback via Firebase Genkit & Extensions"
+  category: "Hybrid AI / Edge-to-Cloud / Autonomous Agents"
+
+deliverables:
+  drawers: 10
+  video_target: "1440P 60FPS ACES 2.0 (<= 180s)"
+  deck_target: "PHANToM_GRID_Firebase_HybridAI_Official_Deck.pdf"
+  compliance: "100% CJK Leak Free / ASIL-D / 2-Pass ZDR (0.00MB)"
