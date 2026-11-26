@@ -340,6 +340,48 @@ def start_autonomous_nexus(host: str = "127.0.0.1", port: int = 9091) -> None:
                 self.wfile.write(html_bytes)
                 return
 
+            if self.path == "/showcase/gsap_cascade":
+                candidates = [
+                    r"C:\Users\user\.gemini\antigravity\worktrees\260803_opencode\lets_get_started\00_👑_霸丸總指揮官專用特區\08_三師爸_mathruffian_AI_Agent_研究專區\gsap_motion_showcase\phantom_token_cascade_motion_1440p.html",
+                    r"G:\我的雲端硬碟\260803_opencode\00_👑_霸丸總指揮官專用特區\08_三師爸_mathruffian_AI_Agent_研究專區\gsap_motion_showcase\phantom_token_cascade_motion_1440p.html",
+                ]
+                for c in candidates:
+                    if os.path.exists(c):
+                        with open(c, "rb") as f:
+                            body = f.read()
+                        self.send_response(200)
+                        self.send_header("Content-Type", "text/html; charset=utf-8")
+                        self.send_header("Cache-Control", "no-cache")
+                        self.send_header("Content-Length", str(len(body)))
+                        self.end_headers()
+                        self.wfile.write(body)
+                        return
+                self.send_response(404)
+                self.end_headers()
+                self.wfile.write(b"gsap_cascade not found")
+                return
+
+            if self.path == "/showcase/spatial_harness":
+                candidates = [
+                    r"C:\Users\user\.gemini\antigravity\worktrees\260803_opencode\lets_get_started\00_👑_霸丸總指揮官專用特區\08_三師爸_mathruffian_AI_Agent_研究專區\gsap_motion_showcase\phantom_harness_3d_spatial_showcase.html",
+                    r"G:\我的雲端硬碟\260803_opencode\00_👑_霸丸總指揮官專用特區\08_三師爸_mathruffian_AI_Agent_研究專區\gsap_motion_showcase\phantom_harness_3d_spatial_showcase.html",
+                ]
+                for c in candidates:
+                    if os.path.exists(c):
+                        with open(c, "rb") as f:
+                            body = f.read()
+                        self.send_response(200)
+                        self.send_header("Content-Type", "text/html; charset=utf-8")
+                        self.send_header("Cache-Control", "no-cache")
+                        self.send_header("Content-Length", str(len(body)))
+                        self.end_headers()
+                        self.wfile.write(body)
+                        return
+                self.send_response(404)
+                self.end_headers()
+                self.wfile.write(b"spatial_harness not found")
+                return
+
             if self.path in ("/diagram/tri_brain", "/diagram", "/3d_diagram"):
                 candidates = [
                     r"C:\Users\user\.gemini\antigravity\worktrees\260803_opencode\lets_get_started\static\phantom_tri_brain_dynamic_flow.html",
