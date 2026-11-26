@@ -1,0 +1,17 @@
+sequenceDiagram
+    autonumber
+    participant PTP as PTP Clock Bus (IEEE 802.1AS)
+    participant Ollama as Local Ollama Vision
+    participant Rust as Rust Microkernel Core
+    participant HUD as Live Web HUD Studio
+    participant Daemon as Silent Auto-Handoff Daemon
+    participant SSOT as SSOT Vault (handoff.md)
+
+    PTP->>Ollama: Issue sub-microsecond hardware timestamp token
+    PTP->>Rust: Synchronize kinematic clock tick
+    Ollama->>Rust: Send contract tensor via Zero-Copy SHM
+    Rust->>Rust: Compute kinematic loop (latency <= 1.85us)
+    Rust->>HUD: Broadcast real-time 60FPS telemetry stream
+    Rust->>Daemon: Trigger silent background state snapshot
+    Daemon->>SSOT: Auto-write SHA-256 state differential to G Drive SSOT
+    Daemon-->>Rust: Issue WORM-SYNC audit seal

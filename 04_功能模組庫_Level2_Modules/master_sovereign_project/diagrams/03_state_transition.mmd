@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> Ingress : Task Received
+    Ingress --> Staging : Spec Validated
+    Staging --> Compute : VRAM Allocated (< 48GB)
+    Compute --> Governance : Kernel Finished (< 1.85us)
+    Compute --> Meltdown : VRAM >= 50GB Alert
+    Meltdown --> Governance : 1.35x Damping E-STOP
+    Governance --> [*] : ZDR 0.00MB Verified

@@ -1,0 +1,23 @@
+{
+  "sample_type": "CHAOS_OVERLOAD_FAULT_INJECTION",
+  "timestamp_hz": 60,
+  "joint_angles_rad": [
+    1.45,
+    -2.1,
+    3.14,
+    -1.88,
+    0.95,
+    -1.12
+  ],
+  "joint_velocities": [
+    12.5,
+    18.2,
+    24.0,
+    15.1,
+    9.8,
+    14.2
+  ],
+  "expected_torque_nm": 94.6,
+  "expected_damping": 1.35,
+  "expected_meltdown_trip": false
+}

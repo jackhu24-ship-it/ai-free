@@ -1,0 +1,11 @@
+{
+  "module_id": "M112_BILATERAL_FORCE_SAFETY_FUSE_V2_SS",
+  "tier": "SS-TIER",
+  "worm_id": "WORM-M112-SS-HIL-510140B264D90CD1",
+  "timestamp": "2026-11-23 02:39:37 CST",
+  "hil_firmware": "firmware/m112_tmr_3ch_node.ino",
+  "hil_driver": "src/hil_arduino_tmr_driver.py",
+  "zdr_sequence": "0xAA -> 0x55 -> 0x00",
+  "zdr_residual_mb": 0.00,
+  "status": "100%_SS_HIL_SEALED"
+}

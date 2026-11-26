@@ -1,0 +1,7 @@
+graph LR
+    subgraph Security_Shield ("Physics-LoRA 安全與資源圍欄")
+        MEM_GATE("SRAM 佔用 <= 2.0MB (Zero-Alloc)")
+        TIME_GATE("10步微調耗時 <= 12.5ms")
+        LOSS_GATE("收斂目標 Loss < 0.05")
+        ZDR_GATE("2-Pass ZDR (0.00MB) 清零銷毀")
+    end

@@ -1,0 +1,38 @@
+module_identification:
+  module_id: "PG-MOD-42-SOVEREIGN-DEVSEC-CINEMA"
+  tier: "SS-TIER"
+  certification: "ISO-26262-ASIL-D / DO-254-DAL-A / SOC2-TYPE-II"
+  hardware_modes: ["SIL_MOCK", "HIL_PHYSICAL"]
+
+fmeda_metrics:
+  spfm_pct: 99.42
+  lfm_pct: 94.15
+  pmhf_fit: 4.8
+
+rtm_traceability:
+  - req_id: "REQ-DEVSEC-001"
+    tc_id: "TC-SS-001"
+    description: "Strict Data-vs-Instructions isolation and <= 1.85 us ingress dispatch"
+  - req_id: "REQ-DEVSEC-002"
+    tc_id: "TC-SS-002"
+    description: "DO-254 DAL-A TMR majority voting against SEU bit-flips"
+  - req_id: "REQ-DEVSEC-003"
+    tc_id: "TC-SS-003"
+    description: "50GB VRAM hard circuit breaker + 1.35x damping + 8% Commander HITL Gate"
+  - req_id: "REQ-DEVSEC-004"
+    tc_id: "TC-SS-004"
+    description: "Pre-ZDR skill distillation + 3-Pass DoD ZDR (0xAA -> 0x55 -> 0x00, 0.00 MB)"
+
+table_1_defense_matrix:
+  - stage: "Phase 1: Ingress"
+    hard_gate: "Pure ASCII + Data-vs-Instructions Isolation + <= 5 Nodes"
+    fallback: "ERR_INJECTION_BLOCKED + 3-Pass ZDR Wipe"
+  - stage: "Phase 2: Staging"
+    hard_gate: "Commit-Pinned Lockfile + Failing Test + Dual-Diff Confidence >= 0.95"
+    fallback: "Lock HITL_APPROVAL_REQUIRED (8% Commander Gate)"
+  - stage: "Phase 3: Compute"
+    hard_gate: "TMR Anti-SEU + VRAM < 50.0 GB + 80% Title Safe + H1 >= 40pt"
+    fallback: "1.35x Damping or TRIP_50GB_BREAKER E-STOP"
+  - stage: "Phase 4: Governance"
+    hard_gate: "Pre-ZDR Zero-PII Distillation + 3-Pass DoD ZDR 0.00 MB + WORM SHA-256"
+    fallback: "Force Buffer Zeroization & Halt Closure"

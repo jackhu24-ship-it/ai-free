@@ -7,7 +7,7 @@ Five-Agent AI OS 【PROJ-22 資料驅動通用動態 UI 渲染引擎 v2.0】：d
   - 👁️ 小Ｏ (Agent_Vision)  : 牽頭暗黑工業風通用組件庫、黑底綠字 CAN 報文監聽終端、示波器整合
   - 🛠️ 小開 (Agent_Coder)   : 專案 JSON 配置標準、PIC18F25K80 ECAN 暫存器雙向映射、CAN 報文產生器
   - 🐎 小馬 (Agent_Reviewer): Schema 語法邊界檢查 (min < max)、CWE-1236 防禦、十進位優先審查
-  - 👑 小幫手 (Agent_PM)    : 多專案下拉熱抽換 (Hot-Reload) 與狀態總控
+  - 👑 小米 (Agent_PM)    : 多專案下拉熱抽換 (Hot-Reload) 與狀態總控
 
 新增戰略旗艦功能：
   1. 【即時 CAN 報文監聽器 (CAN Raw Frame Sniffer)】：

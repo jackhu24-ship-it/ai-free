@@ -1,0 +1,5 @@
+[project]
+name = "tensor_vortex"
+version = "2.0.0"
+description = "硬體級 TensorRT-LLM 異構融合與內存零拷貝加速算子"
+requires-python = ">=3.10"

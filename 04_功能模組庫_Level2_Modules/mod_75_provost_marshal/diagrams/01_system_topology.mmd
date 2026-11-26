@@ -1,0 +1,26 @@
+graph TD
+    RawArtifacts([專案全域產物: MD文檔 / 代碼 / 影視分鏡 / 字幕 / 音訊]) --> IngressGate[Phase 1: Ingress 憲兵哨口]
+
+    subgraph MOD_75_PROVOST_ENGINE [MOD_75 憲兵糾察與影視工程核心中樞]
+        IngressGate --> DualStreamRouter{雙軌審計路由器}
+        
+        subgraph Stream_A [軌道一：文書天卷硬稽核流]
+            DualStreamRouter -->|文件/代碼| FileExistence[檔案實體與 >500字 殭屍防衛]
+            FileExistence --> ASTLinter[Markdown / Mermaid 語法編譯]
+            ASTLinter --> TableAligner[表格垂直管道符 | 剛性對齊]
+            TableAligner --> PointerCrossCheck[代碼指針與路徑 100% 存在校驗]
+        end
+
+        subgraph Stream_B [軌道二：好萊塢影視工程流]
+            DualStreamRouter -->|分鏡/視聽| CineTimeline[好萊塢三幕式分鏡節奏鎖死]
+            CineTimeline --> SafeTitleZone[Title Safe 80% / Action Safe 90% 框]
+            SafeTitleZone --> TypographyKernel[動態字模: 兩行上限/黃金留白/無襯線]
+            TypographyKernel --> AudioGovernor[音訊響度 -14 LUFS / 峰值 -1 dBTP 限制]
+        end
+
+        PointerCrossCheck --> HardGate{憲兵四大門禁裁決核}
+        AudioGovernor --> HardGate
+    end
+
+    HardGate -->|100% 合規| GreenLight[Phase 4: 簽發 PG-RECEIPT-PROVOST 固化金鑰]
+    HardGate -->|違規任意項| HardEstop[ASIL-D 硬中斷 E-STOP & 列印違規行號與音畫座標]

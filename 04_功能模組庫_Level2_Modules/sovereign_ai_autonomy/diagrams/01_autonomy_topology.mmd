@@ -1,0 +1,16 @@
+graph TD
+    Commander([Solo Sovereign Commander: Jack Hu]) -->|Goal / 8% Final Sign-off| Ingress[Phase 1: Intent & Anti-Injection Ingress]
+
+    subgraph AUTONOMOUS_SWARM_92PCT [92% Full-Autonomy Multi-AI Swarm (26 Agents)]
+        Ingress --> CascadeRouter{Zero-Cost Cascade Router}
+        CascadeRouter -->|90%+ Routine Tasks ($0)| Tier1[Tier 1: Free Cloud SSOT + Rust + Ollama]
+        CascadeRouter -->|Retries >= 2 / >4096 Tok| Tier3[Tier 3: Paid Cloud Gemini Escalation]
+
+        Tier1 --> CrossAudit[Dual-Agent Cross-Audit & Self-Healing Loop]
+        Tier3 --> CrossAudit
+        CrossAudit --> SkillDistiller[Pre-ZDR Sanitized Skill Distiller]
+    end
+
+    SkillDistiller -->|2-Pass Wipe 0xAA->0x00| Gate8{8% Sovereign HITL Gate}
+    Gate8 -->|Conf >= 0.95 & Safe| AutoCommit[Auto-Seal WORM & Sync G:\\ handoff.md]
+    Gate8 -->|Conf < 0.95 / Loop >= 5 / Core Law| Commander

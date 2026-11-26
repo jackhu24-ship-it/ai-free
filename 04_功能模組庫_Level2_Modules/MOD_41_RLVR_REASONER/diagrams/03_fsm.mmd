@@ -1,0 +1,21 @@
+stateDiagram-v2
+    [*] --> STATE_STANDBY : Engine Calibrated
+    
+    STATE_STANDBY --> STATE_PROBLEM_GEN : Problem Seed Ingested
+    
+    STATE_PROBLEM_GEN --> STATE_COT_ROLLOUT : Task Synthesized by Left Brain
+    STATE_PROBLEM_GEN --> STATE_ESTOP_MELTDOWN : Out of Memory / Resource Breach
+    
+    STATE_COT_ROLLOUT --> STATE_SANDBOX_VERIFY : K Candidate Reasoning Paths Generated
+    
+    STATE_SANDBOX_VERIFY --> STATE_REWARD_ATTRIBUTION : Unit Checks Executed (+1.0 / -1.0)
+    
+    STATE_REWARD_ATTRIBUTION --> STATE_GRPO_UPDATE : Relative Advantage Normalized
+    STATE_REWARD_ATTRIBUTION --> STATE_DAMPED_RESET : All Trajectories Failed
+    
+    STATE_DAMPED_RESET --> STATE_GOVERNANCE_ZDR : 1.35x Exploration Damping Applied
+    STATE_GRPO_UPDATE --> STATE_GOVERNANCE_ZDR : Weights Shifted (<= 1.85us SLA)
+    
+    STATE_ESTOP_MELTDOWN --> STATE_GOVERNANCE_ZDR : ASIL-D Meltdown Tripped
+    
+    STATE_GOVERNANCE_ZDR --> STATE_STANDBY : 2-Pass ZDR Complete (0.00MB) & WORM Sealed

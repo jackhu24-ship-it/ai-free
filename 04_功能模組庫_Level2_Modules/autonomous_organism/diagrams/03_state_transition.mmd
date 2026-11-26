@@ -1,0 +1,23 @@
+stateDiagram-v2
+    [*] --> ORGANISM_INIT : Boot PTP Clock & CUDA Stream Manager
+    
+    ORGANISM_INIT --> TIME_SLICED_RUNNING : Synchronize Token Gap with Rust Microkernel
+    
+    state TIME_SLICED_RUNNING {
+        [*] --> Interleaved_Execution
+        Interleaved_Execution --> Check_GPU_VRAM : Monitor VRAM < 85%
+        Check_GPU_VRAM --> Interleaved_Execution : Nominal Cycle (<= 1.85us)
+        Check_GPU_VRAM --> Damping_Active : Memory Pressure > 85%, Trigger 1.35x Damping
+    }
+
+    TIME_SLICED_RUNNING --> COSMOS_DREAMING : Host Idle Triggered (> 5000ms Inactivity)
+    
+    state COSMOS_DREAMING {
+        [*] --> Chaos_Simulation
+        Chaos_Simulation --> Generate_Immunity_Patch : Virtual Failure Detected (Sigma >= 3.0)
+        Generate_Immunity_Patch --> JIT_Deploy : Synthesize 20MB LoRA Adapter
+    }
+
+    COSMOS_DREAMING --> TIME_SLICED_RUNNING : Operational Command Ingress
+    TIME_SLICED_RUNNING --> ZDR_SEALED : System E-STOP or Session Shutdown
+    ZDR_SEALED --> [*] : 0.00MB Residual Purged

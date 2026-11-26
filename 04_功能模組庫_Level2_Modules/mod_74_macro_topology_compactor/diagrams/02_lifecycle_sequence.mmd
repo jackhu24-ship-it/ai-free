@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    participant CLI as 指揮中心 CLI
+    participant Runner as 軌道 A: 外殼狀態機 (CompactorRunner)
+    participant Engine as 軌道 B: 拓撲聚合引擎 (TopologyCompressor)
+    participant Guard as 帶寬守衛核 (VisualBandwidthGuard)
+    participant Output as 簡報圖資匯總 (MacroDiagramSink)
+
+    CLI->>Runner: compress_topology(full_graph_spec)
+    Runner->>Runner: _phase1_ingress() 檢核圖資連通性與節點權重
+    Runner->>Engine: _phase2_staging() 將節點分箱 (Ingress, Core, Storage, Governance)
+    Engine->>Guard: _phase3_compute() 審計核心可見方塊總數
+    alt 核心方塊數 <= 5 個
+        Guard-->>Engine: PASS (Cognitive Bandwidth Compliant)
+    else 核心方塊數 > 5 個
+        Guard->>Engine: 帶寬熔斷！強制啟動黑盒折疊，合為單一宏節點
+    end
+    Engine->>Output: 輸出 3-Box 或 4-Phase 簡短架構圖 (Mermaid + ASCII)
+    Output-->>Runner: 圖資收訖
+    Runner->>CLI: _phase4_governance() 簽發 PG-RECEIPT-MACRO 收執

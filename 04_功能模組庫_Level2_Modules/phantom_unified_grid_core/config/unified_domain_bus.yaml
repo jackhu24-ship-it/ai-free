@@ -1,0 +1,23 @@
+# PHANToM Grid - Unified Domain Bus Configuration
+domains:
+  ORCHESTRATOR:
+    priority: 1
+    engine: "nexus_core"
+    default_tier: "TIER_1_LOCAL_RUST_OLLAMA"
+  ZDR_GOVERNANCE:
+    priority: 0
+    guard: "nvml_20hz_vram_guard"
+    zdr_mode: "3_PASS_DOD"
+  EDGE_PHYSICS:
+    priority: 2
+    kernel: "sram_microsecond"
+  FACTORY_KNOWLEDGE:
+    priority: 3
+    stamping_engine: "pg_mod_factory"
+  CAD_DIGITAL_TWIN:
+    priority: 4
+    cad_pipeline: "autocad_lisp_bom"
+  HUD_PITCH_PROVOST:
+    priority: 5
+    hud_port: 9090
+    provost_check: "pure_ascii_and_safe_box"

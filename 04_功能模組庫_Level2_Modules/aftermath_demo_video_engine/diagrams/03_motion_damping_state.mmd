@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> RawScreenCapture
+    RawScreenCapture --> VisualClutterTrip: Dense Unreadable Logs Detected
+    VisualClutterTrip --> VectorAbstracted: Abstract to <=5 Vector Cards + 1.35x Zoom
+    RawScreenCapture --> VectorAbstracted: Load 9-Act Storyboard Template
+    VectorAbstracted --> SmoothCubicLocked: Lock 0.45s-0.60s Cubic-Bezier Transition
+    SmoothCubicLocked --> ViewportAudit: Check 80% Title Safe & Subtitle Elevation
+    ViewportAudit --> DampingCompensated: Trigger 1.35x Scale & Bottom Lift
+    DampingCompensated --> BroadcastMasterReady
+    ViewportAudit --> BroadcastMasterReady: Sync Error <= 20ms & All Nodes Inside [0.10, 0.90]
+    BroadcastMasterReady --> [*]

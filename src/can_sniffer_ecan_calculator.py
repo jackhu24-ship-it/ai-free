@@ -7,7 +7,7 @@ Five-Agent AI OS 【CAN 報文監聽器與 PIC18F25K80 ECAN 暫存器計算器�
   - 🛠️ 小開 (Agent_Coder)   : PIC18F25K80 ECAN 暫存器數學模型、CAN 報文產生器與解碼器
   - 👁️ 小Ｏ (Agent_Vision)  : 終端黑底矩陣綠字 (#0D1117/#00FF66) 渲染排版與十進制 HUD
   - 🐎 小馬 (Agent_Reviewer): 鮑率容錯度審計、CWE-1236 注入過濾、十進位優先 (Decimal-First) 規範審查
-  - 👑 小幫手 (Agent_PM)    : 雙向反應式聯動整合
+  - 👑 小米 (Agent_PM)    : 雙向反應式聯動整合
 
 技術規範：
   1. 【PIC18F25K80 ECAN 暫存器計算】：

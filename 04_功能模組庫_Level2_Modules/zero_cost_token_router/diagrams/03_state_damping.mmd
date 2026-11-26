@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> INGRESS_AUDITED : Token & ASCII Check Pass
+    INGRESS_AUDITED --> TIER1_ZERO_COST : Tokens <= 4096 & VRAM < 48GB ($0)
+    TIER1_ZERO_COST --> DISTILL_AND_ZDR : Confidence >= 0.90
+    TIER1_ZERO_COST --> TIER2_LOCAL_RETRY : Fault Detected (Apply 1.35x Damping, $0)
+    TIER2_LOCAL_RETRY --> DISTILL_AND_ZDR : Healed Within 2 Retries
+    TIER2_LOCAL_RETRY --> PAID_VAULT_GATE : Retries >= 2 or Envelope Exceeded
+    INGRESS_AUDITED --> PAID_VAULT_GATE : Tokens > 4096 or VRAM >= 48GB
+    PAID_VAULT_GATE --> HITL_SOVEREIGN_HOLD : Paid Vault Locked (Default $0)
+    PAID_VAULT_GATE --> TIER3_PAID_EXEC : Paid Vault Unlocked (< 30m TTL)
+    TIER3_PAID_EXEC --> DISTILL_AND_ZDR : Reverse-Feed Skill to Tier 1
+    HITL_SOVEREIGN_HOLD --> DISTILL_AND_ZDR : Commander Decision
+    DISTILL_AND_ZDR --> [*] : 0xAA -> 0x00 Wipe (0.00MB) & WORM Sealed

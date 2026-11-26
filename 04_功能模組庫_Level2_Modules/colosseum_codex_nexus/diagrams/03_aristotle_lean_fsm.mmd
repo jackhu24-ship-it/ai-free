@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> ParseRustAST
+    ParseRustAST --> LeanObligationGen: Extract #![no_std] & unsafe blocks
+    LeanObligationGen --> Proved: All invariants hold (0 UB)
+    LeanObligationGen --> Refuted: Rounding or cancel-path violation
+    LeanObligationGen --> Unresolved: Timeout / unobservable state
+    Refuted --> EmitCounterexample: Generate Runnable Counterexample + 1.35x Damping
+    Unresolved --> HITLGate: Trigger 8% Sovereign HITL Gate
+    Proved --> [*]
+    EmitCounterexample --> [*]
+    HITLGate --> [*]

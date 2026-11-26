@@ -1,0 +1,8 @@
+flowchart TD
+    RT["runner.py TRANSITIONS (真實轉移表)"] --> MODEL["Z3 模型: 狀態=整數, 轉移=Or(And)"]
+    MODEL --> P["8 條性質 P1~P8"]
+    P -->|無解| PROVED["已證明"]
+    P -->|有解| CE["反例"]
+    MUT["變異表 (故意弄壞)"] --> MODEL
+    MUT -.必須被抓到.-> CE
+    DIFF["差分測試: 模型 vs StateMachine.go"] -.連結模型與代碼.-> RT

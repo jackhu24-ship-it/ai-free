@@ -1,0 +1,31 @@
+palette_version: 2.0.0
+governance_ratio: { neutral_canvas: 0.85, surface_card: 0.10, semantic_accent: 0.05 }
+themes:
+  cyber_obsidian:
+    bg: '#0B0F19'
+    card: '#151C2C'
+    line: '#2A364F'
+    text: '#F8FAFC'
+    muted: '#94A3B8'
+    accent: '#38BDF8'
+  swiss_editorial:
+    bg: '#F8F7F4'
+    card: '#FFFFFF'
+    line: '#D6D3CD'
+    text: '#111111'
+    muted: '#57534E'
+    accent: '#FF4F00'
+  titanium_luxury:
+    bg: '#0C0C0E'
+    card: '#18181B'
+    line: '#3F3F46'
+    text: '#FAFAFA'
+    muted: '#A1A1AA'
+    accent: '#D4AF37'
+  forest_esg:
+    bg: '#F3F6F3'
+    card: '#FFFFFF'
+    line: '#CBD5E1'
+    text: '#0F291E'
+    muted: '#475569'
+    accent: '#15803D'

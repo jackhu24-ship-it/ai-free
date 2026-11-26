@@ -1,0 +1,31 @@
+module_identification:
+  module_id: "PG-MOD-58-KK2049-SUPER-INDIVIDUAL"
+  code_name: "kk2049_super_individual_nexus"
+  version: "1.0.0-SOVEREIGN"
+  tier: "LEVEL_4_SOVEREIGN_MASTER_CLI"
+  active_brain_policy: "FREE_CLOUD_AND_LOCAL_SANDBOX_ONLY_RULE_201"
+
+hard_invariants:
+  max_sram_latency_us: 1.85
+  vram_warning_gb: 48.0
+  vram_estop_gb: 50.0
+  rigid_damping_scalar: 1.35
+  zdr_passes: 2
+  zdr_target_residual_mb: 0.00
+  pre_zdr_cognitive_staging: true
+  pure_ascii_enforced: true
+
+canonical_agent_tiers:
+  tier1_four_core_modules:
+    - "1_PLANNING_TOT_AND_REFLEXION"
+    - "2_MEMORY_SHORT_AND_LONG_TERM_RAG"
+    - "3_TOOL_USE_MCP_AND_COMPUTER_USE"
+    - "4_ACTION_AND_HITL_GUARDRAILS"
+  tier2_multi_agent_modes:
+    - "HIERARCHICAL_SUPERVISOR"
+    - "SEQUENTIAL_PIPELINE"
+    - "DECENTRALIZED_BOT_TO_BOT"
+  tier3_engineering_pillars:
+    - "HYBRID_SLM_LLM_ROUTING"
+    - "DETERMINISTIC_DAG_FSM_BOUNDING"
+    - "TAO_OBSERVABILITY_AND_EVAL_TRACE"

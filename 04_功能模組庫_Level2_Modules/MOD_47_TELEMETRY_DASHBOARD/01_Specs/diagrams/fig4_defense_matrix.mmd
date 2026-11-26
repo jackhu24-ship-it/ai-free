@@ -1,0 +1,34 @@
+flowchart TD
+    subgraph HW["硬體與驅動層"]
+        GPU["NVIDIA GPU / ROCm"]
+        NVML_LIB["libnvidia-ml.so / nvml.dll"]
+    end
+
+    subgraph Kernel["PG-MOD-47 Rust 遙測微內核 (Zero-Allocation)"]
+        PROBE["NVML C ABI 探針<br/>10ms 輪詢 (主記憶體執行)"]
+        RING_BUF["固定大小環形緩衝區<br/>1,200 幀 / 256KB 上限"]
+        SAFE_LOGIC{"顯存水位判斷"}
+        NORMAL["正常狀態<br/>VRAM < 48GB"]
+        WARN["預警狀態<br/>48GB <= VRAM < 50GB"]
+        ESTOP["ASIL-D 硬熔斷<br/>VRAM >= 51200MB"]
+        ZDR_OP["2-Pass ZDR 清零算子<br/>0xAA ➔ 0x00 覆寫"]
+        SHA_GEN["SHA-256 審計憑證生成"]
+    end
+
+    subgraph Service["Axum 傳輸服務"]
+        ENDPOINT["GET /telemetry/stream<br/>SSE Server-Sent Events"]
+        STATIC_WEB["GET /dashboard<br/>內嵌純靜態單頁 Canvas"]
+    end
+
+    GPU --> NVML_LIB --> PROBE
+    PROBE --> RING_BUF
+    RING_BUF --> SAFE_LOGIC
+    SAFE_LOGIC -->|< 48GB| NORMAL
+    SAFE_LOGIC -->|>= 48GB| WARN
+    SAFE_LOGIC -->|>= 50GB| ESTOP
+    ESTOP -->|SIGKILL 運算子進程| ZDR_OP
+    NORMAL --> ENDPOINT
+    WARN --> ENDPOINT
+    ESTOP --> ENDPOINT
+    ZDR_OP --> SHA_GEN --> ENDPOINT
+    ENDPOINT --> STATIC_WEB

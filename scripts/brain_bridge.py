@@ -7,8 +7,16 @@ PHANToM Grid: Command Center to Gemini Brain Bridge
 import io
 import os
 import sys
+import time
 from pathlib import Path
 from typing import Optional
+
+if sys.platform == "win32":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)
+    except Exception:
+        pass
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 STATUS_PATH = ROOT_DIR / "docs" / "SYSTEM_STATUS_LATEST.md"
@@ -24,7 +32,7 @@ def get_brain_context() -> str:
 def run_bridge_session(user_prompt: str, dry_run: bool = False, load_env: bool = True) -> Optional[str]:
     """啟動與 Gemini 核心大腦的雙向會話"""
     if dry_run:
-        print(">> [Brain Bridge] (Dry-Run 離線模式) 模擬連通 Gemini 平台大腦中樞...")
+        print(">> [Brain Bridge] (Dry-Run 離線模式) 模擬連通 Gemini 平台大腦中樞...", flush=True)
         mock_output = (
             f"TASK_SPEC (Offline Heuristic Simulation):\n"
             f"- Intent: {user_prompt}\n"
@@ -32,17 +40,17 @@ def run_bridge_session(user_prompt: str, dry_run: bool = False, load_env: bool =
             f"- Constraints: det(R)=1.0, kappa<=0.08, VRAM<=50GB, ZDR residual=0.0\n"
             f"- Status: READY_FOR_DISPATCH"
         )
-        print("\n" + "=" * 60)
-        print(">> [Gemini 大腦指令回傳 (Dry-Run)]:")
-        print("=" * 60)
-        print(mock_output)
-        print("=" * 60)
+        print("\n" + "=" * 60, flush=True)
+        print(">> [Gemini 大腦指令回傳 (Dry-Run)]:", flush=True)
+        print("=" * 60, flush=True)
+        print(mock_output, flush=True)
+        print("=" * 60, flush=True)
         return mock_output
 
     try:
         from google import genai  # type: ignore
     except ImportError:
-        print("[Bridge 報錯] 請先安裝官方 SDK: pip install google-genai")
+        print("[Bridge 報錯] 請先安裝官方 SDK: pip install google-genai", flush=True)
         return None
 
     api_key = os.environ.get("GEMINI_API_KEY")
@@ -55,8 +63,8 @@ def run_bridge_session(user_prompt: str, dry_run: bool = False, load_env: bool =
                     break
 
     if not api_key:
-        print("[Bridge 警告] 未偵測到 GEMINI_API_KEY 環境變數或 .env 金鑰，請先配置金鑰！")
-        print("提示：在 PowerShell 執行 [System.Environment]::SetEnvironmentVariable('GEMINI_API_KEY', '你的Key', 'User')")
+        print("[Bridge 警告] 未偵測到 GEMINI_API_KEY 環境變數或 .env 金鑰，請先配置金鑰！", flush=True)
+        print("提示：在 PowerShell 執行 [System.Environment]::SetEnvironmentVariable('GEMINI_API_KEY', '你的Key', 'User')", flush=True)
         return None
 
     client = genai.Client(api_key=api_key)
@@ -72,12 +80,11 @@ def run_bridge_session(user_prompt: str, dry_run: bool = False, load_env: bool =
 3. 嚴禁隨機抽卡與產生幻覺。
 """
 
-    import time
     candidate_models = [
-        os.environ.get("GEMINI_MODEL", "gemini-flash-latest"),
-        "gemini-flash-lite-latest",
-        "gemini-3.8-flash",
+        os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite"),
         "gemini-3.5-flash",
+        "gemini-3-flash-preview",
+        "gemini-flash-latest",
     ]
     # 去重且保持順序
     models_to_try = []
@@ -87,7 +94,7 @@ def run_bridge_session(user_prompt: str, dry_run: bool = False, load_env: bool =
 
     last_error = None
     for model_target in models_to_try:
-        print(f">> [Brain Bridge] 嘗試連通 Gemini 平台大腦中樞 (Model: {model_target})...")
+        print(f">> [Brain Bridge] 嘗試連通 Gemini 平台大腦中樞 (Model: {model_target})...", flush=True)
         for attempt in range(1, 3):
             try:
                 response = client.models.generate_content(
@@ -96,34 +103,27 @@ def run_bridge_session(user_prompt: str, dry_run: bool = False, load_env: bool =
                     config={"system_instruction": system_memory},
                 )
                 output_text = str(response.text)
-                print("\n" + "=" * 60)
-                print(f">> [Gemini 大腦指令回傳 ({model_target})]:")
-                print("=" * 60)
-                print(output_text)
-                print("=" * 60)
+                print("\n" + "=" * 60, flush=True)
+                print(f">> [Gemini 大腦指令回傳 ({model_target})]:", flush=True)
+                print("=" * 60, flush=True)
+                print(output_text, flush=True)
+                print("=" * 60, flush=True)
                 return output_text
             except Exception as e:
                 err_str = str(e)
                 last_error = e
                 if "503" in err_str or "UNAVAILABLE" in err_str:
-                    print(f"   [負載暫時飽和] {model_target} (嘗試 {attempt}/2)，等待 1.5 秒重試...")
+                    print(f"   [負載暫時飽和] {model_target} (嘗試 {attempt}/2)，等待 1.5 秒重試...", flush=True)
                     time.sleep(1.5)
                 else:
-                    print(f"   [模型異常] {model_target} 回傳: {e}，切換備用模型...")
+                    print(f"   [模型切換] {model_target} 回傳: {e}，切換備用模型...", flush=True)
                     break
 
-    print(f"[Bridge 錯誤] 全候選模型連線嘗試完畢，最終報錯: {last_error}")
+    print(f"[Bridge 錯誤] 全候選模型連線嘗試完畢，最終報錯: {last_error}", flush=True)
     return None
 
 
 if __name__ == "__main__":
-    if sys.platform == "win32":
-        try:
-            sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
-            sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
-        except Exception:
-            pass
-
     prompt_arg = sys.argv[1] if len(sys.argv) > 1 else "回報當前 PHANToM Grid 系統狀態與準備就緒模組"
     is_dry = "--dry-run" in sys.argv
     if is_dry:

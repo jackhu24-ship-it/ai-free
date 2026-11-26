@@ -1,0 +1,17 @@
+sequenceDiagram
+    autonumber
+    actor Caller as Host Pipeline
+    participant Ingress as Phase 1: Boundary Guard
+    participant MNA as Phase 2: MNA Matrix Engine
+    participant Kernel as Phase 3: Fused Solver Kernel
+    participant Egress as Phase 4: Governance & ZDR
+
+    Caller->>Ingress: Netlist Tensors (Nodes, Branches, Components)
+    Ingress->>Ingress: Assert Precision (f64/f32) & Guard Floating Nodes
+    Ingress->>MNA: Pass Verified Netlist Data
+    MNA->>MNA: Assemble Conductance Matrix G & Injection Vector I
+    MNA->>Kernel: Async Stream Dispatch to Solver Kernel
+    Kernel->>Kernel: Solve Node Voltages V = G^-1 * I
+    Kernel->>Egress: Output Potentials, Branch Currents, Power Factors
+    Egress->>Egress: Execute 2-Pass ZDR on Intermediate Scratchpads
+    Egress-->>Caller: Deterministic Circuit State Struct Handshake

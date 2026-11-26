@@ -1,0 +1,13 @@
+sequenceDiagram
+    autonumber
+    participant Sovereign as 最高統帥 (Brain)
+    participant Ingress as 幾何合法性審查核 (Ingress)
+    participant CoreCavity as 公母模分型核 (Splitter)
+    participant Cooling as 隨形水路拓撲核 (Conformal Cooling)
+    participant WORM as WORM 審計保險庫
+
+    Sovereign->>Ingress: 傳送零件 3D 幾何與樹脂材質 (ABS/PC)
+    Ingress->>CoreCavity: 拔模角 >= 1.5° 驗證通過，傳遞收縮率張量
+    CoreCavity->>CoreCavity: 計算分型線，執行公模 (Core) 與母模 (Cavity) 布林分割
+    CoreCavity->>Cooling: 傳遞模腔幾何，自動走道隨形水路
+    Cooling->>WORM: 鎖模力與水壓檢核通過，簽發 WORM-MOLD 收執與 2-Pass ZDR

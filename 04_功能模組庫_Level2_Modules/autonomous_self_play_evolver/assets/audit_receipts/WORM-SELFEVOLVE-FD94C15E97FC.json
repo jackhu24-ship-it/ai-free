@@ -1,0 +1,18 @@
+{
+  "module_id": "PG-MOD-29-SELF-EVOLVE",
+  "module_name": "autonomous_self_play_evolver",
+  "timestamp_utc": "2026-10-30T06:26:59.431890+00:00",
+  "nominal_matrix": "50/50 PASS",
+  "chaos_injections": "3/3 PASS",
+  "avg_sram_latency_us": 0.462,
+  "damping_limit": 1.35,
+  "vram_limit_gb": 50.0,
+  "zdr_receipt": {
+    "pass_1_hex": "0xAA",
+    "pass_2_hex": "0x00",
+    "residual_mb": 0.0,
+    "zdr_verified": true
+  },
+  "status": "SEALED_PASS",
+  "worm_id": "WORM-SELFEVOLVE-FD94C15E97FC"
+}

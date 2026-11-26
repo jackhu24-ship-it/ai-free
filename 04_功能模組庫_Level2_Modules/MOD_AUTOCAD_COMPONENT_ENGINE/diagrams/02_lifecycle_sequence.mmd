@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    participant Sovereign as Operator / Sovereign Bus
+    participant Runner as Track A: ComponentRunner
+    participant Kernel as Track B: CADGuardMicrokernel
+    participant Sandbox as LAW-ENG-09 Mirror Sandbox
+
+    Sovereign->>Runner: Submit Frozen CAD Payload & Batch Specs
+    Runner->>Kernel: Phase 1: Validate Read-Only Lock, Units & Shell Whitelist
+    alt Validation Failed / Unfrozen Source
+        Kernel-->>Runner: Raise SecurityViolationError (Hard E-STOP)
+    else Validated
+        Runner->>Kernel: Phase 2: Check VRAM < 50.0GB & Stage Arena Buffer
+        Runner->>Sandbox: Phase 3: Extract Blocks & Synthesize 3D Features
+        Sandbox-->>Runner: Return Geometry Residual & BOM AST
+        opt Geometric Drift or Annotation Overlap
+            Runner->>Kernel: Apply 1.35x Rigid Damping (<= 1.85us)
+        end
+        Runner->>Kernel: Phase 4: Execute 2-Pass ZDR Wipe (0xAA -> 0x00)
+        Kernel-->>Sovereign: Issue WORM SHA-256 Receipt & 0.00MB Proof
+    end

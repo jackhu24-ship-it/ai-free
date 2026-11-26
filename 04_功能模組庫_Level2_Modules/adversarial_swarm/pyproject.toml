@@ -1,0 +1,5 @@
+[project]
+name = "adversarial_swarm"
+version = "2.0.0"
+description = "多智能體對抗性紅藍軍動態突防引擎"
+requires-python = ">=3.10"

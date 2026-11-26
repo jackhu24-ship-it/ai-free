@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    participant Op as Ingress / Sensor Environment
+    participant Graph as LangGraph Dual-Threshold Vigil Router
+    participant MCP as MCP Host / Client (JSON-RPC 2.0 _meta)
+    participant Brain as System 2/1 Dual-Brain & VRAM Mutex
+    participant Rust as GC-Free Rust Kernel (500-1000Hz)
+    participant WORM as Pre-ZDR Vault & 2-Pass ZDR WORM Guard
+
+    Op->>Graph: 1. Submit mission goal & TypedDict state
+    Graph->>Graph: 2. Decompose plan & verify loop_count < 5
+    Graph->>MCP: 3. Negotiate server/discover & read telemetry://motor/status
+    MCP->>Brain: 4. Route Local SLM ($0) first & enforce VRAM Mutex (<48GB / <50GB)
+    Brain->>MCP: 5. Issue symbolic tool call (set_target_torque <= 85.0 Nm)
+    MCP->>Rust: 6. Commit validated command to GC-Free 1000Hz loop
+    alt Moderate Drift (0.05 < residual <= 0.25)
+        Rust-->>Rust: 7a. Heal in <=2MB Static SRAM Physics-LoRA (r=4, alpha=8) to Loss < 0.05
+    else Extreme Fault (torque > 85Nm or loop >= 5 or VRAM >= 50GB)
+        Rust-->>Rust: 7b. Cut PWM in <=1.85us & engage 1.35x rigid damping brake
+    end
+    Graph->>WORM: 8. Stage sanitized wisdom, wipe 0xAA->0x00 (0.00MB) & sign WORM receipt

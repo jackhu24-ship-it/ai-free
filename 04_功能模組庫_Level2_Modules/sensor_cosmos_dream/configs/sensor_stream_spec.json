@@ -1,0 +1,20 @@
+{
+  "module": "PG-MOD-SENSOR-COSMOS-DREAM",
+  "sensors": {
+    "imu_6dof": {
+      "rate_hz": 1000,
+      "channels": ["ax", "ay", "az", "gx", "gy", "gz"],
+      "interface": "SPI/POSIX-SHM"
+    },
+    "socketcan": {
+      "bitrate_nominal": 500000,
+      "bitrate_data": 2000000,
+      "payload_bytes": 64,
+      "interface": "can0"
+    }
+  },
+  "ptp_sync": {
+    "standard": "IEEE 802.1AS",
+    "max_allowed_jitter_us": 50.0
+  }
+}

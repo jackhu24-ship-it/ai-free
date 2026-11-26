@@ -1,0 +1,5 @@
+[project]
+name = "mission_dashboard"
+version = "2.0.0"
+description = "指揮所戰情動態儀表板與 7 吋視覺化監視器 (Mission Command Dashboard)"
+requires-python = ">=3.10"

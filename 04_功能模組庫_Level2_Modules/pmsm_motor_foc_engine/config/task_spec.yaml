@@ -1,0 +1,28 @@
+# =====================================================================
+# PHANToM Grid - PG-MOD-29-MOTOR: Task Specification
+# Specification YAML Schema v1.0 (Pure ASCII Standards)
+# =====================================================================
+
+module_identification:
+  module_id: "PG-MOD-29-MOTOR"
+  module_name: "Automotive PMSM Servo Motor FOC Vector Control & Dynamic Thermal Damping Engine"
+  sovereign: "Jack Hu (Solo Architect)"
+  target_environment: "Python 3.10+ / ASIL-D Vector PWM / IEEE 802.1AS / WORM Vault"
+
+sovereign_parameters:
+  runtime_specs:
+    max_foc_latency_us: 50.0
+    nominal_torque_limit_nm: 85.0
+    overload_damping_scalar: 1.35
+    max_igbt_temperature_c: 105.0
+
+  governance_policy:
+    algorithm: "2-Pass Physical Memory Overwrite (0xAA -> 0x00)"
+    sensitive_data_residual_target_mb: 0.00
+    automatic_purge_on_drop: true
+
+  verification_gates:
+    gate_1_nominal_latency: "Nominal FOC Compute Latency <= 50.0us"
+    gate_2_overload_guard: "Torque > 85.0Nm Suppressed By Thermal Damping"
+    gate_3_damping_jump: "1.35x Damping Jump Verified on Overload"
+    gate_4_zdr_seal: "WORM-MOTOR Cryptographic Audit Receipt Signed & 0.00MB"

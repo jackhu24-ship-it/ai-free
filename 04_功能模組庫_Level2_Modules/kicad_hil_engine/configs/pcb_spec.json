@@ -1,0 +1,24 @@
+{
+  "board_id": "ECU_GATEWAY_V1",
+  "dimensions": {
+    "width_mm": 100.0,
+    "height_mm": 80.0
+  },
+  "stackup": {
+    "layers": 4,
+    "copper_weight_oz": 1.0,
+    "dielectric_constant_fr4": 4.5
+  },
+  "netlist": {
+    "total_nets": 64,
+    "critical_buses": ["CAN_HIGH", "CAN_LOW", "MCU_TX", "MCU_RX", "VBAT_12V", "GND"],
+    "differential_pairs": [
+      {
+        "net_p": "CAN_HIGH",
+        "net_n": "CAN_LOW",
+        "target_impedance_ohm": 120.0,
+        "tolerance_percent": 5.0
+      }
+    ]
+  }
+}

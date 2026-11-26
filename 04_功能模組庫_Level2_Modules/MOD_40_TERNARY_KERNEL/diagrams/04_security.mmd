@@ -1,0 +1,19 @@
+graph LR
+    subgraph QuantizationDefense ["Ternary Precision & Numerical Defense"]
+        S1["Ternary Weights {-1, 0, +1}: 1.58-Bit Precision Invariant"]
+        S2["Zero Floating-Point Multipliers: Addition / Subtraction Only"]
+        S3["Dynamic AbsMax Clamping with 1.35x Quantization Damping"]
+    end
+
+    subgraph HardwareDefense ["ASIL-D & Memory Safety Castle"]
+        S4["Latency SLA <= 0.85 us (SRAM Cache Target)"]
+        S5["50GB VRAM ASIL-D E-STOP Hard Meltdown Governor"]
+        S6["Memory Footprint Reduction > 85% vs FP16"]
+    end
+
+    subgraph GovernanceAudit ["Audit & Zero-Residual Defense"]
+        S7["2-Pass ZDR Memory Scramble: 0xAA -> 0x00 (0.00 MB Residual)"]
+        S8["Cryptographic WORM Receipt (SHA-256 Ledger Lock)"]
+    end
+
+    QuantizationDefense --> HardwareDefense --> GovernanceAudit

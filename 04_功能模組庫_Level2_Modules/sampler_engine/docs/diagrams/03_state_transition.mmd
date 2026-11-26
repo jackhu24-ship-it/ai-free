@@ -1,0 +1,17 @@
+stateDiagram-v2
+    [*] --> MONITORING_IDLE : 系統初始化，探針常駐監聽
+    
+    MONITORING_IDLE --> ANOMALY_TRIGGERED : 檢測到高熵值或合約驗證失敗
+    
+    state ANOMALY_TRIGGERED {
+        [*] --> Check_Thresholds
+        Check_Thresholds --> CONFIDENCE_DROP : 信心分數 < 0.85
+        Check_Thresholds --> GEOMETRIC_JITTER : 物理抖動量 > 1.35x
+        Check_Thresholds --> SCHEMA_FAULT : JSON 合約格式漂移
+    }
+
+    ANOMALY_TRIGGERED --> SLICING_BUFFER : 啟動環形緩衝區鎖定 (Freeze Buffer)
+    SLICING_BUFFER --> DATA_ANONYMIZATION : 執行車規隱私剝離與特徵向量化
+    DATA_ANONYMIZATION --> CAPSULE_SEALED : 生成 SHA-256 數位簽章與 WORM 收執
+    CAPSULE_SEALED --> ZERO_DATA_PURGE : 非關鍵原始暫存執行 2-Pass 抹除
+    ZERO_DATA_PURGE --> MONITORING_IDLE : 復歸常態監控，0.00MB 殘留

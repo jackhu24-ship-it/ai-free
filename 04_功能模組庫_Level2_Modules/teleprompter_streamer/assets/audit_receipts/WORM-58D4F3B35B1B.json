@@ -1,0 +1,7 @@
+{
+  "module_id": "PG-MOD-TELEPROMPTER_STREAMER",
+  "module_name": "teleprompter_streamer",
+  "timestamp_utc": "2026-10-30T07:20:24.123252+00:00",
+  "status": "COINTEGRATED_PASS",
+  "zdr_residual_mb": 0.0
+}

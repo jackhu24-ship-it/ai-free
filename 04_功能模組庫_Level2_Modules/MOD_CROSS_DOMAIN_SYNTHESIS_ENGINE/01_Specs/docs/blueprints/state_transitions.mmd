@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> STATE_0_BOOTSTRAP: Initialize ASIL-D State Machine
+    STATE_0_BOOTSTRAP --> STATE_1_INGESTION: Load YAML & Ingest Raw Sources
+    STATE_1_INGESTION --> STATE_2_EXTRACTION: Semantic Chunking & Vector Index
+    STATE_2_EXTRACTION --> STATE_3_SYNTHESIS: Generate Visual Topology & Themes
+    STATE_3_SYNTHESIS --> STATE_4_DUAL_TRACK: Fork Lovable UI & Cursor Code
+    STATE_4_DUAL_TRACK --> STATE_5_VERIFICATION: LAW-ENG-09 Sandbox CI & Tests
+    STATE_5_VERIFICATION --> STATE_6_ZDR_PURGE: 2-Pass Bitwise Memory Wipe (0xAA -> 0x00)
+    STATE_6_ZDR_PURGE --> STATE_7_SEALED: Generate Sovereign Cryptographic Receipt
+    STATE_7_SEALED --> [*]
+
+    STATE_1_INGESTION --> STATE_FAIL_TRIP: Hallucination Confidence < 0.95
+    STATE_5_VERIFICATION --> STATE_FAIL_TRIP: VRAM > 50GB or Test Failure
+    STATE_FAIL_TRIP --> STATE_6_ZDR_PURGE: Immediate Emergency Rollback

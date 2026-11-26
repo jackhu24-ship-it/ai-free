@@ -1,0 +1,26 @@
+stateDiagram-v2
+    %% =========================================================================
+    %% PHANToM GRID - PG-MOD-SW-AUTO Chart 3: State Machine
+    %% Rule §3.4.38: Four Charts and One Table Seamless Specification
+    %% =========================================================================
+
+    [*] --> State_Idle : System Initialized
+
+    State_Idle --> State_Parsing : Ingest parts_batch_spec.json
+    State_Parsing --> State_Rejected : Validation Failed (L/W <= 0 or Hole >= MinSpan)
+    State_Rejected --> [*] : E-STOP & Log Error
+
+    State_Parsing --> State_Generating : Validation Passed (100% Geometry Guard)
+    
+    state State_Generating {
+        [*] --> Sub_NewDoc
+        Sub_NewDoc --> Sub_SketchBase : Select Top Plane
+        Sub_SketchBase --> Sub_Extrude : FeatureExtrusion3
+        Sub_Extrude --> Sub_Cut : FeatureCut4 (Center Hole)
+        Sub_Cut --> Sub_Fillet : FeatureFillet (Corner Radii)
+        Sub_Fillet --> [*]
+    }
+
+    State_Generating --> State_MachinedAndSaved : Rebuild & SaveAs3 / Macro Export
+    State_MachinedAndSaved --> State_WORM_Sealed : Compute SHA-256 Receipt & ZDR 0.00MB
+    State_WORM_Sealed --> [*] : Batch Complete

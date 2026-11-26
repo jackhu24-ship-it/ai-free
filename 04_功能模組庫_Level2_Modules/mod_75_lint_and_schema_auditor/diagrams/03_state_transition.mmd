@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> INGRESS: 載入專案路徑
+    INGRESS --> STAGING: 鎖定稽核規則
+    STAGING --> GATE1_LENGTH: 檢驗檔案非空與長度 (>=500字)
+    GATE1_LENGTH --> HARD_ESTOP: 檔案過短 / 殭屍檔
+    GATE1_LENGTH --> GATE2_SYNTAX: 通過
+    GATE2_SYNTAX --> HARD_ESTOP: Mermaid/表格語法錯誤
+    GATE2_SYNTAX --> GATE3_POINTER: 通過
+    GATE3_POINTER --> HARD_ESTOP: 懸空路徑指針
+    GATE3_POINTER --> GATE4_AST: 通過
+    GATE4_AST --> HARD_ESTOP: 代碼函式缺失
+    GATE4_AST --> GOVERNANCE: 全數通過
+    GOVERNANCE --> [*]: 簽發 WORM 收執 (PG-RECEIPT-LINT-)
+    HARD_ESTOP --> [*]: 拒絕 Commit

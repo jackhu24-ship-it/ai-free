@@ -1,0 +1,94 @@
+{
+  "product_line": "PHANToM_Smart_Wearables",
+  "currency": "USD",
+  "products": [
+    {
+      "id": "PG-TITAN-RING-X1",
+      "name": "PHANToM TitanRing X1 (鈦合金 AI 智慧指環)",
+      "target_msrp": 299,
+      "scaled_cost_10k": 110,
+      "prototype_cost": 200,
+      "components": [
+        {
+          "name": "TC4 鈦合金 CNC 外環 (PVD 真空鍍膜)",
+          "category": "Structure",
+          "cost": 45
+        },
+        {
+          "name": "醫用級生物抗敏樹脂內膽",
+          "category": "Structure",
+          "cost": 12
+        },
+        {
+          "name": "低功耗 BLE 5.4 + RISC-V 邊緣微核",
+          "category": "Compute",
+          "cost": 38
+        },
+        {
+          "name": "4 通道 PPG 光電血氧 + 微電流 EDA",
+          "category": "Sensor",
+          "cost": 42
+        },
+        {
+          "name": "22mAh 高能量定制弧形鋰電池",
+          "category": "Power",
+          "cost": 18
+        },
+        {
+          "name": "磁吸微型無線充電線圈模組",
+          "category": "Power",
+          "cost": 15
+        },
+        {
+          "name": "10ATM 防水奈米密封與組裝標定",
+          "category": "Assembly",
+          "cost": 30
+        }
+      ]
+    },
+    {
+      "id": "PG-CYBER-LENS-V1",
+      "name": "PHANToM CyberLens Vision (雙目光波導 AR 眼鏡)",
+      "target_msrp": 1299,
+      "scaled_cost_10k": 490,
+      "prototype_cost": 880,
+      "components": [
+        {
+          "name": "雙目光波導鏡片 + 1000nits microLED",
+          "category": "Optics",
+          "cost": 320
+        },
+        {
+          "name": "超輕記憶鈦鉸鏈與碳纖維鏡腿",
+          "category": "Structure",
+          "cost": 85
+        },
+        {
+          "name": "4nm AR 空間運算協同晶片 (6DoF)",
+          "category": "Compute",
+          "cost": 220
+        },
+        {
+          "name": "雙目魚眼 SLAM 相機 + 9 軸 IMU",
+          "category": "Perception",
+          "cost": 95
+        },
+        {
+          "name": "鏡腿雙側分佈半固態鋰電 (650mAh)",
+          "category": "Power",
+          "cost": 60
+        },
+        {
+          "name": "骨傳導立體聲 + 降噪麥克風陣列",
+          "category": "Audio",
+          "cost": 40
+        },
+        {
+          "name": "雙目共軸標定與潔淨車間總裝",
+          "category": "Assembly",
+          "cost": 60
+        }
+      ]
+    }
+  ]
+}

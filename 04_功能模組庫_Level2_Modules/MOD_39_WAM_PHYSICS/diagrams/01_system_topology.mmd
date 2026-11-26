@@ -1,0 +1,19 @@
+graph TD
+    subgraph Ingress ["Phase 1: Multi-Modal & State Ingress"]
+        Sensors["Sensory Feed & Visual Frame"] --> Parser["Contract Parser & Boundary Validator"]
+        State["Current Physical State (q, dq)"] --> Parser
+    end
+
+    subgraph LatentCore ["Phase 2 & 3: WAM Latent Dynamics Core"]
+        Parser --> LatentEncoder["Latent Space Projector (Cosmos / V-JEPA)"]
+        LatentEncoder --> MentalRollout["50-Step Mental Rollout Engine"]
+        MentalRollout --> CollisionEvaluator["Zero-Collision & Energy Validator"]
+        CollisionEvaluator -->|Violation Detected| RollbackDamping["1.35x Rigid Damping & Rollback"]
+        CollisionEvaluator -->|Clear Path| PolicyEgress["Action Generator (Triton / Rust)"]
+    end
+
+    subgraph Governance ["Phase 4: ASIL-D E-STOP & ZDR Purge"]
+        PolicyEgress --> VRAMGuard["50GB VRAM Hard Meltdown E-STOP"]
+        VRAMGuard --> ZDR["2-Pass ZDR (0xAA -> 0x00) 0.00MB Purge"]
+        ZDR --> WORM["WORM Receipt Publisher"]
+    end

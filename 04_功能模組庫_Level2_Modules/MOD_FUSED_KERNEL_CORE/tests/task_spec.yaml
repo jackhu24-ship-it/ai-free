@@ -1,0 +1,61 @@
+# ==============================================================================
+# PHANToM GRID - TASK SPECIFICATION (PG-MOD-FUSED-CORE)
+# Standard: STD-YAML-MANIFEST v1.0.0 (ASIL-D / LAW-ENG-09 COMPLIANT)
+# ==============================================================================
+task_name: "phantom_module_blackbox_validation"
+target_directory: "G:/我的雲端硬碟/260803_opencode/04_功能模組庫_Level2_Modules"
+security_level: "ASIL-D"
+
+metadata:
+  module_id: "PG-MOD-FUSED-CORE"
+  alias: "Fused-Kernel-Core"
+  version: "1.0.0-SOVEREIGN"
+  author: "Jack Hu (霸丸哥) - Solo HITL Sovereign"
+  security_clearance: "ISO 26262 ASIL-D / WORM COMPLIANT"
+  environment:
+    local_sandbox: "C:\\Users\\User\\mirror_sandbox\\LAW-ENG-09"
+    cloud_ssot: "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\MOD_FUSED_KERNEL_CORE"
+
+scenarios:
+  - id: "scenario_a"
+    name: "Gold Path Tensor Execution"
+    max_latency_us: 1.85
+    vram_fuse_gb: 50.0
+    geometric_damping: 1.35
+  - id: "scenario_b"
+    name: "Chaos Pressure & 2-Pass ZDR Destruction"
+    fault_injection_tolerance: true
+    zdr_passes: [0xAA, 0x00]
+
+spec_first_artifacts:
+  architecture_diagram: "diagrams/01_topology.mmd"
+  sequence_diagram: "diagrams/02_sequence.mmd"
+  state_diagram: "diagrams/03_state.mmd"
+  defense_diagram: "diagrams/04_boundary.mmd"
+  defense_matrix_table: "docs/TABLE_01_DEFENSE_MATRIX.md"
+
+lifecycle_stages:
+  phase1_ingress:
+    contract_validator: "IngressTensorBoundaryGuard"
+    dtypes: ["float16", "bfloat16", "float32"]
+  phase2_staging:
+    scratchpad: "ZeroAllocationScratchpad"
+    vram_ceiling_gb: 50.0
+  phase3_compute:
+    fused_kernel: "TritonFusedMultiplier"
+    damping_scale: 1.35
+  phase4_governance:
+    zdr_mode: "2-Pass-Physical-Purge (0xAA -> 0x00)"
+    residual_limit_mb: 0.00
+    worm_seal_algorithm: "SHA-256"
+
+hard_gates:
+  gate1_nominal_latency_us: 1.85
+  gate2_vram_threshold_gb: 50.0
+  gate3_damping_scale: 1.35
+  gate4_zdr_residual_max_mb: 0.00
+
+typesetting_scroll_standards:
+  lex_ascii_only: true
+  cjk_leak_tolerance: 0.00
+  table_pipe_aligned: true

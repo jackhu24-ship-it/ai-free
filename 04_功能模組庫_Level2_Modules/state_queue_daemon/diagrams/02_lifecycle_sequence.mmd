@@ -1,0 +1,24 @@
+sequenceDiagram
+    autonumber
+    participant Op as Sovereign Commander (7-Inch HUD)
+    participant HUD as 7-Inch HUD Server (:9091/hud)
+    participant Router as ZeroCostCascadeRouter
+    participant Local as Tier 1: Rust + Ollama + Free SSOT
+    participant Cloud as Tier 3: Paid Cloud Gemini API
+    participant ZDR as Pre-ZDR Distiller & WORM Vault
+
+    Op->>HUD: 1. Tap [Ignite Task] on 7-Inch Touch Panel (54px Button)
+    HUD->>Router: 2. Evaluate Tokens, Complexity, VRAM & Retry Count
+    alt Nominal Envelope (Tokens <= 4096 & VRAM < 48GB)
+        Router->>Local: 3a. Dispatch to Tier 1 ($0 Cost Free/Local Engine)
+        Local-->>ZDR: 4a. Return Telemetry Snapshot + Fault Signature
+    else Local Exhausted (Retries >= 2) or Envelope Exceeded
+        Router->>Cloud: 3b. Escalate to Tier 3 Paid Cloud Second-Opinion
+        Cloud-->>ZDR: 4b. Return High-Reasoning Verdict + Confidence Score
+    end
+    ZDR->>ZDR: 5. Distill Sanitized Skill -> Wipe RAM (0xAA -> 0x00, 0.00MB)
+    alt Confidence >= 0.95 & Loop < 5
+        ZDR-->>HUD: 6a. Auto-Commit WORM Receipt to G:\ handoff.md & Update HUD
+    else Confidence < 0.95 (8% Sovereign Hard Gate)
+        ZDR-->>HUD: 6b. Lock Amber Alert on 7-Inch HUD -> Commander Tap [Approve/Reject]
+    end

@@ -1,0 +1,5 @@
+[project]
+name = "hackathon_director"
+version = "2.0.0"
+description = "AI 賽事全自動影片與 Demo 劇場導演引擎"
+requires-python = ">=3.10"

@@ -1,0 +1,68 @@
+# MOD_AUTOCAD_COMPONENT_ENGINE - Comprehensive System Configuration Matrix
+module_id: MOD_AUTOCAD_COMPONENT_ENGINE
+module_name: AutoCAD Component Engine & Display Optimization Suite
+version: 2.0.0
+author: Jack Hu (霸丸哥) - Solo HITL Sovereign
+target_path: "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\MOD_AUTOCAD_COMPONENT_ENGINE"
+
+autocad_component_specs:
+  supported_versions: ["2024", "2025", "2026"]
+  exchange_formats: [".dwg", ".lsp", ".json", ".csv"]
+  block_attributes:
+    - tag: PART_NO
+      prompt: "Enter Part Number"
+      default: "PN-0000"
+    - tag: MATERIAL
+      prompt: "Enter Material Spec"
+      default: "SUS304"
+    - tag: DESCRIPTION
+      prompt: "Enter Description"
+      default: "Standard Component"
+    - tag: QUANTITY
+      prompt: "Enter Quantity"
+      default: "1"
+  automation_scripts:
+    batch_insert: "scripts/batch_blocks.lsp"
+    bom_extraction: "scripts/extract_bom.py"
+    unit_tests: "tests/test_engine.py"
+
+terminal_and_editor_config:
+  vscode_settings:
+    terminal_default_profile_windows: "Command Prompt"
+    terminal_integrated_font_family: "JetBrainsMono Nerd Font, Consolas, 'Courier New', monospace"
+    terminal_integrated_font_size: 14
+    workbench_color_theme: "Default Dark Modern"
+    python_default_interpreter_path: ".venv\\Scripts\\python.exe"
+  python_virtual_env:
+    creation_command: "python -m venv .venv"
+    activation_cmd_cmd: ".venv\\Scripts\\activate.bat"
+    activation_cmd_powershell: ".venv\\Scripts\\Activate.ps1"
+
+display_and_rendering_optimization:
+  windows_dpi_scaling:
+    recommended_scale: "Integer scale (100% or 200%) to avoid sub-pixel blur"
+    multi_monitor_independent_scaling: true
+    global_blur_fix: true
+    manual_compatibility_override: "Application (Overrides high-DPI scaling behavior)"
+  hardware_acceleration:
+    vsce_gpu_acceleration: false
+    autocad_hardware_acceleration: false
+    reason: "Prevents legacy CAD text blur, jagged edge artifacts, and bitmap stretch distortion across monitors with mixed scaling."
+  font_cache_management:
+    service_name: "FontCache"
+    action: "Stop service, clear local service FontCache dat files, and restart service followed by system reboot to refresh glyph indices."
+  cleartype_tuning:
+    enabled: true
+    tuning_wizard: "Run ClearType Text Tuner for optimal sub-pixel smoothing."
+
+# PHANToM Grid 四圖一表與白皮書規範矩陣
+four_charts_and_one_table_spec:
+  status: "Integrated"
+  four_charts:
+    chart_1_system_topology: "docs/charts/01_system_topology.mmd"      # 系統拓樸與模組相依圖
+    chart_2_state_machine: "docs/charts/02_state_machine.mmd"          # 執行狀態機與生命週期圖
+    chart_3_data_flow: "docs/charts/03_data_flow.mmd"                  # 資料流與零複製/IPC管道圖
+    chart_4_execution_matrix: "docs/charts/04_execution_matrix.mmd"    # 自動化執行矩陣與門禁驗收圖
+  one_table:
+    defense_matrix: "docs/TABLE_01_DEFENSE_MATRIX.md"                  # 表一：系統資源調配、臨界邊界與防禦矩陣表
+    spec_table: "docs/tables/module_specification_matrix.csv"          # 模組參數、屬性與介面規格總表

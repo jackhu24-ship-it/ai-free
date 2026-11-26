@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant P1 as Proposer Hub A (50ms)
+    participant P2 as Proposer Hub B (50ms)
+    participant R as Rotor Blind Bus
+    participant M as 200ms 4-Slot Merger
+    P1->>R: Broadcast Encrypted Block + Signed Hash Commit
+    P2->>R: Broadcast Encrypted Block + Signed Hash Commit
+    R->>P1: Quorum Hash Lock Confirmed
+    R->>P2: Quorum Hash Lock Confirmed
+    P1->>R: Release Rotor Decryption Key
+    P2->>R: Release Rotor Decryption Key
+    R->>M: Aggregate 4 Slots (200ms) & Priority Sort (0% Front-Run)

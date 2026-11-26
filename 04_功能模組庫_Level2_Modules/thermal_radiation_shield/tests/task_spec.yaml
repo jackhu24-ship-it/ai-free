@@ -1,0 +1,3 @@
+module: PG-MOD-21-THERMAL-SHIELD
+task: "Passive Cooling Verification"
+max_latency_us: 1.85

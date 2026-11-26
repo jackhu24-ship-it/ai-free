@@ -1,0 +1,330 @@
+# PHANToM Grid :: Intent & Alias Router Configuration (SSOT)
+# Binds colloquial natural language commands to exact system modules and artifacts
+
+version: "1.0.0"
+updated_at: "2026-11-16T03:38:00+08:00"
+governance_seal: "WORM-XMOD-CLOSURE-D4EECC34E7B2BDC0"
+
+routes:
+  - intent: "telemetry_vram_guard"
+    aliases:
+      - "顯存監控"
+      - "多卡監控"
+      - "VRAM Guard"
+      - "遙測看板"
+      - "熔斷守衛"
+    target_module: "MOD_TELEMETRY_VRAM_GUARD"
+    web_dashboard: "http://127.0.0.1:9090/dashboard"
+    pipeline_script: "04_功能模組庫_Level2_Modules/verify_all_telemetry_pipelines.ps1"
+
+  - intent: "presentation_artifacts"
+    aliases:
+      - "簡報 = PDF檔"
+      - "簡報"
+      - "競賽簡報"
+      - "商業報告"
+      - "聯合提案"
+    target_artifacts:
+      - "MOD_TELEMETRY_VRAM_GUARD/output_artifacts/PHANToM_Grid_10P_Hackathon_Deck.pdf"
+      - "MOD_TELEMETRY_VRAM_GUARD/output_artifacts/PHANToM_Grid_12P_Commercial_Report.pdf"
+      - "audit_ledger/PHANToM_Joint_Proposal_12P.pdf"
+
+  - intent: "cross_module_audit"
+    aliases:
+      - "跨模組審計"
+      - "WORM 總帳"
+      - "聯合收執"
+    target_ledger: "04_功能模組庫_Level2_Modules/audit_ledger/CROSS_MODULE_WORM_AUDIT.json"
+
+  - intent: "statutory_lookback"
+    aliases:
+      - "法規回溯"
+      - "回溯重算"
+      - "公義補償"
+      - "Lookback"
+      - "利民補發"
+      - "GitLab Duo MCP"
+    target_module: "PG-MOD-STATUTORY-LOOKBACK"
+    target_drawer: "04_功能模組庫_Level2_Modules/statutory_lookback_guardian"
+
+  - intent: "embodied_neuro_physical_omni"
+    aliases:
+      - "物理旗艦"
+      - "神經物理總裝"
+      - "具身全域"
+      - "PG-MOD-42"
+      - "四大基石"
+    target_module: "PG-MOD-42-EMBODIED-NEURO-PHYS-OMNI"
+    target_drawer: "04_功能模組庫_Level2_Modules/PG-MOD-42-EMBODIED-NEURO-PHYS-OMNI"
+
+  - intent: "video_render_engine"
+    aliases:
+      - "影片渲染引擎"
+      - "分鏡腳本"
+      - "1440P渲染"
+      - "視覺排版規範"
+      - "Demo影片"
+    target_module: "MOD_VIDEO_RENDER_ENGINE"
+    target_drawer: "04_功能模組庫_Level2_Modules/MOD_VIDEO_RENDER_ENGINE"
+
+  - intent: "atmos_physics_field"
+    keywords:
+      - "天氣物理場"
+      - "大氣散射"
+      - "暴雨模擬"
+      - "風場"
+      - "能見度衰減"
+      - "積水摩擦"
+    modules:
+      - "PG-MOD-38-ATMOS-PHYS-FIELD"
+      - "PG-MOD-01"
+      - "PG-MOD-18-EYE"
+    target_module: "MOD_ATMOS_PHYS_FIELD"
+    cli_runner: "04_功能模組庫_Level2_Modules/MOD_ATMOS_PHYS_FIELD/cli.py"
+
+  - id: "guarded_env_chassis_telemetry_pipeline"
+    keywords: ["環境底盤遙測", "天氣物理場顯存保護", "防禦總線審計", "環境物理熔斷"]
+    modules:
+      - "MOD_TELEMETRY_VRAM_GUARD"
+      - "PG-MOD-38-ATMOS-PHYS-FIELD"
+      - "PG-MOD-39-TERRAIN-FLORA-DYN"
+      - "PG-MOD-40-ENV-CHASSIS-BUS"
+      - "MOD_SPLUNK_TELEMETRY_BRIDGE"
+    hard_gates:
+      single_gpu_meltdown_gb: 50.0
+      splunk_indices: ["phantom_metrics", "phantom_audit"]
+      zdr_residual_mb: 0.00
+
+  # 9. Multi-View Pose Prior & E-Commerce Mannequin Conditioning
+  - id: "multi_view_pose_prior"
+    keywords: ["換姿勢", "多視角模特", "姿勢庫", "骨架先驗", "電商展示圖"]
+    modules: ["PG-MOD-37-POSE-PRIOR-ENGINE"]
+
+  # 10. Auto-registered by PG-MOD-39-SS-TIER (7-Inch Sovereign Touch HUD)
+  - intent: "pg_mod_39_7inch_hud"
+    target_module: "PG-MOD-39-STATE-QUEUE-DAEMON"
+    endpoint: "http://127.0.0.1:9091/hud"
+    aliases:
+      - "開7吋看板"
+      - "7吋戰情台"
+      - "開啟掌上HUD"
+      - "三腦戰情面板"
+
+  # 11. Colloquial Trigger: Commercial & Investment Proposal (12 Pages)
+  - intent: "colloquial_commercial_report"
+    target_module: "MOD_OMNI_CONTEST_CREATIVE_ENGINE"
+    aliases:
+      - "幫我做一份商業報告"
+      - "做商業報告"
+      - "幫我做一份投資簡報"
+      - "做投資簡報"
+      - "商業提案"
+    target_artifacts:
+      - "12-Page Commercial Enterprise Proposal PDF"
+      - "TAM/SAM/CAGR Market Data & 4-Tier Industrial BOM"
+
+  # 12. Colloquial Trigger: Hackathon Contest Pitch Deck (10 Pages)
+  - intent: "colloquial_hackathon_deck"
+    target_module: "MOD_OMNI_CONTEST_CREATIVE_ENGINE"
+    aliases:
+      - "幫我做一份黑客賽事簡報"
+      - "做黑客賽事簡報"
+      - "賽事簡報"
+      - "戰術簡報"
+    target_artifacts:
+      - "10-Page Hackathon Pitch Deck PDF"
+      - "Score Weight Aligned Architecture & Live Demo Deck"
+
+  # 13. Colloquial Trigger: Video & Storyboard Animation
+  - intent: "colloquial_video_storyboard"
+    target_module: "MOD_OMNI_CONTEST_CREATIVE_ENGINE"
+    aliases:
+      - "做影片"
+      - "分鏡動畫"
+      - "做分鏡"
+      - "產生分鏡腳本"
+      - "1440P影片"
+    target_artifacts:
+      - "90s 1440P Master Storyboard AST"
+      - "16:9 Cover Image Generator"
+
+  # 14. Autonomous Level 6 Gap Genesis & Pipeline Triggers
+  - intent: "autonomous_gap_genesis"
+    target_module: "PG-MOD-42-SOVEREIGN-FABRICATOR"
+    aliases:
+      - "開工"
+      - "接下來要做那個呢？"
+      - "接下來要做哪個呢"
+      - "主線推進"
+    action: "trigger_level6_evolution_and_commercial_closure"
+
+  - intent: "video_aftermath_studio"
+    module_id: "PG-MOD-VIDEO-AFTERMATH-STUDIO"
+    drawer: "04_功能模組庫_Level2_Modules/aftermath_demo_video_engine"
+    aliases:
+      - "做影片"
+      - "分鏡動畫"
+      - "技術展示片"
+      - "60FPS錄製"
+      - "Aftermath影片"
+    keywords:
+      - "做影片"
+      - "分鏡動畫"
+      - "技術展示片"
+      - "60FPS錄製"
+      - "Aftermath影片"
+  - module_id: "PG-MOD-42-SOVEREIGN-DEVSEC-CINEMA"
+    drawer: "04_功能模組庫_Level2_Modules/sovereign_devsec_cinema_ss"
+    keywords: ['做影片', '分鏡動畫', '60FPS錄製', '安全鑑識影片', 'SS級影片工廠']
+  - module_id: "PG-MOD-CIRCUIT-ANALYST"
+    drawer: "04_功能模組庫_Level2_Modules/PG-MOD-CIRCUIT-ANALYST"
+    keywords: ['電路學', '電路模擬', '節點電壓法', '戴維寧等效', '暫態分析', '交流相量', '拉氏變換']
+  - module_id: "PG-MOD-PHYSICAL-FOUNDATION"
+    drawer: "04_功能模組庫_Level2_Modules/PG-MOD-PHYSICAL-FOUNDATION"
+    keywords: ['物理層', '硬體在環', '線束壓降', '馬達轉矩', '時鐘抖動', 'PTP時間戳', 'ASIL-D硬熔斷']
+  - module_id: "PG-MOD-PHYS-ACTUATED-AUTONOMY"
+    drawer: "04_功能模組庫_Level2_Modules/physical_actuated_autonomy"
+    keywords: ['物理LoRA', '硬體自練', '自癒迴路', '邊緣作動', '退化探針', 'Physics-LoRA', '物理層具身神經']
+  - module_id: "PG-MOD-PHYS-QUAD-TITAN"
+    drawer: "04_功能模組庫_Level2_Modules/physical_quad_titan"
+    keywords: ['物理四位一體', 'BMS壓降', '結溫冷卻', '共振避讓', 'PUF防拆', '硬體信任根', 'QUAD-TITAN']
+  - module_id: "PG-MOD-PHYS-BMS"
+    drawer: "04_功能模組庫_Level2_Modules/phys_bms_engine"
+    keywords: ['BMS', '電池內阻', '電化學動態', '電壓跌落', '放電包絡']
+  - module_id: "PG-MOD-THERMAL-LOOP"
+    drawer: "04_功能模組庫_Level2_Modules/thermal_loop_engine"
+    keywords: ['散熱冷卻', '結溫保護', 'Foster熱網絡', '水冷泵', '熱流閉環']
+  - module_id: "PG-MOD-PUF-TRUST"
+    drawer: "04_功能模組庫_Level2_Modules/puf_trust_engine"
+    keywords: ['PUF', '物理不可克隆', '防拆自毀', '硬體信任根', '機殼破拆']
+  - module_id: "PG-MOD-VIBRA-FATIGUE"
+    drawer: "04_功能模組庫_Level2_Modules/vibra_fatigue_engine"
+    keywords: ['機械共振', '振動譜', '自適應陷波', 'Miner疲勞', '結構疲勞']
+  - module_id: "PG-MOD-NEURAL-FEEDBACK"
+    drawer: "04_功能模組庫_Level2_Modules/neural_feedback_synapse"
+    keywords: ['神經回饋', '脊髓反射', '痛覺反射', '本體感受', '力矩閉環', '預測殘差', 'NEURAL-FEEDBACK']
+
+  - module_id: "MOD_OMNI_CONTEST_CREATIVE_ENGINE_V2_SS"
+    path: "04_功能模組庫_Level2_Modules/MOD_OMNI_CONTEST_CREATIVE_ENGINE"
+    keywords: ["賽事創意", "骨架色板", "85/10/5", "三秒結論", "SS級出片", "賽事簡報企劃"]
+
+# Bilateral Force Control & Deterministic Safety Fuse (ASIL-D)
+  - id: "bilateral_force_safety_fuse"
+    keywords:
+      - "雙向力控"
+      - "安全熔斷"
+      - "確定性看門狗"
+      - "遙操作力回饋"
+      - "M112熔斷"
+    modules:
+      - "M112_Bilateral_Force_Safety_Fuse"
+      - "MOD_TELEMETRY_VRAM_GUARD"
+    hard_gates:
+      max_latency_us: 1.85
+      vram_circuit_breaker_gb: 50.00
+      damping_factor: 1.35
+      zdr_wipe_passes: 2
+
+# SS-Tier Bilateral Force Control & Deterministic Safety Fuse (DO-254 DAL-A / ASIL-D)
+  - id: "bilateral_force_safety_fuse_ss"
+    keywords:
+      - "SS級雙向力控"
+      - "三模冗餘熔斷"
+      - "確定性看門狗SS"
+      - "M112SS"
+      - "Arduino HIL"
+      - "TMR實機在環"
+      - "實體三通道"
+    hil_driver: "04_功能模組庫_Level2_Modules/M112_Bilateral_Force_Safety_Fuse/src/hil_arduino_tmr_driver.py"
+    firmware: "04_功能模組庫_Level2_Modules/M112_Bilateral_Force_Safety_Fuse/firmware/m112_tmr_3ch_node.ino"
+    modules:
+      - "M112_BILATERAL_FORCE_SAFETY_FUSE_V2_SS"
+      - "MOD_TELEMETRY_VRAM_GUARD"
+    hard_gates:
+      max_latency_us: 1.85
+      vram_circuit_breaker_gb: 50.00
+      damping_factor: 1.35
+      zdr_wipe_passes: 3
+      zdr_sequence: "0xAA -> 0x55 -> 0x00"
+
+# SS-Tier Sovereign Autonomous Visual Servo Gimbal HIL (Optical Vision + Arduino PWM + TMR + 50GB + 3-Pass ZDR)
+  - id: "visual_servo_gimbal_ss"
+    keywords:
+      - "視覺伺服"
+      - "攝像頭雲台"
+      - "伺服馬達轉頭"
+      - "HIL視覺"
+      - "M116SS"
+      - "M116"
+      - "實體眼睛"
+      - "具身轉頭"
+    hil_driver: "04_功能模組庫_Level2_Modules/M116_Autonomous_Visual_Servo_Gimbal_HIL/src/hil_servo_driver.py"
+    firmware: "04_功能模組庫_Level2_Modules/M116_Autonomous_Visual_Servo_Gimbal_HIL/firmware/m116_servo_gimbal_node.ino"
+    modules:
+      - "M116_AUTONOMOUS_VISUAL_SERVO_GIMBAL_HIL_V1_SS"
+      - "MOD_TELEMETRY_VRAM_GUARD"
+    hard_gates:
+      max_latency_us: 1.85
+      local_vram_breaker_gb: 50.00
+      damping_factor: 1.35
+      zdr_wipe_passes: 3
+      zdr_sequence: "0xAA -> 0x55 -> 0x00"
+      hud_voice_alert_endpoint: "http://127.0.0.1:9091/trigger"
+
+# SS-Tier Sovereign Omni-Aegis (Bilateral Force + TMR HIL + 50GB/Harbor Router + 3-Pass ZDR)
+  - id: "sovereign_omni_aegis_ss"
+    keywords:
+      - "全棧神盾"
+      - "SS級全棧力控"
+      - "雙向力控算力總成"
+      - "M115SS"
+      - "神盾引擎"
+    modules:
+      - "M115_SOVEREIGN_OMNI_AEGIS_V3_SS"
+      - "M112_BILATERAL_FORCE_SAFETY_FUSE_V2_SS"
+      - "MOD_TELEMETRY_VRAM_GUARD"
+    hard_gates:
+      max_latency_us: 1.85
+      local_vram_breaker_gb: 50.00
+      harbor_pool_gb: 512.00
+      damping_factor: 1.35
+      commander_confidence_gate: 0.95
+      zdr_wipe_passes: 3
+      zdr_sequence: "0xAA -> 0x55 -> 0x00"
+
+# SS-Tier Sovereign Autonomous Visual Servo Gimbal HIL (Optical Vision + Arduino PWM + TMR + 50GB + 3-Pass ZDR)
+  - id: "visual_servo_gimbal_ss"
+    keywords:
+      - "視覺伺服"
+      - "攝像頭雲台"
+      - "伺服馬達轉頭"
+      - "HIL視覺"
+      - "M116SS"
+      - "M116"
+      - "實體眼睛"
+      - "具身轉頭"
+    hil_driver: "04_功能模組庫_Level2_Modules/M116_Autonomous_Visual_Servo_Gimbal_HIL/src/hil_servo_driver.py"
+    firmware: "04_功能模組庫_Level2_Modules/M116_Autonomous_Visual_Servo_Gimbal_HIL/firmware/m116_servo_gimbal_node.ino"
+    modules:
+      - "M116_AUTONOMOUS_VISUAL_SERVO_GIMBAL_HIL_V1_SS"
+      - "MOD_TELEMETRY_VRAM_GUARD"
+    hard_gates:
+      max_latency_us: 1.85
+      local_vram_breaker_gb: 50.00
+      damping_factor: 1.35
+      zdr_wipe_passes: 3
+      zdr_sequence: "0xAA -> 0x55 -> 0x00"
+      hud_voice_alert_endpoint: "http://127.0.0.1:9091/trigger"
+
+  - id: "sovereign_ssot_crossing"
+    keywords: ["收工", "過河", "本機固化", "本地SSOT", "同步備份G槽"]
+    modules: ["PG-MOD-43-SOVEREIGN-SSOT-CROSSING-V2-SS"]
+
+  - id: "zero_cost_token_router"
+    keywords: ["Token調度", "省錢路由", "零成本路由", "解放Paid", "上鎖Paid"]
+    modules: ["PG-MOD-44-ZERO-COST-TOKEN-ROUTER"]
+
+  - id: "vehicle_can_emc_hil"
+    keywords: ["車載CAN", "CAN-FD", "EMC測試", "CAN總線", "500k通訊", "實車對接", "vehicle_can"]
+    modules: ["PG-MOD-45-VEHICLE-CAN-EMC"]
+    cli_runner: "04_功能模組庫_Level2_Modules/vehicle_can_emc_hil/src/runner.py"

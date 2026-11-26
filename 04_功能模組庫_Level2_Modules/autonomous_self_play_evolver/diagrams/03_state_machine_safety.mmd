@@ -1,0 +1,9 @@
+graph TB
+    ST0(State 0 Idle Initialized) --> ST1(State 1 Proposing Synthetic Task)
+    ST1 --> ST2(State 2 Multi Rollout Solving)
+    ST2 --> ST3(State 3 Deterministic Sandbox Verifying)
+    ST3 --> ST4(State 4 GRPO Group Advantage Updating)
+    ST4 --> ST5(State 5 Damping Guard 1.35x Clamping)
+    ST4 --> ST6(State 6 Hard Meltdown E STOP Over 50GB VRAM)
+    ST5 --> ST7(State 7 ZDR 2 Pass Physical Wipe 0xAA to 0x00)
+    ST6 --> ST7

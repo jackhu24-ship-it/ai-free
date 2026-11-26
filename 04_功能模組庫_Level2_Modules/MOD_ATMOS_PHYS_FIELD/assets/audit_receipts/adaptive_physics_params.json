@@ -1,0 +1,5 @@
+{
+  "rain_scatter_alpha": 0.002741,
+  "hydro_decay_beta": 18.0,
+  "learning_rate": 0.05
+}

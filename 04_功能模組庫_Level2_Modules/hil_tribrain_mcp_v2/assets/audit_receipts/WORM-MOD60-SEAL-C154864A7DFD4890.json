@@ -1,0 +1,8 @@
+{
+  "module_id": "PG-MOD-60-HIL-TRIBRAIN-MCP-V2",
+  "code_name": "hil_tribrain_mcp_v2",
+  "timestamp": "2026-11-22 02:17:26",
+  "zdr_residual_mb": 0.0,
+  "pre_zdr_cognitive_staging": true,
+  "worm_seal": "WORM-MOD60-SEAL-C154864A7DFD4890"
+}

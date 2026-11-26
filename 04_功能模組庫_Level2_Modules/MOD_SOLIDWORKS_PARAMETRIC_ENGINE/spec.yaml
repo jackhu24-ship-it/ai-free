@@ -1,0 +1,26 @@
+# MOD_SOLIDWORKS_PARAMETRIC_ENGINE Specification
+module_id: MOD_SOLIDWORKS_PARAMETRIC_ENGINE
+module_code: PG-MOD-SW-AUTO
+module_name: SolidWorks Sovereign Parametric Machining & Batch Engine
+version: 1.0.0
+classification: Level 2 Common Module
+author: Jack Hu (霸丸哥) & Commander Xiaomi
+standards:
+  - "Rule §3.4.35 (Pure ASCII Output & Quote Collision Immunity)"
+  - "Rule §3.4.38 (Four Charts and One Table Seamless Specification)"
+  - "ASIL-D Hardware E-STOP (50GB VRAM)"
+  - "2-Pass ZDR (0.00MB Residual Zeroing)"
+
+capabilities:
+  - "JSON Batch Parametric Ingestion (length, width, thickness, hole_diameter, fillet_radius)"
+  - "3D Base FeatureExtrusion3 from Top Plane"
+  - "Automated FeatureCut4 Center/Hole Drilling"
+  - "Automated FeatureFillet Corner Rounding & Deburring"
+  - "Dual-Track Execution: Live SldWorks.Application COM or Headless Autonomous VBA Compilation"
+
+four_charts_and_one_table:
+  chart_1_system_topology: "docs/charts/01_system_topology.mmd"
+  chart_2_sequence_flow: "docs/charts/02_sequence_flow.mmd"
+  chart_3_state_machine: "docs/charts/03_state_machine.mmd"
+  chart_4_security_boundary: "docs/charts/04_security_boundary.mmd"
+  table_1_defense_matrix: "docs/TABLE_01_DEFENSE_MATRIX.md"

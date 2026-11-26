@@ -1,0 +1,89 @@
+# PHANToM Grid :: Master Palette Vault (SSOT)
+# Version: 3.0.0-SOVEREIGN
+# Complies with 85/10/5 Visual Restraint Law & WCAG >= 4.5:1 High Contrast
+
+palette_version: "3.0.0"
+governance_ratio:
+  canvas_bg: 0.85
+  card_surface: 0.10
+  semantic_accent: 0.05
+  title_safe_box_ratio: 0.80
+
+themes:
+  # 1. AI, Compute, Hackathon & Systems
+  cyber_obsidian:
+    name: "Cyber Obsidian Blue"
+    domain_tags: ["AI", "算力", "黑客松", "系統", "compute", "swarm", "agentic"]
+    bg: "#0B0F19"
+    card: "#151C2C"
+    line: "#2A364F"
+    text: "#F8FAFC"
+    muted: "#94A3B8"
+    accent: "#38BDF8"
+    accent_secondary: "#00E5FF"
+    badge_amber: "#FBBF24"
+
+  # 2. Quantum, Cybersecurity, Cryptography & Blockchain
+  quantum_violet:
+    name: "Quantum Violet"
+    domain_tags: ["量子", "資安", "區塊鏈", "密碼學", "quantum", "crypto", "security"]
+    bg: "#090A12"
+    card: "#141524"
+    line: "#2E2452"
+    text: "#F5F3FF"
+    muted: "#A78BFA"
+    accent: "#A855F7"
+    accent_secondary: "#C084FC"
+    badge_amber: "#FBBF24"
+
+  # 3. Defense, Military Grade, ASIL-D Meltdown & Chaos Arena
+  crimson_defense:
+    name: "Crimson Military Defense"
+    domain_tags: ["國防", "軍規", "熔斷", "ASIL-D", "defense", "chaos", "e-stop"]
+    bg: "#0D0B0E"
+    card: "#1C1417"
+    line: "#451A24"
+    text: "#FFF1F2"
+    muted: "#FDA4AF"
+    accent: "#EF4444"
+    accent_secondary: "#F43F5E"
+    badge_amber: "#FBBF24"
+
+  # 4. Automotive, Supercars, Luxury & Hardware Flagships
+  titanium_luxury:
+    name: "Titanium Luxury Gold"
+    domain_tags: ["車規", "超跑", "旗艦", "精品", "automotive", "luxury", "hardware"]
+    bg: "#0C0C0E"
+    card: "#18181B"
+    line: "#3F3F46"
+    text: "#FAFAFA"
+    muted: "#A1A1AA"
+    accent: "#D4AF37"
+    accent_secondary: "#F59E0B"
+    badge_amber: "#FBBF24"
+
+  # 5. Business, Executive Pitch, Annual Reports & High ROI
+  swiss_editorial:
+    name: "Swiss Editorial Minimal White"
+    domain_tags: ["商業", "白皮書", "財報", "ROI", "business", "keynote", "finance"]
+    bg: "#F8F7F4"
+    card: "#FFFFFF"
+    line: "#D6D3CD"
+    text: "#111111"
+    muted: "#57534E"
+    accent: "#FF4F00"
+    accent_secondary: "#B45309"
+    badge_amber: "#D97706"
+
+  # 6. Green Energy, Sustainability, Biotech, Health & Medical
+  forest_esg:
+    name: "Forest ESG & Deep Bio"
+    domain_tags: ["綠能", "永續", "生醫", "醫療", "esg", "biotech", "health"]
+    bg: "#0B1510"
+    card: "#12231A"
+    line: "#1B3E2D"
+    text: "#F0FDF4"
+    muted: "#86EFAC"
+    accent: "#10B981"
+    accent_secondary: "#14B8A6"
+    badge_amber: "#FBBF24"

@@ -1,0 +1,55 @@
+# PHANToM Grid - PG-MOD-40-SOVEREIGN-AI-AUTONOMY Constitution
+# Section 3.4.48 Sovereign HITL Boundary, Tri-Brain Cascade & 26-Agent Roster
+# Pure ASCII Compliant per Section 3.4.24
+
+module:
+  id: PG-MOD-40-SOVEREIGN-AI-AUTONOMY
+  version: "1.0.0"
+  commander: "Jack Hu (Solo Sovereign Architect)"
+  chief_commander: "Commander Xiaomi"
+
+autonomy_constitution_sec_3_4_48:
+  full_autonomy_ratio: 0.92
+  sovereign_hitl_ratio: 0.08
+  confidence_floor: 0.95
+  max_relay_loops: 5
+  rigid_damping_scalar: 1.35
+  vram_hard_estop_gb: 50.0
+  zdr_passes:
+    - "0xAA"
+    - "0x00"
+  zdr_max_residual_mb: 0.00
+  redline_triggers:
+    - "modifies_core_law"
+    - "external_contract"
+    - "confidence < 0.95"
+    - "loop_count >= 5"
+    - "deterministic_metadata_compromised"
+
+tri_brain_routing:
+  tier_1_default: "Free Cloud SSOT + Rust + Ollama ($0)"
+  tier_3_escalation: "Paid Cloud Gemini API"
+  max_local_retries: 2
+  max_local_tokens: 4096
+
+swarm_26_agent_roster:
+  total_agents: 26
+  command_post:
+    lead: "Commander Xiaomi"
+    agents: 2
+  office_1_kernel:
+    lead: "Xiao-Ke"
+    domain: "Rust no_std, Triton, CUDA, VRAM 50GB Guard, ZDR"
+    agents: 8
+  office_2_strategy:
+    lead: "Xiao-Shen"
+    domain: "rStar MCTS, JEPA World Model, Spec-First Whitepapers"
+    agents: 6
+  office_3_assembly:
+    lead: "Xiao-Ma & Xiao-Kai"
+    domain: "AutoCAD Harness, 10-Drawer Compliance, Black-Box QA"
+    agents: 8
+  astronomy_platform:
+    lead: "Xiao-Xiao-Mi"
+    domain: "Global Intelligence, Competitions, External Dispatch"
+    agents: 2

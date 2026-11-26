@@ -1,0 +1,56 @@
+flowchart TD
+    %% ==============================================================================
+    %% PHANToM Grid :: Cognitive Evolution 4.0 Master Topology (fig1)
+    %% Invariant: ASIL-D Dual-Phase Architecture, 180px Bounds, ZDR 0.00MB
+    %% ==============================================================================
+
+    subgraph ClientLayer ["1. 全艦客戶端與對接層 (Client & Interface Layer)"]
+        Aria["03_Aria_Titan (4D 錨定/神經渲染)"]
+        Vehicle["03_Vehicle_Interface (CAN-FD/gPTP)"]
+        Typesetting["03_Typesetting_Scroll (排版卷軸)"]
+        GeminiSister["幾米小妹 (~/.gemini 薄層轉接座)"]
+    end
+
+    subgraph OrchestratorLayer ["2. Level 3 認知調度中樞 (Cognitive Orchestrator Daemon)"]
+        Daemon["24/7 永續守護進程 (daemon.py)"]
+        StateFSM["ASIL-D 零腦裂雙相狀態機 (state_machine.py)"]
+        Bridge["跨專區服務轉接座 (client_bridge_adapter.py)"]
+    end
+
+    subgraph WakingPhase ["3. 在線任務期修煉房 (Wake Phase Chambers)"]
+        R1["Room 1: 測試期計算擴展<br>rStar 雙模型 MCTS 樹搜索 ✕ VinePPO 信用分配"]
+        R2["Room 2: 潛在因果世界模型<br>JEPA 隱空間因果推演 ✕ AST 符號沙盒"]
+        R3["Room 3: 純規則硬獎勵防禦<br>DeepSeek-R1 GRPO ✕ Exit Code 0/1 斷言"]
+        R4["Room 4: 階層認知記憶分頁<br>MemGPT Context (200 Tokens 內) ✕ A-MEM 雙向圖譜"]
+        Exec["終端實體安全執行 (Execution)"]
+    end
+
+    subgraph SleepingPhase ["4. 離線睡眠期修煉房 (Sleep Phase Chambers)"]
+        R5["Room 5: 仿生睡眠記憶鞏固<br>雙重學習 (CLS) 離線重放 ➔ 噪聲修剪 ➔ 真理蒸餾"]
+        R6["Room 6: Voyager 代碼技能自生<br>代碼封裝 ➔ 前置防坑斷言 ➔ 技能金庫"]
+        R7["Room 7: V-STaR 負樣本自舉<br>Rejected 負樣本訓練 DPO 驗證器 ➔ 終生免疫"]
+        Ledger["COGNITIVE_PITFALLS_LEDGER.md<br>(Rule 44 血肉裝甲庫)"]
+    end
+
+    Daemon --- StateFSM
+    StateFSM --- Bridge
+
+    Aria --> Bridge
+    Vehicle --> Bridge
+    Typesetting --> Bridge
+    GeminiSister --> Bridge
+
+    StateFSM -->|"清醒期調度"| R4
+    R4 --> R1
+    R1 --> R2
+    R2 --> R3
+    R3 -->|規則通過| Exec
+    R3 -->|剪枝回溯| R1
+
+    Exec -->|"累積原始情節日誌"| R5
+    StateFSM -->|"閒置期調度"| R5
+    R5 --> R6
+    R5 --> R7
+    R6 --> Ledger
+    R7 --> Ledger
+    Ledger -.->|"注入防坑裝甲"| R2

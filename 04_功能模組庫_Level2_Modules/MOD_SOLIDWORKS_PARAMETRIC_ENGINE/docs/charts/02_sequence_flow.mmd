@@ -1,0 +1,34 @@
+sequenceDiagram
+    %% =========================================================================
+    %% PHANToM GRID - PG-MOD-SW-AUTO Chart 2: Sequence Flow
+    %% Rule §3.4.38: Four Charts and One Table Seamless Specification
+    %% =========================================================================
+    autonumber
+    actor Sovereign as Jack Hu (Solo HITL)
+    participant Engine as SolidWorksBatchEngine
+    participant Validator as GeometricGuard
+    participant SW as SldWorks.Application
+    participant PartDoc as Part Document (.SLDPRT)
+    participant Storage as WORM Vault
+
+    Sovereign->>Engine: Trigger process_batch("configs/parts_batch_spec.json")
+    Engine->>Validator: Validate component boundaries (L > 0, W > 0, Hole < MinSpan)
+    Validator-->>Engine: Bounds Verified [PASS]
+    
+    alt Live SolidWorks COM
+        Engine->>SW: NewDocument(Part.prtdot)
+        SW-->>PartDoc: Instantiate PartDoc
+        Engine->>PartDoc: SelectByID2("Top Plane", "PLANE")
+        Engine->>PartDoc: CreateCenterRectangle(0,0, L/2, W/2)
+        Engine->>PartDoc: FeatureExtrusion3(Thickness)
+        Engine->>PartDoc: Select Top Face & CreateCircle(HoleDiameter/2)
+        Engine->>PartDoc: FeatureCut4(ThroughAll)
+        Engine->>PartDoc: Select Edges & FeatureFillet(FilletRadius)
+        Engine->>PartDoc: SaveAs3(output/*.SLDPRT)
+    else Headless Mode
+        Engine->>Engine: Compile Pure ASCII VBA Macro (*.bas)
+        Engine->>Engine: Compute Net Volume & Mass Estimation
+    end
+
+    Engine->>Storage: Issue SHA-256 WORM Receipt (ZDR 0.00MB)
+    Storage-->>Sovereign: Batch Machining Closure [PASS]

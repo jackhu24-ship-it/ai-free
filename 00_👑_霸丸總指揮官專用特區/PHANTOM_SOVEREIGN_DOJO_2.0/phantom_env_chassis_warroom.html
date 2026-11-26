@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHANToM Grid :: PG-MOD-38/39/40 多物理場與車載防禦總線戰情展廳</title>
+<style>
+  :root {
+    --bg-base: #070b14;
+    --bg-panel: #0f172a;
+    --border: #1e293b;
+    --cyan: #38bdf8;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #ef4444;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg-base);
+    color: var(--text-main);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: #0b1120;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  header h1 { font-size: 18px; letter-spacing: 0.5px; color: var(--cyan); }
+  .badge-zdr {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid var(--emerald);
+    color: var(--emerald);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .workspace {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 16px;
+    padding: 16px 24px;
+    flex: 1;
+  }
+  .card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  canvas {
+    width: 100%;
+    height: 360px;
+    background: #050811;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+  }
+  .presets { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    background: #1e293b;
+    color: var(--text-main);
+    border: 1px solid #334155;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .btn:hover { border-color: var(--cyan); color: var(--cyan); }
+  .btn-danger { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+  .btn-danger:hover { background: rgba(239, 68, 68, 0.2); border-color: var(--rose); }
+  .slider-group { display: flex; flex-direction: column; gap: 4px; }
+  .slider-header { display: flex; justify-content: space-between; font-size: 13px; }
+  .slider-val { font-family: monospace; color: var(--cyan); font-weight: 700; }
+  input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .kpi-box {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .kpi-label { font-size: 11px; color: var(--text-muted); }
+  .kpi-num { font-size: 20px; font-weight: 700; font-family: monospace; margin-top: 2px; }
+  .route-list { display: flex; flex-direction: column; gap: 8px; }
+  .route-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 12px;
+    border-radius: 6px;
+    background: #0b1120;
+    border: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .route-item.active {
+    background: rgba(239, 68, 68, 0.14);
+    border-color: var(--rose);
+    color: #fecaca;
+  }
+  .pill {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 11px;
+    background: #1e293b;
+    color: var(--text-muted);
+  }
+  .route-item.active .pill { background: var(--rose); color: #fff; }
+  .bus-footer {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: monospace;
+    font-size: 12px;
+    color: var(--emerald);
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>PHANToM GRID :: PG-MOD-38 / 39 / 40 多物理場與車載防禦總線戰情展廳</h1>
+  <div class="badge-zdr">ASIL-D DETERMINISTIC GATE | 2-PASS ZDR 0.00 MB</div>
+</header>
+
+<div class="workspace">
+  <!-- Left: Real-Time Multi-Physics Visualizer -->
+  <div class="card">
+    <div class="card-title">
+      <span>4D 耦合場即時物理視圖（雨霧消光 ✕ 風場樹冠偏轉 ✕ 水膜波紋 ✕ 底盤載具）</span>
+      <span id="fpsLabel" style="color:var(--emerald)">60 FPS LOCKED</span>
+    </div>
+    <canvas id="physCanvas" width="820" height="360"></canvas>
+
+    <div class="card-title" style="margin-top:4px;"><span>PG-MOD-40 車載底盤與感測器防禦總線即時仲裁指令</span></div>
+    <div class="route-list">
+      <div class="route-item" id="route01">
+        <span><strong>ROUTE-01 視覺防禦：</strong>光學透射率 T &lt; 0.35 → 切換毫米波雷達優先與米氏散射剝離</span>
+        <span class="pill" id="r01State">NOMINAL</span>
+      </div>
+      <div class="route-item" id="route02">
+        <span><strong>ROUTE-02 底盤防滑：</strong>等效摩擦係數 μ &lt; 0.25 → 鎖定 1.35x 轉向阻尼 &amp; FOC 限幅 85Nm</span>
+        <span class="pill" id="r02State">NOMINAL</span>
+      </div>
+      <div class="route-item" id="route03">
+        <span><strong>ROUTE-03 緊急反射：</strong>風速 &gt; 55m/s 或樹冠偏轉 &gt; 45° → 鎖定 PG-MOD-08-VAULT 檢查點</span>
+        <span class="pill" id="r03State">NOMINAL</span>
+      </div>
+    </div>
+
+    <div class="bus-footer" id="busPacketLog"></div>
+  </div>
+
+  <!-- Right: Telemetry Controls & KPIs -->
+  <div class="card">
+    <div class="card-title"><span>一鍵氣象與地形災變情境預設（Presets）</span></div>
+    <div class="presets">
+      <button class="btn" onclick="applyPreset(5, 8, 0.008, 0.001)">晴朗巡航</button>
+      <button class="btn" onclick="applyPreset(95, 22, 0.032, 0.012)">暴雨濃霧 (Route 01)</button>
+      <button class="btn" onclick="applyPreset(45, 18, 0.015, 0.085)">泥濘深積水 (Route 02)</button>
+      <button class="btn btn-danger" onclick="applyPreset(150, 63.5, 0.038, 0.09)">極端颱風全觸發 (All Routes)</button>
+    </div>
+
+    <div class="card-title" style="margin-top:6px;"><span>PG-MOD-38 &amp; PG-MOD-39 物理狀態變數控制台</span></div>
+
+    <div class="slider-group">
+      <div class="slider-header"><span>降水量 R (mm/h) [PG-MOD-38]</span><span class="slider-val" id="valRain">25.0 mm/h</span></div>
+      <input type="range" id="inRain" min="0" max="200" step="1" value="25">
+    </div>
+
+    <div class="slider-group">
+      <div class="slider-header"><span>橫向風速 U (m/s) [PG-MOD-38 / 39]</span><span class="slider-val" id="valWind">16.0 m/s</span></div>
+      <input type="range" id="inWind" min="0" max="75" step="0.5" value="16">
+    </div>
+
+    <div class="slider-group">
+      <div class="slider-header"><span>空氣基礎消光係數 σ (1/m) [PG-MOD-38]</span><span class="slider-val" id="valSigma">0.012 1/m</span></div>
+      <input type="range" id="inSigma" min="0.001" max="0.050" step="0.001" value="0.012">
+    </div>
+
+    <div class="slider-group">
+      <div class="slider-header"><span>地面積水深度 h (m) [PG-MOD-38 / 39]</span><span class="slider-val" id="valWater">0.010 m</span></div>
+      <input type="range" id="inWater" min="0" max="0.200" step="0.002" value="0.010">
+    </div>
+
+    <div class="card-title" style="margin-top:6px;"><span>即時耦合計算遙測輸出（Live Physics Telemetry）</span></div>
+    <div class="kpi-grid">
+      <div class="kpi-box">
+        <div class="kpi-label">光學透射率 T (45m)</div>
+        <div class="kpi-num" id="kpiTrans" style="color:var(--cyan)">0.000</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">等效抓地摩擦係數 μ</div>
+        <div class="kpi-num" id="kpiMu" style="color:var(--emerald)">0.000</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">樹冠氣動偏轉角 θ (deg)</div>
+        <div class="kpi-num" id="kpiBend" style="color:var(--amber)">0.0°</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">底盤剛性阻尼係數</div>
+        <div class="kpi-num" id="kpiDamp" style="color:var(--text-main)">1.00x</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById("physCanvas");
+const ctx = canvas.getContext("2d");
+
+const inRain = document.getElementById("inRain");
+const inWind = document.getElementById("inWind");
+const inSigma = document.getElementById("inSigma");
+const inWater = document.getElementById("inWater");
+
+const raindrops = Array.from({ length: 160 }, () => ({
+  x: Math.random() * canvas.width,
+  y: Math.random() * canvas.height,
+  len: 10 + Math.random() * 14,
+  spd: 8 + Math.random() * 8
+}));
+
+let wavePhase = 0;
+
+function applyPreset(r, w, s, h) {
+  inRain.value = r;
+  inWind.value = w;
+  inSigma.value = s;
+  inWater.value = h;
+}
+
+function computeCoupledPhysics() {
+  const R = parseFloat(inRain.value);
+  const U = parseFloat(inWind.value);
+  const sigma = parseFloat(inSigma.value);
+  const h = parseFloat(inWater.value);
+
+  document.getElementById("valRain").textContent = R.toFixed(1) + " mm/h";
+  document.getElementById("valWind").textContent = U.toFixed(1) + " m/s";
+  document.getElementById("valSigma").textContent = sigma.toFixed(3) + " 1/m";
+  document.getElementById("valWater").textContent = h.toFixed(3) + " m";
+
+  // PG-MOD-38: Beer-Lambert Transmittance at 45m
+  const effSigma = sigma + 0.0025 * Math.pow(R + 1e-6, 0.68);
+  const T = Math.exp(-effSigma * 45.0);
+  const roadMu = 0.18 + (0.85 - 0.18) * Math.exp(-18.0 * h);
+
+  // PG-MOD-39: Canopy Bending & Soil Mud Friction (porosity = 0.38, k = 420)
+  const windTorque = 0.5 * 1.225 * 0.85 * 1.5 * (U * U);
+  let bendRad = Math.atan(windTorque / 420.0);
+  const mod39Damp = bendRad > 0.7854 ? 1.35 : 1.0;
+  if (mod39Damp > 1.0) bendRad = bendRad / mod39Damp;
+  const bendDeg = (bendRad * 180) / Math.PI;
+  const soilMu = 0.14 + 0.66 * Math.exp(-14.0 * (h / 0.38));
+  const effMu = Math.min(roadMu, soilMu);
+
+  // PG-MOD-40: Cross-Module Bus Arbitration
+  const r1Trip = T < 0.35;
+  const r2Trip = effMu < 0.25;
+  const r3Trip = (U > 55.0) || (bendRad > 0.7854);
+  const chassisDamp = (r2Trip || r3Trip) ? 1.35 : 1.0;
+  const focLimit = r2Trip ? 85.0 : 120.0;
+
+  document.getElementById("kpiTrans").textContent = T.toFixed(3);
+  document.getElementById("kpiTrans").style.color = r1Trip ? "var(--rose)" : "var(--cyan)";
+
+  document.getElementById("kpiMu").textContent = effMu.toFixed(3);
+  document.getElementById("kpiMu").style.color = r2Trip ? "var(--rose)" : "var(--emerald)";
+
+  document.getElementById("kpiBend").textContent = bendDeg.toFixed(1) + "°";
+  document.getElementById("kpiBend").style.color = r3Trip ? "var(--rose)" : "var(--amber)";
+
+  document.getElementById("kpiDamp").textContent = chassisDamp.toFixed(2) + "x";
+  document.getElementById("kpiDamp").style.color = chassisDamp > 1.0 ? "var(--amber)" : "var(--text-main)";
+
+  toggleRoute("route01", "r01State", r1Trip, "RADAR_PRIORITY");
+  toggleRoute("route02", "r02State", r2Trip, "85Nm + 1.35x DAMP");
+  toggleRoute("route03", "r03State", r3Trip, "PPM_VAULT_LOCKED");
+
+  const activeList = [];
+  if (r1Trip) activeList.push("ROUTE-01");
+  if (r2Trip) activeList.push("ROUTE-02");
+  if (r3Trip) activeList.push("ROUTE-03");
+
+  document.getElementById("busPacketLog").innerHTML =
+    `[PG-MOD-40 BUS PACKET] Status: SEALED | Active Routes: [${activeList.length ? activeList.join(", ") : "NONE"}]<br>` +
+    `Commands -> SensorMode: ${r1Trip ? "MIE_DECOUPLED_RADAR_PRIORITY" : "NOMINAL_RGB_LIDAR"} | ` +
+    `FOC_Limit: ${focLimit.toFixed(1)} Nm | ChassisDamping: ${chassisDamp.toFixed(2)}x | PPM_Lock: ${r3Trip}`;
+
+  return { R, U, T, h, effMu, bendRad, chassisDamp, r1Trip };
+}
+
+function toggleRoute(boxId, pillId, isActive, activeText) {
+  const box = document.getElementById(boxId);
+  const pill = document.getElementById(pillId);
+  if (isActive) {
+    box.classList.add("active");
+    pill.textContent = activeText;
+  } else {
+    box.classList.remove("active");
+    pill.textContent = "NOMINAL";
+  }
+}
+
+function renderFrame() {
+  const state = computeCoupledPhysics();
+  const w = canvas.width;
+  const hCanvas = canvas.height;
+  const groundY = 290;
+
+  ctx.clearRect(0, 0, w, hCanvas);
+
+  // Sky gradient
+  const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
+  skyGrad.addColorStop(0, "#050914");
+  skyGrad.addColorStop(1, "#0f172a");
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect(0, 0, w, groundY);
+
+  // Draw Bending Flora / Trees (PG-MOD-39)
+  const treePositions = [130, 260, 660, 750];
+  treePositions.forEach((tx, idx) => {
+    const sway = Math.sin(wavePhase * 0.08 + idx) * 0.04;
+    const angle = state.bendRad + sway;
+    const trunkH = 95;
+    const tipX = tx + Math.sin(angle) * trunkH;
+    const tipY = groundY - Math.cos(angle) * trunkH;
+
+    ctx.strokeStyle = "#475569";
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(tx, groundY);
+    ctx.quadraticCurveTo(tx + Math.sin(angle) * 35, groundY - 45, tipX, tipY);
+    ctx.stroke();
+
+    ctx.fillStyle = state.bendRad > 0.55 ? "rgba(245, 158, 11, 0.45)" : "rgba(16, 185, 129, 0.35)";
+    ctx.beginPath();
+    ctx.arc(tipX, tipY, 26, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Draw Vehicle Chassis & LiDAR Cone (PG-MOD-35 / PG-MOD-18)
+  const carX = 360;
+  const carY = groundY - 26;
+  const lidarRange = 90 + state.T * 210;
+  const coneGrad = ctx.createLinearGradient(carX + 95, carY, carX + 95 + lidarRange, carY);
+  coneGrad.addColorStop(0, state.r1Trip ? "rgba(245, 158, 11, 0.45)" : "rgba(56, 189, 248, 0.45)");
+  coneGrad.addColorStop(1, "rgba(56, 189, 248, 0.0)");
+  ctx.fillStyle = coneGrad;
+  ctx.beginPath();
+  ctx.moveTo(carX + 95, carY + 6);
+  ctx.lineTo(carX + 95 + lidarRange, carY - 32);
+  ctx.lineTo(carX + 95 + lidarRange, carY + 26);
+  ctx.closePath();
+  ctx.fill();
+
+  // Vehicle body
+  ctx.fillStyle = "#1e293b";
+  ctx.strokeStyle = state.chassisDamp > 1.0 ? "#f59e0b" : "#38bdf8";
+  ctx.lineWidth = 2;
+  ctx.fillRect(carX, carY, 100, 22);
+  ctx.strokeRect(carX, carY, 100, 22);
+  ctx.fillStyle = "#0f172a";
+  ctx.beginPath();
+  ctx.arc(carX + 22, groundY - 2, 9, 0, Math.PI * 2);
+  ctx.arc(carX + 78, groundY - 2, 9, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Ground & Shallow-Water Ripple Layer (PG-MOD-39)
+  ctx.fillStyle = "#0b1120";
+  ctx.fillRect(0, groundY, w, hCanvas - groundY);
+
+  const waterPixels = Math.min(28, state.h * 160);
+  if (waterPixels > 0.5) {
+    ctx.fillStyle = "rgba(56, 189, 248, 0.28)";
+    ctx.beginPath();
+    ctx.moveTo(0, groundY);
+    for (let x = 0; x <= w; x += 16) {
+      const ripple = Math.sin(x * 0.04 + wavePhase * 0.15) * (1.2 + state.U * 0.06);
+      ctx.lineTo(x, groundY - waterPixels + ripple);
+    }
+    ctx.lineTo(w, groundY);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Rain Particles (PG-MOD-38)
+  const activeDrops = Math.floor((state.R / 200) * raindrops.length);
+  ctx.strokeStyle = "rgba(186, 230, 253, 0.65)";
+  ctx.lineWidth = 1.2;
+  for (let i = 0; i < activeDrops; i++) {
+    const d = raindrops[i];
+    const windShift = state.U * 0.35;
+    ctx.beginPath();
+    ctx.moveTo(d.x, d.y);
+    ctx.lineTo(d.x + windShift, d.y + d.len);
+    ctx.stroke();
+
+    d.x += windShift * 0.8;
+    d.y += d.spd + state.R * 0.04;
+    if (d.y > groundY) { d.y = -10; d.x = Math.random() * w; }
+    if (d.x > w) d.x -= w;
+  }
+
+  // Fog / Extinction Veil Overlay
+  const fogAlpha = Math.min(0.68, (1.0 - state.T) * 0.72);
+  ctx.fillStyle = `rgba(148, 163, 184, ${fogAlpha.toFixed(3)})`;
+  ctx.fillRect(0, 0, w, groundY);
+
+  wavePhase += 1;
+  requestAnimationFrame(renderFrame);
+}
+
+renderFrame();
+</script>
+</body>
+</html>

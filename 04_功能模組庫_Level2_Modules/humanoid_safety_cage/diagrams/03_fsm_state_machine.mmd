@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> Standby: 伺服使能就緒
+    Standby --> Ingress: 接收 Action Tokens 與 6-DOF 本體感知
+    Ingress --> Staging: 鎖頁排隊並檢查摩擦錐
+    Staging --> Compute: 1000Hz 全身動力學 WBC 求解
+    Compute --> Governance: 驗證力矩極限與質心傾角
+    Governance --> FallMitigation: 質心傾角 > 35 度 (發散摔倒)
+    FallMitigation --> ZDR_Wipe: 執行主動折疊吸能與 E-STOP
+    Governance --> ZDR_Wipe: 正常步態閉環，執行 2-Pass ZDR
+    ZDR_Wipe --> [*]: WORM 審計收執封箱

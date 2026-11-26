@@ -93,6 +93,17 @@ description: 第三辦公室方案 B 1080P 技術展示影片全自動流水線�
 
 ---
 
+
+### 坑 5：語音與字幕盲目均分導致 2 秒延遲脫節巨坑 (Uniform Division Subtitle Lag & Phase-Lock Invariant)
+- **踩坑現象**：將整個幕次（Act）的 3 句話一次丟給 TTS 合成單一長音訊，並用 `frames_per_sub = total_frames / 3` 將畫面時間平均切成 3 等分。
+- **致命後果**：每句話字數長短不一（例如句 1 需 10.8 秒，句 2 僅 6.7 秒）。平均切分導致時間軸嚴重漂移，語音早已進入下一句 2 秒多，畫面字幕卻仍卡在上一句！統帥親自糾正：「講下一句時先有聲音才有字幕，好像 DELAY 2 秒才有字幕」！
+- **鐵律解法（句子級毫秒咬合流水線 Phase-Locked Audio-Subtitle Pipeline）**：
+  1. **句子級獨立合成與精確時長測量**：每一句話以單一 segment 獨立調用 Edge-TTS 合成，並透過 `ffprobe` 獲取以毫秒為精度的物理音訊長度 `dur_i`。
+  2. **0.25 秒專業播報氣口 (Acoustic Breath Gap)**：在句子之間插入 `0.250s` 立體聲微靜音（`anullsrc=r=48000:cl=stereo`），尾聲保留 `1.20s` 緩衝留白，並使用 `ffmpeg concat filter` 零失真拼合音訊。
+  3. **視訊影格與發聲起點 0.00ms 絕對鎖死**：影格字幕判斷直接依據 `seg_start <= current_sec < display_end`，當語音吐出第一個音節的瞬間，字幕同格同步點亮切換，達成 **0.00ms 延遲**！
+
+---
+
 ## 🏆 七大廣播級防禦鐵律（Seven Broadcast-Grade Golden Rules）
 
 | 項目 | 規範標準 | 數值與參數 | 違規致命後果 |

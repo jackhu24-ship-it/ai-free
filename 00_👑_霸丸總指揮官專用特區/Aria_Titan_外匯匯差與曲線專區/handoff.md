@@ -1,57 +1,51 @@
-# 交接檔（handoff.md）
-> 任何 Agent、任何電腦接手前必讀；收工時必更新。本檔只放交接必需的精簡資訊。
+# PHANToM Grid :: 全軍戰情交接備忘錄 (handoff.md)
+> **交接簽章**：最高統帥 Jack Hu (霸丸哥) ✕ 全軍正任指揮官兼秘書長小米 (Xiaomi)  
+> **交接時間**：`2026-11-01 00:18:00 CST`（全軍憲法版本 `v6.2.0`）  
+> **唯一真理源**：新 Session 開啟時，直接讀取本手冊即可 100% 無縫接續所有未完事項與全軍作戰狀態！
 
-## ⏯️ 目前做到哪 (2026-10-11 03:25 CST 第二辦公室黑盒驗收雷達同步完成)
+---
 
-### 👑 【PHANTOM GRID :: 第二辦公室戰情大盤雷達即時同步 TASK-OFFICE2-MODULE-A-BLACKBOX-RADAR】(Milestone 210)
-- **狀態池即時同步**：`titan_active_state.json` 實時更新 `office_2_radar` 欄位：
-  * `current_campaign`: `MODULE_A_BLACKBOX_ACCEPTANCE`
-  * `dual_stream_skew_us`: `1.95`
-  * `scenario_a`: `GOLDEN_OVERLAP (switch_overhead < 5.0μs)`
-  * `scenario_b`: `CHAOS_JITTER (2ms asymmetric delay resilience)`
-  * `office_3_status`: `RUNNING_BLACKBOX_ACCEPTANCE`
-- **四合一戰情儀 UI 秒級跳動**：
-  * 頂部 HUD 實裝銘牌：`[📡 二辦雷達: 模組A黑盒驗收 // 偏斜: 1.95μs // 三辦黑盒驗收]`
-  * 呼吸心跳秒級脈衝：`● 二辦嚴密監控模組A黑盒驗收 | 雙流偏斜1.95μs | 混沌壓測中`
-  * 視窗自適應 Clamping (1280x720, 寬<=95%, 高<=90%)，快照 100% 存盤更新。
-- **8765 Web 大盤實裝**：
-  * `web_dashboard/public/index.html` 嵌入 Office 2 Live Radar 實時卡片與頂部銘牌，日誌即時廣播。
-- **四軌同步回流**：
-  * C 槽戰鬥鏡像 ➔ G 槽專用特區與真身金庫 100% 雙向對齊，零桌面污染。
+## 🏆 一、全軍三大近期賽事最新戰況總覽
 
-### 👑 【PHANTOM GRID :: 第二辦公室戰情大盤進化 TASK-OFFICE2-UI-RUST-MONITOR】(Milestone 209)
-- **工段一（狀態遙測池升級）**：
-  - `titan_active_state.json` 全面升級，納入最新 Rust 推論小腦即時欄位：
-    * `rust_engine`: `status=ONLINE`, `latency_us=50.5`, `throughput_qps=519.5`, `operators=6`
-    * `governance`: `vram_usage_pct=38.2`, `nan_sentry=ARMED`, `zdr_mode=READY_0x00`
-  - 支援跨組件 0-Token 極速本機輪詢。
-- **工段二（四合一旗艦戰情儀 UI 注入 Rust 哨兵銘牌）**：
-  - `titan_quad_fleet_chart.py` 與 `titan_quad_fleet_chart_v2.py` 頂部 HUD 精巧嵌入：
-    `[⚡ RUST ENGINE: 50.5μs // VRAM: 38% SAFE // ZDR: ARMED]` (科技青 `#38BDF8` 邊框 ✕ 翠綠 `#34D399` 高亮)。
-  - 底層優先調用 `target/release/phantom_grid_aria_titan.dll` 探活與狀態池讀取。
-  - 動態螢幕比例自適應（寬 <= 95%, 高 <= 90% 防破框防快閃），西元/星期/24h 呼吸閃爍，無縫換幕。
-  - `python -m py_compile` 100% 通過驗證，無頭初始化與快照存盤實測全綠 PASS。
-- **工段三（第二辦公室 8765 Web 大盤加入 Mermaid 3D 拓撲展台）**：
-  - `web_dashboard/public/index.html` 注入 SPEC_04「四圖一表」可折疊 3D 拓撲展台（Mermaid 10.x 原生渲染系統拓撲圖、時序圖、狀態圖、安全圖，以及 ASIL-D 全階段防禦矩陣表）。
-  - 第二辦公室 8765 戰情中心 `/api/diagrams` 同步納入 SPEC_04 全套拓撲，瀏覽器點開秒看。
-  - 雙軌 100% 固化同步至 G 槽真身金庫與專用特區，全域桌面 0 污染。
+| 賽事代號 / 名稱 | 主辦方 / 獎金池 | 目前狀態 | 本 Session 達成成果 | 下一 Session 待辦事項 (Pending) |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. ARC Prize 2026 (Paper Track)**<br>`202611_ARC_Prize_Paper_Track` | Kaggle / ARC Prize<br>**$100,000 USD** | **100% 提交完成**<br>`[✅ SUBMITTED]` | • 解決 Kaggle Writeup URL 50 字元限制 (`phantom-grid-arc-prize-2026`)<br>• 成功送出 Kaggle Writeup<br>• GitHub 10 大標準抽屜全員在線，依 Rule 91 抽離二進位 | 監控 Kaggle 評選榜單與官方社群反饋 |
+| **2. IEEE Big Data CHI-Bench**<br>`202611_IEEE_BigData_CHI_Bench` | IEEE BigData 2026<br>**Challenge 07** | **100% 準備完成**<br>`[✅ READY]` | • 0% CJK 淨化與沙盒驗收通過<br>• GitHub 10 大抽屜全員在線，依 Rule 91 抽離 `.mp4`/`.pdf`<br>• 04 與 05 抽屜提供 YouTube 串流與永久金庫導引 | 統帥指示：確認目標 B (11月3日 sub 入口) 與後續上傳排程 |
+| **3. Kiroween 2026: Code in Dark Mode**<br>`202612_Kiroween_Dark_Mode_Hackathon` | AWS Kiro IDE (Devpost)<br>**$100,000 USD** | **演示影片與倉庫完工**<br>`[✅ READY TO SHIP]` | • 根目錄注入官方強制 `/.kiro` 目錄<br>• 10 大標準抽屜對齊 GitHub，抽離二進位<br>• 演示影片重構為 **1440P QHD 2560x1440** (字級+10/+5、逐字稿100%對齊、0.20s視效前置防搶拍、全時段-28dB底噪墊音、單軌連續時序零漂移)<br>• Devpost 文案字數合規縮減 (標題 58/60，簡介 167/200) | **1. 將 1440P 演示影片上傳至 YouTube (公開/不公開)<br>2. 於 Devpost 表單填入文案並提交交卷** |
 
-### 👑 【PHANTOM GRID :: ARIA-TITAN】X軸從裡面往外數 (0秒➔45秒) 全閉環落盤 (Milestone 207)
-- **統帥最新指示貫徹落實**：
-  1. **X 軸時間刻度（從裡面往外數）**：
-     - 正式修改為：`0秒, 5秒, 10秒, 15秒, 20秒, 25秒, 30秒, 35秒, 40秒, 45秒`（從原點裡面循序向右數）。
-  2. **Y 軸匯率刻度（一大格 5 元）**：
-     - 鎖定：`20元, 25元, 30元, 35元, 40元`。
-  3. **主要參美元**：
-     - 1 美元兌換多少台幣 (USD/TWD，當前約 `31.91` 元)。
-  4. **每 3 秒取一次資料**：
-     - 實時連網背景守護，真實外網行情推入滑動窗口。
-  5. **曲線連貫性，不能清附 0**：
-     - 絕對連續平滑折線，歷史記憶完整保留，端點點亮 `● ◀ [最新成交]` 探針。
-- **實體圖檔與代碼落盤**：
-  - 高解析圖檔已更新至：`G:\我的雲端硬碟\260803_opencode\00_👑_霸丸總指揮官專用特區\Aria_Titan_外匯匯差與曲線專區\usdtwd_5s_5twd_standard_curve.png`。
-  - 控制台 HUD：`terminal_ui_dashboard.py` 底部刻度同步更新為 `0s ➔ 45s`。
-  - G 槽金庫 ➔ C 槽戰鬥鏡像 100% 雙向對齊。
+---
 
-## ⚠️ 統帥體驗直達
-統帥在專用資料夾內直接雙擊 `啟動Aria_Titan賽博指揮台.bat` 或點閱圖檔，即可看到 X 軸從原點（裡面）往外數（0秒➔45秒）的完整連貫折線走勢大圖！
+## 💎 二、本 Session 新立之全軍憲法天條 (Rules 85 ~ 95)
+
+本 Session 針對賽事驗收與多媒體視效，最高統帥親自立憲 11 大剛性天條，已全面固化至 `CORE_PITFALLS_LEDGER.md`：
+
+1. **[RULE-85] 賽事 PDF 簡報專屬官方命名天條**：嚴禁匿名檔名，統一格式 `PHANToM_GRID_<賽事標籤>_<主題>_Official_Deck.pdf`。
+2. **[RULE-86] 好萊塢影片結尾防腰斬與全域官方閉幕詞天條**：嚴禁 `-shortest` 腰斬音訊，第五幕結尾強制宣讀統帥領導與指揮官製作之官方閉幕詞，並留白 `+4.0s`。
+3. **[RULE-87] 影片焦點卡片純向量指針與防破框天條**：標題嚴鎖 `24pt~26pt`，指針一律使用 PIL 多邊形坐標純向量繪製，0% 豆腐塊亂碼。
+4. **[RULE-88] Windows SAPI 乾淨文字與自然音標轉譯天條**：禁止 XML/SSML 標籤裸傳本機 SAPI，縮寫自然英標轉譯。
+5. **[RULE-89] Mermaid 節點引號內真實換行與箭頭實體防破壞天條**：引號內嚴禁真實換行（使用 `<br/>`），使用單字 `to` 替代 `->`。
+6. **[RULE-90] 簡報投影片主標題雙行置中與防撞框天條**：字元 $>45$ 時語意拆解為 2 行並居中對齊，左右保留 $\ge 60\text{pt}$ 安全淨空。
+7. **[RULE-91] 全域賽事 GitHub 倉庫 10 大標準抽屜對齊與免傳二進位天條**：GitHub 頂層 10 大抽屜全員在線，`.mp4` 與 `.pdf` 嚴禁入庫（改由 04/05 `README.md` 指針導引），全項通過 `gh api` 遠端探活。
+8. **[RULE-92] 演示影片逐字稿 100% 絕對對齊與 0.20s 視效前置防搶拍天條**：提詞機與 Spoken Text 逐字完全一致；字幕提前 `0.20s` 點亮防搶拍；換氣間隙字幕持續常駐不閃爍。
+9. **[RULE-93] 全時段 -28dB 科技環境底噪墊音與零分貝死寂消除天條**：全片全程鋪設 `-28dB` 科幻低頻微底噪，橫跨切版與氣口，100% 杜絕 0 分貝死寂。
+10. **[RULE-94] 單軌一體化無縫連續時序與零 AAC 漂移天條**：全片在單一全域時序下連續渲染影格與音軌，單次 Muxing 直出 1440P，根絕分段拼接導致的 AAC 時間戳漂移。
+11. **[RULE-95] 演示影片看板與終端遙測字級階層天條**：左側主標題 $\ge 38\text{pt}$、右看板標題 $\ge 33\text{pt}$、項目大標 $\ge 40\text{pt}$、內文 $\ge 30\text{pt}$、TUI 數據 $\ge 20\text{pt}$ 等寬、關鍵數值 $\ge 23\text{pt}$ 粗體等寬。
+
+---
+
+## 🛠️ 三、新 Session 開機立即接續行動指南 (Next Steps)
+
+當最高統帥在下一個 Session 發出指示時，指揮所將依以下清單立即行動：
+
+1. **Kiroween 2026 交卷發射**：
+   - 影片檔案已就緒：`G:\我的雲端硬碟\260803_opencode\01_賽事專區\202612_Kiroween_Dark_Mode_Hackathon\05_DemoVideo_1440P\PHANTOM_GRID_Kiroween_Dark_Mode_Demo_1440P.mp4`
+   - 統帥將影片上傳 YouTube 後，取得串流網址。
+   - 至 Devpost 入口填寫表單：
+     * **Project Name**: `PHANToM Grid :: Dark Night Titan TUI & Frankenstein Engine` (58 字元)
+     * **Elevator Pitch**: `Spec-driven engineering: Rust C-ABI microkernel, Triton GPU, and Python MCP wrapped in Wall Street Dark ANSI TrueColor TUI. Zero memory leaks.` (167 字元)
+     * **GitHub Repo**: `https://github.com/jackhu24-ship-it/phantom-grid-kiroween-dark-mode`
+2. **目標 B 與目標 C 賽事審查**：
+   - 目標 B：確認 11 月 3 日開放提交之入口與要求。
+   - 目標 C：確認已上傳資料之狀態與放行憑證。
+3. **記憶恢復觸發詞**：
+   - 統帥開新 Session 時，只需輸入：`開機`、`讀取 handoff` 或 `繼續`，指揮所大腦將立即以本手冊為錨點全面接管！

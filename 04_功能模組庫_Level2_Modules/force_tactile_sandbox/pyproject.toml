@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phantom-mod15-force"
+version = "1.0.0"
+description = "PHANToM GRID :: Force-based Tactile Damping Sandbox (FM-VLA Force Memory & Triton SRAM Microkernel)"
+authors = [{ name = "Jack Hu", email = "jackhu24@gmail.com" }]
+license = { text = "Proprietary" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2.0",
+    "triton>=2.1.0",
+    "pydantic>=2.0.0",
+    "pyyaml>=6.0",
+    "pytest>=7.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

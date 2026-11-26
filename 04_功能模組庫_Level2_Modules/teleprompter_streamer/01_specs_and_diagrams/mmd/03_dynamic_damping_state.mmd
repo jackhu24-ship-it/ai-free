@@ -1,0 +1,47 @@
+stateDiagram-v2
+    [*] --> IDLE_STANDBY: 渲染引擎就緒 (Standby)
+
+    state IDLE_STANDBY {
+        [*] --> WAIT_SCRIPT
+        WAIT_SCRIPT --> PARSE_JSON: 讀取旁白逐字稿
+        PARSE_JSON --> GEOMETRY_INIT: 初始化 2560x1440 畫布與邊距 (80px)
+    }
+
+    IDLE_STANDBY --> RUNTIME_RENDER: 啟動多媒體雙流渲染
+
+    state RUNTIME_RENDER {
+        [*] --> PROBE_TYPOGRAPHY
+        
+        state PROBE_TYPOGRAPHY {
+            [*] --> CHECK_WORD_COUNT
+            CHECK_WORD_COUNT --> SINGLE_LINE: 單字數 <= 16 (維持單排)
+            CHECK_WORD_COUNT --> DOUBLE_LINE: 單字數 > 16 (自動優雅折雙排)
+            SINGLE_LINE --> GREEDY_FIT: 頂格試探 [48pt, 42pt, 38pt]
+            DOUBLE_LINE --> COMPACT_FIT: 緊湊試探 [32pt, 28pt]
+        }
+
+        PROBE_TYPOGRAPHY --> FRAME_SYNTHESIS: 生成高精影格
+        
+        state FRAME_SYNTHESIS {
+            [*] --> DRAW_3D_MANIFOLD
+            DRAW_3D_MANIFOLD --> DRAW_SUBTITLE_BOX: 繪製 x=75 滿版字幕
+            DRAW_SUBTITLE_BOX --> FPS_MONITOR: 幀率度量
+        }
+
+        state FPS_MONITOR <<choice>>
+        FPS_MONITOR --> NOMINAL_60FPS: 幀率 == 60 FPS (穩定)
+        FPS_MONITOR --> DAMPING_ACTIVE: 幀率下挫或延遲抖動
+        DAMPING_ACTIVE --> FRAME_SYNTHESIS: 強制啟用 1.35x 剛性幾何阻尼保護
+    }
+
+    RUNTIME_RENDER --> ASIL_D_SAFETY_GATE: 進入海關安全驗收
+
+    state ASIL_D_SAFETY_GATE {
+        [*] --> CHECK_VRAM
+        CHECK_VRAM --> MELTDOWN_TRIP: 顯存 >= 50.0GB (硬熔斷阻斷)
+        CHECK_VRAM --> ZDR_OVERWRITE: 顯存 < 50.0GB (安全通關)
+        ZDR_OVERWRITE --> VERIFY_ZERO: 2-Pass 0xAA->0x00 覆寫完成 (殘留 0.000000MB)
+    }
+
+    ASIL_D_SAFETY_GATE --> MP4_CLOSED: 母帶封頂出庫
+    MP4_CLOSED --> [*]: 呈報統帥 100% PASS

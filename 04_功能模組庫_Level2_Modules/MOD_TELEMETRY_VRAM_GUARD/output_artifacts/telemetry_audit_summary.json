@@ -1,0 +1,16 @@
+{
+  "module_id": "MOD_TELEMETRY_VRAM_GUARD",
+  "sample_rate_hz": 20,
+  "total_frames_sampled": 1200,
+  "gpu_count": 4,
+  "peak_cluster_vram_gb": 49.45,
+  "peak_single_gpu_gb": 16.53,
+  "hottest_gpu_index": 2,
+  "vram_limit_gb": 50.0,
+  "vram_warning_gb": 48.0,
+  "breaker_tripped": false,
+  "governance_status": "PASS",
+  "memory_retention_mb": 0.0,
+  "zdr_audit_hash": "c1a0c5429c5965551042f7248afd37e73e08aa9fd1c562412b398147cade5feb",
+  "timestamp_cst": "2026-11-16 03:18:04 CST"
+}

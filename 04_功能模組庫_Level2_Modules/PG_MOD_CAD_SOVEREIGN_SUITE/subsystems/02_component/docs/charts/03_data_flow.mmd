@@ -1,0 +1,25 @@
+flowchart LR
+    subgraph Input [資料輸入]
+        DWG["標準零件圖面 (*.dwg/*.dxf)"]
+        LISP_CMD["BATCH-INSERT-PARTS 參數"]
+    end
+
+    subgraph Pipeline [批次與萃取管道]
+        LISP["AutoLISP 批次插入引擎"]
+        Parser["DWG 標籤解析器 (extract_attributes_from_dwg)"]
+        Aggregator["BOM 數量與成本聚合器 (BOMExtractor)"]
+    end
+
+    subgraph Output [結構化成果輸出]
+        JSON_Report["bom_report.json (標準格式)"]
+        CSV_Report["bom_report.csv (Excel 相容)"]
+        Receipt["WORM SHA-256 密碼學收執憑證"]
+    end
+
+    LISP_CMD --> LISP
+    LISP --> DWG
+    DWG --> Parser
+    Parser --> Aggregator
+    Aggregator --> JSON_Report
+    Aggregator --> CSV_Report
+    Aggregator --> Receipt

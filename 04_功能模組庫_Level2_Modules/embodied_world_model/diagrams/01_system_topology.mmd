@@ -1,0 +1,28 @@
+graph TD
+    subgraph IngressLayer [Phase 1 Ingress Sentinel]
+        A[Embodied Action Request] --> B[Safety Pre-check]
+        B --> C[Memory Staging]
+    end
+    subgraph EmbodiedEngine [Level 1 World Model Engine]
+        C --> D[1024-Dim Latent Manifold Arbiter]
+        D --> E[Cross-Embodiment Physics Simulator]
+        E --> Watchdog[Triton Microsecond Watchdog]
+    end
+    subgraph SRAMKernel [Level 2 1.85us Kernel]
+        Watchdog --> F[Triton Fused Embodied Microkernel]
+        F --> G[Latency & Drift Watchdog]
+    end
+    subgraph DampingGovernor [Phase 3 Damping Governor]
+        G --> H{Drift > 0.15 or Surge > 85%}
+        H -- Nominal --> I[Nominal Damping 1.00x]
+        H -- Violation --> J[Active Damping 1.35x & Self-Play Halt]
+        I --> K[Embodied Execution Handshake]
+        J --> K
+    end
+    subgraph PhysicalSafety [Phase 4 ASIL-D Vault]
+        K --> L{VRAM >= 50GB}
+        L -- Yes --> M[Hardware E-STOP & Brake Interlock]
+        L -- No --> N[Audit Receipt Seal]
+        N --> O[2-Pass ZDR Purge]
+        O --> P[WORM Audit Vault]
+    end

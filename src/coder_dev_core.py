@@ -840,7 +840,7 @@ if __name__ == "__main__":
 
 ```mermaid
 graph TD
-    PM["👑 小幫手 (Agent_PM)"] --> Dispatch["調度器"]
+    PM["👑 小米 (Agent_PM)"] --> Dispatch["調度器"]
     Dispatch --> Engine["{name} 核心引擎"]
     Engine --> Verification["🐎 小馬驗收"]
 ```

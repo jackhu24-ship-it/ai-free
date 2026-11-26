@@ -1,0 +1,30 @@
+{
+    "python.defaultInterpreterPath": ".venv\\Scripts\\python.exe",
+    "terminal.integrated.defaultProfile.windows": "Command Prompt",
+    "terminal.integrated.fontSize": 14,
+    "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font', 'FiraCode Nerd Font', Consolas, 'Segoe UI Emoji', 'Segoe UI Symbol', monospace",
+    "workbench.colorTheme": "Default Dark Modern",
+    "workbench.colorCustomizations": {
+        "terminal.background": "#0B0E14",
+        "terminal.foreground": "#E6EDF3",
+        "terminal.cursor": "#58A6FF",
+        "terminal.cursorAccent": "#0B0E14",
+        "terminal.selectionBackground": "#264F7880",
+        "terminal.ansiBlack": "#161B22",
+        "terminal.ansiRed": "#FF7B72",
+        "terminal.ansiGreen": "#3FB950",
+        "terminal.ansiYellow": "#D29922",
+        "terminal.ansiBlue": "#58A6FF",
+        "terminal.ansiMagenta": "#BC8CFF",
+        "terminal.ansiCyan": "#39C5CF",
+        "terminal.ansiWhite": "#D1D7E0",
+        "terminal.ansiBrightBlack": "#484F58",
+        "terminal.ansiBrightRed": "#FFA198",
+        "terminal.ansiBrightGreen": "#56D364",
+        "terminal.ansiBrightYellow": "#E3B341",
+        "terminal.ansiBrightBlue": "#79C0FF",
+        "terminal.ansiBrightMagenta": "#D2A8FF",
+        "terminal.ansiBrightCyan": "#56D4DD",
+        "terminal.ansiBrightWhite": "#FFFFFF"
+    }
+}

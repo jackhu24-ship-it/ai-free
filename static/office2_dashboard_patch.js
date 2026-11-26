@@ -1,7 +1,7 @@
 /**
  * PHANTOM GRID - Office 2 Dynamic War Room Frontend Linkage Patch
  * 整合左側 Mobile HUI 拖曳感應、右側 Bob 視覺海關拓撲、SSE 串流與安裝包雙軌同步
- * Author: 執行秘書處 小米 & 特助小幫手
+ * Author: 執行秘書處 小米 & 特助小米
  * Authority: 👑 霸丸總指揮官 Jack 哥
  */
 

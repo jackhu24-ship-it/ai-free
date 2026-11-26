@@ -1,0 +1,10 @@
+module: PG-MOD-51-RUST-SPINAL-FOC
+firmware: Rust #![no_std] Zero-Heap
+sla_thresholds:
+  spinal_reflex_latency_us: 1.85
+  foc_cycle_frequency_hz: 10000
+  max_phase_current_a: 180.0
+  max_joint_torque_nm: 85.0
+  max_tilt_angle_deg: 35.0
+  damping_factor: 1.35
+  zdr_residual_mb: 0.00

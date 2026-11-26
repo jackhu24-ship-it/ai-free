@@ -1,0 +1,34 @@
+flowchart LR
+    subgraph Sandbox["鏡像沙盒隔離層 (LAW-ENG-09)"]
+        direction TB
+        NVML["NVML / ROCm 硬體探針<br/>(10ms 輪詢)"]
+        FSM["四階段狀態機鉤子<br/>(Ingress/Staging/Compute/Gov)"]
+        OLLAMA["Ollama 推理引擎遙測<br/>(Token/s & KV-Cache)"]
+    end
+
+    subgraph Core["Rust 遙測中樞 (Zero-Allocation)"]
+        direction TB
+        RING["無鎖環形緩衝區<br/>(Lock-Free Ring Buffer)"]
+        BREAKER["50GB VRAM 熔斷器<br/>(硬體級緊急中斷)"]
+        ZDR["ZDR 銷毀與 SHA-256 簽章<br/>(Governance 階段觸發)"]
+    end
+
+    subgraph Transport["輕量傳輸層"]
+        SSE["Axum SSE / WebSocket<br/>(Binary MessagePack / JSON 推流)"]
+    end
+
+    subgraph Frontend["視覺化前端看板 (WebGPU / Canvas)"]
+        UI1["VRAM 水位與熔斷警戒線"]
+        UI2["四階段生命週期甘特圖"]
+        UI3["多腦算力負載熱力圖"]
+    end
+
+    NVML --> RING
+    FSM --> RING
+    OLLAMA --> RING
+    RING --> BREAKER
+    RING --> SSE
+    SSE --> UI1
+    SSE --> UI2
+    SSE --> UI3
+    BREAKER -.->|觸發熔斷| ZDR

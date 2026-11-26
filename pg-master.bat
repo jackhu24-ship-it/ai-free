@@ -1,3 +1,2 @@
 @echo off
-set PYTHONUTF8=1
-python -X utf8 "%~dp0tools\phantom_grid_master\phantom_grid_master.py" %*
+python -u "C:\Users\user\.gemini\antigravity\bin\phantom_runner.py" pg-master %*

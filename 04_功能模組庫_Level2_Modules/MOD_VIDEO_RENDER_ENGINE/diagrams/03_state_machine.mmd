@@ -1,0 +1,10 @@
+stateDiagram-v2
+[*] --> IDLE
+IDLE --> THEME_ROUTING: Parse Contest Track & Inject Skeleton Palette
+THEME_ROUTING --> LAYOUT_CHECK: Verify 55/45 Split, Hex Contrast & Font Hierarchy
+LAYOUT_CHECK --> RENDERING: Geometry & Safe-Zone Verified
+LAYOUT_CHECK --> ERROR_REDLINE: Triggered PITFALL-29 / 30 / 38 or Invalid Hex
+RENDERING --> VRAM_GUARD: Poll GPU Memory (ASIL-D)
+VRAM_GUARD --> ZDR_PURGE: Render Complete (<= 50.0 GB)
+VRAM_GUARD --> ABORT_MELTDOWN: VRAM > 50.0 GB Hard Cutoff
+ZDR_PURGE --> [*]: 0xAA -> 0x00 Wipe & Issue Receipt

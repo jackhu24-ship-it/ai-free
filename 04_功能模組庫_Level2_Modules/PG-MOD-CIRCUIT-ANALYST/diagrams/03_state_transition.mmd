@@ -1,0 +1,12 @@
+stateDiagram-v2
+    [*] --> STATE_IDLE: Module Initialized
+    STATE_IDLE --> STATE_VALIDATING: Ingress Netlist Received
+    STATE_VALIDATING --> STATE_SOLVING_DC: Boundary Verification Pass
+    STATE_VALIDATING --> STATE_FAULT_ABORT: Singular Matrix / Topology Fault
+
+    STATE_SOLVING_DC --> STATE_TRANSIENT_STEP: DC Bias Operating Point Complete
+    STATE_TRANSIENT_STEP --> STATE_AC_PHASOR: Transient Steps (RC/RL/RLC)
+    STATE_AC_PHASOR --> STATE_LAPLACE_S: Frequency Domain Phasors (ZR, ZL, ZC)
+    STATE_LAPLACE_S --> STATE_ZDR_PURGE: Solvers Completed, Initiate Purge
+    STATE_FAULT_ABORT --> STATE_ZDR_PURGE: Circuit Breaker Tripped, Purge
+    STATE_ZDR_PURGE --> STATE_IDLE: Memory Sanitized to Deterministic Zero Ground

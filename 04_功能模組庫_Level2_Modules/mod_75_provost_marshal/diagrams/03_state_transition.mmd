@@ -1,0 +1,24 @@
+stateDiagram-v2
+    [*] --> INGRESS_SCANNING : 觸發稽核巡邏
+    INGRESS_SCANNING --> SCRIPTURE_INSPECTION : 檔案清單就緒
+    
+    state SCRIPTURE_INSPECTION {
+        [*] --> Empty_Check : 檢查是否為 0-byte 或 <500 字殭屍檔
+        Empty_Check --> Mermaid_Compile : 驗證圖表語法
+        Mermaid_Compile --> Table_Grid_Lock : 驗收表格管道符排版
+        Table_Grid_Lock --> Pointer_Resolution : 驗證代碼指針實體
+    }
+
+    SCRIPTURE_INSPECTION --> HOLLYWOOD_CINE_INSPECTION : 文書審查過關
+    
+    state HOLLYWOOD_CINE_INSPECTION {
+        [*] --> Act_Structure : 驗收三幕式時序 (Hook -> Demo -> Biz -> Tech)
+        Act_Structure --> Safe_Margins : 檢查下三分字幕是否超出安全框
+        Safe_Margins --> Audio_Normalization : 檢查背景音樂與旁白 -14 LUFS
+    }
+
+    HOLLYWOOD_CINE_INSPECTION --> HARD_ESTOP : 發現任何破版、語法死穴或音畫超標
+    HARD_ESTOP --> [*] : 中斷終端並印出除錯坐標
+
+    HOLLYWOOD_CINE_INSPECTION --> PROVOST_SEALED : 文武雙全，全項滿分通過
+    PROVOST_SEALED --> [*] : 永久固化收執

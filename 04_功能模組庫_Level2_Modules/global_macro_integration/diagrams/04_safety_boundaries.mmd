@@ -1,0 +1,8 @@
+flowchart TD
+    In["4D Tensor & Pose Input"] --> G1{"Zero-Copy Contiguous?"}
+    G1 -- No --> R1["Reject: Memory Copy Violation"]
+    G1 -- Yes --> G2{"VRAM <= 50.0 GB?"}
+    G2 -- No --> R2["ASIL-D Hard E-STOP & 2-Pass ZDR"]
+    G2 -- Yes --> G3{"Residual e > 0.25?"}
+    G3 -- Yes --> R3["Hardware IRQ -> pg-pilot Escape Cone"]
+    G3 -- No --> R4["Nominal / 1.35x Damped Tracking -> Synaptic LoRA"]

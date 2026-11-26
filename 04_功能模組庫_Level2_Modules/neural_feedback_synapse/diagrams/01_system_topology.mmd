@@ -1,0 +1,26 @@
+graph TD
+    subgraph AFFERENT_INGRESS [Phase 1: Afferent Physical Ingress]
+        Sensors[Physical Sensors: Resolver Angle / Phase Currents / Torque / IMU] --> AfferentProbe[Afferent Probe: 1000Hz PTP Clocked]
+        AfferentProbe --> SpinalReflexGuard{Nociceptive Threshold: Current > 180A OR Torque > 85Nm?}
+    end
+
+    SpinalReflexGuard -->|Overload Fault| SpinalTrip[Microsecond Spinal Reflex: Inhibit PWM <= 1.85us]
+    SpinalTrip --> ESTOP_Relay[ASIL-D Physical Safe State]
+
+    subgraph PROPRIOCEPTIVE_FEEDBACK [Phase 2: Proprioceptive & Error Staging]
+        SpinalReflexGuard -->|Nominal Envelope| StateEstimator[Kalman Proprioceptive State Estimator]
+        BrainExpectation[Cognitive Forward Expectation Vector] --> ResidualDiff[Prediction Error Unit e = Actual - Predicted]
+        StateEstimator --> ResidualDiff
+    end
+
+    subgraph CLOSED_LOOP_COMPUTE [Phase 3: Closed-Loop Dynamic Adjustment Compute]
+        ResidualDiff --> DynamicSynapse[Synaptic Weight Adjustment: Loop Gain Tuning]
+        DynamicSynapse --> MicroLoRA[Trigger Physics-LoRA On-Device Learning]
+        DynamicSynapse --> PID_FOC[Real-Time Composite Feedforward + Feedback FOC Vector]
+    end
+
+    subgraph AFFERENT_EGRESS [Phase 4: Bilateral Neural Feedback Governance]
+        PID_FOC --> OutputActuator[Precision Torque Closed-Loop Output to Hardware]
+        ResidualDiff --> BrainHUD[Report to Cognitive Brains: Confidence & Residual Entropy]
+        OutputActuator --> ZDRPurge[2-Pass Physical Purge: 0xAA -> 0x00 / 0.00MB Residual]
+        ZDRPurge --> WORMAudit[Sign WORM-NEURAL-FEEDBACK Audit Receipt]

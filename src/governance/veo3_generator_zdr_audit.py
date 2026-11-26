@@ -1,6 +1,6 @@
 """
 Veo3GeneratorZDRAudit - Phase 4 ZDR Memory Zeroing & SHA-256 Audit
-Implementation aligned with '隨時候命的指揮所小幫手.pdf' 7-File Fixed Scaffolding.
+Implementation aligned with '隨時候命的指揮所小米.pdf' 7-File Fixed Scaffolding.
 Features:
 - ZDR physical scrub of token secrets & intermediate video payload
 - Audit certificate issuance with 64-hex SHA-256

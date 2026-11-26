@@ -1,0 +1,5 @@
+[project]
+name = "synapse_quantum_entanglement"
+version = "3.0.0"
+description = "量子糾纏態波收縮與 100% 心電感應級蜂群協同引擎"
+requires-python = ">=3.10"

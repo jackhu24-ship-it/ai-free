@@ -1,0 +1,37 @@
+{
+  "theme_id": "04_SYLVAN_BIOSPHERE",
+  "theme_name": "生態穹頂白綠金 (Bio-Tech / Organic / Living Architecture)",
+  "mode": "light",
+  "distribution_rule": "50-25-20-5",
+  "ratios": {
+    "background_50": {
+      "hex": "#FAF8F5",
+      "rgb": [250, 248, 245],
+      "role": "Ivory White Living Surface / 象牙白生態基底 (50%)",
+      "usage": "簡報背景、生物透光穹頂外殼、無菌無塵室底色"
+    },
+    "primary_25": {
+      "hex": "#0F766E",
+      "rgb": [15, 118, 110],
+      "role": "Deep Emerald Teal / 深翡翠祖母綠 (25%)",
+      "usage": "結構梁架、主航道管路、主標題、葉綠素循環艙體"
+    },
+    "secondary_20": {
+      "hex": "#B48A4E",
+      "rgb": [180, 138, 78],
+      "role": "Organic Champagne Brass / 生態香檳黃銅 (20%)",
+      "usage": "精密閥門、光子聚集環、營養液流通管道、輔助面板邊框"
+    },
+    "accent_5": {
+      "hex": "#10B981",
+      "rgb": [16, 185, 129],
+      "role": "Bio-Luminescent Emerald / 生物螢光翠綠 (5%)",
+      "usage": "活體監控信號、高濃度氧氣排氣孔、突觸神經連結發光點"
+    }
+  },
+  "text": {
+    "text_primary": "#134E4A",
+    "text_muted": "#57534E",
+    "text_contrast": "#FAF8F5"
+  }
+}

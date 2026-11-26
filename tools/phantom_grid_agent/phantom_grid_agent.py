@@ -225,7 +225,61 @@ def generate_svg(core: ToolCore, output_path: str) -> str:
     return str(out)
 
 
+def _agent_interactive():
+    import sys
+    core = builtin_core(".")
+    while True:
+        print("""
+請選擇 pg-agent 操作 (直接輸入數字 1-4，或按 Q 退出)：
+
+  [1] 📋 檢視內建確定性工具註冊表 (register)
+  [2] 🚀 執行工具調用示範 (execute echo)
+  [3] 🔒 執行確定性雜湊一致性驗證 (verify)
+  [4] 📊 產出工具調用拓撲 SVG 圖表 (svg)
+  [Q] 🚪 退出選單
+""", flush=True)
+        try:
+            c = input("👑 請輸入選項 [1-4/Q] > ").strip().lower()
+        except (EOFError, KeyboardInterrupt):
+            return 0
+        if c in ["q", "quit", "exit"]:
+            print("已退出 pg-agent 控制台。", flush=True)
+            return 0
+        if not c:
+            continue
+        print(f"\n>>> [執行中] 正在啟動選項 [{c}]...", flush=True)
+        if c in ["1", "r", "register", "info"]:
+            print("[REGISTER] builtin tools:", ", ".join(core.tools), flush=True)
+            for name, spec in core.tools.items():
+                print(f"  - {name}: required={spec.get('required', [])}", flush=True)
+        elif c in ["2", "e", "execute"]:
+            res = core.execute("echo", {"text": "PHANTOM_GRID_SOVEREIGN_OK"})
+            print("[EXECUTE] OK ->", json.dumps(res, ensure_ascii=False), flush=True)
+        elif c in ["3", "v", "verify"]:
+            ok = core.verify_determinism("echo", {"text": "VERIFY_OK"}, 3)
+            print("[VERIFY]", "DETERMINISTIC (3/3 SHA-256 100% MATCH)" if ok else "NON-DETERMINISTIC", flush=True)
+        elif c in ["4", "s", "svg"]:
+            core.execute("echo", {"text": "SVG_TRACE"})
+            out = generate_svg(core, "agent_tool_trace.svg")
+            print("[SVG] 已生成:", out, flush=True)
+        else:
+            print(f"[⚠️ 提示] 未知選項 '{c}'，請輸入 1-4 或 Q。", flush=True)
+        try:
+            post = input("\n── ✅ 作業完成，以上為完整資料。按 Enter 返回主選單 (或輸入 Q 退出) ── ").strip().lower()
+            if post in ["q", "quit", "exit"]:
+                return 0
+        except (EOFError, KeyboardInterrupt):
+            return 0
+
+
 def cli_main(argv=None):
+    import sys
+    if sys.platform == "win32":
+        try:
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)
+            sys.stderr.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)
+        except Exception:
+            pass
     p = argparse.ArgumentParser(description="PHANTOM GRID :: pg-agent")
     sp = p.add_subparsers(dest="cmd")
     r = sp.add_parser("register"); r.add_argument("--schema-file", help="validate a tool schema JSON")
@@ -236,31 +290,35 @@ def cli_main(argv=None):
     sp.add_parser("info")
     a = p.parse_args(argv)
     if a.cmd in (None, "info"):
-        print("PHANTOM GRID :: DETERMINISTIC TOOL CORE (pg-agent)")
-        print("零幻覺自主智能體確定性工具調用內核 (18th Sovereign Weapon)")
+        print("==================================================================", flush=True)
+        print("  PHANTOM GRID :: DETERMINISTIC TOOL CORE (pg-agent)", flush=True)
+        print("  零幻覺自主智能體確定性工具調用內核 (18th Sovereign Weapon)", flush=True)
+        print("==================================================================", flush=True)
+        if a.cmd is None and argv is None and sys.stdin.isatty():
+            _agent_interactive()
     elif a.cmd == "register":
         if a.schema_file:
             try:
                 check_schema(json.loads(Path(a.schema_file).read_text(encoding="utf-8")))
-                print("[REGISTER] schema OK")
+                print("[REGISTER] schema OK", flush=True)
             except (ValueError, json.JSONDecodeError) as ex:
-                print("[REGISTER] schema INVALID:", ex); raise SystemExit(2)
+                print("[REGISTER] schema INVALID:", ex, flush=True); raise SystemExit(2)
         else:
-            print("[REGISTER] builtin tools:", ", ".join(builtin_core().tools))
+            print("[REGISTER] builtin tools:", ", ".join(builtin_core().tools), flush=True)
     else:
         core = builtin_core(a.root)
         try:
             args = json.loads(a.args)
             if a.cmd == "execute":
-                print("[EXECUTE] OK ->", json.dumps(core.execute(a.tool, args), ensure_ascii=False))
+                print("[EXECUTE] OK ->", json.dumps(core.execute(a.tool, args), ensure_ascii=False), flush=True)
                 if a.svg:
-                    print("[SVG]", generate_svg(core, a.svg))
+                    print("[SVG]", generate_svg(core, a.svg), flush=True)
             else:
-                print("[VERIFY]", "DETERMINISTIC" if core.verify_determinism(a.tool, args, a.runs) else "NON-DETERMINISTIC")
+                print("[VERIFY]", "DETERMINISTIC" if core.verify_determinism(a.tool, args, a.runs) else "NON-DETERMINISTIC", flush=True)
         except ToolRejected as ex:
-            print("[REJECTED]", ex); raise SystemExit(2)
+            print("[REJECTED]", ex, flush=True); raise SystemExit(2)
         except json.JSONDecodeError:
-            print("[REJECTED] BAD_JSON_ARGS"); raise SystemExit(2)
+            print("[REJECTED] BAD_JSON_ARGS", flush=True); raise SystemExit(2)
 
 
 if __name__ == "__main__":

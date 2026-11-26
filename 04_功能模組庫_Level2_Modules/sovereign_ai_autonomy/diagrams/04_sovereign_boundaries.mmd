@@ -1,0 +1,13 @@
+graph LR
+    Input[Task & Logs Stream] --> AntiInject{Deterministic Metadata Match?}
+    AntiInject -->|Log Spoofing / Injection| BlockInject[Reject Fake Override & Flag Compromised]
+    AntiInject -->|Verified| LoopGuard{Loop Count < 5 & VRAM < 50GB?}
+
+    LoopGuard -->|Exceeded| HardEstop[Force ESTOP_LOOP_TRIPPED & SIGKILL]
+    LoopGuard -->|Within Envelope| LawGuard{Modifies Core Law / External Contract?}
+
+    LawGuard -->|Yes (8% Boundary)| LockHITL[Lock State: HITL_APPROVAL_REQUIRED]
+    LawGuard -->|No (92% Autonomy)| ConfCheck{Confidence >= 0.95?}
+
+    ConfCheck -->|No| LockHITL
+    ConfCheck -->|Yes| DistillAndWipe[Pre-ZDR Skill Distill + 0xAA->0x00 Wipe + WORM]

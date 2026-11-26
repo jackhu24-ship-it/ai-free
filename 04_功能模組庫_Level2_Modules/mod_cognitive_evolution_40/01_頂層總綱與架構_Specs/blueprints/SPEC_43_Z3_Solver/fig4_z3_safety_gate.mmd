@@ -1,0 +1,33 @@
+flowchart LR
+    subgraph Input["📥 排版需求輸入"]
+        UserReq["終端 TUI 儀表板視窗佈局請求"]
+    end
+
+    subgraph Defense1["🛡️ 第一道防禦：2ms 延遲熔斷門禁"]
+        Timer{"求解時間 > 2.0ms ?"}
+        Fallback["超時降級：回退至靜態保底佈局"]
+    end
+
+    subgraph Defense2["🛡️ 第二道防禦：幾何無交疊防破框天條"]
+        IntersectionCheck{"Z3 求解器：視窗無交疊 && 邊界內包含 ?"}
+        StepDown["字級貪婪試探：42pt -> 36pt -> 28pt (下限 28pt)"]
+    end
+
+    subgraph Defense3["🛡️ 第三道防禦：CPU 記憶體防爆保護"]
+        MemLimit{"Z3 記憶體消耗 > 50 MB ?"}
+        MemKill["即刻銷毀求解上下文，重建環境"]
+    end
+
+    subgraph Defense4["🛡️ 第四道防禦：ZDR 物理銷毀"]
+        ZDR["0xAA -> 0x00 敏感公式與坐標物理粉碎 (0.00 MB)"]
+    end
+
+    UserReq --> Timer
+    Timer -->|逾時| Fallback
+    Timer -->|正常 (小於 2ms)| IntersectionCheck
+    IntersectionCheck -->|UNSAT| StepDown
+    StepDown --> IntersectionCheck
+    IntersectionCheck -->|SAT 成功| MemLimit
+    MemLimit -->|超標| MemKill
+    MemLimit -->|正常 (小於 50MB)| ZDR
+    ZDR --> Output["✅ 海關雙簽放行 ANSI 渲染"]

@@ -1,0 +1,23 @@
+module_id: "PG-MOD-16-TURBO"
+module_name: "Turbo-VLA Edge Inference Engine"
+standard: "ASIL-D Automotive Functional Safety"
+boundaries:
+  target_frequency_hz: 32.0
+  max_cycle_ms: 31.25
+  max_sram_latency_us: 1.85
+  warning_vram_mb: 1500.0
+  hard_meltdown_vram_mb: 2048.0
+  min_confidence_threshold: 0.70
+  damping_jump_scalar: 1.35
+  zdr_overwrite_passes: 2
+tasks:
+  scenario_a:
+    name: "Golden Path 32Hz Edge Speculative Stream"
+    iterations: 50
+    nominal_vram_mb: 850.0
+  scenario_b:
+    name: "Extreme Chaos Speculation Collapse Injection"
+    injections:
+      - "SPECULATION_DRAFT_DRIFT_CONFIDENCE_0.25"
+      - "EDGE_VRAM_SPIKE_2200MB"
+      - "NONCE_REPLAY_ATTACK"

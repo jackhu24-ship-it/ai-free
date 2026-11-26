@@ -1,0 +1,8 @@
+module_id: PG-MOD-27-MACRO-CLOSURE
+module_name: global_macro_integration
+gates:
+  critic_window_latency_us_max: 2500.0
+  vram_hard_cap_gb: 50.0
+  rigid_damping_scalar: 1.35
+  divergence_irq_threshold: 0.25
+  zdr_residual_mb: 0.0

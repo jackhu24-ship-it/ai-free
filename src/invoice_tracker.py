@@ -4,7 +4,7 @@
 Five-Agent AI OS 實戰模組：本地發票結構化安全記帳系統
 作者：🛠️ 小開 (Agent_Coder) 依據 👁️ 小Ｏ (Agent_LocalVision) 提取之數據規格撰寫
 審查：🐎 小馬 (Agent_Reviewer)
-統籌：👑 小幫手 (Agent_PM)
+統籌：👑 小米 (Agent_PM)
 
 核心功能與安全標準：
 1. Python 3.12+ 現代型別標註與 dataclass

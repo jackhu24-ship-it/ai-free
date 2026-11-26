@@ -1,0 +1,18 @@
+{
+  "autonomy_split": "92% Multi-AI Swarm / 8% Sovereign HITL Gate",
+  "drawers_verified": 7,
+  "files_verified": 22,
+  "hud_profile": "compact_7inch (55fr/45fr, H1 22px, Body 16px, Btn 54px)",
+  "module_id": "PG-MOD-39-STATE-QUEUE-DAEMON",
+  "plain_alias_routes": {
+    "approve": "POST http://127.0.0.1:9091/hitl/approve",
+    "hud": "http://127.0.0.1:9091/hud",
+    "ignite": "POST http://127.0.0.1:9091/trigger",
+    "reject": "POST http://127.0.0.1:9091/hitl/reject",
+    "status": "GET http://127.0.0.1:9091/status",
+    "vram_guard": "http://127.0.0.1:9090/telemetry/status"
+  },
+  "sealed_at": 1795103940,
+  "worm_receipt": "WORM-HUD7-SEAL-A4A516BE435F5A4A",
+  "zdr_residual_mb": 0.0
+}

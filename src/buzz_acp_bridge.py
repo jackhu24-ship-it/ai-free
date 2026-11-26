@@ -17,7 +17,7 @@ class BuzzACPBridge:
     def __init__(self, community_url="phantom-grid.communities.buzz.xyz"):
         self.community_url = community_url
         self.agents = {
-            "Agent_PM": {"name": "小幫手", "avatar": "🧠", "role": "指揮總成"},
+            "Agent_PM": {"name": "小米", "avatar": "🧠", "role": "指揮總成"},
             "Agent_Coder": {"name": "小開", "avatar": "🛠️", "role": "極速代碼"},
             "Agent_QA": {"name": "小馬", "avatar": "🐎", "role": "安全守門"},
             "LocalVision": {"name": "小Ｏ", "avatar": "👁️", "role": "視覺零污染"},

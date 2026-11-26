@@ -1,0 +1,44 @@
+{
+  "system_id": "COMMERCIAL_12_DECK",
+  "name": "商業 12 頁簡報專用色板系統 (Commercial 12-Page Deck)",
+  "version": "1.0.0",
+  "core_positioning": "高信任感、明暗節奏分明 (75% 亮色基底 / 25% 深色尊榮轉折與封底)",
+  "page_rhythm": {
+    "light_pages": [2, 3, 4, 5, 6, 8, 9, 10, 11],
+    "dark_pages": [1, 7, 12]
+  },
+  "tokens": {
+    "light_mode": {
+      "canvas_ceramic_white": "#F8FAFC",
+      "canvas_parchment_white": "#F4F3EF",
+      "card_opaque_surface": "#FFFFFF",
+      "card_border": "#E2E8F0",
+      "text_heading_navy": "#0F172A",
+      "text_sub_gold": "#B48A4E",
+      "accent_growth_emerald": "#0F766E",
+      "accent_alert_furnace": "#EA580C"
+    },
+    "dark_mode": {
+      "canvas_obsidian_black": "#111318",
+      "card_carbon_iron": "#1E222B",
+      "text_heading_gold": "#C5A059",
+      "text_heading_white": "#F8FAFC",
+      "border_relief_gold": "#C5A059",
+      "accent_plasma_blue": "#38BDF8"
+    }
+  },
+  "pages": {
+    "P01": { "chapter": "COVER", "mode": "dark", "bg": "#111318", "card": "#1E222B", "title": "#F8FAFC", "accent": "#C5A059" },
+    "P02": { "chapter": "PROBLEM", "mode": "light", "bg": "#F4F3EF", "card": "#FFFFFF", "title": "#1F2428", "accent": "#EA580C" },
+    "P03": { "chapter": "SOLUTION", "mode": "light", "bg": "#F8FAFC", "card": "#FFFFFF", "title": "#0F172A", "accent": "#B48A4E" },
+    "P04": { "chapter": "FEATURES", "mode": "light", "bg": "#F8FAFC", "card": "#FFFFFF", "title": "#0F172A", "accent": "#38BDF8" },
+    "P05": { "chapter": "MOAT_ARCH", "mode": "light", "bg": "#F4F3EF", "card": "#FFFFFF", "title": "#1F2428", "accent": "#EA580C" },
+    "P06": { "chapter": "DEMO_CASES", "mode": "light", "bg": "#F8FAFC", "card": "#FFFFFF", "title": "#0F172A", "accent": "#B48A4E" },
+    "P07": { "chapter": "AWE_TURNING_POINT", "mode": "dark", "bg": "#111318", "card": "#1E222B", "title": "#C5A059", "accent": "#38BDF8" },
+    "P08": { "chapter": "BUSINESS_PRICING", "mode": "light", "bg": "#F8FAFC", "card": "#FFFFFF", "title": "#0F172A", "accent": "#D97706" },
+    "P09": { "chapter": "TAM_GROWTH", "mode": "light", "bg": "#FAF8F5", "card": "#FFFFFF", "title": "#0F766E", "accent": "#B48A4E" },
+    "P10": { "chapter": "COMPETITORS", "mode": "light", "bg": "#F4F3EF", "card": "#FFFFFF", "title": "#0F172A", "accent": "#10B981" },
+    "P11": { "chapter": "TEAM_ROADMAP", "mode": "light", "bg": "#F8FAFC", "card": "#FFFFFF", "title": "#0F172A", "accent": "#B48A4E" },
+    "P12": { "chapter": "ENDGAME_CTA", "mode": "dark", "bg": "#111318", "card": "#1E222B", "title": "#F8FAFC", "accent": "#C5A059" }
+  }
+}

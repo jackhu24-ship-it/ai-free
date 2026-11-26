@@ -1,0 +1,17 @@
+stateDiagram-v2
+    [*] --> MONITORING_IDLE: System initialized, probes listening
+    
+    MONITORING_IDLE --> ANOMALY_TRIGGERED: High entropy or contract drift detected
+    
+    state ANOMALY_TRIGGERED {
+        [*] --> Check_Thresholds
+        Check_Thresholds --> CONFIDENCE_DROP: Confidence < 0.85
+        Check_Thresholds --> GEOMETRIC_JITTER: Kinematic jitter > 1.35x
+        Check_Thresholds --> SCHEMA_FAULT: Pydantic schema validation drift
+    }
+
+    ANOMALY_TRIGGERED --> SLICING_BUFFER: Freeze ring buffer (+/- 3000ms window)
+    SLICING_BUFFER --> DATA_ANONYMIZATION: Strip PII and normalize numerical vectors
+    DATA_ANONYMIZATION --> CAPSULE_SEALED: Generate SHA-256 fingerprint & WORM receipt
+    CAPSULE_SEALED --> ZERO_DATA_PURGE: 2-Pass ZDR (0xAA -> 0x00) on intermediate buffers
+    ZERO_DATA_PURGE --> MONITORING_IDLE: Return to nominal monitor with 0.00MB residual

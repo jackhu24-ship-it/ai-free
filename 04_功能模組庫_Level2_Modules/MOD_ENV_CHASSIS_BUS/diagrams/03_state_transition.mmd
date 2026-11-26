@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> SCHEMA_VALIDATE : Receive Upstream Physics Dicts
+    SCHEMA_VALIDATE --> ARBITRATION_EVAL : Tensors Valid & Finite
+    SCHEMA_VALIDATE --> REJECT_MALFORMED : Missing Key / NaN Detected
+    ARBITRATION_EVAL --> NOMINAL_BUS : All Physics Within Safe Envelope
+    ARBITRATION_EVAL --> DEFENSE_ENGAGED : Route 01 / 02 / 03 Threshold Tripped
+    NOMINAL_BUS --> ZDR_PURGE : Emit Nominal Commands (120Nm / 1.0x)
+    DEFENSE_ENGAGED --> ZDR_PURGE : Emit Clamped Commands (85Nm / 1.35x)
+    ZDR_PURGE --> WORM_SEALED : 0.00MB Scratchpad Verified
+    REJECT_MALFORMED --> [*]
+    WORM_SEALED --> [*]

@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    actor Customer as Enterprise Client
+    participant Studio as Web Studio Frontend
+    participant Kernel as Triton Optical Macro Kernel
+    participant Model as Wearables Geometry Engine
+    participant Watchdog as ASIL-D VRAM Guard
+    participant Vault as 2-Pass ZDR Vault
+
+    Customer->>Studio: Open Studio
+    Studio->>Watchdog: Check VRAM Budget
+    Studio->>Kernel: Request Micro-surface PBR
+    Kernel->>Model: Compute Metal Roughness
+    Model->>Studio: Render 60 FPS Entity
+    Customer->>Studio: Toggle 360 Orbit
+    Customer->>Studio: Open BOM Cost Analysis
+    Customer->>Studio: Export 60 FPS Video
+    Studio->>Vault: Trigger 2-Pass ZDR Purge
+    Vault-->>Customer: Issue WORM Receipt

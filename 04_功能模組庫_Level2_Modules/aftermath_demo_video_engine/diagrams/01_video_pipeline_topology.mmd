@@ -1,0 +1,16 @@
+graph TD
+    ScriptInput([02:59 Narrative Script & Timeline]) --> VoiceTrack[Normalize Audio -14 LUFS & 165 WPM]
+    subgraph VIDEO_PRODUCTION_PIPELINE [PG-MOD-VIDEO-AFTERMATH-STUDIO]
+        VoiceTrack --> Router{Scene Visual Router}
+        Router -->|Forensics| SceneA[Template A: Terminal Log & Lockfile Diff]
+        Router -->|3-Gate HITL| SceneB[Template B: Protected Pipeline & 200/401 Probe]
+        Router -->|Benchmark| SceneC[Template C: 16/17 Scoreboard & 1300+ Sweep]
+        SceneA --> MotionEng[SVG/HTML5 Cubic-Bezier Motion Engine]
+        SceneB --> MotionEng
+        SceneC --> MotionEng
+        MotionEng --> SafeOverlay[Apply 80% Title Safe & High-Contrast Subtitles]
+    end
+    SafeOverlay --> RetinaGate{7-Inch Viewport & Audio Sync Gate}
+    RetinaGate -->|PASS| FinalOut([Export 1080p60 Master + cover_image.png + WORM Receipt])
+    RetinaGate -->|FAIL| DampingHeal[Trigger 1.35x Typography Scale & Sync Compensation]
+    DampingHeal --> FinalOut

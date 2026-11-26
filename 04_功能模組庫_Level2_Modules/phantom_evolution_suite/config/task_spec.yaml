@@ -1,0 +1,18 @@
+module_identification:
+  module_id: "PG-MOD-EVOLUTION-SUITE-V2"
+  drawer_name: "phantom_evolution_suite"
+  sovereign: "Jack Hu"
+  commander: "Xiaomi"
+  sandbox_path: "C:\\Users\\user\\mirror_sandbox\\phantom_evolution_suite"
+  mother_repo_path: "G:\\My Drive\\260803_opencode\\04_Level2_Modules\\phantom_evolution_suite"
+
+stages:
+  stage_1: "PG-MOD-40-SKILL-DISTILLER (Pre-ZDR Sanitized Experience Distillation)"
+  stage_2: "PG-MOD-41-ECAD-MCAD-HIL (ECAD x MCAD Thermal-Clearance & SocketCAN HIL)"
+  stage_3: "PG-MOD-25-RUST-LLM-V2 (Zero-Copy #![no_std] Rust Inference & Volatile ZDR)"
+
+sovereign_gates:
+  max_sram_latency_us: 1.85
+  vram_estop_gb: 50.0
+  rigid_damping_ratio: 1.35
+  zdr_residual_mb: 0.00

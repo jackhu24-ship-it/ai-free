@@ -1,0 +1,11 @@
+graph LR
+    Payload[Unverified Prompt & Key Context] --> G1{Gate 1: Dispatch <= 1.85us}
+    G1 --> G2{Gate 2: VRAM < 50.0GB Breaker}
+    G2 -->|>= 50GB| Trip[Hard E-STOP & 1.35x Damping]
+    G2 -->|< 50GB| G3{Gate 3: DPAPI Paid Lock == 1?}
+    G3 -->|Locked $0| LocalOnly[Enforce $0 Local/Free Execution]
+    G3 -->|Unlocked < 30m| ControlledPaid[Single-Shot Paid Escalation + Auto-Relock]
+    LocalOnly --> ZDR[Gate 4: 2-Pass ZDR 0xAA->0x00]
+    ControlledPaid --> ZDR
+    Trip --> ZDR
+    ZDR --> Receipt[Sign WORM Receipt & 0.00MB Residual]

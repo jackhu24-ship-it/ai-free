@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    participant Sovereign as 最高統帥 (Jack Hu / Solo HITL)
+    participant Cloud as 雲端大腦 (Zone 1)
+    participant Sandbox as 本機沙盒 (Zone 2)
+    participant Kernel as 純 Rust 微內核 (Zone 2)
+    participant ZDR as ZDR 與審計 vault (Zone 3)
+
+    Sovereign->>Cloud: 匯入 raw 規格文檔與 URLs
+    Cloud->>Cloud: 語義切塊、向量索引與 Spec-First 白皮書生成
+    Cloud->>Sandbox: 下達 verified AST 藍圖與執行規格 (YAML/JSON)
+    Sandbox->>Kernel: 透過 FFI / MCP 載入模組與 .bin 權重 (Zero-copy)
+    activate Kernel
+    Kernel->>Kernel: 執行 sub-ms SIMD 推論與 Pydantic v2 強型別防護
+    Kernel-->>Sovereign: 返回自回歸 Token 流 (Nominal <= 45ms)
+    Note over Kernel, Sandbox: 任務結束 / 會話終止瞬間觸發防護
+    Kernel->>Sandbox: 執行即時 Auto-Diff 與 SHA-256 差異計算
+    Sandbox-->>Cloud: 同收執 (SHA-256 receipt) 至 handoff.md (SSOT)
+    Kernel->>ZDR: 執行 2-Pass 實體記憶體覆寫 (0xAA -> 0x00)
+    ZDR-->>Sovereign: 簽發 0.00MB 殘留保證與 WORM 審計收執
+    deactivate Kernel

@@ -4,7 +4,7 @@
 Five-Agent AI OS 跨平台 MCP 設定檔安全注入與合併引擎 (SRC/safe_mcp_config_injector.py)
 ================================================================================
 作者：🛠️ 小開 (Agent_Coder)
-統籌：👑 小幫手 (Agent_PM)
+統籌：👑 小米 (Agent_PM)
 
 核心功能：
 1. 【無損安全合併 (Lossless Merge)】：安全讀取 Claude Desktop 與 OpenCode 之現有設定檔，

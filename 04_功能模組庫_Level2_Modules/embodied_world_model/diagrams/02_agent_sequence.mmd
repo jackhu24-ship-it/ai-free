@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    actor CTO as Robotics CTO
+    participant Gateway as Sentinel
+    participant Engine as World Model Engine
+    participant Kernel as Kernel
+    participant Governor as Damping Governor
+    participant Vault as Vault
+
+    CTO->>Gateway: Initialize World Model Sandbox
+    Gateway->>Engine: Stream Embodied Trajectory Payload
+    Engine->>Kernel: Compute Fused Latent Manifold (<=1.85us)
+    Kernel-->>Engine: Budget Cleared
+    Engine->>Governor: Monitor Drift & Physics Invariant
+    alt Physical Hallucination Drift > 0.15
+        Governor->>Governor: Trip Active 1.35x Rigid Damping & Halt Self-Play
+    else Nominal Latent Equilibrium
+        Governor->>Governor: Maintain Nominal 1.00x Execution
+    end
+    Governor->>CTO: Real-time Spatiotemporal Prediction Seal
+    CTO->>Vault: Session Complete & Clean Memory
+    Vault->>Vault: 2-Pass Bitwise Overwrite (0xAA -> 0x00)
+    Vault-->>CTO: Signed World Model Receipt (WORM-EMBODIED-PASS)

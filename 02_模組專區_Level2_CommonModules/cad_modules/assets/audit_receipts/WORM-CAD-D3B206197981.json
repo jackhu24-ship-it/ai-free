@@ -1,0 +1,10 @@
+{
+  "module_id": "MOD_CAD_HARNESS_ENGINE",
+  "status": "PASS",
+  "defense_status": "READY",
+  "latency_us": 0.2,
+  "damping": 1.075,
+  "zdr_residual_mb": 0.0,
+  "worm_receipt": "WORM-CAD-D3B206197981",
+  "tasks_passed": 4
+}

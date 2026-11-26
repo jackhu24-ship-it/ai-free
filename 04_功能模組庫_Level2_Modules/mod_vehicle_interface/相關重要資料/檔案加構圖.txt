@@ -1,0 +1,38 @@
+G:\我的雲端硬碟\260803_opencode\                                            # 🌐 全域真理母庫 (SSOT)
+│
+├── AGENTS.md                                                              # 👑 全軍唯一母真身法典 (全域共用不動)
+├── handoff.md                                                             # 🌐 全域總交接檔
+│
+└── 03_研發專區\
+    │
+    ├── PHANTOM_GRID_Aria_Titan\                                           # ⚔️ 專案 A：泰坦神兵算力大腦 (Aria-Titan)
+    │   ├── handoff.md                                                     # Aria-Titan 專屬交接斷點
+    │   ├── 00_System\Standards\CORE_PITFALLS_LEDGER.md                   # 避坑裝甲庫 L2 倉庫真身
+    │   └── 01_頂層總綱與架構_Specs\                                       # 泰坦 01~07 抽屜 (SPEC_00~13)
+    │
+    └── PHANTOM_GRID_Vehicle_Interface\                                    # 🚗 專案 B：車規實車介面 (👈 就是建立在它底下！)
+        │
+        ├── 🎯 handoff.md                                                  # 👈 本專區剛才固化的交接檔 (PG-RECEIPT-HIL-0x4FD218D42C56407D)
+        ├── 📜 AGENTS.md                                                   # 👈 鏡像種子 (繼承母庫法典)
+        │
+        ├── 01_頂層總綱與架構_Specs\                                       # 🏛️ 抽屜 1：車規圖紙白皮書
+        │   ├── SPEC_14_Vehicle_Interface_HIL.md                           # CAN-FD 協議與 HIL 驗收白皮書
+        │   └── SPEC_02_Ethernet_SOMEIP_PTP_Contract.md                    # 👈 剛才落盤的車載乙太網與 gPTP 白皮書！
+        │
+        ├── 02_基底元素庫_Level0_Elements\                                 # 🛠️ 抽屜 2：底層原語
+        │   └── crates\phantom_vehicle_core\                               # 車載 Rust SocketCAN 原語
+        │
+        ├── 03_原子小配件_Level1_Parts\                                    # 🧩 抽屜 3：配件 (FIU 繼電器控制)
+        │
+        ├── 04_功能模組庫_Level2_Modules\                                  # ⚙️ 抽屜 4：車載核心模組
+        │   ├── canfd_protocol_engine\                                     # 👈 剛才 100% 驗收的 CAN-FD 引擎
+        │   │   ├── canfd_spec.py                                          # 規格軌
+        │   │   ├── canfd_runner.py                                        # 生產代碼軌
+        │   │   ├── test_canfd_closure.py                                  # 三大閉環驗收
+        │   │   └── run_test_task.py                                       # 黑盒極限驗收 (1,000幀 / 0.003ms)
+        │   │
+        │   └── ethernet_someip_engine\                                    # 👈 戰線二：即將實裝的 SOME/IP 雙軌代碼
+        │
+        ├── 05_中樞大腦與路由_Level3_Orchestrator\
+        ├── 06_終端控制台_Level4_CLI\
+        └── 07_混沌門禁驗收_Level5_Tests\

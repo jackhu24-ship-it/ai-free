@@ -1,0 +1,27 @@
+stateDiagram-v2
+    %% =========================================================================
+    %% PHANToM GRID - PG-MOD-SW-EXPORT Chart 3: State Machine
+    %% Rule §3.4.38: Four Charts and One Table Seamless Specification
+    %% =========================================================================
+
+    [*] --> Idle : Module Initialized
+    Idle --> ProbingCOM : Trigger Export Command
+
+    state ProbingCOM {
+        [*] --> CheckActiveSW
+        CheckActiveSW --> ActiveDocFound : SldWorks.Application Running
+        CheckActiveSW --> HeadlessTriggered : SolidWorks Offline
+    }
+
+    ActiveDocFound --> ExportingSTEP_Live : swModel.Extension.SaveAs(.step)
+    ExportingSTEP_Live --> ExportingGLB_Live : swModel.Extension.SaveAs(.glb)
+    
+    HeadlessTriggered --> CompilingSTEP_Offline : Generate ISO 10303-21 B-Rep
+    CompilingSTEP_Offline --> CompilingGLB_Offline : Generate glTF 2.0 Binary Container
+    CompilingGLB_Offline --> CompilingMacro : Generate export_step_glb.bas
+
+    ExportingGLB_Live --> AuditingAndReceipt : Compute Artifact SHA-256
+    CompilingMacro --> AuditingAndReceipt : Compute Artifact SHA-256
+
+    AuditingAndReceipt --> Complete : Store into Assets & Output JSON Receipt
+    Complete --> [*]

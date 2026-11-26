@@ -1,0 +1,56 @@
+{
+  "project_id": "CYBER_HYPERCAR_APEX_01",
+  "currency": "USD",
+  "scale_economics": {
+    "tier_10": {
+      "unit_cogs": 348500.0,
+      "cogs_reduction": "0%"
+    },
+    "tier_100": {
+      "unit_cogs": 195000.0,
+      "cogs_reduction": "44.0%"
+    },
+    "tier_1000": {
+      "unit_cogs": 128000.0,
+      "cogs_reduction": "63.2%"
+    }
+  },
+  "components": [
+    {
+      "id": "AERO-01",
+      "name": "Dry Carbon Fiber Monocoque Chassis (Autoclave Cured)",
+      "raw_material_cost": 42000.0,
+      "yield_rate": 0.95,
+      "machine_hours": 36.0,
+      "labor_rate_hourly": 75.0,
+      "landed_cost": 52500.0
+    },
+    {
+      "id": "POWERTRAIN-02",
+      "name": "Quad-Motor Vector Drive & Inverter Unit (ASIL-D Rated)",
+      "raw_material_cost": 38000.0,
+      "yield_rate": 0.98,
+      "machine_hours": 18.0,
+      "labor_rate_hourly": 65.0,
+      "landed_cost": 44800.0
+    },
+    {
+      "id": "COCKPIT-03",
+      "name": "Curved OLED AR-HUD Digital Cockpit with PHANToM Brain Core",
+      "raw_material_cost": 15000.0,
+      "yield_rate": 0.97,
+      "machine_hours": 8.5,
+      "labor_rate_hourly": 55.0,
+      "landed_cost": 18200.0
+    },
+    {
+      "id": "HARNESS-04",
+      "name": "Automotive Wiring Harness Master (PG-MOD-27 & KiCad Verified)",
+      "raw_material_cost": 6500.0,
+      "yield_rate": 0.99,
+      "machine_hours": 12.0,
+      "labor_rate_hourly": 45.0,
+      "landed_cost": 8800.0
+    }
+  ]
+}

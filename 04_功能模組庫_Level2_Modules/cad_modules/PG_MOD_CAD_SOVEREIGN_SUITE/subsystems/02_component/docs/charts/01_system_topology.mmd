@@ -1,0 +1,37 @@
+graph TD
+    subgraph UI_Layer [使用者與互動控制層]
+        HITL["Solo HITL Sovereign (Jack Hu)"]
+        VSCode["VS Code / Terminal (CMD & Nerd Fonts)"]
+        CLI["Level 4 CLI (cad_component)"]
+    end
+
+    subgraph Core_Engine [MOD_AUTOCAD_COMPONENT_ENGINE 核心運算層]
+        Config["comprehensive_module_matrix.yaml"]
+        LispBatch["scripts/batch_blocks.lsp (AutoLISP)"]
+        ExtractBOM["scripts/extract_bom.py (Python)"]
+        TestEngine["tests/test_engine.py"]
+    end
+
+    subgraph CAD_Platform [AutoCAD 實體工作區]
+        Blocks["標準零件圖塊 (BLOCK & ATTDEF)"]
+        SymbolTable["符號表 (Symbol Table tblsearch)"]
+        DwgCanvas["DWG / DXF 繪圖圖元畫布"]
+    end
+
+    subgraph Governance [ASIL-D 審計與顯示治理層]
+        WORM["WORM SHA-256 密碼學指紋"]
+        ZDR["ZDR 記憶體物理清零 (0.00MB)"]
+        DPI["DPI 縮放覆寫 & 關閉硬體加速"]
+    end
+
+    HITL --> VSCode
+    VSCode --> CLI
+    CLI --> LispBatch
+    CLI --> ExtractBOM
+    LispBatch --> SymbolTable
+    SymbolTable --> Blocks
+    Blocks --> DwgCanvas
+    DwgCanvas --> ExtractBOM
+    ExtractBOM --> WORM
+    WORM --> ZDR
+    Config --> DPI

@@ -1,0 +1,25 @@
+stateDiagram-v2
+    [*] --> STANDBY_READY: Power-On Initialization & PWM Centered (90 Deg)
+    
+    STANDBY_READY --> ACTIVE_TRACKING: Visual Ingress Frame Valid & Tracking Engaged
+    ACTIVE_TRACKING --> DAMPED_MOTION: Target Position Offset Detected (1.35x Damping)
+    DAMPED_MOTION --> ACTIVE_TRACKING: S-Curve Motion Completed & Centered
+    
+    ACTIVE_TRACKING --> TMR_SEU_HEALED: Single-Channel Potentiometer/ADC Glitch (TMR Voter Auto-Heal)
+    TMR_SEU_HEALED --> ACTIVE_TRACKING: Continuous Operation with Amber HUD Alert
+    
+    ACTIVE_TRACKING --> EMI_DEGRADED_HOLD: Serial Frame Drop (1-3 Cycles Missed)
+    EMI_DEGRADED_HOLD --> ACTIVE_TRACKING: Heartbeat Restored (Self-Recovery)
+    
+    ACTIVE_TRACKING --> HARD_FUSE_TRIP: VRAM > 50GB OR Severe Collision (> 500N) OR Heartbeat Lost (> 3 Cycles)
+    DAMPED_MOTION --> HARD_FUSE_TRIP: Actuator Bound Exceeded OR CRC32 Poisoning
+    EMI_DEGRADED_HOLD --> HARD_FUSE_TRIP: 4th Cycle Timeout Watchdog Expired
+    
+    state HARD_FUSE_TRIP {
+        [*] --> ACTUATOR_STO_LOCKED: Hardware STO Engaged (PWM Locked to Neutral)
+        ACTUATOR_STO_LOCKED --> PRE_ZDR_DISTILL: Pre-ZDR Distiller Strips PII (Fault Signature Saved)
+        PRE_ZDR_DISTILL --> DOD_3PASS_PURGE: Execute 3-Pass DoD Overwrite (0xAA->0x55->0x00)
+        DOD_3PASS_PURGE --> SECURE_HALT: Residual = 0.00 MB, WORM Audit Sealed
+    }
+
+    SECURE_HALT --> [*]

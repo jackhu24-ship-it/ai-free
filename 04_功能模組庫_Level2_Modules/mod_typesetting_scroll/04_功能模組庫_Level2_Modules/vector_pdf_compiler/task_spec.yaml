@@ -1,0 +1,14 @@
+﻿task_id: "TASK-SCROLL-PDF-003"
+module: "PG-MOD-VECTOR-PDF"
+version: "v1.0.0-ASILD"
+authorities:
+  commander: "🎖️ Jack Hu (Solo Architect)"
+  secretary: "👩‍💼 Xiaomi Customs"
+golden_envelope:
+  min_vertical_coverage: 0.780
+  default_canvas: "A4"
+  graphite_color: "#2D3748"
+  max_vram_limit_gb: 50.0
+chaos_stress:
+  burst_rounds: 100
+  dual_canvas_switch_stress: true

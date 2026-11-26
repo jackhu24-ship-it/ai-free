@@ -1,0 +1,12 @@
+sequenceDiagram
+    autonumber
+    participant Residual as 殘差計算單元
+    participant LoRA as Physics-LoRA Kernel (SRAM)
+    participant Engine as Self-Healing Engine
+    participant WBC as WBC 伺服控制器
+
+    Residual->>Engine: 傳入預測殘差張量 e(t)
+    Engine->>LoRA: 觸發 10 步在線微調 (r=4, alpha=8)
+    LoRA->>LoRA: 計算梯度與權重更新 (<= 12.5ms)
+    LoRA->>Engine: 返回 Loss < 0.05 與前饋適配補償 Delta_tau
+    Engine->>WBC: 熱插拔掛載補償權重，殘差回歸 1-Sigma

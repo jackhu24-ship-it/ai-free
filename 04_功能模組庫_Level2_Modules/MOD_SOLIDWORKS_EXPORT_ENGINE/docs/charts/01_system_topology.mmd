@@ -1,0 +1,31 @@
+flowchart TD
+    %% =========================================================================
+    %% PHANToM GRID - PG-MOD-SW-EXPORT Chart 1: System Topology
+    %% Rule §3.4.38: Four Charts and One Table Seamless Specification
+    %% =========================================================================
+
+    subgraph SW_CORE["Phase 1: SolidWorks Active Model Context"]
+        PART_DOC["ActiveDoc (.SLDPRT)<br>Parametric 3D Feature Tree"]
+        COM_BRIDGE["win32com.client (ActiveX)<br>SldWorks.Application"]
+        PART_DOC --- COM_BRIDGE
+    end
+
+    subgraph EXPORT_ENGINE["Phase 2: Dual-Track Conversion Core"]
+        ENGINE["SolidWorksExportEngine<br>(scripts/export_step_glb.py)"]
+        COM_BRIDGE -->|"COM Direct SaveAs"| ENGINE
+        HEADLESS["Headless Fallback & VBA Macro<br>(Zero-Crash Offline Mode)"] --> ENGINE
+    end
+
+    subgraph INDUSTRIAL["Phase 3: Industrial Track"]
+        STEP["ISO 10303-21 STEP File (.step)<br>AP214 / AP242 Exact B-Rep"]
+        FACTORY["CNC 5-Axis Machining / Mold Tooling / CMM"]
+        ENGINE -->|"Track A (CNC / CAM)"| STEP
+        STEP --> FACTORY
+    end
+
+    subgraph COMMERCIAL["Phase 4: Commercial Web Track"]
+        GLB["glTF 2.0 Binary Container (.glb)<br>PBR Metallic-Roughness Shaders"]
+        SHOWROOM["Web Studio 3D Showroom (Three.js)<br>60 FPS 360-Degree Interactive"]
+        ENGINE -->|"Track B (Commercial Assets)"| GLB
+        GLB --> SHOWROOM
+    end

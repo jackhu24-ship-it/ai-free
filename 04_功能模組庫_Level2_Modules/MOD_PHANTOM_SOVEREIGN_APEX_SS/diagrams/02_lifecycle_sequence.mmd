@@ -1,0 +1,13 @@
+sequenceDiagram
+    autonumber
+    participant Cmd as Sovereign (8% Hard Gate)
+    participant Arb as Cascade Arbitrator
+    participant Core as SS-Tier TMR & Damping Kernel
+    participant Dist as Pre-ZDR Distiller
+    participant Vault as 3-Pass ZDR & WORM Ledger
+    Cmd->>Arb: Submit Task Payload
+    Arb->>Core: Dispatch to Local Tier (Zero Cloud Cost)
+    Core->>Core: Execute TMR Vote & 1.35x Damping Check
+    Core->>Dist: Pass Fault Signature & Damping (Zero PII)
+    Core->>Vault: Execute 3-Pass DoD Overwrite (0xAA -> 0x55 -> 0x00)
+    Vault-->>Cmd: Return Output + WORM Receipt (0.00 MB Residual)

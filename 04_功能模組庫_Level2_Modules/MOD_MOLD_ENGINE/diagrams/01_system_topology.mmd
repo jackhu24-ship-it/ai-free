@@ -1,0 +1,17 @@
+graph TD
+    Sovereign([最高統帥 Jack Hu / Solo HITL]) -->|產品 3D STEP / 幾何尺寸| IngressGate[Phase 1: Ingress 拔模角與幾何合法性審查]
+
+    subgraph MOLD_ENGINE_NEXUS [PG-MOD-29 智慧模具製造核心管線]
+        IngressGate --> ShrinkageCalc[Phase 2: 材料收縮率補償計算 & 縮水率預放]
+        ShrinkageCalc --> PartingSplit[Phase 3: 自動分型面 Parting Surface 延伸]
+        PartingSplit --> CoreCavityGen[Core/Cavity 公母模板塊布林布線分割]
+        
+        CoreCavityGen --> CoolingRoute[隨形水路 Conformal Cooling 自動走道]
+        CoolingRoute --> ClampForceCheck{鎖模力 Ton 與熱應力硬熔斷審計}
+        
+        ClampForceCheck -->|Normal (干涉 0 / 拔模角 >= 1.5°)| DualExport[Phase 4: 雙軌導出 - CNC 電極 STEP & Sinker EDM 網表]
+        ClampForceCheck -->|倒勾倒角 / 應力撕裂| DampingTrip[1.35x 剛性幾何阻尼修復 & 滑塊倒勾重劃]
+    end
+
+    DualExport --> SolidWorksCAM[SolidWorks/CAM 加工路徑組裝與干涉覆核]
+    DualExport --> WORM_Vault[簽發 WORM-MOLD 防偽審計收執與 2-Pass ZDR]

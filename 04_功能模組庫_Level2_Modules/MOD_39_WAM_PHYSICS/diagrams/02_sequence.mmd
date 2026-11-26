@@ -1,0 +1,24 @@
+sequenceDiagram
+    autonumber
+    participant Robot as Hardware Actuators
+    participant Ingress as Ingress Parser
+    participant WAM as WAM Latent Engine
+    participant Guard as Safety & Collision Guard
+    participant Gov as Governance & ZDR
+
+    Robot->>Ingress: Transmit Visual Frame & Joint State (q, dq)
+    Ingress->>WAM: Project to Latent Embedding
+    loop Mental Rollout (50 Steps)
+        WAM->>WAM: Predict Next Latent State z_{t+k}
+        WAM->>Guard: Evaluate Geometric Intersections
+    end
+    alt Collision or Constraint Violation
+        Guard-->>WAM: Trigger 1.35x Damping Brake
+        WAM->>Robot: Output Safe Zero-Torque / Hold State
+    else Trajectory Safe
+        Guard-->>WAM: Approve Optimal Rollout Path
+        WAM->>Robot: Dispatch Deterministic Actions (<= 1.85us SLA)
+    end
+    WAM->>Gov: Send Execution Telemetry
+    Gov->>Gov: Execute 2-Pass ZDR (0xAA -> 0x00) Memory Reset (0.00 MB)
+    Gov-->>Robot: Issue WORM Audit Receipt

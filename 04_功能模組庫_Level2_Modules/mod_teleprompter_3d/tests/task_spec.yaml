@@ -1,0 +1,5 @@
+module_id: MOD_TELEPROMPTER_3D
+max_latency_us: 1.85
+vram_meltdown_gb: 50.0
+damping_factor: 1.35
+zdr_residual_mb: 0.0

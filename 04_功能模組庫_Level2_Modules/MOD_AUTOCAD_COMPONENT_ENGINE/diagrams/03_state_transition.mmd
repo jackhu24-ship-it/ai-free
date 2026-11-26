@@ -1,0 +1,17 @@
+stateDiagram-v2
+    [*] --> IngressValidation: Receive Frozen CAD & Spec
+    IngressValidation --> HardStop: Unfrozen File / Injection Detected
+    IngressValidation --> MemoryStaging: Read-Only & Schema Verified
+
+    MemoryStaging --> HardStop: VRAM >= 50.0 GB Meltdown
+    MemoryStaging --> FeatureCompute: Scratchpad Staged (< 50.0 GB)
+
+    FeatureCompute --> NominalConverged: Residual <= 0.25 & No Overlap
+    FeatureCompute --> DampingCompensation: Residual > 0.25 or Overlap
+
+    DampingCompensation --> NominalConverged: Apply 1.35x Rigid Damping
+    DampingCompensation --> HardStop: Divergence Unrecoverable
+
+    NominalConverged --> ZDRGovernance: Export BOM / STEP / GLB
+    ZDRGovernance --> [*]: 2-Pass ZDR (0.00MB) + WORM Receipt
+    HardStop --> [*]: Purge Memory & Log Alert

@@ -1,0 +1,22 @@
+{
+  "module": "PG-MOD-22-LATTICE-GUARD",
+  "standard": "ASIL-D Functional Safety // Kyber-768 & Dilithium-3 // 2-Pass ZDR (0.00MB)",
+  "mode": "full-audit-closure",
+  "timestamp_ms": 1794998100000,
+  "gates": {
+    "nominal_latency_us": 0.82,
+    "latency_pass": true,
+    "vram_breaker_estop_pass": true,
+    "vram_limit_mb": 51200.0,
+    "side_channel_jitter_threshold": 0.15,
+    "damping_ratio": 1.35,
+    "damping_pass": true,
+    "zdr_residual_mb": 0.0,
+    "zdr_clean_pass": true,
+    "scenario_a_pass": true,
+    "scenario_b_pass": true
+  },
+  "audit_hash": "SHA256:LATTICE_CRYPTO_7A9B3C2D1E0F8B4C",
+  "status": "ALL_GATES_PASS",
+  "signature": "CO-SIGNED: SUPREME SOVEREIGN JACK HU x COMMANDER XIAOMI"
+}

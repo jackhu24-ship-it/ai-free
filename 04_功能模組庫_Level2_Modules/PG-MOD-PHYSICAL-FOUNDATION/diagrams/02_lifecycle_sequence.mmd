@@ -1,0 +1,17 @@
+sequenceDiagram
+    autonumber
+    participant Phys as Physical Subsystem (Sensors / Harness / HIL)
+    participant Guard as Boundary Guard (1.35x Damping)
+    participant Rust as Rust Real-Time Microkernel
+    participant Brain as Cognitive Brains (Ollama / Gemini)
+    participant WORM as WORM Audit Ledger
+
+    Phys->>Phys: Execute 1000Hz Hardware Sampling (PTP 802.1AS <= 50us)
+    Phys->>Guard: Pass Kinematics, Voltage Drop & Current Telemetry
+    alt Physical Metric Violation (V_drop > 0.5V OR Jitter > 50us)
+        Guard->>Guard: Engage 1.35x Rigid Physical Damping Window
+    else Physical Metrics Nominal
+        Guard->>Rust: Zero-Copy Write to /dev/shm Shared Buffer
+        Rust->>Brain: Forward Strong-Typed Physical Contract Struct
+    end
+    Phys->>WORM: Sign 0.00MB Residual Guarantee & Audit Receipt

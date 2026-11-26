@@ -1,0 +1,18 @@
+# Configuration for PG-MOD-NEURAL-FEEDBACK
+module:
+  id: "PG-MOD-NEURAL-FEEDBACK"
+  name: "Neural Feedback Synapse & Proprioceptive Reflex Engine"
+  tier: "LEVEL-2-AFFERENT-OPERATOR"
+  governance:
+    safety_level: "ASIL-D-READY"
+    isolation: "LAW-ENG-09-SANDBOX"
+    zdr_mode: "2-PASS-PURGE"
+    zdr_passes: 2
+  thresholds:
+    max_safe_torque_nm: 85.0
+    max_safe_current_a: 180.0
+    spinal_reflex_budget_us: 1.85
+    proprio_loop_budget_us: 50.0
+    residual_entropy_trigger: 0.05
+    damping_factor: 1.35
+    vram_max_mb: 51200

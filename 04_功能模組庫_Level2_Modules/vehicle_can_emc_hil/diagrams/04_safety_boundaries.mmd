@@ -1,0 +1,24 @@
+flowchart TD
+    subgraph Boundary_ASILD["ASIL-D Automotive Safety Envelope (ISO 26262)"]
+        WDT["50ms Hardware Watchdog Hard Cutoff (Fail-Safe Safe-State)"]
+        VRAM["50.0 GB VRAM Hard Breaker (E-STOP)"]
+        DAMP["1.35x Rigid Damping Convergence Guard"]
+        ZDR["2-Pass ZDR Memory Zeroize (0xAA -> 0x00, 0.00MB Residue)"]
+    end
+
+    subgraph Boundary_Physical["Physical Layer EMC Protection Envelope (ISO 11898-2)"]
+        SPLIT["Split 120 Ohm Termination (2x 60 Ohm + 4.7nF to GND)"]
+        CHOKE["Common-Mode Choke (High-Frequency Noise Suppression)"]
+        ESD["Dual TVS Diodes (+/- 15kV Air, +/- 8kV Contact)"]
+        DIFF["Differential Window: Dominant (1.5V~3.0V), Recessive (-0.5V~0.05V)"]
+    end
+
+    Input_Signal["Automotive Sensor / Telemetry Frame"] --> DIFF
+    DIFF --> CHOKE
+    CHOKE --> SPLIT
+    SPLIT --> ESD
+    ESD --> WDT
+    WDT --> VRAM
+    VRAM --> DAMP
+    DAMP --> ZDR
+    ZDR --> Safe_Output["Zero-Residual Sovereign Plant Output"]

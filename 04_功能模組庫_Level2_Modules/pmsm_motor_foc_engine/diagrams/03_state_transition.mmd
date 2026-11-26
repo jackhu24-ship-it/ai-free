@@ -1,0 +1,13 @@
+stateDiagram-v2
+    [*] --> FOC_BOOT : 初始化相電流 ADC 與編碼器原點
+    FOC_BOOT --> ANGLE_LOCKED : 電氣角鎖定，時鐘抖動 <= 50us
+    
+    state ANGLE_LOCKED {
+        [*] --> Current_Loop
+        Current_Loop --> Thermal_Check : 監測 IGBT 與電機溫升
+        Thermal_Check --> Current_Loop : 溫度正常 (<= 85C)
+        Thermal_Check --> Damping_Trip : 扭矩 > 85Nm 或過溫，觸發 1.35x 剛性阻尼
+    }
+
+    ANGLE_LOCKED --> ZDR_SEALED : 任務終止或硬體 E-STOP
+    ZDR_SEALED --> [*] : 2-Pass 實體抹除完畢 (0.00MB 殘留)

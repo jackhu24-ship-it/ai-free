@@ -1,0 +1,17 @@
+sequenceDiagram
+    autonumber
+    participant OEM as Tier-1 Robot OEM ($1,400 Hardware)
+    participant Integrator as 4S Service Integrator (Sell/Install/Repair/Teach)
+    participant Factory as Client Factory Production Line
+    participant Gate as Pre-ZDR Skill Vault & 2-Pass ZDR Gate
+
+    OEM->>Integrator: 1. Deliver mass-produced robot unit & standard SDK
+    Integrator->>Factory: 2. Execute 'Sell & Install' (RaaS lease + workstation safety envelope)
+    Integrator->>Factory: 3. Execute 'Teach It' (Mount prior Skill Cartridge + local fine-tuning >=99% yield)
+    Factory->>Factory: 4. Autonomous fleet replaces repetitive manual labor (Payback <= 18m)
+    alt Predictive PHM Detects Joint Wear (wear_index > 0.15) or Legacy Protocol Drift
+        Factory-->>Integrator: 5a. Trigger 'Repair It' 4S predictive work order before breakdown
+        Integrator->>Gate: 5b. Engage 1.35x damping (0 unplanned downtime) & hot-swap joint within 4h
+    else Nominal High-Yield Production
+        Factory-->>Gate: 6. Distill sanitized skill cartridge, wipe client IP 0xAA->0x00 (0.00MB) & sign WORM
+    end

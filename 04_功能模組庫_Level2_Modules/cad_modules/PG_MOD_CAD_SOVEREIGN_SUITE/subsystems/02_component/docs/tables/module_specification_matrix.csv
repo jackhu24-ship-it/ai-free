@@ -1,0 +1,15 @@
+Category,Parameter,Specification,Critical_Boundary,Defense_Action
+Identification,module_id,MOD_AUTOCAD_COMPONENT_ENGINE,String immutable,Reject modification
+Identification,code,PG-MOD-36-COMPONENT,String immutable,Strict registry parity
+Compatibility,autocad_versions,"2024, 2025, 2026, 2027",Version in supported list,Fallback to generic DXF
+Compatibility,exchange_formats,".dwg, .dxf, .lsp, .json, .csv",Format in allowed list,Block unverified format
+Attributes,PART_NO,Mandatory Tag,Non-empty string,Raise BlockValidationError
+Attributes,MATERIAL,Mandatory Tag,Valid material code,Default to SUS304
+Attributes,QUANTITY,Integer Count,Qty >= 1,Block negative values
+Batch_Engine,max_batch_count,10000,Count <= 10000,Clamp batch size
+Batch_Engine,scale_factor,1.0,Scale > 0.001,Raise ParameterError
+Display_Opt,hardware_acceleration,False,Disabled for text clarity,Prevent GPU font blur
+Display_Opt,dpi_scaling_override,Application,Application-aware mode,Prevent bitmap stretch blur
+Display_Opt,font_fallback,"JetBrainsMono Nerd Font, Consolas, Segoe UI Emoji",Fallback chain intact,Prevent tofu square glyphs
+Security,worm_audit,SHA-256 Digest,Length == 64 chars,Reject unverified output
+Security,zdr_memory,Zero Residual Cache,Residual == 0.00 MB,In-place memory wipe

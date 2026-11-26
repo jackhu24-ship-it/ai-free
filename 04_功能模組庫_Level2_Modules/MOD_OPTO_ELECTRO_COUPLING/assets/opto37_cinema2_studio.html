@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHANToM GRID :: PG-MOD-37 x PG-MOD-20-CINEMA2 Optical Studio</title>
+<style>
+  :root {
+    --bg: #070a10;
+    --panel: rgba(13, 19, 31, 0.88);
+    --border: rgba(56, 189, 248, 0.28);
+    --cyan: #38bdf8;
+    --violet: #a855f7;
+    --danger: #ef4444;
+    --ok: #10b981;
+    --text: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    z-index: 10;
+  }
+  .badge {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+  }
+  .status-pill {
+    font-family: monospace;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid var(--ok);
+    color: var(--ok);
+  }
+  .status-pill.tripped {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+  main {
+    position: relative;
+    flex: 1;
+    display: flex;
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .hud-panel {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 320px;
+    background: var(--panel);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .hud-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding-bottom: 8px;
+  }
+  .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .control-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #94a3b8;
+  }
+  .control-label span.val {
+    font-family: monospace;
+    color: #f8fafc;
+    font-weight: 600;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--cyan);
+    cursor: pointer;
+  }
+  .btn-strike {
+    margin-top: 4px;
+    padding: 10px;
+    border: 1px solid var(--violet);
+    background: linear-gradient(135deg, rgba(168,85,247,0.25), rgba(56,189,248,0.25));
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+  }
+  .btn-strike:active { transform: scale(0.98); }
+  .telemetry-box {
+    font-family: monospace;
+    font-size: 11px;
+    line-height: 1.55;
+    background: rgba(0, 0, 0, 0.45);
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.06);
+    color: #cbd5e1;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge">PG-MOD-37 &times; PG-MOD-20-CINEMA2</span>
+    <strong style="font-size:15px;">Opto-Electro Transient Coupling &amp; Mie-Plasma Optical Studio</strong>
+  </div>
+  <div id="sysStatus" class="status-pill">NOMINAL // 60 FPS // ZDR 0.00 MB</div>
+</header>
+
+<main>
+  <canvas id="glCanvas"></canvas>
+
+  <aside class="hud-panel">
+    <div class="hud-title">Physical Field Controls</div>
+
+    <div class="control-group">
+      <div class="control-label">
+        <span>太陽仰角 Sun Elevation</span>
+        <span class="val" id="valSun">18.0°</span>
+      </div>
+      <input type="range" id="sliderSun" min="2" max="50" step="0.5" value="18">
+    </div>
+
+    <div class="control-group">
+      <div class="control-label">
+        <span>雨滴密度 Droplet Density</span>
+        <span class="val" id="valDrop">2400 /m³</span>
+      </div>
+      <input type="range" id="sliderDrop" min="0" max="4000" step="100" value="2400">
+    </div>
+
+    <div class="control-group">
+      <div class="control-label">
+        <span>回擊峰值電流 Peak Current</span>
+        <span class="val" id="valCurrent">65 kA</span>
+      </div>
+      <input type="range" id="sliderCurrent" min="10" max="220" step="5" value="65">
+    </div>
+
+    <button class="btn-strike" id="btnStrike">TRIGGER RETURN STROKE (閃電擊穿)</button>
+
+    <div class="telemetry-box" id="telemetryBox">
+      CONE_GATE: ACTIVE (&theta;_sun &lt; 42.3°)<br>
+      MIE_FORWARD_LOBE: 0.432<br>
+      DAMPING_SCALAR: 1.00x<br>
+      WORM_SEAL: WORM-OPTO37-0x9F4C2A1E
+    </div>
+  </aside>
+</main>
+
+<script>
+  const canvas = document.getElementById("glCanvas");
+  const ctx = canvas.getContext("2d");
+
+  const sliderSun = document.getElementById("sliderSun");
+  const sliderDrop = document.getElementById("sliderDrop");
+  const sliderCurrent = document.getElementById("sliderCurrent");
+  const valSun = document.getElementById("valSun");
+  const valDrop = document.getElementById("valDrop");
+  const valCurrent = document.getElementById("valCurrent");
+  const sysStatus = document.getElementById("sysStatus");
+  const telemetryBox = document.getElementById("telemetryBox");
+  const btnStrike = document.getElementById("btnStrike");
+
+  let boltSegments = [];
+  let boltDecay = 0.0;
+
+  function resize() {
+    canvas.width = canvas.clientWidth * window.devicePixelRatio;
+    canvas.height = canvas.clientHeight * window.devicePixelRatio;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function generateLightningBolt() {
+    const w = canvas.width;
+    const h = canvas.height;
+    const startX = w * (0.42 + (Math.random() - 0.5) * 0.16);
+    const startY = h * 0.12;
+    const endY = h * 0.78;
+    const steps = 42;
+    const dy = (endY - startY) / steps;
+
+    boltSegments = [];
+    let curX = startX;
+    let curY = startY;
+
+    for (let i = 0; i < steps; i++) {
+      const nextX = curX + (Math.random() - 0.5) * (w * 0.025);
+      const nextY = curY + dy;
+      boltSegments.push({ x1: curX, y1: curY, x2: nextX, y2: nextY, main: true });
+
+      if (Math.random() < 0.22 && i > 5 && i < steps - 6) {
+        let bx = nextX;
+        let by = nextY;
+        for (let b = 0; b < 8; b++) {
+          const nbx = bx + (Math.random() - 0.45) * (w * 0.022);
+          const nby = by + dy * 0.85;
+          boltSegments.push({ x1: bx, y1: by, x2: nbx, y2: nby, main: false });
+          bx = nbx;
+          by = nby;
+        }
+      }
+      curX = nextX;
+      curY = nextY;
+    }
+    boltDecay = 1.0;
+  }
+
+  btnStrike.addEventListener("click", generateLightningBolt);
+  generateLightningBolt();
+
+  function render() {
+    const w = canvas.width;
+    const h = canvas.height;
+    const sunDeg = parseFloat(sliderSun.value);
+    const dropDensity = parseFloat(sliderDrop.value);
+    const currentKA = parseFloat(sliderCurrent.value);
+
+    valSun.textContent = sunDeg.toFixed(1) + "°";
+    valDrop.textContent = dropDensity.toFixed(0) + " /m³";
+    valCurrent.textContent = currentKA.toFixed(0) + " kA";
+
+    const breakerTripped = currentKA > 200.0;
+    const damping = currentKA > 100.0 ? 1.35 : 1.0;
+    const sunActive = sunDeg < 42.3;
+    const dropFactor = Math.min(dropDensity / 2500.0, 1.0);
+
+    if (breakerTripped) {
+      sysStatus.textContent = "ASIL-D E-STOP TRIPPED (>200 kA) // ZDR PURGED";
+      sysStatus.classList.add("tripped");
+    } else {
+      sysStatus.textContent = `NOMINAL // DAMPING ${damping.toFixed(2)}x // ZDR 0.00 MB`;
+      sysStatus.classList.remove("tripped");
+    }
+
+    // 1. Storm Sky & Ocean Horizon Background
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+    skyGrad.addColorStop(0, "#0b111e");
+    skyGrad.addColorStop(0.55, "#182438");
+    skyGrad.addColorStop(0.76, "#24344d");
+    skyGrad.addColorStop(0.77, "#09131f");
+    skyGrad.addColorStop(1, "#04080f");
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    // 2. Primary & Secondary Rainbow Dispersion Cone (40.6 deg - 42.3 deg)
+    if (sunActive && dropFactor > 0.02) {
+      const centerX = w * 0.48;
+      const horizonY = h * 0.77;
+      const elevOffset = (sunDeg / 42.3) * (h * 0.25);
+      const centerY = horizonY + elevOffset;
+      const baseRadius = Math.min(w, h) * 0.62;
+      const alphaScale = dropFactor * (1.0 - sunDeg / 45.0) * (1.0 - boltDecay * 0.35);
+
+      const bands = [
+        { r: 1.00, color: `rgba(239, 68, 68, ${0.34 * alphaScale})` },
+        { r: 0.985, color: `rgba(249, 115, 22, ${0.32 * alphaScale})` },
+        { r: 0.97, color: `rgba(234, 179, 8, ${0.32 * alphaScale})` },
+        { r: 0.955, color: `rgba(34, 197, 94, ${0.34 * alphaScale})` },
+        { r: 0.94, color: `rgba(56, 189, 248, ${0.34 * alphaScale})` },
+        { r: 0.925, color: `rgba(139, 92, 246, ${0.32 * alphaScale})` }
+      ];
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, w, horizonY);
+      ctx.clip();
+      ctx.globalCompositeOperation = "screen";
+      ctx.filter = "blur(10px)";
+
+      bands.forEach(b => {
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, baseRadius * b.r, Math.PI * 1.05, Math.PI * 1.95);
+        ctx.lineWidth = baseRadius * 0.018;
+        ctx.strokeStyle = b.color;
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    // 3. Return Stroke Plasma Arc + Mie Forward Scattering Halo
+    if (!breakerTripped && boltDecay > 0.02) {
+      const arcPower = Math.min((currentKA / 65.0) / damping, 2.2) * boltDecay;
+
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+
+      // Mie Forward Scattering Lobe (Short-wavelength N2/O2 blue-violet halo in rain)
+      if (dropFactor > 0.05) {
+        ctx.lineCap = "round";
+        ctx.lineWidth = (28 + dropFactor * 48) * arcPower;
+        ctx.strokeStyle = `rgba(125, 145, 255, ${0.22 * dropFactor * boltDecay})`;
+        ctx.filter = "blur(18px)";
+        ctx.beginPath();
+        boltSegments.forEach(seg => {
+          if (seg.main) {
+            ctx.moveTo(seg.x1, seg.y1);
+            ctx.lineTo(seg.x2, seg.y2);
+          }
+        });
+        ctx.stroke();
+        ctx.filter = "none";
+      }
+
+      // Plasma Core Channel (~30,000K)
+      boltSegments.forEach(seg => {
+        ctx.beginPath();
+        ctx.moveTo(seg.x1, seg.y1);
+        ctx.lineTo(seg.x2, seg.y2);
+        ctx.lineWidth = (seg.main ? 4.2 : 1.6) * Math.max(arcPower, 0.6);
+        ctx.strokeStyle = `rgba(245, 248, 255, ${0.95 * boltDecay})`;
+        ctx.shadowColor = "#818cf8";
+        ctx.shadowBlur = 18 * arcPower;
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      boltDecay *= 0.965;
+      if (boltDecay < 0.03 && Math.random() < 0.015) {
+        generateLightningBolt();
+      }
+    }
+
+    const mieGain = (dropFactor * 0.45).toFixed(3);
+    telemetryBox.innerHTML =
+      `CONE_GATE: ${sunActive ? "ACTIVE (&theta;_sun &lt; 42.3°)" : "BYPASSED (&theta;_sun &ge; 42.3°)"}<br>` +
+      `MIE_FORWARD_LOBE: ${mieGain}<br>` +
+      `DAMPING_SCALAR: ${damping.toFixed(2)}x<br>` +
+      `BREAKER_STATE: ${breakerTripped ? "TRIPPED (E-STOP)" : "ARMED"}`;
+
+    requestAnimationFrame(render);
+  }
+
+  requestAnimationFrame(render);
+</script>
+</body>
+</html>

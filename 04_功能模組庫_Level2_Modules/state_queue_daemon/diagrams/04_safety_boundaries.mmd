@@ -1,0 +1,19 @@
+graph LR
+    subgraph AntiPatterns [Forbidden Risk & UI Anti-Patterns]
+        A1[Micro-fonts < 14px & cramped buttons on 7-inch screen]
+        A2[Calling Paid Cloud API for routine $0 local tasks]
+        A3[Unbounded multi-AI relay loops >= 5 or VRAM > 50GB]
+        A4[AI self-merging AGENTS.md or leaving PII in RAM]
+    end
+
+    subgraph SovereignShield [PHANToM Grid Hard Boundaries]
+        S1[compact_7inch: H1 22px, Body 16px, 55%/45% Split, 54px Touch Buttons]
+        S2[ZeroCostCascadeRouter: Tier 1 Free/Local First, Paid Cloud Last Resort]
+        S3[Loop >= 5 E-STOP + 48GB 1.35x Damping / 50GB OS SIGKILL]
+        S4[SEC-3.4.48 8% HITL Gate + Pre-ZDR Wipe 0xAA->0x00 (0.00MB)]
+    end
+
+    A1 -.->|Typography & Touch Gate| S1
+    A2 -.->|Cascade Cost Guard| S2
+    A3 -.->|Circuit Breaker Watchdog| S3
+    A4 -.->|Sovereign Constitution| S4

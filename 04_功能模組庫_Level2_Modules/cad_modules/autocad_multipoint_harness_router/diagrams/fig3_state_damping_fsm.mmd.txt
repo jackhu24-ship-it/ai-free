@@ -1,0 +1,44 @@
+stateDiagram-v2
+    [*] --> STATE_STANDBY : 系統通電待命 (零資源佔用)
+    
+    STATE_STANDBY --> STATE_SCAN_INGRESS : 收到統帥檔案路徑與目標小格子座標
+    
+    state STATE_SCAN_INGRESS {
+        [*] --> CheckEntitiesCount
+        CheckEntitiesCount --> NetlistClustering : 圖元數 <= 2000 (安全區)
+        CheckEntitiesCount --> STATE_OVERFLOW_MELTDOWN : 圖元數 > 2000 (觸發硬熔斷抱閘)
+        NetlistClustering --> DropEmptyPins : 文字距離 > 5.0mm 或無標籤 (物理排除)
+        DropEmptyPins --> GroupIdenticalNets : 相同數字歸入同一電氣 Net Group
+    }
+
+    STATE_SCAN_INGRESS --> STATE_ROUTING_COMPUTE : 網表聚合完成，啟動正交連連看
+    
+    state STATE_ROUTING_COMPUTE {
+        [*] --> OrthogonalRouting : 90 度正交折線搜索 (Manhattan A*)
+        OrthogonalRouting --> NormalPath : 幾何轉折平順 (阻尼 1.0x)
+        OrthogonalRouting --> DampedPath : 障礙物過密/微小間隙 (< 1.0mm) 注入 1.35x 剛性避障阻尼
+        NormalPath --> CloneToVirtualStaging : 原圖母本鎖定，生成虛擬鏡像
+        DampedPath --> CloneToVirtualStaging
+    }
+
+    STATE_ROUTING_COMPUTE --> STATE_CELL_PACKING : 幾何鏡像就緒，啟動縮放填格
+    
+    state STATE_CELL_PACKING {
+        [*] --> MeasureBoundingBox : 測量串接群組外觀包圍盒 (BBox W, H)
+        MeasureBoundingBox --> CalculateScaleFactor : Scale = min((Cell_W - 4.0)/BBox_W, (Cell_H - 4.0)/BBox_H)
+        CalculateScaleFactor --> ClampScale : 0.05x <= Scale <= 1.0x (剛性安全鉗位)
+        ClampScale --> SnapCentroid : 居中平移至小格子幾何中心
+    }
+
+    STATE_CELL_PACKING --> STATE_EMBODIED_DISPATCH : 透過 COM SendCommand 實機落地
+    
+    STATE_OVERFLOW_MELTDOWN --> STATE_ZDR_PURGE : 拋出熔斷例外，拒絕污染圖面
+    STATE_EMBODIED_DISPATCH --> STATE_ZDR_PURGE : 繪圖完成，強制物理覆寫銷毀快取
+    
+    state STATE_ZDR_PURGE {
+        [*] --> MemoryZeroScrub : bytearray 0xAA -> 0x00 雙輪覆寫
+        MemoryZeroScrub --> AssertZeroResidual : assert weakref is None 且殘留 0.00MB
+        AssertZeroResidual --> IssueReceipt : 簽發 SHA-256 數位防偽鋼印
+    }
+
+    STATE_ZDR_PURGE --> STATE_STANDBY : 釋放鎖定，回歸待命狀態

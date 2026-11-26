@@ -1,0 +1,24 @@
+stateDiagram-v2
+    [*] --> SENSOR_BOOT : 初始化 SocketCAN 與 IMU 驅動
+    SENSOR_BOOT --> STREAM_LOCKED : PTP 時間戳鎖定，時鐘漂移 <= 50us
+    
+    state STREAM_LOCKED {
+        [*] --> Ingest_Telemetry
+        Ingest_Telemetry --> Check_Jitter : 檢測傳輸間隔
+        Check_Jitter --> Ingest_Telemetry : 抖動 <= 50us (正常)
+        Check_Jitter --> Damping_Trip : 抖動 > 50us，觸發 1.35x 時間窗阻尼
+    }
+
+    STREAM_LOCKED --> IDLE_COUNTDOWN : 即時控制指令暫停
+    IDLE_COUNTDOWN --> COSMOS_DREAMING : 怠速逾時達 5000ms
+    
+    state COSMOS_DREAMING {
+        [*] --> Inject_Chaos_Physics
+        Inject_Chaos_Physics --> Compute_Entropy : 計算預測混亂度
+        Compute_Entropy --> Synthesize_Antibody : 捕獲 3-Sigma 崩潰特徵
+        Synthesize_Antibody --> Hot_Patch_LoRA : 生成 20MB 輕量抗體矩陣
+    }
+
+    COSMOS_DREAMING --> STREAM_LOCKED : 外部感測器突發硬中斷
+    STREAM_LOCKED --> ZDR_SEALED : 會話終止或安全熔斷
+    ZDR_SEALED --> [*] : 2-Pass 實體抹除完畢 (0.00MB 殘留)

@@ -1,0 +1,10 @@
+{
+  "status": "NOMINAL_PASS",
+  "damping_factor": 1.0,
+  "effective_h1_pt": 46.0,
+  "effective_body_pt": 20.0,
+  "clamped_x": 200,
+  "clamped_y": 120,
+  "residual_mb": 0.0,
+  "worm_receipt": "WORM-VID-FDED1C9BA5378A4A"
+}

@@ -1,0 +1,10 @@
+{
+  "module_id": "MOD_SPEC_FIRST_GENERATOR",
+  "folder": "mod_spec_first_generator",
+  "timestamp": 1793338631,
+  "status": "ALL_4_ATOMIC_GATES_AND_BLACKBOX_PASSED",
+  "latency_us": 1.16,
+  "damping": 1.35,
+  "zdr_residual_mb": 0.0,
+  "worm_seal": "WORM-SPECGEN-8AE1E7A96B2C"
+}

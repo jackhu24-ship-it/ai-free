@@ -1,0 +1,52 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run Component Engine Tests",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "tests/test_engine.py"
+            ],
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Extract BOM Reports (JSON & CSV)",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "scripts/extract_bom.py"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Launch Component CLI Menu",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "src/cli.py"
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        }
+    ]
+}

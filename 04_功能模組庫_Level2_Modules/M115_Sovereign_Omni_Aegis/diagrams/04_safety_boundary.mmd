@@ -1,0 +1,23 @@
+graph LR
+    subgraph Zone_Untrusted [Zone A: Untrusted Sensors, Prompts & Network]
+        S1[Arduino A0/A1/A2 0-5V]
+        S2[LLM Prompts & Telemetry]
+        S3[Network Endpoint IP]
+    end
+
+    subgraph Zone_Enclave [Zone B: ISO 26262 ASIL-D / DO-254 DAL-A Enclave]
+        G1[RFC1918 Air-Gap & Injection Sanitizer]
+        G2[DO-254 DAL-A TMR Voter + 1.35x Damping]
+        G3[50GB VRAM Breaker + 8% HITL Gate]
+        G4[Hardware STO Relay & :9091 HUD Alert]
+    end
+
+    subgraph Zone_ZDR [Zone C: Zero-Data-Residue Immutable Vault]
+        Z1[Pre-ZDR Distiller -> distilled_skills_ss.jsonl]
+        Z2[3-Pass DoD Wiper: 0xAA -> 0x55 -> 0x00]
+        Z3[(assets/audit_receipts/ WORM SHA-256)]
+    end
+
+    S1 --> G2
+    S2 & S3 --> G1 --> G3
+    G2 & G3 --> G4 --> Z1 --> Z2 --> Z3

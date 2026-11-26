@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    actor Commander as 🎖️ Supreme Commander / Director
+    participant Sentinel as Ingress Sentinel (Phase 1)
+    participant Packager as Optical Packaging Engine
+    participant Kernel as Triton Optical Budget Kernel
+    participant WebGL as WebGL / MediaRecorder Stream
+    participant Governor as 1.35x Damping Governor (Phase 3)
+    participant Vault as 2-Pass ZDR & WORM Vault (Phase 4)
+
+    Commander->>Sentinel: Dispatch High-Fidelity Packaging Spec
+    Sentinel->>Sentinel: Assert Ingress Nonce & VRAM (<50GB)
+    Sentinel->>Packager: Forward Sanitized Packaging Pipeline
+    Packager->>Kernel: Query Microsecond PostFX Budget
+    Kernel->>Kernel: Compute Shader Scheduling (Latency <= 1.85us)
+    Kernel-->>Packager: PostFX Budget Cleared (<1.85us)
+    Packager->>WebGL: Drive IBL Reflection, Normal Detailing & Web Audio
+    WebGL->>Governor: Stream Frame Telemetry & Shader Load
+    alt Shader Load > 85% or Dynamic Jitter Detected
+        Governor->>Governor: Force Dynamic 1.35x Rigid Damping Jump
+    else Nominal High-Fidelity Trajectory
+        Governor->>Governor: Maintain Nominal 1.00x Damping
+    end
+    Governor->>Commander: Download Lossless Epic WebM Video (60 FPS)
+    Commander->>Vault: Render Cycle Complete & Trigger Purge
+    Vault->>Vault: 2-Pass Bitwise Overwrite (0xAA -> 0x00)
+    Vault-->>Commander: Sign Monotonic Receipt (WORM-CINEMA2-PASS)

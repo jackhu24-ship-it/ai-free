@@ -1,0 +1,19 @@
+graph TD
+    subgraph EDGE_RUNTIME [Local Dual-Brain Runtime Sandbox]
+        OllamaVision[Ollama Vision/Chat Model] -->|Inference Tensors & Confidence| EntropyProbe[Phase 1: Entropy & Out-of-Distribution Probe]
+        RustCore[Rust Real-Time Microkernel] -->|Kinematic Jitter / Latency| EntropyProbe
+        
+        EntropyProbe --> GateCheck{Boundary Check: Confidence < 0.85 OR Jitter > 1.35x}
+        GateCheck -->|No: Nominal Pass| DropPass[Direct Pass & 2-Pass ZDR Memory Purge (0.00MB)]
+        GateCheck -->|Yes: Edge Case Detected| Slicer[Phase 2: 3000ms Multimodal Context Slicer]
+    end
+
+    subgraph SAMPLER_ENGINE [PG-MOD-SAMPLER-ENGINE Sovereign Core]
+        Slicer --> Anonymizer[Phase 3: Automotive Privacy Scrubber & Feature Normalizer]
+        Anonymizer --> EncryptedCapsule[(Encrypted Capsule File: .capsule)]
+    end
+
+    EncryptedCapsule -->|Asynchronous Safe Transfer| RegisterBridge[Pawn Sync Register: handoff.md]
+    RegisterBridge --> CloudTrainer([Cloud Sovereign: Gemini Background Fine-Tuning])
+    CloudTrainer -->|Incremental Low-Rank Training| NewLoRA[Compiled LoRA Adapter Matrix]
+    NewLoRA -->|Hot-Swap Dispatch < 10ms| OllamaVision

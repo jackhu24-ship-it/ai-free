@@ -1,0 +1,12 @@
+classDiagram
+    class SystemDefenseMatrix {
+        +SRAM_Kernel_Latency : <= 1.85 us (Nominal)
+        +VRAM_Nominal : <= 28.0 GB
+        +VRAM_Warning : 45.0 GB
+        +VRAM_Hard_Meltdown : >= 50.0 GB (ASIL-D)
+        +VJepa_Energy_Loss : <= 0.05
+        +Joint_Torque_Limit : 85.0 Nm (Hard E-STOP)
+        +Damping_Scalar : 1.35x (Active Trigger)
+        +ZDR_Purge_Pass : 2-Pass (0xAA -> 0x00)
+        +WORM_Receipt : Monotonic Nonce (Zero Replay)
+    }

@@ -1,0 +1,14 @@
+﻿task_id: "TASK-SCROLL-KP-001"
+module: "PG-MOD-KP-BREAKER"
+version: "v1.0.0-ASILD"
+authorities:
+  commander: "🎖️ Jack Hu (Solo Architect)"
+  secretary: "👩‍💼 Xiaomi Customs"
+golden_envelope:
+  nominal_line_width: 520.0
+  max_tolerance: 2.0
+  target_vram_gb: 4.0
+  hard_ceiling_vram_gb: 50.0
+chaos_stress:
+  burst_rounds: 100
+  long_word_threshold: 40

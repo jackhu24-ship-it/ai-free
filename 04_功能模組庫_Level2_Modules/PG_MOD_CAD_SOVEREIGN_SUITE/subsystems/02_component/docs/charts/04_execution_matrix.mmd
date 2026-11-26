@@ -1,0 +1,13 @@
+graph TD
+    Start["任務啟動"] --> Gate1["門禁 1: Pydantic 屬性標籤校驗 (PART_NO/MATERIAL)"]
+    Gate1 -->|PASS| Gate2["門禁 2: 批次陣列規模約束 (<=10,000, 縮放>0.001)"]
+    Gate1 -->|FAIL| Abort1["拒絕圖塊定義並警報"]
+    
+    Gate2 -->|PASS| Gate3["門禁 3: AutoLISP 符號表有效性 (tblsearch == TRUE)"]
+    Gate2 -->|FAIL| Abort2["截斷批次大小並警報"]
+    
+    Gate3 -->|PASS| Gate4["門禁 4: BOM 聚合、SHA-256 審計與 ZDR 清零"]
+    Gate3 -->|FAIL| Abort3["中止插入迴圈，防止髒資料"]
+    
+    Gate4 -->|PASS| Release["全綠核准放行 (RELEASE_SEAL)"]
+    Gate4 -->|FAIL| Lock["鎖死系統輸出並清理快取"]

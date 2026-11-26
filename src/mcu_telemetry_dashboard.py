@@ -7,7 +7,7 @@ Five-Agent AI OS 【PROJ-20 MCU 遙測與調參儀表板】：mcu_telemetry_dash
   - 👁️ 小Ｏ (Agent_Vision)  : 牽頭暗黑工業風介面 (Dark Industrial UI)、Matplotlib 示波器動態繪圖
   - 🛠️ 小開 (Agent_Coder)   : 驅動綁定、EventBus 通訊、波形產生器 (階梯/正弦/方波/過壓脈衝)
   - 🐎 小馬 (Agent_Reviewer): 邊界安全過濾 (0~6.0V)、十進制優先 HUD 審查、CWE-1236 CSV 匯出防護
-  - 👑 小幫手 (Agent_PM)    : 全系統作戰調度與狀態總控
+  - 👑 小米 (Agent_PM)    : 全系統作戰調度與狀態總控
 
 技術亮點：
   1. 【暗黑工業風配色】：深灰底 #121212 / 碳黑 #1E1E1E / 示波器綠 #00FF66 / 警戒紅 #FF3333

@@ -1,0 +1,19 @@
+stateDiagram-v2
+    [*] --> STATE_STANDBY : System Initialized
+    
+    STATE_STANDBY --> STATE_QUANTIZE_INGRESS : Activations Ingested
+    
+    STATE_QUANTIZE_INGRESS --> STATE_INTEGER_ACCUMULATE : AbsMax Scaled
+    STATE_QUANTIZE_INGRESS --> STATE_ESTOP_MELTDOWN : VRAM / Memory Out of Bounds
+    
+    STATE_INTEGER_ACCUMULATE --> STATE_RANGE_EVAL : Rows Processed
+    
+    STATE_RANGE_EVAL --> STATE_RESIDUAL_EMIT : Accumulation Within Bound
+    STATE_RANGE_EVAL --> STATE_DAMPED_CLAMP : Overflow / Drift Detected
+    
+    STATE_DAMPED_CLAMP --> STATE_GOVERNANCE_ZDR : 1.35x Damping Scaled
+    STATE_RESIDUAL_EMIT --> STATE_GOVERNANCE_ZDR : Tensor Dispatched (<= 0.85us)
+    
+    STATE_ESTOP_MELTDOWN --> STATE_GOVERNANCE_ZDR : ASIL-D Meltdown Tripped
+    
+    STATE_GOVERNANCE_ZDR --> STATE_STANDBY : 2-Pass ZDR Complete (0.00MB) & WORM Sealed

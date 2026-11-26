@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> SANDBOX_BOOT
+    SANDBOX_BOOT --> MODE_LOCKED : SIL_MOCK / HIL_PHYSICAL
+    MODE_LOCKED --> ACTIVE_EXECUTION
+    state ACTIVE_EXECUTION {
+        [*] --> Nominal_Compute
+        Nominal_Compute --> Drift_Detected : Residual > 0.05
+        Drift_Detected --> Damped_Self_Heal : 1.35x Damping & LoRA
+        Damped_Self_Heal --> Nominal_Compute
+    }
+    ACTIVE_EXECUTION --> HARD_ESTOP : VRAM >= 50GB / Current > 180A
+    HARD_ESTOP --> ZDR_WORM_SEAL : 2-Pass ZDR 0.00MB
+    ACTIVE_EXECUTION --> ZDR_WORM_SEAL : Nominal Pre-ZDR Wipe
+    ZDR_WORM_SEAL --> [*]

@@ -1,0 +1,43 @@
+sequenceDiagram
+    autonumber
+    participant App as Level 2 運算模組
+    participant FSM as 四階段狀態機
+    participant Probe as NVML / Rust 探針
+    participant Ring as Bounded Ring Buffer
+    participant Breaker as 50GB 熔斷器
+    participant SSE as Axum SSE 伺服器
+    participant UI as Canvas 60FPS 前端
+
+    Note over App,UI: 階段 1: Ingress (模組初始化與資源預配)
+    App->>FSM: enter_phase(1, "Ingress")
+    Probe->>Ring: push(timestamp, phase=1, vram=1.2GB, brain=Idle)
+    Ring->>SSE: broadcast_frame(~64 bytes)
+    SSE->>UI: stream frame ➔ 點亮 Ingress 綠燈
+
+    Note over App,UI: 階段 2: Staging (張量/Prompt 載入與記憶體映射)
+    App->>FSM: enter_phase(2, "Staging")
+    Probe->>Ring: push(timestamp, phase=2, vram=12.4GB, brain=Rust)
+    Ring->>SSE: broadcast_frame
+    SSE->>UI: 繪製甘特圖與 VRAM 爬升曲線
+
+    Note over App,UI: 階段 3: Compute (多腦高頻推論 / 壓測執行)
+    App->>FSM: enter_phase(3, "Compute")
+    loop 每 10ms ~ 50ms 探針輪詢
+        Probe->>Ring: push(timestamp, phase=3, vram=38.6GB, brain=Dual-Brain)
+        Ring->>Breaker: check_vram_safety(38.6GB < 50GB)
+        Ring->>SSE: stream 60FPS
+        SSE->>UI: 即時波形更新 (uPlot/Canvas)
+    end
+
+    alt VRAM 突破 50GB 熔斷水位 (E-STOP)
+        Breaker->>App: SIGKILL / Hard Interrupt
+        Breaker->>FSM: force_emergency_governance()
+        Breaker->>UI: 觸發紅色警報彈窗與鎖定
+    end
+
+    Note over App,UI: 階段 4: Governance (物理清零與存證)
+    App->>FSM: enter_phase(4, "Governance")
+    App->>App: 2-Pass ZDR (0xAA -> 0x00) 記憶體覆寫銷毀
+    App->>Ring: push(timestamp, phase=4, vram=0.00MB, zdr_hash="SHA256:7f3a...")
+    Ring->>SSE: broadcast final frame
+    SSE->>UI: 鎖定 ZDR 綠色盾牌徽章與 SHA-256 憑證

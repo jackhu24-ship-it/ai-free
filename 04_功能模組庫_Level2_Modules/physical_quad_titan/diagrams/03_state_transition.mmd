@@ -1,0 +1,18 @@
+stateDiagram-v2
+    [*] --> STATE_PUF_CHALLENGE: System Boot, Verify SRAM PUF Fingerprint
+    STATE_PUF_CHALLENGE --> STATE_TAMPER_DESTROY: Fingerprint Mismatch OR Chassis Breached (Zeroize)
+    STATE_PUF_CHALLENGE --> STATE_QUAD_LOCKED: Identity Validated, PTP Clock Locked (Jitter <= 1.85us)
+    
+    state STATE_QUAD_LOCKED {
+        [*] --> MultiPhysics_Monitor
+        MultiPhysics_Monitor --> Thermal_Derate: Junction Temp > 105C, 100% Pump + 1.35x Damping
+        MultiPhysics_Monitor --> Voltage_Sag_Protect: Voltage Sag > 0.5V, Dynamic Current Clamp
+        MultiPhysics_Monitor --> Notch_Filter_Trip: Resonance Frequency Detected, Notch Filter Injected
+        MultiPhysics_Monitor --> MultiPhysics_Monitor: All Quad-Pillar Metrics Nominal
+    }
+
+    STATE_QUAD_LOCKED --> CRITICAL_MELTDOWN: Thermal Runaway, Bus Short OR Mechanical Fracture
+    CRITICAL_MELTDOWN --> HARDWARE_ESTOP: Switch to ASIL-D Safe-State, Main Relay Tripped
+    HARDWARE_ESTOP --> ZDR_SEALED: Execute 2-Pass Physical Memory Overwrite (0.00MB Residual)
+    STATE_TAMPER_DESTROY --> ZDR_SEALED: Memory & Cryptographic Keys Purged
+    ZDR_SEALED --> [*]

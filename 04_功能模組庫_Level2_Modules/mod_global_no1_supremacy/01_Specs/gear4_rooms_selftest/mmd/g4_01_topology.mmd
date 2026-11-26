@@ -1,0 +1,8 @@
+flowchart TD
+    GATE["整合門禁 tests/test_gear4_rooms_integration.py"] -->|subprocess pytest| CE["PHANTOM_GRID_Cognitive_Evolution/07 測試抽屜 (33 項)"]
+    CE --> R1["Room1 rStar MCTS"]
+    CE --> R2["Room2 JEPA 世界模型"]
+    CE --> R3["Room3 規則獎勵門禁"]
+    CE --> R5["Room5 睡眠鞏固"]
+    CE --> Z["Z3 / Lean4 驗證"]
+    GATE --> RES["結果: PASS / FAIL + 耗時"]

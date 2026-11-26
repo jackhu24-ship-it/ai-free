@@ -1,0 +1,27 @@
+module_identification:
+  module_id: "PG-MOD-63-NEXUS-FIVE-PILLAR-FUSION"
+  code_name: "nexus_five_pillar_fusion"
+  version: "1.0.0-XIAOMI-RULE202-FUSION"
+  tier: "LEVEL_4_SOVEREIGN_MASTER_CLI"
+  active_brain_policy: "FREE_CLOUD_AND_LOCAL_SANDBOX_ONLY_RULE_201"
+
+hard_invariants:
+  max_sram_latency_us: 1.85
+  vram_warning_gb: 48.0
+  vram_estop_gb: 50.0
+  rigid_damping_scalar: 1.35
+  max_torque_nm: 85.0
+  max_loop_depth: 5
+  max_payback_months: 18.0
+  physics_lora_sram_budget_mb: 2.0
+  zdr_passes: 2
+  zdr_target_residual_mb: 0.00
+  pre_zdr_cognitive_staging: true
+  pure_ascii_enforced: true
+
+five_strategic_pillars:
+  pillar_1_commercial_moat: "SELL_INSTALL_REPAIR_TEACH_4S_RAAS_PLUS_SELF_HEALING_VALUE_LEDGER"
+  pillar_2_mcp_isolation: "MCP_2026_07_28_HOST_1TO1_STDIO_SANDBOX_85NM_GATE"
+  pillar_3_state_guardrail: "TYPED_STATEGRAPH_LOOP5_PLUS_STICKY_LOCAL_CONFIDENTIAL_OVERRIDE"
+  pillar_4_embodied_healing: "STATIC_SRAM_2MB_PHYSICS_LORA_R4_ALPHA8_ONLINE_HEALER"
+  pillar_5_bot2bot_zdr: "BOT_TO_BOT_MANDATES_CAP_PLUS_PRE_ZDR_VAULT_AND_2PASS_ZDR_0MB"

@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> Level1_Assisted
+    Level1_Assisted --> Level2_Supervised: Consecutive Evals PASS >= 3
+    Level2_Supervised --> Level3_EarnedAutonomy: Consecutive Evals PASS >= 6
+    Level3_EarnedAutonomy --> Level4_HandsOff: Consecutive Evals PASS >= 10
+    Level4_HandsOff --> CodeTinder_SwipeGate: 8% Sovereign Boundary Triggered
+    Level3_EarnedAutonomy --> Level1_Assisted: Safety/Eval Fault (Demote + 1.35x Damping)
+    CodeTinder_SwipeGate --> [*]

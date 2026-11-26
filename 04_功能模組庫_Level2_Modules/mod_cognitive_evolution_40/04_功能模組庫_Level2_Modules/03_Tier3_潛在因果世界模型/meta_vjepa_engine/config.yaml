@@ -1,0 +1,18 @@
+# Meta V-JEPA Latent World Model Configuration
+# 嚴格落實 SPEC_44 規範
+
+world_model:
+  engine: "Meta V-JEPA Latent Predictor"
+  feature_dim: 1024                   # 抽象特徵向量維度 d=1024
+  prediction_horizon_steps: 15        # 預測未來 15 秒因果狀態軌跡
+  prediction_step_dt_ms: 1000.0       # 每步因果間隔 (1秒/步)
+  non_generative: true                # 100% 潛在特徵空間預測，捨棄逐像素生成
+
+memory_guard:
+  max_vram_gb: 50.0                   # 顯存熔斷硬指標 (< 50GB)
+  alert_vram_gb: 40.0                 # 預警水位
+  auto_prune_latent_cache: true
+
+zdr_policy:
+  purge_on_cycle_end: true            # 預測週期結束強制覆寫清零
+  wipe_pattern: ["0xAA", "0x00"]

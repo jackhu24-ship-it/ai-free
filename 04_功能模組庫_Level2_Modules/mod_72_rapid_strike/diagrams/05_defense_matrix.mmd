@@ -1,0 +1,11 @@
+graph TD
+    subgraph Matrix_Flow [MOD_72 賽事防禦矩陣資料流]
+        Phase1[Phase 1: Ingress T0~6h 題目鎖定 & 骨架定錨] --> Phase2[Phase 2: Staging T6~24h 單核心迴圈 & 最小 UI]
+        Phase2 --> Phase3[Phase 3: Compute T24~48h 黃金路徑拋光 & 四大門禁]
+        Phase3 --> Phase4[Phase 4: Governance T48~72h 4分影片分鏡 & 公開部署]
+        
+        Phase1 -.->|降級| Degrade1[降級現成 API 串接]
+        Phase2 -.->|降級| Degrade2[砍掉所有非核心選單]
+        Phase3 -.->|降級| Degrade3[邊緣路徑 Mock 靜態保護]
+        Phase4 -.->|降級| Degrade4[啟用預錄影片與靜態鏡像備援]
+    end

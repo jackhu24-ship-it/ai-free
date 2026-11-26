@@ -1,0 +1,5 @@
+flowchart LR
+    A[VRAM <= 50GB Limit] --> Pass1[Safety Boundary]
+    B[DRC Clearance >= 0.15mm] --> Pass2[Electrical Boundary]
+    C[HIL CAN Latency <= 50.0us] --> Pass3[Timing Boundary]
+    D[2-Pass ZDR Residual == 0.00MB] --> Pass4[Data Boundary]

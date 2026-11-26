@@ -4,7 +4,7 @@
 Five-Agent AI OS 自治記憶與影子管家 MCP 伺服器 (autonomous_memory_mcp.py) - 旗艦穩定版
 =============================================================================
 作者：🛠️ 小開 (Agent_Coder)
-統籌：👑 小幫手 (Agent_PM)
+統籌：👑 小米 (Agent_PM)
 調研：👁️ 小Ｏ (Agent_Research)
 審查：🐎 小馬 (Agent_Reviewer)
 

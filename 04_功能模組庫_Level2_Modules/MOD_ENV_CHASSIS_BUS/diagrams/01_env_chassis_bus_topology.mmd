@@ -1,0 +1,7 @@
+graph TD
+    M38(PG-MOD-38 Atmospheric & Weather Physics Field) --> Arbiter(PG-MOD-40 Env-Chassis Defense Bus Router)
+    M39(PG-MOD-39 Terrain, Water & Flora Dynamics) --> Arbiter
+    Arbiter -->|T < 0.35| Sensor(PG-MOD-16-TURBO / PG-MOD-18-EYE Radar Priority)
+    Arbiter -->|mu < 0.25| Chassis(PG-MOD-35-CHASSIS-ECU / PG-MOD-29-MOTOR 85Nm & 1.35x Damp)
+    Arbiter -->|Wind > 55m/s or Bend > 45deg| Reflex(PG-MOD-PHYS-QUAD-TITAN & PG-MOD-08-VAULT Lock)
+    Sensor & Chassis & Reflex --> ZDR(2-Pass ZDR 0.00MB Purge & WORM Seal)

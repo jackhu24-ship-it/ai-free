@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json.schemastore.org/design-tokens.json",
+  "name": "PHANToM Grid Crimson Void Cinematic Color Palette",
+  "version": "1.0.0",
+  "description": "Design tokens for Crimson Void Cinematic (Warhammer 40K Crimson Imperial Dreadnought x Deep Space Nebula x Mobile Short-Form Video)",
+  "ratio_rule": "55-25-15-5 Dark Space Combat Distribution Rule",
+  "distribution": {
+    "background_void_black": "55%",
+    "structure_crimson_armor": "25%",
+    "accent_temple_gold": "15%",
+    "highlight_plasma_cold_white": "5%"
+  },
+  "color": {
+    "void": {
+      "abyss": {
+        "value": "#0B0E14",
+        "type": "color",
+        "description": "55% Primary canvas background: deep cosmic void black",
+        "rgb": "rgb(11, 14, 20)",
+        "rgba": "rgba(11, 14, 20, 1.0)",
+        "hex": "#0B0E14"
+      },
+      "nebula_slate": {
+        "value": "#131820",
+        "type": "color",
+        "description": "Secondary space dust, volumetric smoke, and dark card background",
+        "rgb": "rgb(19, 24, 32)",
+        "rgba": "rgba(19, 24, 32, 1.0)",
+        "hex": "#131820"
+      },
+      "card_surface": {
+        "value": "#1A202C",
+        "type": "color",
+        "description": "Elevated card surface for telemetry and HUD stats",
+        "rgb": "rgb(26, 32, 44)",
+        "rgba": "rgba(26, 32, 44, 0.95)",
+        "hex": "#1A202C"
+      }
+    },
+    "crimson": {
+      "base": {
+        "value": "#8B1E24",
+        "type": "color",
+        "description": "25% Primary imperial dreadnought armor plating & solar sail wing",
+        "rgb": "rgb(139, 30, 36)",
+        "rgba": "rgba(139, 30, 36, 1.0)",
+        "hex": "#8B1E24"
+      },
+      "scarlet_highlight": {
+        "value": "#A6262C",
+        "type": "color",
+        "description": "Aggressive hull facet reflection, prow crest, warning callout",
+        "rgb": "rgb(166, 38, 44)",
+        "rgba": "rgba(166, 38, 44, 1.0)",
+        "hex": "#A6262C"
+      },
+      "blood_shadow": {
+        "value": "#5A1116",
+        "type": "color",
+        "description": "Deep armor ribbing shadow, recessed broadside battery bays",
+        "rgb": "rgb(90, 17, 22)",
+        "rgba": "rgba(90, 17, 22, 1.0)",
+        "hex": "#5A1116"
+      }
+    },
+    "temple_gold": {
+      "base": {
+        "value": "#C89D54",
+        "type": "color",
+        "description": "15% Gothic filigree trim, cathedral spires, skull relief casing",
+        "rgb": "rgb(200, 157, 84)",
+        "rgba": "rgba(200, 157, 84, 1.0)",
+        "hex": "#C89D54"
+      },
+      "bright_relic": {
+        "value": "#E0B86B",
+        "type": "color",
+        "description": "Beveled edge reflection, golden ramming spur teeth, badge accents",
+        "rgb": "rgb(224, 184, 107)",
+        "rgba": "rgba(224, 184, 107, 1.0)",
+        "hex": "#E0B86B"
+      },
+      "dark_relic": {
+        "value": "#8E6928",
+        "type": "color",
+        "description": "Weathered bronze filigree crevices and dark gothic runes",
+        "rgb": "rgb(142, 105, 40)",
+        "rgba": "rgba(142, 105, 40, 1.0)",
+        "hex": "#8E6928"
+      }
+    },
+    "plasma": {
+      "cyan_ice": {
+        "value": "#A5F3FC",
+        "type": "color",
+        "description": "5% Cold sublight ion engine plume, target reticle, energy conduit",
+        "rgb": "rgb(165, 243, 252)",
+        "rgba": "rgba(165, 243, 252, 1.0)",
+        "hex": "#A5F3FC"
+      },
+      "pure_white": {
+        "value": "#FFFFFF",
+        "type": "color",
+        "description": "Sub-title text fill for mobile TikTok/Shorts subtitles (with heavy stroke)",
+        "rgb": "rgb(255, 255, 255)",
+        "rgba": "rgba(255, 255, 255, 1.0)",
+        "hex": "#FFFFFF"
+      },
+      "thruster_core": {
+        "value": "#38BDF8",
+        "type": "color",
+        "description": "High-intensity ion plasma exhaust core",
+        "rgb": "rgb(56, 189, 248)",
+        "rgba": "rgba(56, 189, 248, 1.0)",
+        "hex": "#38BDF8"
+      }
+    },
+    "outline": {
+      "heavy_black": {
+        "value": "#000000",
+        "type": "color",
+        "description": "Stroke color for subtitle font (6px to 8px outer outline for 100% legibility)",
+        "rgb": "rgb(0, 0, 0)",
+        "rgba": "rgba(0, 0, 0, 0.95)",
+        "hex": "#000000"
+      }
+    }
+  },
+  "semantic": {
+    "canvas_bg": "{color.void.abyss.value}",
+    "card_bg": "{color.void.card_surface.value}",
+    "primary_armor": "{color.crimson.base.value}",
+    "golden_filigree": "{color.temple_gold.base.value}",
+    "ion_thruster": "{color.plasma.cyan_ice.value}",
+    "subtitle_fill": "{color.plasma.pure_white.value}",
+    "subtitle_stroke": "{color.outline.heavy_black.value}"
+  },
+  "css_variables": {
+    "--cv-bg-void": "#0B0E14",
+    "--cv-bg-slate": "#131820",
+    "--cv-bg-card": "#1A202C",
+    "--cv-crimson-base": "#8B1E24",
+    "--cv-crimson-hi": "#A6262C",
+    "--cv-gold-base": "#C89D54",
+    "--cv-gold-hi": "#E0B86B",
+    "--cv-plasma-cyan": "#A5F3FC",
+    "--cv-plasma-white": "#FFFFFF",
+    "--cv-subtitle-stroke": "#000000"
+  }
+}

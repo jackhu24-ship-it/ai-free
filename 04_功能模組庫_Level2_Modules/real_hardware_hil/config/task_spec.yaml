@@ -1,0 +1,19 @@
+module_identification:
+  module_id: "PG-MOD-43-REAL-HARDWARE-HIL"
+  drawer_name: "real_hardware_hil"
+  sovereign: "Jack Hu"
+  commander: "Xiaomi"
+  sandbox_path: "C:\\Users\\user\\mirror_sandbox\\real_hardware_hil"
+  mother_repo_path: "G:\\My Drive\\260803_opencode\\04_Level2_Modules\\real_hardware_hil"
+
+hardware_interface:
+  physical_silicon_wmi: true
+  physical_nvml_fallback: true
+  physical_can_transceiver: "socketcan / slcan / serial"
+  physical_mcu_target: "ARM Cortex-M7 (STM32H7xx) / Infineon AURIX TC3xx"
+
+sovereign_gates:
+  max_sram_latency_us: 1.85
+  vram_estop_gb: 50.0
+  rigid_damping_ratio: 1.35
+  zdr_residual_mb: 0.00

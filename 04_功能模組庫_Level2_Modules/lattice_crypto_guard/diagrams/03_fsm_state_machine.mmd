@@ -1,0 +1,5 @@
+stateDiagram-v2
+    [*] --> Standby
+    Standby --> Encrypting: Cipher Stream Ingress
+    Encrypting --> Isolated: Side-Channel Jitter > 0.15 Detected
+    Isolated --> [*]: WORM Sealed & ZDR Purged

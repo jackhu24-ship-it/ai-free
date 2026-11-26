@@ -75,7 +75,7 @@ class AutonomousSwarmNeuralMesh:
     """自主蜂群 AI 代理人神經中樞 (分散式 MARL 意圖路由與自動自癒)"""
     def __init__(self):
         self.agents: Dict[str, SwarmAgentNode] = {
-            "Agent_PM": SwarmAgentNode("Agent_PM", "👑 小幫手", "ACTIVE", 1.0, 0.25),
+            "Agent_PM": SwarmAgentNode("Agent_PM", "👑 小米", "ACTIVE", 1.0, 0.25),
             "Agent_Coder": SwarmAgentNode("Agent_Coder", "🛠️ 小開", "ACTIVE", 1.0, 0.20),
             "Agent_Reviewer": SwarmAgentNode("Agent_Reviewer", "🐎 小馬", "ACTIVE", 1.0, 0.20),
             "Agent_Vision": SwarmAgentNode("Agent_Vision", "👁️ 小Ｏ", "ACTIVE", 1.0, 0.15),

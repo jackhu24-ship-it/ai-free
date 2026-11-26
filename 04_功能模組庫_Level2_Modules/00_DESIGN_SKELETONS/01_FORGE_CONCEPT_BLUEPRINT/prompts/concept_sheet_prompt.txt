@@ -1,0 +1,43 @@
+# ==============================================================================
+# PHANToM Grid :: Concept Art Sheet Prompt Formula (Forge Technical Blueprint)
+# Template Version: v1.0.0-PROMPT-FORGE
+# Style: Warhammer 40K Gothic Industrial + Steampunk Military Archive
+# Canvas Aspect: 9:16 (Portrait) / 16:9 (Landscape adaptation)
+# ==============================================================================
+
+[POSITIVE_PROMPT_TEMPLATE]
+concept art sheet, technical vehicle blueprint sheet, infographic design, 
+masterpiece, 8k resolution, highly detailed, crisp architectural drafting lines,
+subject: [ENTITY_NAME], [ROLE], [SCALE_OR_DIMENSIONS],
+style: steampunk gothic industrial aesthetics, heavy dark gunmetal iron armor plates, 
+ornate brass and antique bronze trim, glowing orange thermal furnace exhaust vents, 
+riveted bulkheads, steam boiler chimneys, gothic cathedral architecture accents,
+layout arrangement:
+- center: 3/4 isometric hero angle render showing full vehicle perspective, dramatic volumetric rim lighting,
+- top left: technical data infographic stats bars, vehicle class designation badge,
+- bottom left: clean orthographic technical views, side view and top view elevation schematic, drafting measurement lines,
+- right side and bottom: high-magnification detail callout insets, [CALLOUT_1: PROW RAM DETAIL], [CALLOUT_2: ENGINE THRUSTER DETAIL],
+- bottom strip: four aligned component module boxes showcasing [KEY_MODULES],
+background: clean off-white parchment blueprint background, subtle gray millimeter drafting grid, 
+precision crosshair target markers, technical coordinate measurements, clean military archive document aesthetics,
+unreal engine 5 render, raytraced metallic reflections, studio lighting, hyper-realistic hard surface modeling
+
+[NEGATIVE_PROMPT_TEMPLATE]
+blurry, low quality, distorted proportions, deformed machinery, illegible random gibberish text, 
+misspelled labels, pseudo-letters, watermark, signature, modern neon cyber aesthetics, 
+oversaturated colors, anime face, low-poly, messy sketch, duplicate ships, floating parts
+
+[REPLACEABLE_PARAMETERS_GUIDE]
+# Parameter 1: [ENTITY_NAME]
+#   Example: "Bastion-Class Dreadnought", "Ironclad Heavy Hauler", "Aegis Interceptor"
+# Parameter 2: [ROLE]
+#   Example: "Forge Battleship", "Orbital Defense Carrier", "Armored Heavy Rail Mech"
+# Parameter 3: [SCALE_OR_DIMENSIONS]
+#   Example: "length 1245 meters, 8.4 megatons displacement"
+# Parameter 4: [CALLOUT_1 / CALLOUT_2]
+#   Example: "heavy ramming prow with reinforced armor", "quadruple fusion boiler thrust array"
+# Parameter 5: [KEY_MODULES]
+#   Example: "heavy siege cannon, boiler exhaust stack, fighter manufacturing bay, piston defense turret"
+
+[STANDALONE_READY_EXAMPLE_BASTION]
+concept art sheet, technical vehicle blueprint sheet, infographic design, masterpiece, 8k resolution, highly detailed, crisp architectural drafting lines, subject: Bastion-Class Forge Battleship, armored void dreadnought, length 1245 meters, style: steampunk gothic industrial aesthetics, heavy dark gunmetal iron armor plates, ornate brass and antique bronze trim, glowing orange thermal furnace exhaust vents, riveted bulkheads, steam boiler chimneys, gothic cathedral architecture accents, layout arrangement: center 3/4 isometric hero angle render showing full vehicle perspective with dramatic volumetric rim lighting; top left technical data infographic stats bars with class designation badge; bottom left clean orthographic technical views with side view and top view elevation schematic and drafting measurement lines; right side detail callout insets showing prow ram detail and propulsion engine core; bottom strip four aligned component module boxes showcasing siege cannon, boiler stack, manufacturing bay, and piston turret; background clean off-white parchment blueprint background, subtle gray millimeter drafting grid, precision crosshair target markers, technical coordinate measurements, clean military archive document aesthetics, unreal engine 5 render, raytraced metallic reflections, studio lighting, hyper-realistic hard surface modeling --ar 9:16 --v 6.1 --q 2 --style raw

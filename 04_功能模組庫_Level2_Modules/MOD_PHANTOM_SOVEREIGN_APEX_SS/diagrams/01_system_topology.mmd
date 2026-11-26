@@ -1,0 +1,16 @@
+graph TD
+    Ingress([Multi-Modal / CAD / Telemetry Ingress]) --> Phase1[Phase 1: Token Budget Gate]
+    Phase1 -->|Tokens <= 4096| Tier1Rust[Tier 1A: Native Rust Kernel <= 1.85us]
+    Phase1 -->|Vision / Semantic| Tier1Ollama[Tier 1B: Local Ollama 127.0.0.1:11434]
+    Tier1Rust -->|Retry >= 2 or VRAM >= 48GB| Tier2Cloud[Tier 2: Escalated Cloud Synthesis]
+    Tier1Ollama -->|keep_alive=0| Tier2Cloud
+    Tier1Rust --> TMRVoter[DO-254 TMR Anti-SEU Voter]
+    Tier1Ollama --> TMRVoter
+    Tier2Cloud --> TMRVoter
+    TMRVoter --> DampingGuard{VRAM >= 50GB or Residual > 0.25?}
+    DampingGuard -->|Nominal| NominalExec[1.0x Deterministic Execution]
+    DampingGuard -->|Anomaly| RigidDamping[1.35x Rigid Damping / Hard Fuse]
+    NominalExec --> PreZDR[Phase 4A: Pre-ZDR Distiller]
+    RigidDamping --> PreZDR
+    PreZDR --> ZDR3Pass[Phase 4B: 3-Pass DoD Wipe 0xAA->0x55->0x00]
+    ZDR3Pass --> WORMSeal([0.00MB Residual + SHA-256 WORM Receipt])

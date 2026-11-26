@@ -1,0 +1,15 @@
+# Task Specification :: PG-MOD-22-LATTICE-GUARD
+module_id: "PG-MOD-22-LATTICE-GUARD"
+security_level: "ASIL-D"
+vram_limit_mb: 51200.0
+timing_jitter_threshold: 0.15
+damping_scalar: 1.35
+scenarios:
+  - name: "Scenario_A_Nominal"
+    nonce: "TASK_SCENARIO_A_001"
+    jitter: 0.04
+    expected_damping: 1.0
+  - name: "Scenario_B_Attack_Damping"
+    nonce: "TASK_SCENARIO_B_002"
+    jitter: 0.28
+    expected_damping: 1.35

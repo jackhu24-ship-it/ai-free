@@ -4,7 +4,7 @@
 Five-Agent AI OS 【PROJ-21 AutoCAD DXF 線束引擎】：autocad_dxf_engine.py
 ========================================================================================
 角色分工：
-  - 👑 小幫手 (Agent_PM)     : 線束規格總控、圖紙標準排版規範
+  - 👑 小米 (Agent_PM)     : 線束規格總控、圖紙標準排版規範
   - 🛠️ 小開 (Agent_Coder)   : 核心引擎實作、曼哈頓正交避障繞線演算法 (Manhattan Orthogonal Routing)
   - 🐎 小馬 (Agent_Reviewer): ACI 工規圖層色彩校驗、CWE-1236 表格注入防護、UTF-8 跨平台
   - 👁️ 小Ｏ (Agent_Vision)  : 端子排節距、繞線正交點 (90° Elbows)、文字標籤零重疊幾何拓撲驗收

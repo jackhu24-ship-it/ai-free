@@ -1,0 +1,15 @@
+# Configuration for PG-MOD-CIRCUIT-ANALYST
+module:
+  id: "PG-MOD-CIRCUIT-ANALYST"
+  name: "Sovereign Circuit Simulation & Network Solver"
+  tier: "LEVEL-2-OPERATOR"
+  governance:
+    safety_level: "ASIL-D-READY"
+    isolation: "LAW-ENG-09-SANDBOX"
+    zdr_mode: "2-PASS-PURGE"
+    zdr_passes: 2
+  limits:
+    default_max_nodes: 128
+    singular_cond_threshold: 1.0e+15
+    float_tolerance: 1.0e-06
+    vram_max_mb: 51200

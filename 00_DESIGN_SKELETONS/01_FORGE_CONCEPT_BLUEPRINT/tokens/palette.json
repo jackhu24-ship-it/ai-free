@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json.schemastore.org/design-tokens.json",
+  "name": "PHANToM Grid Forge Concept Blueprint Color Palette",
+  "version": "1.0.0",
+  "description": "Design tokens for Forge Concept Blueprint (Warhammer 40K Gothic Industrial + Steampunk Military Archive)",
+  "ratio_rule": "60-20-15-5 Golden Palette Distribution Rule",
+  "distribution": {
+    "background_parchment": "60%",
+    "structure_gunmetal": "20%",
+    "accent_brass_gold": "15%",
+    "highlight_furnace_glow": "5%"
+  },
+  "color": {
+    "parchment": {
+      "base": {
+        "value": "#EBEEF2",
+        "type": "color",
+        "description": "60% Base drafting paper parchment off-white",
+        "rgb": "rgb(235, 238, 242)",
+        "rgba": "rgba(235, 238, 242, 1.0)",
+        "hsl": "hsl(214, 20%, 94%)",
+        "hex": "#EBEEF2"
+      },
+      "subtle": {
+        "value": "#F4F6F8",
+        "type": "color",
+        "description": "Lighter field background for insets and stats cards",
+        "rgb": "rgb(244, 246, 248)",
+        "rgba": "rgba(244, 246, 248, 1.0)",
+        "hex": "#F4F6F8"
+      },
+      "grid_line": {
+        "value": "#D8DEE6",
+        "type": "color",
+        "description": "Technical drafting grid line and millimeter ticks",
+        "rgb": "rgb(216, 222, 230)",
+        "rgba": "rgba(216, 222, 230, 0.75)",
+        "hex": "#D8DEE6"
+      },
+      "grid_crosshair": {
+        "value": "#BDC7D4",
+        "type": "color",
+        "description": "Coordinate crosshair and cardinal drafting markers",
+        "rgb": "rgb(189, 199, 212)",
+        "rgba": "rgba(189, 199, 212, 0.9)",
+        "hex": "#BDC7D4"
+      }
+    },
+    "gunmetal": {
+      "deep": {
+        "value": "#14171D",
+        "type": "color",
+        "description": "Deepest shadow, gothic silhouette and master header bars",
+        "rgb": "rgb(20, 23, 29)",
+        "rgba": "rgba(20, 23, 29, 1.0)",
+        "hex": "#14171D"
+      },
+      "base": {
+        "value": "#1C1F26",
+        "type": "color",
+        "description": "20% Primary text, structural frame, border strokes and machinery plates",
+        "rgb": "rgb(28, 31, 38)",
+        "rgba": "rgba(28, 31, 38, 1.0)",
+        "hex": "#1C1F26"
+      },
+      "iron": {
+        "value": "#2B303C",
+        "type": "color",
+        "description": "Secondary machinery plates, panel container headers",
+        "rgb": "rgb(43, 48, 60)",
+        "rgba": "rgba(43, 48, 60, 1.0)",
+        "hex": "#2B303C"
+      },
+      "muted": {
+        "value": "#505869",
+        "type": "color",
+        "description": "Secondary technical annotations, measurement text, copyright",
+        "rgb": "rgb(80, 88, 105)",
+        "rgba": "rgba(80, 88, 105, 1.0)",
+        "hex": "#505869"
+      }
+    },
+    "brass": {
+      "base": {
+        "value": "#C5A059",
+        "type": "color",
+        "description": "15% Imperial gold filigree, emblem trim, badge borders",
+        "rgb": "rgb(197, 160, 89)",
+        "rgba": "rgba(197, 160, 89, 1.0)",
+        "hex": "#C5A059"
+      },
+      "highlight": {
+        "value": "#DFBD78",
+        "type": "color",
+        "description": "Beveled edge reflection, metallic rivets, top trim highlight",
+        "rgb": "rgb(223, 189, 120)",
+        "rgba": "rgba(223, 189, 120, 1.0)",
+        "hex": "#DFBD78"
+      },
+      "antique": {
+        "value": "#8C6D37",
+        "type": "color",
+        "description": "Deep brass shadow, ornate filigree inset, dark metallic accents",
+        "rgb": "rgb(140, 109, 55)",
+        "rgba": "rgba(140, 109, 55, 1.0)",
+        "hex": "#8C6D37"
+      }
+    },
+    "furnace": {
+      "orange": {
+        "value": "#FF6D00",
+        "type": "color",
+        "description": "5% Thermal exhaust, furnace boiler vents, telemetry alert beacon",
+        "rgb": "rgb(255, 109, 0)",
+        "rgba": "rgba(255, 109, 0, 1.0)",
+        "hex": "#FF6D00"
+      },
+      "crimson": {
+        "value": "#B42828",
+        "type": "color",
+        "description": "Covenant emblem field, S-tier stat rating, warning seal",
+        "rgb": "rgb(180, 40, 40)",
+        "rgba": "rgba(180, 40, 40, 1.0)",
+        "hex": "#B42828"
+      },
+      "glow_amber": {
+        "value": "#FFA000",
+        "type": "color",
+        "description": "Piston combustion glow, optical targeting aperture",
+        "rgb": "rgb(255, 160, 0)",
+        "rgba": "rgba(255, 160, 0, 0.85)",
+        "hex": "#FFA000"
+      }
+    }
+  },
+  "semantic": {
+    "canvas_bg": "{color.parchment.base.value}",
+    "panel_bg": "{color.parchment.subtle.value}",
+    "panel_border": "{color.gunmetal.base.value}",
+    "panel_border_gold": "{color.brass.base.value}",
+    "text_hero": "{color.gunmetal.deep.value}",
+    "text_primary": "{color.gunmetal.base.value}",
+    "text_secondary": "{color.gunmetal.muted.value}",
+    "text_gold": "{color.brass.antique.value}",
+    "badge_primary": "{color.furnace.crimson.value}",
+    "indicator_hot": "{color.furnace.orange.value}",
+    "indicator_rated_s": "{color.furnace.crimson.value}",
+    "drafting_grid": "{color.parchment.grid_line.value}",
+    "drafting_crosshair": "{color.parchment.grid_crosshair.value}"
+  },
+  "css_variables": {
+    "--fg-bg-parchment": "#EBEEF2",
+    "--fg-bg-panel": "#F4F6F8",
+    "--fg-grid-line": "rgba(216, 222, 230, 0.75)",
+    "--fg-grid-cross": "rgba(189, 199, 212, 0.9)",
+    "--fg-metal-deep": "#14171D",
+    "--fg-metal-base": "#1C1F26",
+    "--fg-metal-iron": "#2B303C",
+    "--fg-metal-muted": "#505869",
+    "--fg-brass-gold": "#C5A059",
+    "--fg-brass-lite": "#DFBD78",
+    "--fg-brass-dark": "#8C6D37",
+    "--fg-heat-orange": "#FF6D00",
+    "--fg-covenant-red": "#B42828"
+  }
+}

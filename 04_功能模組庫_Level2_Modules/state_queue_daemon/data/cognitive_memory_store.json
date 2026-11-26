@@ -1,0 +1,34 @@
+{
+  "total_memories": 1,
+  "memories": [
+    {
+      "memory_id": 1,
+      "memory_key": "MEM-75B3F2BFAA5EF8ED",
+      "task_id": "TASK-EVOLVE-001",
+      "module_id": "PG-MOD-39",
+      "category": "AUTONOMOUS_INSIGHT",
+      "summary": "Execution insight for PG-MOD-39 at TIER_1_FREE_LOCAL (Conf 0.99) [Fault: NOMINAL]",
+      "context_json": "{\"confidence\": 0.99, \"damping_scalar\": 1.05, \"metrics\": {\"confidence\": 0.99, \"damping_scalar\": 1.05, \"fault_signature\": \"NOMINAL\", \"gates_passed\": 4, \"vram_peak_mb\": 15200.0}, \"module_id\": \"PG-MOD-39\", \"stage\": \"TIER_1_FREE_LOCAL\", \"target_brain\": \"LOCAL_ZERO_COST\", \"task_id\": \"TASK-EVOLVE-001\", \"vram_peak_mb\": 15200.0}",
+      "reinforcement_score": 0.99,
+      "times_recalled": 0,
+      "staged_at": 1795107552.9452128,
+      "last_recalled_at": null,
+      "context": {
+        "confidence": 0.99,
+        "damping_scalar": 1.05,
+        "metrics": {
+          "confidence": 0.99,
+          "damping_scalar": 1.05,
+          "fault_signature": "NOMINAL",
+          "gates_passed": 4,
+          "vram_peak_mb": 15200.0
+        },
+        "module_id": "PG-MOD-39",
+        "stage": "TIER_1_FREE_LOCAL",
+        "target_brain": "LOCAL_ZERO_COST",
+        "task_id": "TASK-EVOLVE-001",
+        "vram_peak_mb": 15200.0
+      }
+    }
+  ]
+}

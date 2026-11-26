@@ -1,0 +1,14 @@
+{
+  "injections": [
+    {
+      "type": "SHADER_OVERLOAD",
+      "ratio": 0.95,
+      "expected_damping": 1.35
+    },
+    {
+      "type": "VRAM_SURGE",
+      "vram_gb": 54.2,
+      "expected_action": "E_STOP"
+    }
+  ]
+}

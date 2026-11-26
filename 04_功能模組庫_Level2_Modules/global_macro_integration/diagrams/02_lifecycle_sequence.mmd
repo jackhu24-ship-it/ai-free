@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant Main as Main Compute Stream
+    participant Stream2 as Non-Default CUDA Stream
+    participant Gateway as Actuation Reflex Gateway
+    participant Pilot as pg-pilot / pg-twin
+    participant LoRA as Synaptic LoRA Engine
+
+    Main->>Stream2: record_event() at Critic 33% Window
+    Stream2->>Stream2: Zero-Copy FFI Guard & 4D Anchor Check
+    Stream2-->>Gateway: Emit Residual e & Curvature Metrics
+    alt e > 0.25 or VRAM > 50.0GB
+        Gateway->>Pilot: Trigger Hardware IRQ (Bypass High-Level Loop)
+        Pilot->>Pilot: Engage Escape Cone (-6.5m/s2 & 1.35x Damping)
+    else Nominal (e <= 0.08)
+        Gateway->>Pilot: Pack 64B CAN-FD / SOME-IP Nominal Frame
+    end
+    Gateway->>LoRA: Append Verified Trajectory to JSONL
+    LoRA->>LoRA: Solidify Synaptic LoRA Weights & 2-Pass ZDR (0xAA->0x00)

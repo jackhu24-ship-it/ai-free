@@ -1,0 +1,22 @@
+{
+  "batch_id": "BATCH_SW_PARTS_001",
+  "units": "meters",
+  "components": [
+    {
+      "part_name": "Bracket_A01",
+      "length": 0.12,
+      "width": 0.08,
+      "thickness": 0.015,
+      "hole_diameter": 0.01,
+      "fillet_radius": 0.005
+    },
+    {
+      "part_name": "Flange_B02",
+      "length": 0.15,
+      "width": 0.15,
+      "thickness": 0.020,
+      "hole_diameter": 0.012,
+      "fillet_radius": 0.008
+    }
+  ]
+}

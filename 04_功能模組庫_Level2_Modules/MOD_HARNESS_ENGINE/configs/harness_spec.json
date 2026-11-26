@@ -1,0 +1,52 @@
+{
+  "harness_project": "PG-MOD-27-HARNESS-MASTER",
+  "max_voltage_drop_volts": 0.5,
+  "min_bending_radius_multiplier": 3.0,
+  "circuits": [
+    {
+      "wire_id": "W-RD-2.5",
+      "gauge_awg": 14,
+      "cross_section_mm2": 2.5,
+      "length_m": 3.2,
+      "rated_current_a": 15.0,
+      "resistance_ohm_per_m": 0.0075
+    },
+    {
+      "wire_id": "W-BK-0.75",
+      "gauge_awg": 18,
+      "cross_section_mm2": 0.75,
+      "length_m": 1.5,
+      "rated_current_a": 4.5,
+      "resistance_ohm_per_m": 0.0245
+    },
+    {
+      "wire_id": "W-WH-1.25",
+      "gauge_awg": 16,
+      "cross_section_mm2": 1.25,
+      "length_m": 2.8,
+      "rated_current_a": 8.0,
+      "resistance_ohm_per_m": 0.0145
+    }
+  ],
+  "zones": [
+    "Engine_Compartment",
+    "Dashboard",
+    "Cabin_Floor",
+    "Doors",
+    "Tailgate"
+  ],
+  "connectors": [
+    {
+      "connector_id": "C-101",
+      "type": "Delphi_630_3P",
+      "sealed": true,
+      "pin_count": 3
+    },
+    {
+      "connector_id": "C-202",
+      "type": "Ground_Lug_M6.5",
+      "sealed": false,
+      "pin_count": 6
+    }
+  ]
+}

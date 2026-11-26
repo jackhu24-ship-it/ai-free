@@ -1,0 +1,6 @@
+graph LR
+    Command[EEA Netlist Input] -->|Clearance & Trace Width Guard| Limit{Electrical DRC Passed?}
+    Limit -->|Yes| Route[Generate Gerbers & STEP Files]
+    Limit -->|No| Emergency[Trigger ASIL-D Circuit Breaker E-STOP]
+    Emergency --> WIPE[2-Pass ZDR Secure Wipe 0.00MB Residual]
+    Route --> Audit[Sign WORM-KICAD Cryptographic Receipt]

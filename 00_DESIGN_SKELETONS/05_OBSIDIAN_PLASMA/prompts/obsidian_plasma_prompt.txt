@@ -1,0 +1,34 @@
+# ==============================================================================
+# PHANToM Grid :: Obsidian Plasma Dreadnought Prompt Formula (CTA Outro)
+# Template Version: v1.0.0-PROMPT-OBSIDIAN-PLASMA
+# Style: Warhammer 40K Dark Luxury Obsidian & Gold Dreadnought x Cosmic Twilight
+# Canvas Aspect: 9:16 (Portrait Low-Angle Hero Outro Framing)
+# ==============================================================================
+
+[POSITIVE_PROMPT_TEMPLATE]
+cinematic concept art, monumental low-angle bottom-up perspective 9:16, masterpiece, 8k resolution,
+subject: [FLAGSHIP_NAME], supreme obsidian and champagne gold imperial dreadnought hovering majestically in deep space,
+perspective & framing:
+- dramatic upward camera tilt looking up at the ship prow from below, overwhelming sense of godlike scale,
+- streamlined metallic obsidian black hull plating with polished specular reflections,
+- intricate baroque champagne gold filigree trims and sculpted imperial ornaments,
+- layered symmetrical wing-like armor fins protruding gracefully from both flanks,
+- dual flank batteries of quad heavy kinetic cannons mounted on golden articulated turrets,
+- prow center: vertical glowing rift housing an exposed pulsating blue-violet plasma core (#818CF8, #60A5FA),
+- rear thrusters: four colossal sublight reaction engines emitting intense violet-white plasma glow (#C084FC) and atmospheric halo,
+lighting & environment:
+- deep space twilight backdrop with subtle warm cosmic dust clouds and distant starlight,
+- volumetric lighting piercing through the engine halos and illuminating the gold filigree,
+- raytraced reflections, unreal engine 5 render, hyper-detailed mechanical greebles, AAA cinematic still
+
+[NEGATIVE_PROMPT_TEMPLATE]
+blurry, low quality, high angle dive, rusted scrap, cheap plastic, flat lighting, 
+cartoon, oversaturated neon cyber, tilted perspective, distorted fins
+
+[REPLACEABLE_PARAMETERS_GUIDE]
+# Parameter 1: [FLAGSHIP_NAME]
+#   Example: "Obsidian-Class Imperator Dreadnought", "Eclipse Sovereign Flagship"
+# Parameter 2: [PLASMA_COLOR]
+#   Example: "pulsating blue-violet plasma (#818CF8)", "solar emerald ion rift"
+# Parameter 3: [WING_FIN_COUNT]
+#   Example: "layered triple wing-like armor fins"

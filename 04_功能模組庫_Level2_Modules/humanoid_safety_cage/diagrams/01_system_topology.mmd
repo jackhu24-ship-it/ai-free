@@ -1,0 +1,32 @@
+graph TD
+    subgraph System2 [System 2 High-Level Brain 1-5Hz]
+        VLM[VLM 語意理解與多步驟推理]
+        WORLD[世界動作模型 WAM 幾何預演]
+    end
+
+    subgraph System1 [System 1 Motor Cortex 10-50Hz]
+        VLA[VLA 動作生成模型]
+        DIFF[Diffusion Policy 平滑軌跡去噪]
+    end
+
+    subgraph SafetyCage [PG-MOD-48 Safety Cage 1000Hz]
+        WBC[WBC 全身動力學解算器]
+        CONE[摩擦錐 Friction Cone 邊界監控]
+        SING[奇異點與過載硬防護]
+        DAMP[1.35x 剛性阻尼防摔閘道]
+    end
+
+    subgraph Hardware [Physical Actuators & Joints]
+        FOC[PMSM 關節 FOC 電流環]
+        SENSORS[IMU / 6-DOF 腳底力矩感測器]
+    end
+
+    VLM --> VLA
+    WORLD --> DIFF
+    VLA --> DIFF
+    DIFF --> WBC
+    SENSORS --> WBC
+    WBC --> CONE
+    CONE --> SING
+    SING --> DAMP
+    DAMP --> FOC

@@ -4,7 +4,7 @@
 Five-Agent AI OS 桌面 CAD 即時檢視器 (cad_viewer_gui.py)
 作者：🛠️ 小開 (Agent_Coder)
 審查：🐎 小馬 (Agent_Reviewer)
-統籌：👑 小幫手 (Agent_PM)
+統籌：👑 小米 (Agent_PM)
 
 功能：
 1. 直接在桌面開啟獨立 CAD 圖紙檢視器視窗 (免開 AutoCAD 也能直接看圖)

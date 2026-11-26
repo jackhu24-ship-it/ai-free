@@ -1,0 +1,17 @@
+sequenceDiagram
+    autonumber
+    actor Host as Host Orchestrator
+    participant P1 as Phase 1: Ingress
+    participant P2 as Phase 2: Staging
+    participant P3 as Phase 3: Compute
+    participant P4 as Phase 4: Governance
+
+    Host->>P1: execute(ray_angles, droplet_density, plasma_dist, sun_elev, I_peak)
+    P1->>P1: Assert bounds & Nan/Inf check
+    P1->>P2: Forward valid FP32 tensors
+    P2->>P2: Check VRAM budget (< 50GB)
+    P2->>P3: Dispatch to Triton SRAM / FP32 kernel
+    P3->>P3: Apply 1.35x damping if I_peak > 100kA
+    P3->>P4: Forward output HDR tensor [0.0, 1.0]
+    P4->>P4: 2-Pass ZDR Overwrite (0xAA -> 0x00)
+    P4-->>Host: Return WORM-OPTO37 Receipt & Clean Status (0.00MB)

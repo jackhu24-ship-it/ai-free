@@ -1,0 +1,8 @@
+flowchart TD
+    SRC["經驗來源: 真實踩坑紀錄 (人工整理)"] --> CAND["候選技能: code + 測試案例"]
+    CAND --> SC["靜態檢查 AST"]
+    SC --> SB["沙盒內執行測試案例"]
+    SB -->|全過| LIB["skills.json 技能庫"]
+    SC -->|違規| REJ["拒絕入庫"]
+    SB -->|失敗/逾時| REJ
+    LIB --> RE["revalidate_all 定期重驗"]

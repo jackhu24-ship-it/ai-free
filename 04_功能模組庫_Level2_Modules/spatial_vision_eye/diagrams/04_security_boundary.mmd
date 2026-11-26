@@ -1,0 +1,20 @@
+graph LR
+    subgraph Zone0 [Zone 0: Nominal Clear Field]
+        N1(VRAM: 0.0 - 45.0 GB)
+        N2(SRAM Latency: <= 1.85 us)
+        N3(Depth Residual: <= 0.06 m)
+        N4(Kinematic Damping: 1.00x)
+    end
+    subgraph Zone1 [Zone 1: Warning Occlusion Zone]
+        T1(VRAM: 45.0 - 50.0 GB)
+        T2(Depth Residual: 0.06 - 0.12 m)
+        T3(Damping Jump: 1.35x Active)
+    end
+    subgraph Zone2 [Zone 2: ASIL-D Meltdown]
+        M1(VRAM: >= 50.0 GB Hard E-STOP)
+        M2(Depth Residual: > 0.12 m Rupture)
+        M3(FTTI Lock: <= 50.0 ms)
+        M4(2-Pass ZDR Purge)
+    end
+    Zone0 --> Zone1
+    Zone1 --> Zone2

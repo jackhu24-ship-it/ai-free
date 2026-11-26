@@ -4,7 +4,7 @@
 Five-Agent AI OS 輕量級 Python MCP Server 工具 (lightweight_mcp_server.py) - 終極旗艦版 (方案 A + B + C)
 =============================================================================
 作者：🛠️ 小開 (Agent_Coder)
-統籌：👑 小幫手 (Agent_PM)
+統籌：👑 小米 (Agent_PM)
 調研：👁️ 小Ｏ (Agent_Research)
 審查：🐎 小馬 (Agent_Reviewer)
 

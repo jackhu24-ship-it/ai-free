@@ -1,6 +1,6 @@
 """
 Veo3GeneratorPipelineIntegration - Third Office Dual-Stream Pipeline Hook
-Implementation aligned with '隨時候命的指揮所小幫手.pdf' 7-File Fixed Scaffolding.
+Implementation aligned with '隨時候命的指揮所小米.pdf' 7-File Fixed Scaffolding.
 Features:
 - Connects Veo3Generator to Third Office production pipeline
 - Direct routing to G drive vault Videos_1080P/

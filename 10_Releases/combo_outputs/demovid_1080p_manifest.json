@@ -1,0 +1,28 @@
+{
+  "project": "PHANToM_Grid_Sovereign",
+  "resolution": "1920x1080 (1080P 60fps)",
+  "voice_engine": "Edge-TTS (zh-TW-YunJheNeural / en-US-GuyNeural)",
+  "audio_mixing": "-28dB ambient pad | 50ms fade | 80ms crossfade",
+  "pointer_tracking": "Dynamic Bezier Red/Gold Spotlight Pointer",
+  "scenes": [
+    {
+      "scene": 1,
+      "time": "00:00-00:30",
+      "title": "Problem & ASIL-D Sovereign Architecture",
+      "focus": "[120, 180, 860, 520]"
+    },
+    {
+      "scene": 2,
+      "time": "00:30-01:15",
+      "title": "Live 27-Arsenal Hub & Rust/Triton Kernel",
+      "focus": "[240, 260, 1420, 780]"
+    },
+    {
+      "scene": 3,
+      "time": "01:15-02:00",
+      "title": "50GB VRAM Breaker & ZDR 0.00MB Proof",
+      "focus": "[300, 400, 1600, 900]"
+    }
+  ],
+  "status": "READY_1080P_STORYBOARD"
+}

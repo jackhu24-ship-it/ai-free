@@ -1,0 +1,18 @@
+# ==============================================================================
+# PHANToM GRID - TASK SPECIFICATION (PG-MOD-29-MOLD)
+# ==============================================================================
+metadata:
+  module_id: "PG-MOD-29-MOLD"
+  version: "1.0.0"
+  author: "Jack Hu (霸丸哥)"
+  security_clearance: "ASIL-D / LAW-ENG-09 WORM COMPLIANT"
+  target_part: "Auto_Bracket_Die"
+
+specifications:
+  min_draft_angle_deg: 1.5
+  shrinkage_rate: 1.0045 # ABS Nominal
+  parting_gap_max_mm: 0.005
+  clamp_force_ton_max: 350.0
+  max_ram_mb: 16384
+  max_vram_mb: 20480
+  conformal_cooling_diameter_mm: 8.0

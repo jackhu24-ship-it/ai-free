@@ -1,0 +1,24 @@
+{
+  "ingress_latency_us": 0.1,
+  "passed": true,
+  "verdict": "APPROVED_AND_RENDERED",
+  "hardware_mode": "SIL_MOCK",
+  "damping_scalar": 1.35,
+  "damping": 1.35,
+  "vram_breaker_tripped": false,
+  "tmr_seu_corrected": true,
+  "commander_gate_locked": false,
+  "effective_h1_pt": 48.0,
+  "fmeda": {
+    "spfm_pct": 99.42,
+    "lfm_pct": 94.15,
+    "pmhf_fit": 4.8
+  },
+  "rtm_trace_id": "REQ-DEVSEC-001->TC-SS-001",
+  "distilled_skill_key": "DEVSEC_CINEMA::TMR_HEALED",
+  "violations": [],
+  "zdr_passes": "0xAA -> 0x55 -> 0x00",
+  "zdr_verified": true,
+  "zdr_residual_mb": 0.0,
+  "worm_receipt_id": "WORM-DEVSEC-SS-46FA8BB99E001457"
+}

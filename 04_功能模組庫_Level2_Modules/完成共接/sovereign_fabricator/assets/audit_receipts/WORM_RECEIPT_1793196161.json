@@ -1,0 +1,115 @@
+{
+  "seal": "PG-WORM-SEAL-VERIFIED",
+  "timestamp": "2026-10-28T22:02:41+0800",
+  "source_sandbox": "C:\\Users\\user\\mirror_sandbox\\module_sovereign_fabricator",
+  "target_destination": "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\module_sovereign_fabricator",
+  "total_files": 26,
+  "total_bytes": 47588,
+  "manifest": {
+    "README.md": {
+      "sha256": "c2a21dae859e9bbf1b226e36830d6388b020ae82c2cc358f50f281f51df3d3f4",
+      "bytes": 2050
+    },
+    "requirements.txt": {
+      "sha256": "b57a6c3f7cf303ff99162e0395888775df51dd24b78371502f452dc0d55489ac",
+      "bytes": 114
+    },
+    "diagrams/01_system_topology.mmd": {
+      "sha256": "79d310b30ef19901680e41c5903e3f8a1ee80e5b47557133b690b4523012d8b8",
+      "bytes": 187
+    },
+    "diagrams/02_lifecycle_sequence.mmd": {
+      "sha256": "c2428087d7d04ed56de73dadcc32f4420a2cf3827b3fbb87812a274bc41abf70",
+      "bytes": 469
+    },
+    "diagrams/03_state_transition.mmd": {
+      "sha256": "f7038878fd972c6d68d58b88624a337486e4a3f36f4476941ca8ac3234453881",
+      "bytes": 565
+    },
+    "diagrams/04_safety_boundaries.mmd": {
+      "sha256": "395de16620329ca8036696bad93bb35ed4048fc933fe82b11238c4dd0b3482ed",
+      "bytes": 383
+    },
+    "docs/SPEC_PG_MOD_FACTORY.md": {
+      "sha256": "31be283ff3660503bb36162e30b19d742e04da7122ceff0035de7c7a7b553279",
+      "bytes": 900
+    },
+    "docs/TABLE_01_DEFENSE_MATRIX.md": {
+      "sha256": "c635e5faeb74dd87d3fb20ae07e536dc96f399d6942d65de8ed03d95e06ebf01",
+      "bytes": 563
+    },
+    "src/runner.py": {
+      "sha256": "87381e632d3ef2fb0abdce67aa36749e03ee41e20e12dc57e6cc46e4c836e1d5",
+      "bytes": 4380
+    },
+    "src/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "tests/test_closure.py": {
+      "sha256": "48e52024f71f9b81a26db002d619dbfcf4a6fe8e5735c36fe67a357cec46d98e",
+      "bytes": 3515
+    },
+    "tests/__init__.py": {
+      "sha256": "6469b6f12fecfb74ec3635ba8628675e07a3b269fa92959df1b076d949469932",
+      "bytes": 39
+    },
+    "assets/audit_receipts/.gitkeep": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "src/engine/three_act_synthesizer.py": {
+      "sha256": "6238aa18e082c001216ce752bce569bf151568969ecd531edb60c2d3b1228315",
+      "bytes": 5477
+    },
+    "src/engine/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "src/kernels/sandbox_isolator.py": {
+      "sha256": "657614902a670bc1649ed3e6618167ef8b70a42895cb0d47dfb20ec3a99fb1bd",
+      "bytes": 2079
+    },
+    "src/kernels/truth_transfer_kernel.py": {
+      "sha256": "8b0519e94e8253013436bce8e687fab39caa051f22d77efbb758e9807b2c6464",
+      "bytes": 3940
+    },
+    "src/kernels/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "src/__pycache__/__init__.cpython-312.pyc": {
+      "sha256": "6869508317f66e1a00af4dd0a3841a14b51a20b6f35a963b3604acafe90eb6e4",
+      "bytes": 169
+    },
+    "src/engine/__pycache__/three_act_synthesizer.cpython-312.pyc": {
+      "sha256": "31ae78e49cc5e0b2fa017e75df8d0d3285794f6c7c60d885594dbf4b74a69ec3",
+      "bytes": 6934
+    },
+    "src/engine/__pycache__/__init__.cpython-312.pyc": {
+      "sha256": "addbaba4c5450c7e423f8d974f7040baab19463261b9a25f04ab55f98aea9096",
+      "bytes": 176
+    },
+    "src/kernels/__pycache__/sandbox_isolator.cpython-312.pyc": {
+      "sha256": "d0f671bfe9f8234d52ebb47f6a40c329f7d67aed24ec5e043af1f59b48e052ed",
+      "bytes": 3751
+    },
+    "src/kernels/__pycache__/truth_transfer_kernel.cpython-312.pyc": {
+      "sha256": "78ed05283f2ebca50a688b434bb177241ced19c86cf4ad2246907869a0947909",
+      "bytes": 5755
+    },
+    "src/kernels/__pycache__/__init__.cpython-312.pyc": {
+      "sha256": "726f2d4f680dfdafcb9cbaef4cc4d52abdeef6e509228494c73c8152d9bb95ee",
+      "bytes": 177
+    },
+    "tests/__pycache__/test_closure.cpython-312.pyc": {
+      "sha256": "b1aa2422ff9638a4998e4116c53b4a198c00decd545418d66bb41c70f62edf10",
+      "bytes": 5748
+    },
+    "tests/__pycache__/__init__.cpython-312.pyc": {
+      "sha256": "3171a780d3f656fab04dbd075d0dae9a6c24eb92a8f286029438054a3ac8aa8e",
+      "bytes": 217
+    }
+  },
+  "compliance_status": "PASS"
+}

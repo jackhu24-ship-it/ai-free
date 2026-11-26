@@ -1,0 +1,10 @@
+階段別 (Phase),核心監測指標與合約變數,正常好萊塢規格 (Nominal),臨界超標門檻 (Critical Limit),自動防禦處置動作 (Action),Fallback 逃生路徑 (Fallback Protocol)
+Phase 1: Ingress,相機軌跡曲率突波 (camera_spline_jerk),G-Force <= 0.2g / 軌跡平滑,> 0.5g (鏡頭非預期抖動或越過 180° 軸線),好采鳥自動啟用阻尼平滑，注入安全過渡機位（Cut/Insert）,鎖定固定視角三腳架機位運鏡
+Phase 1: Ingress,USD / OTIO 語法完整性 (schema_compliance),100% 通過 Pixar USD / OTIO 驗證,欄位缺失、時鐘對齊失敗或語法破洞,拒絕載入並拋出 Schema 異常，終止非同步隊列,回退至純文字分鏡表手動校正
+Phase 2: Staging,ACES 溢色度指標 (gamut_out_of_bounds),0.00% (完全落於 DCI-P3 / AP1),> 0.05% (高光溢出或色度剪裁),啟用 Soft-Knee 柔和高光滾降壓縮演算法,裁切壓縮至標準 Rec.709 色域
+Phase 2: Staging,GPU 顯存佔用水位 (film_vram_peak_gb),<= 45.0 GiB,>= 50.0 GiB (4K 浮點紋理與光追溢出),暫停即時推流，凍結新分配並強制切換至 Tiled 分塊渲染,降級為 ProRes 422 Proxy 離線雙 Pass 渲染
+Phase 3: Compute,測地曲率漂移殘差 (geodesic_drift_residual),e <= 0.08 (標稱平滑),0.08 < e <= 0.15 (時空幾何撕裂/光斑發散),動態 Critic 仲裁器介入，強制注入 1.35x 剛性幾何阻尼,縮小更新步長，連續 5 幀超標凍結關鍵影格
+Phase 3: Compute,音畫同步時鐘差 (av_sync_drift_ms),<= 1.0 ms (無感鎖相),> 5.0 ms (音畫脫節穿幫),觸發硬同步重採樣（Resample），自動對齊 SMPTE 時間碼,丟棄次要環境音，優先保障主對白聲道
+Phase 3: Compute,NCCL 重疊掩蓋率 (comm_overlap_ratio),>= 85% (雙流高並發),< 60% (跨卡通訊阻塞),動態調節 Ring AllReduce 塊大小，切換至非同步優先模式,降級為單卡串行渲染
+Phase 4: Governance,ZDR 記憶體殘留量 (film_buffer_residual),0.00 MB (assert weakref is None),> 0.00 MB (強引用殘留或記憶體洩漏),執行 0xAA -> 0x00 雙重物理位元覆寫清零，強制垃圾回收,觸發硬中斷阻斷出片，安全重置引擎
+Phase 4: Governance,母帶寫入保護與數位指紋 (worm_hash_audit),SHA-256 簽名通過且開啟唯讀鎖,檔案檢測到二次修改或雜湊分叉,鎖死儲存控制器通道，標記母帶損壞並寫入 WORM 違規日誌,拋出 CRITICAL 審計異常，自毀損壞檔案

@@ -7,7 +7,7 @@ PROJ-EXAM-14: 照明控制、降額代償與安全防護引擎 (Lighting Control
 演算法規格：🌊 A05 小深 (Agent_Deep) → 02_Knowledge/Specs/LightingControl_Derating_SafetyProtection_Spec.md
 圖面審查者：👁️ A04 小Ｏ (Agent_LocalVision) → 02_Knowledge/CAD_Specs/LightingControl_DXF_Audit.md
 品質把關者：🐎 A03 小馬 (Agent_Reviewer) → TEST/test_lighting_control_derating_suite.py
-任務總控制：👑 A01 小幫手 (Agent_PM)
+任務總控制：👑 A01 小米 (Agent_PM)
 
 功能亮點：
   1. 生產級照明控制狀態機 (INIT → NORMAL → DERATING → OC_LOCKOUT → EMERGENCY_SHUTDOWN)

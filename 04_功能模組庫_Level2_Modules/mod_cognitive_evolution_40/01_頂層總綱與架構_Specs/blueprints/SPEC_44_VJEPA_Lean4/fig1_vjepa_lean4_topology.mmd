@@ -1,0 +1,37 @@
+flowchart TD
+    subgraph Strategic_Input["🧠 戰略決策與動作輸入 (Tier 1)"]
+        AgentAction["智能體決策動作 a(t)<br>(自駕轉角/煞車/金融原子結算工單)"]
+        SystemState["當前觀測狀態 s(t)<br>(感知特徵嵌入 / 狀態機位元組)"]
+    end
+
+    subgraph World_Model["🌍 Tier 3: Meta V-JEPA 潛在因果世界模型 (Room 2)"]
+        Encoder["V-JEPA 抽象特徵編碼器<br>(抗相機抖動/光照雜訊，壓縮為抽象嵌入 z(t))"]
+        LatentPredictor["潛在空間動態因果預測器 T(z_t, a_t)<br>(推演未來 15 秒情境軌跡 z_pred)"]
+        VRAMSentry{"顯存守護哨兵<br>(小於 50GB 熔斷天條)"}
+    end
+
+    subgraph Formal_Gate["📐 Tier 2: Lean 4 形式化驗證海關 (小米雙簽)"]
+        TheoremEngine["Lean 4 互動定理證明器<br>(微內核 Trusted Kernel)"]
+        StateMachineInvariant["狀態機安全不變量證明<br>(state_machine_safe.lean)"]
+        ZDRInvariant["ZDR 物理銷毀不變量證明<br>(zdr_purged_proof.lean)"]
+        DoubleSignGate{"海關 SHA-256 雙簽放行"}
+    end
+
+    subgraph Kernel_Execution["⚡ Tier 4: 底層微內核安全執行"]
+        RustExecution["Rust 微內核 / 物理硬體執行"]
+        ZDRCleanup["0xAA 至 0x00 物理清零粉碎 (0.00 MB)"]
+    end
+
+    AgentAction --> Encoder
+    SystemState --> Encoder
+    Encoder --> LatentPredictor
+    LatentPredictor --> VRAMSentry
+    VRAMSentry -->|顯存安全 小於 50GB| TheoremEngine
+    VRAMSentry -->|顯存超標| PruneFallback["🚨 降維剪枝熔斷"]
+    TheoremEngine --> StateMachineInvariant
+    TheoremEngine --> ZDRInvariant
+    StateMachineInvariant --> DoubleSignGate
+    ZDRInvariant --> DoubleSignGate
+    DoubleSignGate -->|Proof Passed 驗證綠燈| RustExecution
+    DoubleSignGate -->|Proof Failed 拒絕執行| RejectRewrite["❌ 駁回重算"]
+    RustExecution --> ZDRCleanup

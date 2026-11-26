@@ -8,7 +8,7 @@ Five-Agent AI OS - 地月深空量子網格 (M115) 與自主蜂群 SARL 神經�
   - 🛠️ 小開 (Agent_Coder)    : 分散式 SARL 蜂群自主強化學習協定與 62.5kHz 高頻數據流同步
   - 👁️ 小Ｏ (LocalVision)    : 終端黑底綠字 (#0D1117/#00FF66) 視覺化蜂群自癒 HUD 診斷
   - 🐎 小馬 (Agent_QA)       : 跨域時延邊界、DLQ 死信隊列與單元測試全覆蓋
-  - 👑 小幫手 (Agent_PM)     : 規格總控、三端同源同步與成果總庫自動分發
+  - 👑 小米 (Agent_PM)     : 規格總控、三端同源同步與成果總庫自動分發
 """
 
 import time
@@ -80,7 +80,7 @@ class AutonomousSwarmSARLHub:
     """分散式 Swarm Autonomous Reinforcement Learning (SARL) 自治神經中樞"""
     def __init__(self):
         self.agents: Dict[str, SwarmAgentSARLState] = {
-            "Agent_PM": SwarmAgentSARLState("Agent_PM", "👑 小幫手", "ACTIVE", 99.5, 0.985, 2.1),
+            "Agent_PM": SwarmAgentSARLState("Agent_PM", "👑 小米", "ACTIVE", 99.5, 0.985, 2.1),
             "Agent_Coder": SwarmAgentSARLState("Agent_Coder", "🛠️ 小開", "ACTIVE", 99.8, 0.992, 1.8),
             "Agent_DeepAlgo": SwarmAgentSARLState("Agent_DeepAlgo", "🌊 小深", "ACTIVE", 99.9, 0.995, 2.4),
             "Agent_QA": SwarmAgentSARLState("Agent_QA", "🐎 小馬", "ACTIVE", 100.0, 0.998, 1.5),

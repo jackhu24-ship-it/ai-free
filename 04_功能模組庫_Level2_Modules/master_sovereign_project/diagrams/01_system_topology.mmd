@@ -1,0 +1,8 @@
+graph TD
+    Ingress["Phase 1: Ingress Gateway (Spec & Directives)"] --> Staging["Phase 2: Staging & Dual-Brain Allocation"]
+    Staging --> Kernel["Phase 3: Kernel Compute (SRAM <= 1.85us)"]
+    Kernel --> Breaker{"50GB VRAM Breaker & 1.35x Damping"}
+    Breaker -->|Overload| Meltdown["ASIL-D E-STOP & SIGKILL Guard"]
+    Breaker -->|Nominal| Gov["Phase 4: Governance & 2-Pass ZDR (0.00MB)"]
+    Meltdown --> Gov
+    Gov --> Telemetry["Port 9090 Telemetry Stream & WORM Receipt"]

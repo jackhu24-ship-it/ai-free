@@ -1,0 +1,24 @@
+flowchart LR
+    subgraph Input [圖面輸入]
+        DWG["AutoCAD 圖面實體"]
+        UserNotes["外部規範與 BOM 總表"]
+    end
+
+    subgraph Inspector [5階解構核心]
+        S1["標題欄解析器"]
+        S2["圖層分類器"]
+        S3["空間視口校驗器"]
+        S4["技術備註審查器"]
+        S5["球標-BOM 比對器"]
+    end
+
+    subgraph Egress [審計輸出]
+        Report["FullDrawingAuditReport (JSON)"]
+        WORM["WORM SHA-256 指紋"]
+        ZDR["ZDR 記憶體清零 (0.00MB)"]
+    end
+
+    DWG --> S1 & S2 & S3 & S4 & S5
+    UserNotes --> S4 & S5
+    S1 & S2 & S3 & S4 & S5 --> Report
+    Report --> WORM --> ZDR

@@ -4,7 +4,7 @@
 Five-Agent AI OS 新電腦初始化與乾淨出廠部署腳本 (init_fresh_workspace.py)
 作者：🛠️ 小開 (Agent_Coder)
 審查：🐎 小馬 (Agent_Reviewer)
-統籌：👑 小幫手 (Agent_PM)
+統籌：👑 小米 (Agent_PM)
 
 核心功能：
 1. 自動建立/修復完整目錄結構 (00_System, 01_Memory, 02_Knowledge, DATA, SRC, TEST)
@@ -77,7 +77,7 @@ def init_fresh_memory_log(force_overwrite: bool = False) -> None:
 ## 📅 {datetime.date.today().year} 年決策與進度時間軸
 
 ### 🚀 系統出廠初始化 (Day-0)
-- [{today_str}] [PM] 系統於新工作環境執行 Clean Deployment 出廠初始化完成，四大 Agent（小幫手、小開、小馬、小Ｏ）就緒。
+- [{today_str}] [PM] 系統於新工作環境執行 Clean Deployment 出廠初始化完成，四大 Agent（小米、小開、小馬、小Ｏ）就緒。
 
 ---
 *(後續由各 Agent 透過 save_memory 自動追加最新決策)*

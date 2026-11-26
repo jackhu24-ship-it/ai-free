@@ -4,7 +4,7 @@
 Five-Agent AI OS 核心調度主幹 (core_dispatcher.py)
 作者：🛠️ 小開 (Agent_Coder)
 審查：🐎 小馬 (Agent_Reviewer)
-統籌：👑 小幫手 (Agent_PM)
+統籌：👑 小米 (Agent_PM)
 
 核心職責：
 1. 實作 4 大標準資料契約 (TaskRequest, VisionArtifact, CodeArtifact, ReviewVerdict)
@@ -103,7 +103,7 @@ class ReviewVerdict:
 
 @dataclass
 class DispatcherResult:
-    """全管線最終執行結果契約 (由 👑 小幫手 彙整)"""
+    """全管線最終執行結果契約 (由 👑 小米 彙整)"""
     task_id: str
     final_status: str                      # "SUCCESS" | "FAILED_ROLLED_BACK"
     request: TaskRequest

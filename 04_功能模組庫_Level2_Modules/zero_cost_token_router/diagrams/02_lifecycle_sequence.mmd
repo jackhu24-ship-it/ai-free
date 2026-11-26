@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    participant Client as Agent / 7-Inch HUD
+    participant Runner as ZeroCostTokenRunner
+    participant Kernel as TokenGateZDRKernel
+    participant Vault as DPAPI Key Vault & Pitfall Ledger
+    participant ZDR as 2-Pass ZDR & WORM Vault
+
+    Client->>Runner: dispatch(prompt_tokens, complexity, vram_gb, retry_count)
+    Runner->>Kernel: _phase1_ingress(): Measure Latency (<= 1.85us) & Token Count
+    Kernel-->>Runner: ingress_ok, estimated_tokens
+    Runner->>Vault: _phase2_staging(): Query Pitfall Ledger & Check Paid Lock State
+    Vault-->>Runner: vault_locked=True (Default $0), distilled_hit
+    Runner->>Kernel: _phase3_compute(): Route Tier 1/2 ($0) or Gate Tier 3 + 1.35x Damping
+    Kernel-->>Runner: selected_tier, cost_usd ($0.00), damping_scalar
+    Runner->>Vault: Record Sanitized Skill / Pitfall Before Wipe
+    Runner->>ZDR: _phase4_governance(): Overwrite Transient Buffer (0xAA -> 0x00)
+    ZDR-->>Client: Return Routing Verdict + WORM Receipt (0.00MB Residual)

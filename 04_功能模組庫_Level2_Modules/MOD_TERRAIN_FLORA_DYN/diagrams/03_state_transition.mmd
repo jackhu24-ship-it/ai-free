@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> INGRESS_CHECK : Load Wind, Water & Soil Tensors
+    INGRESS_CHECK --> STAGING_GRID : Bounds Valid (k>0, h>=0, phi in 0..1)
+    INGRESS_CHECK --> ABORT_BLOCKED : Negative Stiffness / NaN Violation
+    STAGING_GRID --> NOMINAL_DYNAMICS : VRAM <= 50GB & Deflection <= 0.7854 rad
+    STAGING_GRID --> DAMPED_DYNAMICS : Deflection > 0.7854 rad (Engage 1.35x Damping)
+    NOMINAL_DYNAMICS --> EVOLUTION_SYNC : Calibrate Soil Beta & Log Sample
+    DAMPED_DYNAMICS --> EVOLUTION_SYNC : Log Extreme Canopy Gust Reflex to LoRA
+    EVOLUTION_SYNC --> ZDR_PURGE : 2-Pass Wipe Verified (0.00MB Residual)
+    ABORT_BLOCKED --> [*]
+    ZDR_PURGE --> [*]

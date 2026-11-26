@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    participant Agent as AI Agent / Orchestrator (Brain)
+    participant Runner as Track A State Machine (runner.py)
+    participant Engine as Track B Renderer (dynamic_renderer.py)
+    participant Gate as Collision & FPS Gate Kernel
+    participant WORM as WORM Audit Vault
+
+    Agent->>Runner: Pass Diagram AST Payload (Type, Nodes, Edges)
+    Runner->>Gate: Validate Node Count <= 60 & Schema Integrity
+    Gate-->>Runner: Schema Locked (Zero-Dependency Mode)
+    Runner->>Engine: Synthesize Interactive SVG/2.5D Flow & Physics Animations
+    Engine->>Gate: Verify Bounding-Box Non-Overlap & Render Budget
+    alt High Density / FPS Drop (< 60 FPS)
+        Gate->>Engine: Inject 1.35x Spacing Damping & Reduce Particle Load
+    end
+    Engine-->>Runner: Emit Self-Contained Single-File .html Artifact
+    Runner->>WORM: Execute 2-Pass ZDR Wipe (0.00MB) & Sign WORM Receipt

@@ -405,62 +405,117 @@ def generate_degradation_svg(output_path: str) -> str:
     return str(out)
 
 
+def _bms_interactive():
+    while True:
+        print("""
+請選擇 pg-bms 操作 (直接輸入數字 1-4，或按 Q 退出)：
+
+  [1] ⚡ 執行戴維寧等效電路放電模擬 (simulate: Cycle=50, 20A, 25°C)
+  [2] 🔋 檢測電池包健康度 SOH、剩餘壽命 RUL 與熱失控門禁 (health)
+  [3] 📈 產出 1000x650 電池衰減與電芯平衡向量圖表 (curve SVG)
+  [4] 📋 顯示神兵規格摘要 (info)
+  [Q] 🚪 退出選單
+""", flush=True)
+        try:
+            c = input("👑 請輸入選項 [1-4/Q] > ").strip().lower()
+        except (EOFError, KeyboardInterrupt):
+            return 0
+        if c in ["q", "quit", "exit"]:
+            print("已退出 pg-bms 控制台。", flush=True)
+            return 0
+        if not c:
+            continue
+        print(f"\n>>> [執行中] 正在啟動選項 [{c}]...", flush=True)
+        if c in ["1", "s", "simulate"]:
+            soh = SOHNeuralPredictor.predict_soh(50)
+            ecm = TheveninECM(soh=soh, temp_c=25.0)
+            res = ecm.step(20.0, 1.0)
+            print(f"[SIMULATE] Cycle=50 | SOH={soh*100:.1f}% | Temp=25.0°C", flush=True)
+            print(f"           Current=20.0A | Terminal Vt={res['v_t']:.3f}V | OCV={res['ocv']:.3f}V", flush=True)
+            print(f"           R0={res['r0']*1000:.2f} mOhm | Heat Loss={res['p_loss_w']:.2f} W", flush=True)
+        elif c in ["2", "h", "health"]:
+            rul = SOHNeuralPredictor.predict_rul_cycles(0.92)
+            gate = ThermalRunawayGate()
+            gate_res = gate.record_temperature(time.time(), 25.0)
+            print(f"[HEALTH] SOC=85.0% | SOH=92.0% | RUL={rul} cycles", flush=True)
+            print(f"         Contactor State: {gate_res['contactor_state']} | Status: {gate_res['trip_reason']}", flush=True)
+        elif c in ["3", "c", "curve"]:
+            path = generate_degradation_svg("bms_cell_degradation_curve.svg")
+            print(f"[CURVE] SVG Telemetry HUD successfully generated: {path}", flush=True)
+        elif c in ["4", "i", "info"]:
+            print("  - Thevenin Equivalent Circuit Model (ECM) discrete calculus", flush=True)
+            print("  - Coulomb Counting SOC & SOH Degradation Neural Predictor", flush=True)
+            print("  - Early Thermal Runaway Contactor Trip (dT/dt > 1.5°C/s)", flush=True)
+        else:
+            print(f"[⚠️ 提示] 未知選項 '{c}'，請輸入 1-4 或 Q。", flush=True)
+        try:
+            post = input("\n── ✅ 作業完成，以上為完整資料。按 Enter 返回主選單 (或輸入 Q 退出) ── ").strip().lower()
+            if post in ["q", "quit", "exit"]:
+                return 0
+        except (EOFError, KeyboardInterrupt):
+            return 0
+
+
 def cli_main():
+    if sys.platform == "win32":
+        try:
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)
+            sys.stderr.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)
+        except Exception:
+            pass
     parser = argparse.ArgumentParser(description="PHANTOM GRID :: Battery Neural Predictor (pg-bms)")
     subparsers = parser.add_subparsers(dest="command", help="Sub-commands")
 
-    # simulate
     sim_p = subparsers.add_parser("simulate", help="Run Thevenin ECM simulation")
     sim_p.add_argument("--cycles", type=int, default=1, help="Cycle age")
     sim_p.add_argument("--current", type=float, default=20.0, help="Discharge current (A)")
     sim_p.add_argument("--temp", type=float, default=25.0, help="Temperature (°C)")
 
-    # health
     hlth_p = subparsers.add_parser("health", help="Inspect SOH & RUL")
     hlth_p.add_argument("--soc", type=float, default=0.85, help="Current SOC [0..1]")
     hlth_p.add_argument("--soh", type=float, default=0.92, help="Current SOH [0..1]")
     hlth_p.add_argument("--temp", type=float, default=25.0, help="Cell temp (°C)")
 
-    # curve
     crv_p = subparsers.add_parser("curve", help="Generate SVG degradation telemetry HUD")
     crv_p.add_argument("--output", type=str, default="bms_cell_degradation_curve.svg", help="Output SVG path")
 
-    # info
     subparsers.add_parser("info", help="Display tool manifest & specifications")
 
     args = parser.parse_args()
     if not args.command or args.command == "info":
-        print("==================================================================")
-        print("  PHANTOM GRID :: BATTERY NEURAL PREDICTOR (pg-bms)")
-        print("  車載高壓 BMS 電池健康小波預測神經儀 (15th Sovereign Weapon)")
-        print("==================================================================")
-        print("  Capabilities:")
-        print("  - Thevenin Equivalent Circuit Model (ECM) discrete calculus")
-        print("  - Coulomb Counting SOC & SOH Degradation Neural Predictor")
-        print("  - Early Thermal Runaway Contactor Trip (dT/dt > 1.5°C/s)")
-        print("  - 16-Cell Series Pack Balance & Delta-V Telemetry")
-        print("  - Pure Vector 1000x650 HUD Output (bms_cell_degradation_curve.svg)")
-        print("==================================================================")
+        print("==================================================================", flush=True)
+        print("  PHANTOM GRID :: BATTERY NEURAL PREDICTOR (pg-bms)", flush=True)
+        print("  車載高壓 BMS 電池健康小波預測神經儀 (15th Sovereign Weapon)", flush=True)
+        print("==================================================================", flush=True)
+        print("  Capabilities:", flush=True)
+        print("  - Thevenin Equivalent Circuit Model (ECM) discrete calculus", flush=True)
+        print("  - Coulomb Counting SOC & SOH Degradation Neural Predictor", flush=True)
+        print("  - Early Thermal Runaway Contactor Trip (dT/dt > 1.5°C/s)", flush=True)
+        print("  - 16-Cell Series Pack Balance & Delta-V Telemetry", flush=True)
+        print("  - Pure Vector 1000x650 HUD Output (bms_cell_degradation_curve.svg)", flush=True)
+        print("==================================================================", flush=True)
+        if not args.command and sys.stdin.isatty():
+            _bms_interactive()
         return
 
     if args.command == "simulate":
         soh = SOHNeuralPredictor.predict_soh(args.cycles)
         ecm = TheveninECM(soh=soh, temp_c=args.temp)
         res = ecm.step(args.current, 1.0)
-        print(f"[SIMULATE] Cycle={args.cycles} | SOH={soh*100:.1f}% | Temp={args.temp}°C")
-        print(f"           Current={args.current}A | Terminal Vt={res['v_t']:.3f}V | OCV={res['ocv']:.3f}V")
-        print(f"           R0={res['r0']*1000:.2f} mOhm | Heat Loss={res['p_loss_w']:.2f} W")
+        print(f"[SIMULATE] Cycle={args.cycles} | SOH={soh*100:.1f}% | Temp={args.temp}°C", flush=True)
+        print(f"           Current={args.current}A | Terminal Vt={res['v_t']:.3f}V | OCV={res['ocv']:.3f}V", flush=True)
+        print(f"           R0={res['r0']*1000:.2f} mOhm | Heat Loss={res['p_loss_w']:.2f} W", flush=True)
 
     elif args.command == "health":
         rul = SOHNeuralPredictor.predict_rul_cycles(args.soh)
         gate = ThermalRunawayGate()
         gate_res = gate.record_temperature(time.time(), args.temp)
-        print(f"[HEALTH] SOC={args.soc*100:.1f}% | SOH={args.soh*100:.1f}% | RUL={rul} cycles")
-        print(f"         Contactor State: {gate_res['contactor_state']} | Status: {gate_res['trip_reason']}")
+        print(f"[HEALTH] SOC={args.soc*100:.1f}% | SOH={args.soh*100:.1f}% | RUL={rul} cycles", flush=True)
+        print(f"         Contactor State: {gate_res['contactor_state']} | Status: {gate_res['trip_reason']}", flush=True)
 
     elif args.command == "curve":
         path = generate_degradation_svg(args.output)
-        print(f"[CURVE] SVG Telemetry HUD successfully generated: {path}")
+        print(f"[CURVE] SVG Telemetry HUD successfully generated: {path}", flush=True)
 
 
 if __name__ == "__main__":

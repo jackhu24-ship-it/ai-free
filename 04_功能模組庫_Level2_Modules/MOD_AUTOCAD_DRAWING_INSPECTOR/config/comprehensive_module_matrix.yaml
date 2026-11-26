@@ -1,0 +1,33 @@
+# MOD_AUTOCAD_DRAWING_INSPECTOR - Comprehensive System Configuration Matrix
+module_id: MOD_AUTOCAD_DRAWING_INSPECTOR
+module_name: AutoCAD Drawing Inspection & Structural Deconstruction Engine
+version: 1.0.0
+author: Jack Hu (霸丸哥) - Solo HITL Sovereign
+target_path: "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\MOD_AUTOCAD_DRAWING_INSPECTOR"
+
+inspection_pipeline:
+  step_1_title_block:
+    required_fields: ["drawing_name", "project_code", "scale", "revision", "units", "engineer"]
+    default_units: "mm"
+  step_2_layers:
+    required_standard_layers: ["0_OUTLINE", "0_CENTER", "0_HIDDEN", "0_DIM", "0_HATCH"]
+    isolated_inspection_mode: true
+  step_3_space_verification:
+    model_space_scale: "1:1"
+    verify_section_callouts: true
+  step_4_technical_notes:
+    mandatory_clauses: ["material", "surface_finish", "general_tolerance", "heat_treatment"]
+  step_5_balloon_bom_matching:
+    strict_parity: true
+    allow_unreferenced_balloons: false
+
+# PHANToM Grid 四圖一表與白皮書規範矩陣
+four_charts_and_one_table_spec:
+  status: "Integrated"
+  four_charts:
+    chart_1_system_topology: "docs/charts/01_system_topology.mmd"      # 5階宏觀到微觀解構拓樸圖
+    chart_2_state_machine: "docs/charts/02_state_machine.mmd"          # 審圖流程狀態機圖
+    chart_3_data_flow: "docs/charts/03_data_flow.mmd"                  # 圖面圖元萃取與比對資料流圖
+    chart_4_execution_matrix: "docs/charts/04_execution_matrix.mmd"    # 5階門禁驗收矩陣圖
+  one_table:
+    spec_table: "docs/tables/module_specification_matrix.csv"          # 審圖標準與公差邊界總表

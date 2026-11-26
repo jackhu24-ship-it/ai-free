@@ -1,0 +1,16 @@
+stateDiagram-v2
+    [*] --> STANDBY_READY : Boot Tri-Brain & Arm ASIL-D Watchdog
+    STANDBY_READY --> OMNI_ACTIVE : TMR Valid & Formal Invariant OK
+    OMNI_ACTIVE --> TMR_SEU_HEALED : Single-Channel Flip/Cut Corrected
+    TMR_SEU_HEALED --> OMNI_ACTIVE : Trajectory Stabilized (1.35x Damping)
+    OMNI_ACTIVE --> DAMPED_HOLD : EMI Jitter <= 3 Cycles OR Pool >= 90%
+    DAMPED_HOLD --> OMNI_ACTIVE : Link & Thermal Envelope Restored
+    DAMPED_HOLD --> HARD_FUSE_TRIP : Timeout > 3 Cycles
+    OMNI_ACTIVE --> HITL_8PCT_LOCKED : Confidence < 0.95 (Commander Gate)
+    HITL_8PCT_LOCKED --> OMNI_ACTIVE : 7-Inch HUD Approved
+    HITL_8PCT_LOCKED --> HARD_FUSE_TRIP : 7-Inch HUD Rejected
+    OMNI_ACTIVE --> HARD_FUSE_TRIP : Force > 500N OR VRAM > 50GB OR Injection
+    HARD_FUSE_TRIP --> PRE_ZDR_DISTILL : Hardware STO Engaged & HUD Voice Alert
+    OMNI_ACTIVE --> PRE_ZDR_DISTILL : Mission Complete
+    PRE_ZDR_DISTILL --> DOD_3PASS_PURGE : Abstract Rule Saved (Zero PII)
+    DOD_3PASS_PURGE --> [*] : 0xAA->0x55->0x00 Verified (0.00 MB)

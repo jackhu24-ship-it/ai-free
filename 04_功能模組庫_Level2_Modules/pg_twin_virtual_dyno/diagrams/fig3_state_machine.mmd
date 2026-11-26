@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> Ingress: 接收多物理場 CAN-FD 遙測封包
+    Ingress --> Staging: 64B 快取對齊與零拷貝張量映射
+    Staging --> Compute: 物理約束求解與虛擬馬力機動力學推演
+    Compute --> Governance: 驗證輸出邊界與 1.35x 剛性阻尼
+    Governance --> Meltdown: 偵測到 VRAM >= 50GB 或硬體故障
+    Meltdown --> ZDR_Wipe: ASIL-D 硬中斷，執行 2-Pass ZDR
+    Governance --> ZDR_Wipe: 運算結束，執行 2-Pass ZDR (0xAA -> 0x00)
+    ZDR_Wipe --> [*]: 核發 WORM 審計收執，顯存歸零 0.00MB

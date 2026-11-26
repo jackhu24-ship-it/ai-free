@@ -1,0 +1,12 @@
+graph LR
+    TorqueDemand[轉矩與相電流請求] --> LimitCheck{Torque <= 85Nm & Current <= 150A?}
+    LimitCheck -->|安全| RunFOC[執行 SVPWM 高頻變換 (20kHz)]
+    LimitCheck -->|超限| TriggerESTOP[觸發 ASIL-D 全域硬體 E-STOP]
+    
+    RunFOC --> TempCheck{IGBT 溫度 <= 105°C?}
+    TempCheck -->|正常| DriveMotor[驅動三相電機輸出]
+    TempCheck -->|過溫| ApplyDamping[注入 1.35x 轉矩衰減阻尼]
+    ApplyDamping --> DriveMotor
+
+    TriggerESTOP --> WIPE[2-Pass ZDR 實體清零 (0.00MB 殘留)]
+    WIPE --> SignReceipt[簽發 WORM-MOTOR 審計防偽標籤]

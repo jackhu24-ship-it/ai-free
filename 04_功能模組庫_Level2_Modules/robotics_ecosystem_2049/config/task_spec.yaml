@@ -1,0 +1,49 @@
+# =====================================================================
+# PHANToM Grid - PG-MOD-62-ROBOTICS-ECOSYSTEM-2049: Task Specification
+# Pure ASCII Compliant | Includes Table 1 Defense Matrix (Rule 202 Upgraded)
+# =====================================================================
+
+module_identification:
+  module_id: "PG-MOD-62-ROBOTICS-ECOSYSTEM-2049"
+  legacy_alias: "PG-MOD-39-ROBOTICS-ECOSYSTEM-2049"
+  drawer_name: "robotics_ecosystem_2049"
+  source_reference: "Kevin Kelly - 2049 (Ep.3 & Ep.4 Robotics Prediction)"
+  commander: "Xiaomi (Rule 202 Autonomous Critical Upgrade)"
+  sandbox_path: "C:\\Users\\user\\mirror_sandbox\\robotics_ecosystem_2049"
+
+ecosystem_parameters:
+  target_unit_cost_usd: 1400
+  max_payback_months: 18
+  service_pillars: ["SALES_RAAS", "FIELD_DEPLOYMENT", "MAINTENANCE_4S_PHM", "SKILL_CARTRIDGE_TRAINING"]
+  target_task_yield_percent: 99.0
+  predictive_wear_threshold: 0.15
+  damping_scalar_on_drift: 1.35
+  vram_estop_gb: 50.0
+  zdr_passes: ["0xAA", "0x00"]
+  pre_zdr_skill_cartridge_staging: true
+  residual_target_mb: 0.00
+
+table_1_defense_matrix:
+  - stage: "Phase 1: Ingress (Mass Engineering & Cost Tipping Point)"
+    metrics_indicators: "Unit Hardware Cost ($1400), SDK Stability, Payback Months"
+    critical_boundary: "Payback <= 18 months, No heavy custom silicon R&D"
+    trigger_condition: "Payback > 18 months or Heavy Custom Silicon CapEx"
+    fallback_action: "Reject Custom Hardware & Switch to Mature Tier-1 OEM RaaS"
+
+  - stage: "Phase 2: Staging (Sales RaaS & Field Integration)"
+    metrics_indicators: "Workstation Interface Latency, Safety Envelope Calibration"
+    critical_boundary: "100% Collision Envelope Locked, Zero Unintegrated Bare-Metal Sales"
+    trigger_condition: "Legacy Line Protocol Mismatch"
+    fallback_action: "Deploy Standard Edge Adapter & Engage 1.35x Speed Damping"
+
+  - stage: "Phase 3: Compute (Zero-Shot Skill Cartridge & Predictive 4S PHM)"
+    metrics_indicators: "Vertical Task Yield (>=99.0%), Joint Wear Index (<=0.15)"
+    critical_boundary: "Task Yield >= 99.0%, Zero Unplanned Downtime via 4S PHM"
+    trigger_condition: "Task Yield < 99.0% or Joint Wear > 0.15"
+    fallback_action: "Engage 1.35x Damping, Fine-Tune LoRA Cartridge & Dispatch 4S Hot-Swap"
+
+  - stage: "Phase 4: Governance (Pre-ZDR Skill Cartridge Vault & Client IP 2-Pass ZDR)"
+    metrics_indicators: "2-Pass Memory Overwrite (0xAA -> 0x00), SHA-256 WORM Hash"
+    critical_boundary: "Residual Client Telemetry == 0.00 MB & Reusable Skill Cartridge Saved"
+    trigger_condition: "Cycle Closure or Unauthorized Remote Control Attempt"
+    fallback_action: "Distill Sanitized Skill Cartridge, Force 2-Pass Buffer Purge & Lock WORM"

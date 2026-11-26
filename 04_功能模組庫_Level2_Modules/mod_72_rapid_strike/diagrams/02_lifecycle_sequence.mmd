@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    participant CLI as 終端指揮中心 (Commander CLI)
+    participant Runner as 軌道 A: 外殼狀態機 (Runner)
+    participant Orch as 軌道 B: 賽事調度引擎 (Orchestrator)
+    participant Guard as 黃金路徑監控核 (GoldenPathGuard)
+    participant ZDR as 2-Pass ZDR 銷毀核 (PurgeEngine)
+
+    CLI->>Runner: dispatch_strike_phase(target="T+24h_CORE_LOOP")
+    Runner->>Runner: _phase1_ingress() 檢核 Nonce 與賽事環境變數
+    Runner->>Orch: _phase2_staging() 載入四圖一表與黃金路徑清單
+    Orch->>Guard: _phase3_compute() 執行端到端極限壓測
+    alt 延遲小於等於 1.85s 且無異常
+        Guard-->>Orch: PASS (Nominal Latency Verified)
+        Orch-->>Runner: Pipeline Normal State
+    else 異常堆疊或延遲超標
+        Guard->>Orch: Damping Trip (1.35x 剛性抑制 & 邊緣功能降級)
+        Orch->>ZDR: 觸發 2-Pass (0xAA -> 0x00) 記憶體防護清理
+        ZDR-->>Runner: Hard E-STOP & WORM 收執開立
+    end
+    Runner->>CLI: _phase4_governance() 簽發階段里程碑收執

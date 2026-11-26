@@ -1,0 +1,21 @@
+graph LR
+    subgraph Zone0 [Zone 0: Nominal Edge Zone]
+        N1(VRAM: 0.0 - 1.0 GB)
+        N2(Frame Rate: >= 32 FPS)
+        N3(Loop Latency: <= 31.25 ms)
+        N4(Kinematic Damping: 1.00x)
+    end
+    subgraph Zone1 [Zone 1: Warning Throttle Zone]
+        T1(VRAM: 1.0 - 2.0 GB)
+        T2(Frame Rate: 20 - 32 FPS)
+        T3(Speculation Acceptance: Drop below 70 percent)
+        T4(Damping Jump: 1.35x Active)
+    end
+    subgraph Zone2 [Zone 2: ASIL-D Edge Meltdown]
+        M1(VRAM: >= 2.0 GB Hard E-STOP)
+        M2(Frame Rate: < 20 FPS Timeout)
+        M3(FTTI Lock: <= 50.0 ms)
+        M4(2-Pass ZDR Purge)
+    end
+    Zone0 --> Zone1
+    Zone1 --> Zone2

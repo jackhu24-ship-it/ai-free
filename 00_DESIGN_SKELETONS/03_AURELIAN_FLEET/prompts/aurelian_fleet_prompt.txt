@@ -1,0 +1,33 @@
+# ==============================================================================
+# PHANToM Grid :: Aurelian Fleet Heavy Flagship Prompt Formula
+# Template Version: v1.0.0-PROMPT-AURELIAN-FLAGSHIP
+# Style: Warhammer 40K White & Gold Imperial Dreadnought x Baroque Orbital Dawn
+# Canvas Aspect: 9:16 (Portrait Epic Monumental Framing)
+# ==============================================================================
+
+[POSITIVE_PROMPT_TEMPLATE]
+epic cinematic concept art, monumental frontal symmetrical perspective 9:16, masterpiece, 8k resolution,
+subject: [FLAGSHIP_NAME], colossal white and gold imperial cathedral dreadnought hovering at planetary orbital boundary,
+perspective & framing:
+- perfectly centered frontal composition, warship descending directly toward camera with overwhelming majestic authority,
+- top structure: towering gothic cathedral spire adorned with golden double-headed eagle emblem, filigree sunburst arches,
+- hull weaponry: three vertically tiered decks of dual heavy plasma broadside turrets protruding from both flanks,
+- forward armament: two massive six-barrel hex-cluster heavy missile launch pods slung beneath the prow,
+- core: central sunburst halo enclosing a glowing cyan antimatter reactor core with radiant blue corona,
+atmosphere & lighting:
+- orbital dawn atmosphere: upper left brilliant planetary morning sunrise cloud sea, upper right deep navy space with escort frigates in flyby formation,
+- lower right burning atmospheric rift clouds over planet surface,
+- dramatic cinematic rim lighting and backlighting catching the pristine white ceramic lacquer armor and baroque gold filigree,
+- hyper-detailed mechanical joints, raytraced golden reflections, volumetric sunbeams, unreal engine 5 render
+
+[NEGATIVE_PROMPT_TEMPLATE]
+blurry, low quality, asymmetrical framing, tilted horizon, deformed turrets, dark grunge mud, 
+neon cyber aesthetic, flat lighting, oversaturated cartoon, anime face
+
+[REPLACEABLE_PARAMETERS_GUIDE]
+# Parameter 1: [FLAGSHIP_NAME]
+#   Example: "Aurelian-Class High Imperator Dreadnought", "Solaris Sol-Dominion Flagship"
+# Parameter 2: [CORE_GLOW_COLOR]
+#   Example: "intense cyan-blue antimatter corona (#38BDF8)", "blinding solar amber plasma"
+# Parameter 3: [WEAPON_CONFIGURATION]
+#   Example: "triple-deck plasma lances and dual hex-pod torpedo silos"

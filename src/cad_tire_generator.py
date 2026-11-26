@@ -4,7 +4,7 @@
 Five-Agent AI OS 工規 CAD 實戰模組：16 吋汽車標準輪胎與五輻鋁圈工規圖紙自動繪圖系統 (cad_tire_generator.py)
 作者：🛠️ 小開 (Agent_Coder)
 審查：🐎 小馬 (Agent_Reviewer)
-統籌：👑 小幫手 (Agent_PM)
+統籌：👑 小米 (Agent_PM)
 
 圖紙規格與標準：
 1. 輪胎規格：205/55 R16 91V（總外徑 632mm，胎面寬 205mm，輪框直徑 16 吋 / 406.4mm）

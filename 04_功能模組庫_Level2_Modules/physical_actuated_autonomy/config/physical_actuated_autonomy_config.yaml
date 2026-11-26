@@ -1,0 +1,22 @@
+# Configuration for PG-MOD-PHYS-ACTUATED-AUTONOMY
+module:
+  id: "PG-MOD-PHYS-ACTUATED-AUTONOMY"
+  name: "Embodied Physical Neuro-LoRA & Actuation Engine"
+  tier: "LEVEL-2-NEURO-OPERATOR"
+  governance:
+    safety_level: "ASIL-D-READY"
+    isolation: "LAW-ENG-09-SANDBOX"
+    zdr_mode: "2-PASS-PURGE"
+    zdr_passes: 2
+  lora_hyperparameters:
+    rank: 4
+    alpha: 8.0
+    learning_rate: 0.05
+    max_steps: 10
+    loss_target: 0.05
+  thresholds:
+    ptp_lock_budget_us: 1.85
+    foc_reflection_budget_us: 50.0
+    wear_residual_trigger: 0.8
+    damping_factor: 1.35
+    vram_max_mb: 51200

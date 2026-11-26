@@ -1,5 +1,2 @@
 @echo off
-rem ===========================================================================
-rem PHANToM Grid: Master CLI Windows Entrypoint
-rem ===========================================================================
-python "%~dp0phantom_cli.py" %*
+python -u "C:\Users\user\.gemini\antigravity\bin\phantom_runner.py" phantom %*

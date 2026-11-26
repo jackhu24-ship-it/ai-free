@@ -1,0 +1,8 @@
+flowchart LR
+    PROMPT["Off-Chain Sensitive Prompt"] --> ENCLAVE["TEE Hardware Enclave (Slot-Bound Key)"]
+    ENCLAVE -->|"<= 1,500 CU Attestation"| ZK["xark Groth16 Rust Circuit (256-Byte Proof)"]
+    ZK --> MANDATE{"Pull Amount <= Mandate Cap?"}
+    MANDATE -->|"Yes"| ALLOW["Approve Settlement & Stage Lesson"]
+    MANDATE -->|"No"| BLOCK["Block Over-Withdrawal & 1.35x Damping"]
+    ALLOW --> ZDR["2-Pass ZDR Wipe (0.00MB)"]
+    BLOCK --> ZDR

@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> STATE_IDLE: System Boots & Force Sensor Pre-check
+    STATE_IDLE --> STATE_SRAM_KERNEL: Ingress Frame Verified (VRAM < 50GB)
+    STATE_SRAM_KERNEL --> STATE_FMVLA_COMPUTE: SRAM Latency <= 1.85us Verified
+    STATE_FMVLA_COMPUTE --> STATE_DAMPED_THROTTLE: Impact Spike (>85Nm) (Damping = 1.35x)
+    STATE_DAMPED_THROTTLE --> STATE_FMVLA_COMPUTE: Contact Torque Nominal (<=45Nm)
+    STATE_FMVLA_COMPUTE --> STATE_HARD_ESTOP: VRAM >= 50.0GB or Rupture
+    STATE_FMVLA_COMPUTE --> STATE_ZDR_PURGE: Assembly Succeeded (Zero Overload)
+    STATE_HARD_ESTOP --> STATE_ZDR_PURGE: Emergency Brake & Zeroize
+    STATE_ZDR_PURGE --> [*]: Bitwise Clean (0x00) & WORM Sealed

@@ -1,0 +1,12 @@
+stateDiagram-v2
+[*] --> IDLE
+IDLE --> INGRESS_ISOLATION: Receive Contest & Sanitized Payload
+INGRESS_ISOLATION --> TMR_VOTING: Verify DO-254 DAL-A Triple Modular Quorum
+TMR_VOTING --> STAGING_85_10_5: Bind 3s Hook & 80% Title Safe Box
+STAGING_85_10_5 --> COMPUTE_SYNTHESIS: Compile Video, 10p Deck & 12p Plan
+COMPUTE_SYNTHESIS --> DAMPING_SELF_HEAL: Drift > 0.25 -> Engage 1.35x Rigid Damping
+DAMPING_SELF_HEAL --> COMPUTE_SYNTHESIS: Stabilized Within 10 Steps
+COMPUTE_SYNTHESIS --> VRAM_MELTDOWN_TRIP: VRAM > 50.0 GB Hard Cutoff
+COMPUTE_SYNTHESIS --> ZDR_3PASS_PURGE: Execute 0xAA -> 0x55 -> 0x00 Wipe
+VRAM_MELTDOWN_TRIP --> ZDR_3PASS_PURGE: Emergency Tensor Purge
+ZDR_3PASS_PURGE --> [*]: WORM SHA-256 Receipt Sealed

@@ -4,7 +4,7 @@
 Five-Agent AI OS 跨 Agent 即時事件總線與工作流引擎 (SRC/event_bus.py)
 ====================================================================
 作者：🛠️ 小開 (Agent_Coder)
-統籌：👑 小幫手 (Agent_PM)
+統籌：👑 小米 (Agent_PM)
 調研：👁️ 小Ｏ (Agent_Research)
 審查：🐎 小馬 (Agent_Reviewer)
 

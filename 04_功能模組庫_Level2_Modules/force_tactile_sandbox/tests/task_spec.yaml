@@ -1,0 +1,21 @@
+module_id: "PG-MOD-15-FORCE"
+module_name: "Force-based Tactile Damping Sandbox"
+standard: "ASIL-D Functional Safety Guaranteed"
+boundaries:
+  max_sram_latency_us: 1.85
+  warning_vram_gb: 45.0
+  hard_meltdown_vram_gb: 50.0
+  max_contact_torque_nm: 85.0
+  damping_jump_scalar: 1.35
+  zdr_overwrite_passes: 2
+tasks:
+  scenario_a:
+    name: "Golden Path Nominal Tactile Rollout"
+    iterations: 50
+    nominal_vram_gb: 24.0
+  scenario_b:
+    name: "Extreme Chaos Contact Fault Injection"
+    injections:
+      - "FORCE_TORQUE_SPIKE_115NM"
+      - "VRAM_SPIKE_52GB"
+      - "NONCE_REPLAY_ATTACK"

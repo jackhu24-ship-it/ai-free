@@ -4,7 +4,7 @@
 Five-Agent AI OS 實戰模組：智慧型硬體規格標籤解析與零件清冊自動化系統
 作者：🛠️ 小開 (Agent_Coder)
 審查：🐎 小馬 (Agent_Reviewer)
-統籌：👑 小幫手 (Agent_PM)
+統籌：👑 小米 (Agent_PM)
 
 核心功能與合規標準：
 1. Python 3.12+ 現代型別標註與 @dataclass

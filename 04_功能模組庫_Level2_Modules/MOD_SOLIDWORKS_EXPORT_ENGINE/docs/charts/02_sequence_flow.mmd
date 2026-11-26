@@ -1,0 +1,30 @@
+sequenceDiagram
+    %% =========================================================================
+    %% PHANToM GRID - PG-MOD-SW-EXPORT Chart 2: Sequence Flow
+    %% Rule §3.4.38: Four Charts and One Table Seamless Specification
+    %% =========================================================================
+    autonumber
+    actor Sovereign as Jack Hu (Solo HITL)
+    participant Engine as SolidWorksExportEngine
+    participant SW as SldWorks.Application
+    participant Model as swModel (ActiveDoc)
+    participant IndustrialVault as Assets / STEP (CNC)
+    participant WebStudio as Assets / GLB (Showroom)
+    participant WORM as WORM Receipt Storage
+
+    Sovereign->>Engine: Run export_step_glb.py
+    alt SolidWorks Active Session
+        Engine->>SW: Probe GetActiveObject("SldWorks.Application")
+        SW-->>Engine: Connection Established [OK]
+        Engine->>Model: Query ActiveDoc & doc_title
+        Engine->>Model: SaveAs(path.step, 0, 1, None, errs, warns)
+        Model-->>IndustrialVault: Export Validated STEP
+        Engine->>Model: SaveAs(path.glb, 0, 1, None, errs, warns)
+        Model-->>WebStudio: Export Validated GLB
+    else Offline Headless Mode
+        Engine->>IndustrialVault: Compile ISO 10303-21 STEP Spec
+        Engine->>WebStudio: Compile Binary glTF 2.0 (GLB) Container
+        Engine->>Engine: Generate SolidWorks Batch VBA Macro (.bas)
+    end
+    Engine->>WORM: Issue Dual-Track SHA-256 Receipts
+    WORM-->>Sovereign: Export Operation 100% Complete [PASS]

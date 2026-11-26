@@ -1,0 +1,19 @@
+stateDiagram-v2
+    [*] --> STATE_STANDBY: System Boots & Packaging Pre-check
+    STATE_STANDBY --> STATE_IBL_STAGE: T=0.0s (IBL Skybox Loaded)
+    STATE_IBL_STAGE --> STATE_NORMAL_STAGE: T=5.0s (Procedural Rivet Normal Mapped)
+    STATE_NORMAL_STAGE --> STATE_BLOOM_STAGE: T=10.0s (Unreal Bloom & DoF Engaged)
+    STATE_BLOOM_STAGE --> STATE_AUDIO_STAGE: T=15.0s (Web Audio Doppler Synthesized)
+    STATE_AUDIO_STAGE --> STATE_RECORD_FINISH: T=20.0s (MediaRecorder Stream Flushed)
+
+    state "Safety Damping State" as DampingState {
+        NominalDamping: Damping Scalar 1.00x
+        RigidDamping: Damping Scalar 1.35x
+        NominalDamping --> RigidDamping: High Dynamic Jitter / Shader Load > 85%
+        RigidDamping --> NominalDamping: Optical Trajectory Restored
+    }
+
+    STATE_RECORD_FINISH --> STATE_HARD_ESTOP: VRAM >= 50.0GB Detected
+    STATE_RECORD_FINISH --> STATE_ZDR_PURGE: 60 FPS Exported Successfully
+    STATE_HARD_ESTOP --> STATE_ZDR_PURGE: Emergency Brake & Zeroize
+    STATE_ZDR_PURGE --> [*]: Bitwise Clean (0x00) & WORM Sealed

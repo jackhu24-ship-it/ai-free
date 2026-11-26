@@ -1,0 +1,42 @@
+{
+  "module_id": "PG-MOD-43-REAL-HARDWARE-HIL",
+  "timestamp_utc": "2026-11-21T19:14:25Z",
+  "physical_silicon_telemetry": {
+    "gpu": {
+      "hardware_detected": true,
+      "source": "PHYSICAL_INTEL_WMI",
+      "devices": [
+        {
+          "gpu_index": 0,
+          "device_name": "Intel(R) Iris(R) Xe Graphics",
+          "driver_version": "31.0.101.4255",
+          "real_temp_c": 52.0,
+          "real_power_w": 15.0,
+          "vram_used_mb": 430.08,
+          "vram_total_mb": 1024.0
+        }
+      ]
+    },
+    "host_memory": {
+      "physical_ram_total_gb": 15.64,
+      "physical_ram_used_gb": 12.91,
+      "physical_ram_load_pct": 82.6,
+      "power_plugged_ac": true,
+      "battery_pct": 100
+    }
+  },
+  "physical_can_telemetry": {
+    "can_connected": false,
+    "channel": "can0",
+    "status": "NO_PHYSICAL_TRANSCEIVER_PLUGGED",
+    "detail": "[WinError 10047] \u4f7f\u7528\u4e86\u4e00\u500b\u8207\u8981\u6c42\u7684\u901a\u8a0a\u5354\u5b9a\u4e0d\u76f8\u5bb9\u7684\u4f4d\u5740\u3002"
+  },
+  "peak_temp_c": 52.0,
+  "peak_vram_gb": 0.42,
+  "damping_scalar": 1.0,
+  "estop_triggered": false,
+  "safety_eval_latency_us": 383540.0,
+  "zdr_verified": true,
+  "residual_mb": 0.0,
+  "worm_hardware_seal": "WORM-REAL-HW-D1AE314A8B4CDC00"
+}

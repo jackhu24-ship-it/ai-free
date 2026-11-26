@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> Standby
+    Standby --> MacroInspect: User Zoom In
+    MacroInspect --> OrbitRotation: Orbit Active
+    OrbitRotation --> BomExploded: Exploded View
+    BomExploded --> Standby: Reset View
+    Standby --> HardMeltdown: VRAM Over 50GB
+    HardMeltdown --> ZdrPurge: Immediate ESTOP
+    Standby --> ZdrPurge: Video Export Done
+    ZdrPurge --> [*]: ZDR Purge and WORM Receipt Signed

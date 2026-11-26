@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    actor Client as 💼 Enterprise Client / Investor
+    participant Gateway as Commercial Ingress Sentinel
+    participant Engine as Cyber Drone Packaging Engine
+    participant Kernel as Triton Drone Render Kernel
+    participant WebStudio as 3D Web Studio (index.html)
+    participant Governor as 1.35x Damping Governor
+    participant Vault as 2-Pass ZDR & WORM Vault
+
+    Client->>Gateway: Open 3D Showcase Link (Instant Zero-Install)
+    Gateway->>Gateway: Verify Nonce & VRAM Pre-check (<50GB)
+    Gateway->>Engine: Stream Carbon-Fiber Assets & Flight Profile
+    Engine->>Kernel: Request Rotor & Mesh Compute Budget
+    Kernel->>Kernel: Compute Fused Matrix Load (Latency <= 1.85us)
+    Kernel-->>Engine: Budget Cleared (<1.85us Solid 60 FPS)
+    Engine->>WebStudio: Stream 3D Drone, Ion Bloom & Turbine Sound
+    WebStudio->>Governor: Monitor User Gesture & Shader Jitter
+    alt Gesture Spike or Heavy Mesh Load
+        Governor->>Governor: Trip Active 1.35x Rigid Damping Jump
+    else Nominal Smooth Inspection
+        Governor->>Governor: Maintain Smooth 1.00x Damping
+    end
+    WebStudio->>Client: Instant 60 FPS Inspection & One-Click Video Download
+    Client->>Vault: Session Complete & Clean Memory
+    Vault->>Vault: 2-Pass Bitwise Overwrite (0xAA -> 0x00)
+    Vault-->>Client: Issue Signed Commercial Receipt (WORM-DRONE-PASS)

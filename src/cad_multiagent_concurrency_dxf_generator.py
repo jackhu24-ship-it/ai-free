@@ -99,7 +99,7 @@ class MultiAgentConcurrency_DXFGenerator:
         self.msp.add_text("FIVE-AGENT ACTOR NODES", dxfattribs={"layer": "AGENT_ACTORS", "height": 2.2}).set_placement((a_x + 3, a_y + a_h - 6))
 
         agents = [
-            ("A01 PM (👑 小幫手)", "Master Scheduler / Task Pipeline", 155),
+            ("A01 PM (👑 小米)", "Master Scheduler / Task Pipeline", 155),
             ("A05 Deep (🌊 小深)", "Deep Algorithm / Protocol Reasoner", 125),
             ("A02 Coder (🛠️ 小開)", "Code Engineering / DXF CAD Engine", 95),
             ("A04 Vision (👁️ 小Ｏ)", "Visual CAD Auditor / Multimodal Inspection", 65),

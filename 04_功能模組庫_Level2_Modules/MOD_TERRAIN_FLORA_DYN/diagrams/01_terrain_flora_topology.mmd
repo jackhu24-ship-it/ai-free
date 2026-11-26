@@ -1,0 +1,15 @@
+graph TD
+    AtmosIn(PG-MOD-38 Upstream: Wind Field U & Water Depth h) --> Phase1(Phase 1 Ingress Physical Bounds Validation)
+    TerrainIn(Terrain Props: Canopy Stiffness k & Soil Porosity phi) --> Phase1
+    Phase1 --> Phase2(Phase 2 Dual-Stream Non-Blocking Staging & 50GB VRAM Check)
+    subgraph Phase3_Dynamics [Phase 3 Natural Terrain & Flora Multi-Physics Core]
+        Phase2 --> Flora(Canopy Aero-Elastic Bending: Wind Torque vs Stiffness)
+        Phase2 --> Water(Shallow-Water Ripple Wave: Capillary-Gravity Phase Speed)
+        Phase2 --> Soil(Mud & Soil Traction Decay: Porosity Saturation Friction)
+    end
+    Flora --> Guard{ASIL-D Gate: Deflection > 45 deg or VRAM > 50GB?}
+    Water --> Guard
+    Soil --> Guard
+    Guard -->|Divergence| Damping(Engage 1.35x Structural Damping)
+    Guard -->|Converged| EvoLoop(Evolution Loop: Evo-1 Mud Friction Calibration & Evo-3 LoRA Buffer)
+    EvoLoop --> Phase4(Phase 4 2-Pass ZDR 0.00MB Purge & WORM Seal)

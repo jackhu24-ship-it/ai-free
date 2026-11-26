@@ -1,0 +1,90 @@
+# =====================================================================
+# PHANToM Grid - PG-MOD-EMBODIED-SYNAPSE: Sovereign Task Spec & Hard Gates
+# Specification YAML Schema v1.0.0 (Production & Hackathon Winning Grade)
+# Pure ASCII Compliant per Section 3.4.24
+# =====================================================================
+
+module_identification:
+  module_id: "PG-MOD-EMBODIED-SYNAPSE"
+  drawer_name: "embodied_synapse_engine"
+  module_name_en: "Embodied Dual-Brain VLA, Spinal Reflex & Edge Physics-LoRA Self-Healing Engine"
+  sovereign: "Jack Hu"
+  sandbox_path: "C:\\Users\\User\\mirror_sandbox\\embodied_synapse_engine"
+  mother_repo_path: "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\embodied_synapse_engine"
+  certifications_aligned:
+    - "ISO 26262 ASIL-D Ready"
+    - "MIL-STD-461G / DO-254 DAL-A Deterministic Envelope"
+
+architecture_topology:
+  system2_cognitive_planner:
+    frequency_hz_range: [1.0, 5.0]
+    max_latency_budget_ms: 300.0
+    timeout_fallback: "NON_BLOCKING_SUBGOAL_HOLD"
+  system1_motor_policy:
+    frequency_hz_range: [10.0, 50.0]
+    max_latency_budget_ms: 20.0
+    action_chunk_horizon: 8
+    denoise_steps: 4
+    joint_limits_rad: [-2.8, 2.8]
+  edge_physics_lora:
+    rank: 4
+    alpha: 8.0
+    sram_budget_mb: 2.0
+    zero_dynamic_allocation: true
+    residual_trigger_threshold_nm: 3.0
+    target_convergence_loss: 0.05
+    online_sgd_steps: 12
+  spinal_nociceptive_reflex:
+    frequency_hz: 1000.0
+    max_reflex_latency_us: 1.85
+    max_safe_torque_nm: 85.0
+    max_safe_current_a: 180.0
+    max_safe_tilt_deg: 35.0
+    rigid_damping_scalar: 1.35
+    safe_torque_off_enabled: true
+
+resource_and_vram_guard_coupling:
+  coupled_guard_module: "MOD_TELEMETRY_VRAM_GUARD"
+  arbiter_modes:
+    - "SYSTEM2_VLM_VISION"
+    - "SYSTEM1_MOTOR_STRESS"
+  vram_warn_threshold_gb: 48.0
+  vram_meltdown_ceiling_gb: 50.0
+  damping_on_vram_warn: 1.35
+
+zdr_and_worm_governance:
+  algorithm: "2-Pass Physical Memory Overwrite"
+  pass_1_hex: "0xAA"
+  pass_2_hex: "0x00"
+  residual_memory_target_mb: 0.00
+  worm_receipt_prefix: "WORM-EMBODIED-SYNAPSE-"
+
+verification_gates:
+  gate_1_spinal_reflex: "Instant STO trip & 1.35x damping on current > 180A, torque > 85Nm, or tilt > 35 deg"
+  gate_2_dual_brain_async: "8-step smooth diffusion action chunking & non-blocking VLM timeout bypass (> 300ms)"
+  gate_3_edge_self_healing: "In-SRAM Physics-LoRA (r=4, alpha=8) online convergence Loss < 0.05 on wear/payload drift"
+  gate_4_zdr_and_vram_fuse: "50.0GB VRAM hard breaker + 2-Pass ZDR (0.00MB residual) + SHA-256 WORM receipt"
+
+operating_profiles:
+  automotive_standard:
+    description: "Standard Automotive ASIL-D Grade Profile"
+    max_safe_torque_nm: 85.0
+    max_safe_current_a: 180.0
+    max_safe_temp_c: 85.0
+    ptp_frequency_hz: 1000.0
+    max_jitter_us: 50.0
+    lora_rank: 4
+    lora_alpha: 8.0
+    vram_meltdown_ceiling_gb: 50.0
+    rigid_damping_scalar: 1.35
+  aerospace_high_torque:
+    description: "Aerospace High-Torque MIL-STD Deterministic Profile"
+    max_safe_torque_nm: 120.0
+    max_safe_current_a: 250.0
+    max_safe_temp_c: 105.0
+    ptp_frequency_hz: 2000.0
+    max_jitter_us: 25.0
+    lora_rank: 8
+    lora_alpha: 16.0
+    vram_meltdown_ceiling_gb: 50.0
+    rigid_damping_scalar: 1.50

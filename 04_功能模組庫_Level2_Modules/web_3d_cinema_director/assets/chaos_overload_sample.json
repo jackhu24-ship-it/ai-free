@@ -1,0 +1,14 @@
+{
+  "injections": [
+    {
+      "type": "JITTER",
+      "value": 0.25,
+      "expected_damping": 1.35
+    },
+    {
+      "type": "VRAM_MELTDOWN",
+      "vram_gb": 54.8,
+      "expected_action": "E_STOP"
+    }
+  ]
+}

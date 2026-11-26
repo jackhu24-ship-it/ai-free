@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> Ingress_Provisioned
+    Ingress_Provisioned --> Staging_Scaffolded : Act 1 Complete
+    Staging_Scaffolded --> Spec_First_Ready : Act 2 Complete
+    Spec_First_Ready --> Closure_Testing : Run test_closure.py
+    Closure_Testing --> Preflight_Audited : 100% Tests Pass
+    Closure_Testing --> Aborted : Test Failure
+    Preflight_Audited --> Atomic_Transferring : Zero Zombie Files Verified
+    Preflight_Audited --> Aborted : 0-byte File Detected
+    Atomic_Transferring --> WORM_Sealed : Truth Transfer Complete
+    WORM_Sealed --> [*]

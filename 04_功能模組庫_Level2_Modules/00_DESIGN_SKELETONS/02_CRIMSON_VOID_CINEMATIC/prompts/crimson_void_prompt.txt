@@ -1,0 +1,34 @@
+# ==============================================================================
+# PHANToM Grid :: Crimson Void Cinematic Prompt Formula (Dark Space Variant)
+# Template Version: v1.0.0-PROMPT-CRIMSON-VOID
+# Style: Warhammer 40K Imperial Gothic Dreadnought x Deep Space Combat
+# Canvas Aspect: 9:16 (Portrait Mobile Short-Form Video Framing)
+# ==============================================================================
+
+[POSITIVE_PROMPT_TEMPLATE]
+cinematic concept art, dynamic vertical framing 9:16, masterpiece, 8k resolution,
+subject: [WARSHIP_NAME], massive imperial battlecruiser descending through deep space,
+perspective: dramatic high-angle diagonal dive perspective, extreme wide-angle foreshortening,
+the colossal warship extends from top-left to bottom-right, breaking through cosmic nebula,
+hull details:
+- deep crimson red armor plating with heavy riveted iron plating and ornate sacred gold filigree trim,
+- menacing prow ram adorned with golden sculpted skull relief, sharp pointed kinetic ramming spurs,
+- broadside array with multiple rows of heavy macro-cannons and gothic lance turrets,
+- deployed crimson solar armor sails along the hull flanks,
+lighting & atmosphere:
+- top-left sublight impulse thrusters emitting brilliant cold white-cyan ion plasma exhaust plume,
+- deep cosmic abyss background with dark navy space dust and subtle glowing cosmic gas clouds,
+- dramatic cinematic key lighting catching the polished red lacquer armor and golden filigree,
+- hyper-detailed hard surface sci-fi mechanical textures, unreal engine 5 render, raytraced metal reflections
+
+[NEGATIVE_PROMPT_TEMPLATE]
+blurry, lowres, horizontal framing, deformed hull, flat perspective, bright day sky, 
+neon cyber aesthetic, anime, poorly drawn guns, broken symmetry, low contrast
+
+[REPLACEABLE_PARAMETERS_GUIDE]
+# Parameter 1: [WARSHIP_NAME]
+#   Example: "Imperator-Class Crimson Dreadnought", "Vanquisher Void Carrier", "Gorgon Heavy Frigate"
+# Parameter 2: [PROW_CREST]
+#   Example: "sculpted golden skull relief with glowing red eye sockets", "double-headed imperial eagle crest"
+# Parameter 3: [THRUSTER_COLOR]
+#   Example: "brilliant cold white-cyan ion plasma", "blazing orange nuclear thermal plume"

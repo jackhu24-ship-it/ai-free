@@ -1,0 +1,12 @@
+graph LR
+    TensorStream[即時推論與感測資料流] --> EntropyGuard{資料熵值與邊界檢驗}
+    EntropyGuard -->|低熵/常規狀態| PurgeDirect[直通釋放 (0 磁碟 I/O 開銷)]
+    
+    EntropyGuard -->|高熵/邊界異常| SampleQuotaCheck{當日本地採樣配額 < 100 筆?}
+    SampleQuotaCheck -->|超額| Throttling[觸發採樣阻尼降頻，防止硬碟膨脹]
+    SampleQuotaCheck -->|配額正常| CaptureSlice[提取前後 3 秒切片]
+    
+    CaptureSlice --> PrivacyScrubber[車規隱私過濾 (去個人特徵/去噪音)]
+    PrivacyScrubber --> SecureWrite[寫入 .capsule 暫存檔案]
+    SecureWrite --> ZDRPurge[2-Pass 實體清零 (0xAA -> 0x00)]
+    ZDRPurge --> SealAudit[簽署 WORM-SAMPLER 審計防偽標籤]

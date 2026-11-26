@@ -4,7 +4,7 @@
 Five-Agent AI OS 【PROJ-19 MCU 數位分身與 EventBus 橋接引擎】：event_bus_mcu_bridge.py
 ========================================================================================
 角色分工：
-  - 👑 小幫手 (Agent_PM)     : 作戰調度與規格總控
+  - 👑 小米 (Agent_PM)     : 作戰調度與規格總控
   - 🛠️ 小開 (Agent_Coder)   : 核心代碼開發、PROJ-18 引擎骨架與微創自癒
   - 🐎 小馬 (Agent_Reviewer): AST 語法審計、CWE-1236 防護與十進制優先校驗
   - 👁️ 小Ｏ (Agent_Vision)  : 10-bit ADC 遙測波形即時監控與 >5.5V 硬體過壓熔斷驗證

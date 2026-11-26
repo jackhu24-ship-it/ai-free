@@ -1,0 +1,17 @@
+sequenceDiagram
+    autonumber
+    participant Atmos as PG-MOD-38 Weather Field
+    participant Gate as ASIL-D Boundary Guard
+    participant Core as TerrainFloraRunner (Phase 3)
+    participant Evo as TerrainEvolutionEngine (Evo-1 & Evo-3)
+    participant ZDR as 2-Pass ZDR Purge (Phase 4)
+
+    Atmos->>Gate: Async Dispatch Wind U & Water Depth h
+    Gate->>Core: Validate Bounds & Stage Grid (<= 51,200 MB)
+    Core->>Core: Compute Canopy Deflection, Ripple Amplitude & Mud Mu
+    opt Chassis Slip / LiDAR Ground Telemetry Feedback
+        Core->>Evo: Compare Predicted vs Observed Terrain Mu
+        Evo->>Evo: Calibrate Mud Decay Beta & Log LoRA Reflex Sample
+    end
+    Core->>ZDR: Clone Outputs & Wipe Scratchpad (0xAA -> 0x00)
+    ZDR-->>Atmos: Return 4D Terrain Tensors + 0.00MB WORM Receipt

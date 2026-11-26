@@ -1,0 +1,17 @@
+# ==============================================================================
+# PHANToM GRID - TASK SPECIFICATION (PG-MOD-HW-INTERCEPTOR)
+# ==============================================================================
+metadata:
+  module_id: "PG-MOD-HW-INTERCEPTOR"
+  alias: "PG-MOD-CONTROLLER-HIL"
+  version: "1.0.0"
+  author: "Jack Hu (霸丸哥)"
+  security_clearance: "ASIL-D / LAW-ENG-09 WORM COMPLIANT"
+
+hard_gates:
+  gate1_max_latency_us: 1.85
+  gate2_max_torque_nm: 85.0
+  gate2_max_voltage_drop_v: 0.50
+  gate3_jitter_threshold_ms: 2.0
+  gate3_damping_scale: 1.35
+  gate4_zdr_residual_max_mb: 0.00

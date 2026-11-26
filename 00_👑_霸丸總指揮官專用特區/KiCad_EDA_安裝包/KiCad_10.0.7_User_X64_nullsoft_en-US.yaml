@@ -1,0 +1,82 @@
+PackageIdentifier: KiCad.KiCad
+PackageVersion: 10.0.7
+Moniker: kicad
+Documentations:
+- DocumentLabel: Documentation
+  DocumentUrl: https://docs.kicad.org/10.0/
+Icons:
+- IconUrl: https://cdn.winget.microsoft.com/icons/592ed7c1fe5bfe6923698a8c076682ae7b01eb08cc0e7d24af3725f320e1fd33.ico
+  IconFileType: ico
+  IconResolution: custom
+  IconTheme: default
+  IconSha256: 592ed7c1fe5bfe6923698a8c076682ae7b01eb08cc0e7d24af3725f320e1fd33
+Tags:
+- cad
+- eda
+- pcb
+PackageLocale: en-US
+Copyright: (C) 1992-2026 KiCad Developers Team
+Description: KiCad is a free software suite for electronic design automation. It facilitates
+  the design of schematics for electronic circuits and their conversion to PCB designs.
+ShortDescription: A Cross Platform and Open Source Electronics Design Automation Suite
+License: GPL-3.0
+LicenseUrl: https://www.kicad.org/about/licenses/
+PackageName: KiCad
+PackageUrl: https://www.kicad.org/download/windows/
+Publisher: KiCad
+PublisherSupportUrl: https://www.kicad.org/help/
+PublisherUrl: https://www.kicad.org/
+ReleaseNotes: The KiCad project is proud to announce the version 10.0.7 bug fix release.
+  The 10.0.7 stable version contains critical bug fixes and other minor improvements
+  since the previous release.
+ReleaseNotesUrl: https://www.kicad.org/blog/2026/10/KiCad-10.0.7-Release/
+Localization:
+- Documentations:
+  - DocumentLabel: "\u6587\u6863"
+    DocumentUrl: https://docs.kicad.org/10.0/zh/
+  Tags:
+  - cad
+  - eda
+  - pcb
+  PackageLocale: zh-CN
+  Copyright: (C) 1992-2026 KiCad Developers Team
+  Description: "KiCad \u662F\u4E00\u5957\u514D\u8D39\u7684\u7535\u5B50\u8BBE\u8BA1\u81EA\u52A8\u5316\u8F6F\u4EF6,\u5E2E\u52A9\u8BBE\u8BA1\u7535\u5B50\u7535\u8DEF\u539F\u7406\u56FE\u5E76\u5C06\u5176\u8F6C\u6362\u4E3A
+    PCB \u8BBE\u8BA1\u3002"
+  ShortDescription: "\u8DE8\u5E73\u53F0\u5F00\u6E90\u7535\u5B50\u8BBE\u8BA1\u81EA\u52A8\u5316\u5957\u4EF6"
+  License: GPL-3.0
+  LicenseUrl: https://www.kicad.org/about/licenses/
+  PackageName: KiCad
+  PackageUrl: https://www.kicad.org/download/windows/
+  Publisher: KiCad
+  PublisherSupportUrl: https://www.kicad.org/help/
+  PublisherUrl: https://www.kicad.org/
+  ReleaseNotesUrl: https://www.kicad.org/blog/2026/10/KiCad-10.0.7-Release/
+Installers:
+- Architecture: x64
+  InstallerType: nullsoft
+  InstallerSha256: ce3881b6a9188eb34ac1ebaaec7651149e8a025206410addfb11a1a9656ecf95
+  InstallerUrl: https://github.com/KiCad/kicad-source-mirror/releases/download/10.0.7/kicad-10.0.7-x86_64.exe
+  Scope: user
+  ReleaseDate: 2026-10-16
+  InstallerAbortsTerminal: false
+  InstallLocationRequired: false
+  RequireExplicitUpgrade: false
+  DisplayInstallWarnings: false
+  DownloadCommandProhibited: false
+  ArchiveBinariesDependOnPath: false
+  ProductCode: KiCad 10.0
+  UpgradeBehavior: install
+  FileExtensions:
+  - kicad_pcb
+  - kicad_pro
+  - kicad_sch
+  - kicad_wks
+  - pro
+  - sch
+  InstallerSwitches:
+    Custom: /currentuser
+    Silent: /S
+    SilentWithProgress: /S
+    InstallLocation: /D=<INSTALLPATH>
+ManifestVersion: 1.12.0
+ManifestType: merged

@@ -4,7 +4,7 @@
 Five-Agent AI OS 嵌入式硬體模組：萬能全自動智慧感知燒錄引擎 (universal_auto_burn.py) - 旗艦版
 作者：🛠️ 小開 (Agent_Coder)
 審查：🐎 小馬 (Agent_Reviewer)
-統籌：👑 小幫手 (Agent_PM)
+統籌：👑 小米 (Agent_PM)
 
 核心特性：
 1. 【支援拖曳燒錄】：可將任意變數檔名的 .hex 檔案直接拖曳至桌面圖示放開，立即自動燒錄！

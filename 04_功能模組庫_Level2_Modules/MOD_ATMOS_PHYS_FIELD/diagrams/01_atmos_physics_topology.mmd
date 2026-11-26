@@ -1,0 +1,14 @@
+graph TD
+    EnvInput[Weather State Variables: Rain R / Wind U / Extinction Sigma / Water h] --> Phase1[Phase 1: Ingress Tensor & Boundary Validation]
+    Phase1 --> Phase2[Phase 2: Dual-Stream Non-Blocking Staging & 50GB VRAM Check]
+    subgraph Phase3_Coupling [Phase 3: Multi-Physics Coupling Core]
+        Phase2 --> Optical[Optical & LiDAR Attenuation: Beer-Lambert & Adaptive Rain Scatter]
+        Phase2 --> Aero[Aerodynamic Drag Perturbation: Wind Vector Force]
+        Phase2 --> Surface[Surface Hydroplaning Dynamics: Friction Mu Decay]
+    end
+    Optical --> Guard{ASIL-D Gate: Wind > 55m/s or VRAM > 50GB?}
+    Aero --> Guard
+    Surface --> Guard
+    Guard -->|Divergence| Damping[Engage 1.35x Structural Damping]
+    Guard -->|Converged| EvoLoop[Evolution Loop: Evo-1 Residual Calibration & Evo-3 LoRA Buffer]
+    EvoLoop --> Phase4[Phase 4: 2-Pass ZDR 0.00MB Purge & WORM Seal]

@@ -1,0 +1,20 @@
+# ==============================================================================
+# PHANToM GRID - TASK SPECIFICATION (TASK-SPEC-HARNESS-ENGINE-01)
+# ==============================================================================
+metadata:
+  module_id: "MOD_HARNESS_ENGINE"
+  version: "1.0.0"
+  author: "Jack Hu (霸丸哥)"
+  security_clearance: "ASIL-D / LAW-ENG-09 WORM COMPLIANT"
+
+scenarios:
+  scenario_a:
+    name: "Golden Path Automotive EEA Voltage Drop Evaluation"
+    description: "Verify all 3 circuits satisfy voltage drop <= 0.5V threshold"
+    expected_status: "SUCCESS"
+    voltage_drop_threshold: 0.50
+
+  scenario_b:
+    name: "Dual-Brain Resource Governor Contention Defense"
+    description: "Verify Ollama vision request is queued when Rust stress test runs"
+    expected_action: "MUTEX_QUEUED"

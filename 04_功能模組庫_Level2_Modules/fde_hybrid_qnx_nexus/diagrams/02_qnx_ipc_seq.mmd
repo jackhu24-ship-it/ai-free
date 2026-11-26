@@ -1,0 +1,9 @@
+sequenceDiagram
+    participant C as Client Agent
+    participant K as QNX 8.0 Microkernel (secpol)
+    participant RM as POSIX Resource Manager (/dev/phantom_qnx)
+    C->>K: MsgSend(channel_id, capability_token, payload)
+    K->>K: Verify secpol Mandatory Access Policy (<=1.85us)
+    K->>RM: MsgReceive(validated_frame)
+    RM-->>K: MsgReply(status_ok, deterministic_telemetry)
+    K-->>C: Return Synchronous IPC Receipt

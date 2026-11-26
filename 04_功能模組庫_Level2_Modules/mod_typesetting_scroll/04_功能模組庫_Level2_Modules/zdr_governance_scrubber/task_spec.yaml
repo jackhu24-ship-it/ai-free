@@ -1,0 +1,14 @@
+﻿task_id: "TASK-SCROLL-ZDR-004"
+module: "PG-MOD-ZDR"
+version: "v1.0.0-ASILD"
+authorities:
+  commander: "🎖️ Jack Hu (Solo Architect)"
+  secretary: "👩‍💼 Xiaomi Customs"
+golden_envelope:
+  max_residual_mb: 0.000000
+  pass1_pattern: 0xAA
+  pass2_pattern: 0x00
+  audit_algorithm: "HMAC-SHA256"
+chaos_stress:
+  burst_rounds: 100
+  unaligned_payload_bytes: 2097153

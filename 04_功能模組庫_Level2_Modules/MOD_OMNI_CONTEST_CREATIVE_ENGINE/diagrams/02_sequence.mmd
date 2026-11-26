@@ -1,0 +1,12 @@
+sequenceDiagram
+participant User as ContestDispatcher
+participant Router as ContestCreativeRouter
+participant Compiler as MultiDeliverableCompiler
+participant Gate as SovereignGovernanceGate
+
+User->>Router: Select Contest Name (e.g. Meta VR / AWS / DeveloperWeek)
+Router-->>User: Return 3-Sec Conclusion Hook, Visual Metaphor & 85/10/5 Skin
+User->>Compiler: Compile 1440P Video + 1-10p SS-Deck + 1-12p Proposal
+Compiler->>Compiler: Enforce 80% Title Safe Box, 56pt H1 & Top-Cap Border
+Compiler->>Gate: Verify 85/10/5 Ratio, 50GB VRAM Cap & ZDR Wipe
+Gate-->>User: SS-GRADE VERIFIED (0xAA -> 0x00) -> Export Deliverables

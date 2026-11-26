@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant H as MCP Host & Client (Stateless _meta)
+    participant S as MCP Server (SHM RingBuffer <=1.85us)
+    participant SIL as Shadow SIL 50-Step Pre-Rollout
+    participant HIL as Physical HIL Bus (CAN-FD / EtherCAT)
+    H->>S: GET Resource (Read-Only Sensor Snapshot)
+    H->>S: CALL Tool move_to_waypoint(x, y, max_vel)
+    S->>SIL: Lock Time-Travel Checkpoint & Simulate 50 Steps
+    SIL-->>S: Trajectory Safe (Velocity <= 12m/s, Torque <= 85Nm)
+    S->>HIL: Actuate 1000Hz Rust PID + 50Hz Physics-LoRA
+    HIL-->>H: Return Deterministic Telemetry & WORM Receipt

@@ -1,0 +1,21 @@
+{
+  "module_id": "PG-MOD-14-PHYS2",
+  "version": "2.0.0-AC",
+  "engine": "V-JEPA 2-AC (Action-Conditioned World Model)",
+  "latent_dimension": 1024,
+  "sram_hardware": {
+    "max_latency_us": 1.85,
+    "kernel_type": "Triton Fused Energy Loss Microkernel",
+    "shared_memory_kb": 128,
+    "bank_conflicts": 0,
+    "precision": "BF16/FP8"
+  },
+  "physics_governance": {
+    "nominal_damping": 1.0,
+    "damped_jump_scalar": 1.35,
+    "torque_limit_nm": 85.0,
+    "vram_hard_meltdown_gb": 50.0,
+    "max_energy_loss_drift": 0.05,
+    "zdr_overwrite_passes": 2
+  }
+}

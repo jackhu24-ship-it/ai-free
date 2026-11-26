@@ -1,0 +1,62 @@
+# PHANToM Grid 模組產出路由與零殘留規則清單 (標準範本)
+schema_version: "2.0"
+module_id: "MOD_TARGET"
+
+# 真身目標根目錄 (可為 G: 雲端或本地相對路徑)
+truth_destination_root: "04_功能模組庫_Level2_Modules/MOD_TARGET"
+
+# 1. 拉取階段：啟動任務前從真身複製到記憶體沙盒的必要檔案
+pull_manifest:
+  include_dirs:
+    - "src"
+    - "docs"
+    - "diagrams"
+    - "firmware"
+    - "tests"
+    - "assets"
+  exclude_patterns:
+    - "*.tmp"
+    - "*.bak"
+    - "__pycache__"
+    - "target"
+    - ".pytest_cache"
+
+# 2. 歸位路由規則：依序匹配動態產出物，搬移至真身指定子目錄（先匹配先執行）
+routing_rules:
+  - rule_name: "四圖一表白皮書與規格文件"
+    source_glob: "docs/**/*.{md,pdf,svg,png}"
+    target_subpath: "docs"
+    verify_sha256: true
+
+  - rule_name: "架構時序純向量圖表"
+    source_glob: "diagrams/**/*.mmd"
+    target_subpath: "diagrams"
+    verify_sha256: true
+
+  - rule_name: "雙軌核心原始碼與配置"
+    source_glob: "src/**/*.{rs,py,toml,yaml,json}"
+    target_subpath: "src"
+    verify_sha256: true
+
+  - rule_name: "DO-254 DAL-A 韌體程式碼"
+    source_glob: "firmware/**/*.{ino,cpp,h}"
+    target_subpath: "firmware"
+    verify_sha256: true
+
+  - rule_name: "雙關驗收與壓測腳本"
+    source_glob: "tests/**/*.{py,yaml,json}"
+    target_subpath: "tests"
+    verify_sha256: true
+
+  - rule_name: "好萊塢封面與 WORM 審計收執"
+    source_glob: "assets/**/*.{png,jsonl,csv}"
+    target_subpath: "assets"
+    verify_sha256: true
+
+# 3. 嚴格黑名單：禁止回寫真身的中間產物（直接隨沙盒銷毀）
+purge_ignore_patterns:
+  - "_build_temp/**"
+  - "_os_temp/**"
+  - "*.pdb"
+  - "*.obj"
+  - "*.rlib"

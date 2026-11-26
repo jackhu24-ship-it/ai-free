@@ -624,7 +624,7 @@ class VehicleMCPServer:
                 )
             elif name == "trigger_emergency_derate":
                 if "target_power_pct" in arguments and not arguments.get("commander_signature"):
-                    return json.loads(handle_trigger_emergency_derate(arguments, server_instance=self))
+                    return json.loads(handle_trigger_emergency_derate(arguments, server_instance=self))  # type: ignore[no-any-return]
                 return self._tool_trigger_emergency_derate(
                     target_derate_pct=arguments.get("target_derate_pct", arguments.get("target_power_pct", 30.0)),
                     reason=arguments.get("reason", "Emergency thermal/electrical overload protection"),
@@ -643,7 +643,7 @@ class VehicleMCPServer:
             elif name == "get_healing_audit_history":
                 return self._tool_get_audit_history(arguments.get("limit", 10))
             elif name == "query_audit_trail":
-                return json.loads(handle_query_audit_trail(arguments))
+                return json.loads(handle_query_audit_trail(arguments))  # type: ignore[no-any-return]
             elif name == "trigger_efuse_hardware_isolation":
                 return self._tool_trigger_efuse_isolation(
                     node_id=arguments.get("node_id", "UNAUTHORIZED_NODE_0x666"),

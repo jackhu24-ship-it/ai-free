@@ -4,7 +4,7 @@
 Five-Agent AI OS 高階實戰模組：本地非同步多模態批次審計與安全歸檔系統
 作者：🛠️ 小開 (Agent_Coder)
 審查：🐎 小馬 (Agent_Reviewer)
-統籌：👑 小幫手 (Agent_PM)
+統籌：👑 小米 (Agent_PM)
 
 核心技術與安全指標：
 1. Python 3.12+ asyncio / asyncio.gather 非同步協程與 Semaphore(2) 限流併發

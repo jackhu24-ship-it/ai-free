@@ -1,0 +1,28 @@
+graph TD
+    subgraph IngressLayer ["Phase 1: Ingress & Nonce Sentinel"]
+        COMMAND("Commander / Director Task Spec Ingress") --> NONCE("Nonce & VRAM Pre-check Guard")
+        NONCE --> STAGING("Pinned Memory Asset Staging")
+    end
+    subgraph Director_Engine ["Level 1: Cinema Director Nexus"]
+        STAGING --> SHOT_PARSER("Multi-Shot Script Parser Shot 1 to 4")
+        SHOT_PARSER --> HOLO_GUIDE("Holographic Guidance & Subtitle Engine")
+        HOLO_GUIDE --> FORMATION("Wingman Escort & Flight Dynamics Arbiter")
+    end
+    subgraph SRAM_Microkernel ["Level 2: 1.85us Render Budget Kernel"]
+        FORMATION --> TRITON_BUDGET("Triton Fused Render Budget Microkernel")
+        TRITON_BUDGET --> FPS_GUARD("60 FPS Zero Latency Watchdog <=1.85us")
+    end
+    subgraph DampingGovernor ["Phase 3: 1.35x Kinematic Damping Governor"]
+        FPS_GUARD --> OVERLOAD_CHK{"Dynamic Jitter or Impact Torque > 85Nm?"}
+        OVERLOAD_CHK -- "Nominal (Smooth)" --> DAMP_NOM("Nominal Damping 1.00x")
+        OVERLOAD_CHK -- "Violation (Jitter)" --> DAMP_ACT("Active Damping Jump 1.35x")
+        DAMP_NOM --> WEBGL_STREAM("WebGL 60 FPS Render Stream")
+        DAMP_ACT --> WEBGL_STREAM
+    end
+    subgraph PhysicalSafety ["Phase 4: ASIL-D Meltdown & ZDR Vault"]
+        WEBGL_STREAM --> VRAM_MONITOR{"VRAM >= 50GB?"}
+        VRAM_MONITOR -- "Yes" --> HARD_ESTOP("ASIL-D Hardware E-STOP & Power Brake")
+        VRAM_MONITOR -- "No" --> RECORDER("Lossless MediaRecorder .webm Export")
+        RECORDER --> PURGE("2-Pass ZDR Bitwise Purge 0xAA to 0x00")
+        PURGE --> WORM_VAULT("WORM Audit Receipt Engine PG-RECEIPT-CINEMA")
+    end

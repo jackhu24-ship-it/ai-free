@@ -7,7 +7,7 @@ Five-Agent AI OS - 512-Qubit 超導低溫拓撲晶片佈局與 6G LEO 衛星雷�
   - 🌊 小深 (Agent_DeepInference) : 512-Qubit 六角晶格 (Hexagonal Lattice) 拓撲幾何編碼與量子退火演算法
   - 🛠️ 小開 (Agent_Coder)        : 200 萬級車網 QAOA-512 調度排程器與 6G LEO 都卜勒動態補償器
   - 🐎 小馬 (Agent_Reviewer)     : 量子相干時間 (T2 > 150us) 與都卜勒殘差 (<1.5ns) 邊界審計
-  - 👑 小幫手 (Agent_PM)         : 三端同步與成果總庫自動分發
+  - 👑 小米 (Agent_PM)         : 三端同步與成果總庫自動分發
 """
 
 import time

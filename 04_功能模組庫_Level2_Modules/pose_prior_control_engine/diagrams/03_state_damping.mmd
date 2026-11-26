@@ -1,0 +1,13 @@
+stateDiagram-v2
+    [*] --> TMR_And_PUF_Gate
+    TMR_And_PUF_Gate --> CAN_Hardware_Reflex: Critical Fault or PUF Tamper (<= 1.85 us)
+    TMR_And_PUF_Gate --> TMR_Channel_Heal: Single SEU Channel Flip (2/3 Vote Pass)
+    TMR_Channel_Heal --> MissingAngleSelfHeal
+    TMR_And_PUF_Gate --> MissingAngleSelfHeal
+    MissingAngleSelfHeal --> Kinematic4D_LoRA: Drop missing view (e.g., full_sexy_P018)
+    Kinematic4D_LoRA --> RigidDamping135x: Drift > 0.08 or Temp > 105C
+    RigidDamping135x --> VerifiedTrajectory
+    Kinematic4D_LoRA --> VerifiedTrajectory: Nominal 60 FPS SE(3) Trajectory
+    VerifiedTrajectory --> ZDR_Purge_0MB: 2-Pass Memory Wipe (0xAA -> 0x00)
+    CAN_Hardware_Reflex --> ZDR_Purge_0MB
+    ZDR_Purge_0MB --> [*]

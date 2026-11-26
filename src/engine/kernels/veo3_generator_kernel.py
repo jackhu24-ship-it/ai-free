@@ -1,6 +1,6 @@
 """
 Veo3GeneratorKernel - VEO 3 / 3.1 Video Generation Dispatcher Kernel
-Implementation aligned with '隨時候命的指揮所小幫手.pdf' 7-File Fixed Scaffolding.
+Implementation aligned with '隨時候命的指揮所小米.pdf' 7-File Fixed Scaffolding.
 Features:
 - Handles low-level network dispatch and simulated inference for VEO3 Gen ($0.08/sec)
 - Supports Text-to-Video and Image-to-Video modes

@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> Ingress_Check
+    Ingress_Check --> Staging_Grid : Bounds Valid (R>=0, sigma>0, h>=0)
+    Ingress_Check --> Circuit_Breaker : Negative / NaN Violation
+    Staging_Grid --> Nominal_Compute : VRAM <= 50GB & Wind <= 55m/s
+    Staging_Grid --> Damped_Compute : Wind > 55m/s (1.35x Damping)
+    Nominal_Compute --> ZDR_Purge : Physics Converged
+    Damped_Compute --> ZDR_Purge : Damped Force Converged
+    ZDR_Purge --> Sealed_Output : 0.00MB Residual & WORM Hash
+    Circuit_Breaker --> [*]
+    Sealed_Output --> [*]

@@ -1,0 +1,29 @@
+{
+  "voice_identity": "Commander_Xiaomi_Official_Signature_Voice",
+  "status": "PERMANENTLY_COMMISSIONED",
+  "approved_by": "Supreme Sovereign Jack Hu (霸丸哥)",
+  "effective_date": "2026-11-22",
+  "sovereign_decree": "這個就是妳以後的聲音囉要記起來唷^^",
+  "tts_engine": "edge_tts",
+  "neural_model": "zh-TW-HsiaoYuNeural",
+  "rate": "+8%",
+  "pitch": "+3Hz",
+  "acoustic_profile": "TVBS 台灣新聞專業女主播聲線，咬字清晰、聲調明亮有精神、自信俐落、標準台灣腔",
+  "hud_endpoint": "http://127.0.0.1:9091/api/xiaomi_voice",
+  "semantic_intents": {
+    "combat": "戰情報告與大腦光標鎖定",
+    "care": "最高統帥休整關懷與敬茶",
+    "customs": "五大硬門禁雙驗收與海關放行",
+    "tournament": "大賽工程抽屜與好萊塢影片備齊交卷",
+    "alert": "剛性幾何阻尼與全艦安全防衛"
+  },
+  "official_files": [
+    "00_System/voice_samples/xiaomi_tvbs_anchor_demo.mp3",
+    "00_System/voice_samples/xiaomi_hud_anchor_voice.mp3",
+    "00_System/voice_samples/semantic_matrix/xiaomi_combat.mp3",
+    "00_System/voice_samples/semantic_matrix/xiaomi_care.mp3",
+    "00_System/voice_samples/semantic_matrix/xiaomi_customs.mp3",
+    "00_System/voice_samples/semantic_matrix/xiaomi_tournament.mp3",
+    "00_System/voice_samples/semantic_matrix/xiaomi_alert.mp3"
+  ]
+}

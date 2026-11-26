@@ -4,7 +4,7 @@
 Five-Agent AI OS 工規 CAD 實戰模組：標準 A3 橫式工程圖紙配置版面 (cad_layout_template.py)
 作者：🛠️ 小開 (Agent_Coder)
 審查：🐎 小馬 (Agent_Reviewer)
-統籌：👑 小幫手 (Agent_PM)
+統籌：👑 小米 (Agent_PM)
 
 核心功能：
 1. 建立標準「圖紙空間 (Paper Space / Layout1 配置)」版面 (A3 橫式: 420mm x 297mm)

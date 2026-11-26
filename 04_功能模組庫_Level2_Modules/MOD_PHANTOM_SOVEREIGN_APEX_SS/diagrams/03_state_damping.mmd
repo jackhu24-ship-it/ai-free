@@ -1,0 +1,12 @@
+stateDiagram-v2
+    [*] --> IngressValidation
+    IngressValidation --> LocalTierRouting : VRAM < 48GB
+    IngressValidation --> CloudEscalation : VRAM >= 48GB
+    LocalTierRouting --> TMRConsensus
+    CloudEscalation --> TMRConsensus
+    TMRConsensus --> RigidDampingActive : SEU or Drift > 0.25 (1.35x)
+    TMRConsensus --> NominalConvergence : Match & Drift <= 0.25 (1.0x)
+    RigidDampingActive --> PreZDRDistillation
+    NominalConvergence --> PreZDRDistillation
+    PreZDRDistillation --> DoD3PassWipe : 0xAA -> 0x55 -> 0x00
+    DoD3PassWipe --> [*] : 0.00 MB WORM Seal

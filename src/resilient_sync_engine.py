@@ -4,7 +4,7 @@
 Five-Agent AI OS 終極極限模組：具備熔斷自癒、狀態回滾與並發鎖的零信任分散式同步引擎
 作者：🛠️ 小開 (Agent_Coder)
 審查：🐎 小馬 (Agent_Reviewer)
-統籌：👑 小幫手 (Agent_PM)
+統籌：👑 小米 (Agent_PM)
 
 核心架構指標：
 1. Async File Lock (asyncio.Lock)：保證多協程並發寫入 master_ledger.json 絕對零死鎖、零競爭

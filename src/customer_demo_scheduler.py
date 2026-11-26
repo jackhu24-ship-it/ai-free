@@ -30,7 +30,7 @@ class CustomerDemoScheduler:
         self.active_sessions = {}
         self.session_logs = []
 
-    def create_customer_session(self, customer_org="NASA_ESA_Global_Consortium", presenter_id="Agent_PM_小幫手"):
+    def create_customer_session(self, customer_org="NASA_ESA_Global_Consortium", presenter_id="Agent_PM_小米"):
         """Initializes an interactive demo session with PQC and cross-chain capabilities."""
         session_id = f"DEMO-{secrets.token_hex(4).upper()}"
         session_meta = {

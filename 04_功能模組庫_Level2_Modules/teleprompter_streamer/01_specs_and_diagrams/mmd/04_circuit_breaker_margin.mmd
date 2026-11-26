@@ -1,0 +1,28 @@
+graph LR
+    subgraph Viewport_Domain ["1440P 廣播級視覺幾何安全區 (2560 x 1440)"]
+        direction TB
+        CANVAS["全畫布解析度: 2560 x 1440"]
+        BOX_OUTER["字幕底框總寬: 2400px (Left=80px, Right=2480px)"]
+        BOX_PADDING["左右黃金內邊距: 80px (死卡常數, 嚴禁放大到 200px)"]
+        MAX_TEXT_W["核心文字可用寬度: 2240px (MAX_TEXT_WIDTH)"]
+        TEXT_ORIGIN["文字繪製起始點: x = 75px (完美垂直對齊上方儀表板引線)"]
+        HEADER_SAFE["頂部章節呼吸安全間距: >= 250px (防撞右側狀態標籤)"]
+    end
+
+    subgraph Resource_Domain ["硬體與心理聲學邊界 (Safety Boundaries)"]
+        direction TB
+        VRAM_LIMIT["顯存熔斷死線: 50.0GB (超過即刻觸發 Circuit Breaker)"]
+        AUDIO_CROSSFADE["音訊交界平滑度: 50ms 淡入淡出 + 80ms Crossfade"]
+        AUDIO_BED["心理聲學環境底噪: -28.0dB ~ -32.0dB (杜絕 0dB 死寂)"]
+        ZDR_LIMIT["記憶體物理銷毀殘留: 0.000000 MB (2-Pass 0xAA->0x00)"]
+    end
+
+    subgraph Protective_Actions ["海關自動熔斷與防禦措施 (Fail-Safe Triggers)"]
+        VRAM_LIMIT -->|超過 50GB| TRIP_KILL["1. 強制斷開渲染管線<br>2. 執行 2-Pass 記憶體覆寫<br>3. 釋放 CUDA 記憶體池"]
+        HEADER_SAFE -->|文字過長| ADAPT_FONT["動態下修字級至 24pt/22pt<br>保持中央絕對數學居中"]
+        BOX_PADDING -->|小幫手偷懶| FORCE_80PX["強制鎖死 80px 常數<br>短句強制 48pt/42pt 頂格大字"]
+    end
+
+    style VRAM_LIMIT fill:#ef4444,stroke:#991b1b,stroke-width:2px,color:#fff
+    style TRIP_KILL fill:#7f1d1d,stroke:#b91c1c,stroke-width:2px,color:#fff
+    style FORCE_80PX fill:#10b981,stroke:#047857,stroke-width:2px,color:#fff

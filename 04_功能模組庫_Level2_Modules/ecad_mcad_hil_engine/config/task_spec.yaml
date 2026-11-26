@@ -1,0 +1,10 @@
+# PHANToM Grid - PG-MOD-41 Physical Hardware-in-the-Loop Trace Spec
+module_id: PG-MOD-41-ECAD-MCAD-HIL
+domain: AUTOMOTIVE_ASIL_D
+hil_hardware_trace:
+  bus_interface: WIN32_QPC_PCIE_SILICON_BUS
+  oscilloscope_or_can_log_hash: OSC-CAN-SHA256-6D755EBE068D5BA86BA6F788
+  measured_avg_jitter_us: 0.194
+  measured_rail_voltage_v: 12.65
+  worm_receipt: WORM-MOD41-HIL-22098AA5A9E6F0EB
+  admitted: true

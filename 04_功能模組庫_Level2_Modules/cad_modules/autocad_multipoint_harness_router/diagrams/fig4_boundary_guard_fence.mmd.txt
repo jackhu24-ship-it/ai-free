@@ -1,0 +1,31 @@
+graph LR
+    subgraph BoundaryFence["硬邊界物理防線 (Hard Boundaries & Safeguards)"]
+        B1["選集圖元上限: <= 2000 Entities (超標拒收)"]
+        B2["文字鄰域半徑: <= 5.0 mm (超距視為空腳)"]
+        B3["導線安全間距: >= 1.5 mm (杜絕短路碰撞)"]
+        B4["單元格內縮邊距: >= 2.0 mm (杜絕破框吃邊)"]
+        B5["等比縮放鉗位: 0.05x <= s <= 1.0x"]
+        B6["OSMODE 強制歸零: 0 (關閉游標磁吸干擾)"]
+    end
+
+    subgraph ProtectionActions["自動防禦處置動作 (Actions)"]
+        A1["觸發 SelectionOverflowMeltdown 硬熔斷抱閘"]
+        A2["物理拋棄空腳 (100% Zero-Wire Dropped)"]
+        A3["注入 1.35x 剛性轉折避障阻尼步長"]
+        A4["自適應自鎖鉗位至小格子內縮框"]
+        A5["防溢出安全下限保護，防止縮小為零"]
+        A6["指令前置強制注入 (setvar 'OSMODE' 0)"]
+    end
+
+    subgraph IsolationOutcome["隔離閉環收執 (Audit Outcome)"]
+        Out1["原圖母本無損保護 (Zero-Destruction)"]
+        Out2["圖面整齊美觀零穿幫 (Zero-Overlap)"]
+        Out3["ZDR 記憶體清零 (0.00MB 殘留)"]
+    end
+
+    B1 --> A1 --> Out1
+    B2 --> A2 --> Out2
+    B3 --> A3 --> Out2
+    B4 --> A4 --> Out2
+    B5 --> A5 --> Out2
+    B6 --> A6 --> Out1

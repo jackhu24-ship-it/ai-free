@@ -1,0 +1,26 @@
+module_identification:
+  module_id: "PG-MOD-60-HIL-TRIBRAIN-MCP-V2"
+  code_name: "hil_tribrain_mcp_v2"
+  version: "2.0.0-XIAOMI-AUTONOMOUS-UPGRADE"
+  tier: "LEVEL_4_SOVEREIGN_MASTER_CLI"
+  active_brain_policy: "FREE_CLOUD_AND_LOCAL_SANDBOX_ONLY_RULE_201"
+  rule_202_critical_upgrade: true
+
+hard_invariants:
+  max_sram_latency_us: 1.85
+  vram_warning_gb: 48.0
+  vram_estop_gb: 50.0
+  rigid_damping_scalar: 1.35
+  max_waypoint_velocity_ms: 12.0
+  max_torque_nm: 85.0
+  hil_residual_rollback_threshold: 0.25
+  physics_lora_sram_budget_mb: 2.0
+  zdr_passes: 2
+  zdr_target_residual_mb: 0.00
+  pre_zdr_cognitive_staging: true
+  pure_ascii_enforced: true
+
+three_timescale_hierarchy:
+  tier_slow_1hz: "VLM_STRATEGIC_PLANNER_WITH_KEEP_ALIVE_0_VRAM_MUTEX"
+  tier_mid_50hz: "PHYSICS_LORA_R4_ALPHA8_ONLINE_RESIDUAL_HEALER_SRAM_2MB"
+  tier_fast_1000hz: "RUST_NO_STD_CAN_FD_ETHERCAT_PID_REFLEX_1_85US"

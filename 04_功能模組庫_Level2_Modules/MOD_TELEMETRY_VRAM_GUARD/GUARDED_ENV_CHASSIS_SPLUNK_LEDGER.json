@@ -1,0 +1,36 @@
+{
+  "trace_id": "tr-envbus-1794847571",
+  "vram_probe_backend": "FALLBACK_PROBE",
+  "meltdown_50gb_guard_verified": true,
+  "splunk_dual_index_counts": {
+    "phantom_metrics": 2,
+    "phantom_audit": 2
+  },
+  "bus_arbitration_summary": {
+    "bus_id": "PG-MOD-40-ENV-CHASSIS-BUS",
+    "status": "BUS_ARBITRATION_SEALED",
+    "active_routes": [
+      "ROUTE-01-OPTICAL-DEGRADATION",
+      "ROUTE-03-EXTREME-CROSSWIND-SHEAR"
+    ],
+    "telemetry_summary": {
+      "min_transmittance": 0.2046,
+      "effective_mu": 0.2999,
+      "max_wind_ms": 42.0,
+      "max_deflection_rad": 1.2749
+    },
+    "bus_commands": {
+      "sensor_fusion_mode": "MIE_DECOUPLED_RADAR_PRIORITY",
+      "chassis_damping_scalar": 1.35,
+      "foc_torque_limit_nm": 120.0,
+      "lock_ppm_vault_checkpoint": true
+    },
+    "damping_scalar": 1.35,
+    "damping": 1.35,
+    "arbitration_latency_us": 262.8,
+    "zdr_verified": true,
+    "zdr_residual_mb": 0.0,
+    "worm_receipt": "WORM-ENVBUS40-3F424C63AD3D6E63"
+  },
+  "zdr_residual_mb": 0.0
+}

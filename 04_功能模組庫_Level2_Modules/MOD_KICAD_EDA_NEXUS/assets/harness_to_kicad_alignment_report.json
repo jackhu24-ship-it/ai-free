@@ -1,0 +1,68 @@
+{
+  "bridge_metadata": {
+    "source_module": "PG-MOD-27-HARNESS",
+    "target_module": "PG-MOD-28-KICAD",
+    "status": "ALIGNED_AND_ROUTED",
+    "damping_scalar": 1.0
+  },
+  "alignment_payload": {
+    "board_dimensions": {
+      "width_mm": 80.0,
+      "height_mm": 50.0
+    },
+    "source_connector": "C-101_ECU_MASTER",
+    "nets": [
+      {
+        "name": "W-RD-2.5",
+        "pin_id": 1,
+        "color_code": "RD",
+        "wire_awg": 14,
+        "voltage_drop_v": 0.1687,
+        "start_mm": [
+          10.0,
+          15.0
+        ],
+        "end_mm": [
+          60.0,
+          15.0
+        ]
+      },
+      {
+        "name": "W-BK-0.75",
+        "pin_id": 2,
+        "color_code": "BK",
+        "wire_awg": 18,
+        "voltage_drop_v": 0.1688,
+        "start_mm": [
+          10.0,
+          21.0
+        ],
+        "end_mm": [
+          60.0,
+          23.0
+        ]
+      },
+      {
+        "name": "W-WH-1.25",
+        "pin_id": 3,
+        "color_code": "BL",
+        "wire_awg": 16,
+        "voltage_drop_v": 0.3,
+        "start_mm": [
+          10.0,
+          27.0
+        ],
+        "end_mm": [
+          60.0,
+          27.0
+        ]
+      }
+    ]
+  },
+  "compute_receipt": {
+    "kicad_pcb": "C:\\Users\\user\\.gemini\\antigravity\\worktrees\\260803_opencode\\lets_get_started\\04_功能模組庫_Level2_Modules\\MOD_KICAD_EDA_NEXUS\\assets\\PHANTOM_HARNESS_ECU_BRIDGE.kicad_pcb",
+    "step_3d": "C:\\Users\\user\\.gemini\\antigravity\\worktrees\\260803_opencode\\lets_get_started\\04_功能模組庫_Level2_Modules\\MOD_KICAD_EDA_NEXUS\\assets\\PHANTOM_HARNESS_ECU_BRIDGE.step",
+    "worm_receipt": "WORM-KICAD-4167910D5CE5",
+    "governance": "ASIL_D_COMPLIANT"
+  }
+}

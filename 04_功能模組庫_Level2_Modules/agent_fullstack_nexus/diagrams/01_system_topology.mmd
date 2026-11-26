@@ -1,0 +1,17 @@
+graph TD
+    User([Supreme Commander / Physical Environment Ingress]) -->|Intent & Multi-Modal Telemetry| Orchestrator[Phase 1: LangGraph Typed StateGraph & Token Brain Router]
+
+    subgraph AGENT_FULLSTACK_CORE [AI Agent Full-Stack Dual-Brain & MCP Core]
+        Orchestrator -->|JSON-RPC 2.0 _meta Negotiation| MCPHost[Phase 2: MCP Host 1-to-1 Isolation Arbiter]
+        MCPHost -->|Isolated Stdio Channel| MCPServers[MCP Servers: Tools / Resources / Prompts]
+        
+        MCPServers -->|Slow System 2: 1-5Hz <300ms| System2Brain[Cloud / High-VRAM Brain: VLM & World Model with keep_alive=0]
+        MCPServers -->|Mid System 1: 10-50Hz <20ms| System1Cortex[Edge Motor Cortex: VLA & Static SRAM <=2MB Physics-LoRA r=4 alpha=8]
+        
+        System1Cortex --> GuardCheck{Hard Gates: Loop < 5 / VRAM < 50GB / Torque <= 85Nm}
+        GuardCheck -->|100% Nominal Safe| SpinalKernel[Phase 3: GC-Free Rust 500-1000Hz Spinal Reflex Kernel]
+        GuardCheck -->|Timeout / Over-Torque / VRAM Peak| DampingTrip[Spinal Reflex <=1.85us + 1.35x Rigid Damping Brake]
+    end
+
+    SpinalKernel --> Governance[Phase 4: Pre-ZDR Cognitive Vault + 2-Pass ZDR 0.00MB & WORM Receipt]
+    DampingTrip --> Governance

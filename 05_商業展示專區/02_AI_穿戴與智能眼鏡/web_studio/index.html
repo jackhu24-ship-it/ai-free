@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>PHANToM GRID :: 智慧穿戴與 AR 智能眼鏡 3D 商業展示展台</title>
+    <style>
+        body { margin: 0; padding: 0; background-color: #030712; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; overflow: hidden; }
+        #canvas3d { width: 100vw; height: 100vh; display: block; }
+
+        /* 左側 HUD 規格資訊面板 (支援收折) */
+        .hud-panel {
+            position: absolute; top: 24px; left: 24px;
+            background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(56, 189, 248, 0.4);
+            border-radius: 10px; padding: 20px 24px; backdrop-filter: blur(16px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8); z-index: 10; max-width: 380px;
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+        }
+        .hud-panel.collapsed { transform: translateX(-120%); opacity: 0; pointer-events: none; }
+        .hud-close-btn {
+            position: absolute; top: 12px; right: 12px;
+            background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #38bdf8; font-size: 13px; font-weight: bold; border-radius: 6px;
+            padding: 3px 8px; cursor: pointer; transition: all 0.2s ease;
+        }
+        .hud-close-btn:hover { background: #38bdf8; color: #020617; }
+
+        /* 收起時召回按鈕 */
+        .hud-reopen-btn {
+            position: absolute; top: 24px; left: 24px;
+            background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.5);
+            color: #38bdf8; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 700;
+            cursor: pointer; z-index: 10; backdrop-filter: blur(12px); box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+            display: none; transition: all 0.2s ease;
+        }
+        .hud-reopen-btn:hover { background: #38bdf8; color: #0f172a; transform: translateY(-2px); }
+
+        .hud-badge { display: inline-block; font-size: 10px; font-weight: 800; color: #38bdf8; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.4); padding: 3px 8px; border-radius: 4px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+        .hud-title { font-size: 22px; font-weight: 900; color: #ffffff; letter-spacing: 1px; margin-bottom: 4px; }
+        .hud-sub { font-size: 12px; color: #94a3b8; margin-bottom: 14px; }
+        .hud-metric { font-size: 13px; color: #e2e8f0; margin: 5px 0; font-family: "Consolas", monospace; }
+        .cost-badge { display: inline-block; background: #0284c7; color: #f0f9ff; font-weight: 800; padding: 5px 14px; border-radius: 6px; font-size: 14px; margin-top: 10px; border: 1px solid rgba(56, 189, 248, 0.5); }
+
+        /* 右側 BOM 物料清單面板 (支援平滑收折) */
+        .bom-panel {
+            position: absolute; top: 24px; right: 24px; width: 360px;
+            background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(52, 211, 153, 0.4);
+            border-radius: 10px; padding: 22px; backdrop-filter: blur(18px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85); z-index: 10; display: none;
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+        }
+        .bom-panel.collapsed { transform: translateX(120%); opacity: 0; pointer-events: none; }
+        
+        .bom-close-btn {
+            position: absolute; top: 12px; right: 12px;
+            background: rgba(52, 211, 153, 0.15); border: 1px solid rgba(52, 211, 153, 0.4);
+            color: #34d399; font-size: 13px; font-weight: bold; border-radius: 6px;
+            padding: 3px 8px; cursor: pointer; transition: all 0.2s ease;
+        }
+        .bom-close-btn:hover { background: #34d399; color: #020617; }
+
+        .bom-reopen-btn {
+            position: absolute; top: 24px; right: 24px;
+            background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(52, 211, 153, 0.5);
+            color: #34d399; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 700;
+            cursor: pointer; z-index: 10; backdrop-filter: blur(12px); box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+            display: none; transition: all 0.2s ease;
+        }
+        .bom-reopen-btn:hover { background: #34d399; color: #0f172a; transform: translateY(-2px); }
+
+        .bom-header { font-size: 16px; font-weight: 800; color: #34d399; margin-bottom: 12px; border-bottom: 1px solid rgba(52, 211, 153, 0.2); padding-bottom: 8px; display: flex; justify-content: space-between; }
+        .bom-row { display: flex; justify-content: space-between; font-size: 12px; color: #cbd5e1; margin: 8px 0; font-family: "Consolas", monospace; }
+        .bom-cost { color: #34d399; font-weight: 700; }
+
+        /* 底部中央控制列 */
+        .control-bar {
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 12px; background: rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 40px;
+            padding: 10px 24px; backdrop-filter: blur(20px); z-index: 20;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+        }
+        .btn {
+            background: #0284c7; color: #ffffff; border: none; padding: 10px 20px;
+            border-radius: 20px; font-size: 14px; font-weight: 700; cursor: pointer;
+            transition: all 0.2s ease; outline: none; white-space: nowrap;
+        }
+        .btn:hover { background: #38bdf8; color: #0a0f1d; transform: translateY(-2px); box-shadow: 0 4px 18px rgba(56, 189, 248, 0.5); }
+        .btn-orbit { background: #0284c7; }
+        .btn-orbit.active { background: #38bdf8; color: #0f172a; box-shadow: 0 0 20px rgba(56, 189, 248, 0.8); }
+        .btn-cost { background: #059669; }
+        .btn-cost:hover { background: #10b981; color: #064e3b; box-shadow: 0 4px 18px rgba(16, 185, 129, 0.5); }
+        .btn-record { background: #e11d48; }
+        .btn-record:hover { background: #f43f5e; box-shadow: 0 4px 18px rgba(244, 63, 94, 0.5); }
+
+        /* 方向鍵控制器 (D-Pad) */
+        .dpad-container {
+            position: absolute; bottom: 30px; right: 30px; width: 130px; height: 130px; z-index: 25;
+            background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.4);
+            border-radius: 50%; backdrop-filter: blur(16px); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+            display: flex; justify-content: center; align-items: center;
+        }
+        .dpad-btn {
+            position: absolute; width: 36px; height: 36px; background: rgba(2, 132, 199, 0.6);
+            border: 1px solid rgba(56, 189, 248, 0.5); color: #ffffff; border-radius: 8px;
+            font-size: 15px; display: flex; justify-content: center; align-items: center;
+            cursor: pointer; user-select: none; transition: all 0.15s ease;
+        }
+        .dpad-btn:hover { background: #38bdf8; color: #0f172a; transform: scale(1.1); box-shadow: 0 0 12px rgba(56, 189, 248, 0.6); }
+        .dpad-btn:active { transform: scale(0.95); background: #0284c7; }
+        .dpad-up { top: 8px; }
+        .dpad-down { bottom: 8px; }
+        .dpad-left { left: 8px; }
+        .dpad-right { right: 8px; }
+        .dpad-center { width: 30px; height: 30px; border-radius: 50%; background: rgba(56, 189, 248, 0.8); color: #0f172a; font-size: 12px; }
+
+        .tip-bar { position: absolute; bottom: 85px; left: 50%; transform: translateX(-50%); font-size: 11px; color: #64748b; letter-spacing: 1.5px; pointer-events: none; text-transform: uppercase; font-family: monospace; }
+        .drop-hint { position: absolute; bottom: 115px; left: 50%; transform: translateX(-50%); font-size: 11px; color: #38bdf8; background: rgba(15, 23, 42, 0.75); border: 1px dashed rgba(56, 189, 248, 0.5); padding: 4px 12px; border-radius: 20px; pointer-events: none; }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+</head>
+<body>
+    <button class="bom-reopen-btn" id="bomReopenBtn" onclick="toggleBomFold()">💰 展開物料清單 (B)</button>
+    <button class="hud-reopen-btn" id="hudReopenBtn" onclick="toggleHudPanel()">📊 展開規格資訊 (H)</button>
+
+    <div class="hud-panel" id="hudPanel">
+        <button class="hud-close-btn" onclick="toggleHudPanel()" title="收起面板 (快捷鍵: H)">◀ 隱藏</button>
+        <div class="hud-badge" id="productBadge">Titanium Luxury Series</div>
+        <div class="hud-title" id="productTitle">PHANToM TitanRing X1</div>
+        <div class="hud-sub" id="productSub">航太級 TC4 鈦合金 ✕ 4通道 PPG 生物感測 ✕ 珠寶微距</div>
+        <div class="hud-metric" id="metric1">▸ 機身工藝: TC4 航空鈦一體 CNC ✕ PVD 真空鍍膜</div>
+        <div class="hud-metric" id="metric2">▸ 內襯材質: 醫用級低溫注塑抗過敏生物樹脂</div>
+        <div class="hud-metric" id="metric3">▸ 感測矩陣: 4通道 PPG 脈搏血氧 + 微電流 EDA</div>
+        <div class="hud-metric" id="metric4">▸ 色彩編程: ACES Filmic ToneMapping ✕ 60 FPS</div>
+        <div class="cost-badge" id="costBadge">量產目標 B2B: $110 USD (MSRP: $299)</div>
+    </div>
+
+    <div class="bom-panel" id="bomPanel">
+        <button class="bom-close-btn" onclick="toggleBomFold()" title="收起物料清單 (快捷鍵: B)">隱藏 ▶</button>
+        <div class="bom-header">
+            <span id="bomTitle">BOM 硬體物料清單</span>
+            <span style="font-size:12px; color:#94a3b8; margin-right:60px;" id="bomScale">10k 量產: $110</span>
+        </div>
+        <div id="bomRows">
+            <div class="bom-row"><span>TC4 鈦合金外環</span><span class="bom-cost">$45 (22.5%)</span></div>
+            <div class="bom-row"><span>生物抗敏樹脂內膽</span><span class="bom-cost">$12 (6.0%)</span></div>
+            <div class="bom-row"><span>BLE 5.4 + RISC-V 晶片</span><span class="bom-cost">$38 (19.0%)</span></div>
+            <div class="bom-row"><span>4通道 PPG 感測器</span><span class="bom-cost">$42 (21.0%)</span></div>
+            <div class="bom-row"><span>22mAh 弧形鋰電池</span><span class="bom-cost">$18 (9.0%)</span></div>
+            <div class="bom-row"><span>無線充電線圈模組</span><span class="bom-cost">$15 (7.5%)</span></div>
+            <div class="bom-row"><span>10ATM 密封校準</span><span class="bom-cost">$30 (15.0%)</span></div>
+        </div>
+    </div>
+
+    <div class="drop-hint">💡 支援外部模型：可直接將您的 .glb 穿戴檔案拖入此視窗即時載入</div>
+    <div class="tip-bar">🖱️ 按住左鍵 360° 鑑賞真實鈦金光澤 | 滾輪縮放微距 | 右鍵平移</div>
+
+    <div class="control-bar">
+        <button class="btn" onclick="switchProduct()">🔄 切換展品 (戒指 / AR眼鏡)</button>
+        <button class="btn btn-orbit" id="orbitBtn" onclick="toggleAutoOrbit()">🔄 360° 巡航</button>
+        <button class="btn btn-cost" onclick="toggleBomExplode()">💰 爆炸圖與 BOM</button>
+        <button class="btn" onclick="toggleHudPanel()">📋 規格開關 (H)</button>
+        <button class="btn" onclick="resetView()">視角重置</button>
+        <button class="btn btn-record" id="recBtn" onclick="toggleRecord()">一鍵導出 60 FPS 宣傳成片</button>
+    </div>
+
+    <div class="dpad-container">
+        <div class="dpad-btn dpad-up" onclick="dpadRotate(0, -0.2)" title="向上翻轉">▲</div>
+        <div class="dpad-btn dpad-down" onclick="dpadRotate(0, 0.2)" title="向下翻轉">▼</div>
+        <div class="dpad-btn dpad-left" onclick="dpadRotate(-0.2, 0)" title="向左旋轉">◀</div>
+        <div class="dpad-btn dpad-right" onclick="dpadRotate(0.2, 0)" title="向右旋轉">▶</div>
+        <div class="dpad-btn dpad-center" onclick="resetDpadAngle()" title="回正視角">●</div>
+    </div>
+
+    <canvas id="canvas3d"></canvas>
+
+    <script>
+        const canvas = document.getElementById('canvas3d');
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x030712, 0.035);
+
+        const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.05, 100);
+        camera.position.set(2.8, 1.8, 3.2);
+
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.45;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.maxPolarAngle = Math.PI / 2 + 0.05;
+        controls.minDistance = 0.8;
+        controls.maxDistance = 12.0;
+
+        // 好萊塢三點電影布光
+        const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
+        keyLight.position.set(4, 7, 5);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.width = 2048;
+        keyLight.shadow.mapSize.height = 2048;
+        scene.add(keyLight);
+
+        const fillLight = new THREE.DirectionalLight(0x38bdf8, 1.8);
+        fillLight.position.set(-5, 3, -3);
+        scene.add(fillLight);
+
+        const rimLight = new THREE.PointLight(0x10b981, 3.5, 15);
+        rimLight.position.set(0, -2, -4);
+        scene.add(rimLight);
+
+        const ambLight = new THREE.AmbientLight(0x1e293b, 1.2);
+        scene.add(ambLight);
+
+        // 頂級珠寶鏡面展示台 (Pedestal with reflections)
+        const pedestalGeo = new THREE.CylinderGeometry(2.4, 2.6, 0.2, 64);
+        const pedestalMat = new THREE.MeshStandardMaterial({
+            color: 0x090d16, metalness: 0.95, roughness: 0.12
+        });
+        const pedestal = new THREE.Mesh(pedestalGeo, pedestalMat);
+        pedestal.position.y = -0.6;
+        pedestal.receiveShadow = true;
+        scene.add(pedestal);
+
+        const ringHaloGeo = new THREE.TorusGeometry(2.35, 0.015, 16, 64);
+        const ringHaloMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+        const ringHalo = new THREE.Mesh(ringHaloGeo, ringHaloMat);
+        ringHalo.rotation.x = Math.PI / 2;
+        ringHalo.position.y = -0.5;
+        scene.add(ringHalo);
+
+        // ==========================================
+        // 展品 1: PHANToM TitanRing X1 (鈦合金 AI 戒指)
+        // ==========================================
+        const ringGroup = new THREE.Group();
+        const titaniumMat = new THREE.MeshStandardMaterial({
+            color: 0x94a3b8, metalness: 0.95, roughness: 0.18
+        });
+        const resinMat = new THREE.MeshStandardMaterial({
+            color: 0x0f172a, metalness: 0.3, roughness: 0.4
+        });
+        const ppgGlowMat = new THREE.MeshBasicMaterial({ color: 0x10b981 });
+
+        // 外環 TC4 鈦金屬
+        const outerRing = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.45, 64, 1, true), titaniumMat);
+        outerRing.castShadow = true;
+        ringGroup.add(outerRing);
+
+        // 內環 生物樹脂內襯
+        const innerRing = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.78, 0.42, 64, 1, true), resinMat);
+        ringGroup.add(innerRing);
+
+        // 兩側倒角圓環 (Bevel Rim)
+        const rimTop = new THREE.Mesh(new THREE.TorusGeometry(0.815, 0.035, 16, 64), titaniumMat);
+        rimTop.rotation.x = Math.PI / 2;
+        rimTop.position.y = 0.225;
+        ringGroup.add(rimTop);
+
+        const rimBot = rimTop.clone();
+        rimBot.position.y = -0.225;
+        ringGroup.add(rimBot);
+
+        // 內側 4 通道 PPG 綠光生物感測器
+        const ppgSensors = [];
+        for (let i = 0; i < 4; i++) {
+            const angle = (i * Math.PI) / 2;
+            const ppg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.12, 0.04), ppgGlowMat);
+            ppg.position.set(Math.cos(angle) * 0.76, 0, Math.sin(angle) * 0.76);
+            ppg.rotation.y = -angle + Math.PI / 2;
+            ringGroup.add(ppg);
+            ppgSensors.push(ppg);
+        }
+
+        // 外側微刻線 (Nano Etched Logo)
+        const crest = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.1, 0.02), new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.8, roughness: 0.2 }));
+        crest.position.set(0, 0, 0.85);
+        ringGroup.add(crest);
+
+        ringGroup.position.set(0, 0.2, 0);
+        scene.add(ringGroup);
+
+        // ==========================================
+        // 展品 2: PHANToM CyberLens Vision (AR 智能眼鏡)
+        // ==========================================
+        const glassesGroup = new THREE.Group();
+        const frameMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.9, roughness: 0.25 });
+        const lensMat = new THREE.MeshPhysicalMaterial({
+            color: 0x00e5ff, transparent: true, opacity: 0.65, transmission: 0.85, roughness: 0.1, ior: 1.52
+        });
+
+        // 雙目鏡框
+        const leftFrame = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.04, 16, 32), frameMat);
+        leftFrame.position.set(-0.7, 0, 0);
+        glassesGroup.add(leftFrame);
+
+        const rightFrame = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.04, 16, 32), frameMat);
+        rightFrame.position.set(0.7, 0, 0);
+        glassesGroup.add(rightFrame);
+
+        // 光波導鏡片
+        const leftLens = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.52, 0.03, 32), lensMat);
+        leftLens.rotation.x = Math.PI / 2;
+        leftLens.position.set(-0.7, 0, 0);
+        glassesGroup.add(leftLens);
+
+        const rightLens = leftLens.clone();
+        rightLens.position.set(0.7, 0, 0);
+        glassesGroup.add(rightLens);
+
+        // 中樑鼻托 (Bridge)
+        const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.04, 0.04), frameMat);
+        bridge.position.set(0, 0.25, 0);
+        glassesGroup.add(bridge);
+
+        // 左右鏡腿 (Temples)
+        const leftTemple = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.06, 1.8), frameMat);
+        leftTemple.position.set(-1.25, 0.15, -0.9);
+        glassesGroup.add(leftTemple);
+
+        const rightTemple = leftTemple.clone();
+        rightTemple.position.set(1.25, 0.15, -0.9);
+        glassesGroup.add(rightTemple);
+
+        glassesGroup.position.set(0, 0.2, 0);
+        glassesGroup.visible = false;
+        scene.add(glassesGroup);
+
+        // ==========================================
+        // 互動邏輯、展品切換與成片導出
+        // ==========================================
+        let currentMode = "ring"; // 'ring' or 'lens'
+        let isExploded = false;
+        let isAutoOrbiting = false;
+        let angle = 0;
+
+        function switchProduct() {
+            if (currentMode === "ring") {
+                currentMode = "lens";
+                ringGroup.visible = false;
+                glassesGroup.visible = true;
+                document.getElementById('productBadge').innerText = "AR Vision Optics";
+                document.getElementById('productTitle').innerText = "PHANToM CyberLens Vision";
+                document.getElementById('productSub').innerText = "雙目光波導 ✕ 1000nits microLED ✕ 6DoF 空間計算";
+                document.getElementById('metric1').innerText = "▸ 光學顯示: 雙目光波導鏡片 + 1000nits microLED";
+                document.getElementById('metric2').innerText = "▸ 鏡架工程: 超輕記憶鈦金屬鉸鏈與碳纖維鏡腿";
+                document.getElementById('metric3').innerText = "▸ 空間感知: 雙目魚眼 SLAM 相機 + 9 軸 IMU";
+                document.getElementById('costBadge').innerText = "量產目標 B2B: $490 USD (MSRP: $1,299)";
+                document.getElementById('bomScale').innerText = "10k 量產: $490";
+                document.getElementById('bomRows').innerHTML = `
+                    <div class="bom-row"><span>雙目光波導 + microLED</span><span class="bom-cost">$320 (36.4%)</span></div>
+                    <div class="bom-row"><span>記憶鈦鏡架與碳纖鏡腿</span><span class="bom-cost">$85 (9.7%)</span></div>
+                    <div class="bom-row"><span>4nm 空間運算協同晶片</span><span class="bom-cost">$220 (25.0%)</span></div>
+                    <div class="bom-row"><span>雙目 SLAM + 9軸 IMU</span><span class="bom-cost">$95 (10.8%)</span></div>
+                    <div class="bom-row"><span>雙側半固態電池 (650mAh)</span><span class="bom-cost">$60 (6.8%)</span></div>
+                    <div class="bom-row"><span>骨傳導揚聲器與降噪麥克風</span><span class="bom-cost">$40 (4.5%)</span></div>
+                    <div class="bom-row"><span>雙目共軸標定與潔淨總裝</span><span class="bom-cost">$60 (6.8%)</span></div>
+                `;
+            } else {
+                currentMode = "ring";
+                ringGroup.visible = true;
+                glassesGroup.visible = false;
+                document.getElementById('productBadge').innerText = "Titanium Luxury Series";
+                document.getElementById('productTitle').innerText = "PHANToM TitanRing X1";
+                document.getElementById('productSub').innerText = "航太級 TC4 鈦合金 ✕ 4通道 PPG 生物感測 ✕ 珠寶微距";
+                document.getElementById('metric1').innerText = "▸ 機身工藝: TC4 航空鈦一體 CNC ✕ PVD 真空鍍膜";
+                document.getElementById('metric2').innerText = "▸ 內襯材質: 醫用級低溫注塑抗過敏生物樹脂";
+                document.getElementById('metric3').innerText = "▸ 感測矩陣: 4通道 PPG 脈搏血氧 + 微電流 EDA";
+                document.getElementById('costBadge').innerText = "量產目標 B2B: $110 USD (MSRP: $299)";
+                document.getElementById('bomScale').innerText = "10k 量產: $110";
+                document.getElementById('bomRows').innerHTML = `
+                    <div class="bom-row"><span>TC4 鈦合金外環</span><span class="bom-cost">$45 (22.5%)</span></div>
+                    <div class="bom-row"><span>生物抗敏樹脂內膽</span><span class="bom-cost">$12 (6.0%)</span></div>
+                    <div class="bom-row"><span>BLE 5.4 + RISC-V 晶片</span><span class="bom-cost">$38 (19.0%)</span></div>
+                    <div class="bom-row"><span>4通道 PPG 感測器</span><span class="bom-cost">$42 (21.0%)</span></div>
+                    <div class="bom-row"><span>22mAh 弧形鋰電池</span><span class="bom-cost">$18 (9.0%)</span></div>
+                    <div class="bom-row"><span>無線充電線圈模組</span><span class="bom-cost">$15 (7.5%)</span></div>
+                    <div class="bom-row"><span>10ATM 密封校準</span><span class="bom-cost">$30 (15.0%)</span></div>
+                `;
+            }
+        }
+
+        function toggleHudPanel() {
+            const panel = document.getElementById('hudPanel');
+            const reopenBtn = document.getElementById('hudReopenBtn');
+            panel.classList.toggle('collapsed');
+            reopenBtn.style.display = panel.classList.contains('collapsed') ? 'block' : 'none';
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'h' || e.key === 'H') toggleHudPanel();
+            if (e.key === 'b' || e.key === 'B') toggleBomFold();
+            if (e.key === 'ArrowUp' || e.key === 'w') dpadRotate(0, -0.15);
+            if (e.key === 'ArrowDown' || e.key === 's') dpadRotate(0, 0.15);
+            if (e.key === 'ArrowLeft' || e.key === 'a') dpadRotate(-0.15, 0);
+            if (e.key === 'ArrowRight' || e.key === 'd') dpadRotate(0.15, 0);
+            if (e.key === ' ') resetDpadAngle();
+        });
+
+        function dpadRotate(deltaAzimuth, deltaPolar) {
+            if (isAutoOrbiting) toggleAutoOrbit();
+            const radius = 4.2;
+            let currentAzimuth = Math.atan2(camera.position.x, camera.position.z);
+            let currentY = camera.position.y;
+            currentAzimuth += deltaAzimuth;
+            currentY = Math.max(0.2, Math.min(6.0, currentY + deltaPolar * 2.5));
+            camera.position.x = Math.sin(currentAzimuth) * radius;
+            camera.position.z = Math.cos(currentAzimuth) * radius;
+            camera.position.y = currentY;
+            camera.lookAt(0, 0.2, 0);
+            controls.target.set(0, 0.2, 0);
+        }
+
+        function resetDpadAngle() {
+            camera.position.set(2.8, 1.8, 3.2);
+            controls.target.set(0, 0.2, 0);
+        }
+
+        function toggleAutoOrbit() {
+            isAutoOrbiting = !isAutoOrbiting;
+            const btn = document.getElementById('orbitBtn');
+            btn.classList.toggle('active', isAutoOrbiting);
+            btn.innerText = isAutoOrbiting ? '⏹️ 停止巡航' : '🔄 360° 巡航';
+        }
+
+        
+        function toggleBomFold() {
+            const panel = document.getElementById('bomPanel');
+            const reopenBtn = document.getElementById('bomReopenBtn');
+            if (panel.style.display !== 'block') {
+                toggleBomExplode();
+                return;
+            }
+            panel.classList.toggle('collapsed');
+            reopenBtn.style.display = panel.classList.contains('collapsed') ? 'block' : 'none';
+        }
+
+        function toggleBomExplode() {
+            const panel = document.getElementById('bomPanel');
+            const badge = document.getElementById('costBadge');
+            isExploded = !isExploded;
+
+            if (isExploded) {
+                panel.style.display = 'block'; panel.classList.remove('collapsed'); document.getElementById('bomReopenBtn').style.display = 'none';
+                controls.target.x = -0.7;
+                camera.position.x = 2.1;
+                badge.innerText = currentMode === "ring" ? '指環結構爆炸圖 ($200)' : '眼鏡光學爆炸圖 ($880)';
+                badge.style.background = '#059669';
+
+                if (currentMode === "ring") {
+                    outerRing.position.y = 0.55;
+                    rimTop.position.y = 0.85;
+                    rimBot.position.y = -0.55;
+                    crest.position.z = 1.25;
+                } else {
+                    leftLens.position.z = 0.55;
+                    rightLens.position.z = 0.55;
+                    leftTemple.position.x = -1.85;
+                    rightTemple.position.x = 1.85;
+                }
+            } else {
+                panel.style.display = 'none'; panel.classList.remove('collapsed'); document.getElementById('bomReopenBtn').style.display = 'none';
+                controls.target.x = 0;
+                camera.position.x = 2.8;
+                badge.innerText = currentMode === "ring" ? '量產目標 B2B: $110 USD' : '量產目標 B2B: $490 USD';
+                badge.style.background = '#0284c7';
+
+                outerRing.position.y = 0;
+                rimTop.position.y = 0.225;
+                rimBot.position.y = -0.225;
+                crest.position.set(0, 0, 0.85);
+
+                leftLens.position.z = 0;
+                rightLens.position.z = 0;
+                leftTemple.position.set(-1.25, 0.15, -0.9);
+                rightTemple.position.set(1.25, 0.15, -0.9);
+            }
+        }
+
+        function resetView() {
+            camera.position.set(2.8, 1.8, 3.2);
+            controls.target.set(0, 0.2, 0);
+            if (isAutoOrbiting) toggleAutoOrbit();
+        }
+
+        // 一鍵導出 60 FPS 宣傳成片
+        let isRecording = false;
+        let mediaRecorder, recordedChunks = [];
+
+        function toggleRecord() {
+            const btn = document.getElementById('recBtn');
+            if (!isRecording) {
+                const stream = canvas.captureStream(60);
+                mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+                recordedChunks = [];
+                mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) recordedChunks.push(e.data); };
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(recordedChunks, { type: 'video/webm' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'PHANToM_Smart_Wearables_Inspection.webm';
+                    a.click();
+                };
+                mediaRecorder.start();
+                isRecording = true;
+                btn.innerText = '⏹️ 停止並下載成片 (錄製中...)';
+                btn.style.background = '#eab308';
+            } else {
+                mediaRecorder.stop();
+                isRecording = false;
+                btn.innerText = '一鍵導出 60 FPS 宣傳成片';
+                btn.style.background = '#e11d48';
+            }
+        }
+
+        // 外部 GLB 檔案拖曳即刻載入
+        window.addEventListener('dragover', (e) => e.preventDefault());
+        window.addEventListener('drop', (e) => {
+            e.preventDefault();
+            const file = e.dataTransfer.files[0];
+            if (file && file.name.toLowerCase().endsWith('.glb')) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const loader = new THREE.GLTFLoader();
+                    loader.parse(event.target.result, '', (gltf) => {
+                        ringGroup.visible = false;
+                        glassesGroup.visible = false;
+                        const customModel = gltf.scene;
+                        customModel.position.set(0, 0.2, 0);
+                        scene.add(customModel);
+                        document.getElementById('productTitle').innerText = file.name;
+                        document.getElementById('productSub').innerText = "外部自定義 GLB 實體模型即時渲染中";
+                    });
+                };
+                reader.readAsArrayBuffer(file);
+            }
+        });
+
+        // 渲染循環 (微距脈衝光影)
+        let clock = new THREE.Clock();
+        function animate() {
+            requestAnimationFrame(animate);
+            const time = clock.getElapsedTime();
+
+            if (isAutoOrbiting) {
+                angle += 0.008;
+                camera.position.x = Math.sin(angle) * 4.2;
+                camera.position.z = Math.cos(angle) * 4.2;
+                camera.lookAt(0, 0.2, 0);
+            }
+
+            // PPG 生物呼吸脈衝綠光
+            const pulse = (Math.sin(time * 3.5) + 1.0) * 0.5;
+            ppgGlowMat.color.setRGB(0.06 * pulse, 0.72 * pulse + 0.2, 0.5 * pulse);
+
+            // 戒指微幅自轉
+            if (!isExploded && !isAutoOrbiting) {
+                ringGroup.rotation.y = time * 0.15;
+            }
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    participant A as Arduino_TMR_3Ch
+    participant R as OmniAegisRunnerSS
+    participant V as VRAM_Harbor_Router
+    participant H as TouchHUD_7Inch_9091
+    participant Z as DoD_3Pass_ZDR_Vault
+
+    A->>R: 1. Stream 3-Ch 0-5V Telemetry + Operator Kinematics (t=0.00us)
+    R->>R: 2. Formal Invariant + DAL-A TMR Majority Vote (Heal SEU)
+    R->>V: 3. Check Local VRAM <= 50GB / Harbor RDMA Pool & Confidence >= 0.95
+    alt Confidence < 0.95 (8% Commander Gate)
+        V->>H: 4a. Lock HITL_APPROVAL_REQUIRED on 7-Inch HUD
+        H-->>R: 4b. Commander Touch Approve / Reject
+    else Nominal Execution
+        R->>R: 5. Solve 1.35x Rigid Damping Bilateral Torque (t=0.72us <= 1.85us)
+    end
+    opt Fault / Impact > 500N / VRAM > 50GB / Mission End
+        R->>H: 6. Push Instant Voice Alert to :9091/trigger
+        R->>R: 7. Pre-ZDR Distill Abstract Rule (Zero PII)
+        R->>Z: 8. Execute 3-Pass Wipe (0xAA -> 0x55 -> 0x00)
+        Z-->>R: 9. Issue Chained WORM-AEGIS-SS Receipt (0.00 MB Residue)
+    end

@@ -1,0 +1,40 @@
+{
+  "seal": "PG-WORM-SEAL-VERIFIED",
+  "mode": "module",
+  "timestamp": "2026-10-29T21:23:21+0800",
+  "source_sandbox": "C:\\Users\\user\\mirror_sandbox\\sovereign_fabricator",
+  "target_destination": "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\完成共接\\sovereign_fabricator",
+  "total_files": 7,
+  "total_bytes": 1405,
+  "manifest": {
+    "docs/SPEC_01_PG_MOD_25_FACTORY.md": {
+      "sha256": "544d037c209a09a61198ea921b85cd9913580a1734cc6132c03db507f36c0989",
+      "bytes": 674
+    },
+    "docs/TABLE_01_DEFENSE_MATRIX.md": {
+      "sha256": "c635e5faeb74dd87d3fb20ae07e536dc96f399d6942d65de8ed03d95e06ebf01",
+      "bytes": 563
+    },
+    "src/__init__.py": {
+      "sha256": "5fed9629a0fdae6ad5c6fc1f3006cd33754add26d21e4ce8e6cea74012a00301",
+      "bytes": 42
+    },
+    "tests/__init__.py": {
+      "sha256": "5fed9629a0fdae6ad5c6fc1f3006cd33754add26d21e4ce8e6cea74012a00301",
+      "bytes": 42
+    },
+    "assets/audit_receipts/.gitkeep": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "src/engine/__init__.py": {
+      "sha256": "5fed9629a0fdae6ad5c6fc1f3006cd33754add26d21e4ce8e6cea74012a00301",
+      "bytes": 42
+    },
+    "src/kernels/__init__.py": {
+      "sha256": "5fed9629a0fdae6ad5c6fc1f3006cd33754add26d21e4ce8e6cea74012a00301",
+      "bytes": 42
+    }
+  },
+  "compliance_status": "PASS"
+}

@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    participant Sensors as 五大車載物理場模組
+    participant Dyno as 虛擬動力台引擎 (Dyno)
+    participant Kernel as 數值運算微內核
+    participant Safety as ASIL-D 逃逸安全網關
+    participant Telemetry as 7吋遙測中樞 (Port 9090)
+
+    Sensors->>Dyno: 注入 64B CAN-FD 遙測 (0x4D0~0x4B0)
+    Dyno->>Kernel: 求解 4 輪滑移率與側向失穩向量
+    alt 檢測到異常工況 (mu < 0.20 或 v_cross > 55m/s)
+        Kernel->>Dyno: 觸發 1.35x 剛性幾何阻尼
+        Dyno->>Safety: 繞過推論迴圈，下發 0x010 硬體中斷
+        Safety->>Dyno: 執行 -9.8 m/s^2 緊急逃逸點煞
+    else 正常工況
+        Kernel->>Dyno: 輸出標稱巡航轉矩與舵角指令
+    end
+    Dyno->>Telemetry: 通報 Staging ➔ Compute ➔ Governance 狀態躍遷

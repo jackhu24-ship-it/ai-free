@@ -1,6 +1,6 @@
 """
 OneSecondAuditReceiptSigner - Sub-200 Words Audit Receipt & Sovereign Seal
-Implementation derived from '隨時候命的指揮所小幫手.pdf'.
+Implementation derived from '隨時候命的指揮所小米.pdf'.
 Features:
 - Generates concise audit receipt (< 200 words)
 - Checks 4 core metrics: 100% tests green, ZDR residual == 0.0, zero security breaches, SHA-256 fingerprint

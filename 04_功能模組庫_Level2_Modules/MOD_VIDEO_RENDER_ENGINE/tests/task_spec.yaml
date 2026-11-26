@@ -1,0 +1,17 @@
+module_name: MOD_VIDEO_RENDER_ENGINE
+version: 5.3.0
+master_resolution: [2560, 1440]
+registered_templates:
+  - TEMPLATE-01-TERMINAL-LOGS
+  - TEMPLATE-02-DYNAMIC-HUD
+  - TEMPLATE-03-CHAOS-ARENA
+  - TEMPLATE-04-STORY-CANVAS
+skeleton_palettes:
+  - SKIN_ALGO_CYAN
+  - SKIN_SPATIAL_EMERALD
+  - SKIN_SECURITY_CRIMSON
+  - SKIN_KEYNOTE_AMBER
+gates:
+  vram_meltdown_limit_gb: 50.0
+  rigid_damping_factor: 1.35
+  zdr_wipe_passes: ["0xAA", "0x00"]

@@ -1,0 +1,914 @@
+{
+  "module_A_lazy_packs_and_skills": [
+    {
+      "name": "hex-zh-hant",
+      "url": "https://github.com/mathruffian-dot/hex-zh-hant",
+      "desc": "Install Hex on Windows and make its dictation output Traditional Chinese (Taiwan): OpenCC s2twp transformer, one-line setup, agent instructions.",
+      "stars": 24,
+      "forks": 4,
+      "lang": "TypeScript",
+      "updated": "2026-11-25"
+    },
+    {
+      "name": "claude-code-lazy-packs",
+      "url": "https://github.com/mathruffian-dot/claude-code-lazy-packs",
+      "desc": "Claude Code 懶人包：每支教學影片附一個 MD 檔，丟給 Claude Code 就能自動完成。",
+      "stars": 268,
+      "forks": 120,
+      "lang": "Python",
+      "updated": "2026-11-25"
+    },
+    {
+      "name": "shanshiba-workflow-colab",
+      "url": "https://github.com/mathruffian-dot/shanshiba-workflow-colab",
+      "desc": "用 Google AI 方案附的 Colab 額度跑 MiniMax-H3 做 AI 短片：本機準備、雲端生成（AI agent 讀 repo 照做）",
+      "stars": 60,
+      "forks": 39,
+      "lang": "Python",
+      "updated": "2026-11-24"
+    },
+    {
+      "name": "claude-motion-explainer",
+      "url": "https://github.com/mathruffian-dot/claude-motion-explainer",
+      "desc": "用一句話讓 coding agent 做出原理解說動畫（HyperFrames + 中文旁白 + 字幕 + 三色主題）｜Agent skills for narrated explainer animations",
+      "stars": 47,
+      "forks": 17,
+      "lang": "Python",
+      "updated": "2026-11-22"
+    },
+    {
+      "name": "claude-motion-explainer-images",
+      "url": "https://github.com/mathruffian-dot/claude-motion-explainer-images",
+      "desc": "圖片加強版：用一句話讓 coding agent 做出有授權照片與 AI 示意圖的原理解說動畫（HyperFrames + 中文旁白）｜Explainer animations with a licensed-photo and generated-image layer",
+      "stars": 14,
+      "forks": 7,
+      "lang": "Python",
+      "updated": "2026-11-22"
+    },
+    {
+      "name": "soil-deck-skills",
+      "url": "https://github.com/mathruffian-dot/soil-deck-skills",
+      "desc": "SOIL 教學簡報技能集：全圖 .pptx / 可編輯 .pptx / 互動 HTML — 可供 AI agent 使用的 Agent Skills（繁體中文，gpt-image-2）",
+      "stars": 13,
+      "forks": 3,
+      "lang": "Python",
+      "updated": "2026-11-22"
+    },
+    {
+      "name": "taigi-teaching-agent",
+      "url": "https://github.com/mathruffian-dot/taigi-teaching-agent",
+      "desc": "臺語教材 AI Agent：依 108 課綱自動生成台語講義、測驗、互動網站、教學影片與語音教材（意傳媠聲 TTS＋教育部官方音檔＋臺羅標音檢核）",
+      "stars": 14,
+      "forks": 5,
+      "lang": "Python",
+      "updated": "2026-11-20"
+    },
+    {
+      "name": "opencode-lazy-packs",
+      "url": "https://github.com/mathruffian-dot/opencode-lazy-packs",
+      "desc": "OpenCode 懶人包：丟一份 MD 檔給 agent，它照著把設定做完",
+      "stars": 67,
+      "forks": 34,
+      "lang": "Markdown/Config",
+      "updated": "2026-11-19"
+    },
+    {
+      "name": "claude-video-specs",
+      "url": "https://github.com/mathruffian-dot/claude-video-specs",
+      "desc": "三類影片製作規範 + 可 fork 的範例專案。給 AI agent 和創作者用。",
+      "stars": 15,
+      "forks": 21,
+      "lang": "HTML",
+      "updated": "2026-11-19"
+    },
+    {
+      "name": "gem-to-skill-kit",
+      "url": "https://github.com/mathruffian-dot/gem-to-skill-kit",
+      "desc": "Guide Google AntiGravity users to inventory Gemini Gems and upgrade selected Gems into portable Agent Skills.",
+      "stars": 7,
+      "forks": 3,
+      "lang": "Python",
+      "updated": "2026-11-16"
+    },
+    {
+      "name": "codex-lazy-packs",
+      "url": "https://github.com/mathruffian-dot/codex-lazy-packs",
+      "desc": "OpenAI Codex CLI 懶人包：對應 Claude Code 懶人包的平行版本",
+      "stars": 86,
+      "forks": 103,
+      "lang": "Markdown/Config",
+      "updated": "2026-11-14"
+    },
+    {
+      "name": "gem-to-agent-kit",
+      "url": "https://github.com/mathruffian-dot/gem-to-agent-kit",
+      "desc": "讓任何 AI agent 化身升級顧問，把 Google Gemini 的 Gem 升級成 Agent 工作流（主打 Antigravity）",
+      "stars": 20,
+      "forks": 11,
+      "lang": "Python",
+      "updated": "2026-11-14"
+    },
+    {
+      "name": "ai-agent-ep03",
+      "url": "https://github.com/mathruffian-dot/ai-agent-ep03",
+      "desc": "AI Agent 基本功 EP03 隨附資料：簡報、老師 Python 工具清單、給 Agent 讀的一鍵安裝檔",
+      "stars": 34,
+      "forks": 18,
+      "lang": "HTML",
+      "updated": "2026-11-14"
+    },
+    {
+      "name": "sensebar-agent-knowledge-vault-builder",
+      "url": "https://github.com/mathruffian-dot/sensebar-agent-knowledge-vault-builder",
+      "desc": "用 Agent 擷取 YouTube 字幕、建立頻道知識庫的自動化工作流",
+      "stars": 40,
+      "forks": 24,
+      "lang": "Python",
+      "updated": "2026-11-13"
+    },
+    {
+      "name": "antigravity-lazy-pack",
+      "url": "https://github.com/mathruffian-dot/antigravity-lazy-pack",
+      "desc": "AntiGravity 專屬懶人包文件（不含個人資料與研究產物）",
+      "stars": 81,
+      "forks": 56,
+      "lang": "Markdown/Config",
+      "updated": "2026-11-13"
+    },
+    {
+      "name": "soil-motion-deck",
+      "url": "https://github.com/mathruffian-dot/soil-motion-deck",
+      "desc": "SOIL 教學簡報 × 解說動畫：一次製作，產出關鍵頁嵌入動畫的 .pptx 與同內容的配音字幕解說影片（Claude Code skill）",
+      "stars": 22,
+      "forks": 12,
+      "lang": "JavaScript",
+      "updated": "2026-11-12"
+    },
+    {
+      "name": "cross-device-agent-skills",
+      "url": "https://github.com/mathruffian-dot/cross-device-agent-skills",
+      "desc": "跨電腦專案管理三技能：初始化專案、開工、收工",
+      "stars": 31,
+      "forks": 17,
+      "lang": "Markdown/Config",
+      "updated": "2026-11-12"
+    },
+    {
+      "name": "clasp-gas-skill",
+      "url": "https://github.com/mathruffian-dot/clasp-gas-skill",
+      "desc": "跨 agent 通用的 clasp ＋ Google Apps Script 連線技能（Claude Code / ChatGPT App / opencode / AntiGravity 2）",
+      "stars": 16,
+      "forks": 8,
+      "lang": "PowerShell",
+      "updated": "2026-11-11"
+    },
+    {
+      "name": "teacher-video-workshop",
+      "url": "https://github.com/mathruffian-dot/teacher-video-workshop",
+      "desc": "中小學教師使用 Codex 和 Antigravity 製作教學短片的工作包",
+      "stars": 3,
+      "forks": 1,
+      "lang": "HTML",
+      "updated": "2026-11-10"
+    },
+    {
+      "name": "padlet-mcp",
+      "url": "https://github.com/mathruffian-dot/padlet-mcp",
+      "desc": "讓 AI Agent 直接操作 Padlet 的 MCP Server",
+      "stars": 13,
+      "forks": 2,
+      "lang": "JavaScript",
+      "updated": "2026-11-08"
+    },
+    {
+      "name": "cloudflare-d1-oauth-agent-guide",
+      "url": "https://github.com/mathruffian-dot/cloudflare-d1-oauth-agent-guide",
+      "desc": "Cloudflare + D1 官方 OAuth 連接指南與 AI Agent 提示詞 v1.1",
+      "stars": 11,
+      "forks": 4,
+      "lang": "Markdown/Config",
+      "updated": "2026-11-06"
+    },
+    {
+      "name": "open-slide",
+      "url": "https://github.com/mathruffian-dot/open-slide",
+      "desc": "A slide framework built for agents.",
+      "stars": 0,
+      "forks": 0,
+      "lang": "Markdown/Config",
+      "updated": "2026-11-01"
+    },
+    {
+      "name": "claude-code-youtube-workflow",
+      "url": "https://github.com/mathruffian-dot/claude-code-youtube-workflow",
+      "desc": "把原始口播影片變成完整 YouTube 上架包的 Claude Code 自動化工作流：去靜音剪輯、Groq Whisper 字幕、標題候選、AI 封面、描述與 SEO、短片。含完整中文文件。",
+      "stars": 2,
+      "forks": 0,
+      "lang": "Python",
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "codex-lazy-packs-antigravity2",
+      "url": "https://github.com/mathruffian-dot/codex-lazy-packs-antigravity2",
+      "desc": "AntiGravity 2 教師工作流懶人包 Skills",
+      "stars": 4,
+      "forks": 1,
+      "lang": "PowerShell",
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "math-game-templates",
+      "url": "https://github.com/mathruffian-dot/math-game-templates",
+      "desc": "數學遊戲模板：給 AI Agent 讀的 repo，依教材做出遊戲化評量（T1 拔河對戰）與發展活動（T3 拖拉解題板）等六型遊戲，只用一個 Cloudflare 帳號（Workers＋Durable Objects＋D1）部署",
+      "stars": 3,
+      "forks": 2,
+      "lang": "JavaScript",
+      "updated": "2026-10-28"
+    },
+    {
+      "name": "rdq-skill",
+      "url": "https://github.com/mathruffian-dot/rdq-skill",
+      "desc": "RDQ Method 需求探索四象限法 — 一個給 Claude Code 用的需求訪談 Skill。動工前用四象限訪談挖出需求，產出規格卡確認後才執行。",
+      "stars": 15,
+      "forks": 8,
+      "lang": "Markdown/Config",
+      "updated": "2026-10-24"
+    },
+    {
+      "name": "rdq-skill-chatgpt-app",
+      "url": "https://github.com/mathruffian-dot/rdq-skill-chatgpt-app",
+      "desc": "RDQ Method — ChatGPT App 版：以四象限需求訪談產出可確認的規格卡",
+      "stars": 12,
+      "forks": 6,
+      "lang": "Markdown/Config",
+      "updated": "2026-10-18"
+    },
+    {
+      "name": "agent-connect-lazy-pack",
+      "url": "https://github.com/mathruffian-dot/agent-connect-lazy-pack",
+      "desc": "三平台 Agent 連接懶人包：Codex／Antigravity 2／OpenCode 一句話連好 Cloudflare（Workers＋D1），只要一個帳號、授權一次",
+      "stars": 2,
+      "forks": 2,
+      "lang": "PowerShell",
+      "updated": "2026-10-17"
+    },
+    {
+      "name": "yaml-image-deck",
+      "url": "https://github.com/mathruffian-dot/yaml-image-deck",
+      "desc": "YAML-driven image deck skill with controlled layouts, golden-sample style locking, and rounded Traditional Chinese typography",
+      "stars": 10,
+      "forks": 5,
+      "lang": "Python",
+      "updated": "2026-10-16"
+    },
+    {
+      "name": "rdq-skill-opencode",
+      "url": "https://github.com/mathruffian-dot/rdq-skill-opencode",
+      "desc": "RDQ Method 需求探索四象限法 — OpenCode 版 Skill。動工前用四象限訪談挖出需求，產出規格卡確認後才執行。",
+      "stars": 3,
+      "forks": 5,
+      "lang": "Markdown/Config",
+      "updated": "2026-10-12"
+    },
+    {
+      "name": "clasp-netlify-mcp-guide",
+      "url": "https://github.com/mathruffian-dot/clasp-netlify-mcp-guide",
+      "desc": "Clasp 雲端部署 + Netlify MCP 雙向閉環網頁系統：Agent 安裝與避坑指南",
+      "stars": 7,
+      "forks": 6,
+      "lang": "Markdown/Config",
+      "updated": "2026-10-06"
+    },
+    {
+      "name": "edcafe-codex-guide",
+      "url": "https://github.com/mathruffian-dot/edcafe-codex-guide",
+      "desc": "繁體中文 Edcafe × Codex 教學指南：操作索引、教學顧問、測驗／影片測驗／概念補救 Chatbot 實作與踩坑紀錄",
+      "stars": 0,
+      "forks": 2,
+      "lang": "Python",
+      "updated": "2026-10-04"
+    },
+    {
+      "name": "dot-codex-bootstrap",
+      "url": "https://github.com/mathruffian-dot/dot-codex-bootstrap",
+      "desc": "dot × Codex 協作初始化指南：繁體中文桌機 Agent 提示詞與私人專案索引範本",
+      "stars": 0,
+      "forks": 0,
+      "lang": "Markdown/Config",
+      "updated": "2026-10-02"
+    },
+    {
+      "name": "soil-image-deck",
+      "url": "https://github.com/mathruffian-dot/soil-image-deck",
+      "desc": "SOIL image-first teaching deck skill with YAML design system, golden samples, and rounded Traditional Chinese typography",
+      "stars": 4,
+      "forks": 1,
+      "lang": "Python",
+      "updated": "2026-10-01"
+    },
+    {
+      "name": "claude-html-slide-builder",
+      "url": "https://github.com/mathruffian-dot/claude-html-slide-builder",
+      "desc": "Claude Code Skill：教材 → AI 互動 Reveal.js HTML 簡報 + GitHub Pages 一鍵部署",
+      "stars": 22,
+      "forks": 9,
+      "lang": "Python",
+      "updated": "2026-09-28"
+    },
+    {
+      "name": "opencode-presentation-skills",
+      "url": "https://github.com/mathruffian-dot/opencode-presentation-skills",
+      "desc": "OpenCode 版整合簡報技能：SOIL、PptxGenJS、互動 HTML 與 Draw 圖片式簡報",
+      "stars": 2,
+      "forks": 2,
+      "lang": "Python",
+      "updated": "2026-09-23"
+    },
+    {
+      "name": "soil-teaching-deck-chatgpt-app",
+      "url": "https://github.com/mathruffian-dot/soil-teaching-deck-chatgpt-app",
+      "desc": "SOIL 六引擎的 ChatGPT App／Codex 教學簡報技能：可編輯 PPTX、逐階段確認與完整 QA",
+      "stars": 1,
+      "forks": 1,
+      "lang": "Markdown/Config",
+      "updated": "2026-09-23"
+    },
+    {
+      "name": "cross-device-agent-skills-opencode",
+      "url": "https://github.com/mathruffian-dot/cross-device-agent-skills-opencode",
+      "desc": "跨電腦 Agent 工作流三技能（OpenCode 版）：開工／收工／專案初始化，三層級自動偵測、優雅降級",
+      "stars": 3,
+      "forks": 1,
+      "lang": "Markdown/Config",
+      "updated": "2026-09-21"
+    },
+    {
+      "name": "universal-presentation-deck",
+      "url": "https://github.com/mathruffian-dot/universal-presentation-deck",
+      "desc": "Universal skill for turning topics, docs, and repos into editable presentation decks",
+      "stars": 0,
+      "forks": 0,
+      "lang": "Python",
+      "updated": "2026-09-04"
+    },
+    {
+      "name": "wayground-math-quiz",
+      "url": "https://github.com/mathruffian-dot/wayground-math-quiz",
+      "desc": "Agent-neutral toolkit for building validated image-first Wayground math quizzes from Word or PDF.",
+      "stars": 0,
+      "forks": 0,
+      "lang": "JavaScript",
+      "updated": "2026-09-04"
+    },
+    {
+      "name": "english-error-cipher",
+      "url": "https://github.com/mathruffian-dot/english-error-cipher",
+      "desc": "將英文單字轉換為「物品圖像＋首字母錯誤拼寫」的視覺偵錯解謎題卡與互動 HTML 闖關網頁的 Agent Skill。",
+      "stars": 4,
+      "forks": 0,
+      "lang": "Python",
+      "updated": "2026-09-04"
+    },
+    {
+      "name": "notebooklm-mcp-lazy-pack",
+      "url": "https://github.com/mathruffian-dot/notebooklm-mcp-lazy-pack",
+      "desc": "讓 AntiGravity 一鍵連上 NotebookLM MCP 的懶人包（OAuth 瀏覽器授權，實機驗證過的設定格式與地雷清單）",
+      "stars": 0,
+      "forks": 2,
+      "lang": "Markdown/Config",
+      "updated": "2026-09-04"
+    },
+    {
+      "name": "notebooklm-agent-app",
+      "url": "https://github.com/mathruffian-dot/notebooklm-agent-app",
+      "desc": "用 Agent（opencode）操控 NotebookLM 或替代與強化 NotebookLM 的其他功能",
+      "stars": 0,
+      "forks": 0,
+      "lang": "Markdown/Config",
+      "updated": "2026-09-04"
+    },
+    {
+      "name": "teaching-exam-skills",
+      "url": "https://github.com/mathruffian-dot/teaching-exam-skills",
+      "desc": "國中數學命題/審題/幾何配圖/形成性評量小遊戲 — 可供 AI agent 使用的 Agent Skills 集（繁體中文）",
+      "stars": 5,
+      "forks": 3,
+      "lang": "Python",
+      "updated": "2026-09-03"
+    },
+    {
+      "name": "audio-to-srt",
+      "url": "https://github.com/mathruffian-dot/audio-to-srt",
+      "desc": "音訊/影片自動生成乾淨 SRT 字幕 — Groq Whisper 雲端＋本地備援，AI Agent 字幕技能（繁體中文）",
+      "stars": 1,
+      "forks": 0,
+      "lang": "Python",
+      "updated": "2026-09-03"
+    },
+    {
+      "name": "wordwall-cli",
+      "url": "https://github.com/mathruffian-dot/wordwall-cli",
+      "desc": "用 CLI（非 MCP）讓 Agent 操作 Wordwall 的工具與技能",
+      "stars": 5,
+      "forks": 6,
+      "lang": "Python",
+      "updated": "2026-09-03"
+    },
+    {
+      "name": "claude-speak-skill",
+      "url": "https://github.com/mathruffian-dot/claude-speak-skill",
+      "desc": "Claude Code 快速語音回覆技能（speak）+ 用語音回答全域設定：Edge-TTS 台灣中文、三層備援、行內無視窗播放",
+      "stars": 3,
+      "forks": 0,
+      "lang": "HTML",
+      "updated": "2026-09-03"
+    },
+    {
+      "name": "agent-speak-skill",
+      "url": "https://github.com/mathruffian-dot/agent-speak-skill",
+      "desc": "讓 AI Agent 用語音回答你 — 免費 Edge-TTS 串流語音回覆技能（Claude Code/Codex/OpenCode/AntiGravity 通用，零金鑰、首聲約 1-2 秒、無視窗）",
+      "stars": 5,
+      "forks": 1,
+      "lang": "PowerShell",
+      "updated": "2026-09-03"
+    },
+    {
+      "name": "opencode-workshop-3day",
+      "url": "https://github.com/mathruffian-dot/opencode-workshop-3day",
+      "desc": "三天 AI Agent 實作工作坊 學員版｜六個半天、六個作品｜三師爸 Sense Bar",
+      "stars": 0,
+      "forks": 1,
+      "lang": "HTML",
+      "updated": "2026-09-03"
+    },
+    {
+      "name": "classroom-agent-kit-antigravity2",
+      "url": "https://github.com/mathruffian-dot/classroom-agent-kit-antigravity2",
+      "desc": "AntiGravity 2 Google Classroom 安全 CLI 與 clasp 範本",
+      "stars": 0,
+      "forks": 1,
+      "lang": "JavaScript",
+      "updated": "2026-09-03"
+    },
+    {
+      "name": "clasp-gas-guide",
+      "url": "https://github.com/mathruffian-dot/clasp-gas-guide",
+      "desc": "純 GAS Web App 零後端雙向閉環：Agent 安裝步驟與避坑指南",
+      "stars": 1,
+      "forks": 0,
+      "lang": "Markdown/Config",
+      "updated": "2026-09-03"
+    },
+    {
+      "name": "r-mcp-agent-guide",
+      "url": "https://github.com/mathruffian-dot/r-mcp-agent-guide",
+      "desc": "用自然語言控制 R：讓 Claude Code / Codex / Gemini / OpenCode 透過 MCP 驅動 R 統計引擎的安裝說明書",
+      "stars": 2,
+      "forks": 1,
+      "lang": "PowerShell",
+      "updated": "2026-09-03"
+    },
+    {
+      "name": "chatgpt-app-ai-agent-workshop-kit-antigravity2",
+      "url": "https://github.com/mathruffian-dot/chatgpt-app-ai-agent-workshop-kit-antigravity2",
+      "desc": "AntiGravity 2 教師 AI Agent 一日研習資源包",
+      "stars": 0,
+      "forks": 1,
+      "lang": "Markdown/Config",
+      "updated": "2026-09-03"
+    },
+    {
+      "name": "media-literacy-2026",
+      "url": "https://github.com/mathruffian-dot/media-literacy-2026",
+      "desc": "媒體素養 × 短影音教學資源包，可被 AI Agent 自動重建",
+      "stars": 0,
+      "forks": 0,
+      "lang": "Python",
+      "updated": "2026-09-03"
+    },
+    {
+      "name": "ai-agent-ep04",
+      "url": "https://github.com/mathruffian-dot/ai-agent-ep04",
+      "desc": "AI Agent 基本功 EP04：連接外部工具（Google 家 vs 非 Google、通道×授權）— 三師爸 Sense Bar",
+      "stars": 6,
+      "forks": 3,
+      "lang": "HTML",
+      "updated": "2026-08-30"
+    },
+    {
+      "name": "cross-device-agent-skills-antigravity2",
+      "url": "https://github.com/mathruffian-dot/cross-device-agent-skills-antigravity2",
+      "desc": "AntiGravity 2 跨裝置專案初始化、開工與收工 Skills",
+      "stars": 1,
+      "forks": 1,
+      "lang": "Markdown/Config",
+      "updated": "2026-08-29"
+    },
+    {
+      "name": "taichung-math-agent-workshop",
+      "url": "https://github.com/mathruffian-dot/taichung-math-agent-workshop",
+      "desc": "2026 臺中數學科研習：數位教學與 AI Agent（Reveal.js 互動簡報）",
+      "stars": 0,
+      "forks": 0,
+      "lang": "HTML",
+      "updated": "2026-08-25"
+    },
+    {
+      "name": "2026database",
+      "url": "https://github.com/mathruffian-dot/2026database",
+      "desc": "Codex 基本功 EP09–EP12 教學實作：Supabase 成績記錄本與班級互動工具",
+      "stars": 7,
+      "forks": 7,
+      "lang": "HTML",
+      "updated": "2026-08-23"
+    },
+    {
+      "name": "cloudflare-oauth-guide-for-agents",
+      "url": "https://github.com/mathruffian-dot/cloudflare-oauth-guide-for-agents",
+      "desc": "桌面 AI Agent 的 Cloudflare Wrangler OAuth 連線指南，避免瀏覽器未開啟與重複登入",
+      "stars": 0,
+      "forks": 0,
+      "lang": "Markdown/Config",
+      "updated": "2026-08-22"
+    },
+    {
+      "name": "chatgpt-codex-youtube-workflow",
+      "url": "https://github.com/mathruffian-dot/chatgpt-codex-youtube-workflow",
+      "desc": "把原始口播影片變成完整 YouTube 上架包的 ChatGPT App / Codex 自動化工作流：去靜音剪輯、Groq Whisper 字幕、標題候選、內建生圖封面、描述與 SEO、短片。含完整中文文件。",
+      "stars": 0,
+      "forks": 0,
+      "lang": "Python",
+      "updated": "2026-08-19"
+    },
+    {
+      "name": "ai-agent-education",
+      "url": "https://github.com/mathruffian-dot/ai-agent-education",
+      "desc": "AI Agent 教育應用介紹網頁",
+      "stars": 1,
+      "forks": 1,
+      "lang": "HTML",
+      "updated": "2026-08-19"
+    }
+  ],
+  "module_B_motion_and_video": [
+    {
+      "name": "claude-motion-explainer-video",
+      "url": "https://github.com/mathruffian-dot/claude-motion-explainer-video",
+      "desc": "影片加強版：動畫講原理、照片當證據、MiniMax H3 AI 生成影片帶情緒的原理解說動畫（HyperFrames + 中文旁白）｜Explainer animations with AI video clips",
+      "stars": 9,
+      "forks": 5,
+      "lang": "Python",
+      "updated": "2026-11-22"
+    },
+    {
+      "name": "2026-YouTube",
+      "url": "https://github.com/mathruffian-dot/2026-YouTube",
+      "desc": "YouTube 影片自動化生產線：剪輯、字幕、封面、說明、SEO 一條龍",
+      "stars": 54,
+      "forks": 34,
+      "lang": "Python",
+      "updated": "2026-11-22"
+    },
+    {
+      "name": "Colab-private-ai",
+      "url": "https://github.com/mathruffian-dot/Colab-private-ai",
+      "desc": "讓沒有高階顯示卡的老師，用自己的 Google Colab 私人主機跑本地 AI，處理含學生個資的教學資料（Strata＋Qwen3.8＋OpenCode）",
+      "stars": 2,
+      "forks": 0,
+      "lang": "Jupyter Notebook",
+      "updated": "2026-10-26"
+    },
+    {
+      "name": "colab-qwen-review-bridge",
+      "url": "https://github.com/mathruffian-dot/colab-qwen-review-bridge",
+      "desc": "讓 AI 代理人幫你跑資料審核，但它讀不到資料：Colab 上的千問（Qwen3.8-27B＋Qwen3-ASR）照審核標準審文字、圖片、影片、錄音，代理人只負責搬運與寫標準",
+      "stars": 0,
+      "forks": 0,
+      "lang": "Python",
+      "updated": "2026-10-11"
+    },
+    {
+      "name": "artcraft",
+      "url": "https://github.com/mathruffian-dot/artcraft",
+      "desc": "ArtCraft is an intentional crafting engine for artists, designers, and filmmakers",
+      "stars": 0,
+      "forks": 0,
+      "lang": "Markdown/Config",
+      "updated": "2026-10-08"
+    },
+    {
+      "name": "claude-video-specs-lite",
+      "url": "https://github.com/mathruffian-dot/claude-video-specs-lite",
+      "desc": "影片製作規範研習簡易版（移除需付費 API 的功能）",
+      "stars": 1,
+      "forks": 3,
+      "lang": "HTML",
+      "updated": "2026-09-03"
+    }
+  ],
+  "module_C_voice_and_audio": [
+    {
+      "name": "voxcpm2-voice-cloner",
+      "url": "https://github.com/mathruffian-dot/voxcpm2-voice-cloner",
+      "desc": "VoxCPM2 voice cloner with auto GPU detection (CUDA/XPU/CPU) and Ultimate Cloning support",
+      "stars": 56,
+      "forks": 35,
+      "lang": "Python",
+      "updated": "2026-11-20"
+    },
+    {
+      "name": "notype",
+      "url": "https://github.com/mathruffian-dot/notype",
+      "desc": "AI 語音輸入工具（Electron）— 用說的取代打字",
+      "stars": 17,
+      "forks": 16,
+      "lang": "JavaScript",
+      "updated": "2026-08-19"
+    }
+  ],
+  "module_D_vision_and_drawing": [
+    {
+      "name": "opencode-draw-free",
+      "url": "https://github.com/mathruffian-dot/opencode-draw-free",
+      "desc": "免費 AI 生圖技能 for OpenCode/Claude Code — 零 API Key、零 Python、零 GPU，只要 Windows PowerShell + Pollinations.ai",
+      "stars": 18,
+      "forks": 8,
+      "lang": "PowerShell",
+      "updated": "2026-11-18"
+    },
+    {
+      "name": "pollinations-draw",
+      "url": "https://github.com/mathruffian-dot/pollinations-draw",
+      "desc": "OpenCode/Claude Code 免費 AI 生圖技能（Pollinations.ai，免金鑰）",
+      "stars": 0,
+      "forks": 0,
+      "lang": "PowerShell",
+      "updated": "2026-09-03"
+    },
+    {
+      "name": "image-vision-sidecar",
+      "url": "https://github.com/mathruffian-dot/image-vision-sidecar",
+      "desc": "讓純文字模型（DeepSeek/GLM）間接讀圖的免費 Vision Sidecar：Groq API 把 PDF/PPTX/DOCX/圖片轉成繁中 Markdown",
+      "stars": 12,
+      "forks": 2,
+      "lang": "Python",
+      "updated": "2026-09-01"
+    }
+  ],
+  "module_E_education_and_math": [
+    {
+      "name": "math-cockpit",
+      "url": "https://github.com/mathruffian-dot/math-cockpit",
+      "desc": "國中數學教學駕駛艙 — 互動式黑板粉筆風格教學平台",
+      "stars": 1,
+      "forks": 5,
+      "lang": "HTML",
+      "updated": "2026-11-14"
+    },
+    {
+      "name": "soil-teaching-deck",
+      "url": "https://github.com/mathruffian-dot/soil-teaching-deck",
+      "desc": "SOIL 全科教學簡報技能（各科通用、零金鑰）— 依李俊儀教授 SOIL 六引擎，把任何學科教材轉成有教學力的 .pptx",
+      "stars": 5,
+      "forks": 2,
+      "lang": "Python",
+      "updated": "2026-11-06"
+    },
+    {
+      "name": "classroom-kit",
+      "url": "https://github.com/mathruffian-dot/classroom-kit",
+      "desc": "跨學科互動教學模板：Cloudflare Workers + D1、選用學生識別碼與小型作答附件。",
+      "stars": 1,
+      "forks": 0,
+      "lang": "TypeScript",
+      "updated": "2026-11-04"
+    },
+    {
+      "name": "math-classroom-kit",
+      "url": "https://github.com/mathruffian-dot/math-classroom-kit",
+      "desc": "數感課堂｜國中數學觸控互動課堂：可操作視覺化、逐頁 IRS、手寫畫布與拍照作答、依評量規準 AI 批改（Cloudflare 部署）",
+      "stars": 3,
+      "forks": 2,
+      "lang": "TypeScript",
+      "updated": "2026-11-04"
+    },
+    {
+      "name": "health-classroom-kit",
+      "url": "https://github.com/mathruffian-dot/health-classroom-kit",
+      "desc": "青禾課堂｜觸控大屏與 iPad 互動教學框架，含 IRS、白板、AI 接口及 Cloudflare＋Supabase 自行部署指南",
+      "stars": 0,
+      "forks": 0,
+      "lang": "TypeScript",
+      "updated": "2026-10-14"
+    },
+    {
+      "name": "math-review-deck",
+      "url": "https://github.com/mathruffian-dot/math-review-deck",
+      "desc": "互動視覺化複習簡報框架：一頁一重點、左講觀念右看圖、拖滑桿就會動。純前端零建置，附骨架產生器與離線驗證器。",
+      "stars": 13,
+      "forks": 4,
+      "lang": "JavaScript",
+      "updated": "2026-10-11"
+    },
+    {
+      "name": "InterAct",
+      "url": "https://github.com/mathruffian-dot/InterAct",
+      "desc": "InterAct real-time classroom interaction web app",
+      "stars": 0,
+      "forks": 0,
+      "lang": "TypeScript",
+      "updated": "2026-10-04"
+    },
+    {
+      "name": "math-8b-functions-interactive",
+      "url": "https://github.com/mathruffian-dot/math-8b-functions-interactive",
+      "desc": "八年級數學「函數與函數圖形」互動教學簡報，以 SOIL Teaching Deck Workflow 產出",
+      "stars": 1,
+      "forks": 1,
+      "lang": "HTML",
+      "updated": "2026-09-23"
+    },
+    {
+      "name": "classroom-tools",
+      "url": "https://github.com/mathruffian-dot/classroom-tools",
+      "desc": "Google Classroom 自動化（clasp + Apps Script）：列課程、列學生、貼公告、建作業",
+      "stars": 0,
+      "forks": 0,
+      "lang": "JavaScript",
+      "updated": "2026-09-03"
+    },
+    {
+      "name": "minihtmlgame",
+      "url": "https://github.com/mathruffian-dot/minihtmlgame",
+      "desc": "無簡介",
+      "stars": 0,
+      "forks": 0,
+      "lang": "Markdown/Config",
+      "updated": "2026-08-19"
+    },
+    {
+      "name": "math-7b-ch2-games",
+      "url": "https://github.com/mathruffian-dot/math-7b-ch2-games",
+      "desc": "七年級數學第二章互動遊戲",
+      "stars": 0,
+      "forks": 1,
+      "lang": "HTML",
+      "updated": "2026-08-19"
+    },
+    {
+      "name": "2026-kh-puzzle",
+      "url": "https://github.com/mathruffian-dot/2026-kh-puzzle",
+      "desc": "高雄「AI 玩數學」謎題設計教材與互動網頁",
+      "stars": 0,
+      "forks": 1,
+      "lang": "HTML",
+      "updated": "2026-08-19"
+    },
+    {
+      "name": "math-graph-tool",
+      "url": "https://github.com/mathruffian-dot/math-graph-tool",
+      "desc": "數學函數與方程式繪圖工具：2D 函數／隱式方程式與 3D 曲面",
+      "stars": 0,
+      "forks": 1,
+      "lang": "JavaScript",
+      "updated": "2026-08-19"
+    },
+    {
+      "name": "ch4-2-inequality-slides",
+      "url": "https://github.com/mathruffian-dot/ch4-2-inequality-slides",
+      "desc": "翰林版國中數學 1 下 4-2「解一元一次不等式及其應用」12 頁互動簡報",
+      "stars": 0,
+      "forks": 1,
+      "lang": "HTML",
+      "updated": "2026-08-19"
+    },
+    {
+      "name": "opencode-coordinate-game",
+      "url": "https://github.com/mathruffian-dot/opencode-coordinate-game",
+      "desc": "座標練習互動遊戲",
+      "stars": 0,
+      "forks": 0,
+      "lang": "HTML",
+      "updated": "2026-08-19"
+    },
+    {
+      "name": "2026opencode0523-edu",
+      "url": "https://github.com/mathruffian-dot/2026opencode0523-edu",
+      "desc": "OpenCode 5/23 教育場次簡報",
+      "stars": 0,
+      "forks": 1,
+      "lang": "HTML",
+      "updated": "2026-08-19"
+    }
+  ],
+  "module_other": [
+    {
+      "name": "sanhua-vote",
+      "url": "https://github.com/mathruffian-dot/sanhua-vote",
+      "desc": "〈三花之戰〉投票：全網投票＋課堂兩輪投票（愛蓮說×SEL）",
+      "stars": 0,
+      "forks": 0,
+      "lang": "JavaScript",
+      "updated": "2026-11-19"
+    },
+    {
+      "name": "shanshiba-workflow-16gvram-32gram",
+      "url": "https://github.com/mathruffian-dot/shanshiba-workflow-16gvram-32gram",
+      "desc": "山獅霸的多重宇宙：全本地 AI 短片工作流（16GB VRAM＋32GB RAM）",
+      "stars": 22,
+      "forks": 18,
+      "lang": "Python",
+      "updated": "2026-11-12"
+    },
+    {
+      "name": "shanshiba-workflow-16gvram-64gram",
+      "url": "https://github.com/mathruffian-dot/shanshiba-workflow-16gvram-64gram",
+      "desc": "山獅霸的多重宇宙：全本地 AI 短片工作流（16GB VRAM＋64GB RAM）",
+      "stars": 20,
+      "forks": 12,
+      "lang": "Python",
+      "updated": "2026-11-12"
+    },
+    {
+      "name": "shanshiba-workflow-32gvram-64gram",
+      "url": "https://github.com/mathruffian-dot/shanshiba-workflow-32gvram-64gram",
+      "desc": "山獅霸的多重宇宙：全本地 AI 短片工作流（完整版：32GB VRAM＋64GB RAM）",
+      "stars": 36,
+      "forks": 34,
+      "lang": "Python",
+      "updated": "2026-11-12"
+    },
+    {
+      "name": "triangle-geometry-8",
+      "url": "https://github.com/mathruffian-dot/triangle-geometry-8",
+      "desc": "809 班數學教材與工具總覽：會考題庫、線上測驗、全冊複習互動簡報",
+      "stars": 2,
+      "forks": 3,
+      "lang": "HTML",
+      "updated": "2026-11-03"
+    },
+    {
+      "name": "yizi-qianjin-practice",
+      "url": "https://github.com/mathruffian-dot/yizi-qianjin-practice",
+      "desc": "公視《一字千金》21季單人賽 四大單元練習系統（手寫辨識＋筆順描紅）",
+      "stars": 2,
+      "forks": 1,
+      "lang": "HTML",
+      "updated": "2026-10-17"
+    },
+    {
+      "name": "bigscreen-interactive-demo",
+      "url": "https://github.com/mathruffian-dot/bigscreen-interactive-demo",
+      "desc": "大屏互動教具範例（護專版）：高互動數位教學研習示範頁",
+      "stars": 0,
+      "forks": 0,
+      "lang": "HTML",
+      "updated": "2026-10-06"
+    },
+    {
+      "name": "gemma4-12b-setup",
+      "url": "https://github.com/mathruffian-dot/gemma4-12b-setup",
+      "desc": "本機 Gemma4 12B 一鍵安裝腳本與 opencode 設定",
+      "stars": 0,
+      "forks": 0,
+      "lang": "PowerShell",
+      "updated": "2026-09-04"
+    },
+    {
+      "name": "soil-english-deck",
+      "url": "https://github.com/mathruffian-dot/soil-english-deck",
+      "desc": "SOIL 英文教學簡報技能（英文科專用、零金鑰）",
+      "stars": 0,
+      "forks": 0,
+      "lang": "Python",
+      "updated": "2026-09-04"
+    },
+    {
+      "name": "homeroom-copilot",
+      "url": "https://github.com/mathruffian-dot/homeroom-copilot",
+      "desc": "Privacy-safe AI homeroom project scaffolder with shared indexing and private student-data isolation",
+      "stars": 0,
+      "forks": 0,
+      "lang": "Python",
+      "updated": "2026-09-01"
+    },
+    {
+      "name": "wordwall-cli-opencode",
+      "url": "https://github.com/mathruffian-dot/wordwall-cli-opencode",
+      "desc": "Wordwall CLI 的 OpenCode 技能版",
+      "stars": 0,
+      "forks": 0,
+      "lang": "Python",
+      "updated": "2026-08-19"
+    },
+    {
+      "name": "seat-chart-generator",
+      "url": "https://github.com/mathruffian-dot/seat-chart-generator",
+      "desc": "座位表產生器網頁",
+      "stars": 0,
+      "forks": 0,
+      "lang": "HTML",
+      "updated": "2026-08-19"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    participant Phys as Physical Chassis (Battery / Cooling / Mechanics / Enclosure)
+    participant Ingress as Physical Sampling Probes (1000Hz PTP)
+    participant Muscle as Multi-Physics Solver Kernel (Rust)
+    participant Actuator as Actuation Endpoint (Inverter / Pump / Notch)
+    participant Vault as PUF Root of Trust & WORM Audit Vault
+
+    Phys->>Ingress: Sample Cell Voltages, Junction Temp, Vibe Accel & PUF Startup
+    Ingress->>Ingress: Lock Time Stamps via IEEE 802.1AS (Jitter <= 1.85us)
+    Ingress->>Muscle: Zero-Copy Pass 64-Byte Aligned Physical Tensor
+    Muscle->>Muscle: Compute Battery Sag, Thermal Rise Prediction & Miner Damage
+    alt Physical Tamper Detected (Chassis Conductive Loop Broken)
+        Muscle->>Vault: Trigger Microsecond Hardware Zeroize
+        Vault->>Actuator: Instant Main Relay Trip (ASIL-D Hard E-STOP)
+    else Thermal Meltdown / Bus Sag Overload (> 0.5V)
+        Muscle->>Actuator: Trigger 1.35x Damping Derating + 100% Coolant Pump
+    else Nominal Health Metrics
+        Muscle->>Actuator: Release Full Power Propulsion Command (Torque <= 85Nm)
+    end
+    Actuator->>Vault: Execute 2-Pass ZDR Purge and Issue WORM-QUAD Receipt

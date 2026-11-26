@@ -1,0 +1,14 @@
+graph LR
+    Input(Upstream Physics Outputs) --> V{Keys Valid & Zero NaN?}
+    V -->|No| Err(ValueError Ingress Block)
+    V -->|Yes| G1{T < 0.35?}
+    G1 -->|Yes| R1(Route 01 Radar Priority)
+    G1 -->|No| G2{Mu < 0.25?}
+    R1 --> G2
+    G2 -->|Yes| R2(Route 02 85Nm + 1.35x Damp)
+    G2 -->|No| G3{Wind > 55 or Bend > 0.7854?}
+    R2 --> G3
+    G3 -->|Yes| R3(Route 03 Lock PPM Vault)
+    G3 -->|No| Wipe(2-Pass ZDR 0xAA -> 0x00)
+    R3 --> Wipe
+    Wipe --> Seal(0.00MB WORM Receipt)

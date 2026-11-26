@@ -1,0 +1,10 @@
+graph TD
+    subgraph S1_Pipeline ("PG-MOD-49 Diffusion Policy Pipeline")
+        COND("條件特徵輸入 [B, D]") --> UNET("1D-UNet 條件去噪網路")
+        STATE("本體關節觀測 [B, N_dof]") --> UNET
+        NOISE("高斯初始噪聲 [B, K, N_dof]") --> UNET
+        UNET --> DENOISE("DDIM / DDPM K-Step 去噪")
+        DENOISE --> JERK("Jerk 加加速度連續性平滑器")
+        JERK --> CHUNK("Action Chunks 緩衝佇列 (K=16)")
+        CHUNK --> OUT("輸出平滑軌跡至 RTOS (50Hz)")
+    end

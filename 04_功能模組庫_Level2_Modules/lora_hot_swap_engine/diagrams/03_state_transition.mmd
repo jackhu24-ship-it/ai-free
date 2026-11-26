@@ -1,0 +1,24 @@
+stateDiagram-v2
+    [*] --> LORA_STANDBY : System Standby, Base Model Resting
+    
+    LORA_STANDBY --> ADAPTER_MOUNTING : Task Signal Received (Task Ingress)
+    
+    state ADAPTER_MOUNTING {
+        [*] --> Check_VRAM_Budget
+        Check_VRAM_Budget --> Select_Adapter : Available VRAM >= 1.5GB
+        Select_Adapter --> Load_Low_Rank_Matrix : Inject r=16, alpha=32 Matrix
+    }
+
+    ADAPTER_MOUNTING --> ZERO_COPY_INFERENCE : Adapter Mounted, Establish /dev/shm Mapping
+    
+    state ZERO_COPY_INFERENCE {
+        [*] --> Stream_Tokens
+        Stream_Tokens --> Schema_Gate : Structural Integrity Check
+        Schema_Gate --> Stream_Tokens : 100% Format Match
+        Schema_Gate --> Damping_Trip : Format Drift, Trigger 1.35x Rigid Damping
+    }
+
+    ZERO_COPY_INFERENCE --> HARD_STRESS_EVICTION : Rust Triggers P0 High-Stress Signal
+    HARD_STRESS_EVICTION --> KV_CACHE_SHRINK : Dynamically Shrink KV Cache to 512 Tokens
+    KV_CACHE_SHRINK --> ZERO_DATA_RETENTION : Task Done or Session Termination
+    ZERO_DATA_RETENTION --> LORA_STANDBY : Execute 2-Pass Wipe, 0.00MB Residue Receipt

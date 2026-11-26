@@ -1,0 +1,22 @@
+stateDiagram-v2
+    [*] --> STATE_HARDWARE_READY: Hardware & PTP Clock Locked (Jitter <= 1.85us)
+    STATE_HARDWARE_READY --> STATE_MONITORING: Real-Time Physical Telemetry Monitoring
+
+    state STATE_MONITORING {
+        [*] --> Ingest_Waveform
+        Ingest_Waveform --> Check_Wear: Assess Copper Thermal Drift & Back-EMF Harmonics
+        Check_Wear --> Ingest_Waveform: Error < 3-Sigma (Nominal)
+        Check_Wear --> Edge_Learning_Trigger: Deviation >= 3-Sigma, Wake Self-Learning
+    }
+
+    STATE_MONITORING --> STATE_EDGE_SELF_LEARN: Edge Online Computation of Physics-LoRA Gradients
+    state STATE_EDGE_SELF_LEARN {
+        [*] --> Forward_Residual
+        Forward_Residual --> Low_Rank_Update: Update r=4 Low-Rank Matrix Delta W
+        Low_Rank_Update --> Validate_Convergence: Loss < 0.01 Achieved
+    }
+
+    STATE_EDGE_SELF_LEARN --> STATE_AUTONOMOUS_ACTUATION: Hot-Patch Physical Adapter
+    STATE_AUTONOMOUS_ACTUATION --> STATE_MONITORING: Actuator Feedforward Active, Residual Zeroed (Healed)
+    STATE_MONITORING --> STATE_ZDR_PURGE: Session Terminated OR Emergency Trip
+    STATE_ZDR_PURGE --> [*]: 2-Pass Overwrite Complete (0.00MB Residual)

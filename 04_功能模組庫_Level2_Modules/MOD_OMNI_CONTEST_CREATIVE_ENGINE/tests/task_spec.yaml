@@ -1,0 +1,12 @@
+module_name: MOD_OMNI_CONTEST_CREATIVE_ENGINE
+version: 7.0.0-SS-GRADE
+tier: SS-GRADE-SOVEREIGN
+gates:
+  visual_restraint_85_10_5: [0.85, 0.10, 0.05]
+  title_safe_box_ratio: 0.80
+  hero_h1_pt: 56
+  vram_meltdown_limit_gb: 50.0
+  rigid_damping_factor: 1.35
+  pitch_deck_max_pages: 10
+  business_plan_max_pages: 12
+  zdr_wipe_passes: ["0xAA", "0x00"]

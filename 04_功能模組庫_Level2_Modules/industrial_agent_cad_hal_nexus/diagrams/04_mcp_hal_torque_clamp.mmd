@@ -1,0 +1,9 @@
+flowchart LR
+    CALL["MCP Tool Request"] --> META{"Stateless _meta & No sampling/roots?"}
+    META -->|"No"| REJECT["Reject -32601 Deprecated Primitive"]
+    META -->|"Yes"| CLAMP{"Torque <= 85Nm & Voltage <= 48V?"}
+    CLAMP -->|"Exceeds"| LIMIT["Clamp to 85Nm/48V + 1.35x Damping"]
+    CLAMP -->|"Nominal"| EXEC["Execute HAL & Stage Pre-ZDR Memory"]
+    REJECT --> ZDR["2-Pass ZDR Wipe (0.00MB)"]
+    LIMIT --> ZDR
+    EXEC --> ZDR

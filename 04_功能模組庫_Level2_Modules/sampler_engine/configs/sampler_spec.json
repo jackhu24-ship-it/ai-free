@@ -1,0 +1,8 @@
+{
+  "sampler_id": "SAMPLER_AUTONOMOUS_V1",
+  "confidence_threshold": 0.85,
+  "max_capsule_mb": 5.0,
+  "daily_quota": 100,
+  "allowed_feature_keys": ["token", "feature", "vector", "coords", "bbox", "telemetry"],
+  "prohibited_pii_keys": ["user_id", "vin", "license_plate", "driver_name", "location_raw"]
+}

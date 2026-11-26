@@ -1,0 +1,1 @@
+"""PG-MOD-GLOBAL_MACRO_INTEGRATION Package."""

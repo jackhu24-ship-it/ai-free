@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json.schemastore.org/design-tokens.json",
+  "name": "PHANToM Grid Forge Concept Blueprint Typography Hierarchy",
+  "version": "1.0.0",
+  "description": "Typography tokens for Forge Concept Blueprint (Cinzel Gothic Title + Montserrat Technical Subhead + Tech Monospace CAD Coordinates)",
+  "fontFamilies": {
+    "title_hero": {
+      "value": "Cinzel, 'Trajan Pro', 'Cinzel Decorative', Georgia, 'Times New Roman', serif",
+      "type": "fontFamily",
+      "description": "Gothic Imperial serif title font, used for Master Headings (FORGE, BASTION-CLASS) and Faction Names"
+    },
+    "technical_subhead": {
+      "value": "Montserrat, 'DIN Alternate', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif",
+      "type": "fontFamily",
+      "description": "Clean, heavy geometric sans-serif for station callouts, panel badges, stat bar titles"
+    },
+    "body_prose": {
+      "value": "Inter, 'Segoe UI', Roboto, -apple-system, sans-serif",
+      "type": "fontFamily",
+      "description": "High-legibility humanist sans-serif for worldbuilding lore paragraphs and engineering notes"
+    },
+    "cad_mono": {
+      "value": "'JetBrains Mono', Consolas, 'SF Mono', 'Courier New', monospace",
+      "type": "fontFamily",
+      "description": "Fixed-width font with tabular numbers (tnum) and slashed zero for measurements, telemetry, coordinates"
+    }
+  },
+  "fontWeights": {
+    "regular": 400,
+    "medium": 500,
+    "semibold": 600,
+    "bold": 700,
+    "black": 900
+  },
+  "letterSpacing": {
+    "tight": "-0.02em",
+    "normal": "0em",
+    "wide": "0.08em",
+    "widest": "0.18em",
+    "imperial_caps": "0.25em"
+  },
+  "lineHeights": {
+    "tight": 1.1,
+    "heading": 1.25,
+    "body": 1.5,
+    "loose": 1.7
+  },
+  "scale_9_16_portrait": {
+    "display_hero": {
+      "fontSize": "64px",
+      "fontWeight": 900,
+      "fontFamily": "{fontFamilies.title_hero.value}",
+      "letterSpacing": "{letterSpacing.imperial_caps}",
+      "textTransform": "uppercase",
+      "description": "Top Main Title banner: 'FORGE'"
+    },
+    "display_sub": {
+      "fontSize": "26px",
+      "fontWeight": 700,
+      "fontFamily": "{fontFamilies.technical_subhead.value}",
+      "letterSpacing": "{letterSpacing.widest}",
+      "textTransform": "uppercase",
+      "description": "Motto under main title: 'STEEL UNITES WORLDS'"
+    },
+    "h1_vehicle_name": {
+      "fontSize": "42px",
+      "fontWeight": 900,
+      "fontFamily": "{fontFamilies.technical_subhead.value}",
+      "letterSpacing": "{letterSpacing.wide}",
+      "textTransform": "uppercase",
+      "description": "Top Left Class Identification: 'BASTION-CLASS'"
+    },
+    "h2_vehicle_type": {
+      "fontSize": "22px",
+      "fontWeight": 700,
+      "fontFamily": "{fontFamilies.technical_subhead.value}",
+      "letterSpacing": "{letterSpacing.wide}",
+      "textTransform": "uppercase",
+      "description": "Under class name: 'FORGE BATTLESHIP'"
+    },
+    "h3_callout_title": {
+      "fontSize": "24px",
+      "fontWeight": 800,
+      "fontFamily": "{fontFamilies.technical_subhead.value}",
+      "letterSpacing": "{letterSpacing.wide}",
+      "textTransform": "uppercase",
+      "description": "Section insets: 'SIDE VIEW', 'TOP VIEW', 'PROW DETAIL', 'ENGINE DETAIL'"
+    },
+    "h4_component_label": {
+      "fontSize": "18px",
+      "fontWeight": 700,
+      "fontFamily": "{fontFamilies.technical_subhead.value}",
+      "letterSpacing": "{letterSpacing.wide}",
+      "textTransform": "uppercase",
+      "description": "Bottom strip 4-column cards: '01 SIEGE CANNON', '02 BOILER STACK'"
+    },
+    "stat_metric_rating": {
+      "fontSize": "32px",
+      "fontWeight": 900,
+      "fontFamily": "{fontFamilies.title_hero.value}",
+      "description": "S, A+, B, A grade stamps on stat bars"
+    },
+    "stat_metric_label": {
+      "fontSize": "17px",
+      "fontWeight": 700,
+      "fontFamily": "{fontFamilies.technical_subhead.value}",
+      "letterSpacing": "{letterSpacing.wide}",
+      "description": "FIREPOWER, ARMOR, MOBILITY, RANGE"
+    },
+    "cad_measurement": {
+      "fontSize": "16px",
+      "fontWeight": 600,
+      "fontFamily": "{fontFamilies.cad_mono.value}",
+      "letterSpacing": "{letterSpacing.normal}",
+      "description": "LENGTH: 1,245 M / DISPLACEMENT: 8.4 MT"
+    },
+    "body_annotation": {
+      "fontSize": "14px",
+      "fontWeight": 400,
+      "fontFamily": "{fontFamilies.body_prose.value}",
+      "lineHeight": "{lineHeights.body}",
+      "description": "Technical descriptive paragraphs in callout boxes"
+    },
+    "stamp_footnote": {
+      "fontSize": "11px",
+      "fontWeight": 500,
+      "fontFamily": "{fontFamilies.cad_mono.value}",
+      "letterSpacing": "{letterSpacing.widest}",
+      "textTransform": "uppercase",
+      "description": "CLASSIFIED COVENANT ARCHIVE // PHANTOM GRID PROTOCOL"
+    }
+  },
+  "openTypeFeatures": {
+    "fontFeatureSettings": "'tnum' 1, 'zero' 1, 'ss01' 1",
+    "description": "Enables tabular numerals and slashed zero for blueprint telemetry"
+  }
+}

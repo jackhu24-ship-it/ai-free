@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    participant HITL as Supreme Sovereign (Jack Hu)
+    participant CLI as Sovereign CLI (Level 4)
+    participant P1 as Pillar 1: Knowledge Ingestion
+    participant P2 as Pillar 2: Visual Synthesis
+    participant P3 as Pillar 3: Dual-Track Dev
+    participant Sentry as ASIL-D & ZDR Watchdog
+
+    HITL->>CLI: Launch Pipeline Command (--pipeline / 1-N)
+    CLI->>Sentry: Pre-Flight VRAM Probe (<50GB Ceiling)
+    Sentry-->>CLI: VRAM Normal (0.00MB Residue Base)
+    CLI->>P1: Ingest Unstructured Specs (PDF/URL/Transcripts)
+    P1->>P1: Apply Zero-Hallucination Filter (>0.95)
+    P1-->>CLI: Yield Whitepaper, Topology & Podcast Script
+    CLI->>P2: Synthesize Visual Assets (Hierarchy + Cyberpunk)
+    P2->>P2: Enforce Title Safe 80% & Action Safe 90%
+    P2-->>CLI: Output High-Resolution System Topology
+    CLI->>P3: Trigger Dual-Track Synthesis (Lovable UI + Cursor Backend)
+    P3->>P3: LAW-ENG-09 Mirror Sandbox Isolation
+    P3->>P3: Automated Security Scan & Unit Test Execution
+    P3-->>CLI: Merged Codebase & E2E Validation Pass
+    CLI->>Sentry: Execute 2-Pass Bitwise ZDR (0xAA -> 0x00)
+    Sentry-->>CLI: Memory Sanitized (0.000000 MB Residue)
+    CLI-->>HITL: Delivery Receipt (100% Deterministic Green)

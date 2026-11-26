@@ -1,0 +1,13 @@
+[Global Device Memory / Host DRAM]
+  |
+  |-- 0x0000..0x1FFF : Static Netlist Tensor (Read-Only)
+  |
+[SRAM Zero-Allocation Scratchpad] (Phase 2 & Phase 3)
+  |-- 0x2000..0x2FFF : Conductance Matrix G (Size: N x N, float64)
+  |-- 0x3000..0x37FF : Current Vector I & State Variable X (Size: N, float64)
+  `-- 0x3800..0x3FFF : Transient History Buffer (Capacitor V, Inductor I)
+  |
+[Phase 4: 2-Pass ZDR Purge Zone]
+  `-- Scratchpad Memory Overwrite:
+        Pass 1: memset(0xAA) -> Bit-level stress test
+        Pass 2: memset(0x00) -> Deterministic zero ground

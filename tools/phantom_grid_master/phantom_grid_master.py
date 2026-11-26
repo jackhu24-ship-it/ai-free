@@ -214,16 +214,74 @@ def generate_constellation_svg(output_path: str, status_data: Optional[Dict[str,
     return str(out)
 
 
+def _master_interactive(citadel: SovereignCitadel):
+    while True:
+        print("""
+請選擇 pg-master 十九大神級軍火司令台操作 (直接輸入數字 1-4，或按 Q 退出)：
+
+  [1] 📊 檢視 19 把神兵健康度、測試覆蓋與封印狀態大表 (status)
+  [2] 🛡️ 執行全軍軍火庫深度合規審計 (audit)
+  [3] 🌌 產出 19 座神兵星系拓撲 SVG 藍圖 (constellation)
+  [4] 🔖 檢視司令台版本資訊 (version)
+  [Q] 🚪 退出選單
+""", flush=True)
+        try:
+            c = input("👑 請輸入選項 [1-4/Q] > ").strip().lower()
+        except (EOFError, KeyboardInterrupt):
+            return 0
+        if c in ["q", "quit", "exit"]:
+            print("已退出 pg-master 司令台。", flush=True)
+            return 0
+        if not c:
+            continue
+        print(f"\n>>> [執行中] 正在啟動選項 [{c}]...", flush=True)
+        if c in ["1", "s", "status"]:
+            status = citadel.get_status()
+            print(f"[CITADEL STATUS] Version: {status['citadel_version']}", flush=True)
+            print(f"Total Weapons: {status['total_weapons']} | Sealed: {status['sealed_weapons']} | Readiness: {status['overall_readiness_pct']}%", flush=True)
+            print("-" * 80, flush=True)
+            print(f"{'No':<6} {'CLI':<15} {'Health':<8} {'Tests':<8} {'Seal Status':<25}", flush=True)
+            print("-" * 80, flush=True)
+            for w in status["weapons"]:
+                seal_str = w["seal"] if w["seal"] else "UNSEALED"
+                print(f"{str(w['no']):<6} {w['cli']:<15} {w['health_score']:<8} {w['test_files_count']:<8} {seal_str:<25}", flush=True)
+            print("-" * 80, flush=True)
+        elif c in ["2", "a", "audit"]:
+            status = citadel.get_status()
+            print(f"[CITADEL AUDIT] Auditing {status['total_weapons']} registered weapons...", flush=True)
+            all_ok = status["overall_readiness_pct"] > 60.0
+            print(f"Readiness Index: {status['overall_readiness_pct']}% - {'PASS' if all_ok else 'WARN'}", flush=True)
+        elif c in ["3", "c", "constellation"]:
+            out_svg = generate_constellation_svg("phantom_grid_19_citadels_constellation.svg")
+            print(f"[CONSTELLATION] Topology SVG successfully generated: {out_svg}", flush=True)
+        elif c in ["4", "v", "version"]:
+            print("PHANTOM GRID Sovereign Citadel v1.0.0-SOVEREIGN", flush=True)
+        else:
+            print(f"[⚠️ 提示] 未知選項 '{c}'，請輸入 1-4 或 Q。", flush=True)
+        try:
+            post = input("\n── ✅ 作業完成，以上為完整資料。按 Enter 返回主選單 (或輸入 Q 退出) ── ").strip().lower()
+            if post in ["q", "quit", "exit"]:
+                return 0
+        except (EOFError, KeyboardInterrupt):
+            return 0
+
+
 def cli_main():
+    if sys.platform == "win32":
+        try:
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)
+            sys.stderr.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)
+        except Exception:
+            pass
     parser = argparse.ArgumentParser(description="PHANTOM GRID :: Sovereign Unified Citadel (pg-master / pg)")
     subparsers = parser.add_subparsers(dest="command", help="Sub-commands")
 
     subparsers.add_parser("status", help="Show full health & readiness of all sovereign weapons")
     subparsers.add_parser("audit", help="Run comprehensive audit against armory registry")
-    
+
     crv_p = subparsers.add_parser("constellation", help="Generate SVG constellation topology")
     crv_p.add_argument("--output", default="phantom_grid_19_citadels_constellation.svg", help="Output SVG path")
-    
+
     subparsers.add_parser("version", help="Print Citadel Master version")
     subparsers.add_parser("info", help="Print Citadel summary")
 
@@ -235,43 +293,45 @@ def cli_main():
     citadel = SovereignCitadel()
 
     if not args.command or args.command == "info":
-        print("==================================================================")
-        print("  PHANTOM GRID :: SOVEREIGN UNIFIED CITADEL (pg-master / pg)")
-        print("  十九大神級軍火全域總裝司令台 (19th Sovereign Weapon - Final Crown)")
-        print("==================================================================")
-        print("  Commands:")
-        print("  - pg status         : Inspect health, test coverage, and seals")
-        print("  - pg audit          : Run deep audit across all 19 arsenals")
-        print("  - pg constellation  : Generate 1000x650 SVG topology diagram")
-        print("  - pg exec <tool>    : Unified invocation router for any weapon")
-        print("  - pg version        : Display Master Citadel release version")
-        print("==================================================================")
+        print("==================================================================", flush=True)
+        print("  PHANTOM GRID :: SOVEREIGN UNIFIED CITADEL (pg-master / pg)", flush=True)
+        print("  十九大神級軍火全域總裝司令台 (19th Sovereign Weapon - Final Crown)", flush=True)
+        print("==================================================================", flush=True)
+        print("  Commands:", flush=True)
+        print("  - pg status         : Inspect health, test coverage, and seals", flush=True)
+        print("  - pg audit          : Run deep audit across all 19 arsenals", flush=True)
+        print("  - pg constellation  : Generate 1000x650 SVG topology diagram", flush=True)
+        print("  - pg exec <tool>    : Unified invocation router for any weapon", flush=True)
+        print("  - pg version        : Display Master Citadel release version", flush=True)
+        print("==================================================================", flush=True)
+        if not args.command and sys.stdin.isatty():
+            _master_interactive(citadel)
         return
 
     if args.command == "status":
         status = citadel.get_status()
-        print(f"[CITADEL STATUS] Version: {status['citadel_version']}")
-        print(f"Total Weapons: {status['total_weapons']} | Sealed: {status['sealed_weapons']} | Readiness: {status['overall_readiness_pct']}%")
-        print("--------------------------------------------------------------------------------")
-        print(f"{'No':<6} {'CLI':<15} {'Health':<8} {'Tests':<8} {'Seal Status':<25}")
-        print("--------------------------------------------------------------------------------")
+        print(f"[CITADEL STATUS] Version: {status['citadel_version']}", flush=True)
+        print(f"Total Weapons: {status['total_weapons']} | Sealed: {status['sealed_weapons']} | Readiness: {status['overall_readiness_pct']}%", flush=True)
+        print("--------------------------------------------------------------------------------", flush=True)
+        print(f"{'No':<6} {'CLI':<15} {'Health':<8} {'Tests':<8} {'Seal Status':<25}", flush=True)
+        print("--------------------------------------------------------------------------------", flush=True)
         for w in status["weapons"]:
-            seal_str = w['seal'] if w['seal'] else "UNSEALED"
-            print(f"{str(w['no']):<6} {w['cli']:<15} {w['health_score']:<8} {w['test_files_count']:<8} {seal_str:<25}")
-        print("--------------------------------------------------------------------------------")
+            seal_str = w["seal"] if w["seal"] else "UNSEALED"
+            print(f"{str(w['no']):<6} {w['cli']:<15} {w['health_score']:<8} {w['test_files_count']:<8} {seal_str:<25}", flush=True)
+        print("--------------------------------------------------------------------------------", flush=True)
 
     elif args.command == "audit":
         status = citadel.get_status()
-        print(f"[CITADEL AUDIT] Auditing {status['total_weapons']} registered weapons...")
+        print(f"[CITADEL AUDIT] Auditing {status['total_weapons']} registered weapons...", flush=True)
         all_ok = status["overall_readiness_pct"] > 60.0
-        print(f"Readiness Index: {status['overall_readiness_pct']}% - {'PASS' if all_ok else 'WARN'}")
+        print(f"Readiness Index: {status['overall_readiness_pct']}% - {'PASS' if all_ok else 'WARN'}", flush=True)
 
     elif args.command == "constellation":
         out_svg = generate_constellation_svg(args.output)
-        print(f"[CONSTELLATION] Topology SVG successfully generated: {out_svg}")
+        print(f"[CONSTELLATION] Topology SVG successfully generated: {out_svg}", flush=True)
 
     elif args.command == "version":
-        print("PHANTOM GRID Sovereign Citadel v1.0.0-SOVEREIGN")
+        print("PHANTOM GRID Sovereign Citadel v1.0.0-SOVEREIGN", flush=True)
 
     elif args.command == "exec":
         sys.exit(citadel.run_tool(args.tool, args.tool_args))

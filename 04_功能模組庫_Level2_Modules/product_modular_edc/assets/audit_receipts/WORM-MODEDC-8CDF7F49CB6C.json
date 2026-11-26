@@ -1,0 +1,10 @@
+{
+  "module_id": "MOD_PRODUCT_MODULAR_EDC",
+  "status": "PASS",
+  "defense_status": "READY",
+  "latency_us": 0.2,
+  "damping": 1.075,
+  "zdr_residual_mb": 0.0,
+  "worm_receipt": "WORM-MODEDC-8CDF7F49CB6C",
+  "tasks_passed": 4
+}

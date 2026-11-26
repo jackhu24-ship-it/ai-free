@@ -1,0 +1,17 @@
+sequenceDiagram
+    autonumber
+    participant Op as Sovereign / Tester
+    participant P1 as Phase 1 Genesis
+    participant P2 as Phase 2 MCP Gateway
+    participant P3 as Phase 3 SIL/HIL Kernel
+    participant P4 as Phase 4 ZDR Vault
+    Op->>P1: 1. Dispatch Task Spec (SIL_MOCK / HIL_PHYSICAL)
+    P1->>P2: 2. Check Dedup Customs & Hot Mount
+    P2->>P3: 3. Verify Torque (<= 85Nm) & ROI Payback
+    alt Overcurrent or VRAM Trip
+        P3-->>P3: 4a. <=1.85us Reflex Cutoff & 1.35x Damping
+    else Nominal Run
+        P3-->>P4: 4b. Output Calculation Results
+    end
+    P4->>P4: 5. Pre-ZDR Distill & 2-Pass 0xAA->0x00 Purge
+    P4-->>Op: 6. Return 0.00MB Residual & WORM Seal

@@ -1,0 +1,12 @@
+stateDiagram-v2
+    [*] --> MONITORING_NOMINAL
+    MONITORING_NOMINAL --> SRAM_LEARNING : 殘差 e(t) >= 3-Sigma (痛覺觸發)
+    state SRAM_LEARNING {
+        [*] --> GRADIENT_STEP
+        GRADIENT_STEP --> CHECK_LOSS
+        CHECK_LOSS --> GRADIENT_STEP : 步數 < 10
+        CHECK_LOSS --> HEALED_READY : Loss < 0.05 收斂
+    }
+    SRAM_LEARNING --> MONITORING_NOMINAL : 熱插拔適配完成，自癒生效
+    SRAM_LEARNING --> EMERGENCY_DAMPING : Loss 發散或耗時 > 15ms
+    EMERGENCY_DAMPING --> MONITORING_NOMINAL : 1.35x 剛性保護後平穩復位

@@ -4,7 +4,7 @@
 Five-Agent AI OS 【方案 C】：MCU 數位孿生即時互動實驗台 (interactive_mcu_playground.py)
 ========================================================================================
 作者：🛠️ 小開 (Agent_Coder)
-統籌：👑 小幫手 (Agent_PM)
+統籌：👑 小米 (Agent_PM)
 
 核心功能：
 1. 🎮 【實時硬體按鈕操作】：可點擊 Warning Key、Save Key、P 檔與坐墊開關，即時觀察狀態機跳轉。

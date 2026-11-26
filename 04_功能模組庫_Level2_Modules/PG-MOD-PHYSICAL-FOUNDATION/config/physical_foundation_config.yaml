@@ -1,0 +1,17 @@
+# Configuration for PG-MOD-PHYSICAL-FOUNDATION
+module:
+  id: "PG-MOD-PHYSICAL-FOUNDATION"
+  name: "Sovereign Physical & Hardware Ingress Subsystem"
+  tier: "LEVEL-2-SUBSYSTEM"
+  governance:
+    safety_level: "ASIL-D-READY"
+    isolation: "LAW-ENG-09-SANDBOX"
+    zdr_mode: "2-PASS-PURGE"
+    zdr_passes: 2
+  thresholds:
+    max_jitter_us: 50.0
+    ptp_clock_sync_ns: 1000
+    max_voltage_drop_v: 0.5
+    max_torque_nm: 85.0
+    damping_factor: 1.35
+    vram_max_mb: 51200

@@ -1,0 +1,22 @@
+flowchart TD
+    subgraph Boundary_Linter["Zero-Leakage Content Boundaries (Rule 203 / 206)"]
+        CJK["Strict 0% CJK Leak Filter (Ranges: 4E00-9FFF, 3400-4DBF, FF00-FFEF)"]
+        PRIZE["Strict 0% Prize Leak Filter ($xx,xxx / xxK USD / prize references)"]
+        SECRETS["High-Entropy Token & Key Filter (AWS, GitHub, Google, OpenAI)"]
+    end
+
+    subgraph Boundary_Runtime["Runtime Protection & Cleansing Envelope"]
+        TIMEOUT["Multi-Target Dispatch Timeout Guard (<= 15.0s per endpoint)"]
+        VRAM["Host VRAM Breaker (<= 50.0 GB Limit)"]
+        DAMP["1.35x Rigid Geometry / Rate-Limit Damping"]
+        ZDR["2-Pass ZDR Memory Zeroize (0xAA -> 0x00, 0.00MB Residue)"]
+    end
+
+    Raw_Submission["Tournament Package (Code, Deck, Video, Pitch)"] --> CJK
+    CJK --> PRIZE
+    PRIZE --> SECRETS
+    SECRETS --> TIMEOUT
+    TIMEOUT --> VRAM
+    VRAM --> DAMP
+    DAMP --> ZDR
+    ZDR --> Final_Submission["Sovereign Clean Submission Receipt"]

@@ -1,0 +1,14 @@
+sequenceDiagram
+    autonumber
+    actor Caller
+    participant Runner as Dual-Track Runner
+    participant Core as Computation Core
+    participant Guard as ASIL-D Guard
+
+    Caller->>Runner: Submit Request
+    Runner->>Guard: Check 50GB Memory Limit
+    Guard-->>Runner: Memory Verified OK
+    Runner->>Core: Execute Deterministic Pass
+    Core-->>Runner: Output Vector
+    Runner->>Guard: Execute ZDR Wipe
+    Runner-->>Caller: Verified Result Receipt

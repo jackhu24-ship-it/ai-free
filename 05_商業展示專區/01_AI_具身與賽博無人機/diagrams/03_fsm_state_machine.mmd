@@ -1,0 +1,18 @@
+stateDiagram-v2
+    [*] --> STATE_STANDBY: Single HTML5 Loaded & Pre-check Cleared
+    STATE_STANDBY --> STATE_ROTATING: Mouse Drag / 360 Degree Macro Inspection
+    STATE_ROTATING --> STATE_ROTOR_ACCEL: Click 'Boost Thruster' / Turbine Spool Up
+    STATE_ROTOR_ACCEL --> STATE_RECORDING: Click 'Export 60 FPS Commercial Video'
+    STATE_RECORDING --> STATE_EXPORT_FINISH: 10s Lossless WebM Video Flushed
+
+    state "Safety Damping State" as DampingState {
+        NominalDamping: Damping Scalar 1.00x
+        RigidDamping: Damping Scalar 1.35x
+        NominalDamping --> RigidDamping: Rapid Viewport Drag or Load > 85%
+        RigidDamping --> NominalDamping: Viewport Restored to Smooth Rest
+    }
+
+    STATE_EXPORT_FINISH --> STATE_HARD_ESTOP: VRAM >= 50.0GB Detected
+    STATE_EXPORT_FINISH --> STATE_ZDR_PURGE: Download Successful & Memory Purged
+    STATE_HARD_ESTOP --> STATE_ZDR_PURGE: Emergency Brake & Zeroize
+    STATE_ZDR_PURGE --> [*]: Bitwise Zeroized (0x00) & WORM Sealed

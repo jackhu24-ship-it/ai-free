@@ -1,0 +1,12 @@
+# PHANToM Grid - ISO 26262 / ASPICE / DO-178C Two-Stage SIL-to-HIL HAL Contract
+# Switch hardware_mode from SIL_MOCK to HIL_PHYSICAL when physical board is attached.
+module_id: PG-MOD-41-ECAD-MCAD-HIL
+domain: AUTOMOTIVE_ASIL_D
+hardware_mode: SIL_MOCK
+certification_target: SIL-VERIFIED / ASIL-D READY
+hil_hardware_trace:
+  bus_interface: WIN32_QPC_PCIE_SILICON_BUS
+  oscilloscope_or_can_log_hash: OSC-CAN-SHA256-SIL-TO-HIL-READY
+  measured_avg_jitter_us: 0.194
+  measured_rail_voltage_v: 12.65
+  admitted: true

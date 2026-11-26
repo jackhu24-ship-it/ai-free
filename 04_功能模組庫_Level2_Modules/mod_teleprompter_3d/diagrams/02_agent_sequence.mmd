@@ -1,0 +1,15 @@
+sequenceDiagram
+    autonumber
+    actor Commander as Supreme Commander
+    participant Runner as Teleprompter3DRunner (Track A)
+    participant Kernel as Teleprompter3DSRAMKernel (Track B1)
+    participant Engine as Teleprompter3DEngine (Track B2)
+    participant Vault as WORM Audit Vault
+
+    Commander->>Runner: execute_cycle(payload)
+    Runner->>Kernel: verify_sram_budget()
+    Kernel-->>Runner: Latency <= 1.85us Verified
+    Runner->>Engine: evaluate_tactical_state(residual_error, vram_gb)
+    Engine->>Engine: Execute 2-Pass ZDR Wipe (0.00MB Residual)
+    Engine->>Vault: Mint WORM-PROMPTER3D Receipt
+    Vault-->>Commander: Production Ready & WORM Sealed

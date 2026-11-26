@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> Sticky_StateGraph_Ingress
+    Sticky_StateGraph_Ingress --> MCP_1to1_Isolated_Call: loop_count < 5 & Local Sticky Lock
+    Sticky_StateGraph_Ingress --> HITL_Human_Gate: loop_count >= 5 or High-Risk Override
+    MCP_1to1_Isolated_Call --> SRAM_Physics_LoRA_Heal: Torque <= 85Nm & Drift > 0.05
+    SRAM_Physics_LoRA_Heal --> Value_Ledger_And_Bot2Bot: Loss < 0.05 (+$4,800 Value Logged)
+    Value_Ledger_And_Bot2Bot --> PreZDR_And_2Pass_Wipe: Mandate Cap Verified & Payback <= 18m
+    HITL_Human_Gate --> PreZDR_And_2Pass_Wipe: 1.35x Damping Engaged
+    PreZDR_And_2Pass_Wipe --> [*]

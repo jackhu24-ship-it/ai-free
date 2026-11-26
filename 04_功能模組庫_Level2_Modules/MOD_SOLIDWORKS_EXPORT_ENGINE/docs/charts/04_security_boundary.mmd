@@ -1,0 +1,36 @@
+flowchart TD
+    %% =========================================================================
+    %% PHANToM GRID - PG-MOD-SW-EXPORT Chart 4: Security & Boundary Guard
+    %% Rule §3.4.38: Four Charts and One Table Seamless Specification
+    %% =========================================================================
+
+    REQ["Export Request (STEP & GLB)"]
+
+    subgraph GATE1["Gate 1: Active Document Integrity"]
+        G1{"Model Has Valid Geometry & Body Count > 0 ?"}
+    end
+
+    subgraph GATE2["Gate 2: Target File System Security"]
+        G2{"Target Assets Directory Exists & Writable ?"}
+    end
+
+    subgraph GATE3["Gate 3: File Format Compliance"]
+        G3{"STEP: ISO 10303-21 Syntax Valid ?<br>GLB: Magic 0x46546C67 & Version 2 ?"}
+    end
+
+    subgraph GATE4["Gate 4: ASIL-D Governance"]
+        G4{"VRAM < 50GB & Memory ZDR Residual == 0.00MB ?"}
+    end
+
+    ACTION_PASS["PASS & ISSUE WORM SEAL<br>(Assets Deposited in 05_商業展示專區)"]
+    ACTION_FAIL["REJECT & LOG ANOMALY<br>(Halt Execution Without Silent Corruption)"]
+
+    REQ --> G1
+    G1 -->|No| ACTION_FAIL
+    G1 -->|Yes| G2
+    G2 -->|No| ACTION_FAIL
+    G2 -->|Yes| G3
+    G3 -->|No| ACTION_FAIL
+    G3 -->|Yes| G4
+    G4 -->|No| ACTION_FAIL
+    G4 -->|Yes| ACTION_PASS

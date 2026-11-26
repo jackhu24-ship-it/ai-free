@@ -1,0 +1,15 @@
+graph LR
+    StreamLoad[Heterogeneous Stream Ingress] --> VRAMGuard{Global VRAM <= 50.0GB & < 85%?}
+    VRAMGuard -->|Within Limit| JitterGuard{PTP Clock Drift <= 50us?}
+    VRAMGuard -->|Overcommitment Trip| MeltdownE_STOP[Trigger 50GB VRAM Meltdown E-STOP]
+    
+    JitterGuard -->|Nominal| RunPipeline[Execute Time-Sliced MoA Pipeline]
+    JitterGuard -->|Drift Exceeded| ApplyDamping[Apply 1.35x Synchronization Damping]
+    ApplyDamping --> RunPipeline
+    
+    RunPipeline --> SelfPlayTrigger{Idle Period Detected?}
+    SelfPlayTrigger -->|Yes| LaunchCosmos[Start Cosmos Physics Dreamer]
+    SelfPlayTrigger -->|No| ServeUser[Serve Real-Time Industrial Pipeline]
+
+    MeltdownE_STOP --> ZDRWipe[2-Pass ZDR Memory Purge (0xAA -> 0x00)]
+    ZDRWipe --> WORMSeal[Sign WORM Cryptographic Audit Receipt: 0.00MB]

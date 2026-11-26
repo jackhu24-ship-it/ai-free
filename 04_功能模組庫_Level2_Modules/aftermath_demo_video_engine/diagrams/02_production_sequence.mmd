@@ -1,0 +1,15 @@
+sequenceDiagram
+    autonumber
+    participant Dir as Video Architect
+    participant Aud as Audio Timeline Engine (-14 LUFS)
+    participant Vec as Vector Storyboard Engine (HTML5/SVG)
+    participant Gate as Retina & 80% Safe Gate
+    participant Vault as WORM Audit Vault
+    Dir->>Aud: Load 9-Act Script & Lock Timestamps
+    Aud-->>Vec: Emit Millisecond Scene Triggers (00:00 - 02:59)
+    Dir->>Vec: Apply 85/10/5 Dark Engineering Forensics Palette
+    Vec->>Gate: Audit 80% Title Safe & 7-Inch Readability
+    alt Text Overflow or Small Font Detected
+        Gate-->>Vec: Enforce 10% Inset & 1.35x Typography Boost
+    end
+    Gate->>Vault: Emit 1920x1080 PNG Cover & Sign WORM Receipt

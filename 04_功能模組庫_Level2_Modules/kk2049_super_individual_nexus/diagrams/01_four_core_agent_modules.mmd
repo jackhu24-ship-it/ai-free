@@ -1,0 +1,7 @@
+flowchart TD
+    INPUT["Environment / Sovereign Input"] --> PLAN["1. Planning (ToT Decomposition + Reflexion Self-Correction)"]
+    PLAN --> CORE["LLM / SLM Hybrid Core (Intent, Reasoning, Decision Control)"]
+    MEM["2. Memory System (Short-Term Context + Long-Term Pre-ZDR RAG Vault)"] <--> CORE
+    CORE <--> TOOLS["3. Tool Use (JSON Schema / MCP + GUI Computer Use + Sensors)"]
+    CORE --> ACTION["4. Action & Governance (92% Autonomy + 8% HITL Guardrails)"]
+    ACTION --> ZDR["2-Pass ZDR Wipe (0xAA -> 0x00 = 0.00MB)"]

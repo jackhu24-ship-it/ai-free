@@ -1,0 +1,142 @@
+# ==============================================================================
+# PHANToM GRID - PG-MOD-EMBODIED-SYNAPSE: Four-Charts & One-Table Spec YAML
+# Sovereign SSOT Reference Template
+# ==============================================================================
+
+metadata:
+  spec_id: "PG-MOD-EMBODIED-SYNAPSE"
+  module_name: "embodied_neuro_physical_closed_loop"
+  sovereign: "Jack Hu"
+  version: "1.0.0"
+  governance:
+    zdr_two_pass_wipe: ["0xAA", "0x00"]
+    residual_target_mb: 0.00
+    worm_receipt_required: true
+
+# ==============================================================================
+# 圖一：系統總體拓撲圖 (graph TD)
+# ==============================================================================
+chart_01_system_topology:
+  type: "graph TD"
+  mermaid: |
+    graph TD
+        subgraph SENSORY_INGRESS [Phase 1: Ingress]
+            Sensors[Sensors: Current / Angle / Torque / IMU / Temp] --> ReflexGate{Spinal Reflex & Limit Check<br/>Overcurrent / Torque > 85Nm / Tilt > 35 deg?}
+        end
+
+        ReflexGate -->|Exceeded <= 1.85us Trip| SpinalTrip[Spinal Nociceptive Reflex: PWM Cut & 1.35x Damping]
+        SpinalTrip --> ZDRPurge[Phase 4: 2-Pass ZDR Wipe 0xAA -> 0x00 / 0.00MB Residual]
+
+        subgraph DUAL_BRAIN_LOOP [Phase 2 & 3: Dual-Brain & Edge Physics-LoRA]
+            ReflexGate -->|Safe Envelope| BrainPredict[System 2 / World Model y_hat_t & System 1 Trajectory]
+            BrainPredict --> ResidualCalc[Prediction Residual e_t = Actual - Predicted]
+            ResidualCalc -->|Residual >= 3-Sigma or Loss Exceeded| PhysicsLoRA[Edge Physics-LoRA r=4, alpha=8 In-SRAM Fine-Tune]
+            PhysicsLoRA -->|Hot-Swap Feedforward| EdgeActuator[Microsecond Actuator: Self-Healing Compensation]
+            ResidualCalc -->|Nominal Error| EdgeActuator
+        end
+
+        EdgeActuator --> Sensors
+        EdgeActuator --> ZDRPurge
+        ZDRPurge --> WORMAudit[Sign WORM Audit Receipt]
+
+# ==============================================================================
+# 圖二：全生命週期時序圖 (sequenceDiagram)
+# ==============================================================================
+chart_02_lifecycle_sequence:
+  type: "sequenceDiagram"
+  mermaid: |
+    sequenceDiagram
+        autonumber
+        participant Sense as Sensory & Afferent Layer
+        participant Spinal as Spinal Reflex & Probe (<= 1.85us)
+        participant Brain as Dual-Brain & Physics-LoRA (r=4, alpha=8)
+        participant Act as Edge Microsecond Actuator
+        participant WORM as WORM Audit & 2-Pass ZDR Vault
+
+        Sense->>Spinal: 1000Hz PTP-Aligned Telemetry (<= 1.85us)
+        alt Nociceptive Threshold Exceeded
+            Spinal->>Act: Trigger Spinal Reflex, Cut PWM & Apply 1.35x Damping
+            Act->>WORM: Execute 2-Pass ZDR Wipe (0.00MB Residual) & Issue Trip Receipt
+        else Within Safe Envelope
+            Spinal->>Brain: Forward Proprioceptive State & Residual e_t
+            opt Residual Exceeded or Physical Drift
+                Brain->>Brain: Static SRAM Online Fine-Tune (Loss < 0.05)
+            end
+            Brain->>Act: Dispatch Target Trajectory & Feedforward Compensation
+            Act->>Sense: Execute Closed-Loop Actuation & Feedback State
+            Act->>WORM: End Session with 2-Pass Wipe (0.00MB Residual) & WORM Seal
+        end
+
+# ==============================================================================
+# 圖三：動態數值與阻尼狀態圖 (stateDiagram-v2)
+# ==============================================================================
+chart_03_state_transition:
+  type: "stateDiagram-v2"
+  mermaid: |
+    stateDiagram-v2
+        [*] --> HARDWARE_LOCKED : Hardware & PTP Clock Locked (<= 1.85us)
+        HARDWARE_LOCKED --> CLOSED_LOOP_MONITORING : Enter Dual-Brain & Neural Loop
+
+        state CLOSED_LOOP_MONITORING {
+            [*] --> Nominal_Tracking
+            Nominal_Tracking --> Residual_Check : Compare Predicted vs Actual Feedback
+            Residual_Check --> Nominal_Tracking : Residual Within Safe Bound
+            Residual_Check --> Edge_LoRA_Self_Learn : Residual Exceeded -> Wake Physics-LoRA (r=4, alpha=8)
+            Edge_LoRA_Self_Learn --> Autonomous_Self_Heal : Hot-Swap Feedforward & Self-Heal Drift
+            Autonomous_Self_Heal --> Nominal_Tracking : Residual Converged to Steady State
+        }
+
+        CLOSED_LOOP_MONITORING --> DAMPING_135X : Load Drift or Convergence Fault -> 1.35x Damping
+        DAMPING_135X --> SPINAL_EMERGENCY_STOP : Spinal Hard Interrupt or Critical Fault
+        CLOSED_LOOP_MONITORING --> ZDR_PURGING : Session Complete or Safe Stop
+        SPINAL_EMERGENCY_STOP --> ZDR_PURGING : Force Cut Output & Start 2-Pass Wipe
+        ZDR_PURGING --> [*] : 0.00MB Residual Verified & WORM Sealed
+
+# ==============================================================================
+# 圖四：安全邊界與熔斷治理圖 (graph LR)
+# ==============================================================================
+chart_04_safety_boundary:
+  type: "graph LR"
+  mermaid: |
+    graph LR
+        Ingress[Sensory & Control Stream] --> ReflexGate{Spinal Reflex <= 1.85us?}
+        ReflexGate -->|Exceeded| HardTrip[Cut PWM + 1.35x Damping]
+        ReflexGate -->|Nominal| LoRAGate{Physics-LoRA Loss < 0.05?}
+        LoRAGate -->|Pass| ClosedLoop[Execute Closed-Loop & Compensation]
+        LoRAGate -->|Diverged| DampingGuard[Engage 1.35x Damping & Fallback]
+        HardTrip --> ZDR[2-Pass 0xAA -> 0x00 Physical Wipe]
+        DampingGuard --> ZDR
+        ClosedLoop -->|Session End| ZDR
+        ZDR --> Audit[0.00MB Residual Check & WORM Receipt]
+
+# ==============================================================================
+# 表一：全階段資源調配與防禦矩陣表 (Table 01)
+# ==============================================================================
+table_01_defense_matrix:
+  - phase: "Phase 1: Ingress & Spinal Reflex"
+    core_mechanism: "Afferent Probe & Spinal Nociceptive Reflex Arc"
+    resource_timing: "1000Hz PTP sampling; reflex latency <= 1.85 us"
+    failure_mode: "Overcurrent, impact, or instability waiting on high-level inference"
+    hard_gate: "Reflex <= 1.85 us; zero corrupted frames"
+    damping_recovery: "Instant PWM cutoff and 1.35x rigid damping brake"
+
+  - phase: "Phase 2: Dual-Brain & Residual Compute"
+    core_mechanism: "System 2 / World Model & Prediction Residual e_t"
+    resource_timing: "Async dual-brain schedule; real-time predicted vs actual delta"
+    failure_mode: "Thermal drift, wear, or payload shift causing trajectory error"
+    hard_gate: "Accurate residual tracking without blocking real-time loop"
+    damping_recovery: "Wake edge self-learning pipeline when residual exceeds threshold"
+
+  - phase: "Phase 3: Edge Self-Learning & Actuation"
+    core_mechanism: "Edge Physics-LoRA (r=4, alpha=8) & Microsecond Actuator"
+    resource_timing: "Static SRAM zero-allocation; low-rank r=4, alpha=8"
+    failure_mode: "Online training divergence or actuation overshoot oscillation"
+    hard_gate: "Converged Loss < 0.05; actuation latency <= 50.0 us"
+    damping_recovery: "Hot-swap feedforward self-healing; apply 1.35x damping on fault"
+
+  - phase: "Phase 4: Governance & ZDR Wipe"
+    core_mechanism: "2-Pass ZDR Purge & WORM Audit Receipt"
+    resource_timing: "2-Pass overwrite (0xAA -> 0x00)"
+    failure_mode: "Residual sensitive tensors/weights or missing audit trail"
+    hard_gate: "Residual strictly == 0.00 MB; WORM receipt signed"
+    damping_recovery: "Mandatory physical zeroization and output gate lock"

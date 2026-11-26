@@ -1,0 +1,18 @@
+stateDiagram-v2
+    [*] --> INGRESS_VALIDATION : 注入專案情資
+    INGRESS_VALIDATION --> DRAFTING_STAGING : 核心痛點與商業模式通過驗證
+    
+    state DRAFTING_STAGING {
+        [*] --> ACT_1_HOOK : 0~30s (痛點雷擊)
+        ACT_1_HOOK --> ACT_2_DEMO : 30~150s (實機黃金路徑)
+        ACT_2_DEMO --> ACT_3_BIZ : 150~210s (市場/TAM/收費)
+        ACT_3_BIZ --> ACT_4_SPEC : 210~240s (架構底蘊/CTA)
+    }
+    
+    DRAFTING_STAGING --> CADENCE_CHECK : 進行秒數與字速驗算
+    CADENCE_CHECK --> OVERTIME_CLIP : 時長超過 240 秒
+    OVERTIME_CLIP --> CADENCE_CHECK : 自動縮減次要形容詞
+    CADENCE_CHECK --> ASSETS_CONSOLIDATED : 總時長精準收斂在 230~240 秒內
+    
+    ASSETS_CONSOLIDATED --> PRODUCTION_READY : 產生交付收執
+    PRODUCTION_READY --> [*]

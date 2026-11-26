@@ -1,0 +1,19 @@
+sequenceDiagram
+autonumber
+participant Sovereign as Sovereign Commander (8% Gate)
+participant Ingress as Phase 1 Ingress Sentinel
+participant Arbiter as Phase 2 Forensics & Diff Arbiter
+participant Kernel as Phase 3 SS-Tier TMR & Cinema Kernel
+participant ZDR as Phase 4 Pre-ZDR & 3-Pass DoD Vault
+Sovereign->>Ingress: Submit Advisory, Patch Diff, or Cinema Storyboard Spec
+Ingress->>Ingress: Enforce Data-vs-Instructions Isolation & Pure ASCII Check
+Ingress->>Arbiter: Run Commit-Pinned Audit, Failing Assertion & Side-by-Side Diff
+Arbiter->>Kernel: Stream 3-Channel Telemetry & Confidence to TMR Voter
+alt SEU Bit-Flip, Small Viewport Font, or VRAM >= 48GB
+Kernel->>Kernel: Heal Bit-Flip & Engage 1.35x Rigid Damping
+else Confidence < 0.95 or Irreversible Merge
+Kernel-->>Sovereign: Lock HITL_APPROVAL_REQUIRED for Explicit Commander Sign-Off
+end
+Kernel->>ZDR: Emit 10-Act 60FPS Cinema Master & 1920x1080 PNG Cover
+ZDR->>ZDR: Execute Pre-ZDR Distillation + 3-Pass Overwrite (0xAA->0x55->0x00)
+ZDR-->>Sovereign: Return 0.00 MB Residual Proof & SHA-256 WORM Receipt

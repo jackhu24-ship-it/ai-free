@@ -1,0 +1,14 @@
+sequenceDiagram
+    autonumber
+    participant Sovereign as 最高統帥 (Brain)
+    participant Core as FOC 向量計算核心 (Muscle)
+    participant Sensor as 編碼器與相電流探針 (Sensor)
+    participant Inverter as 三相逆變器 (Hardware)
+    participant WORM as WORM 審計保險庫
+
+    Sovereign->>Core: 注入目標轉矩與轉速指令
+    Sensor->>Core: 回傳 Ia, Ib 相電流與電角度 (延遲 <= 1.85us)
+    Core->>Core: 執行 Clark / Park 坐標變換與 PI 閉環
+    Core->>Inverter: 發送 SVPWM 三相佔空比信號
+    Inverter-->>Core: 回報溫升數據 (82°C <= 105°C)
+    Core->>WORM: 簽署 2-Pass 清毀保證與 WORM-MOTOR-FOC 收執

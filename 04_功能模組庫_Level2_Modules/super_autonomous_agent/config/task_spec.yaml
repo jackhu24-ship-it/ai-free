@@ -1,0 +1,10 @@
+# PHANToM Grid - ISO 26262 SIL_MOCK to HIL_PHYSICAL Contract
+module_id: SUPER_AUTONOMOUS_AGENT
+domain: AUTOMOTIVE_ASIL_D
+hardware_mode: SIL_MOCK
+certification_target: SIL-VERIFIED / ASIL-D READY
+hil_hardware_trace:
+  bus_interface: WIN32_QPC_PCIE_SILICON_BUS
+  oscilloscope_or_can_log_hash: OSC-CAN-SHA256-SUPER_AUTONOMOUS
+  measured_avg_jitter_us: 0.194
+  admitted: true

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Five-Agent AI OS 【PROJ-25 混合雲模型端點可用率與延遲探測監控腳本】：model_endpoint_monitor.py
+Five-Agent AI OS 【PROJ-25 混合雲模型端點可用率與延遲探測監控腳本 2.0】：model_endpoint_monitor.py
 ========================================================================================
 職責：
-  定期與即時探測本地 Ollama 與雲端 OpenRouter API 之可用性與延遲 SLA (Heartbeat & Latency SLA)
+  定期與即時探測四大端點 (Groq LPU, Google AI Studio, OpenRouter Free, 本地 Ollama) 之可用性與延遲 SLA (Heartbeat & Latency SLA)
   支援單次快速探測、常駐 Daemon 輪詢模式，並與 HybridAgentRouter 深度整合實現主動預先降級。
 """
 
@@ -25,7 +25,6 @@ import time
 import logging
 import argparse
 from typing import Dict, Any, List, Optional
-from datetime import datetime
 import urllib.request
 import urllib.error
 from pathlib import Path
@@ -59,7 +58,7 @@ def sanitize_cell(val: Any) -> str:
 
 class EndpointMonitor:
     """
-    PROJ-25 模型端點可用性與 SLA 延遲探測監控器
+    PROJ-25 4-Tier 模型端點可用性與 SLA 延遲探測監控器
     """
 
     def __init__(self, config_path: Optional[Path] = None):
@@ -70,12 +69,7 @@ class EndpointMonitor:
     def _load_config(self) -> Dict[str, Any]:
         """安全載入系統設定檔"""
         if not self.config_path.exists():
-            return {
-                "endpoints": {
-                    "ollama": {"base_url": "http://127.0.0.1:11434/api/generate"},
-                    "openrouter": {"base_url": "https://openrouter.ai/api/v1"}
-                }
-            }
+            return {}
         try:
             with open(self.config_path, "r", encoding="utf-8", errors="replace") as f:
                 return json.load(f)
@@ -83,118 +77,135 @@ class EndpointMonitor:
             logger.warning(f"⚠️ 設定檔載入異常: {e}")
             return {}
 
-    def probe_ollama(self, base_url: str = "http://127.0.0.1:11434", timeout: float = 5.0) -> Dict[str, Any]:
-        """探測本地 Ollama 服務狀態與模型清單 (輕量 /api/tags 不浪費生成 Token)"""
-        clean_url = base_url.replace("/api/generate", "").replace("/api/chat", "").rstrip("/")
-        target_url = f"{clean_url}/api/tags"
-        start_t = time.perf_counter()
-        try:
-            req = urllib.request.Request(target_url, headers={"User-Agent": "AI-OS-Monitor/1.0"})
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                latency_ms = round((time.perf_counter() - start_t) * 1000, 2)
-                if resp.status == 200:
-                    data = json.loads(resp.read().decode("utf-8"))
-                    model_count = len(data.get("models", []))
-                    return {
-                        "name": "Local Ollama",
-                        "status": "HEALTHY",
-                        "http_code": 200,
-                        "latency_ms": latency_ms,
-                        "models_loaded": model_count,
-                        "error": None
-                    }
-        except Exception as e:
-            latency_ms = round((time.perf_counter() - start_t) * 1000, 2)
-            return {
-                "name": "Local Ollama",
-                "status": "UNAVAILABLE",
-                "http_code": None,
-                "latency_ms": latency_ms,
-                "models_loaded": 0,
-                "error": str(e)
-            }
+    def probe_groq(self, timeout: float = 5.0) -> Dict[str, Any]:
+        """探測 Groq LPU API 端點"""
+        groq_cfg = self.config.get("endpoints", {}).get("groq", {})
+        base_url = groq_cfg.get("base_url", "https://api.groq.com/openai/v1").rstrip("/")
+        api_key = os.getenv(groq_cfg.get("api_key_env", "GROQ_API_KEY"), "")
+        if not api_key:
+            return {"name": "Groq LPU (Tier-1)", "status": "UNCONFIGURED", "http_code": None, "latency_ms": 0.0, "error": "MISSING_KEY"}
 
-    def probe_openrouter(self, base_url: str = "https://openrouter.ai/api/v1", timeout: float = 8.0) -> Dict[str, Any]:
-        """探測雲端 OpenRouter API 端點可用性 (輕量 /models 探測)"""
-        clean_url = base_url.rstrip("/")
-        target_url = f"{clean_url}/models"
-        api_key = os.environ.get("OPENROUTER_API_KEY", "")
-        headers = {"User-Agent": "AI-OS-Monitor/1.0"}
-        if api_key:
-            headers["Authorization"] = f"Bearer {api_key}"
-
+        target_url = f"{base_url}/models"
+        headers = {"User-Agent": "AI-OS-Monitor/2.0", "Authorization": f"Bearer {api_key}"}
         start_t = time.perf_counter()
         try:
             req = urllib.request.Request(target_url, headers=headers)
             with urllib.request.urlopen(req, timeout=timeout) as resp:
-                latency_ms = round((time.perf_counter() - start_t) * 1000, 2)
+                lat = round((time.perf_counter() - start_t) * 1000, 2)
+                return {"name": "Groq LPU (Tier-1)", "status": "HEALTHY", "http_code": resp.status, "latency_ms": lat, "error": None}
+        except Exception as e:
+            lat = round((time.perf_counter() - start_t) * 1000, 2)
+            return {"name": "Groq LPU (Tier-1)", "status": "UNAVAILABLE", "http_code": None, "latency_ms": lat, "error": str(e)}
+
+    def probe_google(self, timeout: float = 5.0) -> Dict[str, Any]:
+        """探測 Google AI Studio API 端點"""
+        gemini_cfg = self.config.get("endpoints", {}).get("google_ai_studio", {})
+        base_url = gemini_cfg.get("base_url", "https://generativelanguage.googleapis.com/v1beta").rstrip("/")
+        api_key = os.getenv(gemini_cfg.get("api_key_env", "GEMINI_API_KEY")) or \
+                  os.getenv(gemini_cfg.get("alt_api_key_env", "GOOGLE_API_KEY"), "")
+        if not api_key:
+            return {"name": "Google AI Studio (Tier-2)", "status": "UNCONFIGURED", "http_code": None, "latency_ms": 0.0, "error": "MISSING_KEY"}
+
+        target_url = f"{base_url}/models?key={api_key}"
+        headers = {"User-Agent": "AI-OS-Monitor/2.0"}
+        start_t = time.perf_counter()
+        try:
+            req = urllib.request.Request(target_url, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                lat = round((time.perf_counter() - start_t) * 1000, 2)
+                return {"name": "Google AI Studio (Tier-2)", "status": "HEALTHY", "http_code": resp.status, "latency_ms": lat, "error": None}
+        except Exception as e:
+            lat = round((time.perf_counter() - start_t) * 1000, 2)
+            return {"name": "Google AI Studio (Tier-2)", "status": "UNAVAILABLE", "http_code": None, "latency_ms": lat, "error": str(e)}
+
+    def probe_openrouter(self, timeout: float = 6.0) -> Dict[str, Any]:
+        """探測雲端 OpenRouter API 端點可用性"""
+        openrouter_cfg = self.config.get("endpoints", {}).get("openrouter", {})
+        base_url = openrouter_cfg.get("base_url", "https://openrouter.ai/api/v1").rstrip("/")
+        api_key = os.getenv(openrouter_cfg.get("api_key_env", "OPENROUTER_API_KEY"), "")
+        if not api_key:
+            return {"name": "Cloud OpenRouter (Tier-3)", "status": "UNCONFIGURED", "http_code": None, "latency_ms": 0.0, "error": "MISSING_KEY"}
+
+        target_url = f"{base_url}/auth/key"
+        headers = {"User-Agent": "AI-OS-Monitor/2.0", "Authorization": f"Bearer {api_key}"}
+        start_t = time.perf_counter()
+        try:
+            req = urllib.request.Request(target_url, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                lat = round((time.perf_counter() - start_t) * 1000, 2)
+                return {"name": "Cloud OpenRouter (Tier-3)", "status": "HEALTHY", "http_code": resp.status, "latency_ms": lat, "error": None}
+        except Exception as e:
+            lat = round((time.perf_counter() - start_t) * 1000, 2)
+            return {"name": "Cloud OpenRouter (Tier-3)", "status": "UNAVAILABLE", "http_code": None, "latency_ms": lat, "error": str(e)}
+
+    def probe_ollama(self, timeout: float = 3.0) -> Dict[str, Any]:
+        """探測本地 Ollama 服務狀態與模型清單"""
+        ollama_cfg = self.config.get("endpoints", {}).get("ollama", {})
+        clean_url = ollama_cfg.get("tags_url", "http://127.0.0.1:11434/api/tags")
+        start_t = time.perf_counter()
+        try:
+            req = urllib.request.Request(clean_url, headers={"User-Agent": "AI-OS-Monitor/2.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                lat = round((time.perf_counter() - start_t) * 1000, 2)
+                data = json.loads(resp.read().decode("utf-8"))
+                model_count = len(data.get("models", []))
                 return {
-                    "name": "Cloud OpenRouter",
-                    "status": "HEALTHY" if resp.status == 200 else "DEGRADED",
-                    "http_code": resp.status,
-                    "latency_ms": latency_ms,
+                    "name": "Local Ollama (Tier-4)",
+                    "status": "HEALTHY",
+                    "http_code": 200,
+                    "latency_ms": lat,
+                    "models_loaded": model_count,
                     "error": None
                 }
-        except urllib.error.HTTPError as e:
-            latency_ms = round((time.perf_counter() - start_t) * 1000, 2)
-            status = "HEALTHY (AUTH_READY)" if e.code in (401, 403) else "ERROR"
-            return {
-                "name": "Cloud OpenRouter",
-                "status": status,
-                "http_code": e.code,
-                "latency_ms": latency_ms,
-                "error": f"HTTP {e.code}: {e.reason}"
-            }
         except Exception as e:
-            latency_ms = round((time.perf_counter() - start_t) * 1000, 2)
+            lat = round((time.perf_counter() - start_t) * 1000, 2)
             return {
-                "name": "Cloud OpenRouter",
+                "name": "Local Ollama (Tier-4)",
                 "status": "UNAVAILABLE",
                 "http_code": None,
-                "latency_ms": latency_ms,
+                "latency_ms": lat,
+                "models_loaded": 0,
                 "error": str(e)
             }
 
     def evaluate_sla(self, latency_ms: float) -> str:
         """SLA 延遲等級三色評定"""
-        if latency_ms < 300:
-            return "🟢 優秀 (Excellent <300ms)"
-        elif latency_ms < 1200:
-            return "🟡 正常 (Acceptable 300~1200ms)"
+        if latency_ms < 500:
+            return "🟢 極速 (<500ms)"
+        elif latency_ms < 1500:
+            return "🟡 正常 (500~1500ms)"
         else:
-            return "🔴 遲緩 (Degraded >1200ms)"
+            return "🔴 遲緩 (>1500ms)"
 
     def run_probe_cycle(self) -> List[Dict[str, Any]]:
-        """執行一次完整端點探測循環"""
-        ollama_url = self.config.get("endpoints", {}).get("ollama", {}).get("base_url", "http://127.0.0.1:11434")
-        openrouter_url = self.config.get("endpoints", {}).get("openrouter", {}).get("base_url", "https://openrouter.ai/api/v1")
-
+        """執行一次四大水庫端點探測循環"""
         results = [
-            self.probe_ollama(base_url=ollama_url),
-            self.probe_openrouter(base_url=openrouter_url)
+            self.probe_groq(),
+            self.probe_google(),
+            self.probe_openrouter(),
+            self.probe_ollama()
         ]
 
-        logger.info("=" * 70)
-        logger.info("📡 【PROJ-25 模型端點 Heartbeat 探測報告】")
+        logger.info("=" * 75)
+        logger.info("📡 【PROJ-25 4-Tier 商業免費水庫 Heartbeat & SLA 探測報告】")
         for res in results:
-            sla = self.evaluate_sla(res["latency_ms"]) if res["status"] != "UNAVAILABLE" else "⛔ 離線"
-            status_icon = "🟢" if "HEALTHY" in res["status"] else "🔴"
+            sla = self.evaluate_sla(res["latency_ms"]) if res["status"] == "HEALTHY" else "⛔ 離線"
+            status_icon = "🟢" if res["status"] == "HEALTHY" else "🔴"
 
             logger.info(
-                f"{status_icon} [{res['name']}] 狀態: {res['status']} | "
-                f"延遲: {res['latency_ms']}ms ({sla}) | 錯誤: {res['error'] or '無'}"
+                f"{status_icon} [{res['name']:28s}] 狀態: {res['status']:12s} | "
+                f"延遲: {res['latency_ms']:7.2f}ms ({sla:14s}) | 錯誤: {res.get('error') or '無'}"
             )
 
-            # 故障計數與連續 3 次中斷警報
             ep_name = res["name"]
             if res["status"] == "UNAVAILABLE":
                 self.failure_counters[ep_name] = self.failure_counters.get(ep_name, 0) + 1
                 if self.failure_counters[ep_name] >= 3:
-                    logger.error(f"🚨 [CRITICAL ALERT] {ep_name} 已連續中斷 {self.failure_counters[ep_name]} 次！建議路由器預先切換 Fallback 備援通道！")
+                    logger.error(f"🚨 [CRITICAL ALERT] {ep_name} 連續中斷 3 次！路由器將自動剔除並降級！")
             else:
                 self.failure_counters[ep_name] = 0
 
-        logger.info("=" * 70)
+        logger.info("=" * 75)
         return results
 
     def start_daemon(self, interval_sec: int = 60):
@@ -209,7 +220,7 @@ class EndpointMonitor:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="PROJ-25 端點可用率與延遲探測監控器")
+    parser = argparse.ArgumentParser(description="PROJ-25 4-Tier 端點可用率與延遲探測監控器")
     parser.add_argument("--daemon", action="store_true", help="以常駐模式執行")
     parser.add_argument("--interval", type=int, default=60, help="探測週期 (秒)，預設 60 秒")
     args = parser.parse_args()

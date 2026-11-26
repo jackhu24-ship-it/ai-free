@@ -5,7 +5,7 @@ Five-Agent AI OS 教學實戰模組：AI 智慧考卷批改、視覺閱卷與魔
 作者：🛠️ 小開 (Agent_Coder)
 視覺：👁️ 小Ｏ (Agent_LocalVision)
 審查：🐎 小馬 (Agent_Reviewer)
-統籌：👑 小幫手 (Agent_PM)
+統籌：👑 小米 (Agent_PM)
 
 核心亮點與教學閉環：
 1. 100% 離線隱私保護：僅使用學生座號，絕不採集個人姓名與敏感個資
@@ -699,7 +699,7 @@ class ExamGraderApp:
 
         agents_badge = tk.Label(
             title_box,
-            text="👑 小幫手(PM)  🛠️ 小開(Coder)  🐎 小馬(Reviewer)  👁️ 小Ｏ(Vision)",
+            text="👑 小米(PM)  🛠️ 小開(Coder)  🐎 小馬(Reviewer)  👁️ 小Ｏ(Vision)",
             font=("微軟正黑體", 9),
             fg="#93C5FD",
             bg="#1E3A8A"

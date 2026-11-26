@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> TITLE_BLOCK_PARSED: 讀取圖面名稱、比例、版次與單位
+    TITLE_BLOCK_PARSED --> LAYERS_DECONSTRUCTED: 隔離輪廓線、中心線與尺寸層
+    LAYERS_DECONSTRUCTED --> SPACES_VERIFIED: 1:1 模型全貌與圖紙配置視圖鎖定
+    SPACES_VERIFIED --> NOTES_AUDITED: 材料、表面處理與公差安規核算
+    NOTES_AUDITED --> BALLOONS_MATCHED: 零件球標 (Balloon) 與 BOM 表逐項比對
+    BALLOONS_MATCHED --> AUDIT_SEALED: 產出 WORM 憑證並就地清零快取
+    AUDIT_SEALED --> [*]

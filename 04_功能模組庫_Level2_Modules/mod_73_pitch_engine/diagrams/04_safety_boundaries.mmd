@@ -1,0 +1,23 @@
+graph LR
+    subgraph Raw_Inputs [未受約束輸入區]
+        DevLog[工程師落落長的除錯日誌]
+        Buzzwords[未經量化的高大上空話]
+    end
+
+    subgraph Isolation_Filter [語義過濾與字數阻尼層]
+        JargonFilter[工程術語降維白話器]
+        WordCountGovernor[語速時鐘限制器: <= 880 中文字]
+    end
+
+    subgraph Sovereign_Outputs [主權交付物安全區]
+        SlideDeck[8~10 頁高清簡報結構]
+        Teleprompter[逐字對齊提詞稿]
+        QnADefenseBook[評審防禦手冊]
+    end
+
+    DevLog --> JargonFilter
+    Buzzwords --> JargonFilter
+    JargonFilter --> WordCountGovernor
+    WordCountGovernor --> SlideDeck
+    WordCountGovernor --> Teleprompter
+    WordCountGovernor --> QnADefenseBook

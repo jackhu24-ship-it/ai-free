@@ -1,0 +1,32 @@
+graph TD
+    UserCmd["統帥指令 / 檔案路徑 (DWG/DXF/JSON)"] --> Phase1["Phase 1: Ingress Gateway & 幾何選集掃描器"]
+    
+    subgraph SelectionGuard["選集安全門禁 (Selection Overflow Guard <= 2000 Entities)"]
+        Phase1 --> ScanPins["掃描端子圓孔 (AcDbCircle / Radius 1.0~3.0mm)"]
+        Phase1 --> ScanLabels["掃描編號文字 (AcDbText / 5.0mm 鄰域探測)"]
+        ScanPins --> NetFilter{"文字關聯校驗<br/>(純數字 Net ID 聚類)"}
+        ScanLabels --> NetFilter
+        NetFilter -->|"無標註空腳 (NC)"| DropTrash["100% 物理過濾拋棄 (Zero Wire Emission)"]
+        NetFilter -->|"同編號有效端子"| NetGroup["生成訊號網表 Dict[NetID, List[Coord]]"]
+    end
+
+    subgraph RouterCore["Phase 2 & 3: 曼哈頓正交連連看與虛擬鏡像縮放中樞"]
+        NetGroup --> ManhattanEngine["曼哈頓 90 度正交折線演算法 (A* Grid Router)"]
+        ManhattanEngine --> GenWires["生成線束多段線 (LWPOLYLINE / 0_Harness)"]
+        GenWires --> CloneSandbox["虛擬沙盒無損鏡像複製 (原總成圖 100% 凍結唯讀)"]
+        CloneSandbox --> CellSensor["讀取目標定義表格小格子邊界 (Cell W x H)"]
+        CellSensor --> ScaleClamp{"自適應等比縮放係數計算<br/>ScaleFactor = min(W_cell, H_cell) / BBox<br/>安全鉗位 (0.05x <= s <= 1.0x)"}
+        ScaleClamp --> SnapEngine["居中平移對齊 (Centroid Snap to Cell Origin)"]
+    end
+
+    subgraph EmbodiedControl["具身直控執行層 (Embodied Dispatcher)"]
+        SnapEngine --> COMDispatcher["Windows COM 直通接口 (win32com SendCommand)"]
+        SnapEngine --> LspEmitter["AutoLISP S-Expression 注入 (multipoint_wire_pack.lsp)"]
+        COMDispatcher --> AutoCAD_Screen["AutoCAD 2021 繪圖視窗實機連線並落格"]
+        LspEmitter --> AutoCAD_Screen
+    end
+
+    subgraph GovernanceAudit["Phase 4: ZDR 物理銷毀與防偽審計"]
+        AutoCAD_Screen --> ZDRPurge["ZDR 記憶體清零 (0xAA -> 0x00 雙輪物理覆寫)"]
+        ZDRPurge --> WORMReceipt["簽發不可篡改審計鋼印 (PG-RECEIPT-ROUTER-SHA256)"]
+    end

@@ -1,0 +1,5 @@
+flowchart LR
+    THOUGHT["Thought (CoT/ToT Plan)"] --> ACTION["Action (MCP / GUI / Hardware Tool)"]
+    ACTION --> OBS["Observation (Telemetry & Eval Score)"]
+    OBS --> VAULT["Long-Term Pre-ZDR Cognitive Memory Vault (PII Stripped)"]
+    VAULT --> WIPE["Short-Term Buffer 2-Pass ZDR (0xAA -> 0x00 = 0.00MB)"]

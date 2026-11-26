@@ -1,0 +1,6 @@
+graph LR
+    Command[Mold Master Engineering Spec] -->|Draft Angle >= 1.5° & Clamp Force Guard| Limit{Mold Safety Budgets OK?}
+    Limit -->|Yes| Execute[Execute Core/Cavity Parting & Conformal Cooling]
+    Limit -->|No| Emergency[Trigger Hard Circuit Breaker E-STOP]
+    Emergency --> WIPE[2-Pass ZDR Secure Wipe (0.00MB Residual)]
+    Execute --> Audit[Sign WORM-MOLD Cryptographic Receipt]

@@ -1,0 +1,15 @@
+graph LR
+    subgraph Nominal [Zone 0 Sandbox Nominal]
+        N1(VRAM < 45GB)
+        N2(Latency <= 1.85us)
+    end
+    subgraph Throttle [Zone 1 Sandbox Throttle]
+        T1(VRAM 45-50GB)
+        T2(Damping 1.35x)
+    end
+    subgraph Meltdown [Zone 2 Hard E-STOP]
+        M1(VRAM >= 50GB E-STOP)
+        M2(2-Pass ZDR Purge)
+    end
+    Nominal --> Throttle
+    Throttle --> Meltdown

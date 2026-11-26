@@ -1,0 +1,20 @@
+graph TD
+    subgraph Ingress ["Phase 1: Task Formulation & Left-Brain Generator"]
+        SeedSpecs["System Rules & Code Contracts"] --> LeftBrain["Left-Brain Task & Problem Proposer"]
+        LeftBrain --> SandboxTarget["Deterministic Verification Ground Truth"]
+    end
+
+    subgraph SelfPlayCore ["Phase 2 & 3: GRPO Rollout & Verification"]
+        LeftBrain --> RightBrain["Right-Brain Chain-of-Thought (CoT) Explorer"]
+        RightBrain --> CandidateRollouts["Group of K Trajectories (GRPO)"]
+        CandidateRollouts --> SandboxVerifier["Hard Sandbox Verifier (Unit Tests / Compilers)"]
+        SandboxVerifier --> RewardEngine["Verifiable Reward (+1.0 / -1.0)"]
+        RewardEngine --> GRPOCalculator["Group Relative Advantage Normalizer"]
+        GRPOCalculator --> PolicyUpdate["Policy Weight Evolution with 1.35x Entropy Damping"]
+    end
+
+    subgraph Governance ["Phase 4: ASIL-D & ZDR Purge"]
+        PolicyUpdate --> VRAMMeltdown["50GB VRAM Hard Meltdown Governor"]
+        VRAMMeltdown --> ZDR["2-Pass ZDR (0xAA -> 0x00) 0.00MB Purge"]
+        ZDR --> WORM["WORM Cryptographic Ledger"]
+    end

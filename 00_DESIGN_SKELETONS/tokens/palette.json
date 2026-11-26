@@ -1,0 +1,65 @@
+{
+  "skeleton_version": "2.0.0",
+  "themes": {
+    "01_FORGE_BLUEPRINT": {
+      "name": "工程藍圖灰橘 (R&D / Technical Spec)",
+      "mode": "light",
+      "ratios": {
+        "background_60": "#F4F3EF",
+        "primary_20": "#1F2428",
+        "secondary_15": "#B45309",
+        "accent_5": "#EA580C"
+      },
+      "text_primary": "#16181A",
+      "text_muted": "#4B5563"
+    },
+    "02_CRIMSON_VOID": {
+      "name": "深空血紅黑金 (Combat / Dark Mode)",
+      "mode": "dark",
+      "ratios": {
+        "background_55": "#0B0E14",
+        "primary_25": "#8B1E24",
+        "secondary_15": "#C89D54",
+        "accent_5": "#A5F3FC"
+      },
+      "text_primary": "#F8FAFC",
+      "text_muted": "#94A3B8"
+    },
+    "03_AURELIAN_FLEET": {
+      "name": "聖殿白金海軍藍 (Flagship / High-Command)",
+      "mode": "light",
+      "ratios": {
+        "background_50": "#F8FAFC",
+        "primary_25": "#D97706",
+        "secondary_20": "#0F172A",
+        "accent_5": "#38BDF8"
+      },
+      "text_primary": "#0F172A",
+      "text_muted": "#475569"
+    },
+    "04_SYLVAN_BIOSPHERE": {
+      "name": "生態穹頂白綠金 (Bio-Tech / Organic)",
+      "mode": "light",
+      "ratios": {
+        "background_50": "#FAF8F5",
+        "primary_25": "#0F766E",
+        "secondary_20": "#B48A4E",
+        "accent_5": "#10B981"
+      },
+      "text_primary": "#134E4A",
+      "text_muted": "#57534E"
+    },
+    "05_OBSIDIAN_PLASMA": {
+      "name": "黑曜金電漿版 (Luxury / Brand Reveal)",
+      "mode": "dark",
+      "ratios": {
+        "background_55": "#111318",
+        "primary_25": "#C5A059",
+        "secondary_15": "#2A2F3A",
+        "accent_5": "#60A5FA"
+      },
+      "text_primary": "#F9FAFB",
+      "text_muted": "#9CA3AF"
+    }
+  }
+}

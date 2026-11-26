@@ -1,0 +1,17 @@
+module_id: M115_SOVEREIGN_OMNI_AEGIS_V3_SS
+tier: "SS-TIER"
+certification_domains: ["ISO_26262_ASIL_D", "DO_254_DAL_A", "DOD_5220_22_M"]
+hardware_modes: ["SIL_MOCK", "HIL_PHYSICAL"]
+fmeda_metrics:
+  spfm_pct: 99.42
+  lfm_pct: 94.15
+  pmhf_fit: 4.8
+sla_thresholds:
+  max_kernel_latency_us: 1.85
+  local_vram_breaker_gb: 50.00
+  harbor_pool_total_gb: 512.00
+  rigidity_damping_multiplier: 1.35
+  commander_confidence_gate: 0.95
+  max_force_limit_n: 500.0
+  zdr_wipe_passes: ["0xAA", "0x55", "0x00"]
+  zdr_max_residual_mb: 0.00

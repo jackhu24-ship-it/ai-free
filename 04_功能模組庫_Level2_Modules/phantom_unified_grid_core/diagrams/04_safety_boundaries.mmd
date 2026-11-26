@@ -1,0 +1,29 @@
+graph LR
+    subgraph Untrusted_Zone [外部高風險輸入區]
+        U1[未經驗證的 CAD/PDF 檔案]
+        U2[超過 50GB 的超大張量請求]
+        U3[包含 NaN/Inf 或提示詞注入的串流]
+    end
+
+    subgraph Hard_Defense_Wall [PHANToM Grid 物理與邏輯防線]
+        G1[KYC 沙盒與 Data-vs-Instructions 隔離]
+        G2[NVML 20Hz 雙重 50GB VRAM 硬熔斷器]
+        G3[92% 全自主 vs 8% 統帥主權硬門禁]
+        G4[3-Pass DoD ZDR 0xAA->0x55->0x00 清零]
+    end
+
+    subgraph Sovereign_SSOT_Zone [唯一真理源安全區]
+        S1[C槽本機高速 SSOT: phantom_ssot_local]
+        S2[G槽單向冷備份倉庫: 收工=過河]
+        S3[WORM SHA-256 不可篡改審計帳本]
+    end
+
+    U1 -->|強制沙盒唯讀定格| G1
+    U2 -->|微秒級跳閘攔截| G2
+    U3 -->|入口零拷貝丟棄| G1
+    G1 --> G3
+    G2 --> G3
+    G3 --> G4
+    G4 -->|0.00 MB 殘留驗證通過| S1
+    S1 -->|排除鎖定檔原子同步| S2
+    G4 --> S3

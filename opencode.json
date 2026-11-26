@@ -1,0 +1,21 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "instructions": [
+    "C:\\Users\\user\\.config\\opencode\\AGENTS.md",
+    "G:\\我的雲端硬碟\\260803_opencode\\AGENTS.md"
+  ],
+  "permission": {
+    "read": "allow",
+    "edit": "allow",
+    "write": "allow",
+    "bash": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "terminal": "allow",
+    "skill": {
+      "*": "allow"
+    }
+  }
+}

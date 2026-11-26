@@ -1,0 +1,16 @@
+stateDiagram-v2
+    %% =========================================================================
+    %% PHANToM GRID - PG-MOD-CAD-SOVEREIGN-SUITE Chart 3: State Machine
+    %% Rule §3.4.38: Four Charts and One Table Seamless Specification
+    %% =========================================================================
+
+    [*] --> State_Idle : Suite Initialized
+
+    State_Idle --> State_Deconstructing : Ingest Raw CAD Data
+    State_Deconstructing --> State_Inspecting : Parse 5-Step Hierarchy & GD&T
+    State_Inspecting --> State_RoutingAudit : Check OSNAP Orthogonality & FILLET R=0
+    State_RoutingAudit --> State_BOMExtraction : Match Balloons to Part Attributes
+    State_BOMExtraction --> State_LayoutPackaging : Compute Viewport Scale & Paper Bounds
+    State_LayoutPackaging --> State_OutputSealing : Generate DWG To PDF Scripts & Lock Viewports
+    State_OutputSealing --> State_WORM_Sealed : Compute Master SHA-256 & Purge ZDR
+    State_WORM_Sealed --> [*] : Complete

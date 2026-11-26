@@ -1,0 +1,14 @@
+sequenceDiagram
+    autonumber
+    actor CISO as Auditor
+    participant Gateway as Sentinel
+    participant Engine as Engine
+    participant Kernel as Kernel
+    participant Vault as Vault
+
+    CISO->>Gateway: Deploy Guardrail Policy
+    Gateway->>Engine: Stream Inference Payload
+    Engine->>Kernel: Compute Fused Matrix (<=1.85us)
+    Kernel-->>Engine: Budget Cleared
+    Engine->>Vault: Monitor Step Counter & Loop
+    Vault-->>CISO: Signed Security Receipt (WORM-PASS)

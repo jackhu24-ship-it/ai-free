@@ -1,0 +1,17 @@
+sequenceDiagram
+    autonumber
+    participant Diff as 中層 Diffusion Policy (50Hz)
+    participant Cage as 1000Hz Safety Cage
+    participant Kernel as 全身動力學微內核 (WBC)
+    participant Actuator as 關節致動器 FOC (1000Hz)
+    participant Telemetry as 7吋遙測中樞 (Port 9090)
+
+    Diff->>Cage: 下發連續目標軌跡 (Action Tokens)
+    Cage->>Kernel: 1000Hz 檢測摩擦錐邊界與關節力矩
+    alt 檢測到異常 (摩擦錐溢出或力矩超標)
+        Kernel->>Cage: 觸發 1.35x 剛性幾何阻尼
+        Cage->>Actuator: 繞過 AI，在 1ms 內下發硬體抱閘接管
+    else 正常運動
+        Kernel->>Actuator: 輸出平滑關節扭矩指令
+    end
+    Cage->>Telemetry: 即時推流 Ingress ➔ Compute ➔ Governance 狀態躍遷

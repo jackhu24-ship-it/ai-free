@@ -1,0 +1,14 @@
+sequenceDiagram
+    autonumber
+    actor User as B2B Buyer / Sovereign Architect
+    participant Runner as CommercialShowcaseRunner (Track A)
+    participant Kernel as ShowcaseRenderKernel (Track B1)
+    participant Engine as ShowcaseModelEngine (Track B2)
+    participant Vault as WORM Audit Vault
+
+    User->>Runner: execute_cycle(payload)
+    Runner->>Kernel: verify_render_budget()
+    Kernel-->>Runner: Latency <= 1.85us (60 FPS Locked)
+    Runner->>Engine: evaluate_geometry_and_bom(drift, vram_gb)
+    Engine->>Vault: Mint WORM-CLOCK Receipt
+    Vault-->>User: 60 FPS Studio Ready & WORM Sealed

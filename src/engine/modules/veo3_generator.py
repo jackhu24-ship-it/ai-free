@@ -1,6 +1,6 @@
 """
 Veo3Generator - Four-Phase Armor Production Module for VEO3 Video Generation
-Implementation aligned with '隨時候命的指揮所小幫手.pdf' 7-File Fixed Scaffolding.
+Implementation aligned with '隨時候命的指揮所小米.pdf' 7-File Fixed Scaffolding.
 Features:
 - Phase 1: Ingress parameter validation (Prompt bounds, Resolution 720p/1080p/4K, Duration 4/6/8s)
 - Phase 2: Staging config pooling

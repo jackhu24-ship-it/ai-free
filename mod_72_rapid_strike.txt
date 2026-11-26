@@ -1,0 +1,21 @@
+@echo off
+set "TARGET_DIR=G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\mod_72_rapid_strike"
+
+echo [PHANToM Grid - STEP 1] 正在建立 MOD_72_RAPID_STRIKE 實體抽屜拓撲...
+
+:: 1. 建立 7 大標準資料夾結構
+mkdir "%TARGET_DIR%\docs"
+mkdir "%TARGET_DIR%\diagrams"
+mkdir "%TARGET_DIR%\src\engine"
+mkdir "%TARGET_DIR%\src\kernels"
+mkdir "%TARGET_DIR%\tests"
+mkdir "%TARGET_DIR%\assets\audit_receipts"
+
+:: 2. 注入保全憑證與核心初始化檔
+echo. > "%TARGET_DIR%\assets\audit_receipts\.gitkeep"
+echo. > "%TARGET_DIR%\src\__init__.py"
+echo. > "%TARGET_DIR%\src\engine\__init__.py"
+echo. > "%TARGET_DIR%\src\kernels\__init__.py"
+echo. > "%TARGET_DIR%\tests\__init__.py"
+
+echo [PHANToM Grid - STEP 1] 抽屜拓撲定錨完畢！

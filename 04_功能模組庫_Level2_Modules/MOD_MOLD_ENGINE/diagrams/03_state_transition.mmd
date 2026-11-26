@@ -1,0 +1,16 @@
+stateDiagram-v2
+    [*] --> MOLD_INIT : 初始化模具型腔與幾何審查環境
+    MOLD_INIT --> DRAFT_VERIFIED : 拔模斜度 >= 1.5° 且倒勾檢驗 0 錯誤
+    DRAFT_VERIFIED --> SHRINKAGE_SCALED : 套用材質收縮率 (±0.002mm)
+    SHRINKAGE_SCALED --> SPLIT_EXECUTION : 執行公母模布林分割與隨形水路編排
+    
+    state SPLIT_EXECUTION {
+        [*] --> Parting_Surface
+        Parting_Surface --> Thermal_Check : 水壓試驗與熱應力檢測
+        Thermal_Check --> Parting_Surface : 效能正常 (鎖模力額定內)
+        Thermal_Check --> Damping_Trip : 熱應力過高觸發 1.35x 剛性曲率阻尼
+    }
+
+    SPLIT_EXECUTION --> EXPORT_TRIGGER : 導出 CNC STEP 與 EDM 網表
+    EXPORT_TRIGGER --> ZDR_SEALED : 執行 2-Pass ZDR 清零與 WORM 簽章
+    ZDR_SEALED --> [*]

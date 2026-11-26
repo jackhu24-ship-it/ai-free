@@ -1,0 +1,27 @@
+graph TD
+    subgraph Phase1 [Phase 1: Ingress and Camera Guard]
+        CAM_INGRESS(Stereo RGB-D and LiDAR Point Cloud Ingress) --> NONCE_GUARD(Nonce and 50GB VRAM Guard)
+        NONCE_GUARD --> SRAM_STAGING(Pinned Host-to-Device 3DGS SRAM Staging)
+    end
+    subgraph Level1 [Level 1: 1.85us 3DGS Triton Kernel]
+        SRAM_STAGING --> TRITON_SPLAT(Triton 3DGS Gaussian Covariance Microkernel)
+        TRITON_SPLAT --> SRAM_GUARD(Zero Bank Conflict SRAM Guard)
+    end
+    subgraph Level2 [Level 2: PointWorld Spatial Nexus]
+        SRAM_GUARD --> SPATIAL_FIELD(PointWorld Continuous Spatial Field Engine)
+        SPATIAL_FIELD --> OCCLUSION_DET(Occlusion and Depth Invariance Arbiter)
+        OCCLUSION_DET --> GEOM_PREDICTOR(Real-time Geometric Hazard Predictor)
+    end
+    subgraph Phase3 [Phase 3: 1.35x Kinematic Damping Governor]
+        GEOM_PREDICTOR --> DEPTH_CHK{Depth Residual Over 0.12m?}
+        DEPTH_CHK -- Nominal --> DAMP_NOM(Nominal Damping 1.00x)
+        DEPTH_CHK -- Violation --> DAMP_ACT(Active Damping Jump 1.35x)
+        DAMP_NOM --> ACTUATION(Spatial Verified Actuation Stream)
+        DAMP_ACT --> ACTUATION
+    end
+    subgraph Phase4 [Phase 4: ASIL-D Meltdown and ZDR Vault]
+        ACTUATION --> VRAM_CHK{VRAM Over 50GB?}
+        VRAM_CHK -- Yes --> HARD_ESTOP(ASIL-D Vision Hardware Meltdown E-STOP)
+        VRAM_CHK -- No --> PURGE(2-Pass ZDR Bitwise Purge 0xAA to 0x00)
+        PURGE --> WORM_VAULT(WORM Audit Receipt Engine PG-RECEIPT-EYE)
+    end

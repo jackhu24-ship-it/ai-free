@@ -1,0 +1,70 @@
+module_id: MOD_AUTOCAD_COMPONENT_ENGINE
+module_name: AutoCAD Component Engine & Batch Automator
+code: PG-MOD-36-COMPONENT
+version: 1.0.0
+author: Solo HITL Sovereign (Jack Hu)
+target_path: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\MOD_AUTOCAD_COMPONENT_ENGINE\
+
+specifications:
+  supported_autocad_versions: ["2024", "2025", "2026", "2027"]
+  exchange_formats: [".dwg", ".dxf", ".lsp", ".json", ".csv"]
+  part_types:
+    - type: "BLOCK"
+      behavior: "Reusable standard component with synchronized updates and attributes"
+      commands: ["BLOCK", "INSERT", "BEDIT", "ATTDEF", "DATAEXTRACTION"]
+    - type: "GROUP"
+      behavior: "Temporary bound object collection without separate definition"
+      commands: ["GROUP", "UNGROUP"]
+    - type: "XREF"
+      behavior: "External DWG reference for sub-assemblies and multi-user sync"
+      commands: ["XREF", "XATTACH"]
+    - type: "LAYER"
+      behavior: "Functional property separation (color, linetype, lineweight)"
+      commands: ["LAYER"]
+  attributes:
+    - tag: PART_NO
+      prompt: "Enter Part Number"
+      default: "PN-0000"
+    - tag: MATERIAL
+      prompt: "Enter Material Spec"
+      default: "SUS304"
+    - tag: DESCRIPTION
+      prompt: "Enter Part Description"
+      default: "Standard Hex Bolt"
+    - tag: QTY
+      prompt: "Quantity"
+      default: "1"
+
+execution_matrix:
+  batch_script: scripts/batch_blocks.lsp
+  extraction_script: scripts/extract_bom.py
+  template_library: templates/standard_parts.dxf
+  test_suite: tests/test_engine.py
+
+# ==========================================
+# 表一：系統資源調配、臨界邊界與防禦矩陣表
+# ==========================================
+table_1_defense_matrix:
+  - stage: "Phase 1: Component Definition & Attribute Contract"
+    metrics_indicators: "Pydantic Schema, Mandatory Tags (PART_NO, MATERIAL)"
+    critical_boundary: "Tag existence 100%, Non-empty string"
+    trigger_condition: "Tag missing or whitespace-only"
+    fallback_action: "Raise BlockValidationError & Reject definition"
+
+  - stage: "Phase 2: Insertion Staging & Memory Prep"
+    metrics_indicators: "Batch Insertion Grid Array, Scale Factor > 0"
+    critical_boundary: "Max batch count <= 10,000, Scale > 0.001"
+    trigger_condition: "Batch count > 10,000 or Scale <= 0"
+    fallback_action: "Clamp batch size & Raise ParameterError"
+
+  - stage: "Phase 3: Core Compute & LISP Generation"
+    metrics_indicators: "AutoLISP Syntax AST, Table Search Validation"
+    critical_boundary: "Block table lookup tblsearch == TRUE"
+    trigger_condition: "Block definition not found in symbol table"
+    fallback_action: "Abort insert loop & Return missing symbol warning"
+
+  - stage: "Phase 4: BOM Extraction & Egress Governance"
+    metrics_indicators: "JSON / CSV BOM Export, WORM SHA-256 Audit, ZDR"
+    critical_boundary: "In-memory cache zeroed, Audit hash 64 chars"
+    trigger_condition: "Hash mismatch or memory leak"
+    fallback_action: "Physical zero_() wipe & Lock transaction"

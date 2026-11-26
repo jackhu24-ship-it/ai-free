@@ -1,0 +1,45 @@
+module_id: "M116_AUTONOMOUS_VISUAL_SERVO_GIMBAL_HIL_V1_SS"
+version: "1.0.0-SS"
+compliance:
+  - "ISO_26262_ASIL_D"
+  - "DO_254_DAL_A"
+  - "PHANTOM_GRID_RULE_211"
+  - "PHANTOM_GRID_RULE_213"
+
+stage_1_white_box_gates:
+  gate_1_latency:
+    target: "<= 1.85 us"
+    iterations: 100000
+  gate_2_tmr_seu:
+    tolerance_deg: 15.0
+    channels: 3
+    expected_healed: true
+  gate_3_vram_fuse:
+    hard_limit_gb: 50.00
+    expected_sto: true
+  gate_4_pre_zdr:
+    pii_strip_target: "0.00%"
+    dod_passes: 3
+    residual_mb: 0.00
+  gate_5_hil_voice:
+    endpoint: "127.0.0.1:9091"
+    heartbeat_hz: 50
+
+stage_2_black_box_scenarios:
+  scenario_a_golden_flow:
+    cycles: 500
+    expected_state: "ACTIVE_TRACKING"
+    false_positives: 0
+  scenario_b_chaos_injection:
+    chaos_1_collision_overload:
+      force_n: 680.0
+      expected_action: "HARD_FUSE_TRIP"
+    chaos_2_vram_spike:
+      vram_gb: 52.4
+      expected_action: "HARD_FUSE_TRIP"
+    chaos_3_emi_packet_drop:
+      drop_frames: 4
+      expected_action: "WATCHDOG_STO_EXPIRED"
+    chaos_4_crc_poisoning:
+      bit_flip: true
+      expected_action: "CRC_POISON_TRIP"

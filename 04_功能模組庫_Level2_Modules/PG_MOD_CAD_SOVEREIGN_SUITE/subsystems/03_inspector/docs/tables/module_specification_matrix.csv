@@ -1,0 +1,14 @@
+Step,Indicator,Target_Parameter,Critical_Boundary,Defense_Action
+Step_1,Title_Block,Drawing Name & Scale,Scale != 0 and mm/inch valid,Lock dimensional compute
+Step_1,Title_Block,Revision & Author,Non-empty string,Flag TitleBlockWarning
+Step_2,Layers,Layer Separation,Contour & Dim layers distinct,Reject collapsed layer 0
+Step_2,Layers,Defpoints Isolation,Non-printable elements on Defpoints,Move printable items
+Step_3,Spaces,Model Space 1:1,Entity count > 0,Raise EmptyModelSpaceAlert
+Step_3,Spaces,Section Cuts,Section IDs == Detail View IDs,Flag OrphanSectionCut
+Step_4,Notes,Material Specification,Material standard declared,Require HITL Sign-off
+Step_4,Notes,Surface Finish,Ra / Rz / Anodize specified,Flag SpecOmissionWarning
+Step_4,Notes,General Tolerances,ISO 2768 / ASME Y14.5 declared,Default to ISO 2768-m
+Step_5,BOM_Parity,Balloon Matching,Balloon IDs == BOM Item IDs,Raise AssemblyMismatch
+Step_5,BOM_Parity,Quantity Parity,Sum(Balloons) == BOM Qty,Flag QuantityDiscrepancy
+Security,WORM_Audit,SHA-256 Digest,Digest length == 64 chars,Reject unverified report
+Security,ZDR_Purge,Memory Residual,Residual == 0.00 MB,In-place memory wipe

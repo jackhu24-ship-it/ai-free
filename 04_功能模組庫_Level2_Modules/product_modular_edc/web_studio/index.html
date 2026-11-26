@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>PHANToM GRID :: PG-COMMERCIAL-EDC-04 極客模組化戶外儲能與探索主機 3D 商業旗艦展廳</title>
+    <style>
+        body { margin: 0; padding: 0; background-color: #020617; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; overflow: hidden; }
+        #canvas3d { width: 100vw; height: 100vh; display: block; }
+        
+        /* 📋 左側 HUD 規格資訊面板 (支援平滑滑動收折) */
+        .hud-panel { 
+            position: absolute; top: 24px; left: 24px; 
+            background: rgba(15, 23, 42, 0.90); border: 1px solid rgba(0, 255, 204, 0.45); 
+            border-radius: 12px; padding: 22px 26px; backdrop-filter: blur(20px); 
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85); z-index: 10; max-width: 390px; 
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+        }
+        .hud-panel.collapsed {
+            transform: translateX(-120%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .hud-close-btn {
+            position: absolute; top: 12px; right: 12px;
+            background: rgba(0, 255, 204, 0.15); border: 1px solid rgba(0, 255, 204, 0.4);
+            color: #00ffcc; font-size: 13px; font-weight: bold; border-radius: 6px;
+            padding: 4px 10px; cursor: pointer; transition: all 0.2s ease;
+        }
+        .hud-close-btn:hover { background: #00ffcc; color: #020617; }
+
+        /* 面板收起時浮現的極簡召回按鈕 (對齊頂級標準) */
+        .hud-reopen-btn {
+            position: absolute; top: 24px; left: 24px;
+            background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(0, 255, 204, 0.5);
+            color: #00ffcc; padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 700;
+            cursor: pointer; z-index: 10; backdrop-filter: blur(12px); box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+            display: none; transition: all 0.2s ease;
+        }
+        .hud-reopen-btn:hover { background: #00ffcc; color: #0f172a; transform: translateY(-2px); }
+
+        .hud-badge { display: inline-block; font-size: 10px; font-weight: 800; color: #00ffcc; background: rgba(0, 255, 204, 0.15); border: 1px solid rgba(0, 255, 204, 0.4); padding: 4px 10px; border-radius: 4px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+        .hud-title { font-size: 21px; font-weight: 900; color: #ffffff; letter-spacing: 0.8px; margin-bottom: 4px; }
+        .hud-sub { font-size: 12px; color: #94a3b8; margin-bottom: 14px; }
+        .hud-metric { font-size: 13px; color: #e2e8f0; margin: 6px 0; font-family: "Consolas", monospace; }
+        .cost-badge { display: inline-block; background: #0d9488; color: #f0fdfa; font-weight: 800; padding: 6px 14px; border-radius: 6px; font-size: 14px; margin-top: 12px; border: 1px solid rgba(0, 255, 204, 0.5); }
+        
+        /* 💰 右側 BOM 物料清單面板 (支援平滑收折) */
+        .bom-panel {
+            position: absolute; top: 24px; right: 24px; width: 370px;
+            background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(52, 211, 153, 0.45);
+            border-radius: 12px; padding: 22px; backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85); z-index: 10;
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+        }
+        .bom-panel.collapsed {
+            transform: translateX(120%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .bom-close-btn {
+            position: absolute; top: 12px; right: 12px;
+            background: rgba(52, 211, 153, 0.15); border: 1px solid rgba(52, 211, 153, 0.4);
+            color: #34d399; font-size: 13px; font-weight: bold; border-radius: 6px;
+            padding: 4px 10px; cursor: pointer; transition: all 0.2s ease;
+        }
+        .bom-close-btn:hover { background: #34d399; color: #020617; }
+
+        .bom-reopen-btn {
+            position: absolute; top: 24px; right: 24px;
+            background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(52, 211, 153, 0.5);
+            color: #34d399; padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 700;
+            cursor: pointer; z-index: 10; backdrop-filter: blur(12px); box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+            display: none; transition: all 0.2s ease;
+        }
+        .bom-reopen-btn:hover { background: #34d399; color: #0f172a; transform: translateY(-2px); }
+
+        .bom-header { font-size: 16px; font-weight: 800; color: #34d399; margin-bottom: 12px; border-bottom: 1px solid rgba(52, 211, 153, 0.2); padding-bottom: 8px; display: flex; justify-content: space-between; }
+        .bom-row { display: flex; justify-content: space-between; font-size: 12px; color: #cbd5e1; margin: 8px 0; font-family: "Consolas", monospace; }
+        .bom-cost { color: #34d399; font-weight: 700; }
+
+        .control-bar { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(0, 255, 204, 0.35); border-radius: 40px; padding: 10px 22px; backdrop-filter: blur(20px); z-index: 20; box-shadow: 0 10px 35px rgba(0, 0, 0, 0.8); }
+        .btn { background: #0f766e; color: #ffffff; border: none; padding: 9px 18px; border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; outline: none; white-space: nowrap; }
+        .btn:hover { background: #00ffcc; color: #0a0f1d; transform: translateY(-2px); box-shadow: 0 4px 18px rgba(0, 255, 204, 0.5); }
+        .btn-orbit { background: #0284c7; }
+        .btn-orbit.active { background: #38bdf8; color: #0f172a; box-shadow: 0 0 20px rgba(56, 189, 248, 0.8); }
+        .btn-style { background: #6366f1; }
+        .btn-style:hover { background: #818cf8; color: #0f172a; }
+        .btn-light { background: #d97706; }
+        .btn-light:hover { background: #f59e0b; color: #0f172a; }
+        .btn-fan { background: #0284c7; }
+        .btn-fan.active { background: #38bdf8; color: #020617; }
+        .btn-cost { background: #059669; }
+        .btn-cost:hover { background: #10b981; color: #064e3b; box-shadow: 0 4px 18px rgba(16, 185, 129, 0.5); }
+        .btn-surge { background: #b45309; }
+        .btn-surge:hover { background: #f59e0b; color: #0f172a; box-shadow: 0 4px 18px rgba(245, 158, 11, 0.6); }
+        .btn-surge.active { background: #ef4444; color: #ffffff; box-shadow: 0 0 24px rgba(239, 68, 68, 0.85); }
+        .btn-record { background: #e11d48; }
+        .btn-record:hover { background: #f43f5e; box-shadow: 0 4px 18px rgba(244, 63, 94, 0.5); }
+        
+        /* 🕹️ 裝備實體移動/旋轉操控視窗 */
+        .dpad-container { position: absolute; bottom: 30px; right: 30px; width: 130px; height: 130px; z-index: 25; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(0, 255, 204, 0.4); border-radius: 50%; backdrop-filter: blur(16px); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8); display: flex; justify-content: center; align-items: center; }
+        .dpad-btn { position: absolute; width: 36px; height: 36px; background: rgba(15, 118, 110, 0.6); border: 1px solid rgba(0, 255, 204, 0.5); color: #ffffff; border-radius: 8px; font-size: 15px; display: flex; justify-content: center; align-items: center; cursor: pointer; user-select: none; transition: all 0.15s ease; }
+        .dpad-btn:hover { background: #00ffcc; color: #0f172a; transform: scale(1.1); box-shadow: 0 0 12px rgba(0, 255, 204, 0.6); }
+        .dpad-btn:active { transform: scale(0.95); background: #0d9488; }
+        .dpad-up { top: 8px; }
+        .dpad-down { bottom: 8px; }
+        .dpad-left { left: 8px; }
+        .dpad-right { right: 8px; }
+        .dpad-center { width: 32px; height: 32px; border-radius: 50%; background: rgba(0, 255, 204, 0.25); border: 1px solid #00ffcc; font-size: 12px; font-weight: bold; color: #00ffcc; }
+        .dpad-center:hover { background: #00ffcc; color: #020617; }
+        .dpad-label { position: absolute; bottom: 165px; right: 35px; font-size: 11px; color: #94a3b8; font-family: monospace; letter-spacing: 1px; pointer-events: none; text-transform: uppercase; background: rgba(15, 23, 42, 0.6); padding: 3px 8px; border-radius: 4px; }
+
+        .tip-bar { position: absolute; bottom: 84px; left: 50%; transform: translateX(-50%); font-size: 12px; color: #64748b; font-family: monospace; letter-spacing: 1px; pointer-events: none; }
+        .drop-hint { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); background: rgba(15, 23, 42, 0.85); border: 1px dashed rgba(0, 255, 204, 0.5); padding: 8px 18px; border-radius: 20px; font-size: 12px; color: #00ffcc; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.5); transition: all 0.2s; }
+        .drop-hint:hover { background: rgba(13, 148, 136, 0.4); border-color: #00ffcc; }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+</head>
+<body>
+    <!-- 📋 左側 HUD 規格資訊面板 -->
+    <div class="hud-panel" id="hudPanel">
+        <button class="hud-close-btn" onclick="toggleHudPanel()" title="收起面板 (快捷鍵: H)">隱藏 ◀</button>
+        <div class="hud-badge">PG-COMMERCIAL-EDC-04 :: 3D STUDIO</div>
+        <div class="hud-title" id="hudTitle">極客模組化戶外儲能與探索主機</div>
+        <div class="hud-sub" id="hudSub">Extreme Modular Power Station & Exploration Gear</div>
+        
+        <div class="hud-metric">🎨 當前造型: <span id="styleMetric" style="color:#818cf8; font-weight:700;">戰術黑金旗艦版</span></div>
+        <div class="hud-metric">⚡ 額定輸出: <span id="wattMetric" style="color:#00ffcc; font-weight:700;">3,600W (純正弦波 AC 雙軌)</span></div>
+        <div class="hud-metric">🔋 電池容量: <span style="color:#38bdf8;">2,048Wh (車規半固態磷酸鐵鋰)</span></div>
+        <div class="hud-metric">💡 露營照明: <span id="lightMetric" style="color:#fbbf24;">暖白高亮泛光燈 (ON)</span></div>
+        <div class="hud-metric">🌀 散熱渦輪: <span id="fanMetric" style="color:#34d399;">主動變頻排熱 (ACTIVE)</span></div>
+        <div class="hud-metric">🛡️ 防護等級: <span style="color:#cbd5e1;">IP68 防水防塵 ✕ MIL-STD-810H</span></div>
+        <div class="hud-metric">⏱️ 算子極限延遲: <span style="color:#00ffcc;">0.45 μs (Triton SRAM)</span></div>
+        <div class="hud-metric">🛡️ 機能安全: <span style="color:#34d399; font-weight:bold;">ASIL-D Functional Safety</span></div>
+        <div class="hud-metric">🔄 運鏡狀態: <span id="orbitStatus" style="color:#00ffcc;">手動自由鑑賞中</span></div>
+        <div class="hud-metric">🕹️ 裝備座標: <span id="posMetric" style="color:#00ffcc; font-family:monospace;">X: 0.00, Z: 0.00 (Yaw: 0°)</span></div>
+        
+        <div class="cost-badge" id="costBadge">量產目標 B2B: $1,200 USD</div>
+    </div>
+
+    <!-- 浮動召回規格按鈕 -->
+    <button class="hud-reopen-btn" id="hudReopenBtn" onclick="toggleHudPanel()">📊 展開規格資訊 (H)</button>
+
+    <!-- 💰 右側 BOM 物料清單面板 (預設收折 collapsed) -->
+    <div class="bom-panel collapsed" id="bomPanel">
+        <button class="bom-close-btn" onclick="toggleBomFold()" title="收起物料清單 (快捷鍵: B)">隱藏 ▶</button>
+        <div class="bom-header" style="margin-top:10px;">
+            <span>BOM 硬體物料清單</span>
+            <span style="font-size:12px; color:#94a3b8;">10k 量產: $850 USD</span>
+        </div>
+        <div class="bom-row"><span>航太級鋁鎂合金外骨骼與三防膠角</span><span class="bom-cost">$140 (16%)</span></div>
+        <div class="bom-row"><span>車規級 LiFePO4 半固態電芯模組 x2</span><span class="bom-cost">$320 (38%)</span></div>
+        <div class="bom-row"><span>雙向 GaN 氮化鎵逆變主控模組 (3600W)</span><span class="bom-cost">$160 (19%)</span></div>
+        <div class="bom-row"><span>COB 廣角戶外露營照明燈組</span><span class="bom-cost">$45 (5%)</span></div>
+        <div class="bom-row"><span>主動式雙滾珠變頻渦輪散熱風扇組</span><span class="bom-cost">$50 (6%)</span></div>
+        <div class="bom-row"><span>PHANToM BMS 車規電池管理微內核</span><span class="bom-cost">$80 (9%)</span></div>
+        <div class="bom-row"><span>雙向衛星通訊模組與 SOS 應急信標</span><span class="bom-cost">$65 (8%)</span></div>
+        <div class="bom-row"><span>全天候日光高亮穿透式 HUD 液晶屏</span><span class="bom-cost">$50 (6%)</span></div>
+    </div>
+
+    <!-- 浮動召回物料清單按鈕 -->
+    <button class="bom-reopen-btn" id="bomReopenBtn" onclick="toggleBomFold()">💰 展開物料清單 (B)</button>
+
+    <!-- 🕹️ 裝備實體移動/旋轉操控視窗 (控制設備移動，不再動燈光) -->
+    <div class="dpad-label">🕹️ 裝備實體移動與旋轉操控</div>
+    <div class="dpad-container">
+        <div class="dpad-btn dpad-up" onclick="moveGear('FORWARD')" title="設備向前平移 (W / ↑)">▲</div>
+        <div class="dpad-btn dpad-down" onclick="moveGear('BACKWARD')" title="設備向後平移 (S / ↓)">▼</div>
+        <div class="dpad-btn dpad-left" onclick="moveGear('LEFT')" title="設備向左轉向 (A / ←)">◀</div>
+        <div class="dpad-btn dpad-right" onclick="moveGear('RIGHT')" title="設備向右轉向 (D / →)">▶</div>
+        <div class="dpad-btn dpad-center" onclick="moveGear('RESET')" title="居中復位 (空白鍵)">●</div>
+    </div>
+
+    <!-- 頂部外部模型提示與文件選擇器 -->
+    <div class="drop-hint" onclick="document.getElementById('fileInput').click()">💡 支援外部模型：可直接拖入 .glb / .gltf 檔案，或點擊此處瀏覽載入</div>
+    <input type="file" id="fileInput" accept=".glb,.gltf" style="display:none;" onchange="handleFileSelect(event)">
+
+    <div class="tip-bar">🖱️ 滑鼠拖曳視角 | 鍵盤 ↑ ↓ ← → 或 W A S D 平移旋轉設備 | 按 H 規格 | 按 B 物料清單 | 按 L 露營燈 | 按 F 渦輪風扇</div>
+
+    <!-- 底部控制工具列 -->
+    <div class="control-bar">
+        <button class="btn btn-style" id="styleBtn" onclick="cycleGearStyle()">🎨 切換外觀造型 (黑金/冰原/荒漠)</button>
+        <button class="btn btn-light" id="lightBtn" onclick="toggleCampingLight()">💡 露營照明 (ON)</button>
+        <button class="btn btn-fan active" id="fanBtn" onclick="toggleFanTurbo()">🌀 散熱風扇加速</button>
+        <button class="btn btn-surge" id="surgeBtn" onclick="toggleSurgeDischarge()">⚡ 7200W 超載突波</button>
+        <button class="btn btn-orbit" id="orbitBtn" onclick="toggleAutoOrbit()">🔄 全視角 360° 巡航</button>
+        <button class="btn" onclick="toggleHudPanel()">📋 規格開關</button>
+        <button class="btn btn-cost" onclick="toggleBomExplode()">💰 結構爆炸圖與 BOM</button>
+        <button class="btn" onclick="resetView()">視角重置</button>
+        <button class="btn btn-record" id="recBtn" onclick="toggleRecord()">一鍵導出 60 FPS 宣傳成片</button>
+    </div>
+
+    <canvas id="canvas3d"></canvas>
+
+    <script>
+        const canvas = document.getElementById('canvas3d');
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x020617, 0.022);
+
+        const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(4.8, 3.2, 5.2);
+
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.35;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.maxPolarAngle = Math.PI / 2 + 0.15;
+        controls.minPolarAngle = 0.1;
+        controls.autoRotate = false;
+        controls.autoRotateSpeed = 2.0;
+
+        // 💡 影棚級打光系統 (固定影棚燈光，不再受方向鍵影響)
+        const keyLight = new THREE.SpotLight(0xffffff, 4.2, 45, Math.PI / 4, 0.5, 1.2);
+        keyLight.position.set(8, 14, 9);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.width = 2048;
+        keyLight.shadow.mapSize.height = 2048;
+        scene.add(keyLight);
+
+        const fillTeal = new THREE.DirectionalLight(0x00ffcc, 2.6);
+        fillTeal.position.set(-10, 5, -6);
+        scene.add(fillTeal);
+
+        const rimAmber = new THREE.DirectionalLight(0xf59e0b, 1.9);
+        rimAmber.position.set(0, 6, -10);
+        scene.add(rimAmber);
+
+        const floorLight = new THREE.PointLight(0x0d9488, 3.5, 14);
+        floorLight.position.set(0, 0.25, 0);
+        scene.add(floorLight);
+
+        // 🛡️ 科技部署防護基座 (底座平台)
+        const padGroup = new THREE.Group();
+        const padGeo = new THREE.CylinderGeometry(4.4, 4.6, 0.16, 64);
+        const padMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.35, metalness: 0.85 });
+        const padMesh = new THREE.Mesh(padGeo, padMat);
+        padMesh.position.y = -0.08;
+        padMesh.receiveShadow = true;
+        padGroup.add(padMesh);
+
+        const ringGeo = new THREE.RingGeometry(3.8, 3.96, 64);
+        const ringMat = new THREE.MeshBasicMaterial({ color: 0x00ffcc, side: THREE.DoubleSide });
+        const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+        ringMesh.rotation.x = -Math.PI / 2;
+        ringMesh.position.y = 0.01;
+        padGroup.add(ringMesh);
+
+        for (let i = 0; i < 3; i++) {
+            const hexLine = new THREE.Mesh(new THREE.PlaneGeometry(0.06, 7.6), new THREE.MeshBasicMaterial({ color: 0x0f766e }));
+            hexLine.rotation.x = -Math.PI / 2;
+            hexLine.rotation.z = (i * Math.PI / 3);
+            hexLine.position.y = 0.008;
+            padGroup.add(hexLine);
+        }
+        scene.add(padGroup);
+
+        // ==========================================
+        // 🔋 PG-COMMERCIAL-EDC-04 戰術三防探索主機 3D 總成
+        // ==========================================
+        const edcRoot = new THREE.Group();
+        edcRoot.position.set(0, 1.30, 0);
+
+        const tacticalBodyMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.25, metalness: 0.85 });
+        const armorPlateMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.80 });
+        const aluminumAlloyMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.18, metalness: 0.95 });
+        const rubberBumperMat = new THREE.MeshStandardMaterial({ color: 0x020617, roughness: 0.85, metalness: 0.10 });
+        
+        const temperedGlassMat = new THREE.MeshPhysicalMaterial({
+            color: 0x051528,
+            roughness: 0.04,
+            metalness: 0.95,
+            transmission: 0.85,
+            transparent: true,
+            opacity: 0.88,
+            reflectivity: 0.9
+        });
+
+        const neonTealMat = new THREE.MeshBasicMaterial({ color: 0x00ffcc });
+        const neonAmberMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
+        const campingLedMat = new THREE.MeshBasicMaterial({ color: 0xfffbeb });
+
+        const chassisGroup = new THREE.Group();
+        const chassisGeo = new THREE.BoxGeometry(2.4, 1.8, 3.4);
+        const chassisMesh = new THREE.Mesh(chassisGeo, tacticalBodyMat);
+        chassisMesh.castShadow = true;
+        chassisMesh.receiveShadow = true;
+        chassisGroup.add(chassisMesh);
+
+        for (let side = -1; side <= 1; side += 2) {
+            for (let f = -0.5; f <= 0.5; f += 0.22) {
+                const fin = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.06, 2.2), aluminumAlloyMat);
+                fin.position.set(side * 1.22, f, 0);
+                chassisGroup.add(fin);
+            }
+        }
+        edcRoot.add(chassisGroup);
+
+        const handleAssembly = new THREE.Group();
+        handleAssembly.position.set(0, 0, 0);
+
+        for (let side = -1; side <= 1; side += 2) {
+            const handleBar = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 3.2, 16), aluminumAlloyMat);
+            handleBar.rotation.x = Math.PI / 2;
+            handleBar.position.set(side * 0.95, 1.25, 0);
+            handleAssembly.add(handleBar);
+
+            const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.10, 1.8, 16), rubberBumperMat);
+            grip.rotation.x = Math.PI / 2;
+            grip.position.set(side * 0.95, 1.25, 0);
+            handleAssembly.add(grip);
+
+            const stanF = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.45, 0.16), aluminumAlloyMat);
+            stanF.position.set(side * 0.95, 1.05, 1.4);
+            handleAssembly.add(stanF);
+
+            const stanR = stanF.clone();
+            stanR.position.z = -1.4;
+            handleAssembly.add(stanR);
+        }
+        edcRoot.add(handleAssembly);
+
+        const topCowling = new THREE.Group();
+        const topCover = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.16, 3.3), armorPlateMat);
+        topCover.position.set(0, 0.98, 0);
+        topCowling.add(topCover);
+
+        const solarPanel = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.04, 3.0), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.1, metalness: 0.95 }));
+        solarPanel.position.set(0, 1.08, 0);
+        solarPanel.visible = false;
+        topCowling.add(solarPanel);
+
+        edcRoot.add(topCowling);
+
+        const frontPanel = new THREE.Group();
+        frontPanel.position.set(0, 0, 1.72);
+
+        const facePlate = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.6, 0.08), temperedGlassMat);
+        frontPanel.add(facePlate);
+
+        const hudGaugeRing = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.035, 16, 32), neonTealMat);
+        hudGaugeRing.position.set(-0.55, 0.28, 0.05);
+        frontPanel.add(hudGaugeRing);
+
+        const hudBatteryPercent = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.02, 24), new THREE.MeshBasicMaterial({ color: 0x0d9488 }));
+        hudBatteryPercent.rotation.x = Math.PI / 2;
+        hudBatteryPercent.position.set(-0.55, 0.28, 0.04);
+        frontPanel.add(hudBatteryPercent);
+
+        const wattDisplay = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.35), new THREE.MeshBasicMaterial({ color: 0x020617 }));
+        wattDisplay.position.set(0.45, 0.28, 0.05);
+        frontPanel.add(wattDisplay);
+
+        const wattTextLight = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 0.14), neonTealMat);
+        wattTextLight.position.set(0.45, 0.28, 0.055);
+        frontPanel.add(wattTextLight);
+
+        for (let i = 0; i < 2; i++) {
+            const acCover = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.42, 0.08), aluminumAlloyMat);
+            acCover.position.set(-0.6 + i * 0.5, -0.38, 0.06);
+            frontPanel.add(acCover);
+        }
+
+        for (let u = 0; u < 4; u++) {
+            const usbPort = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.05, 0.04), neonTealMat);
+            usbPort.position.set(0.4 + (u % 2) * 0.25, -0.28 - Math.floor(u / 2) * 0.18, 0.06);
+            frontPanel.add(usbPort);
+        }
+        edcRoot.add(frontPanel);
+
+        const leftBatteryDrawer = new THREE.Group();
+        leftBatteryDrawer.position.set(-1.22, 0, 0);
+
+        const battBoxL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.4, 2.6), armorPlateMat);
+        leftBatteryDrawer.add(battBoxL);
+
+        for (let b = 0; b < 5; b++) {
+            const led = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.08, 0.18), neonTealMat);
+            led.position.set(-0.10, 0.4 - b * 0.18, 0.8);
+            leftBatteryDrawer.add(led);
+        }
+        edcRoot.add(leftBatteryDrawer);
+
+        const rightBatteryDrawer = new THREE.Group();
+        rightBatteryDrawer.position.set(1.22, 0, 0);
+
+        const battBoxR = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.4, 2.6), armorPlateMat);
+        rightBatteryDrawer.add(battBoxR);
+
+        for (let b = 0; b < 5; b++) {
+            const led = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.08, 0.18), neonTealMat);
+            led.position.set(0.10, 0.4 - b * 0.18, 0.8);
+            rightBatteryDrawer.add(led);
+        }
+        edcRoot.add(rightBatteryDrawer);
+
+        const rearInverterGroup = new THREE.Group();
+        rearInverterGroup.position.set(0, 0, -1.72);
+
+        const rearCover = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.6, 0.12), tacticalBodyMat);
+        rearInverterGroup.add(rearCover);
+
+        const fanRotors = [];
+        [-0.55, 0.55].forEach(fx => {
+            const fanCover = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.06, 24), aluminumAlloyMat);
+            fanCover.rotation.x = Math.PI / 2;
+            fanCover.position.set(fx, -0.28, -0.06);
+            rearInverterGroup.add(fanCover);
+
+            const fanRotor = new THREE.Group();
+            fanRotor.position.set(fx, -0.28, -0.05);
+            for (let b = 0; b < 7; b++) {
+                const blade = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.30, 0.02), tacticalBodyMat);
+                blade.rotation.z = b * (Math.PI * 2 / 7);
+                fanRotor.add(blade);
+            }
+            rearInverterGroup.add(fanRotor);
+            fanRotors.push(fanRotor);
+        });
+
+        const campLightBar = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.24, 0.06), campingLedMat);
+        campLightBar.position.set(0, 0.48, -0.06);
+        rearInverterGroup.add(campLightBar);
+
+        const campingSpotLight = new THREE.SpotLight(0xfffbeb, 4.5, 18, Math.PI / 3, 0.6, 1.2);
+        campingSpotLight.position.set(0, 0.48, -0.15);
+        campingSpotLight.target.position.set(0, 0, -8.0);
+        rearInverterGroup.add(campingSpotLight);
+        rearInverterGroup.add(campingSpotLight.target);
+
+        edcRoot.add(rearInverterGroup);
+
+        const cornerBumpers = [];
+        const cornerCoords = [
+            { x: -1.22, y: 0.9, z: 1.72, dx: -1, dy: 1, dz: 1 },
+            { x: 1.22, y: 0.9, z: 1.72, dx: 1, dy: 1, dz: 1 },
+            { x: -1.22, y: -0.9, z: 1.72, dx: -1, dy: -1, dz: 1 },
+            { x: 1.22, y: -0.9, z: 1.72, dx: 1, dy: -1, dz: 1 },
+            { x: -1.22, y: 0.9, z: -1.72, dx: -1, dy: 1, dz: -1 },
+            { x: 1.22, y: 0.9, z: -1.72, dx: 1, dy: 1, dz: -1 },
+            { x: -1.22, y: -0.9, z: -1.72, dx: -1, dy: -1, dz: -1 },
+            { x: 1.22, y: -0.9, z: -1.72, dx: 1, dy: -1, dz: -1 },
+        ];
+
+        cornerCoords.forEach(c => {
+            const bGroup = new THREE.Group();
+            bGroup.position.set(c.x, c.y, c.z);
+            const bMesh = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.35, 0.35), rubberBumperMat);
+            bGroup.add(bMesh);
+
+            const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.38, 6), aluminumAlloyMat);
+            bolt.rotation.x = Math.PI / 2;
+            bGroup.add(bolt);
+
+            edcRoot.add(bGroup);
+            cornerBumpers.push({ group: bGroup, mesh: bMesh, basePos: new THREE.Vector3(c.x, c.y, c.z), dir: new THREE.Vector3(c.dx, c.dy, c.dz) });
+        });
+
+        scene.add(edcRoot);
+
+        const EDC_STYLES = [
+            { name: "戰術黑金旗艦版", bodyColor: 0x111827, armorColor: 0x1e293b, bumperColor: 0x020617, solar: false },
+            { name: "極地冰原生存版", bodyColor: 0xe2e8f0, armorColor: 0xffffff, bumperColor: 0xea580c, solar: false },
+            { name: "荒漠探險太陽能版", bodyColor: 0x785338, armorColor: 0xd4a373, bumperColor: 0x27272a, solar: true }
+        ];
+        let currentStyleIndex = 0;
+
+        function cycleGearStyle() {
+            currentStyleIndex = (currentStyleIndex + 1) % EDC_STYLES.length;
+            const s = EDC_STYLES[currentStyleIndex];
+            
+            tacticalBodyMat.color.setHex(s.bodyColor);
+            armorPlateMat.color.setHex(s.armorColor);
+            rubberBumperMat.color.setHex(s.bumperColor);
+            solarPanel.visible = s.solar;
+
+            document.getElementById('styleMetric').innerText = s.name;
+            document.getElementById('hudTitle').innerText = `PG-EDC-04 (${s.name})`;
+            document.getElementById('styleBtn').innerText = `🎨 造型: ${s.name}`;
+        }
+
+        let isCampLightOn = true;
+        function toggleCampingLight() {
+            isCampLightOn = !isCampLightOn;
+            campingSpotLight.visible = isCampLightOn;
+            campLightBar.visible = isCampLightOn;
+
+            const btn = document.getElementById('lightBtn');
+            const metric = document.getElementById('lightMetric');
+            if (isCampLightOn) {
+                btn.style.background = '#d97706';
+                btn.innerText = '💡 露營照明 (ON)';
+                metric.innerText = '暖白高亮泛光燈 (ON)';
+                metric.style.color = '#fbbf24';
+            } else {
+                btn.style.background = '#334155';
+                btn.innerText = '💡 露營照明 (OFF)';
+                metric.innerText = '關閉 (OFF)';
+                metric.style.color = '#94a3b8';
+            }
+        }
+
+        let fanSpeed = 0.08;
+        let isFanTurbo = true;
+        function toggleFanTurbo() {
+            isFanTurbo = !isFanTurbo;
+            const btn = document.getElementById('fanBtn');
+            const metric = document.getElementById('fanMetric');
+            btn.classList.toggle('active', isFanTurbo);
+
+            if (isFanTurbo) {
+                fanSpeed = 0.28;
+                btn.innerText = '🌀 散熱風扇加速 (HIGH)';
+                metric.innerText = '主動變頻排熱 (TURBO)';
+                metric.style.color = '#38bdf8';
+            } else {
+                fanSpeed = 0.05;
+                btn.innerText = '🌀 散熱風扇 (靜音)';
+                metric.innerText = '極致靜音巡檢 (LOW)';
+                metric.style.color = '#94a3b8';
+            }
+        }
+
+        const loader = new THREE.GLTFLoader();
+
+        function loadModelFromBuffer(buffer, filename) {
+            loader.parse(buffer, '', (gltf) => {
+                scene.remove(edcRoot);
+                const customModel = gltf.scene;
+
+                const box = new THREE.Box3().setFromObject(customModel);
+                const size = new THREE.Vector3();
+                box.getSize(size);
+                const maxDim = Math.max(size.x, size.y, size.z);
+                const scale = 3.6 / (maxDim || 1.0);
+                customModel.scale.set(scale, scale, scale);
+
+                customModel.position.set(0, 1.0, 0);
+                scene.add(customModel);
+                alert(`[PASS] 成功載入自定義 3D 裝備模型: ${filename}`);
+            }, (error) => {
+                alert(`[ERROR] 模型解析失敗: ${error}`);
+            });
+        }
+
+        function handleFileSelect(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (evt) => loadModelFromBuffer(evt.target.result, file.name);
+                reader.readAsArrayBuffer(file);
+            }
+        }
+
+        window.addEventListener('dragover', (e) => e.preventDefault());
+        window.addEventListener('drop', (e) => {
+            e.preventDefault();
+            const file = e.dataTransfer.files[0];
+            if (file && (file.name.endsWith('.glb') || file.name.endsWith('.gltf'))) {
+                const reader = new FileReader();
+                reader.onload = (evt) => loadModelFromBuffer(evt.target.result, file.name);
+                reader.readAsArrayBuffer(file);
+            }
+        });
+
+        let gearPos = new THREE.Vector2(0, 0);
+        let gearYaw = 0;
+
+        let clock = new THREE.Clock();
+        let isExploded = false;
+        let isAutoOrbiting = false;
+        let isHudCollapsed = false;
+        let isSurgeMode = false;
+
+        function moveGear(action) {
+            const moveStep = 0.22;
+            const turnStep = 0.15;
+            const maxRadius = 3.2;
+
+            if (action === 'FORWARD') {
+                gearPos.x += Math.sin(gearYaw) * moveStep;
+                gearPos.y += Math.cos(gearYaw) * moveStep;
+            } else if (action === 'BACKWARD') {
+                gearPos.x -= Math.sin(gearYaw) * moveStep;
+                gearPos.y -= Math.cos(gearYaw) * moveStep;
+            } else if (action === 'LEFT') {
+                gearYaw += turnStep;
+            } else if (action === 'RIGHT') {
+                gearYaw -= turnStep;
+            } else if (action === 'RESET') {
+                gearPos.set(0, 0);
+                gearYaw = 0;
+            }
+
+            const dist = gearPos.length();
+            if (dist > maxRadius) {
+                gearPos.setLength(maxRadius);
+            }
+
+            edcRoot.position.x = gearPos.x;
+            edcRoot.position.z = gearPos.y;
+            edcRoot.rotation.y = gearYaw;
+
+            const posMetric = document.getElementById('posMetric');
+            if (posMetric) {
+                posMetric.innerText = `X: ${gearPos.x.toFixed(2)}, Z: ${gearPos.y.toFixed(2)} (Yaw: ${(gearYaw * 180 / Math.PI).toFixed(0)}°)`;
+            }
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') moveGear('FORWARD');
+            else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') moveGear('BACKWARD');
+            else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') moveGear('LEFT');
+            else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') moveGear('RIGHT');
+            else if (e.key === ' ' || e.key === 'Spacebar') moveGear('RESET');
+            else if (e.key === 'h' || e.key === 'H') toggleHudPanel();
+            else if (e.key === 'b' || e.key === 'B') toggleBomFold();
+            else if (e.key === 'l' || e.key === 'L') toggleCampingLight();
+            else if (e.key === 'f' || e.key === 'F') toggleFanTurbo();
+        });
+
+        function toggleHudPanel() {
+            const panel = document.getElementById('hudPanel');
+            const reopenBtn = document.getElementById('hudReopenBtn');
+            isHudCollapsed = !isHudCollapsed;
+            if (isHudCollapsed) {
+                panel.classList.add('collapsed');
+                reopenBtn.style.display = 'block';
+            } else {
+                panel.classList.remove('collapsed');
+                reopenBtn.style.display = 'none';
+            }
+        }
+
+        function toggleBomFold() {
+            const panel = document.getElementById('bomPanel');
+            const reopenBtn = document.getElementById('bomReopenBtn');
+            if (panel.classList.contains('collapsed')) {
+                panel.classList.remove('collapsed');
+                reopenBtn.style.display = 'none';
+            } else {
+                panel.classList.add('collapsed');
+                reopenBtn.style.display = 'block';
+            }
+        }
+
+        function toggleBomExplode() {
+            const panel = document.getElementById('bomPanel');
+            const reopenBtn = document.getElementById('bomReopenBtn');
+            const badge = document.getElementById('costBadge');
+            isExploded = !isExploded;
+            
+            if (isExploded) {
+                panel.classList.remove('collapsed');
+                reopenBtn.style.display = 'none';
+                badge.innerText = '結構爆炸圖模式 ($850 USD)';
+                badge.style.background = '#059669';
+
+                handleAssembly.position.y = 0.95;
+                topCowling.position.y = 0.55;
+                leftBatteryDrawer.position.x = -2.15;
+                rightBatteryDrawer.position.x = 2.15;
+                frontPanel.position.z = 2.65;
+                rearInverterGroup.position.z = -2.65;
+
+                cornerBumpers.forEach(c => {
+                    c.group.position.set(
+                        c.basePos.x + c.dir.x * 0.45,
+                        c.basePos.y + c.dir.y * 0.45,
+                        c.basePos.z + c.dir.z * 0.45
+                    );
+                });
+            } else {
+                panel.classList.add('collapsed');
+                reopenBtn.style.display = 'none';
+                badge.innerText = '量產目標 B2B: $1,200 USD';
+                badge.style.background = '#0d9488';
+
+                handleAssembly.position.set(0, 0, 0);
+                topCowling.position.set(0, 0, 0);
+                leftBatteryDrawer.position.set(-1.22, 0, 0);
+                rightBatteryDrawer.position.set(1.22, 0, 0);
+                frontPanel.position.set(0, 0, 1.72);
+                rearInverterGroup.position.set(0, 0, -1.72);
+
+                cornerBumpers.forEach(c => {
+                    c.group.position.copy(c.basePos);
+                });
+            }
+        }
+
+        function toggleSurgeDischarge() {
+            const btn = document.getElementById('surgeBtn');
+            const metric = document.getElementById('wattMetric');
+            isSurgeMode = !isSurgeMode;
+
+            if (isSurgeMode) {
+                fanSpeed = 0.35;
+                btn.classList.add('active');
+                btn.innerText = '🔥 7,200W 超載突波高載中';
+                metric.innerText = '7,200W (PEAK 突波放電)';
+                metric.style.color = '#ef4444';
+                wattTextLight.material.color.setHex(0xf59e0b);
+                rimAmber.intensity = 4.5;
+            } else {
+                fanSpeed = 0.08;
+                btn.classList.remove('active');
+                btn.innerText = '⚡ 7200W 超載突波';
+                metric.innerText = '3,600W (純正弦波 AC 雙軌)';
+                metric.style.color = '#00ffcc';
+                wattTextLight.material.color.setHex(0x00ffcc);
+                rimAmber.intensity = 1.9;
+            }
+        }
+
+        function toggleAutoOrbit() {
+            const btn = document.getElementById('orbitBtn');
+            const status = document.getElementById('orbitStatus');
+            isAutoOrbiting = !isAutoOrbiting;
+            controls.autoRotate = isAutoOrbiting;
+
+            if (isAutoOrbiting) {
+                btn.classList.add('active');
+                btn.innerText = '⏸️ 暫停 360° 巡航';
+                status.innerText = '360° 全向巡航中 (ACTIVE)';
+                status.style.color = '#34d399';
+            } else {
+                btn.classList.remove('active');
+                btn.innerText = '🔄 全視角 360° 巡航';
+                status.innerText = '手動自由鑑賞中';
+                status.style.color = '#00ffcc';
+            }
+        }
+
+        function resetView() {
+            camera.position.set(4.8, 3.2, 5.2);
+            controls.target.set(0, 1.1, 0);
+            moveGear('RESET');
+            if (isAutoOrbiting) toggleAutoOrbit();
+        }
+
+        let isRecording = false;
+        let mediaRecorder, recordedChunks = [];
+
+        function toggleRecord() {
+            const btn = document.getElementById('recBtn');
+            if (!isRecording) {
+                const stream = canvas.captureStream(60);
+                mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+                recordedChunks = [];
+                mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) recordedChunks.push(e.data); };
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(recordedChunks, { type: 'video/webm' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'PHANToM_Modular_EDC_Gear_360_Inspection.webm';
+                    a.click();
+                };
+                mediaRecorder.start();
+                isRecording = true;
+                btn.innerText = '⏹️ 停止並下載成片 (錄製中...)';
+                btn.style.background = '#eab308';
+            } else {
+                mediaRecorder.stop();
+                isRecording = false;
+                btn.innerText = '一鍵導出 60 FPS 宣傳成片';
+                btn.style.background = '#e11d48';
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const delta = clock.getDelta();
+            const t = clock.getElapsedTime();
+
+            fanRotors.forEach(fr => {
+                fr.rotation.z += fanSpeed;
+            });
+
+            if (isCampLightOn) {
+                campingSpotLight.intensity = 4.2 + Math.sin(t * 2.5) * 0.4;
+            }
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>

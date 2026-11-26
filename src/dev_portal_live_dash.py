@@ -52,7 +52,7 @@ body { background: #0b0e14; color: #d1d5db; font-family: monospace, sans-serif; 
 <div class="live-stream-box">
   <h3>📡 企業級線上實機演示直播間 (Enterprise Live Stream)</h3>
   <p>• <b>直播主題</b>：StarChain 具身 Agent ✕ NIST PQC 密鑰簽章 ✕ 地月 L2 深空跨鏈試點</p>
-  <p>• <b>主講陣容</b>：👑 小幫手 ✕ 🛠️ 小開 ✕ 🌊 小深 ✕ 🐎 小馬 ✕ 👁️ 小Ｏ</p>
+  <p>• <b>主講陣容</b>：👑 小米 ✕ 🛠️ 小開 ✕ 🌊 小深 ✕ 🐎 小馬 ✕ 👁️ 小Ｏ</p>
   <p>• <b>即時簽到認證</b>：NASA, ESA, IAU 首席代表已在線存證 (NPS: +92)</p>
 </div>
 

@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    participant Event as Trigger / Task Ingress
+    participant Router as Zero-Cost Cascade Router
+    participant Office as 26-Agent Swarm (Office 1/2/3)
+    participant Auditor as Cross-Verification Auditor
+    participant Distiller as Pre-ZDR Skill Distiller
+    participant Commander as Sovereign Commander (8% Gate)
+
+    Event->>Router: 1. Submit Task Payload & Telemetry Envelope
+    Router->>Office: 2. Route to Tier-1 ($0 Free SSOT + Rust + Ollama)
+    Office->>Office: 3. Office-2 Spec -> Office-1 Rust Kernel -> Office-3 Assembly
+    Office->>Auditor: 4. Submit Execution Proof & Deterministic Metadata
+    Auditor->>Auditor: 5. Anti-Prompt-Injection & Confidence Check
+    alt Autonomous Pass (Confidence >= 0.95 & Loop < 5)
+        Auditor->>Distiller: 6a. Strip PII, Distill Skill & Wipe RAM (0xAA -> 0x00)
+        Distiller-->>Event: 7a. Issue WORM Receipt & Auto-Sync SSOT (0 Human Touches)
+    else Sovereign Redline Triggered (Confidence < 0.95 or Core Law Edit)
+        Auditor->>Commander: 6b. Lock Task as HITL_APPROVAL_REQUIRED
+        Commander-->>Distiller: 7b. Commander Final Sign-Off -> Seal WORM & Purge
+    end

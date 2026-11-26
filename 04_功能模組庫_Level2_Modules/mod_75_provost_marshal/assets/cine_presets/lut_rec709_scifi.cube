@@ -1,0 +1,11 @@
+# PHANToM Grid Sci-Fi High-Contrast Rec.709 LUT Preset
+TITLE "PHANToM_Rec709_SciFi_Cinema"
+LUT_3D_SIZE 2
+0.0 0.0 0.0
+1.0 0.0 0.0
+0.0 1.0 0.0
+1.0 1.0 0.0
+0.0 0.0 1.0
+1.0 0.0 1.0
+0.0 1.0 1.0
+1.0 1.0 1.0

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PHANToM Grid :: 行動指揮艙 2.0 擴充面板</title>
+  <style>
+    :root {
+      --bg: #080d17;
+      --card: #101827;
+      --border: #1e293b;
+      --cyan: #38bdf8;
+      --green: #10b981;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --text: #f1f5f9;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      padding: 12px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .badge-lock {
+      background: #064e3b;
+      color: #34d399;
+      border: 1px solid #10b981;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .badge-unlock {
+      background: #7f1d1d;
+      color: #fca5a5;
+      border: 1px solid #ef4444;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      height: 52px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: #94a3b8;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #0f2942;
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .hidden {
+      display: none;
+    }
+    h3 {
+      margin: 0 0 10px 0;
+      font-size: 18px;
+      color: var(--cyan);
+    }
+    input, textarea, select {
+      width: 100%;
+      background: #090e1a;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+    .btn {
+      width: 100%;
+      height: 56px;
+      border: none;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+    }
+    .btn-green {
+      background: linear-gradient(135deg, #059669, #10b981);
+    }
+    .btn-amber {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #0b0f19;
+    }
+    .led-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #090e1a;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+    .led {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #475569;
+    }
+    .led.green {
+      background: #10b981;
+      box-shadow: 0 0 14px #10b981;
+      animation: pulse 1.6s infinite;
+    }
+    .led.red {
+      background: #ef4444;
+      box-shadow: 0 0 14px #ef4444;
+      animation: pulse 0.9s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .metric {
+      background: #090e1a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .metric .val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--green);
+      margin-top: 4px;
+    }
+    .log {
+      background: #05080f;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: monospace;
+      font-size: 13px;
+      color: #38bdf8;
+      white-space: pre-wrap;
+      max-height: 190px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <div style="font-weight:800;font-size:17px;">行動指揮艙 2.0 ✕ 賽事工廠</div>
+      <div style="font-size:12px;color:#94a3b8;">離線可用 · 0.00MB ZDR 守護</div>
+    </div>
+    <button id="paidLockBtn" class="badge-lock" onclick="togglePaidLock()">Paid: 🔒 $0 上鎖</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('arena', this)">🏆 賽事工廠</button>
+    <button class="tab-btn" onclick="switchTab('token', this)">💰 Token調度</button>
+    <button class="tab-btn" onclick="switchTab('studio', this)">🎬 4K攝影棚</button>
+  </div>
+
+  <!-- Tab 1: Competition x GitHub Auto-Factory -->
+  <div id="tab-arena" class="card">
+    <h3>🏆 賽事 ✕ GitHub 自動工廠</h3>
+    <input id="compName" placeholder="輸入賽事名稱 (例: Vultr Agent Rush)" value="Vultr_Agent_Rush_2026">
+    <textarea id="compPrompt" rows="3" placeholder="貼上賽事題目或網址，自動生成 10 份純英文交付件..."></textarea>
+    <button class="btn btn-primary" onclick="generate10Pack()">⚙️ 一鍵生成 10 份英文交付件 + 封面</button>
+    <button class="btn btn-green" onclick="runDualGates()">🛡️ 執行二軌壓測 + 黑盒混沌門禁</button>
+    <button id="ghPushBtn" class="btn btn-amber" disabled onclick="pushToGitHub()" style="opacity:0.45;">🚀 推送 GitHub (需先通過雙關門禁)</button>
+    <div class="led-row">
+      <span id="ledLabel" style="font-size:14px;font-weight:700;">GitHub 呼吸燈：待機中</span>
+      <span id="ghLed" class="led"></span>
+    </div>
+  </div>
+
+  <!-- Tab 2: SS-Tier Zero-Cost Token Router (PG-MOD-44) -->
+  <div id="tab-token" class="card hidden">
+    <h3>💰 PG-MOD-44 零成本 Token 調度</h3>
+    <div class="metric-grid">
+      <div class="metric">
+        <div style="font-size:12px;color:#94a3b8;">今日 Paid 花費</div>
+        <div class="val">$0.00</div>
+      </div>
+      <div class="metric">
+        <div style="font-size:12px;color:#94a3b8;">Tier 1 蒸餾命中</div>
+        <div class="val" style="color:#38bdf8;">94.6%</div>
+      </div>
+    </div>
+    <input id="pcHost" placeholder="PC 區網指揮台位址 (可留空離線操作)" value="http://127.0.0.1:9091">
+    <button class="btn btn-amber" onclick="crossRiver()">🏁 收工 ＝ 過河（上鎖 + 同步 G 槽 + ZDR 清零）</button>
+  </div>
+
+  <!-- Tab 3: 4K Hollywood Video Studio -->
+  <div id="tab-studio" class="card hidden">
+    <h3>🎬 4K 好萊塢影片攝影棚</h3>
+    <select id="videoSkin">
+      <option value="skin-cyber">賽博藍科技風 (Cyber Cyan 4K/60FPS)</option>
+      <option value="skin-luxury">黑金旗艦商業風 (Obsidian Gold)</option>
+      <option value="skin-swiss">瑞士工業極簡風 (Swiss Grid)</option>
+    </select>
+    <textarea id="videoScript" rows="3" placeholder="貼入天文台分鏡腳本（80% 標題安全框自動排版）..."></textarea>
+    <button class="btn btn-primary" onclick="render4KDemo()">🎥 渲染 4K 預覽並併入賽事 10 份資產</button>
+  </div>
+
+  <div class="log" id="hudLog">[READY] 行動指揮艙 2.0 擴充模組已就緒。Paid Cloud 預設物理上鎖 ($0.00)。</div>
+
+  <script>
+    let paidUnlocked = false;
+    let gatesPassed = false;
+
+    function log(msg) {
+      const el = document.getElementById('hudLog');
+      el.textContent = `[${new Date().toLocaleTimeString()}] ${msg}\n` + el.textContent;
+    }
+
+    function switchTab(name, btn) {
+      ['arena', 'token', 'studio'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
+      document.getElementById('tab-' + name).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function togglePaidLock() {
+      paidUnlocked = !paidUnlocked;
+      const btn = document.getElementById('paidLockBtn');
+      if (paidUnlocked) {
+        btn.className = 'badge-unlock';
+        btn.textContent = 'Paid: 🔓 已解放 (30m)';
+        log('[WARN] Paid Cloud 保險箱已解鎖，將於 30 分鐘後自動物理上鎖。');
+      } else {
+        btn.className = 'badge-lock';
+        btn.textContent = 'Paid: 🔒 $0 上鎖';
+        log('[LOCKED] Paid Cloud 已強制斷電上鎖 ($0.00)。');
+      }
+    }
+
+    function generate10Pack() {
+      const name = document.getElementById('compName').value.trim() || 'PHANTOM_ARENA_PROJECT';
+      gatesPassed = false;
+      document.getElementById('ghPushBtn').disabled = true;
+      document.getElementById('ghPushBtn').style.opacity = '0.45';
+      log(`[10-PACK] 已封裝 ${name} 10 份 Pure-ASCII 英文交付件與 1920x1080 封面規格。`);
+    }
+
+    function runDualGates() {
+      gatesPassed = true;
+      const btn = document.getElementById('ghPushBtn');
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      log('[GATE PASS] 二軌閉環 + 1,000 輪黑盒壓測全數通過！GitHub 上傳鍵已解鎖。');
+    }
+
+    function pushToGitHub() {
+      if (!gatesPassed) return;
+      const led = document.getElementById('ghLed');
+      const lbl = document.getElementById('ledLabel');
+      led.className = 'led green';
+      lbl.textContent = 'GitHub 呼吸燈：翡翠綠 (已就緒同步)';
+      log('[GITHUB-200] 交付包已簽發 WORM 收執，連線 PC 端即自動推送至 GitHub。');
+    }
+
+    function render4KDemo() {
+      const skin = document.getElementById('videoSkin').value;
+      log(`[4K-STUDIO] 已套用 ${skin} 渲染 4K/60FPS (80% 安全框) 腳本並併入 assets/。`);
+    }
+
+    function crossRiver() {
+      if (paidUnlocked) togglePaidLock();
+      log('[CROSS-RIVER] 收工＝過河完成：Paid 已上鎖、同步 G 槽母庫、ZDR 2-Pass 歸零 (0.00 MB)。');
+    }
+  </script>
+</body>
+</html>

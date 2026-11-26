@@ -1,0 +1,23 @@
+graph TD
+    subgraph SENSORY_INGRESS [Phase 1: Physical Telemetry Ingress & Degradation Probe]
+        HW[Physical Electrical & Mechanical: CAN-FD / FOC / Harness / Thermal] -->|1000Hz PTP <= 1.85us| PTP_Stream[PTP Hardware Clock Buffer]
+        PTP_Stream --> WearProbe[Physical Wear & Impedance Degradation Probe]
+    end
+
+    WearProbe --> GateCheck{Degradation Residual Delta >= 3-Sigma OR V_drop > 0.5V?}
+    GateCheck -->|Nominal| NominalRelay[Direct Feed to Nominal FOC Drive Vector]
+    GateCheck -->|Physical Degradation| ActiveSampler[Phase 2: Edge Active Sampler Slice]
+
+    subgraph PHYS_LORA_ENGINE [Phase 3: Edge Physics-LoRA Self-Learning Engine]
+        ActiveSampler --> MicroRank[Hardware Low-Rank Matrix Decomposition: r=4, alpha=8, Size <= 2MB]
+        MicroRank --> OnlineSGD[Zero-Alloc SRAM Edge Online Backprop On-Device Self-Learning]
+        OnlineSGD --> PhysAdapter[(Physics-LoRA Adapter: /adapters/phys_wear_v1.bin)]
+    end
+
+    subgraph EDGE_ACTUATOR_HEAL [Phase 4: Edge Autonomous Actuation & Self-Healing Loop]
+        PhysAdapter --> EdgeActuator[Microsecond Edge Autonomous Actuator: Dynamic d-q Compensation]
+        NominalRelay --> EdgeActuator
+        EdgeActuator --> SVPWM_Hardware[Output SVPWM Gate Drive to Cancel Degradation]
+        EdgeActuator --> AutoHandoff[Seamless State Handoff to handoff.md SSOT]
+        EdgeActuator --> ZDRPurge[2-Pass Physical Memory Purge: 0xAA -> 0x00 / 0.00MB Residual]
+    end

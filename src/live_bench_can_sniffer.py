@@ -8,7 +8,7 @@ Five-Agent AI OS 【PROJ-24 實車台架即時監聽與線束連動引擎】：l
   - 👁️ 小Ｏ (Agent_Vision)  : 珠海創芯工具畫面 OCR 辨識、波特率中心值提取、DXF 圖元驗收
   - 🛠️ 小開 (Agent_Coder)   : 只聽模式 (Listen-Only) 驅動、實車首包捕獲、AutoCAD 參數連動出圖
   - 🐎 小馬 (Agent_Reviewer): 零干擾合規審查、CWE-1236 表格注入防禦、十進位優先覆核
-  - 👑 小幫手 (Agent_PM)    : 全閉環調度與標準作戰母版沉澱 (Memory_Log.md)
+  - 👑 小米 (Agent_PM)    : 全閉環調度與標準作戰母版沉澱 (Memory_Log.md)
 
 核心功能：
   1. 【只聽模式 (Listen-Only Mode)】：零發送 ACK、零總線干擾，安全捕獲實車/台架第一包廣播報文

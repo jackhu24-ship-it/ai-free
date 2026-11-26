@@ -1,0 +1,5 @@
+Metric,Target Boundary,Defense Invariant,Meltdown Threshold
+Tactile Feedback Latency,< 2.20 us,6-DOF Wrench Sensor Real-Time Feed,> 8.0 us (Kinematic Brake)
+VRAM Peak Usage,< 30.0 GB,Sparse Contact Surface Geometry Buffer,> 50.0 GB (Hard Meltdown)
+Zero Dynamic Residue,0.00 MB,0xAA -> 0x00 Double Physical Purge,> 0.00 MB (ZDR Exception)
+Slip Detection Accuracy,>= 99.8%,Cross-Modal Shear Stress Classifier,< 95.0% (Grip Failure)

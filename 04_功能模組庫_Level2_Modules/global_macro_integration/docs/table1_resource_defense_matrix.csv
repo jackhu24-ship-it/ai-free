@@ -1,0 +1,5 @@
+Subsystem,Metric_Bound,Nominal_Target,Hard_Limit_Trip,Defense_Action,ZDR_Policy
+Loop1_Pipeline_Stream,Critic_Window_Latency,<= 0.50 ms,> 15.0 ms,Non-Default Stream Event Sync & Zero-Copy FFI,2-Pass 0xAA->0x00 (0.00MB)
+Loop2_Actuation_Reflex,Geodesic_Residual_e,<= 0.08 rad,> 0.25 rad,Bypass High-Level Loop + IRQ + Escape Cone (-6.5m/s2),2-Pass 0xAA->0x00 (0.00MB)
+Loop2_VRAM_Sentinel,Allocated_VRAM_GB,<= 24.0 GB,> 50.0 GB,Immediate ASIL-D E-STOP & Buffer Wipe,2-Pass 0xAA->0x00 (0.00MB)
+Loop3_Synaptic_LoRA,Prompt_Compression,>= 80.0 %,Loss Divergence,Zero-Init LoRA Weight Solidification,2-Pass 0xAA->0x00 (0.00MB)

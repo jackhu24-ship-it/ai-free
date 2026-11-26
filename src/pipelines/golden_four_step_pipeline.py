@@ -1,6 +1,6 @@
 """
 GoldenFourStepOfflinePipeline - Autonomous Four-Step Offline Execution Engine
-Implementation derived from '隨時候命的指揮所小幫手.pdf'.
+Implementation derived from '隨時候命的指揮所小米.pdf'.
 Features:
 - Step 1: Spec-First Architectural Blueprint (Topology, Timing, State, Boundary, Matrix)
 - Step 2: Dual-Track Production Code (100% complete without omissions)

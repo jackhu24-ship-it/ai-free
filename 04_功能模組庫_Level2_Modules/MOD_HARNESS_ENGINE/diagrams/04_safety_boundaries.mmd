@@ -1,0 +1,6 @@
+graph LR
+    Command[Harness Master Engineering Spec] -->|Voltage Drop & Bend Radius Guard| Limit{Electrical Budgets OK?}
+    Limit -->|Yes| Execute[Execute Automotive Harness Pipeline]
+    Limit -->|No| Emergency[Trigger Hard Circuit Breaker E-STOP]
+    Emergency --> WIPE[2-Pass ZDR Secure Wipe (0.00MB Residual)]
+    Execute --> Audit[Sign WORM-HARNESS Cryptographic Receipt]

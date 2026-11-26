@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    participant Arbiter as Time-Slice Arbiter (CUDA Stream P0)
+    participant Ollama as Ollama Vision Engine
+    participant Rust as Rust Microkernel
+    participant Cosmos as Cosmos Self-Play Engine
+    participant WORM as WORM Audit Ledger
+
+    Arbiter->>Ollama: Trigger Token Decode Loop
+    Note over Ollama: Attention Computation Active
+    Arbiter->>Rust: Detect Compute Idle Gap, Preemptively Inject SIMD Kernel (Priority 0)
+    Rust->>Rust: Execute Microsecond Tensor Math (<= 1.85us)
+    Rust-->>Arbiter: Yield GPU Compute Context (Zero Overcommitment)
+    alt System Enters Idle Mode
+        Arbiter->>Cosmos: Wake Latent World Model Self-Play
+        Cosmos->>Cosmos: Simulate 10000 Chaos Physics Cases (Virtual Fracture)
+        Cosmos->>Ollama: Inject Micro-LoRA Adapter for Edge-Case Immunity
+    end
+    Rust->>Rust: Execute 2-Pass ZDR Memory Purge (0xAA -> 0x00)
+    Rust->>WORM: Sign WORM-ORGANISM Receipt (0.00MB Residual)

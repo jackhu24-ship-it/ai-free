@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    participant Sensor as 外部感測器 (IMU/CAN)
+    participant Core as 串流驅動與環形暫存
+    participant Arbiter as 怠速監控狀態機
+    participant Cosmos as Cosmos 隱空間夢境引擎
+    participant Vault as 抗體 LoRA 保險庫
+    participant WORM as WORM 審計保險庫
+
+    Sensor->>Core: 注入微秒級感測器數據流 (PTP 802.1AS 戳記)
+    Core->>Core: 執行滑動窗口卡爾曼濾波 (延遲 <= 50us)
+    Core->>Arbiter: 報告系統活動狀態
+    Note over Arbiter: 偵測到無操作持續 5000ms ➔ 啟動夢境模式
+    Arbiter->>Cosmos: 喚醒 Cosmos 物理自對弈 (10,000 次混沌推演)
+    Cosmos->>Cosmos: 注入感測器斷訊與極限抖動故障 (Sigma >= 3.0)
+    Cosmos->>Vault: JIT 編譯產出專屬免疫抗體 (antibody_lora_k1.bin)
+    Vault-->>Arbiter: 預防性抗體加載就緒 (熱修補完畢)
+    Arbiter->>WORM: 執行 2-Pass ZDR 並簽發 WORM-DREAM 收執

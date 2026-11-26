@@ -1,0 +1,28 @@
+graph TD
+    subgraph IngressLayer [Phase 1 Ingress Sentinel]
+        A[Agent Request] --> B[Safety Pre-check]
+        B --> C[Memory Staging]
+    end
+    subgraph VigilEngine [Level 1 Vigil Engine]
+        C --> D[Recursive Loop Detector]
+        D --> E[Privilege Escalation Filter]
+        E --> Watchdog[Watchdog Arbiter]
+    end
+    subgraph SRAMKernel [Level 2 1.85us Kernel]
+        Watchdog --> F[Triton Microkernel]
+        F --> G[Latency Watchdog]
+    end
+    subgraph DampingGovernor [Phase 3 Damping Governor]
+        G --> H{Step Count > 32}
+        H -- Nominal --> I[Nominal Damping 1.00x]
+        H -- Violation --> J[Active Damping 1.35x]
+        I --> K[Secure Execution]
+        J --> K
+    end
+    subgraph PhysicalSafety [Phase 4 ASIL-D Vault]
+        K --> L{VRAM >= 50GB}
+        L -- Yes --> M[Hardware E-STOP]
+        L -- No --> N[Audit Receipt Seal]
+        N --> O[2-Pass ZDR Purge]
+        O --> P[WORM Audit Vault]
+    end

@@ -1,0 +1,6 @@
+stateDiagram-v2
+    [*] --> Standby
+    Standby --> Monitoring: Runtime Initialized
+    Monitoring --> Throttle: Step > 32 or Loop Detected
+    Throttle --> Terminated: Safe Stop
+    Terminated --> [*]: WORM Sealed

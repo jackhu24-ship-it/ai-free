@@ -1,0 +1,18 @@
+graph TD
+    CloudBrain([Cloud Sovereign: Gemini x NotebookLM]) -->|Compile LoRA Weights| LoRA_Vault[(LoRA Vault: models/adapters/)]
+
+    subgraph PG_MOD_LORA_ENGINE [PG-MOD-LORA-ENGINE Local Sovereign Sandbox]
+        LoRA_Vault -->|Dynamic Hot-Swap Adapter 20~50MB| OllamaEngine[Ollama Base Engine: Base LLM/Vision]
+        
+        ArbiterCore[LocalBrainArbiter VRAM and Watchdog Arbiter] -->|KV Cache Dynamic Ballooning| OllamaEngine
+        ArbiterCore -->|ASIL-D Meltdown and Microsecond Priority| RustKernel[Rust Real-Time Microkernel]
+
+        OllamaEngine -->|Inference Output Token Stream| PydanticBridge[PG-MOD-26 Structured Contract Bridge]
+        PydanticBridge -->|Binary Serialization| IPC_SHM[(/dev/shm Zero-Copy Ring Buffer)]
+        IPC_SHM -->|Microsecond Direct Pointer Mapping <= 50us| RustKernel
+
+        RustKernel -->|Anomaly / Edge Case Packaging| HandoffVault[Pawn Register: handoff.md]
+    end
+
+    HandoffVault -->|Auto Incremental Sync to SSOT| CloudBrain
+    RustKernel -->|Task Terminate Trigger 2-Pass Wipe| ZDR_Purge[0.00MB Residue ZDR Purge]

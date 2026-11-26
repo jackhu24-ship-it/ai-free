@@ -1,0 +1,31 @@
+{
+  "worm_receipt_id": "WORM-OMNI-SS-06F45FF139B6222F",
+  "sha256_digest": "06f45ff139b6222f521d88ee657ff546f9cb900f48333e1fde3d6e710e4191b8",
+  "timestamp_utc": "2026-11-21T22:10:15.695545+00:00",
+  "module": "MOD_OMNI_CONTEST_CREATIVE_ENGINE_V2_SS",
+  "tier": "SS-TIER-SOVEREIGN",
+  "execution_mode": "SIL_MOCK",
+  "contest_name": "OpenCV AI 2026",
+  "skin_id": "SS_VISION_SOVEREIGN",
+  "template_id": "TEMPLATE-02-DYNAMIC-HUD",
+  "visual_restraint_law": "85_10_5_MATTE_BLACK_TITANIUM_AMBER",
+  "title_safe_box_ratio": 0.8,
+  "damping_scalar": 1.35,
+  "kernel_latency_us": 0.4,
+  "tmr_seu_corrected": false,
+  "vram_peak_gb": 16.5,
+  "pre_zdr_experience": {
+    "distilled_pattern": "CONTEST::OPENCV_AI_2026::SS_VISION_SOVEREIGN",
+    "pii_stripped": true,
+    "verified_latency_us": 0.4,
+    "restraint_law": "85_10_5_VERIFIED"
+  },
+  "zdr_passes": [
+    "0xAA",
+    "0x55",
+    "0x00"
+  ],
+  "zdr_residual_mb": 0.0,
+  "zdr_verified": true,
+  "commander_gate_status": "PENDING_8PCT_COMMANDER_VERIFY"
+}

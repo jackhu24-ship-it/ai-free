@@ -1,6 +1,6 @@
 """
 AutonomousBrainDispatcher - Dual-Reflex Classifier (Module vs Skill)
-Implementation derived from '隨時候命的指揮所小幫手.pdf'.
+Implementation derived from '隨時候命的指揮所小米.pdf'.
 Features:
 - Dual-reflex auto-classification:
   * Module: Tensor / Geometry / Rigidity / Memory Guard / Denoising
