@@ -33,6 +33,7 @@ id_dsa*
 *secret*
 *credential*
 *token*
+!*token_router*
 *.p8
 *.jks
 
@@ -49,9 +50,7 @@ cookies*.txt
 firebase_deploy/
 
 # ─────────────────────────────────────────────
-# 🔴 檔案類型：簡報／試算表／影像／音樂（一律不上傳）
-# 🟢 PDF 已依 Rule 204 解禁：賽事官方簡報 PDF 必須實體上傳 GitHub
-#    （2026-11-24 統帥確認：取消 PDF 忽略為既定設計，非疏漏）
+# 🔴 檔案類型：PDF／簡報／試算表／影像／音樂（一律不上傳）
 # ─────────────────────────────────────────────
 *.ppt
 *.pptx
@@ -151,5 +150,37 @@ target/
 **/target/
 **/scratch/
 
-# LAW-ENG-09 mirror sandbox (transient, never commit)
-mirror_sandbox/
+# Hardware-encrypted local vault
+.vault/
+*.bin
+
+# ─────────────────────────────────────────────
+# 🛡️ 統帥真身生物計量隱私與本機冷備份物理防火牆 (SOVEREIGN BIOMETRIC & COLD SNAPSHOT FIREWALL)
+# ─────────────────────────────────────────────
+# 1. 統帥真身生物資料 (人臉、聲紋、五官網格、語音特徵) 永久物理隔離
+*sovereign_jack_face*
+*sovereign_voiceprint*
+*sovereign_facial_landmarks*
+*sovereign_visual_profile*
+*sovereign_five_senses*
+*.dpapi.bin
+*.dpapi.enc
+**/snapshots/
+snapshots/
+memory/sovereign_*
+
+# 2. 本機 SSOT 收工冷備份與歷史快照 (僅限本機與 G 槽私有，永久禁止入庫 Git)
+99_本機SSOT收工冷備份_Local_Snapshot/
+**/99_本機SSOT收工冷備份_Local_Snapshot/**
+audit_ledger/
+**/audit_ledger/**
+video_studio_cache/
+**/video_studio_cache/**
+.crossing_tmp/
+**/.crossing_tmp/**
+
+# 🟢 PG-MOD-44 Zero-Cost Token Router 白名單豁免
+!04_功能模組庫_Level2_Modules/zero_cost_token_router/
+!04_功能模組庫_Level2_Modules/zero_cost_token_router/**
+!scripts/deploy_ss_token_router_100pct.py
+
