@@ -1,0 +1,13 @@
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> INGRESS_GATE : dispatch()
+    INGRESS_GATE --> HITL_LOCKED : Confidence < 0.95 or Core Tamper
+    INGRESS_GATE --> LOCAL_NVME_WRITE : Sanitized & Verified
+    LOCAL_NVME_WRITE --> TMR_CONSENSUS : os.fsync() OK
+    TMR_CONSENSUS --> DAMPING_BACKOFF : G-Drive Busy / Latency Spike (1.35x Damping)
+    DAMPING_BACKOFF --> TMR_CONSENSUS : Stabilized <= 1.85 us
+    TMR_CONSENSUS --> RIVER_CROSSING : Signal == CROSS_RIVER
+    TMR_CONSENSUS --> ZDR_3PASS_WIPE : Signal == ACTIVE_SHIFT
+    RIVER_CROSSING --> ZDR_3PASS_WIPE : Atomic Backup Verified
+    ZDR_3PASS_WIPE --> SEALED_100PCT : 0xAA -> 0x55 -> 0x00 (0.00 MB)
+    SEALED_100PCT --> [*]

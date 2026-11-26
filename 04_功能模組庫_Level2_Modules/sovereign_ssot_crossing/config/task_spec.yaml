@@ -1,0 +1,24 @@
+module_id: "PG-MOD-43-SOVEREIGN-SSOT-CROSSING-V2-SS"
+tier: "SS-TIER"
+hardware_modes: ["SIL_MOCK", "HIL_PHYSICAL"]
+fmeda_metrics:
+  spfm_pct: 99.51
+  lfm_pct: 95.20
+  pmhf_fit: 3.9
+hard_gates:
+  max_latency_us: 1.85
+  max_vram_gb: 50.0
+  damping_factor: 1.35
+  commander_confidence_gate: 0.95
+  zdr_passes: 3
+  zdr_sequence: "0xAA -> 0x55 -> 0x00"
+  max_residual_mb: 0.0
+scenarios:
+  scenario_a_golden:
+    iterations: 50
+    mode: "ACTIVE_SHIFT_AND_CROSS_RIVER"
+  scenario_b_chaos:
+    inject_seu_flip: true
+    inject_gdrive_lock_spike: true
+    inject_prompt_injection: true
+    inject_vram_overload_gb: 64.0

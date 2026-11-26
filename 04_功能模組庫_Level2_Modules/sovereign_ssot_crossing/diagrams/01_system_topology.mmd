@@ -1,0 +1,9 @@
+graph TD
+    A[Observatory / Command Center Event] --> B{Phase 1: Ingress Sanitizer & Injection Guard}
+    B -->|Valid & Confidence >= 0.95| C[Phase 2: Local NVMe SSOT Staging C:/phantom_ssot_local]
+    B -->|Injection / Low Confidence < 0.95| X[HITL_APPROVAL_REQUIRED / Hard Reject]
+    C --> D[Phase 3: TMR Voter + 1.35x Backoff Damping + Pre-ZDR Distiller]
+    D -->|Command: OFF_WORK / CROSS_RIVER| E[One-Way Atomic Mirror -> G:/260803_opencode]
+    D -->|Active Shift: Stay Local| F[Local WORM Ledger Commit]
+    E --> G[Phase 4: 3-Pass DoD ZDR 0xAA->0x55->0x00 & SHA-256 Receipt]
+    F --> G
