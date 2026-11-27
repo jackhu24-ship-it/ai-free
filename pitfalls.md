@@ -1005,3 +1005,11 @@
   1. **憲法級檔案禁止整份覆寫**：`AGENTS.md`、`AGENTS1~8.md`、`pitfalls.md` 之同步，必須以「條文標記」為單位比對，嚴禁以舊版整份覆蓋。
   2. **標記級門禁**：`scripts/handoff_guard.py --check-constitution` 依 `config/constitution_guard.json` 之必要標記清單核對，缺任一標記即 `FAIL` 並物理阻斷提交與過河。
   3. **雙點接入**：已納入 `.pre-commit-config.yaml` 與過河前置檢查，與 `--check-git` 並列為憲法雙鎖。
+
+### 坑位 48：共享 Git index 誤吞他班已 stage 的刪除，導致剛入庫模組被抹除天坑 (PITFALL-116)
+- **錯誤現象**：`3a6860a`（08:45）剛入庫並通過 4 項黑盒測試之 `mod_ai_music_video_pipeline`（6 檔 418 行），在 12 分鐘後之 `ed1d5db`（08:57）被記錄為 6 筆 `D`（刪除），工作樹目錄同步消失，等同整座模組被無聲抹除。
+- **根本病灶**：多個平台 Session 共用同一份 `.git/index`。另一班在清理時已將該模組之刪除 stage 進 index；本班僅 `git add <自己的 8 個路徑>` 後直接 `git commit`，而 `git commit` 封存的是「整個 index」，並非「本次 add 的檔案」，於是他班已 stage 的刪除被一併蓋章入庫。
+- **海關死卡天條 (Rule 252 / Rule 186)**：
+  1. **提交前全量審閱**：強制先看 `git diff --cached --name-status`，嚴禁只看自己關心的檔案就下 `commit`。
+  2. **只提交自己的路徑**：跨班共用工作區一律使用 `git commit --only -- <paths>`，讓他人已 stage 的內容留在 index，不得代為蓋章。
+  3. **提交後立即核帳**：強制 `git show --stat HEAD` 核對，凡出現非預期 `D` 或 `A`，立即自前一 commit 精準還原（`git checkout <prev> -- <path>`）並補記坑位，絕不可視為「前班自己刪的」而放過。

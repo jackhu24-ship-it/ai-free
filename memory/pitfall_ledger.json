@@ -131,5 +131,14 @@
     "lesson": "Guard constitution files by marker registry (config/constitution_guard.json) instead of trusting whole-file sync; block commit and crossing when any required marker is missing.",
     "hits_prevented": 1,
     "recorded_at": "2026-11-27 08:48:43"
+  },
+  {
+    "id": "TRAP-SHARED-INDEX-SWALLOWS-STAGED-DELETE-12",
+    "pitfall_id": "PITFALL-116",
+    "error_sig": "A module committed 12 minutes earlier was recorded as 6 deletions in the next commit because another session had staged its removal in the shared .git/index",
+    "pattern_check": "SHARED_INDEX_UNEXPECTED_DELETION",
+    "lesson": "Always review git diff --cached --name-status in full and commit with --only -- <paths> in shared worktrees; verify git show --stat HEAD afterwards and restore any unexpected deletion from the previous commit.",
+    "hits_prevented": 1,
+    "recorded_at": "2026-11-27 09:09:46"
   }
 ]

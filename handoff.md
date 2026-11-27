@@ -14177,3 +14177,13 @@ eural_feedback_synapse)
 * **Ephemeral Sandboxes Purged**: `0` (Mirror Zone Clean)
 * **ZDR Memory Retention**: Strict `0.00 MB` Residual (2-Pass `0xAA -> 0x00` Verified)
 * **Master WORM Audit Seal**: `WORM-CROSSING-484D937B4182F4FD`
+
+### [SOVEREIGN-CONSTITUTION-ARMOR-AND-INVENTORY-2026-11-27-0912] 2026-11-27 09:12:55 CST :: 憲法裝甲回補 ✕ PITFALL-115/116 立坑 ✕ 未入庫資產詳細清單交付
+- **Verdict**: PASS（`handoff_guard --check` / `--check-git` / `--check-constitution` 三鎖全綠，G=C 269 段同構）
+- **憲法裝甲回補**：另一平台以 16:10 舊版整份覆寫 `AGENTS.md`（`a9f346b`），抹除 Rule 252 第④款「交接檔零章節遺失聯集」與 `PITFALL-111` 字樣。本班以條文級精準 patch 補回，保留該班 `Rule 254` 等新條文，全程未整檔覆蓋。
+- **PITFALL-115 立坑**：新增 `handoff_guard.py --check-constitution` 與 `config/constitution_guard.json`（10 個必要標記），並掛入 `.pre-commit-config.yaml`；缺任一標記即 FAIL 物理阻斷提交。
+- **PITFALL-116 立坑**：`ed1d5db` 誤吞他班已 stage 的刪除，使 `3a6860a` 剛入庫之 `mod_ai_music_video_pipeline`（6 檔 418 行）被記為 6 筆 `D`。已自 `3a6860a` 完整還原並通過 compileall；教訓為「共用 index 一律 `git commit --only -- <paths>` 並於提交後核 `git show --stat`」。
+- **未入庫資產清單**：產出 `docs/INVENTORY_UNCOMMITTED_20261127.md`（283 行），內含 `99_` 冷備份 126 檔 / 19.47 MB 逐檔附錄、5 檔統帥生物計量紅燈、6 個嵌套倉庫 gitlink 病灶、426 支 Rule 205 技術債統計，以及前班 117 修改 + 667 未追蹤之去向對帳（已由 `5f04111` / `a9f346b` / `bc6cf4d` 吸收）。
+- **待統帥裁決**：① 冷備份處置（推薦 A-1 維持本機）② 嵌套倉庫（推薦 B-1 先列管）③ Rule 205（推薦 C-1 只修對外賽事）。
+- **WORM**: `WORM-CROSSING-484D937B4182F4FD`（19 Level2 + 112 快照，ZDR 0.00MB）
+- **Next**: 待哥圈選三項處置；未回覆前維持推薦項，不動任何有風險資產。
