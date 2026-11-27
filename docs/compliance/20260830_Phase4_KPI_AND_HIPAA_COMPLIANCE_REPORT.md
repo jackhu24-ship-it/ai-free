@@ -1,6 +1,6 @@
 # 🛡️ StarChain 階段 4：KPI 達成度與 HIPAA / GDPR 合規審批報告 (KPI & HIPAA Compliance Report)
 
-**編訂單位**：StarChain 合規審批委員會（👁️ 小Ｏ領銜 / 👑 小幫手審定）  
+**編訂單位**：StarChain 合規審批委員會（👁️ 小Ｏ領銜 / 👑 小米審定）  
 **審批對象**：Phase 4 End-to-End Field Trial Pipeline & Customer Demo Scheduler  
 **生效日期**：2026-08-30  
 **合規標準**：HIPAA Privacy & Security Rule (45 CFR Part 160/164) ✕ GDPR Article 30 (RoPA) ✕ NIST FIPS 203/204/205  
@@ -38,4 +38,4 @@
 
 ## ✍️ 三、審批委員會簽署
 - 👁️ **合規長 (Agent_Security_小Ｏ)**：審查通過，簽發數位印記 `0x9FA8E21B7C40`
-- 👑 **統籌官 (Agent_PM_小幫手)**：准予即刻開展商業客戶展示與產品交付
+- 👑 **統籌官 (Agent_PM_小米)**：准予即刻開展商業客戶展示與產品交付

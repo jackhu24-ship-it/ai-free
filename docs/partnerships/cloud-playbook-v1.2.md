@@ -2,7 +2,7 @@
 
 **發布版本**：v1.2.0-Enterprise  
 **適用架構**：AWS EKS ✕ Google Cloud GKE ✕ Azure AKS  
-**編訂小組**：StarChain 雲端生態與架構顧問團隊（🛠️ 小開 / 👑 小幫手）  
+**編訂小組**：StarChain 雲端生態與架構顧問團隊（🛠️ 小開 / 👑 小米）  
 
 ---
 

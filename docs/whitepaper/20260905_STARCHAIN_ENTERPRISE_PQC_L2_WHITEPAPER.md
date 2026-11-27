@@ -2,7 +2,7 @@
 
 **版本**：v1.0.0-Enterprise  
 **發布日期**：2026-09-05  
-**作者群**：StarChain Five-Agent 核心架構委員會（👑 小幫手 / 🛠️ 小開 / 🌊 小深 / 🐎 小馬 / 👁️ 小Ｏ）  
+**作者群**：StarChain Five-Agent 核心架構委員會（👑 小米 / 🛠️ 小開 / 🌊 小深 / 🐎 小馬 / 👁️ 小Ｏ）  
 **審批狀態**：🟢 Approved for Global Release
 
 ---

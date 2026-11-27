@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="100%" stop-color="#0B1329"/>
+    </linearGradient>
+    <filter id="glow2" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg2)"/>
+  <rect x="20" y="20" width="1240" height="680" rx="12" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+
+  <text x="60" y="65" font-family="monospace, sans-serif" font-size="24" font-weight="bold" fill="#38BDF8" filter="url(#glow2)">[CHART 02] LIFECYCLE SEQUENCE &amp; TIMING CLOSURE</text>
+  <text x="60" y="92" font-family="sans-serif" font-size="13" fill="#94A3B8">1000Hz PTP Telemetry | &lt;=1.85us Reflex | In-SRAM LoRA Self-Healing | 2-Pass ZDR Purge</text>
+
+  <!-- Lifelines -->
+  <!-- Sense -->
+  <line x1="160" y1="140" x2="160" y2="620" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <rect x="90" y="120" width="140" height="36" rx="6" fill="#1E293B" stroke="#38BDF8" stroke-width="1"/>
+  <text x="110" y="143" font-family="sans-serif" font-size="12" font-weight="bold" fill="#38BDF8">Sensory Ingress</text>
+
+  <!-- Spinal -->
+  <line x1="390" y1="140" x2="390" y2="620" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <rect x="320" y="120" width="140" height="36" rx="6" fill="#1E1B4B" stroke="#818CF8" stroke-width="1"/>
+  <text x="335" y="143" font-family="sans-serif" font-size="12" font-weight="bold" fill="#818CF8">Spinal Reflex Arc</text>
+
+  <!-- Dual-Brain -->
+  <line x1="640" y1="140" x2="640" y2="620" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <rect x="560" y="120" width="160" height="36" rx="6" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
+  <text x="575" y="143" font-family="sans-serif" font-size="12" font-weight="bold" fill="#34D399">Dual-Brain + LoRA</text>
+
+  <!-- Actuator -->
+  <line x1="890" y1="140" x2="890" y2="620" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <rect x="820" y="120" width="140" height="36" rx="6" fill="#312E81" stroke="#6366F1" stroke-width="1"/>
+  <text x="835" y="143" font-family="sans-serif" font-size="12" font-weight="bold" fill="#A5B4FC">Edge Actuator</text>
+
+  <!-- WORM -->
+  <line x1="1110" y1="140" x2="1110" y2="620" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <rect x="1040" y="120" width="140" height="36" rx="6" fill="#3B0764" stroke="#A855F7" stroke-width="1"/>
+  <text x="1055" y="143" font-family="sans-serif" font-size="12" font-weight="bold" fill="#C084FC">WORM &amp; ZDR Vault</text>
+
+  <!-- Message 1 -->
+  <line x1="160" y1="190" x2="390" y2="190" stroke="#38BDF8" stroke-width="2"/>
+  <text x="180" y="182" font-family="monospace, sans-serif" font-size="11" fill="#38BDF8">1. 1000Hz PTP Telemetry Ingress (&lt;= 1.85us)</text>
+
+  <!-- Emergency Box -->
+  <rect x="330" y="215" width="810" height="85" rx="6" fill="#450A0A" fill-opacity="0.3" stroke="#EF4444" stroke-width="1"/>
+  <text x="345" y="235" font-family="sans-serif" font-size="11" font-weight="bold" fill="#EF4444">[ALT] Nociceptive Threshold Exceeded (Torque &gt; 85Nm / Tilt &gt; 35deg)</text>
+  <line x1="390" y1="255" x2="890" y2="255" stroke="#F87171" stroke-width="1.5"/>
+  <text x="440" y="250" font-family="monospace, sans-serif" font-size="10" fill="#FCA5A5">2a. Trigger Spinal Reflex, Cut PWM &amp; 1.35x Damping</text>
+  <line x1="890" y1="280" x2="1110" y2="280" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="910" y="275" font-family="monospace, sans-serif" font-size="10" fill="#FCA5A5">2b. 2-Pass ZDR Purge (0.00MB) &amp; Emergency Receipt</text>
+
+  <!-- Nominal Flow -->
+  <line x1="390" y1="330" x2="640" y2="330" stroke="#10B981" stroke-width="2"/>
+  <text x="410" y="322" font-family="monospace, sans-serif" font-size="11" fill="#34D399">3. Forward Proprioceptive State &amp; Residual e(t)</text>
+
+  <!-- Self-adaptation loop -->
+  <rect x="620" y="355" width="220" height="50" rx="4" fill="#064E3B" stroke="#059669" stroke-width="1"/>
+  <text x="630" y="375" font-family="sans-serif" font-size="11" font-weight="bold" fill="#A7F3D0">In-SRAM Fine-Tune</text>
+  <text x="630" y="392" font-family="sans-serif" font-size="10" fill="#D1FAE5">Loss &lt; 0.05 Convergence</text>
+
+  <!-- Message 4 -->
+  <line x1="640" y1="430" x2="890" y2="430" stroke="#34D399" stroke-width="2"/>
+  <text x="670" y="422" font-family="monospace, sans-serif" font-size="11" fill="#34D399">4. Target Trajectory &amp; LoRA Feedforward Compensation</text>
+
+  <!-- Message 5 -->
+  <line x1="890" y1="475" x2="160" y2="475" stroke="#818CF8" stroke-width="1.5" stroke-dasharray="3,3"/>
+  <text x="400" y="468" font-family="monospace, sans-serif" font-size="11" fill="#A5B4FC">5. Executed Closed-Loop Actuation &amp; Physical Feedback</text>
+
+  <!-- Session End Purge -->
+  <line x1="890" y1="530" x2="1110" y2="530" stroke="#A855F7" stroke-width="2"/>
+  <text x="910" y="522" font-family="monospace, sans-serif" font-size="11" fill="#C084FC">6. Session End 2-Pass ZDR Purge (0.00MB)</text>
+
+  <rect x="990" y="555" width="220" height="35" rx="6" fill="#2E1065" stroke="#A855F7" stroke-width="1"/>
+  <text x="1005" y="577" font-family="monospace, sans-serif" font-size="11" font-weight="bold" fill="#DDD6FE">WORM Audit Receipt Issued</text>
+</svg>

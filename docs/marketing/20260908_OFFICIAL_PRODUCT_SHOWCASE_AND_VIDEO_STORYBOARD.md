@@ -2,7 +2,7 @@
 
 **影片長度**：3 分 30 秒 (210 秒)  
 **影片主題**：*StarChain: Quantum-Secure Multi-Modal Embodied AI & Deep-Space Mesh*  
-**製作團隊**：StarChain 媒體與技術傳播組（👑 小幫手編導 / 🌊 小深視覺）  
+**製作團隊**：StarChain 媒體與技術傳播組（👑 小米編導 / 🌊 小深視覺）  
 **目標受眾**：全球企業客戶、Web3 投資人、科研機構、太空探索團隊  
 
 ---

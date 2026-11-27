@@ -10,6 +10,9 @@ Modes
   --merge         Union-merge two divergent handoffs (backup + zero-loss verify).
   --copy SRC DST  Section-loss-safe copy (refuses to erase H3 sections).
   --check-git     Refuse a handoff downgrade versus git HEAD (pre-commit gate).
+  --check-constitution
+                  Refuse an AGENTS.md that lost required rule markers
+                  (PITFALL-115: stale whole-file overwrite erased Rule 252 (4)).
 
 Exit codes
 ----------
@@ -22,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -386,6 +390,48 @@ def cmd_check_git(repo: Path) -> int:
     return 0
 
 
+def cmd_check_constitution(repo: Path) -> int:
+    """Refuse an AGENTS.md that lost constitution markers (PITFALL-115).
+
+    A stale whole-file overwrite from another platform can silently erase a
+    single rule clause. Section counts cannot catch that, so we pin a small
+    registry of mandatory markers instead.
+    """
+    agents = repo / "AGENTS.md"
+    registry = repo / "config" / "constitution_guard.json"
+    if not agents.exists():
+        print(f"[CONSTITUTION-GUARD][ERROR] missing: {agents}")
+        return 3
+    if not registry.exists():
+        print(f"[CONSTITUTION-GUARD][ERROR] missing registry: {registry}")
+        return 3
+    try:
+        data = json.loads(registry.read_text(encoding="utf-8-sig"))
+    except json.JSONDecodeError as exc:
+        print(f"[CONSTITUTION-GUARD][ERROR] invalid registry JSON: {exc}")
+        return 3
+    markers = data.get("required_markers", [])
+    if not markers:
+        print("[CONSTITUTION-GUARD][ERROR] registry has no required_markers.")
+        return 3
+    text = read_text(agents)
+    missing = [marker for marker in markers if marker not in text]
+    if missing:
+        print(
+            f"[CONSTITUTION-GUARD][REFUSED] {len(missing)} required marker(s) "
+            "missing from AGENTS.md:"
+        )
+        for marker in missing:
+            print(f"  - {marker}")
+        print(
+            "[CONSTITUTION-GUARD] restore the rule text; never overwrite "
+            "AGENTS.md with a stale whole-file copy."
+        )
+        return 2
+    print(f"[CONSTITUTION-GUARD][PASS] all {len(markers)} constitutional markers present.")
+    return 0
+
+
 def ensure_parity(mother: Path | None = None, local: Path | None = None) -> str:
     """Used by cross_river_zdr_audit.py: auto-merge split brains before crossing."""
     mother = mother or default_paths()[0]
@@ -419,6 +465,11 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument(
         "--check-git", action="store_true", help="refuse handoff downgrade vs git HEAD"
     )
+    mode.add_argument(
+        "--check-constitution",
+        action="store_true",
+        help="refuse AGENTS.md that lost required rule markers (PITFALL-115)",
+    )
     parser.add_argument("--mother", type=Path, default=mother)
     parser.add_argument("--local", type=Path, default=local)
     parser.add_argument("--force", action="store_true", help="allow section loss on --copy")
@@ -431,6 +482,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_merge(args.mother, args.local)
     if args.copy:
         return cmd_copy(Path(args.copy[0]), Path(args.copy[1]), args.force)
+    if args.check_constitution:
+        return cmd_check_constitution(args.repo)
     return cmd_check_git(args.repo)
 
 

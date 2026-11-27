@@ -9,6 +9,7 @@ Pure ASCII Compliant per Section 3.4.24.
 """
 import json
 import os
+from pathlib import Path
 import sys
 import threading
 import time
@@ -338,6 +339,70 @@ def start_autonomous_nexus(host: str = "127.0.0.1", port: int = 9091) -> None:
                 self.send_header("Content-Length", str(len(html_bytes)))
                 self.end_headers()
                 self.wfile.write(html_bytes)
+                return
+
+            if self.path in ("/flag", "/emblem", "/flag_emblem", "/showcase/flag"):
+                candidates = [
+                    r"C:\Users\user\.gemini\antigravity\worktrees\260803_opencode\lets_get_started\static\sovereign_flag_and_emblem.html",
+                    r"G:\我的雲端硬碟\260803_opencode\static\sovereign_flag_and_emblem.html",
+                ]
+                for c in candidates:
+                    if os.path.exists(c):
+                        with open(c, "rb") as f:
+                            body = f.read()
+                        self.send_response(200)
+                        self.send_header("Content-Type", "text/html; charset=utf-8")
+                        self.send_header("Cache-Control", "no-cache")
+                        self.send_header("Content-Length", str(len(body)))
+                        self.end_headers()
+                        self.wfile.write(body)
+                        return
+                self.send_response(404)
+                self.end_headers()
+                self.wfile.write(b"flag_emblem not found")
+                return
+
+            if self.path in ("/studio", "/sovereign_studio", "/showcase/studio"):
+                candidates = [
+                    r"C:\Users\user\.gemini\antigravity\worktrees\260803_opencode\lets_get_started\static\sovereign_studio_cockpit.html",
+                    r"G:\我的雲端硬碟\260803_opencode\static\sovereign_studio_cockpit.html",
+                ]
+                for c in candidates:
+                    if os.path.exists(c):
+                        with open(c, "rb") as f:
+                            body = f.read()
+                        self.send_response(200)
+                        self.send_header("Content-Type", "text/html; charset=utf-8")
+                        self.send_header("Cache-Control", "no-cache")
+                        self.send_header("Content-Length", str(len(body)))
+                        self.end_headers()
+                        self.wfile.write(body)
+                        return
+                self.send_response(404)
+                self.end_headers()
+                self.wfile.write(b"sovereign_studio not found")
+                return
+
+            if self.path.startswith("/assets/"):
+                rel = self.path[len("/assets/"):].split("?")[0]
+                candidates = [
+                    Path(r"C:\Users\user\.gemini\antigravity\worktrees\260803_opencode\lets_get_started\assets") / rel,
+                    Path(r"G:\我的雲端硬碟\260803_opencode\assets") / rel,
+                ]
+                for p in candidates:
+                    if p.exists() and p.is_file():
+                        mime = "image/svg+xml" if p.suffix == ".svg" else ("image/png" if p.suffix == ".png" else "image/jpeg")
+                        with open(p, "rb") as f:
+                            body = f.read()
+                        self.send_response(200)
+                        self.send_header("Content-Type", mime)
+                        self.send_header("Cache-Control", "no-cache")
+                        self.send_header("Content-Length", str(len(body)))
+                        self.end_headers()
+                        self.wfile.write(body)
+                        return
+                self.send_response(404)
+                self.end_headers()
                 return
 
             if self.path == "/showcase/gsap_cascade":
@@ -1064,20 +1129,36 @@ def start_autonomous_nexus(host: str = "127.0.0.1", port: int = 9091) -> None:
         def log_message(self, format, *args):
             return
 
-    server = RobustThreadingHTTPServer((host, port), NexusHandler)
-    print(
-        f"[NEXUS-HUD-ONLINE] 7-Inch Touch HUD & Multi-AI Bus live at http://{host}:{port}/hud",
-        flush=True,
-    )
+    import traceback
     while True:
+        server = None
         try:
+            server = RobustThreadingHTTPServer((host, port), NexusHandler)
+            print(
+                f"[NEXUS-HUD-ONLINE] 7-Inch Touch HUD & Multi-AI Bus live at http://{host}:{port}/hud",
+                flush=True,
+            )
             server.serve_forever()
         except (KeyboardInterrupt, SystemExit):
-            daemon.stop()
-            server.shutdown()
+            if server:
+                try:
+                    server.server_close()
+                except Exception:
+                    pass
+            try:
+                daemon.stop()
+            except Exception:
+                pass
             break
-        except Exception:
-            time.sleep(0.5)
+        except Exception as e:
+            print(f"[NEXUS-RECOVERY] Server loop encountered error: {e}. Re-spawning in 2s...", flush=True)
+            traceback.print_exc()
+            if server:
+                try:
+                    server.server_close()
+                except Exception:
+                    pass
+            time.sleep(2.0)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 **發布標籤**：`v2.0.0-Interstellar-Sovereign-Federation`  
 **評估日期**：2027-03-05  
-**主持召集**：👑 小幫手 ✕ 🛠️ 小開 ✕ 🌊 小深 ✕ 🐎 小馬 ✕ 👁️ 小Ｏ  
+**主持召集**：👑 小米 ✕ 🛠️ 小開 ✕ 🌊 小深 ✕ 🐎 小馬 ✕ 👁️ 小Ｏ  
 
 ---
 
@@ -19,7 +19,7 @@
 ---
 
 ## 🏛️ 二、指揮部全體簽核
-- 👑 **小幫手** — *INTERSTELLAR 2.0 COORDINATION SEALED*
+- 👑 **小米** — *INTERSTELLAR 2.0 COORDINATION SEALED*
 - 🛠️ **小開** — *HDRP & A-IBFT ENGINE SEALED*
 - 🌊 **小深** — *NEA NEURAL GREEN ARBITER SEALED*
 - 🐎 **小馬** — *COSMIC TOPOLOGY & CLEARING SEALED*

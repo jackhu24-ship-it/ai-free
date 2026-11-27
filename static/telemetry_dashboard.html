@@ -402,6 +402,26 @@
       font-weight: 700;
     }
 
+    /* Rule 207: Token Exhaustion Red Alert - 光標/按鍵變紅提示換腦 */
+    .brain-node.exhausted {
+      border-color: #EF4444 !important;
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.45) 0%, rgba(45, 12, 18, 0.95) 100%) !important;
+      box-shadow: 0 0 26px rgba(239, 68, 68, 0.95), inset 0 0 16px rgba(239, 68, 68, 0.5) !important;
+      animation: pulseRedExhausted 0.75s infinite alternate !important;
+    }
+    .brain-node.exhausted .brain-name {
+      color: #FFFFFF !important;
+      text-shadow: 0 0 12px #EF4444 !important;
+    }
+    .brain-node.exhausted .brain-icon {
+      color: #EF4444 !important;
+      text-shadow: 0 0 12px #EF4444 !important;
+    }
+    @keyframes pulseRedExhausted {
+      0% { box-shadow: 0 0 10px rgba(239, 68, 68, 0.4); transform: scale(0.99); }
+      100% { box-shadow: 0 0 28px rgba(239, 68, 68, 1.0); transform: scale(1.02); }
+    }
+
     /* Toast Banner */
     .telemetry-toast {
       position: fixed;
@@ -715,34 +735,33 @@
         </div>
       </div>
 
-      <!-- Multi-Brain Compute Load -->
+      <!-- Multi-Brain Compute Load: Sovereign Trinity Token Buttons (Rule 207) -->
       <div class="card">
-        <div class="card-label">MULTI-BRAIN COMPUTE LOAD ALLOCATION</div>
+        <div class="card-label" style="display:flex; justify-content:space-between; align-items:center;">
+          <span>🎯 戰情指揮台 TOKEN 決策中樞 (統帥專屬 • 三大按鍵)</span>
+          <span style="font-size:10px; color:#F59E0B; font-weight:700;">👑 TOKEN 決定權：最高統帥 JACK HU 專屬</span>
+        </div>
         <div class="stepper-wrap">
-          <div class="brain-grid">
-            <div class="brain-node" id="brain0" onclick="switchComputeBrain(0)" title="點擊切換至 0: IDLE (零負擔待機)">
-              <div class="brain-icon">&#x23F8;</div>
-              <div class="brain-name">0: IDLE</div>
+          <div class="brain-grid" style="grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px;">
+            <!-- Button 1: RUST+OLLAMA -->
+            <div class="brain-node" id="brain3" onclick="switchComputeBrain(3)" title="點擊鎖定：RUST+OLLAMA (本機雙腦沙盒 • 看圖切 Ollama，算題壓測切 Rust)" style="padding: 16px 12px;">
+              <div class="brain-icon" style="font-size: 24px; color: #38BDF8;">⚙️ ✕ 👁️</div>
+              <div class="brain-name" style="font-size: 14px; font-weight: 800; letter-spacing: 0.5px; color: #38BDF8;">RUST+OLLAMA</div>
+              <div style="font-size: 10px; color: var(--text-muted); font-family: var(--font-mono); margin-top: 4px;">本機雙腦沙盒 (工序自切)</div>
             </div>
-            <div class="brain-node" id="brain1" onclick="switchComputeBrain(1)" title="點擊切換至 1: RUST CORE (微秒肌肉)">
-              <div class="brain-icon">&#x2699;</div>
-              <div class="brain-name">1: RUST CORE</div>
+
+            <!-- Button 2: FREE CLOUD -->
+            <div class="brain-node free-active" id="brain4" onclick="switchComputeBrain(4)" title="點擊鎖定：FREE CLOUD (Groq 14.4K & Google AI Studio • $0 零成本)" style="padding: 16px 12px;">
+              <div class="brain-icon" style="font-size: 24px; color: #10B981;">☁️ 14.4K</div>
+              <div class="brain-name" style="font-size: 14px; font-weight: 800; letter-spacing: 0.5px; color: #10B981;">FREE CLOUD</div>
+              <div style="font-size: 10px; color: var(--text-muted); font-family: var(--font-mono); margin-top: 4px;">免費商業大腦 ($0 零成本)</div>
             </div>
-            <div class="brain-node" id="brain2" onclick="switchComputeBrain(2)" title="點擊切換至 2: OLLAMA (本機視覺/對話)">
-              <div class="brain-icon">&#x1F441;</div>
-              <div class="brain-name">2: OLLAMA</div>
-            </div>
-            <div class="brain-node" id="brain3" onclick="switchComputeBrain(3)" title="點擊切換至 3: DUAL-BRAIN (雙大腦並行)">
-              <div class="brain-icon">&#x26A1;</div>
-              <div class="brain-name">3: DUAL-BRAIN</div>
-            </div>
-            <div class="brain-node free-active" id="brain4" onclick="switchComputeBrain(4)" title="Groq 14.4K LPU Free Commercial Tier (GPT-OSS 120B • 0.38s • 14,400 RPD • Priority #1)">
-              <div class="brain-icon" style="color: #10B981;">&#x2601;</div>
-              <div class="brain-name" style="color: #10B981;">4: GROQ 14.4K</div>
-            </div>
-            <div class="brain-node paid-locked" id="brain5" onclick="switchComputeBrain(5)" title="Antigravity IDE Commercial Brain (Gemini 4 / Claude Sonnet • Locked by Supreme Sovereign Gate / Rule 174)">
-              <div class="brain-icon" style="color: #F87171;">&#x1F512;</div>
-              <div class="brain-name" style="color: #F87171;">5: IDE COMMERCIAL</div>
+
+            <!-- Button 3: PAID CLOUD -->
+            <div class="brain-node paid-locked" id="brain5" onclick="switchComputeBrain(5)" title="點擊切換：PAID CLOUD (Antigravity IDE 商業大腦 • 統帥專屬大印授權)" style="padding: 16px 12px;">
+              <div class="brain-icon" style="font-size: 24px; color: #F87171;">💳 👑</div>
+              <div class="brain-name" style="font-size: 14px; font-weight: 800; letter-spacing: 0.5px; color: #F87171;">PAID CLOUD</div>
+              <div style="font-size: 10px; color: var(--text-muted); font-family: var(--font-mono); margin-top: 4px;">商業付費大腦 (統帥門禁)</div>
             </div>
           </div>
 
@@ -969,16 +988,17 @@
         }
       }
 
-      // Update Brain Heatmap (0 to 5)
-      const activeBrain = (currentBrain !== undefined && currentBrain !== null && Number(currentBrain) >= 0 && Number(currentBrain) <= 5)
-        ? Number(currentBrain)
-        : 4;
+      // Update Brain Buttons (Only 3 Sovereign Buttons: 3: RUST+OLLAMA, 4: FREE CLOUD, 5: PAID CLOUD)
+      let mappedBrain = (currentBrain === 1 || currentBrain === 2 || currentBrain === 3) ? 3 : (currentBrain === 5 ? 5 : 4);
+      const isExhausted = Boolean(frame.token_exhausted);
 
-      for (let b = 0; b <= 5; b++) {
+      [3, 4, 5].forEach(b => {
         const bNode = document.getElementById(`brain${b}`);
-        if (!bNode) continue;
-        if (b === activeBrain) {
-          if (b === 4) {
+        if (!bNode) return;
+        if (b === mappedBrain) {
+          if (isExhausted) {
+            bNode.className = 'brain-node exhausted';
+          } else if (b === 4) {
             bNode.className = 'brain-node free-active';
           } else if (b === 5) {
             bNode.className = 'brain-node paid-active';
@@ -988,7 +1008,7 @@
         } else {
           bNode.className = (b === 5) ? 'brain-node paid-locked' : 'brain-node';
         }
-      }
+      });
 
       // Update Sovereign Actor Badge & Dynamic Lifecycle Stage Labels
       const actorBadge = document.getElementById('actorBadge');
@@ -1361,25 +1381,38 @@
     }
 
     function getBrainName(id) {
-      const names = [
-        '0: IDLE (零負擔待機)',
-        '1: RUST CORE (微秒肌肉算子)',
-        '2: OLLAMA (本機視覺/對話)',
-        '3: DUAL-BRAIN (雙大腦並行)',
-        '4: FREE CLOUD (免費商業 Token)',
-        '5: PAID CLOUD (付費商業 Token)'
-      ];
-      return names[id] || ('BRAIN ' + id);
+      const names = {
+        3: 'RUST+OLLAMA (本機雙腦沙盒 • 工序自切)',
+        4: 'FREE CLOUD (免費商業 Token • $0 零成本)',
+        5: 'PAID CLOUD (商業付費大腦 • 統帥專屬門禁)'
+      };
+      return names[id] || ('TOKEN ' + id);
     }
 
     async function switchComputeBrain(brainId) {
       if (brainId === 5) {
         // Supreme Commander Paid Cloud activation
-        const ok = confirm("🎖️ [統帥大印確認] 是否正式調用 Brain 5: Paid Commercial Token？\n\n此動作將登錄至 WORM 審計帳簿並點亮金色警示燈！");
+        const ok = confirm("🎖️ [統帥大印確認] 戰情指揮台：是否由統帥親自決定調用 Brain 5: Paid Commercial Token？\n\n此動作代表統帥親自授權商業 Token！");
         if (!ok) return;
         targetBrain = 5;
-        showToast('🚀 [商業大腦點火] 統帥親授商業 Token 調度大印！已記錄至審計帳簿', 'info');
-        await postTelemetryEvent({ compute_brain: 5, module_id: 'COMMANDER_SOVEREIGN_PAID_GATE' });
+        showToast('🚀 [商業大腦點火] 統帥親自鎖定 Token: Brain 5 (Paid Commercial)', 'info');
+      } else {
+        targetBrain = brainId;
+        showToast(`⚡ [大腦切換] 統帥親自鎖定 Token: ${getBrainName(brainId)}`, 'info');
+      }
+
+      // Rule 207: Sovereign Switch via Exclusive Endpoint with bi-directional bridge
+      try {
+        await fetch(`${API_BASE}/telemetry/sovereign_switch`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ brain_id: targetBrain, sovereign_secret: 'JACK_HU_HITL' })
+        });
+      } catch(e) {
+        await postTelemetryEvent({ compute_brain: targetBrain, module_id: 'SOVEREIGN_HITL_SWITCH', sovereign_hitl: true });
+      }
+
+      if (targetBrain === 5) {
         try {
           fetch('http://127.0.0.1:9091/api/record_paid_call', {
             method: 'POST',
@@ -1388,11 +1421,7 @@
           });
         } catch(e) {}
         setTimeout(pollAuditLedger, 500);
-        return;
       }
-      targetBrain = brainId;
-      showToast(`⚡ [大腦切換] 已切換至 ${getBrainName(brainId)}`, 'info');
-      await postTelemetryEvent({ compute_brain: brainId, module_id: 'MANUAL_BRAIN_SWITCH' });
     }
 
     async function pollAuditLedger() {

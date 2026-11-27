@@ -6,7 +6,7 @@ Five-Agent AI OS 為次世代分佈式智能操作系統，融合了 **6G 次太
 ---
 
 ## 🏛️ 五大代理人協同中樞 (Five-Agent Swarm)
-1. 👑 **小幫手 (Agent_PM)**: 規格總控、作戰調度與三端鏡像同步治理。
+1. 👑 **小米 (Agent_PM)**: 規格總控、作戰調度與三端鏡像同步治理。
 2. 🛠️ **小開 (Agent_Coder)**: 核心算法、邊緣微服務與自癒修復引擎。
 3. 🐎 **小馬 (Agent_Reviewer)**: AST 語法審查、CWE-1236 公式防注入與十進位優先 (Decimal-First) 規範審計。
 4. 👁️ **小Ｏ (Agent_Vision)**: 60FPS 暗黑工業風示波器、HUD 遙測渲染與硬體過壓保護。

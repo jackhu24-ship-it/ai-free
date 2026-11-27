@@ -1,7 +1,7 @@
 # 📢 StarChain「Campaign-X」全球主網上線社群宣傳戰役企劃 (Global Launch Plan)
 
 **戰役代號**：Campaign-X  
-**主辦單位**：StarChain 全球社群與生態拓展委員會（👑 小幫手統籌）  
+**主辦單位**：StarChain 全球社群與生態拓展委員會（👑 小米統籌）  
 **上線時段**：2026 年 Q4 全面啟動  
 **覆蓋陣地**：YouTube ✕ LinkedIn ✕ X (Twitter) ✕ Discord ✕ Telegram ✕ GitHub  
 

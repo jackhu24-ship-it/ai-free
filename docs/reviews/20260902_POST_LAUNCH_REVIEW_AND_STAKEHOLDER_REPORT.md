@@ -1,6 +1,6 @@
 # 🚀 StarChain 投產後利害關係人審查與發布總結報告 (Post-Launch Review & Stakeholder Report)
 
-**編訂單位**：Five-Agent 聯合指揮部（👑 小幫手主編 / 👁️ 小Ｏ審查）  
+**編訂單位**：Five-Agent 聯合指揮部（👑 小米主編 / 👁️ 小Ｏ審查）  
 **最高統帥**：大長官閣下  
 **生效日期**：2026-09-02  
 **里程碑**：Milestone 167 – Stakeholder Presentation & Post-Launch Review  

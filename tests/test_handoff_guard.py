@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -160,3 +161,21 @@ def test_duplicate_crossing_tags_are_not_collapsed(tmp_path):
     for marker in ("- one", "- two", "- three"):
         assert marker in merged
     assert merged.index("- one") < merged.index("- two") < merged.index("- three")
+
+
+def test_constitution_guard_detects_missing_marker(tmp_path):
+    repo = tmp_path
+    (repo / "config").mkdir()
+    (repo / "config" / "constitution_guard.json").write_text(
+        json.dumps({"required_markers": ["Rule 252", "PITFALL-111"]}),
+        encoding="utf-8",
+    )
+    agents = repo / "AGENTS.md"
+    agents.write_text("Rule 252 kept\nPITFALL-111 kept\n", encoding="utf-8")
+    assert hg.cmd_check_constitution(repo) == 0
+
+    agents.write_text("Rule 252 kept\n", encoding="utf-8")
+    assert hg.cmd_check_constitution(repo) == 2
+
+    agents.unlink()
+    assert hg.cmd_check_constitution(repo) == 3

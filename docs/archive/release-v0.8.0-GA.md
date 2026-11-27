@@ -2,7 +2,7 @@
 
 **發布版本**：`v0.8.0-GA` (AI-Delegated DAO + Quantum-Audit + Quantum-DH + Stellaris AI + Geometric Mesh)  
 **發布日期**：2026-11-05  
-**最高指揮委員會**：👑 小幫手 / 🛠️ 小開 / 🐎 小馬 / 👁️ 小Ｏ / 🌊 小深  
+**最高指揮委員會**：👑 小米 / 🛠️ 小開 / 🐎 小馬 / 👁️ 小Ｏ / 🌊 小深  
 
 ---
 

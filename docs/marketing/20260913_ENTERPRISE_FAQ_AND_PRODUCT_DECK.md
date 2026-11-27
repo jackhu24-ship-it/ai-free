@@ -1,6 +1,6 @@
 # 💬 StarChain 企業級常見問答集與技術白皮書簡報 (Enterprise FAQ & Product Deck)
 
-**編訂單位**：StarChain 客戶成功與技術佈道組（👑 小幫手 / 🛠️ 小開）  
+**編訂單位**：StarChain 客戶成功與技術佈道組（👑 小米 / 🛠️ 小開）  
 **適用對象**：企業 CTO、首席資安官 (CISO)、Web3 基礎設施負責人  
 **更新日期**：2026-09-13  
 

@@ -23,3 +23,9 @@
         language: system
         files: ^handoff\.md$
         pass_filenames: false
+      - id: constitution-integrity-guard
+        name: constitution marker guard (no rule clause loss / PITFALL-115)
+        entry: python scripts/handoff_guard.py --check-constitution
+        language: system
+        files: ^AGENTS\d*\.md$
+        pass_filenames: false

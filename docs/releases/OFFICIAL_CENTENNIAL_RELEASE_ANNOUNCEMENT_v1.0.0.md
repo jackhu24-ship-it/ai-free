@@ -2,7 +2,7 @@
 
 **發布標籤**：`v1.0.0-Interstellar-Enterprise` (Centennial Sovereign Edition)  
 **發布日期**：2027-02-28  
-**最高指揮委員會**：👑 小幫手（統籌） / 🛠️ 小開（架構） / 🐎 小馬（天文） / 👁️ 小Ｏ（資安） / 🌊 小深（算法）  
+**最高指揮委員會**：👑 小米（統籌） / 🛠️ 小開（架構） / 🐎 小馬（天文） / 👁️ 小Ｏ（資安） / 🌊 小深（算法）  
 **全球公共認證**：🟢 **ESG Rating A+ 頂級卓越認證 ✕ SOC-2 Type II ✕ ISO-27001 ✕ NIST-800-53 ✕ GDPR LEAN5**  
 
 ---
@@ -50,7 +50,7 @@ print(f"Portfolio Volatility: {risk['portfolio_volatility_pct']}% | Sharpe: {ris
 ---
 
 ## 📅 三、最高指揮委員會簽署 (Sign-Off)
-- 👑 **小幫手** (Chief Coordination Officer) — *APPROVED & SEALED*
+- 👑 **小米** (Chief Coordination Officer) — *APPROVED & SEALED*
 - 🛠️ **小開** (Chief Systems Architect) — *APPROVED & SEALED*
 - 🐎 **小馬** (Chief Astronomical Officer) — *APPROVED & SEALED*
 - 👁️ **小Ｏ** (Chief Information Security Officer) — *APPROVED & SEALED*

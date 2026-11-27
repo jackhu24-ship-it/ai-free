@@ -1,0 +1,16 @@
+{
+  "_comment": "PHANToM Grid :: Constitution marker registry (PITFALL-115 / Rule 252). A stale whole-file overwrite can erase a single rule clause without changing section counts, so these markers are pinned and verified by scripts/handoff_guard.py --check-constitution.",
+  "updated_at": "2026-11-27 08:50:00 CST",
+  "required_markers": [
+    "無大腦終極法",
+    "統帥休整第一 (Zero Burden)",
+    "ASIL-D",
+    "2-Pass ZDR",
+    "Rule 177",
+    "共接必有後續動作",
+    "Rule 252",
+    "工作樹從屬律",
+    "交接檔零章節遺失聯集",
+    "PITFALL-111"
+  ]
+}

@@ -26,7 +26,7 @@
 ---
 
 ## 👥 二、Five-Agent 職責與里程碑作戰分工
-- 👑 **小幫手 (Leader/Coordinator)**：整體項目管理、DAO 治理機制與外部科學合作協議推進。
+- 👑 **小米 (Leader/Coordinator)**：整體項目管理、DAO 治理機制與外部科學合作協議推進。
 - 🛠️ **小開 (Technical Architect)**：跨鏈橋樑 Lock-Mint-Burn 合約實裝與 FIPS 203-205 鏈上驗簽引擎研發。
 - 🌊 **小深 (AI/Embodied Researcher)**：GEA-GenRL 訓練數據管線、Habitat/MetaWorld 具身環境與多模態標註 F1 優化。
 - 🐎 **小馬 (Scientific Domain Expert)**：天文 FITS/光譜/氣候標準 Schema 定義與 NASA/ESA 科學數據對接。

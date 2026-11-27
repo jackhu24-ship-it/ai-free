@@ -122,5 +122,14 @@
     "lesson": "Enforce Rule 172 craftsmanship audit: insert explicit PageBreak() at logical boundaries to maintain a 45%-55% balanced character ratio across pages.",
     "hits_prevented": 1,
     "recorded_at": "2026-11-26 21:47:05"
+  },
+  {
+    "id": "TRAP-CONSTITUTION-WHOLE-FILE-OVERWRITE-11",
+    "pitfall_id": "PITFALL-115",
+    "error_sig": "AGENTS.md overwritten wholesale from a stale 16:10 base; Rule 252 fourth check and PITFALL-111 marker erased from mother repo and git HEAD",
+    "pattern_check": "CONSTITUTION_MARKER_LOSS",
+    "lesson": "Guard constitution files by marker registry (config/constitution_guard.json) instead of trusting whole-file sync; block commit and crossing when any required marker is missing.",
+    "hits_prevented": 1,
+    "recorded_at": "2026-11-27 08:48:43"
   }
 ]

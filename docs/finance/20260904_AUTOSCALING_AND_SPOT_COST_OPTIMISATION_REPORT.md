@@ -1,6 +1,6 @@
 # 📈 StarChain Milestone 170 彈性擴縮與雲端成本最佳化報告 (Cost Optimisation Report)
 
-**編訂單位**：StarChain 財務工程與架構委員會（🛠️ 小開領銜 / 👑 小幫手審定）  
+**編訂單位**：StarChain 財務工程與架構委員會（🛠️ 小開領銜 / 👑 小米審定）  
 **評估對象**：Production K8s HPA Multi-Metric Tuning ✕ Spot Fleet Preemption Draining  
 **生效日期**：2026-09-04  
 **優化成效**：🟢 **整體雲端運算支出降低 68.4%，預計年省 $36,936.00 USD，丟包率維持 0.0000%**

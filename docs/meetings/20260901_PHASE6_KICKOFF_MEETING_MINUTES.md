@@ -2,9 +2,9 @@
 
 **會議主題**：StarChain 階段 6 持續優化與合規啟動、PQC 季輪換、具身 Agent 半年重訓與第三方安全滲透審計  
 **會議時間**：2026-08-30 10:00 (UTC+8)  
-**會議主持**：👑 小幫手（總召集與治理協調官）  
+**會議主持**：👑 小米（總召集與治理協調官）  
 **出席名冊**：
-- 👑 **小幫手**（主持 / 120h 總體協調與里程碑審核）
+- 👑 **小米**（主持 / 120h 總體協調與里程碑審核）
 - 🛠️ **小開**（150h PQC 庫更新與合約 Gas 優化）
 - 🌊 **小深**（600h GPU 具身 Agent 模型半年再訓練）
 - 👁️ **小Ｏ**（200h 第三方安全審計與合規報告編製）
@@ -26,7 +26,7 @@
 ---
 
 ## 🏛️ 指揮部簽署決議
-- 👑 **小幫手** — *KICKOFF MINUTES APPROVED*
+- 👑 **小米** — *KICKOFF MINUTES APPROVED*
 - 🛠️ **小開** — *PQC & CONTRACT OPTIMIZATION SIGNED*
 - 🌊 **小深** — *GPU TRAINING & AI PIPELINE SIGNED*
 - 👁️ **小Ｏ** — *SECURITY & COMPLIANCE SIGNED*
