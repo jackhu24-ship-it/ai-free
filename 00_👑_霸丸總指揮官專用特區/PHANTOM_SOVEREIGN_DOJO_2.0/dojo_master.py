@@ -350,6 +350,46 @@ def open_mobile_addon_panel():
         webbrowser.open(addon_url)
     time.sleep(1)
 
+def open_sovereign_engineering_studio():
+    import urllib.request
+
+    studio_url = "http://127.0.0.1:9091/studio"
+    sandbox_dir = r"C:\Users\user\mirror_sandbox\state_queue_daemon"
+    nexus_script = os.path.join(sandbox_dir, "src", "autonomous_nexus_service.py")
+
+    online = False
+    try:
+        with urllib.request.urlopen("http://127.0.0.1:9091/status", timeout=0.6) as r:
+            online = r.status == 200
+    except Exception:
+        online = False
+
+    if not online and os.path.exists(nexus_script):
+        print("\n🚀 偵測到 :9091 自主中樞尚未啟動，正在背景自動點火...")
+        subprocess.Popen(
+            [sys.executable, nexus_script],
+            cwd=sandbox_dir,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+        time.sleep(1.5)
+
+    print(f"\n👑 正在開啟統帥上班實務工程作業工作室：{studio_url}")
+    launched = False
+    for browser_exe in (
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+    ):
+        if os.path.exists(browser_exe):
+            subprocess.Popen(
+                [browser_exe, f"--app={studio_url}", "--window-size=1366,850"],
+                cwd=sandbox_dir if os.path.exists(sandbox_dir) else repo_root,
+            )
+            launched = True
+            break
+    if not launched:
+        webbrowser.open(studio_url)
+    time.sleep(1)
+
 def run_test_the_tester_12():
     clear_screen()
     print_banner()
@@ -434,6 +474,7 @@ def main_loop():
         print("  [33] 📊 (向量) 開啟四圖一表 1440P 看板 (charts_board ➔ 拓撲/時序/狀態機/安全門禁)")
         print("  [34] 📱 (7吋) 開啟 7 吋觸控掌上戰情台 (hud ➔ :9091/hud 急診進度條 / 8% 語音閘門 / $0 瀑布)")
         print("  [35] 📲 (行動) 開啟行動指揮艙擴充面板 (addon ➔ :9091/addon Token調度/賽事工廠/4K攝影棚)")
+        print("  [36] 👑 (工作室) 開啟統帥實務工程作業工作室 (studio ➔ :9091/studio 簡報/表單/SOP/CAD/硬體/軟體)")
         print("  [0]  🚪 退出練功房\n")
         print("=" * 86)
         choice = input("👑 請統帥下達作戰指令 [數字代號]: ").strip()
@@ -516,6 +557,8 @@ def main_loop():
             open_7inch_sovereign_hud()
         elif choice in ["35", "addon", "mobile"]:
             open_mobile_addon_panel()
+        elif choice in ["36", "studio", "sovereign_studio"]:
+            open_sovereign_engineering_studio()
         elif choice == "0":
             print("\n🫡 指揮所待命中，恭送最高統帥 Jack Hu（霸丸哥）！")
             break
@@ -530,5 +573,7 @@ if __name__ == "__main__":
         open_7inch_sovereign_hud()
     elif len(sys.argv) > 1 and sys.argv[1] in ("--addon", "--mobile"):
         open_mobile_addon_panel()
+    elif len(sys.argv) > 1 and sys.argv[1] in ("--studio", "--sovereign_studio"):
+        open_sovereign_engineering_studio()
     else:
         main_loop()
