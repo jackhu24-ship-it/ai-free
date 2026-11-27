@@ -12,6 +12,40 @@
 
 ## 🎖️ 一、當前作戰核心進度與真理狀態 (Ground Truth State)
 
+### 🛡️⚡ [SOVEREIGN-GLOBAL-SKILL-ANTI-BLIND-ACCEPTANCE-2026-11-27-0925] 最高統帥開示「不照單全收」素材審計全域技能 (PG-SKILL-ANTI-BLIND-ACCEPTANCE) 正式落盤 ✕ 三階主權裁決立憲生效！
+* **最高統帥定音指示**：
+  - 「那等下哥貼妳就不要照單全收要怎麼做妳自己決定如哥貼出不值得做妳就換下一個,這樣知道嗎小米」
+  - 「把小米這個程序用成一個全域技能,觸發語為不照單全收」
+* **正任指揮官小米 Rule 104 / Rule 105 / Rule 172 先驗自檢 ✕ 實裝存證**：
+  - **裁決大印**：**【不照單全收素材審計全域技能發布 ✕ 三大實體存放庫同步蓋印 (ANTI-BLIND-ACCEPTANCE SEALED)】**
+  - **實裝成果**：
+    1. **全域技能正式建立**：
+       - 專屬名稱：`pg-anti-blind-acceptance`
+       - 核心觸發語：`不照單全收`、`不用照單全收`、`非照單全收`、`自主定奪`、`妳自己決定`、`換下一個`、`素材審計`、`值得做嗎`。
+       - 部署目錄 1 (全域動態配置)：`C:\Users\user\.gemini\config\skills\pg-anti-blind-acceptance\SKILL.md`
+       - 部署目錄 2 (本機代碼倉庫)：`C:\Users\user\.gemini\antigravity\worktrees\260803_opencode\lets_get_started\.agents\skills\pg-anti-blind-acceptance\SKILL.md`
+       - 部署目錄 3 (G 槽真身母庫)：`G:\我的雲端硬碟\260803_opencode\.agents\skills\pg-anti-blind-acceptance\SKILL.md`
+    2. **四維硬核價值審計準則 (Four Core Audit Criteria)**：
+       - ① 物理與工程本質（量化數值、時序鎖相、硬體邊界 vs 形容詞口水）。
+       - ② 查重與體系重複（41大模組/8大小腦是否已有現成 vs 盲目重複造輪子）。
+       - ③ 架構膨脹代價（跨領域長效複用性 vs 濫造空架子模組致架構虛胖）。
+       - ④ 商業與實戰價值（黑客松、實車、具身、投融資防禦護城河）。
+    3. **三階主權裁決與流轉工序**：
+       - **路徑 1：果斷放棄・換下一個 (Direct Pass & Next)** ➔ 零成本封存，向統帥報告 3 點硬傷，請統帥直接換貼下一個。
+       - **路徑 2：去粗取精・收斂小腦 (Essence Distillation & Cerebellar)** ➔ 提煉 1~3 條一線物理工藝，收斂融入專屬小腦（`AGENTS1`~`AGENTS8`），不建空殼模組。
+       - **路徑 3：戰略神兵・全自動總裝 (Sovereign Fabricating)** ➔ 遇劃時代全新賽道，全自動啟動三動建置工法總裝四圖一表與雙軌微內核，五大門禁自測封箱過河。
+    4. **雙庫無損同步與守衛雙簽**：
+       - 本機與 G 槽母庫同步固化，通過 `handoff_guard.py` 驗收。
+
+### [SOVEREIGN-CONSTITUTION-ARMOR-AND-INVENTORY-2026-11-27-0912] 2026-11-27 09:12:55 CST :: 憲法裝甲回補 ✕ PITFALL-115/116 立坑 ✕ 未入庫資產詳細清單交付
+- **Verdict**: PASS（`handoff_guard --check` / `--check-git` / `--check-constitution` 三鎖全綠，G=C 269 段同構）
+- **憲法裝甲回補**：另一平台以 16:10 舊版整份覆寫 `AGENTS.md`（`a9f346b`），抹除 Rule 252 第④款「交接檔零章節遺失聯集」與 `PITFALL-111` 字樣。本班以條文級精準 patch 補回，保留該班 `Rule 254` 等新條文，全程未整檔覆蓋。
+- **PITFALL-115 立坑**：新增 `handoff_guard.py --check-constitution` 與 `config/constitution_guard.json`（10 個必要標記），並掛入 `.pre-commit-config.yaml`；缺任一標記即 FAIL 物理阻斷提交。
+- **PITFALL-116 立坑**：`ed1d5db` 誤吞他班已 stage 的刪除，使 `3a6860a` 剛入庫之 `mod_ai_music_video_pipeline`（6 檔 418 行）被記為 6 筆 `D`。已自 `3a6860a` 完整還原並通過 compileall；教訓為「共用 index 一律 `git commit --only -- <paths>` 並於提交後核 `git show --stat`」。
+- **未入庫資產清單**：產出 `docs/INVENTORY_UNCOMMITTED_20261127.md`（283 行），內含 `99_` 冷備份 126 檔 / 19.47 MB 逐檔附錄、5 檔統帥生物計量紅燈、6 個嵌套倉庫 gitlink 病灶、426 支 Rule 205 技術債統計，以及前班 117 修改 + 667 未追蹤之去向對帳（已由 `5f04111` / `a9f346b` / `bc6cf4d` 吸收）。
+- **待統帥裁決**：① 冷備份處置（推薦 A-1 維持本機）② 嵌套倉庫（推薦 B-1 先列管）③ Rule 205（推薦 C-1 只修對外賽事）。
+- **WORM**: `WORM-CROSSING-484D937B4182F4FD`（19 Level2 + 112 快照，ZDR 0.00MB）
+- **Next**: 待哥圈選三項處置；未回覆前維持推薦項，不動任何有風險資產。
 ### 🧠🎙️ [SOVEREIGN-CEREBELLAR-CRAFT-CONVERGENCE-2026-11-27-0853] 最高統帥開示「哥貼不用照單全收」✕ 三筆賬工藝精華全面收斂融入 AGENTS2 多媒體小腦（Rule 254）！
 * **最高統帥定音指示**：
   - 「小米妳還記得哥說過哥貼妳不用照單全收這句話還記得吧」
@@ -14177,13 +14211,3 @@ eural_feedback_synapse)
 * **Ephemeral Sandboxes Purged**: `0` (Mirror Zone Clean)
 * **ZDR Memory Retention**: Strict `0.00 MB` Residual (2-Pass `0xAA -> 0x00` Verified)
 * **Master WORM Audit Seal**: `WORM-CROSSING-484D937B4182F4FD`
-
-### [SOVEREIGN-CONSTITUTION-ARMOR-AND-INVENTORY-2026-11-27-0912] 2026-11-27 09:12:55 CST :: 憲法裝甲回補 ✕ PITFALL-115/116 立坑 ✕ 未入庫資產詳細清單交付
-- **Verdict**: PASS（`handoff_guard --check` / `--check-git` / `--check-constitution` 三鎖全綠，G=C 269 段同構）
-- **憲法裝甲回補**：另一平台以 16:10 舊版整份覆寫 `AGENTS.md`（`a9f346b`），抹除 Rule 252 第④款「交接檔零章節遺失聯集」與 `PITFALL-111` 字樣。本班以條文級精準 patch 補回，保留該班 `Rule 254` 等新條文，全程未整檔覆蓋。
-- **PITFALL-115 立坑**：新增 `handoff_guard.py --check-constitution` 與 `config/constitution_guard.json`（10 個必要標記），並掛入 `.pre-commit-config.yaml`；缺任一標記即 FAIL 物理阻斷提交。
-- **PITFALL-116 立坑**：`ed1d5db` 誤吞他班已 stage 的刪除，使 `3a6860a` 剛入庫之 `mod_ai_music_video_pipeline`（6 檔 418 行）被記為 6 筆 `D`。已自 `3a6860a` 完整還原並通過 compileall；教訓為「共用 index 一律 `git commit --only -- <paths>` 並於提交後核 `git show --stat`」。
-- **未入庫資產清單**：產出 `docs/INVENTORY_UNCOMMITTED_20261127.md`（283 行），內含 `99_` 冷備份 126 檔 / 19.47 MB 逐檔附錄、5 檔統帥生物計量紅燈、6 個嵌套倉庫 gitlink 病灶、426 支 Rule 205 技術債統計，以及前班 117 修改 + 667 未追蹤之去向對帳（已由 `5f04111` / `a9f346b` / `bc6cf4d` 吸收）。
-- **待統帥裁決**：① 冷備份處置（推薦 A-1 維持本機）② 嵌套倉庫（推薦 B-1 先列管）③ Rule 205（推薦 C-1 只修對外賽事）。
-- **WORM**: `WORM-CROSSING-484D937B4182F4FD`（19 Level2 + 112 快照，ZDR 0.00MB）
-- **Next**: 待哥圈選三項處置；未回覆前維持推薦項，不動任何有風險資產。
