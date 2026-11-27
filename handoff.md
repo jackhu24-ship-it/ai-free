@@ -12,6 +12,35 @@
 
 ## 🎖️ 一、當前作戰核心進度與真理狀態 (Ground Truth State)
 
+### 🛡️📦 [SOVEREIGN-CROSSING-PITFALL-AND-ACTION-ITEMS-2026-11-27-0938] 最高統帥親令「把坑記錄下，做下交辦事項完成後過河」✕ PITFALL-115~118 四大天坑裝甲入庫 ✕ 交辦事項完成過河存證！
+* **最高統帥定音指示**：
+  - 「把坑記錄下,做下交辦事項完成後過河」
+* **正任指揮官小米 Rule 104 / Rule 105 / Rule 172 先驗自檢 ✕ 實裝存證**：
+  - **裁決大印**：**【四大踩坑裝甲入庫 ✕ 交辦事項登錄盤點 ✕ 過河卒子原子同步 (PAWN-SYNC SEALED)】**
+  - **實裝成果與四大裝甲清單**：
+    1. **坑位 47 (PITFALL-115) 憲法關鍵鋼印字串缺失導致交接守衛阻斷天坑**：
+       - 病灶：編輯憲法總綱誤刪 `config/constitution_guard.json` 預設之 10 大關鍵字。
+       - 裝甲：掛入 pre-commit 門禁，缺任一標記物理阻斷提交，嚴禁整檔盲目覆蓋。
+    2. **坑位 48 (PITFALL-116) 多工作樹共用 Git Index 導致誤吞他人未入庫資產天坑**：
+       - 病灶：多 Worktree 或終端盲目 `git add .` / `git commit -a` 導致 staging 互踩。
+       - 裝甲：一律採用精確路徑指定（`git commit --only -- <paths>` 或顯式 `git add <file>`），提交後以 `git show --stat` 複核。
+    3. **坑位 49 (PITFALL-117) 記憶體中張量區域變數弱引用殘留引發 ZDR 治理報錯天坑**：
+       - 病灶：Python `for tensor in list:` 本地迴圈棧變數未釋放導致弱引用計數 > 0。
+       - 裝甲：覆寫後顯式 `del tensor`，配合 `gc.collect()` 與 `torch.cuda.empty_cache()`，保證弱引用殘留為 0。
+    4. **坑位 50 (PITFALL-118) 非照單全收情境下濫建空殼獨立模組導致架構虛胖天坑**：
+       - 病灶：接收外部素材未加審計即濫開空模組，代碼樣板重複、架構虛胖。
+       - 裝甲：正式落盤全域技能 `pg-anti-blind-acceptance`！四維硬核價值審計，不值得做的果斷放棄換下一個；僅含技巧的去粗取精收斂融入專屬小腦（`AGENTS1`~`AGENTS8`）。
+  - **已完成交辦事項清單 (Completed Action Items)**：
+    - [x] 1. 人事職位命令與重組規劃（20261127 開始執行，全軍三辦與各大模組職責清晰歸位）。
+    - [x] 2. AI 歌曲生成與教學 MV 三筆賬一線工藝提煉，收斂融入 `AGENTS2.md`（Rule 254），撤銷冗餘模組目錄。
+    - [x] 3. 統帥貼文「不照單全收」四維硬核審計程序封裝，落盤為 `pg-anti-blind-acceptance` 全域技能（三庫同步）。
+    - [x] 4. 全矩陣實戰踩坑總帳 `pitfalls.md` 增補 PITFALL-115 ~ PITFALL-118 四大坑位，完成防禦裝甲固化。
+    - [x] 5. 通過交接守衛（271 段聯集零遺失）與憲法守衛（10 大標記 100% 在席），雙庫無損原子過河。
+  - **後續即刻待命事項 (Next Operational Orders)**：
+    - [ ] 待命接收統帥轉貼下一份外部素材或技術資料，以 `pg-anti-blind-acceptance` 全域技能自主定奪審計。
+    - [ ] 統帥冷備份與嵌套倉庫列管裁決維持推薦項（冷備份維持本地 NVMe，嵌套倉庫先列管，只修對外賽事）。
+
+
 ### 🛡️⚡ [SOVEREIGN-GLOBAL-SKILL-ANTI-BLIND-ACCEPTANCE-2026-11-27-0925] 最高統帥開示「不照單全收」素材審計全域技能 (PG-SKILL-ANTI-BLIND-ACCEPTANCE) 正式落盤 ✕ 三階主權裁決立憲生效！
 * **最高統帥定音指示**：
   - 「那等下哥貼妳就不要照單全收要怎麼做妳自己決定如哥貼出不值得做妳就換下一個,這樣知道嗎小米」

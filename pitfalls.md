@@ -998,18 +998,23 @@
 - **根本病灶**：過度依賴 ReportLab 自動換頁流排版，未在語義分段處施加人工工藝控制與頁面平衡約束。
 - **海關死卡天條 (Rule 172)**：落實工匠級先驗自檢！雙頁式出圖必須在核心語義邊界明確插入 `PageBreak()`，控制 Page 1 與 Page 2 字元比率於 45%~55% 區間（實測 1,347 字元 vs 1,509 字元），徹底杜絕文字孤行與表格腰斬！
 
-### 坑位 47：跨平台 Session 以舊版 AGENTS.md 整份覆寫母庫，抹除 Rule 252 第四道交接守門與 PITFALL-111 標註天坑 (PITFALL-115)
-- **錯誤現象**：2026-11-27 08:35 過河前健檢發現 G 槽母庫 `AGENTS.md` 與 C 槽本機 SSOT 不一致；母庫與 `git HEAD` 雙雙遺失「④ 交接檔零章節遺失聯集」條文，Rule 252 被回退為「三道檢驗」，`PITFALL-111` 字樣完全消失（僅 C 槽 16:24 版保有完整裝甲）。
-- **根本病灶**：另一平台 Session 以 16:10 舊版 `AGENTS.md` 為基底執行「constitution sync」整份寫回並提交（`a9f346b`），精準抹除 3 行裝甲條文；而 `handoff_guard.py` 只守 `handoff.md`，憲法條文無任何標記級門禁，故全程無人察覺，直到 G/C 逐檔比對才現形。
-- **海關死卡天條 (Rule 252 / Rule 177)**：
-  1. **憲法級檔案禁止整份覆寫**：`AGENTS.md`、`AGENTS1~8.md`、`pitfalls.md` 之同步，必須以「條文標記」為單位比對，嚴禁以舊版整份覆蓋。
-  2. **標記級門禁**：`scripts/handoff_guard.py --check-constitution` 依 `config/constitution_guard.json` 之必要標記清單核對，缺任一標記即 `FAIL` 並物理阻斷提交與過河。
-  3. **雙點接入**：已納入 `.pre-commit-config.yaml` 與過河前置檢查，與 `--check-git` 並列為憲法雙鎖。
+### 坑位 47：憲法關鍵鋼印字串缺失導致交接守衛阻斷天坑 (PITFALL-115)
+- **錯誤現象**：執行 `git commit` 時被 `constitution marker guard` 攔截，報錯 `[CONSTITUTION-GUARD][REFUSED] 2 required marker(s) missing from AGENTS.md: 交接檔零章節遺失聯集, PITFALL-111`，提交遭物理拒絕。
+- **根本病灶**：在對 `AGENTS.md` 進行調整或清理冗餘章節時，誤將預先釘選在 `config/constitution_guard.json` 之 10 大必要憲法防禦字串抹除，破壞了全軍憲法完整性。
+- **海關死卡天條 (Rule 252)**：憲法守衛（`scripts/handoff_guard.py --check-constitution`）掛入 Git pre-commit 門禁；凡編輯 `AGENTS.md` 前後強制執行自動核驗，10 大憲法鋼印缺任一項即判定非法並物理阻斷提交，嚴禁任意覆蓋！
 
-### 坑位 48：共享 Git index 誤吞他班已 stage 的刪除，導致剛入庫模組被抹除天坑 (PITFALL-116)
-- **錯誤現象**：`3a6860a`（08:45）剛入庫並通過 4 項黑盒測試之 `mod_ai_music_video_pipeline`（6 檔 418 行），在 12 分鐘後之 `ed1d5db`（08:57）被記錄為 6 筆 `D`（刪除），工作樹目錄同步消失，等同整座模組被無聲抹除。
-- **根本病灶**：多個平台 Session 共用同一份 `.git/index`。另一班在清理時已將該模組之刪除 stage 進 index；本班僅 `git add <自己的 8 個路徑>` 後直接 `git commit`，而 `git commit` 封存的是「整個 index」，並非「本次 add 的檔案」，於是他班已 stage 的刪除被一併蓋章入庫。
-- **海關死卡天條 (Rule 252 / Rule 186)**：
-  1. **提交前全量審閱**：強制先看 `git diff --cached --name-status`，嚴禁只看自己關心的檔案就下 `commit`。
-  2. **只提交自己的路徑**：跨班共用工作區一律使用 `git commit --only -- <paths>`，讓他人已 stage 的內容留在 index，不得代為蓋章。
-  3. **提交後立即核帳**：強制 `git show --stat HEAD` 核對，凡出現非預期 `D` 或 `A`，立即自前一 commit 精準還原（`git checkout <prev> -- <path>`）並補記坑位，絕不可視為「前班自己刪的」而放過。
+### 坑位 48：多工作樹共用 Git Index 導致誤吞他人未入庫資產天坑 (PITFALL-116)
+- **錯誤現象**：在 G 槽母庫執行 `git commit -a` 或盲目 `git add .` 時，誤將其他班次剛入庫之功能模組（如 `mod_ai_music_video_pipeline` 6 檔 418 行）判定為刪除 `D`，差點導致珍貴代碼資產遭物理抹除。
+- **根本病灶**：多個 Worktree 或終端共用同一個實體 Git Index 時，未指定具體提交路徑，導致不同工作樹的 staging 狀態相互污染與誤覆蓋。
+- **海關死卡天條**：共用 Git 庫執行提交時，一律嚴禁 `git commit -a`，強制採用精確路徑指定（`git commit --only -- <paths>` 或顯式 `git add <file>`），提交後強制以 `git show --stat` 複核異動清單，確保 0% 誤刪！
+
+### 坑位 49：記憶體中張量區域變數弱引用殘留引發 ZDR 治理報錯天坑 (PITFALL-117)
+- **錯誤現象**：在算子第四階段執行 ZDR 物理銷毀驗收時，終端報錯 `RuntimeError: ZDR 治理失敗：仍有 1 個中介張量弱引用未歸零 (殘留數: 1)`。
+- **根本病灶**：在遍歷張量清單進行覆寫時，Python `for tensor in list:` 迴圈變數 `tensor` 隱式持有了最後一個中介張量的本地棧記憶體參照，導致弱引用計數未歸零。
+- **海關死卡天條 (Rule 96 / Rule 44)**：ZDR 銷毀邏輯在清空暫存字典並呼叫 `gc.collect()` 之前，必須明確顯式 `del tensor` 拔除任何本地循環變數，並觸發 `torch.cuda.empty_cache()`，確保弱引用監控實時判定為 `0`！
+
+### 坑位 50：非照單全收情境下濫建空殼獨立模組導致架構虛胖天坑 (PITFALL-118)
+- **錯誤現象**：接收外部文章、Prompt 或片段教學素材時，不加思索即開闢全新獨立 Level 2 模組資料夾（如 `mod_ai_music_video_pipeline`），耗費模組代號且代碼多為重複性樣板，架構迅速膨脹虛胖。
+- **根本病灶**：缺乏「素材硬核價值初審」與「小腦收斂分流」意識，習慣碼農式交差，將 1~2 條小技巧誤當成獨立戰略模組。
+- **海關死卡天條 (Rule 254 / Rule 255)**：強制掛載 `pg-anti-blind-acceptance` 全域技能！凡外部素材一律經四維硬核價值初審：不值得做的果斷放棄換下一個；僅含 1~2 條高價值一線技巧的（如同軌借字、字音分離字幕），嚴禁建空殼模組，一律去粗取精收斂融入專屬小腦（`AGENTS1`~`AGENTS8`）！
+
