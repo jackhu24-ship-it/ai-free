@@ -1,0 +1,17 @@
+module_id: "mod_ai_music_video_pipeline"
+version: "2.0.0"
+level: "Level_2"
+target_directory: "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\mod_ai_music_video_pipeline"
+source_reference: "https://www.youtube.com/watch?v=AvRrH4Lips8"
+
+pipeline_constraints:
+  vram_hard_limit_gb: 50.0
+  target_bpm_range: [124, 132]
+  damping_factor: 1.35
+  critic_checkpoints: [0.33, 0.66]
+  subtitle_offset_tolerance_sec: 0.15
+  dual_track_subtitles: true       # 歌詞(唱音)與字幕(標準字)雙軌分離
+  recall_quiz_delay_mode: true     # 複習段延遲出字遮罩
+  patch_priority:
+    - "same_track_borrow"          # 優先同首歌借字拼接
+    - "10s_local_inpaint"          # 其次 10 秒區間局部重唱
