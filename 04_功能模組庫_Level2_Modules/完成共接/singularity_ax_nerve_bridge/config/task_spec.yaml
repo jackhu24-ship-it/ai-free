@@ -1,0 +1,16 @@
+# Task Specification and Hard Gates for PG-MOD-50-SINGULARITY-AX-BRIDGE
+module_id: "PG-MOD-50-SINGULARITY-AX-BRIDGE"
+drawer_name: "singularity_ax_nerve_bridge"
+standards:
+  stage: "v5.0-SINGULARITY-STAGE1"
+  automation_mode: "Background UIA Tree Direct Invoke"
+limits:
+  max_mounted_modules: 2
+  vram_limit_gb: 50.0
+  damping_factor: 1.35
+  zdr_passes: 3
+  zdr_patterns:
+    - 0xAA
+    - 0x55
+    - 0x00
+  target_residual_mb: 0.00

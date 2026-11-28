@@ -1,0 +1,14 @@
+module_id: PG-MOD-53-PPT-LAYOUT-SANITIZER
+module_name: ppt_layout_sanitizer
+domain: HUD_PITCH_PROVOST
+version: 1.0.0
+invariants:
+  max_vram_gb: 50.0
+  damping_factor: 1.35
+  min_title_pt: 40.0
+  min_body_pt: 18.0
+  title_safe_ratio: 0.80
+  zdr_passes: 3
+  max_residual_bytes: 0
+  post_placeholders_allowed: 0
+  post_autofit_traps_allowed: 0

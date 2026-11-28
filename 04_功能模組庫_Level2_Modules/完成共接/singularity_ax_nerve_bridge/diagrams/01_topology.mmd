@@ -1,0 +1,9 @@
+graph TD
+    Cmd([Intent / UI Event]) --> Freeze[PG-MOD-49: Single-Track Register Freeze <= 2 Modules]
+    Freeze --> Safety[Phase 1: ZDR PII Redact & Destructive Keyword Fuse]
+    Safety --> Macro{Rust UIA 0-Token Macro Hit?}
+    Macro -->|Hit 90%| RustInvoke[Background InvokePattern: No Mouse Steal]
+    Macro -->|Miss 10%| TieredAI[Free Ollama -> Paid Cloud Fallback]
+    RustInvoke & TieredAI --> Diff{Tree Diff Verified?}
+    Diff -->|Fail -> Rollback| AtomicUndo[Atomic DAG Rollback Stack]
+    Diff -->|Pass| ZDR[3-Pass DoD ZDR 0xAA->0x55->0x00 0.00MB + WORM]

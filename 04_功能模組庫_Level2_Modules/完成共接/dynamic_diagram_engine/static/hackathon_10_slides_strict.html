@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>PHANToM GRID :: Group 1 - Hackathon 10-Page Strict Deck</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #03050A; color: #F8FAFC; font-family: "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif; }
+  .slide {
+    width: 1280px; height: 720px; margin: 20px auto; background: #070B14;
+    border: 1px solid #1E293B; padding: 52px 68px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    page-break-after: always; break-after: page;
+  }
+  .slide:last-of-type { page-break-after: auto; break-after: auto; }
+  @page { size: 1280px 720px; margin: 0; }
+  @media print {
+    body { background: #070B14; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .slide { margin: 0; border: none; }
+    #hud { display: none !important; }
+  }
+  #hud { position: fixed; top: 12px; right: 20px; background: #0F172AE6; border: 1px solid #38BDF8; padding: 8px 14px; border-radius: 8px; font-size: 12px; color: #38BDF8; z-index: 99; display: flex; gap: 10px; align-items: center; }
+  #hud button { background: #0284C7; color: #FFF; border: none; padding: 5px 12px; border-radius: 5px; font-weight: 700; cursor: pointer; }
+  .header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #1E293B; padding-bottom: 12px; }
+  .kicker { font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #38BDF8; }
+  .pnum { font-size: 14px; font-weight: 700; color: #64748B; }
+  .title { font-size: 36px; font-weight: 900; margin-top: 8px; color: #FFFFFF; }
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 16px 0; }
+  .footer { display: flex; justify-content: space-between; font-size: 12px; color: #64748B; border-top: 1px solid #1E293B; padding-top: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; align-items: center; }
+  .card { background: #0F172A; border: 1px solid #1E293B; border-radius: 12px; padding: 26px; }
+  .card h3 { font-size: 20px; color: #F8FAFC; margin-bottom: 10px; }
+  .card p { font-size: 15px; color: #94A3B8; line-height: 1.6; }
+  .num { font-size: 42px; font-weight: 900; color: #38BDF8; margin-bottom: 8px; }
+  .green { color: #22C55E; }
+</style>
+</head>
+<body>
+  <div id="hud"><span>第一組：黑客賽事版（嚴格 1～10 頁｜1 頁 1 張）</span><button onclick="window.print()">輸出 10 頁 PDF</button></div>
+
+  <!-- P01 -->
+  <section class="slide">
+    <div class="header"><span class="kicker">HACKATHON EDITION :: 10-SLIDE STRICT DECK</span><span class="pnum">01 / 10</span></div>
+    <div class="body" style="gap:24px;">
+      <h1 style="font-size:60px;font-weight:900;line-height:1.12;">微秒級自主神經算力與<br>物理自癒系統</h1>
+      <p style="font-size:21px;color:#94A3B8;max-width:800px;">從底層確定性核心到自動化工程管線，打造零人工失誤、零資料殘留的硬核競技原型。</p>
+      <div style="display:flex;gap:48px;margin-top:12px;">
+        <div style="border-left:4px solid #38BDF8;padding-left:16px;"><div class="num" style="font-size:32px;margin:0;">&le; 1.85 &mu;s</div><div style="color:#94A3B8;font-size:14px;">硬實時反射延遲</div></div>
+        <div style="border-left:4px solid #22C55E;padding-left:16px;"><div class="num green" style="font-size:32px;margin:0;">100% PASS</div><div style="color:#94A3B8;font-size:14px;">四大門禁閉環驗收</div></div>
+        <div style="border-left:4px solid #38BDF8;padding-left:16px;"><div class="num" style="font-size:32px;margin:0;">0.00 MB</div><div style="color:#94A3B8;font-size:14px;">2-Pass ZDR 物理清零</div></div>
+      </div>
+    </div>
+    <div class="footer"><span>GROUP 1 :: HACKATHON PITCH (STRICT 10 PAGES)</span><span>PAGE 01 OF 10</span></div>
+  </section>
+
+  <!-- P02 -->
+  <section class="slide">
+    <div class="header"><div><span class="kicker">01 :: THE PROBLEM</span><h2 class="title">極限工況與黑客松開發的三大痛點</h2></div><span class="pnum">02 / 10</span></div>
+    <div class="body"><div class="grid-3">
+      <div class="card"><div class="num">&gt; 50 ms</div><h3>雲端延遲與失控風險</h3><p>純雲端推論在網路波動或極端負載下延遲劇增，無法應對微秒級硬體保護需求。</p></div>
+      <div class="card"><div class="num">30+ 節點</div><h3>架構複雜導致評審失焦</h3><p>傳統開發者展示密密麻麻的蜘蛛網架構圖，評審在 4 分鐘內無法看懂核心創新。</p></div>
+      <div class="card"><div class="num">0% 隔離</div><h3>原型趕工引發系統崩潰</h3><p>缺乏自動化門禁與沙盒隔離，現場 Live Demo 極易因資源互殺或檔案鎖死翻車。</p></div>
+    </div></div>
+    <div class="footer"><span>GROUP 1 :: HACKATHON PITCH</span><span>PAGE 02 OF 10</span></div>
+  </section>
+
+  <!-- P03 -->
+  <section class="slide">
+    <div class="header"><div><span class="kicker">02 :: BREAKTHROUGH SOLUTION</span><h2 class="title">三大核心創新打破效能與穩定瓶頸</h2></div><span class="pnum">03 / 10</span></div>
+    <div class="body"><div class="grid-3">
+      <div class="card"><h3>一、三腦協同與顯存互斥仲裁</h3><p>雲端戰略規劃、本機 Ollama 離線看圖與 Rust 微內核肌肉各司其職，徹底杜絕顯存互殺。</p></div>
+      <div class="card"><h3>二、1.35x 剛性阻尼與在線自癒</h3><p>偵測到異常熵值或過載瞬間介入 1.35 倍阻尼修正，實現系統級自我防禦與穩定收斂。</p></div>
+      <div class="card"><h3>三、三箱認知降維投影</h3><p>將複雜底層架構自動折疊為評審 3 秒看懂的三箱微架構，直擊技術亮點。</p></div>
+    </div></div>
+    <div class="footer"><span>GROUP 1 :: HACKATHON PITCH</span><span>PAGE 03 OF 10</span></div>
+  </section>
+
+  <!-- P04 -->
+  <section class="slide">
+    <div class="header"><div><span class="kicker">03 :: 3-BOX MICRO ARCHITECTURE</span><h2 class="title">三箱式宏觀系統架構（評審 3 秒看懂）</h2></div><span class="pnum">04 / 10</span></div>
+    <div class="body"><div class="grid-3">
+      <div class="card" style="border-color:#38BDF8;"><h3>BOX 1 :: 多模態感知輸入</h3><p>• 離線視覺解析與強型別合約<br>• IEEE 802.1AS 微秒時鐘對齊<br>• 異常熵值與物理殘差探針</p></div>
+      <div class="card" style="border-color:#22C55E;"><h3>BOX 2 :: PHANToM 確定性核心</h3><p>• Rust 零拷貝微內核（&le; 1.85 &mu;s）<br>• 1.35x 剛性阻尼自適應防護<br>• 顯存安全熔斷與孤島保護</p></div>
+      <div class="card" style="border-color:#38BDF8;"><h3>BOX 3 :: 實時交付與審計存證</h3><p>• 60 FPS 動態視覺遙測看板<br>• 2-Pass ZDR（0.00MB 殘留）<br>• WORM 不可篡改數位收執</p></div>
+    </div></div>
+    <div class="footer"><span>GROUP 1 :: HACKATHON PITCH</span><span>PAGE 04 OF 10</span></div>
+  </section>
+
+  <!-- P05 -->
+  <section class="slide">
+    <div class="header"><div><span class="kicker">04 :: HARDCORE BENCHMARK (I)</span><h2 class="title">技術壁壘（一）：微秒級確定性算力實測</h2></div><span class="pnum">05 / 10</span></div>
+    <div class="body"><div class="grid-2">
+      <div class="card"><h3>POSIX 共享記憶體零拷貝</h3><p>採用 64-byte 對齊環形緩衝區與向量化 SIMD 指令集，消除跨語言序列化開銷，確保極限並發下延遲不抖動。</p></div>
+      <div class="card">
+        <div style="margin-bottom:18px;"><div style="color:#94A3B8;font-size:14px;">PHANToM Rust 微內核實測延遲</div><div class="num green">1.82 &mu;s</div></div>
+        <div><div style="color:#94A3B8;font-size:14px;">傳統 Python / API 橋接延遲</div><div class="num" style="color:#64748B;">18,500 &mu;s</div></div>
+      </div>
+    </div></div>
+    <div class="footer"><span>GROUP 1 :: HACKATHON PITCH</span><span>PAGE 05 OF 10</span></div>
+  </section>
+
+  <!-- P06 -->
+  <section class="slide">
+    <div class="header"><div><span class="kicker">05 :: HARDCORE BENCHMARK (II)</span><h2 class="title">技術壁壘（二）：物理級防禦與零資料殘留</h2></div><span class="pnum">06 / 10</span></div>
+    <div class="body"><div class="grid-3">
+      <div class="card"><div class="num green">0.00 MB</div><h3>2-Pass 記憶體物理清零</h3><p>任務結束瞬間執行 0xAA 覆寫與 0x00 歸零，確保機敏數據零殘留。</p></div>
+      <div class="card"><div class="num">1.35x</div><h3>剛性幾何阻尼自癒</h3><p>偵測到負載突波或幀率下降時自動啟動 1.35 倍阻尼保護，杜絕系統崩潰。</p></div>
+      <div class="card"><div class="num">100%</div><h3>WORM 防偽審計收執</h3><p>每次壓測與驗收皆簽發 SHA-256 數位指紋收執，全流程可驗證。</p></div>
+    </div></div>
+    <div class="footer"><span>GROUP 1 :: HACKATHON PITCH</span><span>PAGE 06 OF 10</span></div>
+  </section>
+
+  <!-- P07 -->
+  <section class="slide">
+    <div class="header"><div><span class="kicker">06 :: LIVE DEMO GOLDEN PATH</span><h2 class="title">實機演示黃金路徑（120 秒零失誤流程）</h2></div><span class="pnum">07 / 10</span></div>
+    <div class="body"><div class="grid-2">
+      <div class="card"><h3>Step 1 &rarr; Step 2：規格注入與沙盒啟動</h3><p>一鍵啟動本地高速隔離沙盒，載入結構化合約並驗證硬體時鐘同步狀態。</p></div>
+      <div class="card"><h3>Step 3 &rarr; Step 4：故障注入與自癒展示</h3><p>現場注入極限過載訊號，展示微秒級熔斷攔截、1.35x 阻尼自癒與 60 FPS 即時畫面。</p></div>
+    </div></div>
+    <div class="footer"><span>GROUP 1 :: HACKATHON PITCH</span><span>PAGE 07 OF 10</span></div>
+  </section>
+
+  <!-- P08 -->
+  <section class="slide">
+    <div class="header"><div><span class="kicker">07 :: CHAOS STRESS & GATES</span><h2 class="title">四大門禁閉環與混沌故障壓測證據</h2></div><span class="pnum">08 / 10</span></div>
+    <div class="body"><div class="grid-3">
+      <div class="card"><div class="num green">50 / 50</div><h3>黃金基準連續壓測</h3><p>連續 50 輪高頻任務零失誤通關，平均延遲穩定鎖定於 1.85 &mu;s 以內。</p></div>
+      <div class="card"><div class="num green">100%</div><h3>混沌故障注入攔截</h3><p>針對空負載、超限節點與顯存突波測試，硬熔斷與 ZDR 清零全數觸發成功。</p></div>
+      <div class="card"><div class="num">0-Byte 0</div><h3>憲兵自動化全檢通過</h3><p>全專案代碼與白皮書通過純 ASCII 與結構完整性自動化稽核。</p></div>
+    </div></div>
+    <div class="footer"><span>GROUP 1 :: HACKATHON PITCH</span><span>PAGE 08 OF 10</span></div>
+  </section>
+
+  <!-- P09 -->
+  <section class="slide">
+    <div class="header"><div><span class="kicker">08 :: COMMERCIAL VIABILITY</span><h2 class="title">落地應用場景與商業變現潛力</h2></div><span class="pnum">09 / 10</span></div>
+    <div class="body"><div class="grid-3">
+      <div class="card"><div class="num">65%</div><h3>模組化授權毛利率</h3><p>採「骨肉解耦」架構，可快速複製部署至智慧製造、車載電控與自動化產線。</p></div>
+      <div class="card"><div class="num green">-68%</div><h3>企業原型驗證成本降幅</h3><p>將傳統數週的跨領域整合與測試週期壓縮至數小時內完成。</p></div>
+      <div class="card"><div class="num">&lt; 4 個月</div><h3>客戶導入平均回本週期</h3><p>透過 SaaS 訂閱與邊緣算子授權，創造高黏著度商業閉環。</p></div>
+    </div></div>
+    <div class="footer"><span>GROUP 1 :: HACKATHON PITCH</span><span>PAGE 09 OF 10</span></div>
+  </section>
+
+  <!-- P10 -->
+  <section class="slide">
+    <div class="header"><div><span class="kicker">09 :: CONCLUSION & Q&A READY</span><h2 class="title">核心競爭壁壘總結與現場問答就緒</h2></div><span class="pnum">10 / 10</span></div>
+    <div class="body"><div class="grid-2">
+      <div class="card">
+        <h3>為什麼我們能贏得本屆賽事？</h3>
+        <p>• <strong>真硬核實測</strong>：非概念簡報，具備可驗證的微秒級壓測收執<br>• <strong>極致穩定性</strong>：沙盒隔離、1.35x 阻尼與 0.00MB ZDR 雙重防護<br>• <strong>完整商業閉環</strong>：兼具技術深度與快速複製變現能力</p>
+      </div>
+      <div class="card" style="border-color:#38BDF8;">
+        <div class="num" style="font-size:32px;">THANK YOU &amp; Q&amp;A</div>
+        <p style="margin-bottom:14px;">歡迎評審針對底層微內核延遲、混沌壓測門禁或商業化落地進行深度提問。</p>
+        <p style="color:#38BDF8;font-weight:700;">PHANToM GRID :: STRICT 10-PAGE HACKATHON DECK</p>
+      </div>
+    </div></div>
+    <div class="footer"><span>END OF HACKATHON DECK :: STRICT 10 PAGES VERIFIED</span><span>PAGE 10 OF 10</span></div>
+  </section>
+</body>
+</html>

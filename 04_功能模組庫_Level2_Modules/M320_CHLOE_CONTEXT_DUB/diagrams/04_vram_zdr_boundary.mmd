@@ -1,0 +1,8 @@
+﻿graph LR
+    subgraph Hardware_Guard
+        VRAM[VRAM probe] -->|<= 50 GB| SAFE[normal run]
+        VRAM -->|> 50 GB| FUSE[VramFuseTripped, ZDR still runs]
+    end
+    subgraph Storage_Guard
+        RAM[work dir] --> P1[Pass-1 0xAA] --> P2[Pass-2 0x00 + unlink] --> R[SHA-256 receipt in audit_receipts]
+    end

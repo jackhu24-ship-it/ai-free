@@ -4,22 +4,22 @@
 ```mermaid
 graph TD
     subgraph IngressLayer [Phase 1 Ingress Sentinel]
-        A[Module Fabricator Request] --> B[Nonce & VRAM Pre-check]
-        B --> C[Mirror Sandbox Allocation]
+        A(Module Fabricator Request) --> B(Nonce & VRAM Pre-check)
+        B --> C(Mirror Sandbox Allocation)
     end
     subgraph SandboxEngine [Level 1 Sandbox Isolation]
-        C --> D[7-Drawer Topology Scaffold]
-        D --> E[Spec-First Whitepaper Synthesis]
-        E --> F[Dual-Code & Kernel Injection]
+        C --> D(7-Drawer Topology Scaffold)
+        D --> E(Spec-First Whitepaper Synthesis)
+        E --> F(Dual-Code & Kernel Injection)
     end
     subgraph AtomicGates [Phase 3 Atomic Gate Verification]
         F --> G{4 Atomic Gates Passed?}
-        G -- Yes --> H[Truth Transfer & Atomic Migration]
-        G -- No --> I[Sandboxed Rollout & Abort]
+        G -- Yes --> H(Truth Transfer & Atomic Migration)
+        G -- No --> I(Sandboxed Rollout & Abort)
     end
     subgraph MasterRepo [Phase 4 Master Repo Sealed]
-        H --> J[G-Drive Master Repo Target]
-        J --> K[2-Pass ZDR Purge & WORM Receipt]
+        H --> J(G-Drive Master Repo Target)
+        J --> K(2-Pass ZDR Purge & WORM Receipt)
     end
 ```
 
@@ -63,16 +63,16 @@ stateDiagram-v2
 ```mermaid
 graph LR
     subgraph Nominal [Zone 0 Sandbox Nominal]
-        N1[VRAM < 45GB]
-        N2[Latency <= 1.85us]
+        N1(VRAM < 45GB)
+        N2(Latency <= 1.85us)
     end
     subgraph Throttle [Zone 1 Sandbox Throttle]
-        T1[VRAM 45-50GB]
-        T2[Damping 1.35x]
+        T1(VRAM 45-50GB)
+        T2(Damping 1.35x)
     end
     subgraph Meltdown [Zone 2 Hard E-STOP]
-        M1[VRAM >= 50GB E-STOP]
-        M2[2-Pass ZDR Purge]
+        M1(VRAM >= 50GB E-STOP)
+        M2(2-Pass ZDR Purge)
     end
     Nominal --> Throttle
     Throttle --> Meltdown

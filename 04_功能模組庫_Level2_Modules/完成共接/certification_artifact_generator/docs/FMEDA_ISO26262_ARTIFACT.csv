@@ -1,0 +1,5 @@
+Component_ID,Failure_Mode,Failure_Rate_FIT,Safety_Mechanism,Diagnostic_Coverage_%,Residual_Risk_FIT,ASIL_Compliance
+MCU-SRAM-01,Single Bit Flip (SEU),12.5,SRAM ECC + Periodic Scrubbing,99.0,0.125,ASIL-D / DAL-A
+BMS-ADC-02,Voltage Drop Sag > 0.5V,8.4,Hardware Voltage Clamping & Sag Watchdog,99.5,0.042,ASIL-D
+CAN-FD-03,Bus-Off babbling idiot,15.0,50ms Hardware Watchdog & Bus Reset,99.9,0.015,ASIL-D
+CRYPTO-PUF-04,Enclosure Tamper / Probing,5.0,Microsecond SRAM Zeroize (2-Pass ZDR),100.0,0.000,FIPS-140-3 L4

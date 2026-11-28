@@ -1,0 +1,160 @@
+{
+  "_schema_version": "v1.0.0-RULE260-MODULAR-TYPOGRAPHY",
+  "name": "PHANToM Grid Cross-Viewport Modular Typography Standards",
+  "compliance": [
+    "WCAG 2.2 AA",
+    "ISO 9241-303",
+    "Rule 260"
+  ],
+  "updated_at": "2026-11-27T21:20:00+08:00",
+  "viewports": {
+    "compact_7inch": {
+      "screen_inch_max": 7.0,
+      "viewport_width_max_px": 768,
+      "base_font_size_px": 16.0,
+      "line_height": 1.45,
+      "letter_spacing_px": 0.2,
+      "h1": {
+        "font_size_px": 24,
+        "font_weight": 700,
+        "line_height": 1.15,
+        "margin_bottom_px": 12
+      },
+      "h2": {
+        "font_size_px": 18,
+        "font_weight": 600,
+        "line_height": 1.2,
+        "margin_bottom_px": 10
+      },
+      "h3": {
+        "font_size_px": 16,
+        "font_weight": 600,
+        "line_height": 1.3,
+        "margin_bottom_px": 8
+      },
+      "body": {
+        "font_size_px": 16.0,
+        "font_weight": 400,
+        "line_height": 1.55
+      },
+      "caption": {
+        "font_size_px": 13.0,
+        "font_weight": 400,
+        "line_height": 1.4
+      },
+      "cpl_max": 42
+    },
+    "balanced_9inch": {
+      "screen_inch_min": 7.1,
+      "screen_inch_max": 9.0,
+      "viewport_width_min_px": 769,
+      "viewport_width_max_px": 1024,
+      "base_font_size_px": 16.5,
+      "line_height": 1.6,
+      "letter_spacing_px": 0.3,
+      "h1": {
+        "font_size_px": 30,
+        "font_weight": 700,
+        "line_height": 1.15,
+        "margin_bottom_px": 16
+      },
+      "h2": {
+        "font_size_px": 22,
+        "font_weight": 600,
+        "line_height": 1.2,
+        "margin_bottom_px": 12
+      },
+      "h3": {
+        "font_size_px": 19,
+        "font_weight": 500,
+        "line_height": 1.3,
+        "margin_bottom_px": 8
+      },
+      "body": {
+        "font_size_px": 16.5,
+        "font_weight": 400,
+        "line_height": 1.62
+      },
+      "caption": {
+        "font_size_px": 13.0,
+        "font_weight": 400,
+        "line_height": 1.4
+      },
+      "cpl_max": 60
+    },
+    "desktop_large": {
+      "screen_inch_min": 9.1,
+      "viewport_width_min_px": 1025,
+      "base_font_size_px": 18.0,
+      "line_height": 1.7,
+      "letter_spacing_px": 0.4,
+      "h1": {
+        "font_size_px": 38,
+        "font_weight": 700,
+        "line_height": 1.1,
+        "margin_bottom_px": 20
+      },
+      "h2": {
+        "font_size_px": 28,
+        "font_weight": 600,
+        "line_height": 1.15,
+        "margin_bottom_px": 16
+      },
+      "h3": {
+        "font_size_px": 20,
+        "font_weight": 500,
+        "line_height": 1.25,
+        "margin_bottom_px": 10
+      },
+      "body": {
+        "font_size_px": 17.0,
+        "font_weight": 400,
+        "line_height": 1.7
+      },
+      "caption": {
+        "font_size_px": 13.5,
+        "font_weight": 400,
+        "line_height": 1.4
+      },
+      "max_width_ch": 72,
+      "cpl_max": 75
+    }
+  },
+  "invariants": {
+    "heading_flush_left": true,
+    "heading_indent_forbidden": true,
+    "chinese_cpl_range": [
+      32,
+      40
+    ],
+    "chinese_max_width_em": 42,
+    "body_font_weight_min": 400,
+    "body_light_weight_forbidden": true,
+    "nested_list_indent_em": 1.5,
+    "wcag_accessibility": {
+      "body_contrast_min": 4.5,
+      "heading_contrast_min": 3.0,
+      "text_color_hex": "#1A1A1A",
+      "light_gray_forbidden": true
+    },
+    "responsive_tables": {
+      "overflow_x_scroll": true,
+      "table_font_size_min_px": 14
+    },
+    "safe_padding_px": {
+      "compact_7inch": 16,
+      "balanced_9inch": 28,
+      "desktop_large": 32
+    },
+    "styles": {
+      "traditional": {
+        "body_text_indent_em": 2.0,
+        "paragraph_margin_bottom_px": 8
+      },
+      "modern_block": {
+        "body_text_indent_em": 0.0,
+        "paragraph_margin_bottom_px": 14
+      }
+    }
+  }
+}

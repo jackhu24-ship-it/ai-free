@@ -133,6 +133,22 @@ OP_Setting_TX_Mode_Repeat:
 		BANKSEL		TXB0D7
 		MOVLW		0x00
 		MOVWF		TXB0D7
+
+		;=============================================================
+		; Set CAN TX1 Echo ID = 0x201 (11 Bits) for ZLG USBCAN Echo Reply
+		BANKSEL		TXB1DLC
+		MOVLW		B'00001000'					; Default Byte Length = 8
+		MOVWF		TXB1DLC
+		BANKSEL		TXB1SIDH
+		MOVLW		EXT_CAN_ECHO_SIDH				; Set Echo TX ID = 0x201
+		MOVWF		TXB1SIDH
+		BANKSEL		TXB1SIDL
+		MOVLW		EXT_CAN_ECHO_SIDL				; Set 11 Bits Standard Mode
+		MOVWF		TXB1SIDL
+		BANKSEL		TXB1EIDH
+		CLRF		TXB1EIDH
+		BANKSEL		TXB1EIDL
+		CLRF		TXB1EIDL
 		
 		BANKSEL		CANCON						; 0xF6F
 		MOVLW		B'00000000'
@@ -190,6 +206,20 @@ OP_Setting_RX_Mode_Repeat:
 		BANKSEL		RXF0SIDL
 		MOVLW		B'00000000'	
 		MOVWF		RXF0SIDL
+		;===============================================================
+		; Can ID 0x200 (Extra Vehicle CAN RX via RXF1 -> RXB0, FILHIT0=1)
+		BANKSEL		RXF1EIDH
+		MOVLW		B'00000000'
+		MOVWF		RXF1EIDH
+		BANKSEL		RXF1EIDL
+		MOVLW		B'00000000'
+		MOVWF		RXF1EIDL
+		BANKSEL		RXF1SIDH
+		MOVLW		EXT_CAN_RX_SIDH					; Set Extra RX ID = 0x200
+		MOVWF		RXF1SIDH
+		BANKSEL		RXF1SIDL
+		MOVLW		EXT_CAN_RX_SIDL					; Set 11 Bits Standard Mode
+		MOVWF		RXF1SIDL
 		;===============================================================
 		; Set CAN RX1 ID = 0x069 (11 Bits) = Speed / Byte0 & Byte1
 		BANKSEL		RXB1CON

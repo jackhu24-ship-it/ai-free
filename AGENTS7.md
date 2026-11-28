@@ -1053,3 +1053,71 @@ C:\Users\User\phantom_ssot_local\【比賽英文專案名】\
      - 同時配合專屬聲紋向量（$\ge 82\%$）與指令白名單，解鎖執行並以微軟官方甜美音色回執！
 3. **聲音記錄室 (`/sovereign_voice_chamber`) 60 FPS 實時視覺總裝**：
    - 聲音記錄室全面裝配 60 FPS 筆電鏡頭即時畫面，疊加統帥親定之五官線框與 MAR 唇動動態指示，採集錄音時雙模態互鎖同步驗證！
+
+---
+
+### § 3.4.174 7 吋硬體看板 1024x600 三區黃金網格排版 ✕ 三秒一眼判讀 ✕ 1.5m 視距高對比立憲天條 (Rule 258 / SEVEN-INCH-VIEWPORT-HARDWARE-DASHBOARD-TYPOGRAPHY-INVARIANT)
+> **全軍立憲版本**：1.0.0-7INCH-VIEWPORT-TYPOGRAPHY-SOVEREIGN ｜ 最高統帥 Jack Hu 親裁立憲 ✕ 掌舵者兼海關總署長小米  
+> **核心宗旨**：徹底消除看板捲軸、字級太小看不清、數據抖動與配色混亂之痛點！確立專屬於統帥實體 7 吋硬體螢幕（1024x600 px，16:9 橫向視口）之最高文書與狀態監控排版標準，保證操作員在 1.0~1.5 公尺視距無需俯身，三秒內一眼精確判讀全艦狀態！
+
+#### 一、 7 吋看板硬性幾何與字體階層規格
+1. **物理規格基準 (Physical Viewport Spec)**：
+   - 解析度嚴格鎖定：1024 x 600 px（7.0 吋橫向硬體看板）。
+   - 安全內邊距：固定 12px，全屏可用空間精確為 1000 x 576 px。
+   - **零捲軸硬性天條**：全版面元素高度嚴格限制在 576px 內，**100% 嚴禁出現水平與垂直捲軸（overflow: hidden）**！
+2. **字體族與排版防抖動 (Typography & Layout Stability)**：
+   - 中文字體：Noto Sans TC / 微軟正黑體；英文與數值：JetBrains Mono / Consolas。
+   - **等寬數字天條**：所有時鐘、數值、百分比強制開啟 ont-variant-numeric: tabular-nums，徹底消滅秒數跳動引發的文字抖動！
+3. **字級階層與 1.5m 視距可讀性下限**：
+   - 頂部主標題：16px ~ 18px (Bold)。
+   - 卡片標頭：13px (SemiBold)，搭配 #9FB0C7 低飽和藍灰。
+   - 核心數值/水位：22px ~ 26px (ExtraBold)，保證 1.5m 視距一眼秒看。
+   - 狀態明細/日誌：11px ~ 12px (Regular，行高 1.35)。
+   - **字級死卡紅線**：**全版面徹底嚴禁出現 < 11px 之微型文字**！
+
+#### 二、 三區黃金網格架構 (Three-Tier Golden Grid)
+版面由上至下劃分為三大固定區域，比例嚴格鎖定：
+1. **頂部狀態列 (Topbar: 44px)**：
+   - 背景 #1B202B，顯示專案模組 ID、版本、ZDR 治理狀態與毫秒/秒級時鐘。
+2. **中段三欄核心矩陣 (Main Grid: 344px，三等分，間距 8px)**：
+   - **欄 1【三腦/多腦路由燈號】**：[T1] Rust 綠色 #00E676、[T2] Ollama 藍色 #00B0FF、[T3] Free Cloud 黃色 #FFD740、[T4] Paid Cloud 紅色 #FF1744，狀態互斥高亮。
+   - **欄 2【50.0 GB VRAM 顯存熔斷水位計】**：三段變色（安全區 <40G 綠 / 預警區 40~47.5G 黃 / 熔斷區 >50G 紅），顯示實時已用與上限。
+   - **欄 3【核心物理約束與 ZDR 審計】**：單鏡上限、阻尼係數、混音讓路與 Canonical SHA-256 前 16 碼。
+3. **底部流水線進度條與日誌帶 (Bottom Bar: 172px)**：
+   - 橫向 Flex 排列工序節點（如 G1~G7），單個節點文字限 6 個全形字以內，支援 DONE (綠)、ACTIVE (藍)、PENDING (灰) 三色流動。
+   - 底部單行 11px 遙測日誌，高對比白字 #E6EDF7 呈現最新通過之檢核項目。
+
+#### 三、 通用模板資產化
+全軍通用模板固化於 `templates/hud_7inch_1024x600_template.html`，任何模組皆可一秒直出無捲動 7 吋監控面板！
+
+---
+
+### 🌐 § 13 邊緣資料庫選型、遠控雙簽門禁與第二大腦單向真理源立憲天條 (Rule 275 / EDGE-INFRA-REMOTE-SSOT-INVARIANT)
+> **立憲來源**：深拆整合 Cloudflare D1/R2、Firebase、Supabase、語音聽寫、手機遠控 Dispatch 與 NotebookLM/Obsidian/GitHub/Gems-to-Skill 基礎設施實戰精華，並依 PHANToM Grid 安全邊界重構強化！
+
+1. **Zero-GAS 邊緣資料庫四大選型律與 OAuth 安全鐵律（`infra_backend_router.py` v2.0）**：
+   - **含個資 / 機敏 / ZDR 任務** ➔ 強制鎖死 **`LOCAL_SQLITE_WAL`**（絕不進消費級雲端）。
+   - **無個資 Web 平台 / 檔案儲存（首選）** ➔ **`Cloudflare Workers + D1 + R2`**（免 GAS、單一 OAuth 且**強制 `CLOUDFLARE_AUTH_USE_KEYRING=true` 加密存於作業系統金鑰圈**、嚴禁執行會噴憑證的 `wrangler auth token`、嚴禁用 `npx -y` 偷改快取、API Key 鎖死在 Worker 端；唯讀驗收 `wrangler d1 list` 回傳空清單即 PASS，且所有唯讀探測強制過 `validate_sql_read_only()` 防刪庫）。
+   - **即時互動 NoSQL** ➔ **`Firebase Firestore`**（快、無 7 天休眠、支援官方 `firebase-tools mcp`、上線前必鎖 `request.auth != null` Security Rules）。
+   - **重度關聯 SQL＋官方 MCP** ➔ **`Supabase PostgreSQL`**（強制開 RLS，且必須掛排程 Keep-Alive Ping 防免費方案 7 天閒置暫停）。
+2. **語音輸入與遠控雙簽安全門禁**：
+   - **語音主軌**：本機 **Hex 3.5.2 ＋ OpenCC `s2twp`**（零資料外流、直接輸出台灣繁體）；雲端 Groq Whisper 僅作非機敏備援，API Key 禁寫死於前端。
+   - **手機遠控 / Dispatch 門禁**：凡由手機端（`:9091/addon` 或遠控通道）觸發之**外部瀏覽器登入、公開留言回覆、或正式部署發布**，必須先產出草稿並經統帥一鍵確認（HITL）方可送出，嚴禁無人值守盲發！
+3. **多工具第二大腦防腦裂與 Gems 升級律**：
+   - **單向真理源（Single-Writer SSOT）**：母庫 `handoff.md` 與 GitHub 倉儲為唯一寫入真理源；NotebookLM 與 Obsidian 為研究蒸餾／閱讀鏡像，嚴禁三邊互相覆寫造成版本腦裂。
+   - **靜態駕駛艙上傳前門禁（`audit_github_pages_cockpit()`）**：單檔硬上限 `< 100 MB`、全倉 `< 1 GB`，並自動掃描阻斷 `sk-` / `gsk_` / `AIza` / `ghp_` 金鑰外洩。
+   - **Gems 資產化（`compile_gem_to_skill_md()`）**：所有重複工作流與舊版 Gemini Gems 統一編譯升級為跨 Agent 可攜帶之標準 `SKILL.md`（附觸發條件、防呆門禁與 SHA-256 校驗），換電腦／換 Agent 一網址即接軌。
+
+---
+
+### 🧠 § 14 三層架構潔癖（Skill／Global／Project）✕ 語音正規化 ✕ AntiGravity 原生遠控天條 (Rule 276 / THREE-LAYER-HYGIENE-AND-VOICE-NORM-INVARIANT)
+1. **三層職責嚴格解耦（EP05 核心律）**：
+   - **Skill（技能）**：可複用的任務說明書；凡外部吸收之技能**必須改造適配 PHANToM Grid 安全邊界與工作流（「長在自己身上的技能才是自己的技能」）**。
+   - **Global（全域）**：每次對話自動載入的個人習慣（如：統帥使用 Hex `s2twp` 語音下令時，大腦自動依上下文做**零額外 Token 語音錯字正規化**，不讓統帥手動改錯字）。
+   - **Project（專案）**：Repo 即藍圖——絕不將 >100MB 原始素材塞進 Git，只將可 100% 重現之規格與腳本落盤。
+2. **AntiGravity 原生遠控與商業安全配音雙軌**：
+   - **AntiGravity Remote Control**：支援 QR Code 手機瀏覽器直控本機主機與 `View Usage` 額度監控，搭配 `:9091/addon` 戰情台達成雙保險，對外發布仍強制 HITL 一鍵確認。
+   - **本地商業安全配音**：非商用研究可用 Breeze TTS 2；凡涉及商業發布一律改走 **VoxCPM2 / BreezyVoice (Apache-2.0) / 真人錄音**，並強制通過 `audit_cinema_license_chain()` 三問＋地區圍欄檢核！
+
+
+

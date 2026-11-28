@@ -1,0 +1,75 @@
+﻿{
+  "schema_version": "2.0.0-911976-STANDARDIZED",
+  "project_code": "911976",
+  "known_blocks": [
+    "CONN_23P",
+    "RING_GND",
+    "TITLE_BLOCK_A3",
+    "HARNESS_CALLOUT_BUBBLE_L9",
+    "TAPE_BAND_CALLOUT_L9",
+    "FUSE_TERMINAL_SYMBOL_L7",
+    "CONN_ML3BL_HOUSING_L6",
+    "SPLICE_CLAMP_NOTE11_L0",
+    "TITLE_BLOCK_SYMBOL_Q",
+    "HMA06MW",
+    "HMA06FW",
+    "HMA02FW",
+    "HMA-2ASL",
+    "VCP020021"
+  ],
+  "block_aliases": {
+    "A$C73656525": "HARNESS_CALLOUT_BUBBLE_L9",
+    "A$C3A286CC8": "TAPE_BAND_CALLOUT_L9",
+    "A$C11E92845": "FUSE_TERMINAL_SYMBOL_L7",
+    "A$C6A3366CF": "CONN_ML3BL_HOUSING_L6",
+    "A$C263A07DC": "SPLICE_CLAMP_NOTE11_L0",
+    "Q": "TITLE_BLOCK_SYMBOL_Q"
+  },
+  "text_typo_fixes": {
+    "PURPEL/PINK": "PURPLE/PINK",
+    "PURPEL/BLACK": "PURPLE/BLACK",
+    "PURPEL": "PURPLE"
+  },
+  "connector_part_catalog": {
+    "HMA06MW": {
+      "part_no": "HMA06MW",
+      "category": "WATERPROOF_CONNECTOR_MALE_6P",
+      "color_code": "(N) Natural",
+      "mate_part": "HMA06FW",
+      "spec_note": "AVSS wire gauge follows counterpart HMA06MW(N) wire number specification"
+    },
+    "HMA06FW": {
+      "part_no": "HMA06FW",
+      "category": "WATERPROOF_CONNECTOR_FEMALE_6P",
+      "color_code": "(N) Natural",
+      "mate_part": "HMA06MW",
+      "spec_note": "Wire color follows HMA06FW(N) internal callout specification"
+    },
+    "HMA02FW": {
+      "part_no": "HMA02FW",
+      "category": "WATERPROOF_CONNECTOR_FEMALE_2P",
+      "color_code": "(B) Black / (N) Natural",
+      "mate_part": "HMA-2ASL",
+      "spec_note": "Connects with HMA-2ASL(B) shorting loopback plug on #4 and #73"
+    },
+    "HMA-2ASL": {
+      "part_no": "HMA-2ASL",
+      "category": "SHORTING_CAP_2P",
+      "color_code": "(B) Black",
+      "mate_part": "HMA02FW",
+      "spec_note": "Shorts #4 and #73 via Brown/White AVS1.25 jumper folded back with black tape"
+    },
+    "VCP020021": {
+      "part_no": "VCP020021",
+      "category": "WATERPROOF_INSULATION_SLEEVE",
+      "color_code": "(R) Red",
+      "dimension": "OD 2x21mm (%%C2X21)",
+      "spec_note": "Strip, twist, solder, and insulate with red VCP020021 waterproof sleeve at 2 tape-fixed joints"
+    }
+  },
+  "required_title_fields": [
+    "project_code",
+    "drawing_no",
+    "author"
+  ]
+}

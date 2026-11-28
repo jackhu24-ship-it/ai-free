@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    participant Cmd as Sovereign / 7-Inch HUD
+    participant Freezer as ContextRegisterFreezer
+    participant Guard as HysteresisOverloadKernel (TMR)
+    participant Brain as On-Demand LLM / Rust Engine
+    participant ZDR as Pre-ZDR & 3-Pass Wiper
+
+    Cmd->>Freezer: Submit Task (Freeze Unrelated Registers)
+    Freezer->>Freezer: Mount Only Active Module Slice (Context Surgeon)
+    Freezer->>Guard: Check Cumulative Fatigue & VRAM (< 50.0 GB)
+    alt Fatigue >= 3 Loops OR VRAM >= 46.0 GB
+        Guard-->>Freezer: Engage 1.35x Damping & Trigger Stateless Rebirth
+    else Nominal Envelope
+        Guard->>Brain: Dispatch Minimal Context Payload
+        Brain-->>Guard: Return Bounded Result + Telemetry
+    end
+    Guard->>ZDR: Distill Sanitized Lesson -> Wipe RAM (0xAA->0x55->0x00)
+    ZDR-->>Cmd: Emit WORM Receipt (0.00 MB Residual) & Clean Slate

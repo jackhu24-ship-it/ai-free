@@ -124,21 +124,30 @@
     "recorded_at": "2026-11-26 21:47:05"
   },
   {
-    "id": "TRAP-CONSTITUTION-WHOLE-FILE-OVERWRITE-11",
-    "pitfall_id": "PITFALL-115",
-    "error_sig": "AGENTS.md overwritten wholesale from a stale 16:10 base; Rule 252 fourth check and PITFALL-111 marker erased from mother repo and git HEAD",
-    "pattern_check": "CONSTITUTION_MARKER_LOSS",
-    "lesson": "Guard constitution files by marker registry (config/constitution_guard.json) instead of trusting whole-file sync; block commit and crossing when any required marker is missing.",
-    "hits_prevented": 1,
-    "recorded_at": "2026-11-27 08:48:43"
+    "id": "TRAP-FFI-DLL-PATH-01",
+    "pitfall_id": "PITFALL-125",
+    "error_sig": "FileNotFoundError: Could not find ffi_tensor_bridge.dll in candidate paths",
+    "root_cause": "Relative Path(__file__).resolve().parent.parent resolved to src rather than root",
+    "armor_rule": "Rule 276 / Multi-Level Candidate Matrix Dynamic Probe",
+    "zdr_certified": true,
+    "timestamp": "2026-11-28 04:51:00"
   },
   {
-    "id": "TRAP-SHARED-INDEX-SWALLOWS-STAGED-DELETE-12",
-    "pitfall_id": "PITFALL-116",
-    "error_sig": "A module committed 12 minutes earlier was recorded as 6 deletions in the next commit because another session had staged its removal in the shared .git/index",
-    "pattern_check": "SHARED_INDEX_UNEXPECTED_DELETION",
-    "lesson": "Always review git diff --cached --name-status in full and commit with --only -- <paths> in shared worktrees; verify git show --stat HEAD afterwards and restore any unexpected deletion from the previous commit.",
-    "hits_prevented": 1,
-    "recorded_at": "2026-11-27 09:09:46"
+    "id": "TRAP-HUD-OVERLAY-OCCLUSION-01",
+    "pitfall_id": "PITFALL-126",
+    "error_sig": "Floating HUD Card Viewport Occlusion of Nodes 03, 04, 06",
+    "root_cause": "Fixed position floating dock lacked folding and hiding state machine",
+    "armor_rule": "Rule 277 / Triple Evacuation Floating Panel Standard",
+    "zdr_certified": true,
+    "timestamp": "2026-11-28 04:51:00"
+  },
+  {
+    "id": "TRAP-POST-HOC-DOCKING-DEBT-01",
+    "pitfall_id": "PITFALL-127",
+    "error_sig": "Orphan module accumulation and technical debt from disconnected creation and docking",
+    "root_cause": "Decoupling module manufacturing from immediate system integration",
+    "armor_rule": "Rule 272 / Manufacture-is-Docking 5-Step Continuous Pipeline",
+    "zdr_certified": true,
+    "timestamp": "2026-11-28 04:51:00"
   }
 ]

@@ -1,0 +1,10 @@
+﻿module_id: PG-MOD-36-AUTOCAD-DOC-VAULT
+folder: autocad_doc_vault
+gates:
+  readonly_snapshot: true
+  damping_factor: 1.35
+  min_label_gap_mm: 20.0
+  post_collisions_max: 0
+  bom_quantity_match_pct: 100.0
+  zdr_passes: ["0xAA", "0x00"]
+  zdr_residual_bytes: 0

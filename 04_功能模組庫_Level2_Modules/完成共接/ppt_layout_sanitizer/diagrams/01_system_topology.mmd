@@ -1,0 +1,8 @@
+graph TD
+    RawPPTX(["Raw .pptx Deck (Placeholders & Ghost Frames)"]) --> P1["Phase 1: OpenXML Placeholder & AutoFit Auditor"]
+    P1 --> P2["Phase 2: SHA-256 Snapshot & Blank Layout Lock"]
+    P2 --> P3["Phase 3: Zero-Drift Independent TextBox Rebuilder"]
+    P3 --> DAMP["1.35x Rigid Spacing Damping + 80% Title Safe Clamp"]
+    DAMP --> TYPO["Typography Gate (>=40pt Title / >=18pt Body / No-AutoFit)"]
+    TYPO --> P4["Phase 4: Post-Audit + 3-Pass ZDR (0.00MB) + WORM Receipt"]
+    P4 --> CleanPPTX(["Sanitized Blank-Master .pptx Ready"])

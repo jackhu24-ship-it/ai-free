@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>PHANToM 7-Inch Hardware Telemetry</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1024px; height: 600px; overflow: hidden;
+    background: #12151C; color: #E6EDF7;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    padding: 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .mono { font-family: "JetBrains Mono", "Consolas", monospace; font-variant-numeric: tabular-nums; }
+  .topbar {
+    height: 44px; background: #1B202B; border: 1px solid #2A3242; border-radius: 8px;
+    padding: 0 14px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .grid3 { height: 344px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .card {
+    background: #1B202B; border: 1px solid #2A3242; border-radius: 8px;
+    padding: 12px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .card-title { font-size: 13px; font-weight: 700; color: #9FB0C7; border-bottom: 1px solid #2A3242; padding-bottom: 6px; }
+  .row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 4px 0; }
+  .bottom {
+    height: 172px; background: #1B202B; border: 1px solid #2A3242; border-radius: 8px;
+    padding: 12px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .gates { display: flex; gap: 6px; }
+  .badge { padding: 2px 8px; border-radius: 4px; font-weight: 700; font-size: 11px; }
+  .badge-active { background: #00E676; color: #0B0E14; }
+  .badge-blue { background: #00B0FF; color: #0B0E14; }
+  .badge-standby { background: #262C3A; color: #8E9BAE; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div style="font-size:16px;font-weight:700;">PHANToM GRID <span style="color:#00B0FF;">|</span> 7-INCH HUD TELEMETRY <span class="mono" style="font-size:12px;color:#8E9BAE;">(1024x600)</span></div>
+    <div class="mono" style="font-size:12px;color:#00E676;">ZDR: ZERO_RESIDUAL_VERIFIED &nbsp;|&nbsp; <span id="live-clock">--:--:--</span></div>
+  </div>
+  <div class="grid3">
+    <div class="card">
+      <div class="card-title">1. 三腦路由即時燈號 (TRI-BRAIN)</div>
+      <div class="row"><span>[T1] 本機 RUST 核心 (算力/壓測)</span><span class="badge badge-active">ACTIVE</span></div>
+      <div class="row"><span>[T2] 本機 OLLAMA (看圖/聽寫)</span><span class="badge badge-blue">ACTIVE</span></div>
+      <div class="row"><span>[T3] FREE CLOUD (免費雲端接力)</span><span class="badge badge-standby">STANDBY</span></div>
+      <div class="row"><span>[T4] PAID CLOUD (付費最終兜底)</span><span class="badge badge-standby">LOCKED</span></div>
+      <div style="font-size:11px;color:#8E9BAE;">路由紀律：Rust &rarr; Ollama &rarr; Free Cloud &rarr; Paid Cloud</div>
+    </div>
+    <div class="card">
+      <div class="card-title">2. 50.0 GB VRAM 硬性熔斷水位</div>
+      <div class="mono" style="font-size:26px;font-weight:800;color:#00E676;">32.10 <span style="font-size:14px;color:#8E9BAE;">/ 50.00 GB (64.2%)</span></div>
+      <div style="width:100%;height:18px;background:#12151C;border-radius:4px;overflow:hidden;border:1px solid #2A3242;">
+        <div style="width:64.2%;height:100%;background:#00E676;"></div>
+      </div>
+      <div class="row"><span>熔斷紅線</span><span class="mono">50.00 GB (MemoryError)</span></div>
+      <div class="row"><span>當前狀態區間</span><span class="mono" style="color:#00E676;font-weight:700;">SAFE</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">3. 物理約束與 ZDR 治理指標</div>
+      <div class="row"><span>單鏡時長上限</span><span class="mono">4.5s / &le;12.0s</span></div>
+      <div class="row"><span>節拍/亮度阻尼</span><span class="mono">1.35x (33%/66%)</span></div>
+      <div class="row"><span>混音讓路規格</span><span class="mono">15% (-0.35s SFX)</span></div>
+      <div class="row"><span>ZDR 審計指紋</span><span class="mono" style="color:#00B0FF;">9f84c2a71e04b8...</span></div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="card-title">4. 七關生產流水線即時進度 (SEVEN-GATE TELEMETRY)</div>
+    <div class="gates">
+      <div style="background:#163828;border:1px solid #00E676;color:#00E676;padding:8px 6px;border-radius:6px;text-align:center;font-size:12px;flex:1;">&check; G1 故事盲測</div>
+      <div style="background:#163828;border:1px solid #00E676;color:#00E676;padding:8px 6px;border-radius:6px;text-align:center;font-size:12px;flex:1;">&check; G2 三圖定妝</div>
+      <div style="background:#163828;border:1px solid #00E676;color:#00E676;padding:8px 6px;border-radius:6px;text-align:center;font-size:12px;flex:1;">&check; G3 首幀淨化</div>
+      <div style="background:#102F47;border:1px solid #00B0FF;color:#FFFFFF;font-weight:700;padding:8px 6px;border-radius:6px;text-align:center;font-size:12px;flex:1;">&blacktriangleright; G4 12s動態</div>
+      <div style="background:#181D27;border:1px solid #2C3444;color:#6C788C;padding:8px 6px;border-radius:6px;text-align:center;font-size:12px;flex:1;">&bull; G5 台灣腔音</div>
+      <div style="background:#181D27;border:1px solid #2C3444;color:#6C788C;padding:8px 6px;border-radius:6px;text-align:center;font-size:12px;flex:1;">&bull; G6 6fps審片</div>
+      <div style="background:#181D27;border:1px solid #2C3444;color:#6C788C;padding:8px 6px;border-radius:6px;text-align:center;font-size:12px;flex:1;">&bull; G7 混音成片</div>
+    </div>
+    <div class="mono" style="font-size:11px;color:#9FB0C7;">[TELEMETRY] 1024x600 視口鎖定 | 1.5m 視距高對比 | 全屏無捲動 (0.00MB ZDR)</div>
+  </div>
+  <script>
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('live-clock').textContent = now.toTimeString().split(' ')[0];
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>

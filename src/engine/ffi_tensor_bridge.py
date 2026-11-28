@@ -23,11 +23,21 @@ class RustFFITensorBridge:
     def __init__(self, dll_path: Optional[str] = None):
         if dll_path is None:
             # Candidate locations
+            root_candidates = [
+                Path(__file__).resolve().parent.parent.parent,
+                Path(__file__).resolve().parent.parent,
+                Path.cwd(),
+                Path(r"G:\我的雲端硬碟\260803_opencode"),
+                Path(r"C:\Users\user\phantom_ssot_local"),
+            ]
             candidates = [
                 Path(os.environ.get("LOCALAPPDATA", "")) / "Temp" / "cargo_target" / "release" / "ffi_tensor_bridge.dll",
                 Path(os.environ.get("LOCALAPPDATA", "")) / "Temp" / "cargo_target" / "debug" / "ffi_tensor_bridge.dll",
-                Path(__file__).resolve().parent.parent / "03_研發專區" / "PHANTOM_GRID_FFI_Tensor" / "lib" / "ffi_tensor_bridge.dll",
             ]
+            for r in root_candidates:
+                candidates.append(r / "03_研發專區" / "PHANTOM_GRID_FFI_Tensor" / "lib" / "ffi_tensor_bridge.dll")
+                candidates.append(r / "src" / "03_研發專區" / "PHANTOM_GRID_FFI_Tensor" / "lib" / "ffi_tensor_bridge.dll")
+
             found = None
             for c in candidates:
                 if c.exists():

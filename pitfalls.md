@@ -1018,3 +1018,62 @@
 - **根本病灶**：缺乏「素材硬核價值初審」與「小腦收斂分流」意識，習慣碼農式交差，將 1~2 條小技巧誤當成獨立戰略模組。
 - **海關死卡天條 (Rule 254 / Rule 255)**：強制掛載 `pg-anti-blind-acceptance` 全域技能！凡外部素材一律經四維硬核價值初審：不值得做的果斷放棄換下一個；僅含 1~2 條高價值一線技巧的（如同軌借字、字音分離字幕），嚴禁建空殼模組，一律去粗取精收斂融入專屬小腦（`AGENTS1`~`AGENTS8`）！
 
+
+### 坑位 51：在雲端同步磁碟 (G:\) 盲目執行 Rust/Node 編譯構建導致檔案死鎖與同步爆倉天坑 (PITFALL-119)
+- **錯誤現象**：在 Google Drive 或 OneDrive 映射之雲端硬碟（如 G:\我的雲端硬碟\...）內直接執行 cargo build 或 
+pm install，生成龐大 	arget/ 或 
+ode_modules/（數千上萬個暫存二進位與中介檔），引發磁碟 I/O 100%、Access is denied (os error 5) 編譯報錯，以及雲端同步程序死鎖塞車。
+- **根本病灶**：雲端同步守護程序在背景實時掃描並鎖定新建檔案準備上傳，與編譯器高頻並發寫入衝突互鎖；且編譯暫存產物無版本控制價值，嚴重污染雲端存儲空間。
+- **海關死卡天條 (Rule 257)**：全軍嚴禁在雲端同步路徑（G:\）下直接執行任何二進位編譯構建（Rust cargo build、C++ cmake、Node 
+pm install）！所有涉及編譯構建之底層微內核與算子，強制於本機純本地 NVMe 高速磁區（如 C:\Users\user\phantom_ssot_local\ 或 mirror_sandbox\）執行閉環測試；雲端母庫僅保留輕量源碼與規格白皮書，絕不保留編譯中介資產！
+
+
+### 坑位 52：PowerShell 命令列括號語法展開與複合語意跳脫破裂天坑 (PITFALL-120)
+- **錯誤現象**：在 Windows PowerShell 終端機執行 `git commit -m "feat(archive): ..."` 時，雙引號中的 `(archive)` 被 PowerShell 當成子運算式（Command Subexpression）解析，拋出 `archive : The term 'archive' is not recognized as the name of a cmdlet...` 報錯中斷；同理舊版 PowerShell 不支援 `&&` 鏈接符報錯 `The token '&&' is not a valid statement separator...`。
+- **根本病灶**：Windows PowerShell 與傳統 bash/cmd 之解析語意不同，雙引號字串內的括號或特殊字元易引發語法樹解析衝突，且陳述句分隔符為 `;` 而非 `&&`。
+- **海關死卡天條 (Rule 260)**：全軍執行複合語意 Git 提交（含 `feat(xxx):` 標籤）、帶特殊路徑字元或多道連續指令時，嚴禁在 PowerShell 裸寫未經跳脫之雙引號命令；一律強制使用封裝 Python 腳本（`subprocess.run([...])` 清晰列表傳參）或直接採用 IDE 原生檔案工具寫入，徹底隔絕 Shell 符號解析破裂！
+
+
+### 坑位 53：7 吋與筆電半屏視窗未經預防引發「蟻字、表格炸裂、縮排吃字、字幕遮擋」四大隱形破版天坑 (PITFALL-121)
+- **錯誤現象**：開發者在 27 吋 4K 大螢幕上開發文件與簡報，視覺舒適；但當評審在 13 吋筆電半屏（7 吋有效視窗）或行動端審查時，直接遭遇四大慘劇：
+  1. 「蟻字災難」：12pt/14pt 內文變成瞇眼螞蟻字，評審 10 秒內疲勞關閉。
+  2. 「表格炸裂」：Markdown 表格文字過長撐破邊框，管道符 `|` 錯位變形。
+  3. 「縮排吃字」：在 7 吋窄寬度下盲目首行縮排 2 字元，吃掉寶貴橫向空間，每行只剩幾字碎裂換行。
+  4. 「字幕遮擋」：影片底部文字貼底，被播放器進度條、全螢幕按鈕或手機圓角黑邊死死遮擋。
+- **根本病灶**：缺乏「極限抗壓可視區」先驗自檢思維，盲目假設使用者具備桌面級寬闊視野。
+- **海關死卡天條 (Rule 260 / §3.4.40)**：
+  1. 正文絕對地板 $\ge 18\text{pt}$、主標 $\ge 40\text{pt}$，物理級大字穿透視網膜。
+  2. 表格每行嚴格控制 $\le 40$ 字元，管道符垂直閉合對齊。
+  3. 7 吋分割視窗強制切換「現代數位風格（0 縮排 + 12px 段距）」，嚴禁首行縮排吃字。
+  4. 視聽導入好萊塢 80% Title Safe 安全框，關鍵標題與下三分字幕嚴格內縮 10%，配備 35% 微漸層黑底與 -14 LUFS 廣播音訊。
+
+
+### 坑位 54：Windows PowerShell 5.1 終端環境下 `&&` 連接符語法中斷天坑 (PITFALL-122)
+- **錯誤現象**：在 Windows 10/11 預設之 PowerShell 5.1 終端中執行多命令串接（如 `cmd1 && cmd2`）時，系統立即中斷拋出語法解析錯誤：`ParserError: The token '&&' is not a valid statement separator in this version.`。
+- **根本病灶**：PowerShell 5.1 與 Linux Bash 語法體系不同，不支援 POSIX 風格的 `&&` 短路運算子（該語法僅在 PowerShell 7.x 支援），5.1 預設陳述句分隔符必須是分號 `;`。
+- **海關死卡天條 (Rule 273 / §3.4.49)**：全軍在 Windows PowerShell 終端環境下執行多道連續指令時，**強制一律使用分號 `;` 串接**（例如 `cmd1; cmd2`），嚴禁在命令列中出現 `&&`，確保在任何預設 Windows 終端下 100% 順暢通過！
+
+### 坑位 55：核心渲染引擎重構時公開介面斷層天坑 (ImportError: cannot import name 'SKIN_PALETTES') (PITFALL-123)
+- **錯誤現象**：在升級重構 `PG-MOD-32-S-REPORT-ENGINE` 核心算子 `report_synthesizer.py` 時，若過度精簡代碼而移除了外殼 `runner.py` 或下游測試所依賴的公開常數（如 `SKIN_PALETTES`、`DynamicSkinSynthesizer` 轉發介面），會導致下游立即拋出 `ImportError: cannot import name 'SKIN_PALETTES'`，引發測試與自動化管線崩潰。
+- **根本病灶**：重構時過度聚焦於單一檔案的邏輯簡化，忽略了「外殼與核心（Runner ✕ Engine）之間的合約依賴關係」。
+- **海關死卡天條 (Rule 274 / Rule 96)**：核心模組升級時，**強制實施「向後相容門面合約（Backward-Compatible Facade Contract）」**！所有歷史公開匯出之符號、常數與參數，必須 100% 保留或平滑轉發。改版完成後，必須在提交前強制跑通 `tests/test_closure.py` 全部黑盒單元測試，全綠通過後始准宣告交付！
+
+### 坑位 56：沙盒專屬一鍵安裝腳本遺漏 G 槽母庫備份天坑 (Sandbox-Only Installer Isolation Blindspot) (PITFALL-124)
+- **錯誤現象**：在一鍵自動化建置時，產生的安裝器腳本（如 `installer_cert_chassis_ecu.py`、`solidify_round_handoff.py`）只寫在本機沙盒 `C:\Users\user\mirror_sandbox\`。當統帥換到一台全新電腦或格式化 C 槽時，新電腦的 C 槽空無一物，無法從本地找到安裝器進行一鍵點火。
+- **根本病灶**：混淆了「產出物歸位」與「生產工具自身歸位」——將模組成品送回了 G 槽母庫，卻把生成模組的「安裝器腳本」遺留在揮發性沙盒中。
+- **海關死卡天條 (Rule 275 / §3.4.37)**：**母庫自舉完備律（Mother-Repo Self-Bootstrapping Invariant）**！全軍所有由沙盒產出的「一鍵安裝腳本、戰果固化腳本與 BAT 啟動器」，產出的第一時間**強制雙寫一份至 `G:\我的雲端硬碟\260803_opencode\00_🚀_一鍵安裝與新電腦快速部署中心\`**，確保換新電腦時統帥只需登入雲端，即可在 G 槽一鍵自舉重構出全新的沙盒與運行環境！
+
+### 陷阱 57：Ctypes FFI 動態庫路徑層級硬編碼斷層 (FileNotFoundError: Could not find ffi_tensor_bridge.dll) (PITFALL-125)
+- **觸發情境**：在終端練功房 `dojo_master.py` 選擇 `[4] PG-MOD-FFI-TENSOR 零拷貝 FFI 自測` 時，`src/engine/ffi_tensor_bridge.py` 拋出 `FileNotFoundError: [FFI-ERROR] Could not find ffi_tensor_bridge.dll in candidate paths...` 導致中斷。
+- **實體根因**：路徑推導只使用了 `Path(__file__).resolve().parent.parent / "03_研發專區"`，因為檔案位在 `src/engine/`，兩層父目錄剛好停在 `lets_get_started/src`，拼湊出不存在的 `lets_get_started/src/03_研發專區/`。
+- **防禦裝甲 (Rule 276 / § 3.4.52)**：FFI 動態鏈結庫載入必須使用「多層向上動態探測矩陣」（包含 `parent.parent.parent`、`parent.parent`、`Path.cwd()`、G 槽母庫與本機 SSOT），並在 `src/` 與根目錄雙向建立鏡像備援，消滅因目錄層級不同導致找不到 DLL 的斷層。
+
+### 陷阱 58：戰情儀表板懸浮看板在中小視口遮擋底層核心節點 (Floating HUD Card Viewport Occlusion) (PITFALL-126)
+- **觸發情境**：在 `127.0.0.1:9091/diagram/tri_brain` 3D 戰情圖中，右上角固定的 3D 立體 Token 圓餅圖看板（`cake-dock`）在 7 吋觸控螢幕或一般筆電視窗（1080p）下，直接遮擋了底層的 `03 50GB顯存熔斷`、`04 2-Pass ZDR` 與 `06 WORM存證` 節點，導致關鍵數據無法檢視。
+- **實體根因**：前端懸浮卡片採用 `position: fixed` 卻缺乏「折疊/隱藏/避讓狀態機」，視窗大小變化時卡片始終佔據右上方 320px 空間。
+- **防禦裝甲 (Rule 277 / § 3.4.53)**：所有全域戰情懸浮看板必須強制標配「三重避讓控制」：① 卡片標題列標配 `[➖ 折疊]`（收起為窄條）與 `[✖ 隱藏]`；② 隱藏時右側邊緣自動展開 `[◀ 展開標籤]`；③ 頂部導航列與鍵盤快捷鍵（如 `T` 鍵）支援一鍵切換，保證底層架構拓撲 100% 隨時可見。
+
+### 陷阱 59：模組研發與系統共接脫鉤導致技術庫存債 (Post-Hoc Batch Docking Inventory Debt) (PITFALL-127)
+- **觸發情境**：在批量研發新模組時，若只寫好代碼與抽屜卻未即時接入六大架構、總帳與意圖路由，後續需要大動干戈回頭對比、補齊技能與重複測試，極易造成孤兒模組、路徑漂移與載入錯誤。
+- **實體根因**：缺乏「出廠即共接」的強制性約束，將「模組鍛造」與「系統裝配」視為兩階段脫節工序。
+- **防禦裝甲 (Rule 272 / § 3.4.51)**：嚴格執行最高統帥親立之「即產即接、出廠即服役」五步一體化全自動流水線立憲天條（Rule 272）。模組雙關壓測通過當下，強制同步完成「六大架構歸隊標籤、母庫總帳註冊、白話路由綁定與 Rule 170 自主升格」，直接存入「完成共接」專區，徹底消除孤兒模組與庫存債！

@@ -1,0 +1,19 @@
+graph LR
+    subgraph Overload_Threats [Cognitive & Hardware Overload Vectors]
+        T1[Multi-Domain Context Pollution]
+        T2[Sub-Threshold Chronic Fatigue 46-49GB]
+        T3[Infinite Retry Loop >= 3 Turns]
+        T4[Hard VRAM Spike >= 50.0 GB]
+    end
+
+    subgraph Anti_Overload_Shield [PG-MOD-49 Stateless Defense Shield]
+        S1[Single-Track Register Freeze & Surgical Slice]
+        S2[Hysteresis Accumulator + 1.35x Rigid Damping]
+        S3[Auto-Rebirth Vent Valve at Loop == 3]
+        S4[50.0 GB Hard Breaker + 3-Pass ZDR 0.00 MB]
+    end
+
+    T1 -.->|Isolated| S1
+    T2 -.->|Damped| S2
+    T3 -.->|Vented| S3
+    T4 -.->|Cut Off| S4

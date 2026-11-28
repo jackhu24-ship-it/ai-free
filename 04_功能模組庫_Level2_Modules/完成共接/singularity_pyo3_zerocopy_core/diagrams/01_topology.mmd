@@ -1,0 +1,2 @@
+graph TD
+    Py-->MV[Zero-Copy memoryview]-->GIL[py.allow_threads]-->Rust[Rust TMR + 1.35x]-->ZDR[ptr::write_volatile 0.00MB]

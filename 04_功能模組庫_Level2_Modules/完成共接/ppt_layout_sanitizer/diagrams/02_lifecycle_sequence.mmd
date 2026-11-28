@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    participant Caller as Caller / Orchestrator
+    participant Runner as PPTLayoutSanitizerRunner
+    participant Kernel as PPTXHygieneKernel
+    participant Engine as PPTXLayoutSanitizer
+
+    Caller->>Runner: run(input_pptx, output_pptx)
+    Runner->>Kernel: _phase1_ingress (validate path, audit placeholders & autofit)
+    Kernel-->>Runner: IngressAuditReport
+    Runner->>Kernel: _phase2_staging (VRAM < 50GB check, SHA-256 snapshot)
+    Kernel-->>Runner: StagingReceipt
+    Runner->>Engine: _phase3_compute (extract text, purge placeholders, rebuild TextBoxes, bind Blank Layout)
+    Engine->>Kernel: clamp_80pct_safe_zone + damp_vertical_overlaps (1.35x)
+    Kernel-->>Engine: Collision-Free Geometries
+    Engine-->>Runner: Sanitized .pptx + PostAuditReport
+    Runner->>Kernel: _phase4_governance (3-Pass ZDR 0.00MB + WORM SHA-256 receipt)
+    Kernel-->>Caller: PASS Receipt

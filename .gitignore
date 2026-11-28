@@ -34,6 +34,7 @@ id_dsa*
 *credential*
 *token*
 !*token_router*
+!*cake_pie*
 *.p8
 *.jks
 
@@ -94,6 +95,7 @@ venv/
 __pycache__/
 *.pyc
 dist/
+dist_diagrams/
 build/
 .next/
 *.log
@@ -176,7 +178,9 @@ memory/sovereign_*
 **/99_本機SSOT收工冷備份_Local_Snapshot/**
 mirror_sandbox/
 **/mirror_sandbox/**
+claude-motion-explainer/
 **/claude-motion-explainer/**
+**/claude-motion-explainer/
 audit_ledger/
 **/audit_ledger/**
 video_studio_cache/

@@ -1,0 +1,35 @@
+{
+  "summary": {
+    "module_id": "PG-MOD-53-PPT-LAYOUT-SANITIZER",
+    "input": "seal_sample.pptx",
+    "ingress": {
+      "file": "seal_sample.pptx",
+      "total_slides": 1,
+      "non_blank_layouts": 1,
+      "placeholder_count": 2,
+      "ghost_placeholder_count": 0,
+      "autofit_trap_count": 0,
+      "font_violations": 0,
+      "out_of_safe_zone_count": 2
+    },
+    "post_audit": {
+      "file": "seal_clean.pptx",
+      "total_slides": 1,
+      "non_blank_layouts": 0,
+      "placeholder_count": 0,
+      "ghost_placeholder_count": 0,
+      "autofit_trap_count": 0,
+      "font_violations": 0,
+      "out_of_safe_zone_count": 0
+    }
+  },
+  "zdr": {
+    "status": "ZDR_VERIFIED",
+    "passes": 3,
+    "wiped_files": 1,
+    "residual_bytes": 0,
+    "residual_mb": 0.0
+  },
+  "timestamp_utc": "2026-11-27T22:40:39Z",
+  "worm_signature": "WORM-PPT53-E7D9F6E151706B04"
+}

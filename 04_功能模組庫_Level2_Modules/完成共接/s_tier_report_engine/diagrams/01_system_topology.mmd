@@ -1,0 +1,19 @@
+graph TD
+    User([Sovereign / Business Lead]) -->|Topic + Track + Skin Theme| IngressGate[Phase 1: Intent Router & Market Data Grounding]
+
+    subgraph REPORT_ENGINE [PG-MOD-32-S-REPORT-ENGINE Core]
+        IngressGate --> TrackLock{Track Budget Lock}
+        TrackLock -->|Hackathon Track| Strict10[Lock Strict 1..10 Slides / 240s Pitch]
+        TrackLock -->|Commercial / Fund Track| Strict12[Lock Strict 1..12 Slides / BOM & ROI]
+
+        Strict10 --> LayoutKernel[Phase 2: MOD_74 Compression & 85/10/5 Restraint]
+        Strict12 --> LayoutKernel
+        LayoutKernel --> Renderer[Phase 3: Self-Contained 16:9 HTML/PDF Synthesizer]
+
+        Renderer --> GuardCheck{Page Overflow & Node <= 5 Guard}
+        GuardCheck -->|PASS (Exact Page Count)| OutputSink[Phase 4: Export Zero-Break .html/.pdf & WORM Receipt]
+        GuardCheck -->|Overflow / Clutter| DampingTrip[Trigger 1.35x Text Decimation & Safe-Frame Clip]
+    end
+
+    DampingTrip --> OutputSink
+    OutputSink --> ZDRPurge[2-Pass ZDR Memory Purge & 0.00MB Residual]

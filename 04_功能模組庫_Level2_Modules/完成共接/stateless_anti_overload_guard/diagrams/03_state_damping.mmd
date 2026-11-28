@@ -1,0 +1,16 @@
+stateDiagram-v2
+    [*] --> STATELESS_IDLE: Clean Memory Slate (0.00 MB)
+    STATELESS_IDLE --> REGISTER_FROZEN: Freeze Prior Context & Mount Active Module
+    REGISTER_FROZEN --> SILENT_RUST_PATH: Deterministic Macro (0-Token)
+    REGISTER_FROZEN --> BOUNDED_INFERENCE: Semantic Reasoning Required
+
+    BOUNDED_INFERENCE --> HYSTERESIS_WARNING: Loop >= 3 OR Sub-Threshold VRAM >= 46GB
+    HYSTERESIS_WARNING --> DAMPING_STABILIZED: Apply 1.35x Rigid Damping
+    DAMPING_STABILIZED --> EPHEMERAL_REBIRTH: Reset Context Window with Distilled Error Brief
+    EPHEMERAL_REBIRTH --> BOUNDED_INFERENCE
+
+    BOUNDED_INFERENCE --> VRAM_HARD_TRIP: VRAM >= 50.0 GB
+    VRAM_HARD_TRIP --> ZDR_3PASS_PURGE: Emergency E-STOP & Rollback
+    SILENT_RUST_PATH --> ZDR_3PASS_PURGE
+    BOUNDED_INFERENCE --> ZDR_3PASS_PURGE: Converged Pass
+    ZDR_3PASS_PURGE --> STATELESS_IDLE: 0xAA->0x55->0x00 + WORM SHA-256

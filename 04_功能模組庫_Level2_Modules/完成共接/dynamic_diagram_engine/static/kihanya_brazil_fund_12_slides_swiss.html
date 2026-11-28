@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>基翰亞巴西基金投資提案 :: 瑞士極簡白 (嚴格 1～12 頁)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #E5E3DD;
+    color: #111111;
+    font-family: "Helvetica Neue", Arial, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Strict 16:9 Slide Container (1 Slide = 1 Exact PDF Page, Swiss Editorial Theme) */
+  .slide {
+    width: 1280px;
+    height: 720px;
+    margin: 24px auto;
+    background: #F8F7F4;
+    border: 2px solid #111111;
+    padding: 48px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    page-break-after: always;
+    break-after: page;
+  }
+  .slide:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  @page {
+    size: 1280px 720px;
+    margin: 0;
+  }
+  @media print {
+    body { background: #F8F7F4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .slide { margin: 0; border: none; width: 1280px; height: 720px; }
+    #hud { display: none !important; }
+  }
+
+  /* Screen Control HUD */
+  #hud {
+    position: fixed;
+    top: 14px;
+    right: 20px;
+    background: #111111;
+    color: #F8F7F4;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    z-index: 100;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    border: 2px solid #FF4F00;
+  }
+  #hud button {
+    background: #FF4F00;
+    color: #FFFFFF;
+    border: none;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+  }
+
+  /* Swiss Grid Typography & Structure */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid #111111;
+    padding-bottom: 14px;
+  }
+  .kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #FF4F00;
+    text-transform: uppercase;
+  }
+  .title {
+    font-size: 34px;
+    font-weight: 900;
+    color: #111111;
+    margin-top: 6px;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+  }
+  .pnum {
+    font-size: 15px;
+    font-weight: 900;
+    color: #111111;
+    border: 1.5px solid #111111;
+    padding: 4px 10px;
+    background: #FFFFFF;
+  }
+  .body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 18px 0;
+  }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 600;
+    color: #555555;
+    border-top: 1px solid #111111;
+    padding-top: 10px;
+  }
+
+  /* Swiss Cards & Layout (85% Paper/Ink, 10% Sharp Borders, 5% International Orange) */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; align-items: stretch; }
+  .card {
+    background: #FFFFFF;
+    border: 1.5px solid #111111;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card.accent-top {
+    border-top: 6px solid #FF4F00;
+  }
+  .card h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #111111;
+    margin-bottom: 10px;
+  }
+  .card p {
+    font-size: 15px;
+    color: #333333;
+    line-height: 1.65;
+  }
+  .num {
+    font-size: 44px;
+    font-weight: 900;
+    color: #FF4F00;
+    line-height: 1.05;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+  }
+  .num-dark {
+    font-size: 44px;
+    font-weight: 900;
+    color: #111111;
+    line-height: 1.05;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFFFF;
+    border: 1.5px solid #111111;
+    font-size: 15px;
+  }
+  th, td {
+    padding: 15px 18px;
+    text-align: left;
+    border-bottom: 1px solid #CCCCCC;
+    border-right: 1px solid #E5E5E5;
+  }
+  th {
+    background: #111111;
+    color: #FFFFFF;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+  td.hi {
+    color: #FF4F00;
+    font-weight: 800;
+    background: #FFF8F5;
+  }
+
+  /* Tier Rows */
+  .tier-row {
+    background: #FFFFFF;
+    border: 1.5px solid #111111;
+    border-left: 8px solid #111111;
+    padding: 18px 26px;
+    font-size: 16px;
+    color: #222222;
+  }
+  .tier-row.primary {
+    border-left-color: #FF4F00;
+  }
+</style>
+</head>
+<body>
+
+  <div id="hud">
+    <span>基翰亞巴西基金｜瑞士極簡白（嚴格 1～12 頁｜1 頁 1 張）</span>
+    <button onclick="window.print()">一鍵輸出 12 頁 PDF</button>
+  </div>
+
+  <!-- PAGE 01 -->
+  <section class="slide">
+    <div class="header">
+      <span class="kicker">KIHANYA BRAZIL FUND :: INVESTMENT MEMORANDUM</span>
+      <span class="pnum">01 / 12</span>
+    </div>
+    <div class="body" style="gap:28px;">
+      <div style="display:inline-block;background:#111111;color:#FFFFFF;font-size:12px;font-weight:800;padding:6px 12px;letter-spacing:1.5px;width:fit-content;">SWISS EDITORIAL EDITION // STRICT 12-SLIDE DECK</div>
+      <h1 style="font-size:62px;font-weight:900;line-height:1.1;letter-spacing:-1.5px;color:#111111;">基翰亞巴西基金<br>拉美實體成長與結構性紅利</h1>
+      <p style="font-size:21px;color:#333333;max-width:860px;line-height:1.5;">聚焦巴西農業科技供應鏈、再生能源基建與數位金融三大高壁壘賽道，以在地深度投研與嚴格匯率風控捕捉長期超額報酬。</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:8px;border-top:2px solid #111111;padding-top:22px;">
+        <div><div class="num" style="font-size:36px;margin-bottom:4px;">US$ 1.5 億</div><div style="font-size:14px;font-weight:700;color:#444444;">目標募資規模（Hard Cap US$ 2 億）</div></div>
+        <div><div class="num-dark" style="font-size:36px;margin-bottom:4px;">20% – 24%</div><div style="font-size:14px;font-weight:700;color:#444444;">目標淨內部報酬率（Target Net IRR）</div></div>
+        <div><div class="num-dark" style="font-size:36px;margin-bottom:4px;">5 + 2 年</div><div style="font-size:14px;font-weight:700;color:#444444;">存續期（3 年投資期 + 2 年回收期）</div></div>
+      </div>
+    </div>
+    <div class="footer"><span>CONFIDENTIAL :: FOR QUALIFIED &amp; INSTITUTIONAL INVESTORS ONLY</span><span>PAGE 01 OF 12</span></div>
+  </section>
+
+  <!-- PAGE 02 -->
+  <section class="slide">
+    <div class="header">
+      <div><span class="kicker">01 :: MACRO THESIS &amp; MARKET GAP</span><h2 class="title">巴西宏觀基本面與結構性資本缺口</h2></div>
+      <span class="pnum">02 / 12</span>
+    </div>
+    <div class="body">
+      <div class="grid-3">
+        <div class="card accent-top">
+          <div><div class="num">US$ 2.2 兆</div><h3>拉美第一大經濟體與人口紅利</h3></div>
+          <p>巴西佔南美洲 GDP 逾 50%，擁有 2.15 億人口與龐大內需消費市場，全球大宗商品與糧食出口地位無可替代。</p>
+        </div>
+        <div class="card">
+          <div><div class="num-dark">&gt; 6.5%</div><h3>實質利率居高不下創造估值折價</h3></div>
+          <p>高基準利率環境使優質中型實體企業面臨銀行融資緊縮，為具備美元與跨境資本優勢的私募基金提供絕佳低估值切入點。</p>
+        </div>
+        <div class="card">
+          <div><div class="num-dark">88%</div><h3>潔淨能源佔比與綠能轉型優勢</h3></div>
+          <p>水力、風能與生質能源佔巴西總發電量近九成，成為全球AI算力中心與綠色製造供應鏈近岸外包（Nearshoring）首選。</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>Source: Banco Central do Brasil (BCB), IBGE &amp; IMF World Economic Outlook (2025–2026 Benchmark)</span><span>PAGE 02 OF 12</span></div>
+  </section>
+
+  <!-- PAGE 03 -->
+  <section class="slide">
+    <div class="header">
+      <div><span class="kicker">02 :: CORE INVESTMENT PILLARS</span><h2 class="title">三大核心投資賽道與價值創造引擎</h2></div>
+      <span class="pnum">03 / 12</span>
+    </div>
+    <div class="body">
+      <div class="grid-3">
+        <div class="card accent-top">
+          <h3>一、農業科技與冷鏈物流（40%）</h3>
+          <p>投資精準農業自動化、生物肥料與港口冷鏈倉儲基礎設施，直接受惠於全球糧食安全需求與美元計價出口現金流。</p>
+        </div>
+        <div class="card">
+          <h3>二、再生能源與分散式電網（35%）</h3>
+          <p>布局太陽能分散式發電、生質燃料（乙醇/生質柴油）與儲能系統，具備長期購電協議（PPA）穩定抗通膨收益。</p>
+        </div>
+        <div class="card">
+          <h3>三、企業級數位金融基礎設施（25%）</h3>
+          <p>依托巴西央行 PIX 即時支付生態，投資中小企業供應鏈融資、跨境結算與農業信貸 SaaS 平台，實現高毛利規模擴張。</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>KIHANYA BRAZIL FUND :: SECTOR ALLOCATION STRATEGY</span><span>PAGE 03 OF 12</span></div>
+  </section>
+
+  <!-- PAGE 04 -->
+  <section class="slide">
+    <div class="header">
+      <div><span class="kicker">03 :: THREE-BOX CAPITAL ARCHITECTURE</span><h2 class="title">三箱式跨境資本運作架構（3 秒看懂資金流）</h2></div>
+      <span class="pnum">04 / 12</span>
+    </div>
+    <div class="body">
+      <div class="grid-3">
+        <div class="card">
+          <h3>BOX 1 :: 離岸合規募資端</h3>
+          <p>&bull; 開曼群島豁免有限合夥（Cayman ELP）<br>&bull; 美元（USD）計價認購與資本催繳<br>&bull; 國際四大會計師事務所獨立審計與託管</p>
+        </div>
+        <div class="card accent-top">
+          <h3>BOX 2 :: 巴西在地執行與風控</h3>
+          <p>&bull; 巴西證監會（CVM）合規 FIP 投資載體<br>&bull; 聖保羅在地團隊執行盡調與董事會賦能<br>&bull; 動態遠期外匯（NDF）與美元營收自然對沖</p>
+        </div>
+        <div class="card">
+          <h3>BOX 3 :: 多元退出與 LP 分配</h3>
+          <p>&bull; 跨國產業巨頭策略併購（M&amp;A）退出<br>&bull; 巴西 B3 交易所或美股（NYSE/NASDAQ）上市<br>&bull; 專案現金股利與退出本利優先回流 LP</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>CROSS-BORDER FUND STRUCTURE :: CAYMAN ELP &times; BRAZIL CVM FIP</span><span>PAGE 04 OF 12</span></div>
+  </section>
+
+  <!-- PAGE 05 -->
+  <section class="slide">
+    <div class="header">
+      <div><span class="kicker">04 :: COMPETITIVE EDGE (I)</span><h2 class="title">核心壁壘（一）：匯率對沖與雙重稅務優化機制</h2></div>
+      <span class="pnum">05 / 12</span>
+    </div>
+    <div class="body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>三層匯率波動防禦盾</h3>
+          <p>針對新興市場最受關注的巴西雷亞爾（BRL）波動風險，基金採取「自然對沖 + 金融工具 + 估值安全墊」三重鎖定：<br><br>1. <strong>美元營收優先</strong>：逾 60% 標的具備大宗商品或科技出口美元收入。<br>2. <strong>滾動式 NDF 對沖</strong>：鎖定 12–18 個月預期分紅與退出匯率區間。<br>3. <strong>入場估值折價</strong>：較同業低 25%–30% 的 EV/EBITDA 倍數提供充足緩衝。</p>
+        </div>
+        <div class="card accent-top">
+          <div>
+            <div style="font-size:13px;font-weight:800;color:#555555;margin-bottom:6px;">非居民投資者（FIP 架構）資本利得預扣稅率</div>
+            <div class="num">0%</div>
+            <p style="margin-bottom:20px;">依據巴西現行稅法（Law 11.312），符合資格之外國 LP 透過 CVM 註冊之私募股權基金（FIP）投資，享有資本利得免稅優惠。</p>
+          </div>
+          <div style="border-top:1px solid #CCCCCC;padding-top:14px;">
+            <div style="font-size:13px;font-weight:800;color:#555555;">平均入場估值倍數（EV / EBITDA）</div>
+            <div style="font-size:28px;font-weight:900;color:#111111;">5.5x – 7.0x <span style="font-size:14px;font-weight:600;color:#555555;">（低於歐美同類標的逾 40%）</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>TAX &amp; FX GOVERNANCE :: BRAZIL LAW 11.312 FIP EXEMPTION FRAMEWORK</span><span>PAGE 05 OF 12</span></div>
+  </section>
+
+  <!-- PAGE 06 -->
+  <section class="slide">
+    <div class="header">
+      <div><span class="kicker">05 :: COMPETITIVE EDGE (II)</span><h2 class="title">核心壁壘（二）：在地投研網絡與三重風控門禁</h2></div>
+      <span class="pnum">06 / 12</span>
+    </div>
+    <div class="body">
+      <div class="grid-3">
+        <div class="card accent-top">
+          <div><div class="num">85%</div><h3>非公開競標專屬案源</h3></div>
+          <p>憑藉深耕聖保羅與中西部農業帶逾 12 年之家族企業與產業人脈，85% 交易為一對一獨家議價（Proprietary Deals），避免公開拍賣溢價。</p>
+        </div>
+        <div class="card">
+          <div><div class="num-dark">100%</div><h3>勞動、稅務與環境合規掃描</h3></div>
+          <p>每筆投資前強制執行巴西勞工法（CLT）、歷史稅務與 ESG 森林零砍伐合規審計，一票否決任何潛在或有負債標的。</p>
+        </div>
+        <div class="card">
+          <div><div class="num-dark">單一 &le; 15%</div><h3>集中度硬上限與分期撥款</h3></div>
+          <p>單一被投企業投資金額不超過基金總規模 15%，並綁定營運里程碑（Tranche Milestones）分期注資，嚴控下行風險。</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>RISK MANAGEMENT :: STRICT DUE DILIGENCE &amp; CONCENTRATION LIMITS</span><span>PAGE 06 OF 12</span></div>
+  </section>
+
+  <!-- PAGE 07 -->
+  <section class="slide">
+    <div class="header">
+      <div><span class="kicker">06 :: INSTITUTIONAL GOVERNANCE STACK</span><h2 class="title">機構級四層基金治理與合規監督架構</h2></div>
+      <span class="pnum">07 / 12</span>
+    </div>
+    <div class="body">
+      <div style="display:flex;flex-direction:column;gap:14px;width:100%;">
+        <div class="tier-row primary"><strong>L1 有限合夥人諮詢委員會（LPAC）</strong> &mdash; 由核心基石 LP 組成，負責審批利益衝突交易、估值政策變更與關鍵人條款監督</div>
+        <div class="tier-row"><strong>L2 投資決策委員會（Investment Committee）</strong> &mdash; 具備跨洲私募經驗之合夥人組成，採嚴格一致決或高門檻多數決把關每筆資本配置</div>
+        <div class="tier-row"><strong>L3 獨立行政管理人與託管銀行（Fund Admin &amp; Custodian）</strong> &mdash; 全球頂級基金行政機構負責淨值（NAV）核算、資本催繳（Capital Call）與現金分配</div>
+        <div class="tier-row"><strong>L4 巴西在地營運賦能與 ESG 稽核團隊</strong> &mdash; 派駐財務長（CFO）顧問與數位化 ERP 系統，按季產出透明化財務與營運儀表板</div>
+      </div>
+    </div>
+    <div class="footer"><span>GOVERNANCE :: INSTITUTIONAL FIDUCIARY STANDARDS</span><span>PAGE 07 OF 12</span></div>
+  </section>
+
+  <!-- PAGE 08 -->
+  <section class="slide">
+    <div class="header">
+      <div><span class="kicker">07 :: END-TO-END INVESTMENT LIFECYCLE</span><h2 class="title">全週期投資執行與投後價值創造流程</h2></div>
+      <span class="pnum">08 / 12</span>
+    </div>
+    <div class="body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Phase 1 &rarr; Phase 2：精準篩選與結構化交易</h3>
+          <p>&bull; <strong>案源過濾（篩選率 &lt; 3%）</strong>：每年評估逾 200 家巴西高成長企業，鎖定具正現金流與明確擴張瓶頸之標的。<br>&bull; <strong>結構化保護條款</strong>：設定優先清算權、反稀釋條款、董事會席位及關鍵事項一票否決權。</p>
+        </div>
+        <div class="card accent-top">
+          <h3>Phase 3 &rarr; Phase 4：100 天增值計畫與退出變現</h3>
+          <p>&bull; <strong>投後 100 天計畫</strong>：導入治理標準化、跨國供應鏈對接（亞洲採購與技術引進）及 Bolt-on 橫向併購。<br>&bull; <strong>多元退出路徑</strong>：在第 4–6 年透過產業龍頭併購或二級市場轉讓實現估值倍數擴張（Multiple Expansion）。</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>VALUE CREATION :: 100-DAY OPERATIONAL PLAYBOOK</span><span>PAGE 08 OF 12</span></div>
+  </section>
+
+  <!-- PAGE 09 -->
+  <section class="slide">
+    <div class="header">
+      <div><span class="kicker">08 :: PORTFOLIO ALLOCATION &amp; FEE TERMS</span><h2 class="title">資產配置權重與核心合夥條款（Fund Terms）</h2></div>
+      <span class="pnum">09 / 12</span>
+    </div>
+    <div class="body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>目標投資組合配置（10 – 12 家核心企業）</h3>
+          <p>&bull; <strong>農業科技與冷鏈物流（40% / US$ 6,000 萬）</strong>：4–5 家單筆 US$ 1,000–1,500 萬<br>&bull; <strong>再生能源與分散式電網（35% / US$ 5,250 萬）</strong>：3–4 家單筆 US$ 1,200–1,800 萬<br>&bull; <strong>企業級數位金融科技（25% / US$ 3,750 萬）</strong>：3 家單筆 US$ 1,000–1,250 萬</p>
+        </div>
+        <div class="card accent-top">
+          <h3>利益高度一致的商業條款</h3>
+          <p>&bull; <strong>管理費（Management Fee）</strong>：投資期 2.0% / 年；回收期降至 1.5% / 年（按未退出本金計算）<br>&bull; <strong>附帶權益（Carried Interest）</strong>：20%（採用歐式全基金優先還本付息制度 European Waterfall）<br>&bull; <strong>優先回報門檻（Hurdle Rate）</strong>：8.0% 年化複利（未達標 GP 不抽取任何績效分潤）<br>&bull; <strong>GP 跟投承諾</strong>：管理團隊自有資金跟投不低於基金總規模 2.0%</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>KEY TERMS :: EUROPEAN WATERFALL &amp; 8% PREFERRED RETURN</span><span>PAGE 09 OF 12</span></div>
+  </section>
+
+  <!-- PAGE 10 -->
+  <section class="slide">
+    <div class="header">
+      <div><span class="kicker">09 :: RETURN PROJECTIONS &amp; SENSITIVITY</span><h2 class="title">三情境財務回報預估與現金回流（DPI）模型</h2></div>
+      <span class="pnum">10 / 12</span>
+    </div>
+    <div class="body">
+      <div class="grid-3">
+        <div class="card">
+          <div style="font-size:13px;font-weight:800;color:#555555;">保守情境（Conservative Case）</div>
+          <div class="num-dark" style="margin-top:8px;">16.5%</div>
+          <h3>Net IRR &nbsp;|&nbsp; 1.85x MOIC</h3>
+          <p>假設巴西雷亞爾年均貶值 4%、退出倍數維持入場水準（無倍數擴張），僅依靠被投企業內生 EBITDA 成長與現金股利。</p>
+        </div>
+        <div class="card accent-top">
+          <div style="font-size:13px;font-weight:800;color:#FF4F00;">基準情境（Base Case）</div>
+          <div class="num" style="margin-top:8px;">22.0%</div>
+          <h3>Net IRR &nbsp;|&nbsp; 2.35x MOIC</h3>
+          <p>被投企業營收年複合成長 22%、透過營運賦能與橫向併購實現 1.5x–2.0x 估值倍數提升，第 4 年起進入穩定現金分配。</p>
+        </div>
+        <div class="card">
+          <div style="font-size:13px;font-weight:800;color:#555555;">樂觀情境（Upside Case）</div>
+          <div class="num-dark" style="margin-top:8px;">27.5%</div>
+          <h3>Net IRR &nbsp;|&nbsp; 2.90x MOIC</h3>
+          <p>受惠巴西央行持續降息帶動資本市場估值修復，2–3 家旗艦標的实现跨國策略高溢價併購或美股 IPO 退出。</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>FINANCIAL MODEL :: NET OF FEES, CARRIED INTEREST &amp; FX HEDGING COSTS</span><span>PAGE 10 OF 12</span></div>
+  </section>
+
+  <!-- PAGE 11 -->
+  <section class="slide">
+    <div class="header">
+      <div><span class="kicker">10 :: COMPETITIVE DIFFERENTIATION</span><h2 class="title">同業基金多維度競爭護城河對照表</h2></div>
+      <span class="pnum">11 / 12</span>
+    </div>
+    <div class="body">
+      <table>
+        <thead>
+          <tr>
+            <th>核心比較維度</th>
+            <th>基翰亞巴西基金（本基金）</th>
+            <th>大型全球新興市場基金</th>
+            <th>巴西本土單一創投機構</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>單筆投資規模與定位</strong></td>
+            <td class="hi">US$ 1,000–1,800 萬（高成長中型實體龍頭）</td>
+            <td>&gt; US$ 5,000 萬（僅能競標大型高估值標的）</td>
+            <td>&lt; US$ 300 萬（早期新創，現金流不穩）</td>
+          </tr>
+          <tr>
+            <td><strong>案源取得與估值紀律</strong></td>
+            <td class="hi">85% 獨家非公開議價（5.5x–7.0x EBITDA）</td>
+            <td>高度依賴投行公開競標（9.0x–12.0x EBITDA）</td>
+            <td>競爭激烈，燒錢速度與陣亡率高</td>
+          </tr>
+          <tr>
+            <td><strong>跨境產業賦能（亞洲 ✕ 拉美）</strong></td>
+            <td class="hi">直接對接亞洲製造設備、農科與供應鏈買家</td>
+            <td>以純財務工程為主，缺乏跨洲供應鏈整合</td>
+            <td>缺乏亞洲技術引進與跨國退出買家網絡</td>
+          </tr>
+          <tr>
+            <td><strong>LP 分配機制與風險控制</strong></td>
+            <td class="hi">歐式全基金優先還本（8% Hurdle）+ NDF 對沖</td>
+            <td>多採美式逐案分潤（Deal-by-Deal）</td>
+            <td>多以 BRL 計價，LP 自行承擔完整匯損</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer"><span>COMPETITIVE MATRIX :: KIHANYA BRAZIL FUND VS. PEERS</span><span>PAGE 11 OF 12</span></div>
+  </section>
+
+  <!-- PAGE 12 -->
+  <section class="slide">
+    <div class="header">
+      <div><span class="kicker">11 :: FUNDRAISING TIMELINE &amp; SUBSCRIPTION</span><h2 class="title">募資關帳里程碑與機構投資人認購啟動</h2></div>
+      <span class="pnum">12 / 12</span>
+    </div>
+    <div class="body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>基金募資與首波配置時程表</h3>
+          <p>&bull; <strong>Q1（First Close 首次關帳）</strong>：完成 US$ 6,000 萬基石承諾認購，啟動首批 2 個儲備農業科技專案交割。<br>&bull; <strong>Q2（Second Close 第二次關帳）</strong>：規模達 US$ 1.1 億，完成再生能源與數位金融旗艦項目注資。<br>&bull; <strong>Q3–Q4（Final Close 最終關帳）</strong>：鎖定 US$ 1.5 億目標規模（Hard Cap US$ 2 億），正式關閉認購通道。</p>
+        </div>
+        <div class="card accent-top">
+          <div>
+            <div class="num" style="font-size:32px;">啟動 LP 盡調與認購通道</div>
+            <p style="margin-bottom:18px;"><strong>最低認購門檻</strong>：機構投資人 US$ 500 萬 &nbsp;|&nbsp; 家族辦公室／合格投資人 US$ 100 萬（首期僅需實繳 25% 承諾資本）。</p>
+          </div>
+          <div style="border-top:1.5px solid #111111;padding-top:14px;">
+            <p style="font-weight:800;color:#111111;">KIHANYA BRAZIL FUND :: INVESTOR RELATIONS</p>
+            <p style="font-size:13px;color:#555555;">備索完整私募備忘錄（PPM）、LPA 法律文件與儲備專案資料庫（Data Room）權限</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>END OF INVESTMENT MEMORANDUM :: STRICT 12 PAGES VERIFIED</span><span>PAGE 12 OF 12</span></div>
+  </section>
+
+</body>
+</html>

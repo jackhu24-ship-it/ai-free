@@ -1,0 +1,31 @@
+stateDiagram-v2
+    [*] --> Idle : System Ready
+    Idle --> IngressLock : Intent Received
+    
+    state IngressLock {
+        [*] --> SelectTrack
+        SelectTrack --> Hackathon10 : Track == hackathon_10
+        SelectTrack --> Commercial12 : Track == commercial_12
+        Hackathon10 --> TargetLocked : Exact 10 Pages
+        Commercial12 --> TargetLocked : Exact 12 Pages
+    }
+
+    IngressLock --> ComputeRender : Inject Structured Data
+    
+    state ComputeRender {
+        [*] --> CheckNodeCount
+        CheckNodeCount --> RenderSlide : Nodes <= 5
+        CheckNodeCount --> TriggerDamping : Nodes > 5
+        TriggerDamping --> RenderSlide : 1.35x Decimation
+    }
+
+    ComputeRender --> AuditVerification : Render Complete
+    
+    state AuditVerification {
+        [*] --> VerifyPageCount
+        VerifyPageCount --> PassAudit : Pages == Target
+        VerifyPageCount --> E_STOP : Pages != Target
+    }
+
+    AuditVerification --> GovernancePurge : PassAudit
+    GovernancePurge --> [*] : ZDR 0.00MB & WORM Sealed

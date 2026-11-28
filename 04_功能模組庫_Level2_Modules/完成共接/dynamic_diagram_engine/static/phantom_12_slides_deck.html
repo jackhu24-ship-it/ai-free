@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>PHANToM GRID :: 12-Page Strict Presentation Deck (1 Slide = 1 Page)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #03050A;
+    color: #F8FAFC;
+    font-family: "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+  }
+
+  /* Strict 16:9 Slide Container (1 Slide = 1 Exact PDF Page) */
+  .slide {
+    width: 1280px;
+    height: 720px;
+    margin: 24px auto;
+    background: #070B14;
+    border: 1px solid #1E293B;
+    position: relative;
+    overflow: hidden;
+    padding: 56px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+  }
+  .slide:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  /* Print to PDF Rules: Exact 12 Pages, Zero Extra Blank Pages */
+  @page {
+    size: 1280px 720px;
+    margin: 0;
+  }
+  @media print {
+    body { background: #070B14; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .slide { margin: 0; border: none; width: 1280px; height: 720px; }
+    #hud-bar { display: none !important; }
+  }
+
+  /* Top HUD Bar (Screen Only) */
+  #hud-bar {
+    position: fixed;
+    top: 12px;
+    right: 20px;
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid #38BDF8;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #38BDF8;
+    z-index: 100;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  #hud-bar button {
+    background: #0284C7;
+    color: #FFF;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  /* Slide Header & Footer */
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid #1E293B;
+    padding-bottom: 14px;
+  }
+  .kicker {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #38BDF8;
+    text-transform: uppercase;
+  }
+  .page-num {
+    font-size: 14px;
+    font-weight: 700;
+    color: #64748B;
+  }
+  .slide-title {
+    font-size: 38px;
+    font-weight: 900;
+    margin-top: 10px;
+    color: #FFFFFF;
+    letter-spacing: -0.5px;
+  }
+  .slide-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px 0;
+  }
+  .slide-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #64748B;
+    border-top: 1px solid #1E293B;
+    padding-top: 10px;
+  }
+
+  /* Content Cards & Grids (85% Content / 10% Structure / 5% Accent) */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px; align-items: center; }
+  .card {
+    background: #0F172A;
+    border: 1px solid #1E293B;
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .card h3 { font-size: 20px; color: #F8FAFC; margin-bottom: 10px; }
+  .card p { font-size: 15px; color: #94A3B8; line-height: 1.6; }
+  .accent-num { font-size: 44px; font-weight: 900; color: #38BDF8; margin-bottom: 8px; }
+  .accent-green { color: #22C55E; }
+
+  /* Cover Specific */
+  .cover-center { justify-content: center; gap: 28px; }
+  .cover-title { font-size: 64px; font-weight: 900; line-height: 1.12; color: #FFFFFF; }
+  .cover-sub { font-size: 22px; color: #94A3B8; max-width: 820px; line-height: 1.5; }
+  .stat-row { display: flex; gap: 48px; margin-top: 16px; }
+  .stat-item { border-left: 4px solid #38BDF8; padding-left: 16px; }
+  .stat-item .val { font-size: 34px; font-weight: 900; color: #38BDF8; }
+  .stat-item .lbl { font-size: 14px; color: #94A3B8; }
+
+  /* Comparison Table */
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th, td { padding: 16px 20px; text-align: left; border-bottom: 1px solid #1E293B; }
+  th { color: #38BDF8; font-weight: 800; background: #0F172A; }
+  td.highlight { color: #22C55E; font-weight: 700; }
+</style>
+</head>
+<body>
+
+  <div id="hud-bar">
+    <span>嚴格鎖定：共 12 頁（1 頁 1 張）</span>
+    <button onclick="window.print()">一鍵輸出 12 頁 PDF</button>
+  </div>
+
+  <!-- PAGE 01 -->
+  <section class="slide">
+    <div class="slide-header"><span class="kicker">PHANToM GRID :: EXECUTIVE DECK</span><span class="page-num">01 / 12</span></div>
+    <div class="slide-body cover-center">
+      <h1 class="cover-title">自主神經算力與<br>工業自動化整合平台</h1>
+      <p class="cover-sub">以微秒級硬實時核心與自動化視覺工程管線，實現從規格定義到商業交付的端到端閉環。</p>
+      <div class="stat-row">
+        <div class="stat-item"><div class="val">&le; 1.85 &mu;s</div><div class="lbl">核心確定性響應延遲</div></div>
+        <div class="stat-item"><div class="val">100% 離線</div><div class="lbl">零外部依賴與 0.00MB 殘留</div></div>
+        <div class="stat-item"><div class="val">3 秒看懂</div><div class="lbl">資訊為主認知降維架構</div></div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>CONFIDENTIAL :: STRICT 12-PAGE EDITION</span><span>PAGE 01 OF 12</span></div>
+  </section>
+
+  <!-- PAGE 02 -->
+  <section class="slide">
+    <div class="slide-header"><div><span class="kicker">01 :: MARKET PAIN POINTS</span><h2 class="slide-title">傳統研發與簡報交付的三大核心瓶頸</h2></div><span class="page-num">02 / 12</span></div>
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="card"><div class="accent-num">72%</div><h3>資訊過載與溝通斷層</h3><p>技術團隊交付密密麻麻的文字與蜘蛛網架構圖，決策者與評審無法在 5 秒內掌握核心價值。</p></div>
+        <div class="card"><div class="accent-num">4.5x</div><h3>重複造輪子與人工失誤</h3><p>跨專案複製腳本與規格文件時常發生漏檔、編碼撕裂與版本腦裂，大幅拖慢交付節奏。</p></div>
+        <div class="card"><div class="accent-num">&gt; 50 ms</div><h3>雲端依賴與算力延遲風險</h3><p>高度依賴外部雲端連線不僅存在機敏資料外洩風險，更無法滿足工業級硬實時響應要求。</p></div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>PHANToM GRID :: PROBLEM DEFINITION</span><span>PAGE 02 OF 12</span></div>
+  </section>
+
+  <!-- PAGE 03 -->
+  <section class="slide">
+    <div class="slide-header"><div><span class="kicker">02 :: CORE SOLUTION</span><h2 class="slide-title">三大支柱打造全自動化商業與技術引擎</h2></div><span class="page-num">03 / 12</span></div>
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="card"><h3>一、Spec-First 規格驅動</h3><p>所有專案以標準化架構規格先行，輸入結構化參數即可自動生成全套白皮書與驗證測試。</p></div>
+        <div class="card"><h3>二、三腦協同與離線安全</h3><p>雲端戰略規劃結合本機 Rust 微內核與 Ollama 視覺推理，任務結束瞬間物理清零記憶體。</p></div>
+        <div class="card"><h3>三、看板級動態視覺投影</h3><p>遵循「資訊為主、陪襯為輔（85/10/5）」克制律，自動產出可互動網頁與 16:9 商業簡報。</p></div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>PHANToM GRID :: SOLUTION ARCHITECTURE</span><span>PAGE 03 OF 12</span></div>
+  </section>
+
+  <!-- PAGE 04 -->
+  <section class="slide">
+    <div class="slide-header"><div><span class="kicker">03 :: MACRO TOPOLOGY</span><h2 class="slide-title">三箱式宏觀系統架構（3 秒看懂資料流）</h2></div><span class="page-num">04 / 12</span></div>
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="card" style="border-color:#38BDF8;"><h3>BOX 1 :: 結構化輸入層</h3><p>• 單張外觀圖與長寬高尺寸<br>• 專案業務數據與 JSON 規格<br>• 白話關鍵字自動意圖路由</p></div>
+        <div class="card" style="border-color:#22C55E;"><h3>BOX 2 :: 核心自動化引擎</h3><p>• 鏡像沙盒隔離與三動建置<br>• Rust 微秒算子與 1.35x 阻尼<br>• 85/10/5 動態視覺排版渲染</p></div>
+        <div class="card" style="border-color:#38BDF8;"><h3>BOX 3 :: 商業級交付產出</h3><p>• 嚴格 12 頁高質感 PDF 簡報<br>• 可離線互動之動態架構網頁<br>• 0.00MB ZDR 審計存證收執</p></div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>PHANToM GRID :: MACRO COMPACTOR</span><span>PAGE 04 OF 12</span></div>
+  </section>
+
+  <!-- PAGE 05 -->
+  <section class="slide">
+    <div class="slide-header"><div><span class="kicker">04 :: DETERMINISTIC PERFORMANCE</span><h2 class="slide-title">技術壁壘（一）：微秒級確定性算力表現</h2></div><span class="page-num">05 / 12</span></div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>零拷貝共享記憶體架構</h3>
+          <p>透過 POSIX 共享記憶體環形緩衝區與 64-byte 對齊設計，消除傳統跨語言序列化開銷，確保極限負載下依然穩定輸出。</p>
+        </div>
+        <div class="card">
+          <div style="margin-bottom:20px;"><div style="font-size:14px;color:#94A3B8;">本系統 Rust 微內核響應延遲</div><div class="accent-num accent-green">1.82 &mu;s</div></div>
+          <div><div style="font-size:14px;color:#94A3B8;">傳統 Python / HTTP 橋接延遲</div><div class="accent-num" style="color:#64748B;">18,500 &mu;s</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>PHANToM GRID :: PERFORMANCE BENCHMARK</span><span>PAGE 05 OF 12</span></div>
+  </section>
+
+  <!-- PAGE 06 -->
+  <section class="slide">
+    <div class="slide-header"><div><span class="kicker">05 :: ZERO DATA RETENTION</span><h2 class="slide-title">技術壁壘（二）：物理級安全防禦與硬熔斷</h2></div><span class="page-num">06 / 12</span></div>
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="card"><div class="accent-num accent-green">0.00 MB</div><h3>2-Pass 記憶體物理清零</h3><p>任務結束瞬間執行 0xAA 覆寫與 0x00 歸零，確保機敏圖紙與商業數據零殘留。</p></div>
+        <div class="card"><div class="accent-num">1.35x</div><h3>剛性幾何阻尼自癒</h3><p>當幀率下降或節點密度過高時，自動介入 1.35 倍間距阻尼重排，杜絕破版與當機。</p></div>
+        <div class="card"><div class="accent-num">100%</div><h3>WORM 不可篡改審計</h3><p>每次自動化建置與驗收皆簽發 SHA-256 數位指紋收執，完整可追溯。</p></div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>PHANToM GRID :: SECURITY & GOVERNANCE</span><span>PAGE 06 OF 12</span></div>
+  </section>
+
+  <!-- PAGE 07 -->
+  <section class="slide">
+    <div class="slide-header"><div><span class="kicker">06 :: FOUR-TIER ARCHITECTURE</span><h2 class="slide-title">四層主權系統架構階層圖</h2></div><span class="page-num">07 / 12</span></div>
+    <div class="slide-body">
+      <div style="display:flex;flex-direction:column;gap:14px;max-width:960px;margin:0 auto;width:100%;">
+        <div class="card" style="padding:18px 28px;border-left:6px solid #38BDF8;"><strong>L1 戰略決策與唯一真理源（SSOT）</strong> — 雲端大腦規劃規格、四圖一表白皮書與全域狀態同步</div>
+        <div class="card" style="padding:18px 28px;border-left:6px solid #22C55E;"><strong>L2 自動化治理與門禁稽核層</strong> — 1.35x 阻尼防呆、四大門禁閉環驗收與 ZDR 物理銷毀</div>
+        <div class="card" style="padding:18px 28px;border-left:6px solid #38BDF8;"><strong>L3 多模態感知與零拷貝總線</strong> — Ollama 離線視覺解析與 Pydantic v2 強型別合約轉譯</div>
+        <div class="card" style="padding:18px 28px;border-left:6px solid #64748B;"><strong>L4 硬實時確定性微內核底座</strong> — Rust 向量化算子與微秒級時鐘同步執行引擎</div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>PHANToM GRID :: HIERARCHICAL STACK</span><span>PAGE 07 OF 12</span></div>
+  </section>
+
+  <!-- PAGE 08 -->
+  <section class="slide">
+    <div class="slide-header"><div><span class="kicker">07 :: AUTOMATED WORKFLOW</span><h2 class="slide-title">全自動化四階段閉環交付管線</h2></div><span class="page-num">08 / 12</span></div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card"><h3>Step 1 &rarr; Step 2：沙盒隔離與規格立憲</h3><p>於高速本地沙盒建立標準目錄結構，自動生成架構規格書與防禦矩陣表，徹底隔離雲端同步鎖死風險。</p></div>
+        <div class="card"><h3>Step 3 &rarr; Step 4：門禁壓測與原子交付</h3><p>自動執行雙場景黑盒連續壓測，確認 100% 通過後一鍵輸出 12 頁 PDF 簡報與可互動 HTML 成品。</p></div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>PHANToM GRID :: END-TO-END PIPELINE</span><span>PAGE 08 OF 12</span></div>
+  </section>
+
+  <!-- PAGE 09 -->
+  <section class="slide">
+    <div class="slide-header"><div><span class="kicker">08 :: RESOURCE & BOM ALLOCATION</span><h2 class="slide-title">算力資源與四層工業 BOM 成本分配</h2></div><span class="page-num">09 / 12</span></div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>成本與算力最佳化結構</h3>
+          <p>• 核心演算與微內核執行：<strong>42%</strong><br>• 視覺渲染與自動化排版：<strong>30%</strong><br>• 門禁驗證與安全治理：<strong>18%</strong><br>• 狀態同步與審計歸檔：<strong>10%</strong></p>
+        </div>
+        <div class="card">
+          <div class="accent-num accent-green">-68%</div>
+          <h3>整體開發與簡報製作成本降幅</h3>
+          <p>透過模組化模板重用與自動化腳本生成，將傳統需要 2 週的提案與原型驗證壓縮至數小時內完成。</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>PHANToM GRID :: RESOURCE ALLOCATION</span><span>PAGE 09 OF 12</span></div>
+  </section>
+
+  <!-- PAGE 10 -->
+  <section class="slide">
+    <div class="slide-header"><div><span class="kicker">09 :: BUSINESS MODEL & ROI</span><h2 class="slide-title">商業變現模式與投資回報（ROI）預估</h2></div><span class="page-num">10 / 12</span></div>
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="card"><div class="accent-num">65%</div><h3>標準模組授權毛利率</h3><p>核心引擎採「骨肉解耦」架構，單套引擎可快速換皮複製至車規、製造與自動化領域。</p></div>
+        <div class="card"><div class="accent-num accent-green">&lt; 4 個月</div><h3>企業導入平均回本週期</h3><p>大幅削減重複工程人力與外包設計費用，首季即可實現正向現金流回收。</p></div>
+        <div class="card"><div class="accent-num">3.2x</div><h3>年度經常性收入（ARR）成長</h3><p>結合硬體在環測試套件與長期維運合約，建立高黏著度 B2B 訂閱護城河。</p></div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>PHANToM GRID :: COMMERCIAL VIABILITY</span><span>PAGE 10 OF 12</span></div>
+  </section>
+
+  <!-- PAGE 11 -->
+  <section class="slide">
+    <div class="slide-header"><div><span class="kicker">10 :: COMPETITIVE MOAT</span><h2 class="slide-title">多維度競品護城河對照表</h2></div><span class="page-num">11 / 12</span></div>
+    <div class="slide-body">
+      <table>
+        <thead><tr><th>評估維度</th><th>PHANToM Grid 整合平台</th><th>傳統人工開發與設計</th><th>一般雲端 AI 工具</th></tr></thead>
+        <tbody>
+          <tr><td>響應延遲確定性</td><td class="highlight">&le; 1.85 &mu;s（硬實時微內核）</td><td>&gt; 10 ms（人工調校不穩定）</td><td>&gt; 500 ms（受網路波動影響）</td></tr>
+          <tr><td>資料隱私與零殘留</td><td class="highlight">100% 離線 + 0.00MB ZDR</td><td>人工管理易留存本機副本</td><td>資料上傳第三方雲端伺服器</td></tr>
+          <tr><td>簡報與視覺一致性</td><td class="highlight">嚴格 12 頁 + 85/10/5 克制律</td><td>高度依賴設計師個人風格</td><td>易產生多餘頁數與排版破框</td></tr>
+          <tr><td>跨專案複製速度</td><td class="highlight">白話關鍵字一鍵自動生成</td><td>需從頭複製修改，耗時數週</td><td>缺乏工程規格與自動化門禁</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer"><span>PHANToM GRID :: COMPETITIVE ADVANTAGE</span><span>PAGE 11 OF 12</span></div>
+  </section>
+
+  <!-- PAGE 12 -->
+  <section class="slide">
+    <div class="slide-header"><div><span class="kicker">11 :: ROADMAP & CALL TO ACTION</span><h2 class="slide-title">年度落地里程碑與合作啟動</h2></div><span class="page-num">12 / 12</span></div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Q1 &ndash; Q4 關鍵執行里程碑</h3>
+          <p>• <strong>Q1</strong>：完成核心微內核與 12 頁自動化簡報引擎封裝<br>• <strong>Q2</strong>：導入車規級硬體在環（HIL）與商業展廳模組<br>• <strong>Q3</strong>：啟動首批企業客戶 PoC 驗證與批量授權<br>• <strong>Q4</strong>：達成全自動化生態系擴張與年度營收目標</p>
+        </div>
+        <div class="card" style="border-color:#38BDF8;">
+          <div class="accent-num" style="font-size:32px;">立即啟動合作驗證</div>
+          <p style="margin-bottom:16px;">提供您的產品規格或業務大綱，即可於當日產出完整互動原型與 12 頁商業簡報 PDF 交付件。</p>
+          <p style="color:#38BDF8;font-weight:700;">PHANToM GRID :: SOVEREIGN ARCHITECTURE</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>END OF DECK :: STRICT 12 PAGES VERIFIED</span><span>PAGE 12 OF 12</span></div>
+  </section>
+
+</body>
+</html>

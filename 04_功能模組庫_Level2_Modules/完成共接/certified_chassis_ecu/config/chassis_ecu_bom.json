@@ -1,0 +1,34 @@
+{
+  "product": "Drive-by-Wire Domain ECU v1.0 (ASIL-D / MIL-STD-461G)",
+  "pcb_stackup": "8-Layer High-Tg FR-4 ENIG 2oz Copper + Blind/Buried Vias",
+  "tiers": [
+    {
+      "tier": "L1_Compute_MCU",
+      "items": "Infineon AURIX TC397 + Jetson Orin NX Ind + SRAM PUF",
+      "proto_usd": 485.0,
+      "mass_10k_usd": 310.0
+    },
+    {
+      "tier": "L2_Power_Isolation",
+      "items": "6-Phase SiC MOSFET + Isolated CAN-FD + TVS",
+      "proto_usd": 142.0,
+      "mass_10k_usd": 78.0
+    },
+    {
+      "tier": "L3_PCB_Thermal_Chassis",
+      "items": "8L ENIG PCB + CNC 6061-T6 Liquid-Cooled Shield",
+      "proto_usd": 165.0,
+      "mass_10k_usd": 64.0
+    },
+    {
+      "tier": "L4_HIL_Provisioning",
+      "items": "HIL Harness + Anti-Tamper Seal + WORM Provisioning",
+      "proto_usd": 58.0,
+      "mass_10k_usd": 22.0
+    }
+  ],
+  "total_proto_usd": 850.0,
+  "total_mass_10k_usd": 474.0,
+  "target_msrp_usd": 1450.0,
+  "gross_margin_10k_pct": 67.31
+}

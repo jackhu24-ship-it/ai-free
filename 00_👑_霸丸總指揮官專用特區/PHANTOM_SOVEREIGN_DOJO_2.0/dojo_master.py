@@ -270,6 +270,42 @@ def open_four_charts_board():
     webbrowser.open(f"file:///{os.path.abspath(html_path)}")
     time.sleep(1)
 
+def open_billboard_4k_studio():
+    html_path = os.path.join(
+        repo_root,
+        "04_功能模組庫_Level2_Modules",
+        "dynamic_diagram_engine",
+        "static",
+        "phantom_billboard_4k_studio.html",
+    )
+    print(f"\n🌐 正在開啟 PG-MOD-31 4K 裸眼3D廣告看板 Pro 攝影棚：{html_path}")
+    webbrowser.open(f"file:///{os.path.abspath(html_path)}")
+    time.sleep(1)
+
+def open_content_first_executive_deck():
+    html_path = os.path.join(
+        repo_root,
+        "04_功能模組庫_Level2_Modules",
+        "dynamic_diagram_engine",
+        "static",
+        "content_first_executive_deck.html",
+    )
+    print(f"\n🌐 正在開啟 PG-MOD-31 85/10/5 資訊為主高管決策簡報：{html_path}")
+    webbrowser.open(f"file:///{os.path.abspath(html_path)}")
+    time.sleep(1)
+
+def open_brazil_fund_deck():
+    html_path = os.path.join(
+        repo_root,
+        "04_功能模組庫_Level2_Modules",
+        "dynamic_diagram_engine",
+        "static",
+        "kihanya_brazil_fund_12_slides_swiss.html",
+    )
+    print(f"\n🌐 正在開啟基翰亞巴西基金投資提案（瑞士極簡白嚴格 12 頁）：{html_path}")
+    webbrowser.open(f"file:///{os.path.abspath(html_path)}")
+    time.sleep(1)
+
 def open_7inch_sovereign_hud():
     import urllib.request
 
@@ -475,6 +511,9 @@ def main_loop():
         print("  [34] 📱 (7吋) 開啟 7 吋觸控掌上戰情台 (hud ➔ :9091/hud 急診進度條 / 8% 語音閘門 / $0 瀑布)")
         print("  [35] 📲 (行動) 開啟行動指揮艙擴充面板 (addon ➔ :9091/addon Token調度/賽事工廠/4K攝影棚)")
         print("  [36] 👑 (工作室) 開啟統帥實務工程作業工作室 (studio ➔ :9091/studio 簡報/表單/SOP/CAD/硬體/軟體)")
+        print("  [37] 🎬 (4K看板) 開啟 4K 廣告看板 Pro 攝影棚 (billboard ➔ 4K 裸眼3D/80%安全框/60FPS錄製)")
+        print("  [38] 📑 (高管簡報) 開啟 85/10/5 資訊為主高管決策簡報 (deck ➔ 35%留白/三箱架構/高管指標)")
+        print("  [39] 🇧🇷 (巴西基金) 開啟基翰亞巴西基金投資提案 (brazil_fund ➔ 瑞士極簡白/嚴格12頁/1頁1張/0%利得稅)")
         print("  [0]  🚪 退出練功房\n")
         print("=" * 86)
         choice = input("👑 請統帥下達作戰指令 [數字代號]: ").strip()
@@ -559,6 +598,12 @@ def main_loop():
             open_mobile_addon_panel()
         elif choice in ["36", "studio", "sovereign_studio"]:
             open_sovereign_engineering_studio()
+        elif choice in ["37", "billboard", "billboard_studio", "4k"]:
+            open_billboard_4k_studio()
+        elif choice in ["38", "executive_deck", "exec_deck", "deck"]:
+            open_content_first_executive_deck()
+        elif choice in ["39", "brazil_fund", "brazil", "kihanya", "fund"]:
+            open_brazil_fund_deck()
         elif choice == "0":
             print("\n🫡 指揮所待命中，恭送最高統帥 Jack Hu（霸丸哥）！")
             break
@@ -575,5 +620,11 @@ if __name__ == "__main__":
         open_mobile_addon_panel()
     elif len(sys.argv) > 1 and sys.argv[1] in ("--studio", "--sovereign_studio"):
         open_sovereign_engineering_studio()
+    elif len(sys.argv) > 1 and sys.argv[1] in ("--billboard", "--4k"):
+        open_billboard_4k_studio()
+    elif len(sys.argv) > 1 and sys.argv[1] in ("--deck", "--exec_deck"):
+        open_content_first_executive_deck()
+    elif len(sys.argv) > 1 and sys.argv[1] in ("--fund", "--brazil", "--kihanya"):
+        open_brazil_fund_deck()
     else:
         main_loop()

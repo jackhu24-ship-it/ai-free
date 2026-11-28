@@ -1,0 +1,17 @@
+﻿sequenceDiagram
+    participant HUD as HUD 127.0.0.1:9091
+    participant Runner as M320 Runner
+    participant LLM as Local Rust LLM (Pass-1)
+    participant Kernel as Register Kernel (Pass-2)
+    participant Gate as Human Gate (<=8%)
+    HUD->>Runner: trigger M320
+    Runner->>LLM: full script, no chunking
+    LLM-->>Runner: hierarchy matrix + glossary
+    loop per segment
+        Runner->>Kernel: line + rank tensor
+        Kernel-->>Runner: translation + confidence
+    end
+    Runner->>Gate: lowest-confidence segments, capped at 8%
+    Gate-->>Runner: one-key override
+    Runner->>Runner: ZDR 0xAA -> 0x00
+    Runner-->>HUD: green light + receipt

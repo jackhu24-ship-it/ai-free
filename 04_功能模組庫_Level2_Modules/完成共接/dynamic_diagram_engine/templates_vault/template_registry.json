@@ -1,0 +1,217 @@
+{
+  "registry_version": "1.1.0",
+  "design_constitution": "Content First (85% Neutral / 10% Structure / 5% Accent, <= 5 Nodes/Slide)",
+  "vault_path": "04_功能模組庫_Level2_Modules/dynamic_diagram_engine/templates_vault/",
+  "saved_templates": [
+    {
+      "template_id": "tpl_billboard_luxury",
+      "alias_keywords": [
+        "黑金高奢風",
+        "黑金版",
+        "高奢簡報",
+        "黑金高奢",
+        "黑金旗艦"
+      ],
+      "default_pages": 8,
+      "page_structure": [
+        "P1: 看板級封面與核心主張",
+        "P2: 痛點數據與市場缺口",
+        "P3: 解決方案與核心價值",
+        "P4: 三箱式宏觀架構圖",
+        "P5: 實機動態展示與互動數據",
+        "P6: 商業模式與 ROI 成本結構",
+        "P7: 競品對比與技術護城河",
+        "P8: 里程碑路線圖與行動呼籲"
+      ],
+      "file": "tpl_titanium_gold.html",
+      "aspect_ratio": "16:9",
+      "best_for": "產品發表、商業提案、高管決策匯報"
+    },
+    {
+      "template_id": "tpl_swiss_clean",
+      "alias_keywords": [
+        "瑞士極簡風",
+        "極簡白",
+        "白皮書風",
+        "瑞士極簡",
+        "瑞士白"
+      ],
+      "default_pages": 12,
+      "page_structure": [
+        "P1: 白皮書首頁與架構宣言",
+        "P2: 執行摘要與核心衡量指標",
+        "P3: 系統拓撲與資料流向",
+        "P4: 微內核延遲與剛性阻尼驗證",
+        "P5: 記憶體安全與 2-Pass ZDR 規範",
+        "P6: 多節點分流與狀態總線",
+        "P7: 故障安全與看門狗機制",
+        "P8: 財務 ROI 與運算成本節省",
+        "P9: 企業整合與 API 規格",
+        "P10: 驗收門禁與單元閉環基準",
+        "P11: 法律合規與資安認證",
+        "P12: 附錄與技術名詞對照"
+      ],
+      "file": "tpl_swiss_editorial.html",
+      "aspect_ratio": "16:9",
+      "best_for": "財務 ROI 分析、技術白皮書、結構化流程圖、審計報告"
+    },
+    {
+      "template_id": "tpl_4k_billboard_single",
+      "alias_keywords": [
+        "4K看板風",
+        "廣告看板",
+        "單頁看板",
+        "4K海報"
+      ],
+      "default_pages": 1,
+      "page_structure": [
+        "P1: 4K 巨幕廣告看板全幅視覺與三大關鍵指標"
+      ],
+      "file": "tpl_billboard_single.html",
+      "aspect_ratio": "16:9",
+      "best_for": "戶外 4K/8K 巨幕、展會大屏、商業海報"
+    },
+    {
+      "template_id": "tpl_cyber_hud",
+      "alias_keywords": [
+        "賽博藍",
+        "戰術風",
+        "微內核架構",
+        "壓測專用",
+        "戰情看板",
+        "HUD風"
+      ],
+      "default_pages": 8,
+      "page_structure": [
+        "P1: 戰術首頁與微內核握手",
+        "P2: 實時遙測熱力圖",
+        "P3: 延遲直方圖與 SRAM 駐留",
+        "P4: 顯存氣囊與熔斷守衛",
+        "P5: 混沌注入與抗干擾表現",
+        "P6: IPC 零拷貝通訊狀態",
+        "P7: ZDR 物理銷毀審計收執",
+        "P8: 系統就緒與交接指令"
+      ],
+      "file": "tpl_cyber_hud.html",
+      "aspect_ratio": "16:9",
+      "best_for": "微內核架構、即時壓測遙測、低延遲戰術控制台、SRE監控"
+    },
+    {
+      "template_id": "tpl_strict_12_slides",
+      "alias_keywords": [
+        "嚴格12頁",
+        "12頁簡報",
+        "標準12頁",
+        "商業提案12頁",
+        "12P簡報"
+      ],
+      "default_pages": 12,
+      "page_structure": [
+        "P01: 看板級封面與核心主張 (Cover)",
+        "P02: 市場痛點數據與傳統瓶頸 (Pain Points)",
+        "P03: 核心解決方案三大支柱 (Solution)",
+        "P04: 三箱式宏觀系統架構圖 (Macro Topology)",
+        "P05: 技術壁壘一：微秒級硬實時確定性 (Performance)",
+        "P06: 技術壁壘二：0.00MB ZDR 物理銷毀與防熔斷 (Security)",
+        "P07: 四層主權系統架構階層圖 (Architecture Stack)",
+        "P08: 全自動化四階段閉環管線 (Pipeline)",
+        "P09: 算力資源與四層工業 BOM 成本結構 (BOM Allocation)",
+        "P10: 商業模式與 ROI 財務回本預估 (ROI & Financials)",
+        "P11: 多維度競品護城河對照表 (Competitive Moat)",
+        "P12: 年度里程碑路線圖與合作邀約 (Roadmap & CTA)"
+      ],
+      "file": "tpl_strict_12_slides.html",
+      "aspect_ratio": "16:9",
+      "best_for": "商業與技術提案完整閉環、評審路演、融資招商、嚴格 1 頁 1 張"
+    },
+    {
+      "template_id": "tpl_hackathon_10_slides",
+      "group": "Group 1: Hackathon Tactical (1-10 Pages)",
+      "alias_keywords": [
+        "黑客賽事簡報",
+        "比賽簡報",
+        "黑客松簡報",
+        "10頁簡報",
+        "10P簡報",
+        "賽事簡報"
+      ],
+      "default_pages": 10,
+      "page_structure": [
+        "P01: 賽事看板封面與 3 項極限算力指標 (Cover)",
+        "P02: 實戰痛點雷擊與極端工況失敗案例 (Problem)",
+        "P03: 核心破局方案與端到端閉環宣言 (Solution)",
+        "P04: 三箱式宏觀架構圖（評審 3 秒看懂）(3-Box Architecture)",
+        "P05: 硬核技術壁壘一：微秒延遲與零拷貝實測 (Performance)",
+        "P06: 硬核技術壁壘二：1.35x 阻尼與 0.00MB ZDR (Security)",
+        "P07: Live Demo 黃金路徑（120 秒零失誤流程）(Live Demo)",
+        "P08: 四大門禁閉環與混沌故障壓測收執 (Chaos Gates)",
+        "P09: 落地應用場景與商業變現潛力 (Viability)",
+        "P10: 核心競爭壁壘總結與現場問答就緒 (Conclusion & Q&A)"
+      ],
+      "file": "tpl_hackathon_10_slides.html",
+      "aspect_ratio": "16:9",
+      "best_for": "黑客松路演、競賽決賽、評審 4 分鐘 (240s) 極速說服、硬核算子實機演示"
+    },
+    {
+      "template_id": "tpl_ai_industrial_design_12_slides",
+      "group": "Group 2: Commercial & Proposal Deck (Strict 12 Pages)",
+      "alias_keywords": [
+        "AI工業設計簡報",
+        "工業設計自動化簡報",
+        "CAD設計簡報",
+        "BOM簡報",
+        "工業平台簡報"
+      ],
+      "default_pages": 12,
+      "page_structure": [
+        "P01: 單張草圖直通量產封面與核心數據 (Cover)",
+        "P02: 工業設計製造三大黑洞與 TAM/SAM 市場數據 (Pain Points & TAM)",
+        "P03: 雙軌 CAD ✕ 視覺 ✕ BOM 三大破局引擎 (Core Solution)",
+        "P04: 三箱式跨領域自動化架構資料流 (System Architecture)",
+        "P05: 技術壁壘一：CAD 精密公差與影視質感雙軌合一 (Moat I)",
+        "P06: 技術壁壘二：企業級圖紙保密與 0.00MB ZDR 清零 (Moat II)",
+        "P07: 平台四層產品技術階層堆疊架構 (Platform Stack)",
+        "P08: 客戶零門檻操作四步驟管線 (Customer Workflow)",
+        "P09: 四層穿透式工業 BOM 成本結構範例 (BOM Penetration)",
+        "P10: 商業模式與製造業 ROI 財務回本預估 (Business Model & ROI)",
+        "P11: 市場競品多維度對照表 (Competitive Moat)",
+        "P12: 未來 12 個月商業里程碑與 PoC 啟動 (Roadmap & CTA)"
+      ],
+      "file": "tpl_ai_industrial_design_12_slides.html",
+      "aspect_ratio": "16:9",
+      "market_grounding": "Global CAD & Industrial Design Market ($148B, CAGR 11.4%, 2025-2026)",
+      "best_for": "工業自動化、B2B 製造業、CAD/CAM 軟硬整合、高管投資人提案"
+    },
+    {
+      "template_id": "tpl_kihanya_brazil_fund_12_slides_swiss",
+      "group": "Group 2: Commercial & Proposal Deck (Strict 12 Pages)",
+      "alias_keywords": [
+        "基翰亞巴西基金",
+        "巴西基金簡報",
+        "拉美基金簡報",
+        "私募基金提案",
+        "巴西投資簡報",
+        "瑞士極簡白巴西基金"
+      ],
+      "default_pages": 12,
+      "page_structure": [
+        "P01: 看板級投資封面與 3 項關鍵指標 (Target Size, Net IRR, Term)",
+        "P02: 巴西宏觀基本面與結構性資本缺口 (Macro & Gap)",
+        "P03: 三大核心投資賽道與價值創造引擎 (AgTech, Renewables, FinTech)",
+        "P04: 三箱式跨境資本運作架構 (Cayman ELP -> Brazil CVM FIP -> Cash Return)",
+        "P05: 核心壁壘一：匯率對沖與雙重稅務優化 (NDF & Law 11.312 0% WHT)",
+        "P06: 核心壁壘二：在地投研網絡與三重風控門禁 (85% Proprietary, CLT/Tax/ESG Audit)",
+        "P07: 機構級四層基金治理與合規監督架構 (LPAC, IC, Fund Admin, ESG)",
+        "P08: 全週期投資執行與投後價值創造流程 (100-Day Playbook & M&A/IPO Exit)",
+        "P09: 資產配置權重與核心合夥條款 (Fund Terms, 2/20 Fee, 8% Hurdle)",
+        "P10: 三情境財務回報預估與現金回流模型 (Conservative, Base 22% Net IRR, Upside)",
+        "P11: 同業基金多維度競爭護城河對照表 (Competitive Moat vs. Global & Local PE)",
+        "P12: 募資關帳里程碑與機構投資人認購啟動 (Q1-Q4 Closings & IR Access)"
+      ],
+      "file": "tpl_kihanya_brazil_fund_12_slides_swiss.html",
+      "aspect_ratio": "16:9",
+      "theme": "swiss_editorial",
+      "best_for": "私募基金募集、跨境拉美投資、機構 LP 路演、瑞士極簡白高階決策"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+[package]
+name = "singularity_pyo3_core"
+version = "5.0.0"
+edition = "2021"
+
+[lib]
+name = "singularity_pyo3_core"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.21", features = ["extension-module"] }

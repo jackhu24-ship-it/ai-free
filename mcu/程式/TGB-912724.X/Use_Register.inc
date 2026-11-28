@@ -12,6 +12,16 @@ Interrupt_Vector		EQU	0x18
 No_Key				EQU	0x00
 Top_Key				EQU	0x20
 Bottom_Key  			EQU	0x10
+
+;==============================================================================
+; Extra Vehicle CAN RX (RXF1 -> RXB0) & ZLG Echo TX (TXB1) Configurable IDs
+; Standard 11-bit ID packing: SIDH = (ID >> 3), SIDL = ((ID & 0x07) << 5)
+; Default RX ID = 0x200 -> SIDH = 0x40 (B'01000000'), SIDL = 0x00 (B'00000000')
+; Default Echo TX ID = 0x201 -> SIDH = 0x40 (B'01000000'), SIDL = 0x20 (B'00100000')
+EXT_CAN_RX_SIDH			EQU	B'01000000'				; Default RX ID = 0x200
+EXT_CAN_RX_SIDL			EQU	B'00000000'				; 11-bit Standard Mode
+EXT_CAN_ECHO_SIDH		EQU	B'01000000'				; Default Echo TX ID = 0x201
+EXT_CAN_ECHO_SIDL		EQU	B'00100000'				; 11-bit Standard Mode
 			
 ;TXB0_IDL_Data			EQU	20H
 ;TXB0_IDH_Data			EQU	42H	
@@ -83,14 +93,21 @@ Delay_Counter3			EQU	RAM_TOP+0x17
 Gear_Register			EQU	RAM_TOP+0x20
 Speed_Register_Low		EQU	RAM_TOP+0x21
 Speed_Register_High		EQU	RAM_TOP+0x22
-;Pedal_Error_Buffer1		EQU	RAM_TOP+0x23	
-;Engine1_Count			EQU	RAM_TOP+0x24
-;Engine2_Count			EQU	RAM_TOP+0x25		
+Ext_CAN_D0			EQU	RAM_TOP+0x26				; Extra CAN RX Byte 0 (0x200)
+Ext_CAN_D1			EQU	RAM_TOP+0x27				; Extra CAN RX Byte 1
+Ext_CAN_D2			EQU	RAM_TOP+0x28				; Extra CAN RX Byte 2
+Ext_CAN_D3			EQU	RAM_TOP+0x29				; Extra CAN RX Byte 3
+Ext_CAN_D4			EQU	RAM_TOP+0x2A				; Extra CAN RX Byte 4
+Ext_CAN_D5			EQU	RAM_TOP+0x2B				; Extra CAN RX Byte 5
+Ext_CAN_D6			EQU	RAM_TOP+0x2C				; Extra CAN RX Byte 6
+Ext_CAN_D7			EQU	RAM_TOP+0x2D				; Extra CAN RX Byte 7
+Ext_CAN_DLC			EQU	RAM_TOP+0x2E				; Extra CAN RX DLC (0..8)
 ;==============================================================================
 #DEFINE Mode_Change_Flag			Flag0,0			
 #DEFINE Set_500ms_Flag				Flag0,1	
 #DEFINE Set_Speed_Zero_Flag			Flag0,2
 #DEFINE Gear_P_Status_Flag			Flag0,3		
+#DEFINE Ext_CAN_RX_Flag				Flag0,4				; Latched on Extra CAN RX (0x200)
 ;==============================================================================		
 ; Macro Status
 Bank0		MACRO

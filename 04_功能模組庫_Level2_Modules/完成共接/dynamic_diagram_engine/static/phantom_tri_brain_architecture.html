@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHANToM GRID :: Tri-Brain Autonomous Architecture (PG-MOD-31)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #060913;
+    color: #E2E8F0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+    overflow: hidden;
+    user-select: none;
+  }
+  #topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    background: #0B1120;
+    border-bottom: 1px solid #1E293B;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    position: relative;
+    z-index: 10;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #38BDF8;
+  }
+  .pulse-dot {
+    width: 10px;
+    height: 10px;
+    background: #22C55E;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #22C55E;
+    animation: pulseGlow 1.5s infinite;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.35); opacity: 0.65; }
+  }
+  .controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn {
+    background: #1E293B;
+    color: #CBD5E1;
+    border: 1px solid #334155;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn:hover, .btn.active {
+    background: #0284C7;
+    color: #FFFFFF;
+    border-color: #38BDF8;
+  }
+  .badge {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ADE80;
+    border: 1px solid rgba(74, 222, 128, 0.4);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  #canvas-wrap {
+    width: 100vw;
+    height: calc(100vh - 54px);
+    background-image:
+      radial-gradient(circle at 50% 45%, rgba(14, 165, 233, 0.08) 0%, transparent 65%),
+      linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    max-width: 1280px;
+    max-height: 760px;
+  }
+  .zone-box {
+    fill: rgba(15, 23, 42, 0.55);
+    stroke: #1E293B;
+    stroke-width: 1.5;
+    stroke-dasharray: 6 4;
+    rx: 14;
+  }
+  .zone-title {
+    fill: #64748B;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .flow-edge {
+    fill: none;
+    stroke: #38BDF8;
+    stroke-width: 2.2;
+    stroke-dasharray: 8 6;
+    animation: dashFlow 1.1s linear infinite;
+    opacity: 0.65;
+    transition: all 0.25s;
+  }
+  .flow-edge.fast {
+    stroke: #22C55E;
+    animation-duration: 0.55s;
+  }
+  .flow-edge.zdr {
+    stroke: #F59E0B;
+    animation-duration: 0.9s;
+  }
+  .flow-edge.highlight {
+    stroke: #FFFFFF;
+    stroke-width: 3.8;
+    opacity: 1;
+    filter: drop-shadow(0 0 8px #38BDF8);
+  }
+  .flow-edge.dimmed {
+    opacity: 0.15;
+  }
+  @keyframes dashFlow {
+    to { stroke-dashoffset: -28; }
+  }
+  .edge-tag {
+    fill: #94A3B8;
+    font-size: 10px;
+    text-anchor: middle;
+    font-weight: 600;
+  }
+  .node-group {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  .node-card {
+    fill: #0F172A;
+    stroke: #38BDF8;
+    stroke-width: 1.8;
+    rx: 10;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
+    transition: all 0.2s;
+  }
+  .node-group.emerald .node-card { stroke: #22C55E; }
+  .node-group.amber .node-card { stroke: #F59E0B; }
+  .node-group.purple .node-card { stroke: #A855F7; }
+  .node-group:hover .node-card, .node-group.selected .node-card {
+    fill: #1E293B;
+    stroke-width: 3;
+    filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.6));
+  }
+  .node-title {
+    fill: #F8FAFC;
+    font-size: 13px;
+    font-weight: 700;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+  .node-sub {
+    fill: #94A3B8;
+    font-size: 10.5px;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+  #inspector {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 340px;
+    background: rgba(11, 17, 32, 0.94);
+    border: 1px solid #38BDF8;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    display: none;
+  }
+  #inspector-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #1E293B;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  #ins-title {
+    margin: 0;
+    font-size: 14px;
+    color: #38BDF8;
+  }
+  #ins-close {
+    background: none;
+    border: none;
+    color: #94A3B8;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  #ins-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .metric-pill {
+    background: #1E293B;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+  }
+  .metric-pill span {
+    display: block;
+    color: #4ADE80;
+    font-weight: 700;
+    font-size: 13px;
+    margin-top: 2px;
+  }
+  #ins-desc {
+    margin: 0;
+    font-size: 12px;
+    color: #CBD5E1;
+    line-height: 1.55;
+  }
+</style>
+</head>
+<body>
+  <div id="topbar">
+    <div class="brand">
+      <div class="pulse-dot"></div>
+      <span>PHANToM GRID :: PG-MOD-31 DYNAMIC ARCHITECTURE FLOW</span>
+    </div>
+    <div class="controls">
+      <button class="btn active" onclick="setFlowSpeed(1.0, this)">Nominal (1.0x)</button>
+      <button class="btn" onclick="setFlowSpeed(0.45, this)">Turbo Burst (2.2x)</button>
+      <button class="btn" onclick="triggerDampingDemo(this)">Simulate 1.35x Damping</button>
+      <div class="badge" id="status-badge">ZDR: 0.00MB | 60 FPS</div>
+    </div>
+  </div>
+
+  <div id="canvas-wrap">
+    <svg viewBox="0 0 1160 660">
+      <defs>
+        <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+        </marker>
+        <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E" />
+        </marker>
+        <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B" />
+        </marker>
+      </defs>
+
+      <!-- Architectural Zones -->
+      <rect class="zone-box" x="40" y="35" width="320" height="585" />
+      <text class="zone-title" x="60" y="62">ZONE 1 :: CLOUD STRATEGY & SSOT</text>
+
+      <rect class="zone-box" x="410" y="35" width="340" height="585" />
+      <text class="zone-title" x="430" y="62">ZONE 2 :: LOCAL TRI-BRAIN CORE</text>
+
+      <rect class="zone-box" x="800" y="35" width="320" height="585" />
+      <text class="zone-title" x="820" y="62">ZONE 3 :: GOVERNANCE & OUTPUT</text>
+
+      <!-- Animated Edges -->
+      <path class="flow-edge" data-from="CLOUD_HQ" data-to="SANDBOX" d="M 290 155 C 350 155, 380 155, 460 155" marker-end="url(#arrow-cyan)" />
+      <text class="edge-tag" x="375" y="143">Spec-First AST</text>
+
+      <path class="flow-edge fast" data-from="PTP_BUS" data-to="OLLAMA" d="M 580 315 L 580 265" marker-end="url(#arrow-green)" />
+      <path class="flow-edge fast" data-from="PTP_BUS" data-to="RUST_KERNEL" d="M 580 385 L 580 445" marker-end="url(#arrow-green)" />
+      <text class="edge-tag" x="635" y="420">&lt;= 50us Sync</text>
+
+      <path class="flow-edge fast" data-from="OLLAMA" data-to="RUST_KERNEL" d="M 495 265 C 445 330, 445 380, 495 445" marker-end="url(#arrow-green)" />
+      <text class="edge-tag" x="448" y="355">/dev/shm</text>
+
+      <path class="flow-edge" data-from="RUST_KERNEL" data-to="HUD_RENDER" d="M 695 485 C 760 485, 780 155, 850 155" marker-end="url(#arrow-cyan)" />
+      <text class="edge-tag" x="775" y="295">60 FPS Stream</text>
+
+      <path class="flow-edge" data-from="RUST_KERNEL" data-to="HANDOFF" d="M 695 505 C 765 505, 785 350, 850 350" marker-end="url(#arrow-cyan)" />
+      <text class="edge-tag" x="780" y="445">SHA-256 Diff</text>
+
+      <path class="flow-edge zdr" data-from="RUST_KERNEL" data-to="ZDR_VAULT" d="M 695 525 L 850 525" marker-end="url(#arrow-amber)" />
+      <text class="edge-tag" x="772" y="514">2-Pass Wipe</text>
+
+      <path class="flow-edge" data-from="HANDOFF" data-to="SSOT_REPO" d="M 850 370 C 620 620, 380 620, 290 525" marker-end="url(#arrow-cyan)" />
+      <text class="edge-tag" x="575" y="598">Atomic Truth Sync (handoff.md)</text>
+
+      <!-- Nodes: Zone 1 -->
+      <g class="node-group purple" data-id="CLOUD_HQ" data-latency="120 ms" data-spec="Gemini ✕ NotebookLM" data-desc="Strategic Brain & Constitutional Architect. Generates Spec-First 4-Charts-1-Table whitepapers and dispatches verified AST blueprints." transform="translate(90, 115)">
+        <rect class="node-card" width="200" height="76" />
+        <text class="node-title" x="100" y="34">CLOUD HQ BRAIN</text>
+        <text class="node-sub" x="100" y="54">Spec-First &amp; Whitepaper</text>
+      </g>
+
+      <g class="node-group" data-id="SSOT_REPO" data-latency="0.8 ms" data-spec="G:\260803_opencode" data-desc="Single Source of Truth (SSOT) Mother Repository & handoff.md state ledger. Eliminates context split across sessions." transform="translate(90, 480)">
+        <rect class="node-card" width="200" height="76" />
+        <text class="node-title" x="100" y="34">SSOT MOTHER REPO</text>
+        <text class="node-sub" x="100" y="54">handoff.md &amp; Level 2 Modules</text>
+      </g>
+
+      <!-- Nodes: Zone 2 -->
+      <g class="node-group" data-id="SANDBOX" data-latency="4.2 ms" data-spec="LAW-ENG-09 Isolation" data-desc="Local C-Drive Mirror Sandbox. Prevents Google Drive file locks during rapid compilation and 4-gate stress testing." transform="translate(465, 115)">
+        <rect class="node-card" width="230" height="76" />
+        <text class="node-title" x="115" y="34">MIRROR SANDBOX</text>
+        <text class="node-sub" x="115" y="54">LAW-ENG-09 Local Staging</text>
+      </g>
+
+      <g class="node-group emerald" data-id="OLLAMA" data-latency="18.5 ms" data-spec="450MB VRAM Balloon" data-desc="Local Vision & Structured Schema Translator. Enforces Pydantic v2 contracts and writes zero-copy tensors to shared memory." transform="translate(465, 200)">
+        <rect class="node-card" width="230" height="64" />
+        <text class="node-title" x="115" y="28">OLLAMA VISION EYE</text>
+        <text class="node-sub" x="115" y="47">Pydantic v2 Schema Guard</text>
+      </g>
+
+      <g class="node-group emerald" data-id="PTP_BUS" data-latency="0.12 us" data-spec="IEEE 802.1AS 1000Hz" data-desc="Deterministic Hardware Clock Bus. Anchors microsecond timestamps across vision and muscle kernels with 1.35x jitter damping." transform="translate(485, 315)">
+        <rect class="node-card" width="190" height="70" />
+        <text class="node-title" x="95" y="31">PTP CLOCK PULSE</text>
+        <text class="node-sub" x="95" y="50">802.1AS Microsecond Sync</text>
+      </g>
+
+      <g class="node-group emerald" data-id="RUST_KERNEL" data-latency="1.82 us" data-spec="Zero-Copy SIMD" data-desc="Deterministic Rust Microkernel Muscle. Executes sub-2-microsecond tensor operations and enforces ASIL-D hard circuit breakers." transform="translate(465, 445)">
+        <rect class="node-card" width="230" height="84" />
+        <text class="node-title" x="115" y="36">RUST MICROKERNEL</text>
+        <text class="node-sub" x="115" y="57">Deterministic Muscle (&lt;= 1.85us)</text>
+      </g>
+
+      <!-- Nodes: Zone 3 -->
+      <g class="node-group" data-id="HUD_RENDER" data-latency="16.6 ms" data-spec="PG-MOD-31 Engine" data-desc="Self-Contained Interactive Dynamic Diagram & Web 3D HUD Renderer. Zero external CDN dependencies, locked at 60 FPS." transform="translate(855, 115)">
+        <rect class="node-card" width="210" height="76" />
+        <text class="node-title" x="105" y="34">DYNAMIC HUD ENGINE</text>
+        <text class="node-sub" x="105" y="54">Interactive SVG / 60 FPS</text>
+      </g>
+
+      <g class="node-group" data-id="HANDOFF" data-latency="1.0 s" data-spec="Auto-Diff Daemon" data-desc="Silent Auto-Handoff Daemon. Detects verified gate closures and commits SHA-256 receipts back to SSOT automatically." transform="translate(855, 312)">
+        <rect class="node-card" width="210" height="76" />
+        <text class="node-title" x="105" y="34">SILENT HANDOFF</text>
+        <text class="node-sub" x="105" y="54">Zero-Prompt State Commit</text>
+      </g>
+
+      <g class="node-group amber" data-id="ZDR_VAULT" data-latency="0.45 ms" data-spec="0xAA -> 0x00 Wipe" data-desc="2-Pass Zero Data Retention (ZDR) Physical Purge & WORM Audit Vault. Guarantees 0.00MB sensitive memory residual." transform="translate(855, 485)">
+        <rect class="node-card" width="210" height="76" />
+        <text class="node-title" x="105" y="34">ZDR &amp; WORM VAULT</text>
+        <text class="node-sub" x="105" y="54">0.00MB Residual Sealed</text>
+      </g>
+    </svg>
+  </div>
+
+  <div id="inspector">
+    <div id="inspector-header">
+      <h4 id="ins-title">NODE TELEMETRY</h4>
+      <button id="ins-close" onclick="closeInspector()">×</button>
+    </div>
+    <div id="ins-metrics">
+      <div class="metric-pill">LATENCY<span id="ins-lat">-</span></div>
+      <div class="metric-pill">SPECIFICATION<span id="ins-spec">-</span></div>
+    </div>
+    <p id="ins-desc"></p>
+  </div>
+
+  <script>
+    const nodes = document.querySelectorAll('.node-group');
+    const edges = document.querySelectorAll('.flow-edge');
+    const inspector = document.getElementById('inspector');
+
+    nodes.forEach(node => {
+      node.addEventListener('mouseenter', () => {
+        const id = node.getAttribute('data-id');
+        edges.forEach(edge => {
+          const isConnected = edge.getAttribute('data-from') === id || edge.getAttribute('data-to') === id;
+          edge.classList.toggle('highlight', isConnected);
+          edge.classList.toggle('dimmed', !isConnected);
+        });
+      });
+
+      node.addEventListener('mouseleave', () => {
+        edges.forEach(edge => {
+          edge.classList.remove('highlight', 'dimmed');
+        });
+      });
+
+      node.addEventListener('click', () => {
+        nodes.forEach(n => n.classList.remove('selected'));
+        node.classList.add('selected');
+        document.getElementById('ins-title').textContent = node.getAttribute('data-id');
+        document.getElementById('ins-lat').textContent = node.getAttribute('data-latency');
+        document.getElementById('ins-spec').textContent = node.getAttribute('data-spec');
+        document.getElementById('ins-desc').textContent = node.getAttribute('data-desc');
+        inspector.style.display = 'block';
+      });
+    });
+
+    function closeInspector() {
+      inspector.style.display = 'none';
+      nodes.forEach(n => n.classList.remove('selected'));
+    }
+
+    function setFlowSpeed(multiplier, btn) {
+      document.querySelectorAll('.controls .btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      edges.forEach(e => {
+        e.style.animationDuration = (1.1 * multiplier) + 's';
+      });
+      document.getElementById('status-badge').textContent = 'ZDR: 0.00MB | 60 FPS';
+      document.getElementById('status-badge').style.color = '#4ADE80';
+    }
+
+    function triggerDampingDemo(btn) {
+      document.querySelectorAll('.controls .btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      edges.forEach(e => {
+        e.style.animationDuration = '1.85s';
+      });
+      const badge = document.getElementById('status-badge');
+      badge.textContent = '1.35x DAMPING ACTIVE | GUARD OK';
+      badge.style.color = '#FBBF24';
+    }
+  </script>
+</body>
+</html>

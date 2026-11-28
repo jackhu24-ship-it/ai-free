@@ -1,0 +1,20 @@
+# =====================================================================
+# PHANToM GRID :: GLOBAL P0 CENTRAL NERVOUS SYSTEM CHARTER (V2-OMEGA)
+# Protected by SHA-256 Cryptographic Fingerprint & Auto-Restore Lock
+# =====================================================================
+charter_id: "PG-MOD-00-V2-OMEGA-BOOTLOADER"
+priority: 0
+sovereign_commander: "Jack Hu (Solo Architect)"
+autonomy_ratio:
+  autonomous_execution_pct: 92
+  sovereign_hitl_gate_pct: 8
+
+four_iron_laws:
+  - law_id: "IRON-LAW-01-CHLOE-GLOBAL-CONTEXT"
+    rule: "No local mutation without building global dependency/relation graph first."
+  - law_id: "IRON-LAW-02-SHAKEFIX-RED-CONTRACT"
+    rule: "Establish a failing red assertion first, compare side-by-side diff, and never close without Commander clear Yes."
+  - law_id: "IRON-LAW-03-AGENT-DESKTOP-AX-DIRECT"
+    rule: "Read native OS accessibility/UI element tree directly; never guess coordinates via screenshots."
+  - law_id: "IRON-LAW-04-RIEMANN-NO-BLACKBOX-FATIGUE"
+    rule: "Reject human-unreadable blackboxes (enforce 30s 3-box summary) and monitor cumulative fatigue hysteresis."

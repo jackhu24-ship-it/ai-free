@@ -19,6 +19,13 @@ invariants:
   receipt_max_tokens: 20
   watchdog_timeout_ms: 5000
   ansi_code_page_enforcement: PURE_ASCII_DISPATCH
+  paid_cloud_api_fuse: TRIPPED
+  paid_cloud_api_fuse_rule: Rule 274
+  paid_cloud_api_fuse_updated_at: '2026-11-28T19:48:07+08:00'
+  paid_cloud_api_unlock_conditions:
+  - COMMANDER_REST
+  - EXPLICIT_CLOUD_BRAIN_SWITCH
+  paid_cloud_api_auto_relock_on_sandbox: true
 sovereign_arsenals:
   omni_hand:
     code: PG-MOD-OMNI-HAND-01
@@ -72,15 +79,15 @@ sovereign_arsenals:
     cli_alias: cad_routing
     officer: Office 3 Chief Engineering Commander Xiaoma & Xiaokai
     standards:
-      - CNS
-      - ISO 128
-      - ISO 10209
+    - CNS
+    - ISO 128
+    - ISO 10209
     defense_matrix:
       zero_skew_tolerance_deg: 0.001
       zero_gap_closure: FILLET_R0
       polyline_enforcement: true
       block_integrity: true
-      zdr_residual_mb: 0.00
+      zdr_residual_mb: 0.0
     status: OPERATIONAL
   cad_schedule:
     code: PG-MOD-40-SCHEDULE
@@ -88,13 +95,13 @@ sovereign_arsenals:
     cli_alias: cad_schedule
     officer: Office 3 Chief Engineering Commander Xiaoma & Xiaokai
     standards:
-      - Rule 96 (Anti-Adhoc-Patching)
-      - Rule 98 (Precision CAD Drafting)
-      - PITFALL-50 (Safe Bounding Box Purge)
-      - PITFALL-51 (Acyclic Tree Pruning)
+    - Rule 96 (Anti-Adhoc-Patching)
+    - Rule 98 (Precision CAD Drafting)
+    - PITFALL-50 (Safe Bounding Box Purge)
+    - PITFALL-51 (Acyclic Tree Pruning)
     defense_matrix:
       vram_limit_gb: 50.0
-      zdr_residual_mb: 0.00
+      zdr_residual_mb: 0.0
       rule96_ast_compliance: true
     status: OPERATIONAL
   sw_batch:
@@ -547,7 +554,8 @@ sovereign_arsenals:
     path: 02_模組專區_Level2_CommonModules/mod_cortensor_agentic_sdk/src/runner.py
     cli_alias: cortensor
     officer: 全軍26員將士通用配裝 (小幫手除名禁配)
-    domain: 'PHANTOM GRID :: Cortensor Quantum-Entangled Agentic Swarm SDK & Vigil Guard'
+    domain: 'PHANTOM GRID :: Cortensor Quantum-Entangled Agentic Swarm SDK & Vigil
+      Guard'
     status: OPERATIONAL
   mod_maya_pbr_luxury:
     code: PG_MOD_32_MAYA_LUXURY_PBR
@@ -777,7 +785,8 @@ sovereign_arsenals:
     code: PG-MOD-44-TOKEN-ROUTER
     path: 04_功能模組庫_Level2_Modules/zero_cost_token_router/src/runner.py
     cli_alias: token_router
-    officer: Office 1 Chief Kernel Pioneer Xiao Ke & Office 2 Strategic Staff Xiao Shen
+    officer: Office 1 Chief Kernel Pioneer Xiao Ke & Office 2 Strategic Staff Xiao
+      Shen
     domain: ORCHESTRATOR
     status: OPERATIONAL
   sovereign_ssot_crossing:
@@ -794,6 +803,55 @@ sovereign_arsenals:
     officer: Office 3 Chief Engineering Commander Xiaoma & Xiaokai
     domain: EDGE_PHYSICS
     status: OPERATIONAL
+  autocad_doc_vault:
+    code: PG-MOD-36-AUTOCAD-DOC-VAULT
+    domain: CAD_DIGITAL_TWIN
+    path: 04_功能模組庫_Level2_Modules/完成共接/autocad_doc_vault
+    officer: 小馬 (三辦總裝指揮官)
+    cli_alias: cad36
+    status: DOCKED_OPERATIONAL
+  m320_chloe_context_dub:
+    code: PG-MOD-48-CHLOE-CONTEXT-DUB
+    domain: HUD_PITCH_PROVOST
+    path: 04_功能模組庫_Level2_Modules/完成共接/M320_CHLOE_CONTEXT_DUB
+    officer: 小米 (指揮所掌舵者)
+    cli_alias: m320
+    status: DOCKED_OPERATIONAL
+  stateless_anti_overload_guard:
+    code: PG-MOD-49-STATELESS-ANTI-OVERLOAD
+    domain: ZDR_GOVERNANCE
+    path: 04_功能模組庫_Level2_Modules/完成共接/stateless_anti_overload_guard
+    officer: 小克 (一辦微內核先鋒)
+    cli_alias: anti-overload
+    status: DOCKED_OPERATIONAL
+  singularity_ax_nerve_bridge:
+    code: PG-MOD-50-SINGULARITY-AX-BRIDGE
+    domain: ORCHESTRATOR
+    path: 04_功能模組庫_Level2_Modules/完成共接/singularity_ax_nerve_bridge
+    officer: 小克 (一辦微內核先鋒)
+    cli_alias: ax-bridge
+    status: DOCKED_OPERATIONAL
+  singularity_nocturnal_dream_daemon:
+    code: PG-MOD-51-SINGULARITY-DREAM-DAEMON
+    domain: FACTORY_KNOWLEDGE
+    path: 04_功能模組庫_Level2_Modules/完成共接/singularity_nocturnal_dream_daemon
+    officer: 小深 (二辦因果參謀)
+    cli_alias: dream-daemon
+    status: DOCKED_OPERATIONAL
+  singularity_pyo3_zerocopy_core:
+    code: PG-MOD-52-SINGULARITY-PYO3-CORE
+    domain: EDGE_PHYSICS
+    path: 04_功能模組庫_Level2_Modules/完成共接/singularity_pyo3_zerocopy_core
+    officer: 小克 (一辦微內核先鋒)
+    cli_alias: pyo3-core
+    status: DOCKED_OPERATIONAL
+  ppt_layout_sanitizer:
+    code: PG-MOD-53-PPT-LAYOUT-SANITIZER
+    domain: HUD_PITCH_PROVOST
+    path: 04_功能模組庫_Level2_Modules/完成共接/ppt_layout_sanitizer
+    officer: 小米 (指揮所掌舵者)
+    cli_alias: ppt53
+    status: DOCKED_OPERATIONAL
 teleprompter_streamer_global_settings:
   enabled: true
   module_root: 04_功能模組庫_Level2_Modules/完成共接/teleprompter_streamer

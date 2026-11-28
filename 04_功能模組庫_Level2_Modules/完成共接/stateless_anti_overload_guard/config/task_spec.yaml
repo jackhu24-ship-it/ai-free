@@ -1,0 +1,19 @@
+# Task Specification and Hard Gates for PG-MOD-49-STATELESS-ANTI-OVERLOAD
+module_id: "PG-MOD-49-STATELESS-ANTI-OVERLOAD"
+drawer_name: "stateless_anti_overload_guard"
+standards:
+  asil_level: "ASIL-D"
+  avionics_standard: "DO-254 DAL-A"
+  redundancy_mode: "Triple Modular Redundancy (TMR)"
+limits:
+  max_active_modules: 2
+  max_loop_rebirth: 3
+  vram_warn_gb: 46.0
+  vram_limit_gb: 50.0
+  damping_scalar: 1.35
+  zdr_passes: 3
+  zdr_patterns:
+    - 0xAA
+    - 0x55
+    - 0x00
+  target_residual_mb: 0.00

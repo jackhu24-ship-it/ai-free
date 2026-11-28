@@ -1,0 +1,1547 @@
+version: 2026.11.22
+registry_id: COMPREHENSIVE-MATRIX-V1.0.0-SOVEREIGN
+modules:
+- module_id: PG-MOD-VIDEO-AFTERMATH-STUDIO
+  name: Sovereign 60FPS Video Storyboard, Vector Forensics Renderer, and 80% Title-Safe
+    Typography Gate
+  version: v3.0-SS
+  grade: SS-TIER
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/aftermath_demo_video_engine
+  sandbox_path: C:\Users\User\mirror_sandbox\aftermath_demo_video_engine
+  hard_gates:
+    resolution: 1920x1080
+    fps: 60
+    title_safe_ratio: 0.8
+    damping_scalar: 1.35
+    zdr_wipe_passes: 2
+  cross_linkage:
+    typography_bridge: MOD_TYPOGRAPHY_BRIDGE
+    vram_telemetry_guard: MOD_TELEMETRY_VRAM_GUARD
+    vram_max_mb: 51200
+- module_id: PG-MOD-42-SOVEREIGN-DEVSEC-CINEMA
+  tier: SS-TIER
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/sovereign_devsec_cinema_ss
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+- module_id: PG-MOD-CIRCUIT-ANALYST
+  tier: LEVEL-2-OPERATOR
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/PG-MOD-CIRCUIT-ANALYST
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 2
+- module_id: PG-MOD-PHYSICAL-FOUNDATION
+  tier: LEVEL-2-SUBSYSTEM
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/PG-MOD-PHYSICAL-FOUNDATION
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 2
+- module_id: PG-MOD-PHYS-ACTUATED-AUTONOMY
+  tier: LEVEL-2-NEURO-OPERATOR
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/physical_actuated_autonomy
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 2
+- module_id: PG-MOD-PHYS-QUAD-TITAN
+  tier: LEVEL-2-TITAN-SUBSYSTEM
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/physical_quad_titan
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 2
+- module_id: PG-MOD-PHYS-BMS
+  tier: LEVEL-2-OPERATOR
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/phys_bms_engine
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 2
+- module_id: PG-MOD-THERMAL-LOOP
+  tier: LEVEL-2-OPERATOR
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/thermal_loop_engine
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 2
+- module_id: PG-MOD-PUF-TRUST
+  tier: LEVEL-2-OPERATOR
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/puf_trust_engine
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 2
+- module_id: PG-MOD-VIBRA-FATIGUE
+  tier: LEVEL-2-OPERATOR
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/vibra_fatigue_engine
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 2
+- module_id: PG-MOD-NEURAL-FEEDBACK
+  tier: LEVEL-2-AFFERENT-OPERATOR
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/neural_feedback_synapse
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 2
+- module_id: MOD_OMNI_CONTEST_CREATIVE_ENGINE
+  tier: SS-TIER
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_OMNI_CONTEST_CREATIVE_ENGINE
+  worm_receipt: WORM-OMNI-SS-06F45FF139B6222F
+  zdr_residual_mb: 0.0
+- module_id: M112_Bilateral_Force_Safety_Fuse
+  tier: LEVEL2-ASIL-D
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/M112_Bilateral_Force_Safety_Fuse
+  sandbox_path: C:\Users\User\mirror_sandbox\M112_Bilateral_Force_Safety_Fuse
+  hard_gates:
+    max_latency_us: 1.85
+    local_vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 2
+  worm_receipt: WORM-M112-FUSE-50AE5055CE15825A
+- module_id: M112_BILATERAL_FORCE_SAFETY_FUSE_V2_SS
+  tier: SS-TIER
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/M112_Bilateral_Force_Safety_Fuse
+  sandbox_path: C:\Users\User\mirror_sandbox\M112_Bilateral_Force_Safety_Fuse
+  hardware_modes:
+  - SIL_MOCK
+  - HIL_PHYSICAL
+  hard_gates:
+    max_latency_us: 1.85
+    local_vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-M112-SS-5939B01F57E6B9E3
+- module_id: M115_SOVEREIGN_OMNI_AEGIS_V3_SS
+  tier: SS-TIER
+  completion_pct: 100
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/M115_Sovereign_Omni_Aegis
+  sandbox_path: C:\Users\User\mirror_sandbox\M115_Sovereign_Omni_Aegis
+  hardware_modes:
+  - SIL_MOCK
+  - HIL_PHYSICAL
+  hard_gates:
+    max_latency_us: 1.85
+    local_vram_gb: 50.0
+    harbor_gb: 512.0
+    damping: 1.35
+    confidence: 0.95
+    zdr_passes: 3
+  worm_receipt: WORM-M115-AEGIS-SS-A2E58F4101BB3786
+- module_id: PG-MOD-43-SOVEREIGN-SSOT-CROSSING-V2-SS
+  tier: SS-TIER
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/sovereign_ssot_crossing
+  hard_gates:
+    max_latency_us: 1.85
+    max_vram_gb: 50.0
+    damping_factor: 1.35
+    zdr_passes: 3
+- module_id: PG-MOD-31-DYNAMIC-DIAGRAM
+  name: Dynamic Interactive Diagram & 4K Billboard Pro Studio Engine
+  version: v2.0.0
+  tier: SS-TIER
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/dynamic_diagram_engine
+  sandbox_path: C:\Users\User\mirror_sandbox\dynamic_diagram_engine
+  hard_gates:
+    resolution: 3840x2160 (4K Billboard) / Responsive Vector
+    fps: 60
+    title_safe_ratio: 0.8
+    negative_space_ratio: 0.35
+    max_cognitive_nodes: 5
+    palette_restraint: 85% Neutral / 10% Structure / 5% Accent
+    zdr_wipe_passes: 2
+  cross_linkage:
+    macro_compactor: MOD_74_MACRO_COMPACTOR
+    intent_router: config/intent_alias_router.yaml
+    vram_max_mb: 51200
+  worm_receipt: WORM-KEYWORD-31-SEALED-20261112
+- module_id: PG-MOD-49-STATELESS-ANTI-OVERLOAD
+  tier: V3-SS-ASIL-D-TMR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/stateless_anti_overload_guard
+  hard_gates:
+    max_active_modules: 2
+    max_loop_rebirth: 3
+    vram_limit_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+- module_id: PG-MOD-50-SINGULARITY-AX-BRIDGE
+  tier: v5.0-SINGULARITY-STAGE1
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/singularity_ax_nerve_bridge
+  hard_gates:
+    max_mounted_modules: 2
+    vram_limit_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+- module_id: PG-MOD-51-SINGULARITY-DREAM-DAEMON
+  tier: v5.0-SINGULARITY-STAGE2
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/singularity_nocturnal_dream_daemon
+  hard_gates:
+    idle_vram_gb: 15.0
+    vram_limit_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+- module_id: PG-MOD-52-SINGULARITY-PYO3-CORE
+  tier: v5.0-SINGULARITY-COMPLETE
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/singularity_pyo3_zerocopy_core
+  hard_gates:
+    vram_limit_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+- module_id: PG-MOD-00-SOVEREIGN-CNS-CHARTER
+  priority: 0
+  auto_load_on_wakeup: true
+  tier: P0-SOVEREIGN-CONSTITUTION
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/sovereign_cns_charter_bootloader
+  hard_gates:
+    four_iron_laws: 4
+    vram_limit_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+- module_id: PG-MOD-00-V2-OMEGA-BOOTLOADER
+  priority: 0
+  auto_load_on_wakeup: true
+  tier: P0-V2-OMEGA-SUPREME-BOOTLOADER
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/sovereign_cns_charter_bootloader
+  hard_gates:
+    four_iron_laws: 4
+    crypto_charter_lock: true
+    vram_limit_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+- module_id: PG-MOD-4D-SPATIOTEMPORAL-ANCHOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/4d_spatiotemporal_anchor
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-25B5D9CDBAA43D30
+- module_id: M116_AUTONOMOUS_VISUAL_SERVO_GIMBAL_HIL_V1_SS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/M116_Autonomous_Visual_Servo_Gimbal_HIL
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-7A7BEB31CE95924A
+- module_id: PG-MOD-39-WAM-PHYSICS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_39_WAM_PHYSICS
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-3517B7AC4B35E30D
+- module_id: PG-MOD-40-TERNARY-KERNEL
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_40_TERNARY_KERNEL
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-CD5394B853F0C55C
+- module_id: PG-MOD-41-RLVR-REASONER
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_41_RLVR_REASONER
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-6867DC57077770EC
+- module_id: PG-MOD-45-VEHICLE-INTERFACE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_45_VEHICLE_INTERFACE
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-C022D77A54279EC4
+- module_id: PG-MOD-47-TELEMETRY-DASHBOARD
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_47_TELEMETRY_DASHBOARD
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-5256DC7F5F5F99F2
+- module_id: PG-MOD-38-ATMOS-PHYS-FIELD
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_ATMOS_PHYS_FIELD
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-C566D07B87473A45
+- module_id: MOD_AUTOCAD_COMPONENT_ENGINE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_AUTOCAD_COMPONENT_ENGINE
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-51A1B0D367071140
+- module_id: MOD_AUTOCAD_DRAWING_INSPECTOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_AUTOCAD_DRAWING_INSPECTOR
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-FB0A7DD99322CF76
+- module_id: MOD_AUTOCAD_ROUTING
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_AUTOCAD_ROUTING
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-4C01300221058000
+- module_id: MOD_CROSS_DOMAIN_SYNTHESIS_ENGINE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_CROSS_DOMAIN_SYNTHESIS_ENGINE
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-0000E2E793750C26
+- module_id: MOD_ENV_CHASSIS_BUS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_ENV_CHASSIS_BUS
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-DCA5E0BE21BF4A5A
+- module_id: MOD_FUSED_KERNEL_CORE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_FUSED_KERNEL_CORE
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-5942BC1883C75CBC
+- module_id: MOD_HARNESS_ENGINE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_HARNESS_ENGINE
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-30432D141C646C9F
+- module_id: PG-MOD-HW-INTERCEPTOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_HW_INTERCEPTOR
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-2900ACD953A82E7B
+- module_id: MOD_KICAD_EDA_NEXUS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_KICAD_EDA_NEXUS
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-826C9719575AFFF0
+- module_id: PG-MOD-29-MOLD
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_MOLD_ENGINE
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-3227733A3485B452
+- module_id: PG-MOD-37-OPTO-ELECTRO-COUPLING
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_OPTO_ELECTRO_COUPLING
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-5E596668A73C2775
+- module_id: MOD_PHANTOM_SOVEREIGN_APEX_SS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_PHANTOM_SOVEREIGN_APEX_SS
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-59E4FEEC6C46F481
+- module_id: MOD_SOLIDWORKS_EXPORT_ENGINE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_SOLIDWORKS_EXPORT_ENGINE
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-0162F61557D0B274
+- module_id: MOD_SOLIDWORKS_PARAMETRIC_ENGINE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_SOLIDWORKS_PARAMETRIC_ENGINE
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-7BF39C3066E1B044
+- module_id: MOD_SPLUNK_TELEMETRY_BRIDGE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_SPLUNK_TELEMETRY_BRIDGE
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-5C0B29674875C2F3
+- module_id: MOD_TELEMETRY_VRAM_GUARD
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_TELEMETRY_VRAM_GUARD
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-0DF2B56AFF899F7A
+- module_id: MOD_TERRAIN_FLORA_DYN
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_TERRAIN_FLORA_DYN
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-04109CE019F46FC7
+- module_id: MOD_VIDEO_RENDER_ENGINE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_VIDEO_RENDER_ENGINE
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-91840CB2302A30D3
+- module_id: MOD_CAD_SOVEREIGN_SUITE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/PG_MOD_CAD_SOVEREIGN_SUITE
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-2B39B92435915F41
+- module_id: PG-MOD-28
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/abudhabi_health_edge_guard
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-5084175A162BF495
+- module_id: PG-MOD-ADVERSARIAL-DREAMING-ENGINE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/adversarial_dreaming_engine
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-E67B09E14EFE1831
+- module_id: MOD_ADVERSARIAL_SWARM_INJECTION
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/adversarial_swarm
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-F66EE8E8446492F3
+- module_id: PG-MOD-61-AGENT-FULLSTACK-NEXUS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/agent_fullstack_nexus
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-D056D804AC9EAFD0
+- module_id: PG-MOD-20-AGENT-VIGIL
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/agent_vigil_guard
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-BF4A42BF838F1DCE
+- module_id: PG-MOD-ARDUINO-CAN-BRIDGE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/arduino_can_bridge
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-02962F0179815959
+- module_id: PG-MOD-AUTO-SUBMIT
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/auto_submit
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-58B470CB7970F692
+- module_id: PG-MOD-AUTONOMOUS-AGENT-SWARM-WAR-ROOM
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/autonomous_agent_swarm_war_room
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-14E797824ED9F1E5
+- module_id: PG-MOD-AUTONOMOUS-COMMERCE-NODE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/autonomous_commerce_node
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-CF54A88EE2C5A2A0
+- module_id: PG-MOD-AUTONOMOUS-ORGANISM
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/autonomous_organism
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-15971F96F47603CA
+- module_id: PG-MOD-29-SELF-EVOLVE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/autonomous_self_play_evolver
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-1AEC3E3BFEE3006F
+- module_id: PG-MOD-66-AUTONOMOUS-TOOL-GENESIS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/autonomous_tool_genesis
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-4BA0F631B37A6D7D
+- module_id: PG-MOD-BYZANTINE-LATTICE-MESH
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/byzantine_lattice_mesh
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-BB1E6E81CEA11E1C
+- module_id: PG-MOD-CAD-LAYOUT-PRODUCTION-ENGINE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/cad_layout_production_engine
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-F045016586695E97
+- module_id: MOD_CAD_HARNESS_ENGINE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/cad_modules
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-B6721848B4F3FE96
+- module_id: PG-MOD-CERTIFICATION-ARTIFACT-GENERATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/certification_artifact_generator
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-E712832BFBFCB703
+- module_id: PG-MOD-CERTIFIED-CHASSIS-ECU
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/certified_chassis_ecu
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-7423925E5AC47D87
+- module_id: MOD_CHRONO_PREDICTIVE_SHIELD
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/chrono_predictive_shield
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-178E93B631103BC7
+- module_id: MOD_CINEMA_HOLLYWOOD_EXT
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/cinema_extension
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-47F438C3DE090C46
+- module_id: PG-MOD-56-COLOSSEUM-CODEX
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/colosseum_codex_nexus
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-4B65B9F8408153A4
+- module_id: PG-MOD-17-COSMOS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/cosmos_physical_sandbox
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-4C82BAD3C3D66E62
+- module_id: PG-MOD-ECAD-MCAD-HIL-ENGINE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/ecad_mcad_hil_engine
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-80C3C4CCAFE8DD0C
+- module_id: PG-MOD-EMBODIED-SYNAPSE-ENGINE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/embodied_synapse_engine
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-DFA644A3421CB681
+- module_id: PG-MOD-23-EMBODIED-WORLD
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/embodied_world_model
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-79796C4BD23A7069
+- module_id: PG-MOD-57-FDE-HYBRID-QNX-NEXUS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/fde_hybrid_qnx_nexus
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-D84779793843DA18
+- module_id: PG-MOD-FLAGSHIP-DRIVE-BY-WIRE-CCU
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/flagship_drive_by_wire_ccu
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-E3598312236E0E2F
+- module_id: PG-MOD-15-FORCE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/force_tactile_sandbox
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-36C1063301989F29
+- module_id: PG-MOD-47-AUTO-SUBMISSION-MATRIX
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/global_hackathon_auto_submission_matrix
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-5594FD8A404E6FE5
+- module_id: PG-MOD-27-MACRO-CLOSURE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/global_macro_integration
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-5C1F1145B5F6E547
+- module_id: MOD_AUTONOMOUS_HACKATHON_DIRECTOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/hackathon_director
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-7D93334D7A20E185
+- module_id: PG-MOD-60-HIL-TRIBRAIN-MCP-V2
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/hil_tribrain_mcp_v2
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-D4059A49F5EF9B77
+- module_id: PG-MOD-HUMANOID-DIFFUSION-POLICY
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/humanoid_diffusion_policy
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-5A5176CAE10F1C3E
+- module_id: PG-MOD-HUMANOID-SAFETY-CAGE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/humanoid_safety_cage
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-674807A3CD72A2D2
+- module_id: PG-MOD-26-TOKEN-SWARM
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/hybrid_token_swarm
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-7012FF83ACB11852
+- module_id: PG-MOD-59-INDUSTRIAL-AGENT-CAD-HAL-NEXUS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/industrial_agent_cad_hal_nexus
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-FD64045ADB5D9258
+- module_id: PG-MOD-KICAD-HIL-ENGINE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/kicad_hil_engine
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-4DF7196890594A70
+- module_id: PG-MOD-58-KK2049-SUPER-INDIVIDUAL
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/kk2049_super_individual_nexus
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-A7B115335AFC885B
+- module_id: PG-MOD-22-LATTICE-GUARD
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/lattice_crypto_guard
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-6FFB5B1E56FF8A95
+- module_id: PG-MOD-LORA-ENGINE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/lora_hot_swap_engine
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-4D67BAF4CE7D692D
+- module_id: PG-MOD-MASTER
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/master_sovereign_project
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-6741A54CD6D0264B
+- module_id: PG-MOD-MISSION-DASHBOARD
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mission_dashboard
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-423DFB5670C0B720
+- module_id: MOD_4D_SPATIAL_ANCHOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_4d_spatial_anchor
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-F9B25C46804C1701
+- module_id: MOD_72_RAPID_STRIKE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_72_rapid_strike
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-5452C19097352DCE
+- module_id: MOD_73_PITCH_ENGINE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_73_pitch_engine
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-83AA759D2EB67F34
+- module_id: MOD_74_MACRO_TOPOLOGY_COMPACTOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_74_macro_topology_compactor
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-418EFC557F4DB527
+- module_id: MOD_75_LINT_AND_SCHEMA_AUDITOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_75_lint_and_schema_auditor
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-7B69B3EEE2AD9C71
+- module_id: MOD_75_PROVOST_MARSHAL
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_75_provost_marshal
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-C125D5BD20776951
+- module_id: MOD_AGENTIC_SWARM_SRE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_agentic_swarm_sre
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-7B5C9D14C62F7D40
+- module_id: MOD_AGENTIC_SYNTHESIZER
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_agentic_synthesizer
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-580EF0AB2E874856
+- module_id: MOD_AI_MUSIC_VIDEO_PIPELINE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_ai_music_video_pipeline
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-6951EFC9C51A174D
+- module_id: MOD_ALEXA_MCP_SERVER
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_alexa_mcp_server
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-4A5948543F3B7517
+- module_id: MOD_AMD_RAG_NEXUS_CORE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_amd_rag_nexus_core
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-BCA60D043C840E5F
+- module_id: MOD_ARC_PRIZE_AGI3_ENGINE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_arc_prize_agi3_engine
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-75FCE59FFCEA2432
+- module_id: MOD_CHI_BENCH_HEALTHCARE_AGENT
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_chi_bench_healthcare_agent
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-739EFDABEBE94467
+- module_id: MOD_COGNITIVE_EVOLUTION_40
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_cognitive_evolution_40
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-E3288573B7337A47
+- module_id: MOD_CORTENSOR_AGENTIC_SDK
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_cortensor_agentic_sdk
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-5A82CF67AF5625F4
+- module_id: MOD_EMBODIED_WORLD_MODEL_ANCHOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_embodied_world_model_anchor
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-6921892DFD5CDF52
+- module_id: MOD_GEMMA4_CODING_AGENT
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_gemma4_coding_agent
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-99FBA1B89DFD0B5A
+- module_id: MOD_GLOBAL_NO1_SUPREMACY
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_global_no1_supremacy
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-0AF7DC27DDC7E66C
+- module_id: MOD_GOVERNANCE_ZDR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_governance_zdr
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-7F30E5C48419A86E
+- module_id: MOD_LLM_FINGERPRINT_CLASSIFIER
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_llm_fingerprint_classifier
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-5498E3A969AE3F6C
+- module_id: MOD_MOZILLA_OTARI_GATEWAY
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_mozilla_otari_gateway
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-D94D2E5333DACF73
+- module_id: MOD_NEURAL_GRAVITY_MANIFOLD
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_neural_gravity_manifold
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-A6CDF60EC21279DB
+- module_id: MOD_OPERATION_SOVEREIGN_DOMINION
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_operation_sovereign_dominion
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-4E2B214AE3CBA221
+- module_id: MOD_PIPELINE_DUAL_STREAM
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_pipeline_dual_stream
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-4C00CE9F02A03A4F
+- module_id: MOD_PURE_RL_ADVERSARIAL_SWARM
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_pure_rl_adversarial_swarm
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-088887B72FA502B0
+- module_id: MOD_QUANTUM_CIRCUIT_COMPILER
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_quantum_circuit_compiler
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-1D77A6AFBACAFBD2
+- module_id: MOD_QUANTUM_SWARM_ROUTER
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_quantum_swarm_router
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-57A7396C3BBC4189
+- module_id: MOD_SOLANA_DVP_FSM
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_solana_dvp_fsm
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-64AFCA81B668CCF6
+- module_id: MOD_SPEC_FIRST_GENERATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_spec_first_generator
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-B8CB8F90B98747E7
+- module_id: MOD_SYNAPSE_QUANTUM_ENTANGLEMENT
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_synapse_quantum_entanglement
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-55ED6AF2AC8C32C5
+- module_id: MOD_TELEPROMPTER_3D
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_teleprompter_3d
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-C3D1E37D93B985E9
+- module_id: MOD_TENSOR_FUSION_VORTEX
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_tensor_fusion_vortex
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-B725B5FAE53882A5
+- module_id: MOD_TEST_TIME_COMPUTE_ROUTER
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_test_time_compute_router
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-C4DECF91BE70BD19
+- module_id: MOD_TITANPAY_CORE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_titanpay_core
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-E78583628B138F07
+- module_id: MOD_TYPESETTING_SCROLL
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_typesetting_scroll
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-F8C901AD3A8DD8D7
+- module_id: MOD_TYPOGRAPHY_BRIDGE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_typography_bridge
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-BB327812F0486219
+- module_id: MOD_VEHICLE_INTERFACE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_vehicle_interface
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-7BDC2920AADCA1D5
+- module_id: MOD_ZDR_HARD_ISOLATION_2
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_zdr_hard_isolation_2.0
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-CD56F35A587FB00B
+- module_id: MOD_ZERO_DAY_ZERO_RESIDUAL_CLOAK
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_zero_day_zero_residual_cloak
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-7D718C2C397490C9
+- module_id: PG-MOD-FACTORY
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/module_sovereign_fabricator
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-C036881DC6909A94
+- module_id: PG-MOD-63-NEXUS-FIVE-PILLAR-FUSION
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/nexus_five_pillar_fusion
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-70ACC1339B25DF50
+- module_id: PG_SRAM_INT8_ATTENTION
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/pg_sram_int8_attention
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-F5C63329B66B6786
+- module_id: PG_TWIN_VIRTUAL_DYNO
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/pg_twin_virtual_dyno
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-0CB5ED59A5DA63D9
+- module_id: PG-MOD-EVOLUTION-SUITE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/phantom_evolution_suite
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-C3CD25045C20ABCD
+- module_id: MOD_OMNI_HAND_BRIDGE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/phantom_omni_hand
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-DA3037A42109732D
+- module_id: PG-MOD-SS-NEXUS-GENESIS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/phantom_ss_nexus_genesis
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-16305552AB66D948
+- module_id: PG-MOD-SOVEREIGN-UNIFIED-GRID
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/phantom_unified_grid_core
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-C43E9DE471AE4EC7
+- module_id: PG-MOD-14-PHYS2
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/physical_world_vjepa
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-342C9C2FF416C52A
+- module_id: PG-MOD-PHYSICS-LORA-HEALING
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/physics_lora_healing
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-92EE826E01DDF27B
+- module_id: PG-MOD-PITCH-ENGINE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/pitch_engine
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-A0444BBED913B2F1
+- module_id: PG-MOD-PMSM-MOTOR-FOC-ENGINE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/pmsm_motor_foc_engine
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-E1AF7C539D9D0DCC
+- module_id: PG-MOD-37-POSE-PRIOR-ENGINE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/pose_prior_control_engine
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-DE06D201B9B45C96
+- module_id: PG-MOD-PRODUCT-MODULAR-EDC
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/product_modular_edc
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-4F126B09CD604501
+- module_id: PG-MOD-43-REAL-HARDWARE-HIL
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/real_hardware_hil
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-F7EC0682740F5E14
+- module_id: PG-MOD-62-ROBOTICS-ECOSYSTEM-2049
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/robotics_ecosystem_2049
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-83E017DA3F770080
+- module_id: PG-MOD-RUST-SPINAL-FOC-FIRMWARE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/rust_spinal_foc_firmware
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-4C2C9AA5C9AD2466
+- module_id: PG-MOD-RUST-ZERO-COPY-LLM
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/rust_zero_copy_llm
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-85620E902E35DBE7
+- module_id: PG-MOD-S-TIER-REPORT-ENGINE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/s_tier_report_engine
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-AC7F2BE085D68183
+- module_id: PG-MOD-SAMPLER-ENGINE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/sampler_engine
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-EC0F6708FCDF041B
+- module_id: PG-MOD-SENSOR-COSMOS-DREAM
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/sensor_cosmos_dream
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-8BBC3D63031CBD50
+- module_id: PG-MOD-65-SKILL-DISTILLER-REVERSE-LEARNING
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/skill_distiller_reverse_learning
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-A1D28958A390D5E1
+- module_id: PG-MOD-40-SOVEREIGN-AI-AUTONOMY
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/sovereign_ai_autonomy
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-C010400DBDB91C83
+- module_id: PG-MOD-SOVEREIGN-FORGE-NEXUS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/sovereign_forge_nexus
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-3EDB98D2DBBF836C
+- module_id: PG-MOD-18-EYE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/spatial_vision_eye
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-ED1B4AE7E877BA79
+- module_id: PG-MOD-STATE-QUEUE-DAEMON
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/state_queue_daemon
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-A269BBF0CFF92829
+- module_id: PG-MOD-SUPER-AUTONOMOUS-AGENT
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/super_autonomous_agent
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-F1C5AC63C8DE25B4
+- module_id: PG-MOD-SWARM-WAR-ROOM
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/swarm_war_room
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-3A525442A8536903
+- module_id: PG-MOD-TELEPROMPTER-STREAMER
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/teleprompter_streamer
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-6B413B5B9F6ADDF8
+- module_id: PG-MOD-21-THERMAL-SHIELD
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/thermal_radiation_shield
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-0B7A427BC68F05D5
+- module_id: PG-MOD-TRI-BRAIN-NEXUS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/tri_brain_nexus
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-B5DF39C64B27ACD9
+- module_id: PG-MOD-16-TURBO
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/turbo_vla_edge
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-D1A35F644F4082A1
+- module_id: PG-MOD-UNIFIED-MISSION-COMMAND-DASHBOARD
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/unified_mission_command_dashboard
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-BDB46A59FE61CB18
+- module_id: PG-MOD-46-VEHICLE-CAN-EMC-HIL
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/vehicle_can_emc_hil
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-91F868C3CE40D151
+- module_id: PG-MOD-19-CINEMA
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/web_3d_cinema_director
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-3DFFA62BD77E38EC
+- module_id: PG-MOD-20-CINEMA2
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/web_3d_cinema_packaging
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-E0BCC6A7DBE67442
+- module_id: PG-MOD-44-ZERO-COST-TOKEN-ROUTER
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/zero_cost_token_router
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+  worm_receipt: WORM-DOCK-D48765A2254F74B9
+- module_id: PG-MOD-48-CHLOE-CONTEXT-DUB
+  alias: M320_CHLOE_CONTEXT_DUB
+  tier: LEVEL-2-SIL-VERIFIED
+  drawer_path: 04_功能模組庫_Level2_Modules/M320_CHLOE_CONTEXT_DUB
+  hard_gates:
+    latency_us_target: 1.85
+    latency_gpu_verified: false
+    vram_gb_s_tier: 50.0
+    vram_gb_ss_tier: 42.0
+    damping_s_tier: 1.35
+    damping_ss_tier: 1.50
+    zdr_passes_s: 2
+    zdr_passes_ss: 3
+    zdr_residual_bytes: 0
+  verification_scope: software_sil_24_tests_pass_cpu_fallback
+  worm_receipt: WORM-M320-CHLOE-5AF5D6C0AF2050B2
+- module_id: PG-MOD-36-AUTOCAD-DOC-VAULT
+  tier: LEVEL-2-SIL-VERIFIED
+  drawer_path: 04_功能模組庫_Level2_Modules/autocad_doc_vault
+  hard_gates:
+    readonly_snapshot: true
+    damping_factor: 1.35
+    post_collisions_max: 0
+    bom_match_pct: 100.0
+    zdr_passes: 2
+    zdr_residual_bytes: 0
+  worm_receipt: WORM-CAD36-A812475037D43852

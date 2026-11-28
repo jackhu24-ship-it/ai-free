@@ -221,7 +221,7 @@
     position: fixed;
     top: 75px;
     right: 24px;
-    background: rgba(15, 23, 42, 0.9);
+    background: rgba(15, 23, 42, 0.92);
     backdrop-filter: blur(16px);
     border: 1.5px solid var(--panel-border);
     border-radius: 12px;
@@ -229,15 +229,86 @@
     width: 320px;
     z-index: 90;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    transition: all 0.3s ease;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  }
+  .cake-dock.hidden {
+    transform: translateX(calc(100% + 40px));
+    opacity: 0;
+    pointer-events: none;
+  }
+  .cake-dock.collapsed .cake-body {
+    display: none;
+  }
+  .cake-dock.collapsed {
+    padding-bottom: 12px;
   }
   .cake-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-bottom: 0px;
+  }
+  .cake-dock:not(.collapsed) .cake-header {
     margin-bottom: 12px;
   }
-  .cake-header h3 { font-size: 14px; font-weight: 900; color: var(--cyan); }
+  .cake-header h3 { font-size: 13px; font-weight: 900; color: var(--cyan); white-space: nowrap; }
+  .cake-btn-group {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .cake-ctrl-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--panel-border);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 2px 7px;
+    cursor: pointer;
+    transition: all 0.2s;
+    line-height: 1.2;
+  }
+  .cake-ctrl-btn:hover {
+    background: rgba(56, 189, 248, 0.2);
+    color: #FFFFFF;
+    border-color: var(--cyan);
+  }
+  .cake-ctrl-btn.close-btn:hover {
+    background: rgba(239, 68, 68, 0.3);
+    color: #F87171;
+    border-color: #EF4444;
+  }
+
+  /* Floating Mini Trigger Tab when Hidden */
+  .cake-mini-tab {
+    position: fixed;
+    top: 85px;
+    right: 0;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(12px);
+    border: 1.5px solid var(--cyan);
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    padding: 8px 12px;
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    z-index: 89;
+    box-shadow: -4px 4px 16px rgba(0, 0, 0, 0.6);
+    display: none;
+    transition: all 0.25s;
+  }
+  .cake-mini-tab:hover {
+    background: rgba(56, 189, 248, 0.25);
+    color: #FFFFFF;
+    padding-left: 18px;
+    box-shadow: -6px 6px 20px rgba(56, 189, 248, 0.4);
+  }
+  .cake-mini-tab.show {
+    display: block;
+  }
 
   /* 3D Cake Visualizer (SVG Isometric Cylinder) */
   .cake-svg-wrap {
@@ -329,6 +400,7 @@
     </div>
     <div class="nav-controls">
       <button class="btn-nav active" id="btn-toggle-particles" onclick="toggleParticles()">⚡ 粒子通電: 運行中</button>
+      <button class="btn-nav" id="btn-toggle-cake" onclick="toggleCakeDock()" style="border-color:var(--cyan);color:var(--cyan);">🎂 隱藏 Token 看板</button>
       <button class="btn-nav" onclick="resetView()">🔄 重設視角</button>
       <button class="btn-nav" onclick="openHUD()">📱 開啟 7 吋看板 (:9091)</button>
     </div>
@@ -502,74 +574,87 @@
   </main>
 
   <!-- 3D Cake Token Breakdown Dock (Top Right) -->
-  <aside class="cake-dock">
+  <aside class="cake-dock" id="cake-dock">
     <div class="cake-header">
-      <h3>🎂 3D 立體 Token 消耗比例 (TOKEN CAKE)</h3>
-      <span class="badge-tag">$0 零成本優先</span>
+      <div style="display:flex;align-items:center;gap:6px;overflow:hidden;">
+        <h3>🎂 Token 消耗比例</h3>
+        <span class="badge-tag" style="margin-left:0;">$0 優先</span>
+      </div>
+      <div class="cake-btn-group">
+        <button class="cake-ctrl-btn" id="cake-collapse-btn" onclick="toggleCollapseCake()" title="折疊/展開圓餅圖與明細">➖ 折疊</button>
+        <button class="cake-ctrl-btn close-btn" onclick="toggleCakeDock()" title="完全隱藏小看板 (避讓被覆蓋的節點)">✖ 隱藏</button>
+      </div>
     </div>
-    <div class="cake-svg-wrap">
-      <!-- 2.5D Isometric Cake SVG -->
-      <svg width="240" height="150" viewBox="0 0 240 150">
-        <defs>
-          <linearGradient id="grad-cloud" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38BDF8"/>
-            <stop offset="100%" stop-color="#0284C7"/>
-          </linearGradient>
-          <linearGradient id="grad-rust" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#10B981"/>
-            <stop offset="100%" stop-color="#047857"/>
-          </linearGradient>
-          <linearGradient id="grad-ollama" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#A855F7"/>
-            <stop offset="100%" stop-color="#7E22CE"/>
-          </linearGradient>
-          <linearGradient id="grad-paid" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#F59E0B"/>
-            <stop offset="100%" stop-color="#B45309"/>
-          </linearGradient>
-        </defs>
+    <div class="cake-body" id="cake-body">
+      <div class="cake-svg-wrap">
+        <!-- 2.5D Isometric Cake SVG -->
+        <svg width="240" height="150" viewBox="0 0 240 150">
+          <defs>
+            <linearGradient id="grad-cloud" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38BDF8"/>
+              <stop offset="100%" stop-color="#0284C7"/>
+            </linearGradient>
+            <linearGradient id="grad-rust" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#10B981"/>
+              <stop offset="100%" stop-color="#047857"/>
+            </linearGradient>
+            <linearGradient id="grad-ollama" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#A855F7"/>
+              <stop offset="100%" stop-color="#7E22CE"/>
+            </linearGradient>
+            <linearGradient id="grad-paid" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F59E0B"/>
+              <stop offset="100%" stop-color="#B45309"/>
+            </linearGradient>
+          </defs>
 
-        <!-- Base Pedestal Ring -->
-        <ellipse cx="120" cy="115" rx="90" ry="25" fill="#0B132B" stroke="#1E293B" stroke-width="2"/>
+          <!-- Base Pedestal Ring -->
+          <ellipse cx="120" cy="115" rx="90" ry="25" fill="#0B132B" stroke="#1E293B" stroke-width="2"/>
 
-        <!-- 3D Cake Cylindrical Slices -->
-        <!-- Slice 1: Free Cloud 82% (Front Major) -->
-        <g class="cake-slice" onclick="alert('Brain 4: Free Cloud Token (82% 消耗占比 • $0 零成本)')">
-          <!-- Cylinder side -->
-          <path d="M 35 85 A 85 24 0 0 0 205 85 L 205 105 A 85 24 0 0 1 35 105 Z" fill="#0369A1"/>
-          <!-- Cylinder top -->
-          <ellipse cx="120" cy="85" rx="85" ry="24" fill="url(#grad-cloud)"/>
-        </g>
+          <!-- 3D Cake Cylindrical Slices -->
+          <!-- Slice 1: Free Cloud 82% (Front Major) -->
+          <g class="cake-slice" onclick="alert('Brain 4: Free Cloud Token (82% 消耗占比 • $0 零成本)')">
+            <!-- Cylinder side -->
+            <path d="M 35 85 A 85 24 0 0 0 205 85 L 205 105 A 85 24 0 0 1 35 105 Z" fill="#0369A1"/>
+            <!-- Cylinder top -->
+            <ellipse cx="120" cy="85" rx="85" ry="24" fill="url(#grad-cloud)"/>
+          </g>
 
-        <!-- Slice 2: Rust SRAM 12% (Cutout Wedge Pop-out) -->
-        <g class="cake-slice" transform="translate(18, -12)" onclick="alert('Brain 1: Rust SRAM 微內核 (12% 算子調用 • $0 零成本 • <=1.85us)')">
-          <path d="M 120 85 L 180 72 A 85 24 0 0 1 200 88 Z" fill="url(#grad-rust)"/>
-          <path d="M 180 72 L 180 92 A 85 24 0 0 1 200 108 L 200 88 Z" fill="#065F46"/>
-        </g>
+          <!-- Slice 2: Rust SRAM 12% (Cutout Wedge Pop-out) -->
+          <g class="cake-slice" transform="translate(18, -12)" onclick="alert('Brain 1: Rust SRAM 微內核 (12% 算子調用 • $0 零成本 • <=1.85us)')">
+            <path d="M 120 85 L 180 72 A 85 24 0 0 1 200 88 Z" fill="url(#grad-rust)"/>
+            <path d="M 180 72 L 180 92 A 85 24 0 0 1 200 108 L 200 88 Z" fill="#065F46"/>
+          </g>
 
-        <!-- Center Glowing Core -->
-        <ellipse cx="120" cy="85" rx="20" ry="6" fill="#FFFFFF" opacity="0.6"/>
-      </svg>
-    </div>
-    <div class="cake-legend">
-      <div class="legend-row" onclick="inspectNode('brain_4')">
-        <span><span class="legend-color" style="background:var(--cyan);"></span>Brain 4: Free Cloud</span>
-        <strong style="color:var(--cyan);">82% ($0)</strong>
+          <!-- Center Glowing Core -->
+          <ellipse cx="120" cy="85" rx="20" ry="6" fill="#FFFFFF" opacity="0.6"/>
+        </svg>
       </div>
-      <div class="legend-row" onclick="inspectNode('brain_1')">
-        <span><span class="legend-color" style="background:var(--emerald);"></span>Brain 1: Rust SRAM</span>
-        <strong style="color:var(--emerald);">12% ($0)</strong>
-      </div>
-      <div class="legend-row" onclick="inspectNode('brain_2')">
-        <span><span class="legend-color" style="background:var(--purple);"></span>Brain 2: Ollama Local</span>
-        <strong style="color:var(--purple);">5% ($0)</strong>
-      </div>
-      <div class="legend-row" onclick="inspectNode('brain_5')">
-        <span><span class="legend-color" style="background:var(--amber);"></span>Brain 5: Paid Cloud</span>
-        <strong style="color:var(--amber);">1% (Sovereign Gate)</strong>
+      <div class="cake-legend">
+        <div class="legend-row" onclick="inspectNode('brain_4')">
+          <span><span class="legend-color" style="background:var(--cyan);"></span>Brain 4: Free Cloud</span>
+          <strong style="color:var(--cyan);">82% ($0)</strong>
+        </div>
+        <div class="legend-row" onclick="inspectNode('brain_1')">
+          <span><span class="legend-color" style="background:var(--emerald);"></span>Brain 1: Rust SRAM</span>
+          <strong style="color:var(--emerald);">12% ($0)</strong>
+        </div>
+        <div class="legend-row" onclick="inspectNode('brain_2')">
+          <span><span class="legend-color" style="background:var(--purple);"></span>Brain 2: Ollama Local</span>
+          <strong style="color:var(--purple);">5% ($0)</strong>
+        </div>
+        <div class="legend-row" onclick="inspectNode('brain_5')">
+          <span><span class="legend-color" style="background:var(--amber);"></span>Brain 5: Paid Cloud</span>
+          <strong style="color:var(--amber);">1% (Sovereign Gate)</strong>
+        </div>
       </div>
     </div>
   </aside>
+
+  <!-- Floating Mini Tab to restore when hidden -->
+  <div class="cake-mini-tab" id="cake-mini-tab" onclick="toggleCakeDock()" title="點擊展開 3D Token 比例小看板">
+    🎂 展開 Token 看板 ◀
+  </div>
 
   <!-- Interactive Telemetry Drawer -->
   <div class="drawer" id="telemetry-drawer">
@@ -787,6 +872,51 @@
   function closeDrawer() {
     document.getElementById('telemetry-drawer').classList.remove('open');
   }
+
+  /* 3D Cake Token Breakdown Dock (小看板) 隱藏/展開/折疊控制器 */
+  function toggleCakeDock() {
+    const dock = document.getElementById('cake-dock');
+    const miniTab = document.getElementById('cake-mini-tab');
+    const navBtn = document.getElementById('btn-toggle-cake');
+    
+    if (dock.classList.contains('hidden')) {
+      dock.classList.remove('hidden');
+      miniTab.classList.remove('show');
+      if (navBtn) {
+        navBtn.innerHTML = '🎂 隱藏 Token 看板';
+        navBtn.classList.add('active');
+      }
+    } else {
+      dock.classList.add('hidden');
+      miniTab.classList.add('show');
+      if (navBtn) {
+        navBtn.innerHTML = '🎂 展開 Token 看板';
+        navBtn.classList.remove('active');
+      }
+    }
+  }
+
+  function toggleCollapseCake() {
+    const dock = document.getElementById('cake-dock');
+    const btn = document.getElementById('cake-collapse-btn');
+    if (dock.classList.contains('collapsed')) {
+      dock.classList.remove('collapsed');
+      btn.innerHTML = '➖ 折疊';
+    } else {
+      dock.classList.add('collapsed');
+      btn.innerHTML = '➕ 展開';
+    }
+  }
+
+  /* 快捷鍵支援：按下 'T' 或 't' 立即隱藏/切換 Token 小看板；ESC 關閉抽屜 */
+  window.addEventListener('keydown', (e) => {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 't' || e.key === 'T') {
+      toggleCakeDock();
+    } else if (e.key === 'Escape') {
+      closeDrawer();
+    }
+  });
 </script>
 </body>
 </html>

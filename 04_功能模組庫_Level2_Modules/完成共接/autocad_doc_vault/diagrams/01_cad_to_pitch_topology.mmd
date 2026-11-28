@@ -1,0 +1,4 @@
+graph TD
+    CADVault[(PG-MOD-36: AutoCAD Frozen DB)] -->|Real ezdxf BOM + Layer Telemetry| Bridge[cad_to_report_bridge.py]
+    Bridge -->|Anti-Hallucination Gate| Mod32[PG-MOD-32 SReportRunner 12p]
+    Mod32 -->|LayoutAuditKernel <=5 nodes| Out[12p Interactive Multi-Skin HTML/PDF + WORM]

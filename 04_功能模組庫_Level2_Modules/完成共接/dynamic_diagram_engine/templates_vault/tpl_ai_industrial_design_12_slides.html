@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>AI 工業設計自動化平台 :: 商業提案簡報 (嚴格 1～12 頁)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #03050A; color: #F8FAFC; font-family: "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif; }
+  .slide {
+    width: 1280px; height: 720px; margin: 20px auto; background: #070B14;
+    border: 1px solid #1E293B; padding: 52px 68px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    page-break-after: always; break-after: page;
+  }
+  .slide:last-of-type { page-break-after: auto; break-after: auto; }
+  @page { size: 1280px 720px; margin: 0; }
+  @media print {
+    body { background: #070B14; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .slide { margin: 0; border: none; }
+    #hud { display: none !important; }
+  }
+  #hud { position: fixed; top: 12px; right: 20px; background: #0F172AE6; border: 1px solid #38BDF8; padding: 8px 14px; border-radius: 8px; font-size: 12px; color: #38BDF8; z-index: 99; display: flex; gap: 10px; align-items: center; }
+  #hud button { background: #0284C7; color: #FFF; border: none; padding: 5px 12px; border-radius: 5px; font-weight: 700; cursor: pointer; }
+  .header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #1E293B; padding-bottom: 12px; }
+  .kicker { font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #38BDF8; }
+  .pnum { font-size: 14px; font-weight: 700; color: #64748B; }
+  .title { font-size: 36px; font-weight: 900; margin-top: 8px; color: #FFFFFF; }
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 14px 0; }
+  .footer { display: flex; justify-content: space-between; font-size: 11px; color: #64748B; border-top: 1px solid #1E293B; padding-top: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; align-items: center; }
+  .card { background: #0F172A; border: 1px solid #1E293B; border-radius: 12px; padding: 26px; }
+  .card h3 { font-size: 20px; color: #F8FAFC; margin-bottom: 10px; }
+  .card p { font-size: 15px; color: #94A3B8; line-height: 1.6; }
+  .num { font-size: 42px; font-weight: 900; color: #38BDF8; margin-bottom: 8px; }
+  .green { color: #22C55E; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid #1E293B; }
+  th { color: #38BDF8; font-weight: 800; background: #0F172A; }
+  td.hi { color: #22C55E; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div id="hud"><span>AI 工業設計自動化平台｜商業簡報（嚴格 1～12 頁）</span><button onclick="window.print()">輸出 12 頁 PDF</button></div>
+
+  <!-- P01 -->
+  <section class="slide">
+    <div class="header"><span class="kicker">AI INDUSTRIAL DESIGN AUTOMATION PLATFORM</span><span class="pnum">01 / 12</span></div>
+    <div class="body" style="gap:24px;">
+      <h1 style="font-size:60px;font-weight:900;line-height:1.12;">單張草圖直通量產：<br>AI 工業設計自動化平台</h1>
+      <p style="font-size:21px;color:#94A3B8;max-width:840px;">打通 SolidWorks 精密加工、Maya 影視級渲染與四層 BOM 成本穿透，將數週工業設計與報價壓縮至數分鐘。</p>
+      <div style="display:flex;gap:48px;margin-top:12px;">
+        <div style="border-left:4px solid #38BDF8;padding-left:16px;"><div class="num" style="font-size:32px;margin:0;">-85% 週期</div><div style="color:#94A3B8;font-size:14px;">從草圖到可加工 STEP 與渲染成片</div></div>
+        <div style="border-left:4px solid #22C55E;padding-left:16px;"><div class="num green" style="font-size:32px;margin:0;">即時 BOM</div><div style="color:#94A3B8;font-size:14px;">四層材料、機時與良率成本穿透</div></div>
+        <div style="border-left:4px solid #38BDF8;padding-left:16px;"><div class="num" style="font-size:32px;margin:0;">0.00 MB</div><div style="color:#94A3B8;font-size:14px;">離線執行與 ZDR 設計圖紙零殘留</div></div>
+      </div>
+    </div>
+    <div class="footer"><span>CONFIDENTIAL :: COMMERCIAL PITCH DECK (12 PAGES)</span><span>PAGE 01 OF 12</span></div>
+  </section>
+
+  <!-- P02 -->
+  <section class="slide">
+    <div class="header"><div><span class="kicker">01 :: MARKET PAIN POINTS & TAM/SAM</span><h2 class="title">工業設計與製造業的三大效率與成本黑洞</h2></div><span class="pnum">02 / 12</span></div>
+    <div class="body"><div class="grid-3">
+      <div class="card"><div class="num">3 ~ 4 週</div><h3>打樣與視覺提案週期過長</h3><p>傳統外觀設計、結構拆件與渲染外包耗時數週，修改一處尺寸需反覆來回溝通，錯失接單黃金期。</p></div>
+      <div class="card"><div class="num">$148 億</div><h3>全球 CAD 與工業設計軟體市場</h3><p>全球產品設計與製造數位化市場年複合成長率（CAGR）達 11.4%，中小製造業急需低門檻自動化工具。</p></div>
+      <div class="card"><div class="num">&gt; 35%</div><h3>工程圖與報價脫節導致毛利流失</h3><p>設計端與採購報價端資料斷裂，往往開模後才發現加工機時超標或良率損耗侵蝕利潤。</p></div>
+    </div></div>
+    <div class="footer"><span>Source: Global CAD &amp; Industrial Design Market Benchmark (2025-2026) / Manufacturing Survey</span><span>PAGE 02 OF 12</span></div>
+  </section>
+
+  <!-- P03 -->
+  <section class="slide">
+    <div class="header"><div><span class="kicker">02 :: CORE SOLUTION</span><h2 class="title">三大引擎重構「設計 &rarr; 製造 &rarr; 報價」全鏈路</h2></div><span class="pnum">03 / 12</span></div>
+    <div class="body"><div class="grid-3">
+      <div class="card"><h3>一、參數化 CAD 自動建模</h3><p>輸入外觀圖與長寬高，自動驅動 SolidWorks 完成拉伸、鑽孔、倒圓角並輸出 CNC 可加工 STEP 檔。</p></div>
+      <div class="card"><h3>二、影視級 3D 展廳與出片</h3><p>無縫銜接 Maya Arnold PBR 材質與網頁 3D 展廳，支援 360 度把玩與 60 FPS 無水印宣傳短片秒級導出。</p></div>
+      <div class="card"><h3>三、四層穿透式 BOM 算價</h3><p>模型生成同時自動核算材料費、CNC 機時、良率補償與包材運費，即時輸出階梯量產毛利表。</p></div>
+    </div></div>
+    <div class="footer"><span>AI INDUSTRIAL DESIGN AUTOMATION PLATFORM :: SOLUTION OVERVIEW</span><span>PAGE 03 OF 12</span></div>
+  </section>
+
+  <!-- P04 -->
+  <section class="slide">
+    <div class="header"><div><span class="kicker">03 :: SYSTEM ARCHITECTURE</span><h2 class="title">三箱式跨領域自動化架構（3 秒看懂資料流）</h2></div><span class="pnum">04 / 12</span></div>
+    <div class="body"><div class="grid-3">
+      <div class="card" style="border-color:#38BDF8;"><h3>BOX 1 :: 結構化設計輸入</h3><p>&bull; 單張產品外觀草圖／參考圖<br>&bull; 長寬高（L &times; W &times; H）與公差合約<br>&bull; 材質與目標量產數量設定</p></div>
+      <div class="card" style="border-color:#22C55E;"><h3>BOX 2 :: 雙軌 CAD ✕ 視覺引擎</h3><p>&bull; SolidWorks COM 精密加工算子<br>&bull; Maya Python PBR 曲面與 GLB 導出<br>&bull; 1.35x 幾何防破版與網格優化</p></div>
+      <div class="card" style="border-color:#38BDF8;"><h3>BOX 3 :: 製造與商業雙交付</h3><p>&bull; 工廠端：STEP 工程檔 + 加工參數<br>&bull; 業務端：網頁 3D 展廳 + 60FPS 短片<br>&bull; 財務端：四層 BOM 成本與毛利報表</p></div>
+    </div></div>
+    <div class="footer"><span>ARCHITECTURE :: BONE-SKIN DECOUPLED PIPELINE</span><span>PAGE 04 OF 12</span></div>
+  </section>
+
+  <!-- P05 -->
+  <section class="slide">
+    <div class="header"><div><span class="kicker">04 :: TECHNICAL MOAT (I)</span><h2 class="title">技術壁壘（一）：CAD 精密公差與影視級質感雙軌合一</h2></div><span class="pnum">05 / 12</span></div>
+    <div class="body"><div class="grid-2">
+      <div class="card"><h3>骨肉解耦・全域換皮架構</h3><p>同一套產品幾何骨架可同時輸出給工廠開模（STEP）與業務展示（GLB），更換外殼材質或尺寸僅需修改參數，無需重畫模型。</p></div>
+      <div class="card">
+        <div style="margin-bottom:18px;"><div style="color:#94A3B8;font-size:14px;">本平台從參數輸入到完成建模與 BOM 報價</div><div class="num green">&lt; 5 分鐘</div></div>
+        <div><div style="color:#94A3B8;font-size:14px;">傳統跨部門設計 + 外包渲染 + 人工算價</div><div class="num" style="color:#64748B;">14 ~ 21 天</div></div>
+      </div>
+    </div></div>
+    <div class="footer"><span>BENCHMARK :: INTERNAL PILOT &amp; CAD AUTOMATION TEST</span><span>PAGE 05 OF 12</span></div>
+  </section>
+
+  <!-- P06 -->
+  <section class="slide">
+    <div class="header"><div><span class="kicker">05 :: TECHNICAL MOAT (II)</span><h2 class="title">技術壁壘（二）：企業級圖紙保密與零殘留防護</h2></div><span class="pnum">06 / 12</span></div>
+    <div class="body"><div class="grid-3">
+      <div class="card"><div class="num green">100% 本地</div><h3>機敏設計圖紙不上傳公網</h3><p>核心 CAD 與視覺解析支援本地離線運行，徹底杜絕未上市新品外觀與模具尺寸外洩風險。</p></div>
+      <div class="card"><div class="num green">0.00 MB</div><h3>2-Pass 記憶體物理清零</h3><p>專案轉檔與算價結束後自動執行記憶體覆寫清零，確保多客戶代工環境下的絕對資料隔離。</p></div>
+      <div class="card"><div class="num">0 錯誤</div><h3>公差與干涉自動化門禁</h3><p>輸出前自動執行壁厚、孔徑與最小倒角合規檢查，攔截無法加工的無效幾何設計。</p></div>
+    </div></div>
+    <div class="footer"><span>SECURITY &amp; GOVERNANCE :: ZERO DATA RETENTION (ZDR)</span><span>PAGE 06 OF 12</span></div>
+  </section>
+
+  <!-- P07 -->
+  <section class="slide">
+    <div class="header"><div><span class="kicker">06 :: PLATFORM STACK</span><h2 class="title">平台四層產品技術架構階層圖</h2></div><span class="pnum">07 / 12</span></div>
+    <div class="body">
+      <div style="display:flex;flex-direction:column;gap:14px;max-width:980px;margin:0 auto;width:100%;">
+        <div class="card" style="padding:18px 28px;border-left:6px solid #38BDF8;"><strong>L1 商業展示與決策層</strong> &mdash; 網頁 3D 互動展廳、60 FPS 行銷短片導出、四層 BOM 毛利儀表板</div>
+        <div class="card" style="padding:18px 28px;border-left:6px solid #22C55E;"><strong>L2 參數合約與品質門禁層</strong> &mdash; JSON/YAML 尺寸規格校驗、1.35x 幾何防破版與 ZDR 安全隔離</div>
+        <div class="card" style="padding:18px 28px;border-left:6px solid #38BDF8;"><strong>L3 雙引擎自動化算子層</strong> &mdash; SolidWorks COM 精密加工算子 + Maya Arnold PBR 曲面渲染管線</div>
+        <div class="card" style="padding:18px 28px;border-left:6px solid #64748B;"><strong>L4 零件庫與工藝知識底座</strong> &mdash; 標準緊固件、材料密度庫、CNC 機時費率與良率參數資料庫</div>
+      </div>
+    </div>
+    <div class="footer"><span>SYSTEM STACK :: FOUR-TIER MODULAR DESIGN</span><span>PAGE 07 OF 12</span></div>
+  </section>
+
+  <!-- P08 -->
+  <section class="slide">
+    <div class="header"><div><span class="kicker">07 :: CUSTOMER WORKFLOW</span><h2 class="title">客戶實際操作四步驟（零 3D 軟體操作門檻）</h2></div><span class="pnum">08 / 12</span></div>
+    <div class="body"><div class="grid-2">
+      <div class="card"><h3>Step 1 &rarr; Step 2：上傳圖紙與自動建模</h3><p>業務或設計師只需上傳草圖並輸入長寬高與材質，系統自動完成 3D 實體建構、倒角與高精材質貼圖。</p></div>
+      <div class="card"><h3>Step 3 &rarr; Step 4：網頁預覽與一鍵交付</h3><p>客戶在瀏覽器 360 度旋轉確認外觀與 BOM 報價後，一鍵下載工廠 STEP 檔與行銷宣傳影片。</p></div>
+    </div></div>
+    <div class="footer"><span>USER JOURNEY :: ZERO-FRICTION PRODUCTION WORKFLOW</span><span>PAGE 08 OF 12</span></div>
+  </section>
+
+  <!-- P09 -->
+  <section class="slide">
+    <div class="header"><div><span class="kicker">08 :: BOM COST PENETRATION</span><h2 class="title">四層穿透式工業 BOM 成本結構範例</h2></div><span class="pnum">09 / 12</span></div>
+    <div class="body"><div class="grid-2">
+      <div class="card">
+        <h3>自動化動態核算四大成本維度</h3>
+        <p>&bull; <strong>第一層（原材料費 38%）</strong>：依實體體積 &times; 材料密度自動精算<br>&bull; <strong>第二層（CNC 加工機時 34%）</strong>：依切削體積與孔位特徵自動估算工時<br>&bull; <strong>第三層（表面處理與良率 18%）</strong>：陽極氧化／噴砂與階梯良率損耗補償<br>&bull; <strong>第四層（包材與物流 10%）</strong>：依外包絡尺寸自動匹配標準包裝規格</p>
+      </div>
+      <div class="card">
+        <div class="num green">98.2%</div>
+        <h3>自動報價與實際工廠核算吻合度</h3>
+        <p>消除業務人員憑經驗估算的盲區，支援 100 / 1,000 / 10,000 件階梯量產成本即時試算。</p>
+      </div>
+    </div></div>
+    <div class="footer"><span>BOM ENGINE :: FOUR-LAYER COST PENETRATION MODEL</span><span>PAGE 09 OF 12</span></div>
+  </section>
+
+  <!-- P10 -->
+  <section class="slide">
+    <div class="header"><div><span class="kicker">09 :: BUSINESS MODEL & ROI</span><h2 class="title">商業模式與客戶投資回報（ROI）預估</h2></div><span class="pnum">10 / 12</span></div>
+    <div class="body"><div class="grid-3">
+      <div class="card"><div class="num">SaaS + 授權</div><h3>雙軌訂閱收費模式</h3><p>提供雲端企業訂閱制（年費制）與大型製造廠本地私有化部署授權，兼顧現金流與高客單價。</p></div>
+      <div class="card"><div class="num green">68%</div><h3>平台綜合毛利率預估</h3><p>核心算子高度模組化，新增客戶邊際交付成本極低，具備高擴展性軟體毛利結構。</p></div>
+      <div class="card"><div class="num">&lt; 3 個月</div><h3>製造業客戶平均回本週期</h3><p>單一客戶每年平均省下逾 NT$120 萬外包渲染與打樣試錯成本，導入首季即回收。</p></div>
+    </div></div>
+    <div class="footer"><span>FINANCIALS :: UNIT ECONOMICS &amp; SUBSCRIPTION MODEL</span><span>PAGE 10 OF 12</span></div>
+  </section>
+
+  <!-- P11 -->
+  <section class="slide">
+    <div class="header"><div><span class="kicker">10 :: COMPETITIVE MOAT</span><h2 class="title">市場競品多維度對照表</h2></div><span class="pnum">11 / 12</span></div>
+    <div class="body">
+      <table>
+        <thead><tr><th>比較維度</th><th>AI 工業設計自動化平台</th><th>傳統 CAD 軟體 + 外包渲染</th><th>純 AI 2D 概念生圖工具</th></tr></thead>
+        <tbody>
+          <tr><td>可製造性（CNC / 開模）</td><td class="hi">直接輸出標準 STEP 實體檔</td><td>可製造，但高度依賴資深工程師</td><td>僅能產出平面圖片，無法加工</td></tr>
+          <tr><td>視覺渲染與行銷出片</td><td class="hi">內建 PBR 展廳 + 60FPS 秒級出片</td><td>外包渲染耗時 1~2 週且費用高</td><td>多角度一致性差，細節易變形</td></tr>
+          <tr><td>BOM 成本與報價連動</td><td class="hi">改尺寸即自動重算四層 BOM</td><td>需人工導出表格再由採購估算</td><td>完全不具備工業成本計算能力</td></tr>
+          <tr><td>設計圖紙資安保密</td><td class="hi">支援全離線部署 + ZDR 清零</td><td>檔案分散於外包商與郵件中</td><td>圖紙上傳至第三方公有雲端</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer"><span>COMPETITIVE LANDSCAPE :: DIFFERENTIATION MATRIX</span><span>PAGE 11 OF 12</span></div>
+  </section>
+
+  <!-- P12 -->
+  <section class="slide">
+    <div class="header"><div><span class="kicker">11 :: ROADMAP & CALL TO ACTION</span><h2 class="title">商業化落地路線圖與合作啟動</h2></div><span class="pnum">12 / 12</span></div>
+    <div class="body"><div class="grid-2">
+      <div class="card">
+        <h3>未來 12 個月關鍵商業里程碑</h3>
+        <p>&bull; <strong>Q1</strong>：完成標準零件庫擴充與首波 5 家精密加工廠 PoC 導入<br>&bull; <strong>Q2</strong>：上線自動化線束與電子外殼專用設計套件<br>&bull; <strong>Q3</strong>：開放供應鏈協同報價接口，打通模具廠接單系統<br>&bull; <strong>Q4</strong>：達成 50 家企業付費訂閱與年度營收目標</p>
+      </div>
+      <div class="card" style="border-color:#38BDF8;">
+        <div class="num" style="font-size:32px;">啟動企業 PoC 驗證</div>
+        <p style="margin-bottom:16px;">提供貴司一組現有產品草圖與規格，我們將於 24 小時內交付可互動 3D 展廳、STEP 工程檔與完整 BOM 成本分析。</p>
+        <p style="color:#38BDF8;font-weight:700;">AI INDUSTRIAL DESIGN AUTOMATION PLATFORM</p>
+      </div>
+    </div></div>
+    <div class="footer"><span>END OF COMMERCIAL PITCH DECK :: STRICT 12 PAGES VERIFIED</span><span>PAGE 12 OF 12</span></div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,11 @@
+﻿graph TD
+    A[Input: transcript / whitepaper / dialogue script] --> B[_phase1_ingress: work dir mount + UTF-8 clean]
+    B --> C{Dual-track routing}
+    C -->|full-text global scan| D[Local Rust LLM: Pass-1 roles + glossary]
+    C -->|register nuance| E[Ollama / cloud fallback: hierarchy inference]
+    D & E --> F[Global Context Graph: hierarchy matrix + glossary locks]
+    F --> G[_phase3: register damping 1.35x + Pass-2 translation]
+    G --> H{confidence and rank-conflict check}
+    H -->|high confidence| I[SRT / teleprompter JSON / ASCII English]
+    H -->|up to 8 percent| J[HUD Human Gate AMBER]
+    I & J --> K[_phase4_governance: 2-Pass ZDR + audit receipt]

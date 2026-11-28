@@ -10,7 +10,7 @@
 以下為本軍工廠模組之全域抽屜結構樹，已包含各部件之具體職責與防禦備註：
 
 ```text
-C:\Users\user\mirror_sandbox\module_sovereign_fabricator\
+C:\Users\User\mirror_sandbox\module_sovereign_fabricator\
 │
 ├── 📜 README.md                                # 【首頁總綱】PG-MOD-FACTORY 模組全景與架構清冊備註
 ├── ⚙️ pyproject.toml                           # 【環境配置】Python 專案構建標準 (Python >=3.10)

@@ -1,0 +1,17 @@
+flowchart TD
+    subgraph DataGrounding [Market Grounding & Anti-Hallucination]
+        A[Input Financial / Market Metric] --> B{Grounding Source Exists?}
+        B -->|Yes| C[Embed Source Year & Citation]
+        B -->|No| D[Apply Conservative Estimation Formula]
+        D --> E[Flag as Projected / Bottom-Up Grounded]
+        C --> F[Data Verified Gate PASS]
+        E --> F
+    end
+
+    subgraph ZDRGovernance [ASIL-D & 2-Pass ZDR Memory Purge]
+        F --> G[Execution Complete]
+        G --> H[Pass 1: Overwrite Memory with 0xAA]
+        H --> I[Pass 2: Zero Out Memory with 0x00]
+        I --> J[Hardware Residual Validation]
+        J --> K[Residual == 0.00MB WORM Receipt]
+    end

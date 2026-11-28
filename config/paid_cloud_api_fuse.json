@@ -1,0 +1,16 @@
+{
+  "rule": "Rule 274",
+  "status": "TRIPPED",
+  "paid_cloud_api_allowed": false,
+  "unlock_conditions": [
+    "COMMANDER_REST",
+    "EXPLICIT_CLOUD_BRAIN_SWITCH"
+  ],
+  "unlock_keywords": [
+    "休息",
+    "切到雲端大腦"
+  ],
+  "auto_relock_on_sandbox": true,
+  "updated_at": "2026-11-28T19:48:07+08:00",
+  "updated_by": "Commander Xiaomi (Authorized by Jack Hu)"
+}

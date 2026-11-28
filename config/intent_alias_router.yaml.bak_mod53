@@ -1,0 +1,1504 @@
+version: 2.0.0
+updated_at: '2026-11-27T21:50:00+08:00'
+policy: Human speaks natural Chinese intent; Orchestrator resolves module IDs automatically.
+governance_seal: WORM-XMOD-CLOSURE-D4EECC34E7B2BDC0
+intent_routes:
+  build_new_module:
+    keywords:
+    - 建新模組
+    - 開新專案
+    - 建資料夾
+    - 三動工法
+    - 沙盒建置
+    auto_dispatch:
+    - PG-MOD-FACTORY
+    - MOD_75_PROVOST_MARSHAL
+    output_spec: 隔離沙盒建置 7 大抽屜、四圖一表白皮書、純 ASCII 測試與原子搬回母庫。
+  dynamic_charts_and_diagrams:
+    keywords:
+    - 動態圖表
+    - 流程圖
+    - 金字塔
+    - 圓餅圖
+    - 互動圖
+    - 簡報圖
+    auto_dispatch:
+    - PG-MOD-31-DYNAMIC-DIAGRAM
+    output_spec: 自動產出零外部依賴單一 .html 互動網頁（支援懸停高亮與點擊細節檢視）。
+  hackathon_and_pitch:
+    keywords:
+    - 黑客松
+    - 簡報
+    - 提詞
+    - 壓縮架構
+    - 給評審看
+    - 比賽
+    auto_dispatch:
+    - MOD_72_RAPID_STRIKE
+    - MOD_74_MACRO_COMPACTOR
+    - MOD_73_PITCH_ENGINE
+    - PG-MOD-09-VIS
+  cad_and_3d_commerce:
+    keywords:
+    - SolidWorks
+    - AutoCAD
+    - Maya
+    - 3D展廳
+    - BOM成本
+    - 建模
+    - 轉檔
+    auto_dispatch:
+    - PG-MOD-26-SYNTHESIS
+    - MOD_AUTOCAD_COMPONENT_ENGINE
+    - MOD_SOLIDWORKS_EXPORT_ENGINE
+  electronics_and_motor:
+    keywords:
+    - 電路
+    - 線束
+    - PCB
+    - KiCad
+    - 馬達
+    - FOC
+    - 硬體迴路
+    - HIL
+    auto_dispatch:
+    - PG-MOD-CIRCUIT-ANALYST
+    - PG-MOD-27-HARNESS
+    - PG-MOD-28-KICAD
+    - PG-MOD-29-MOTOR
+  extreme_physics_and_defense:
+    keywords:
+    - 車規
+    - 國防
+    - 航太
+    - 電池
+    - 散熱
+    - 抗震
+    - 防拆
+    - 物理層
+    auto_dispatch:
+    - PG-MOD-PHYS-QUAD-TITAN
+    - PG-MOD-NEURAL-FEEDBACK
+    - PG-MOD-PHYS-ACTUATED-AUTONOMY
+  local_brain_and_security:
+    keywords:
+    - 本機壓測
+    - Rust
+    - Ollama
+    - LoRA
+    - 清零
+    - ZDR
+    - 看門狗
+    auto_dispatch:
+    - PG-MOD-25-RUST-LLM
+    - PG-MOD-LORA-ENGINE
+    - PG-MOD-TRI-BRAIN-NEXUS
+    - PG-MOD-24-AGENT-VIGIL
+  billboard_and_commercial_vision:
+    keywords:
+    - 廣告看板
+    - 4K簡報
+    - 商業視覺
+    - 換膚
+    auto_dispatch:
+    - PG-MOD-31-DYNAMIC-DIAGRAM
+    mode: Billboard Pro Mode
+    output_spec: 套用 85% 資訊主體 / 10% 結構 / 5% 強調色 克制律、80% 廣播安全框與 60 FPS 光影。
+  content_first_macro_topology:
+    keywords:
+    - 資訊為主
+    - 簡報排版
+    - 壓縮架構
+    auto_dispatch:
+    - MOD_74_MACRO_COMPACTOR
+    - PG-MOD-31-DYNAMIC-DIAGRAM
+    output_spec: 嚴格控制單頁節點 <= 5 個、留白 >= 35%，確保 3 秒看懂核心價值。
+  sovereign_ssot_nexus:
+    keywords:
+    - 呈報選單
+    - 把這個推入暫存器
+    - 喚醒 PHANToM GRID
+    auto_dispatch:
+    - PG-MOD-TRI-BRAIN-NEXUS
+    output_spec: 零記憶負擔狀態查詢、進度快照封存與跨視窗瞬間滿血恢復。
+  boot_mission_execution:
+    keywords:
+    - 開工
+    - 開工，
+    - 執行任務
+    - 鎖定模式
+    - 啟動算力
+    auto_dispatch:
+    - COMMAND_POST_ARBITER
+    - P0_EXECUTION_ENGINE
+    output_spec: 鎖定主權大腦模式（雲端大腦 vs 本機沙盒），鎖定 P0 優先權並立即動手執行。
+  presentation_pdf_deck:
+    keywords:
+    - 簡報
+    - PDF簡報
+    - 做簡報
+    - 簡報檔
+    - Pitch
+    - 黑金高奢風
+    - 瑞士極簡風
+    - 4K看板風
+    - 嚴格12頁
+    - 12頁簡報
+    - 12P簡報
+    output_format: PDF
+    aspect_ratio: '16:9'
+    default_pages: 8
+    page_budget_protocol: 支援自然語言指定/覆寫頁數（如 '5 頁'、'12 頁'、'1 頁'），未指定預設 8 頁。
+    auto_dispatch:
+    - MOD_73_PITCH_ENGINE
+    - MOD_74_MACRO_COMPACTOR
+    - PG-MOD-31-DYNAMIC-DIAGRAM
+    design_rule: Content First (85% Neutral / 10% Structure / 5% Accent, <= 5 Nodes/Slide)
+    output_spec: 自動聯動 8 頁結構 + 三箱降維 + 85/10/5 排版，一鍵渲染 16:9 橫式商業簡報 PDF 交付件。
+  hackathon_10_deck:
+    group: 'Group 1: Hackathon Tactical Deck'
+    keywords:
+    - 黑客賽事簡報
+    - 比賽簡報
+    - 黑客松簡報
+    - 10頁簡報
+    - 10P簡報
+    - 賽事簡報
+    strict_pages: 10
+    output_format: PDF
+    aspect_ratio: '16:9'
+    template_file: hackathon_10_slides_strict.html
+    auto_dispatch:
+    - MOD_72_RAPID_STRIKE
+    - MOD_74_MACRO_COMPACTOR
+    - PG-MOD-31-DYNAMIC-DIAGRAM
+    output_spec: 嚴格鎖定 1～10 頁（1 頁 1 張），4 分鐘節奏、三箱降維、實機 Live Demo 與微秒壓測收執。
+  commercial_12_deck:
+    group: 'Group 2: Commercial & Proposal Deck'
+    keywords:
+    - 商業簡報
+    - 提案簡報
+    - 商業提案簡報
+    - 標準商業簡報
+    - 12頁簡報
+    - 12P簡報
+    - 翰亞巴西基金
+    - 翰亞基金
+    - 基翰亞巴西基金
+    - 巴西基金
+    - 巴西基金簡報
+    - 瑞士極簡白巴西基金
+    strict_pages: 12
+    output_format: PDF
+    aspect_ratio: '16:9'
+    template_file: phantom_12_slides_deck.html
+    special_templates:
+      hanya_brazil_fund: hanya_brazil_fund_12_slides_swiss.html
+      kihanya_brazil_fund: hanya_brazil_fund_12_slides_swiss.html
+    auto_dispatch:
+    - MOD_73_PITCH_ENGINE
+    - MOD_74_MACRO_COMPACTOR
+    - PG-MOD-31-DYNAMIC-DIAGRAM
+    output_spec: 嚴格鎖定 1～12 頁（1 頁 1 張），涵蓋市場痛點、四層 BOM 結構、商業模式與 ROI 財務預估。
+  s_tier_executive_report:
+    group: 'S-Tier Executive & Review Report (Rule 270)'
+    keywords:
+    - S級報告
+    - 頂尖報告
+    - 決策報告
+    - 投資報告
+    - 競賽報告
+    - 評審報告
+    - 白皮書報告
+    - 高階報告
+    - 專業報告
+    - 報告生成
+    standard: Rule 270 (Content 60% / Visual 30% / Pipeline 10%)
+    framework:
+      tier_1_content: BLUF Conclusion-First + MECE 4-Charts 1-Table + Zero-Hallucination
+      tier_2_visual: 30-40% Whitespace + 60-30-10/85-10-5 Palette + 4-Tier Typography
+      tier_3_pipeline: Prompt Chaining (Spec-First -> Vector Charts -> Typst/HTML -> Red-Team Critique)
+    auto_dispatch:
+    - PG-MOD-32-S-REPORT-ENGINE
+    - MOD_74_MACRO_COMPACTOR
+    - PG-MOD-31-DYNAMIC-DIAGRAM
+    - MOD_73_PITCH_ENGINE
+    output_spec: 產出結論先行、MECE 結構、精確量化、30~40% 留白與紅隊嚴苛審核之 S 級高階決策與評審報告。
+  s_tier_master_blueprint:
+    group: 'S-Tier Master Blueprint & One-Click Delivery (Rule 271)'
+    keywords:
+    - 10頁黑客賽事版
+    - 12頁商業提案版
+    - 四圖一表技術白皮書
+    - 奪冠級簡報
+    - S級實戰藍圖
+    - 四大支柱
+    - 一鍵出片
+    - 瑞士極簡白
+    - 黑金高奢風
+    - 鈦金高奢風
+    - 賽博曜石風
+    standard: Rule 271 (Cognition 85/10/5 + Safe Zone 80% + Spec-First + Strict PDF)
+    four_pillars:
+      pillar_1_cognition: 85/10/5 Restraint + MOD_74 <=5 Nodes + 35% Whitespace
+      pillar_2_optics: 80% Title Safe + 18pt Floor + 4 Offline Themes + Maya PBR
+      pillar_3_closure: 4-Charts 1-Table Spec-First + 4-Layer BOM + Market Grounding
+      pillar_4_delivery: 10P Hackathon (240s) / 12P Commercial (ROI) / CSS @page Zero-Break PDF
+    auto_dispatch:
+    - PG-MOD-32-S-REPORT-ENGINE
+    - MOD_74_MACRO_COMPACTOR
+    - PG-MOD-31-DYNAMIC-DIAGRAM
+    - MOD_73_PITCH_ENGINE
+    - MOD_72_RAPID_STRIKE
+    output_spec: 一鍵生成 10 頁賽事奪冠版、12 頁商業提案版或四圖一表白皮書，保證 1 頁 1 張零空白頁 PDF 交付。
+routes:
+- id: dynamic_charts_and_diagrams
+  keywords:
+  - 動態圖表
+  - 流程圖
+  - 金字塔
+  - 圓餅圖
+  - 簡報圖
+  - 互動圖
+  modules:
+  - PG-MOD-31-DYNAMIC-DIAGRAM
+- id: build_new_module
+  keywords:
+  - 建新模組
+  - 開新專案
+  - 建資料夾
+  - 三動工法
+  - 沙盒
+  modules:
+  - PG-MOD-FACTORY
+  - MOD_75_PROVOST_MARSHAL
+- id: hackathon_and_pitch
+  keywords:
+  - 黑客松
+  - 簡報
+  - 提詞
+  - 壓縮架構
+  - 給評審看
+  - 比賽
+  modules:
+  - MOD_72_RAPID_STRIKE
+  - MOD_74_MACRO_COMPACTOR
+  - MOD_73_PITCH_ENGINE
+- id: cad_and_3d_commerce
+  keywords:
+  - SolidWorks
+  - AutoCAD
+  - Maya
+  - 3D展廳
+  - BOM成本
+  - 建模
+  - 轉檔
+  modules:
+  - PG-MOD-26-SYNTHESIS
+  - MOD_AUTOCAD_COMPONENT
+  - MOD_SOLIDWORKS_EXPORT
+- id: electronics_and_motor
+  keywords:
+  - 電路
+  - 線束
+  - PCB
+  - KiCad
+  - 馬達
+  - 硬體迴路
+  - HIL
+  - FOC
+  modules:
+  - PG-MOD-CIRCUIT
+  - PG-MOD-27-HARNESS
+  - PG-MOD-28-KICAD
+  - PG-MOD-29-MOTOR
+- id: extreme_physics_and_defense
+  keywords:
+  - 車規
+  - 國防
+  - 航太
+  - 電池
+  - 散熱
+  - 抗震
+  - 防拆
+  - 物理層
+  modules:
+  - PG-MOD-PHYS-BMS
+  - PG-MOD-THERMAL-LOOP
+  - PG-MOD-VIBRA-FATIGUE
+  - PG-MOD-PUF-TRUST
+- id: local_brain_and_security
+  keywords:
+  - 本機壓測
+  - Rust
+  - Ollama
+  - LoRA
+  - 清零
+  - ZDR
+  - 交接
+  modules:
+  - PG-MOD-LORA-ENGINE
+  - PG-MOD-TRI-BRAIN-NEXUS
+  - PG-MOD-25-RUST-LLM
+  - PG-MOD-24-AGENT-VIGIL
+- intent: telemetry_vram_guard
+  aliases:
+  - 顯存監控
+  - 多卡監控
+  - VRAM Guard
+  - 遙測看板
+  - 熔斷守衛
+  target_module: MOD_TELEMETRY_VRAM_GUARD
+  web_dashboard: http://127.0.0.1:9090/dashboard
+  pipeline_script: 04_功能模組庫_Level2_Modules/完成共接/verify_all_telemetry_pipelines.ps1
+- intent: presentation_artifacts
+  aliases:
+  - 簡報 = PDF檔
+  - 簡報
+  - 競賽簡報
+  - 商業報告
+  - 聯合提案
+  target_artifacts:
+  - MOD_TELEMETRY_VRAM_GUARD/output_artifacts/PHANToM_Grid_10P_Hackathon_Deck.pdf
+  - MOD_TELEMETRY_VRAM_GUARD/output_artifacts/PHANToM_Grid_12P_Commercial_Report.pdf
+  - audit_ledger/PHANToM_Joint_Proposal_12P.pdf
+- intent: cross_module_audit
+  aliases:
+  - 跨模組審計
+  - WORM 總帳
+  - 聯合收執
+  target_ledger: 04_功能模組庫_Level2_Modules/完成共接/audit_ledger/CROSS_MODULE_WORM_AUDIT.json
+- intent: statutory_lookback
+  aliases:
+  - 法規回溯
+  - 回溯重算
+  - 公義補償
+  - Lookback
+  - 利民補發
+  - GitLab Duo MCP
+  target_module: PG-MOD-STATUTORY-LOOKBACK
+  target_drawer: 04_功能模組庫_Level2_Modules/完成共接/statutory_lookback_guardian
+- intent: embodied_neuro_physical_omni
+  aliases:
+  - 物理旗艦
+  - 神經物理總裝
+  - 具身全域
+  - PG-MOD-42
+  - 四大基石
+  target_module: PG-MOD-42-EMBODIED-NEURO-PHYS-OMNI
+  target_drawer: 04_功能模組庫_Level2_Modules/完成共接/PG-MOD-42-EMBODIED-NEURO-PHYS-OMNI
+- intent: video_render_engine
+  aliases:
+  - 影片渲染引擎
+  - 分鏡腳本
+  - 1440P渲染
+  - 視覺排版規範
+  - Demo影片
+  target_module: MOD_VIDEO_RENDER_ENGINE
+  target_drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_VIDEO_RENDER_ENGINE
+- intent: atmos_physics_field
+  keywords:
+  - 天氣物理場
+  - 大氣散射
+  - 暴雨模擬
+  - 風場
+  - 能見度衰減
+  - 積水摩擦
+  modules:
+  - PG-MOD-38-ATMOS-PHYS-FIELD
+  - PG-MOD-01
+  - PG-MOD-18-EYE
+  target_module: MOD_ATMOS_PHYS_FIELD
+  cli_runner: 04_功能模組庫_Level2_Modules/完成共接/MOD_ATMOS_PHYS_FIELD/cli.py
+- id: guarded_env_chassis_telemetry_pipeline
+  keywords:
+  - 環境底盤遙測
+  - 天氣物理場顯存保護
+  - 防禦總線審計
+  - 環境物理熔斷
+  modules:
+  - MOD_TELEMETRY_VRAM_GUARD
+  - PG-MOD-38-ATMOS-PHYS-FIELD
+  - PG-MOD-39-TERRAIN-FLORA-DYN
+  - PG-MOD-40-ENV-CHASSIS-BUS
+  - MOD_SPLUNK_TELEMETRY_BRIDGE
+  hard_gates:
+    single_gpu_meltdown_gb: 50.0
+    splunk_indices:
+    - phantom_metrics
+    - phantom_audit
+    zdr_residual_mb: 0.0
+- id: multi_view_pose_prior
+  keywords:
+  - 換姿勢
+  - 多視角模特
+  - 姿勢庫
+  - 骨架先驗
+  - 電商展示圖
+  modules:
+  - PG-MOD-37-POSE-PRIOR-ENGINE
+- intent: pg_mod_39_7inch_hud
+  target_module: PG-MOD-39-STATE-QUEUE-DAEMON
+  endpoint: http://127.0.0.1:9091/hud
+  aliases:
+  - 開7吋看板
+  - 7吋戰情台
+  - 開啟掌上HUD
+  - 三腦戰情面板
+- intent: colloquial_commercial_report
+  target_module: MOD_OMNI_CONTEST_CREATIVE_ENGINE
+  aliases:
+  - 幫我做一份商業報告
+  - 做商業報告
+  - 幫我做一份投資簡報
+  - 做投資簡報
+  - 商業提案
+  target_artifacts:
+  - 12-Page Commercial Enterprise Proposal PDF
+  - TAM/SAM/CAGR Market Data & 4-Tier Industrial BOM
+- intent: colloquial_hackathon_deck
+  target_module: MOD_OMNI_CONTEST_CREATIVE_ENGINE
+  aliases:
+  - 幫我做一份黑客賽事簡報
+  - 做黑客賽事簡報
+  - 賽事簡報
+  - 戰術簡報
+  target_artifacts:
+  - 10-Page Hackathon Pitch Deck PDF
+  - Score Weight Aligned Architecture & Live Demo Deck
+- intent: colloquial_video_storyboard
+  target_module: MOD_OMNI_CONTEST_CREATIVE_ENGINE
+  aliases:
+  - 做影片
+  - 分鏡動畫
+  - 做分鏡
+  - 產生分鏡腳本
+  - 1440P影片
+  target_artifacts:
+  - 90s 1440P Master Storyboard AST
+  - 16:9 Cover Image Generator
+- intent: autonomous_gap_genesis
+  target_module: PG-MOD-42-SOVEREIGN-FABRICATOR
+  aliases:
+  - 開工
+  - 接下來要做那個呢？
+  - 接下來要做哪個呢
+  - 主線推進
+  action: trigger_level6_evolution_and_commercial_closure
+- intent: video_aftermath_studio
+  module_id: PG-MOD-VIDEO-AFTERMATH-STUDIO
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/aftermath_demo_video_engine
+  aliases:
+  - 做影片
+  - 分鏡動畫
+  - 技術展示片
+  - 60FPS錄製
+  - Aftermath影片
+  keywords:
+  - 做影片
+  - 分鏡動畫
+  - 技術展示片
+  - 60FPS錄製
+  - Aftermath影片
+- module_id: PG-MOD-42-SOVEREIGN-DEVSEC-CINEMA
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/sovereign_devsec_cinema_ss
+  keywords:
+  - 做影片
+  - 分鏡動畫
+  - 60FPS錄製
+  - 安全鑑識影片
+  - SS級影片工廠
+- module_id: PG-MOD-CIRCUIT-ANALYST
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/PG-MOD-CIRCUIT-ANALYST
+  keywords:
+  - 電路學
+  - 電路模擬
+  - 節點電壓法
+  - 戴維寧等效
+  - 暫態分析
+  - 交流相量
+  - 拉氏變換
+- module_id: PG-MOD-PHYSICAL-FOUNDATION
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/PG-MOD-PHYSICAL-FOUNDATION
+  keywords:
+  - 物理層
+  - 硬體在環
+  - 線束壓降
+  - 馬達轉矩
+  - 時鐘抖動
+  - PTP時間戳
+  - ASIL-D硬熔斷
+- module_id: PG-MOD-PHYS-ACTUATED-AUTONOMY
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/physical_actuated_autonomy
+  keywords:
+  - 物理LoRA
+  - 硬體自練
+  - 自癒迴路
+  - 邊緣作動
+  - 退化探針
+  - Physics-LoRA
+  - 物理層具身神經
+- module_id: PG-MOD-PHYS-QUAD-TITAN
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/physical_quad_titan
+  keywords:
+  - 物理四位一體
+  - BMS壓降
+  - 結溫冷卻
+  - 共振避讓
+  - PUF防拆
+  - 硬體信任根
+  - QUAD-TITAN
+- module_id: PG-MOD-PHYS-BMS
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/phys_bms_engine
+  keywords:
+  - BMS
+  - 電池內阻
+  - 電化學動態
+  - 電壓跌落
+  - 放電包絡
+- module_id: PG-MOD-THERMAL-LOOP
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/thermal_loop_engine
+  keywords:
+  - 散熱冷卻
+  - 結溫保護
+  - Foster熱網絡
+  - 水冷泵
+  - 熱流閉環
+- module_id: PG-MOD-PUF-TRUST
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/puf_trust_engine
+  keywords:
+  - PUF
+  - 物理不可克隆
+  - 防拆自毀
+  - 硬體信任根
+  - 機殼破拆
+- module_id: PG-MOD-VIBRA-FATIGUE
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/vibra_fatigue_engine
+  keywords:
+  - 機械共振
+  - 振動譜
+  - 自適應陷波
+  - Miner疲勞
+  - 結構疲勞
+- module_id: PG-MOD-NEURAL-FEEDBACK
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/neural_feedback_synapse
+  keywords:
+  - 神經回饋
+  - 脊髓反射
+  - 痛覺反射
+  - 本體感受
+  - 力矩閉環
+  - 預測殘差
+  - NEURAL-FEEDBACK
+- module_id: MOD_OMNI_CONTEST_CREATIVE_ENGINE_V2_SS
+  path: 04_功能模組庫_Level2_Modules/完成共接/MOD_OMNI_CONTEST_CREATIVE_ENGINE
+  keywords:
+  - 賽事創意
+  - 骨架色板
+  - 85/10/5
+  - 三秒結論
+  - SS級出片
+  - 賽事簡報企劃
+- id: bilateral_force_safety_fuse
+  keywords:
+  - 雙向力控
+  - 安全熔斷
+  - 確定性看門狗
+  - 遙操作力回饋
+  - M112熔斷
+  modules:
+  - M112_Bilateral_Force_Safety_Fuse
+  - MOD_TELEMETRY_VRAM_GUARD
+  hard_gates:
+    max_latency_us: 1.85
+    vram_circuit_breaker_gb: 50.0
+    damping_factor: 1.35
+    zdr_wipe_passes: 2
+- id: bilateral_force_safety_fuse_ss
+  keywords:
+  - SS級雙向力控
+  - 三模冗餘熔斷
+  - 確定性看門狗SS
+  - M112SS
+  - Arduino HIL
+  - TMR實機在環
+  - 實體三通道
+  hil_driver: 04_功能模組庫_Level2_Modules/完成共接/M112_Bilateral_Force_Safety_Fuse/src/hil_arduino_tmr_driver.py
+  firmware: 04_功能模組庫_Level2_Modules/完成共接/M112_Bilateral_Force_Safety_Fuse/firmware/m112_tmr_3ch_node.ino
+  modules:
+  - M112_BILATERAL_FORCE_SAFETY_FUSE_V2_SS
+  - MOD_TELEMETRY_VRAM_GUARD
+  hard_gates:
+    max_latency_us: 1.85
+    vram_circuit_breaker_gb: 50.0
+    damping_factor: 1.35
+    zdr_wipe_passes: 3
+    zdr_sequence: 0xAA -> 0x55 -> 0x00
+- id: visual_servo_gimbal_ss
+  keywords:
+  - 視覺伺服
+  - 攝像頭雲台
+  - 伺服馬達轉頭
+  - HIL視覺
+  - M116SS
+  - M116
+  - 實體眼睛
+  - 具身轉頭
+  hil_driver: 04_功能模組庫_Level2_Modules/完成共接/M116_Autonomous_Visual_Servo_Gimbal_HIL/src/hil_servo_driver.py
+  firmware: 04_功能模組庫_Level2_Modules/完成共接/M116_Autonomous_Visual_Servo_Gimbal_HIL/firmware/m116_servo_gimbal_node.ino
+  modules:
+  - M116_AUTONOMOUS_VISUAL_SERVO_GIMBAL_HIL_V1_SS
+  - MOD_TELEMETRY_VRAM_GUARD
+  hard_gates:
+    max_latency_us: 1.85
+    local_vram_breaker_gb: 50.0
+    damping_factor: 1.35
+    zdr_wipe_passes: 3
+    zdr_sequence: 0xAA -> 0x55 -> 0x00
+    hud_voice_alert_endpoint: http://127.0.0.1:9091/trigger
+- id: sovereign_omni_aegis_ss
+  keywords:
+  - 全棧神盾
+  - SS級全棧力控
+  - 雙向力控算力總成
+  - M115SS
+  - 神盾引擎
+  modules:
+  - M115_SOVEREIGN_OMNI_AEGIS_V3_SS
+  - M112_BILATERAL_FORCE_SAFETY_FUSE_V2_SS
+  - MOD_TELEMETRY_VRAM_GUARD
+  hard_gates:
+    max_latency_us: 1.85
+    local_vram_breaker_gb: 50.0
+    harbor_pool_gb: 512.0
+    damping_factor: 1.35
+    commander_confidence_gate: 0.95
+    zdr_wipe_passes: 3
+    zdr_sequence: 0xAA -> 0x55 -> 0x00
+- id: visual_servo_gimbal_ss
+  keywords:
+  - 視覺伺服
+  - 攝像頭雲台
+  - 伺服馬達轉頭
+  - HIL視覺
+  - M116SS
+  - M116
+  - 實體眼睛
+  - 具身轉頭
+  hil_driver: 04_功能模組庫_Level2_Modules/完成共接/M116_Autonomous_Visual_Servo_Gimbal_HIL/src/hil_servo_driver.py
+  firmware: 04_功能模組庫_Level2_Modules/完成共接/M116_Autonomous_Visual_Servo_Gimbal_HIL/firmware/m116_servo_gimbal_node.ino
+  modules:
+  - M116_AUTONOMOUS_VISUAL_SERVO_GIMBAL_HIL_V1_SS
+  - MOD_TELEMETRY_VRAM_GUARD
+  hard_gates:
+    max_latency_us: 1.85
+    local_vram_breaker_gb: 50.0
+    damping_factor: 1.35
+    zdr_wipe_passes: 3
+    zdr_sequence: 0xAA -> 0x55 -> 0x00
+    hud_voice_alert_endpoint: http://127.0.0.1:9091/trigger
+- id: sovereign_ssot_crossing
+  keywords:
+  - 收工
+  - 過河
+  - 本機固化
+  - 本地SSOT
+  - 同步備份G槽
+  modules:
+  - PG-MOD-43-SOVEREIGN-SSOT-CROSSING-V2-SS
+- id: zero_cost_token_router
+  keywords:
+  - Token調度
+  - 省錢路由
+  - 零成本路由
+  - 解放Paid
+  - 上鎖Paid
+  modules:
+  - PG-MOD-44-ZERO-COST-TOKEN-ROUTER
+- id: vehicle_can_emc_hil
+  keywords:
+  - 車載CAN
+  - CAN-FD
+  - EMC測試
+  - CAN總線
+  - 500k通訊
+  - 實車對接
+  - vehicle_can
+  modules:
+  - PG-MOD-45-VEHICLE-CAN-EMC
+  cli_runner: 04_功能模組庫_Level2_Modules/完成共接/vehicle_can_emc_hil/src/runner.py
+- id: billboard_and_commercial_vision
+  keywords:
+  - 廣告看板
+  - 4K簡報
+  - 商業視覺
+  - 換膚
+  modules:
+  - PG-MOD-31-DYNAMIC-DIAGRAM
+  mode: Billboard Pro Mode
+  output_spec: 套用 85% 資訊主體 / 10% 結構 / 5% 強調色 克制律、80% 廣播安全框與 60 FPS 光影。
+- id: content_first_macro_topology
+  keywords:
+  - 資訊為主
+  - 簡報排版
+  - 壓縮架構
+  modules:
+  - MOD_74_MACRO_COMPACTOR
+  - PG-MOD-31-DYNAMIC-DIAGRAM
+  output_spec: 嚴格控制單頁節點 <= 5 個、留白 >= 35%，確保 3 秒看懂核心價值。
+- id: sovereign_ssot_nexus
+  keywords:
+  - 呈報選單
+  - 把這個推入暫存器
+  - 喚醒 PHANToM GRID
+  modules:
+  - PG-MOD-TRI-BRAIN-NEXUS
+  output_spec: 零記憶負擔狀態查詢、進度快照封存與跨視窗瞬間滿血恢復。
+- id: boot_mission_execution
+  keywords:
+  - 開工
+  - 開工，
+  - 執行任務
+  - 鎖定模式
+  - 啟動算力
+  modules:
+  - COMMAND_POST_ARBITER
+  - P0_EXECUTION_ENGINE
+  output_spec: 鎖定主權大腦模式（雲端大腦 vs 本機沙盒），鎖定 P0 優先權並立即動手執行。
+- id: presentation_pdf_deck
+  keywords:
+  - 簡報
+  - PDF簡報
+  - 做簡報
+  - 簡報檔
+  - Pitch
+  - 黑金高奢風
+  - 瑞士極簡風
+  - 4K看板風
+  output_format: PDF
+  aspect_ratio: '16:9'
+  modules:
+  - MOD_73_PITCH_ENGINE
+  - MOD_74_MACRO_COMPACTOR
+  - PG-MOD-31-DYNAMIC-DIAGRAM
+  design_rule: Content First (85% Neutral / 10% Structure / 5% Accent, <= 5 Nodes/Slide)
+  output_spec: 自動聯動 8 頁結構 + 三箱降維 + 85/10/5 排版，一鍵渲染 16:9 橫式商業簡報 PDF 交付件。
+  default_pages: 8
+  page_override_rule: 自動正則抽取 'X 頁' 進行頁數預算伸縮，預設 8 頁
+- id: hackathon_10_deck
+  keywords:
+  - 黑客賽事簡報
+  - 比賽簡報
+  - 黑客松簡報
+  - 10頁簡報
+  - 10P簡報
+  strict_pages: 10
+  output_format: PDF
+  aspect_ratio: '16:9'
+  template: hackathon_10_slides_strict.html
+- id: commercial_12_deck
+  keywords:
+  - 商業簡報
+  - 提案簡報
+  - 商業提案簡報
+  - 12頁簡報
+  - 12P簡報
+  strict_pages: 12
+  output_format: PDF
+  aspect_ratio: '16:9'
+  template: phantom_12_slides_deck.html
+
+- id: "pg_mod_49_stateless_anti_overload"
+  keywords: ["防大腦重載", "無狀態重啟", "把這段進度丟進暫存器", "累積疲勞預警", "ANTI_OVERLOAD"]
+  modules: ["PG-MOD-49-STATELESS-ANTI-OVERLOAD", "MOD_TELEMETRY_VRAM_GUARD"]
+
+- id: "pg_mod_50_singularity_ax_bridge"
+  keywords: ["神經手腳直連", "背景點視窗", "跨軟體回滾", "零Token巨集", "AX_NERVE_BRIDGE"]
+  modules: ["PG-MOD-50-SINGULARITY-AX-BRIDGE", "PG-MOD-49-STATELESS-ANTI-OVERLOAD"]
+
+- id: "pg_mod_51_singularity_dream_daemon"
+  keywords: ["夜間夢境自練", "閒置自動演練", "反事實自對弈", "無感抗體蒸餾", "DREAM_DAEMON"]
+  modules: ["PG-MOD-51-SINGULARITY-DREAM-DAEMON", "PG-MOD-49-STATELESS-ANTI-OVERLOAD"]
+
+- id: "pg_mod_52_singularity_pyo3_core"
+  keywords: ["零拷貝加速", "PyO3核心", "原生Rust擴充", "無GIL引擎", "PYO3_CORE"]
+  modules: ["PG-MOD-52-SINGULARITY-PYO3-CORE", "PG-MOD-49-STATELESS-ANTI-OVERLOAD"]
+
+- id: "pg_mod_00_sovereign_cns_charter"
+  priority: 0
+  auto_load_on_wakeup: true
+  keywords: ["喚醒 PHANToM GRID", "喚醒", "神經中樞鐵律", "四條鐵律", "CNS_CHARTER"]
+  modules: ["PG-MOD-00-SOVEREIGN-CNS-CHARTER", "PG-MOD-48-CHLOE-CONTEXT-DUB", "PG-MOD-49-STATELESS-ANTI-OVERLOAD", "PG-MOD-50-SINGULARITY-AX-BRIDGE"]
+
+- id: "pg_mod_00_v2_omega_bootloader"
+  priority: 0
+  auto_load_on_wakeup: true
+  keywords: ["喚醒 PHANToM GRID", "喚醒", "phantom-wake", "總司令啟動", "V2_OMEGA_BOOT"]
+  modules: ["PG-MOD-00-V2-OMEGA-BOOTLOADER", "PG-MOD-48-CHLOE-CONTEXT-DUB", "PG-MOD-49-STATELESS-ANTI-OVERLOAD", "PG-MOD-50-SINGULARITY-AX-BRIDGE"]
+
+# === AUTONOMOUS LEVEL 2 MODULE DOCKING ROUTES ===
+
+- id: "dock_4d_spatiotemporal_anchor"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/4d_spatiotemporal_anchor"
+  keywords: ["4d spatiotemporal anchor", "4D-SPATIOTEMPORAL-ANCHOR", "PG-MOD-4D-SPATIOTEMPORAL-ANCHOR"]
+  modules: ["PG-MOD-4D-SPATIOTEMPORAL-ANCHOR", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_39_wam_physics"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/MOD_39_WAM_PHYSICS"
+  keywords: ["MOD 39 WAM PHYSICS", "39-WAM-PHYSICS", "PG-MOD-39-WAM-PHYSICS"]
+  modules: ["PG-MOD-39-WAM-PHYSICS", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_40_ternary_kernel"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/MOD_40_TERNARY_KERNEL"
+  keywords: ["MOD 40 TERNARY KERNEL", "40-TERNARY-KERNEL", "PG-MOD-40-TERNARY-KERNEL"]
+  modules: ["PG-MOD-40-TERNARY-KERNEL", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_41_rlvr_reasoner"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/MOD_41_RLVR_REASONER"
+  keywords: ["MOD 41 RLVR REASONER", "41-RLVR-REASONER", "PG-MOD-41-RLVR-REASONER"]
+  modules: ["PG-MOD-41-RLVR-REASONER", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_45_vehicle_interface"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/MOD_45_VEHICLE_INTERFACE"
+  keywords: ["MOD 45 VEHICLE INTERFACE", "45-VEHICLE-INTERFACE", "PG-MOD-45-VEHICLE-INTERFACE"]
+  modules: ["PG-MOD-45-VEHICLE-INTERFACE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_47_telemetry_dashboard"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/MOD_47_TELEMETRY_DASHBOARD"
+  keywords: ["MOD 47 TELEMETRY DASHBOARD", "47-TELEMETRY-DASHBOARD", "PG-MOD-47-TELEMETRY-DASHBOARD"]
+  modules: ["PG-MOD-47-TELEMETRY-DASHBOARD", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_autocad_drawing_inspector"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/MOD_AUTOCAD_DRAWING_INSPECTOR"
+  keywords: ["MOD AUTOCAD DRAWING INSPECTOR", "AUTOCAD DRAWING INSPECTOR", "MOD_AUTOCAD_DRAWING_INSPECTOR"]
+  modules: ["MOD_AUTOCAD_DRAWING_INSPECTOR", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_autocad_routing"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/MOD_AUTOCAD_ROUTING"
+  keywords: ["MOD AUTOCAD ROUTING", "AUTOCAD ROUTING", "MOD_AUTOCAD_ROUTING"]
+  modules: ["MOD_AUTOCAD_ROUTING", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_cross_domain_synthesis_engine"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/MOD_CROSS_DOMAIN_SYNTHESIS_ENGINE"
+  keywords: ["MOD CROSS DOMAIN SYNTHESIS ENGINE", "CROSS DOMAIN SYNTHESIS ENGINE", "MOD_CROSS_DOMAIN_SYNTHESIS_ENGINE"]
+  modules: ["MOD_CROSS_DOMAIN_SYNTHESIS_ENGINE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_env_chassis_bus"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/MOD_ENV_CHASSIS_BUS"
+  keywords: ["MOD ENV CHASSIS BUS", "ENV CHASSIS BUS", "MOD_ENV_CHASSIS_BUS"]
+  modules: ["MOD_ENV_CHASSIS_BUS", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_fused_kernel_core"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/MOD_FUSED_KERNEL_CORE"
+  keywords: ["MOD FUSED KERNEL CORE", "FUSED KERNEL CORE", "MOD_FUSED_KERNEL_CORE"]
+  modules: ["MOD_FUSED_KERNEL_CORE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_harness_engine"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/MOD_HARNESS_ENGINE"
+  keywords: ["MOD HARNESS ENGINE", "HARNESS ENGINE", "MOD_HARNESS_ENGINE"]
+  modules: ["MOD_HARNESS_ENGINE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_hw_interceptor"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/MOD_HW_INTERCEPTOR"
+  keywords: ["MOD HW INTERCEPTOR", "HW-INTERCEPTOR", "PG-MOD-HW-INTERCEPTOR"]
+  modules: ["PG-MOD-HW-INTERCEPTOR", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_kicad_eda_nexus"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/MOD_KICAD_EDA_NEXUS"
+  keywords: ["MOD KICAD EDA NEXUS", "KICAD EDA NEXUS", "MOD_KICAD_EDA_NEXUS"]
+  modules: ["MOD_KICAD_EDA_NEXUS", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_mold_engine"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/MOD_MOLD_ENGINE"
+  keywords: ["MOD MOLD ENGINE", "29-MOLD", "PG-MOD-29-MOLD"]
+  modules: ["PG-MOD-29-MOLD", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_opto_electro_coupling"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/MOD_OPTO_ELECTRO_COUPLING"
+  keywords: ["MOD OPTO ELECTRO COUPLING", "37-OPTO-ELECTRO-COUPLING", "PG-MOD-37-OPTO-ELECTRO-COUPLING"]
+  modules: ["PG-MOD-37-OPTO-ELECTRO-COUPLING", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_phantom_sovereign_apex_ss"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/MOD_PHANTOM_SOVEREIGN_APEX_SS"
+  keywords: ["MOD PHANTOM SOVEREIGN APEX SS", "PHANTOM SOVEREIGN APEX SS", "MOD_PHANTOM_SOVEREIGN_APEX_SS"]
+  modules: ["MOD_PHANTOM_SOVEREIGN_APEX_SS", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_solidworks_parametric_engine"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/MOD_SOLIDWORKS_PARAMETRIC_ENGINE"
+  keywords: ["MOD SOLIDWORKS PARAMETRIC ENGINE", "SOLIDWORKS PARAMETRIC ENGINE", "MOD_SOLIDWORKS_PARAMETRIC_ENGINE"]
+  modules: ["MOD_SOLIDWORKS_PARAMETRIC_ENGINE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_terrain_flora_dyn"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/MOD_TERRAIN_FLORA_DYN"
+  keywords: ["MOD TERRAIN FLORA DYN", "TERRAIN FLORA DYN", "MOD_TERRAIN_FLORA_DYN"]
+  modules: ["MOD_TERRAIN_FLORA_DYN", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_pg_mod_cad_sovereign_suite"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/PG_MOD_CAD_SOVEREIGN_SUITE"
+  keywords: ["PG MOD CAD SOVEREIGN SUITE", "CAD SOVEREIGN SUITE", "MOD_CAD_SOVEREIGN_SUITE"]
+  modules: ["MOD_CAD_SOVEREIGN_SUITE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_abudhabi_health_edge_guard"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/abudhabi_health_edge_guard"
+  keywords: ["abudhabi health edge guard", "28", "PG-MOD-28"]
+  modules: ["PG-MOD-28", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_adversarial_dreaming_engine"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/adversarial_dreaming_engine"
+  keywords: ["adversarial dreaming engine", "ADVERSARIAL-DREAMING-ENGINE", "PG-MOD-ADVERSARIAL-DREAMING-ENGINE"]
+  modules: ["PG-MOD-ADVERSARIAL-DREAMING-ENGINE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_adversarial_swarm"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/adversarial_swarm"
+  keywords: ["adversarial swarm", "ADVERSARIAL SWARM INJECTION", "MOD_ADVERSARIAL_SWARM_INJECTION"]
+  modules: ["MOD_ADVERSARIAL_SWARM_INJECTION", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_agent_fullstack_nexus"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/agent_fullstack_nexus"
+  keywords: ["agent fullstack nexus", "61-AGENT-FULLSTACK-NEXUS", "PG-MOD-61-AGENT-FULLSTACK-NEXUS"]
+  modules: ["PG-MOD-61-AGENT-FULLSTACK-NEXUS", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_agent_vigil_guard"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/agent_vigil_guard"
+  keywords: ["agent vigil guard", "20-AGENT-VIGIL", "PG-MOD-20-AGENT-VIGIL"]
+  modules: ["PG-MOD-20-AGENT-VIGIL", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_arduino_can_bridge"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/arduino_can_bridge"
+  keywords: ["arduino can bridge", "ARDUINO-CAN-BRIDGE", "PG-MOD-ARDUINO-CAN-BRIDGE"]
+  modules: ["PG-MOD-ARDUINO-CAN-BRIDGE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_auto_submit"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/auto_submit"
+  keywords: ["auto submit", "AUTO-SUBMIT", "PG-MOD-AUTO-SUBMIT"]
+  modules: ["PG-MOD-AUTO-SUBMIT", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_autonomous_agent_swarm_war_room"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/autonomous_agent_swarm_war_room"
+  keywords: ["autonomous agent swarm war room", "AUTONOMOUS-AGENT-SWARM-WAR-ROOM", "PG-MOD-AUTONOMOUS-AGENT-SWARM-WAR-ROOM"]
+  modules: ["PG-MOD-AUTONOMOUS-AGENT-SWARM-WAR-ROOM", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_autonomous_commerce_node"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/autonomous_commerce_node"
+  keywords: ["autonomous commerce node", "AUTONOMOUS-COMMERCE-NODE", "PG-MOD-AUTONOMOUS-COMMERCE-NODE"]
+  modules: ["PG-MOD-AUTONOMOUS-COMMERCE-NODE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_autonomous_organism"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/autonomous_organism"
+  keywords: ["autonomous organism", "AUTONOMOUS-ORGANISM", "PG-MOD-AUTONOMOUS-ORGANISM"]
+  modules: ["PG-MOD-AUTONOMOUS-ORGANISM", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_autonomous_self_play_evolver"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/autonomous_self_play_evolver"
+  keywords: ["autonomous self play evolver", "29-SELF-EVOLVE", "PG-MOD-29-SELF-EVOLVE"]
+  modules: ["PG-MOD-29-SELF-EVOLVE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_autonomous_tool_genesis"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/autonomous_tool_genesis"
+  keywords: ["autonomous tool genesis", "66-AUTONOMOUS-TOOL-GENESIS", "PG-MOD-66-AUTONOMOUS-TOOL-GENESIS"]
+  modules: ["PG-MOD-66-AUTONOMOUS-TOOL-GENESIS", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_byzantine_lattice_mesh"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/byzantine_lattice_mesh"
+  keywords: ["byzantine lattice mesh", "BYZANTINE-LATTICE-MESH", "PG-MOD-BYZANTINE-LATTICE-MESH"]
+  modules: ["PG-MOD-BYZANTINE-LATTICE-MESH", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_cad_layout_production_engine"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/cad_layout_production_engine"
+  keywords: ["cad layout production engine", "CAD-LAYOUT-PRODUCTION-ENGINE", "PG-MOD-CAD-LAYOUT-PRODUCTION-ENGINE"]
+  modules: ["PG-MOD-CAD-LAYOUT-PRODUCTION-ENGINE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_cad_modules"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/cad_modules"
+  keywords: ["cad modules", "CAD HARNESS ENGINE", "MOD_CAD_HARNESS_ENGINE"]
+  modules: ["MOD_CAD_HARNESS_ENGINE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_certification_artifact_generator"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/certification_artifact_generator"
+  keywords: ["certification artifact generator", "CERTIFICATION-ARTIFACT-GENERATOR", "PG-MOD-CERTIFICATION-ARTIFACT-GENERATOR"]
+  modules: ["PG-MOD-CERTIFICATION-ARTIFACT-GENERATOR", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_certified_chassis_ecu"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/certified_chassis_ecu"
+  keywords: ["certified chassis ecu", "CERTIFIED-CHASSIS-ECU", "PG-MOD-CERTIFIED-CHASSIS-ECU"]
+  modules: ["PG-MOD-CERTIFIED-CHASSIS-ECU", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_chrono_predictive_shield"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/chrono_predictive_shield"
+  keywords: ["chrono predictive shield", "CHRONO PREDICTIVE SHIELD", "MOD_CHRONO_PREDICTIVE_SHIELD"]
+  modules: ["MOD_CHRONO_PREDICTIVE_SHIELD", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_cinema_extension"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/cinema_extension"
+  keywords: ["cinema extension", "CINEMA HOLLYWOOD EXT", "MOD_CINEMA_HOLLYWOOD_EXT"]
+  modules: ["MOD_CINEMA_HOLLYWOOD_EXT", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_colosseum_codex_nexus"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/colosseum_codex_nexus"
+  keywords: ["colosseum codex nexus", "56-COLOSSEUM-CODEX", "PG-MOD-56-COLOSSEUM-CODEX"]
+  modules: ["PG-MOD-56-COLOSSEUM-CODEX", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_cosmos_physical_sandbox"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/cosmos_physical_sandbox"
+  keywords: ["cosmos physical sandbox", "17-COSMOS", "PG-MOD-17-COSMOS"]
+  modules: ["PG-MOD-17-COSMOS", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_ecad_mcad_hil_engine"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/ecad_mcad_hil_engine"
+  keywords: ["ecad mcad hil engine", "ECAD-MCAD-HIL-ENGINE", "PG-MOD-ECAD-MCAD-HIL-ENGINE"]
+  modules: ["PG-MOD-ECAD-MCAD-HIL-ENGINE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_embodied_synapse_engine"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/embodied_synapse_engine"
+  keywords: ["embodied synapse engine", "EMBODIED-SYNAPSE-ENGINE", "PG-MOD-EMBODIED-SYNAPSE-ENGINE"]
+  modules: ["PG-MOD-EMBODIED-SYNAPSE-ENGINE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_embodied_world_model"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/embodied_world_model"
+  keywords: ["embodied world model", "23-EMBODIED-WORLD", "PG-MOD-23-EMBODIED-WORLD"]
+  modules: ["PG-MOD-23-EMBODIED-WORLD", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_fde_hybrid_qnx_nexus"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/fde_hybrid_qnx_nexus"
+  keywords: ["fde hybrid qnx nexus", "57-FDE-HYBRID-QNX-NEXUS", "PG-MOD-57-FDE-HYBRID-QNX-NEXUS"]
+  modules: ["PG-MOD-57-FDE-HYBRID-QNX-NEXUS", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_flagship_drive_by_wire_ccu"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/flagship_drive_by_wire_ccu"
+  keywords: ["flagship drive by wire ccu", "FLAGSHIP-DRIVE-BY-WIRE-CCU", "PG-MOD-FLAGSHIP-DRIVE-BY-WIRE-CCU"]
+  modules: ["PG-MOD-FLAGSHIP-DRIVE-BY-WIRE-CCU", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_force_tactile_sandbox"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/force_tactile_sandbox"
+  keywords: ["force tactile sandbox", "15-FORCE", "PG-MOD-15-FORCE"]
+  modules: ["PG-MOD-15-FORCE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_global_hackathon_auto_submission_matrix"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/global_hackathon_auto_submission_matrix"
+  keywords: ["global hackathon auto submission matrix", "47-AUTO-SUBMISSION-MATRIX", "PG-MOD-47-AUTO-SUBMISSION-MATRIX"]
+  modules: ["PG-MOD-47-AUTO-SUBMISSION-MATRIX", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_global_macro_integration"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/global_macro_integration"
+  keywords: ["global macro integration", "27-MACRO-CLOSURE", "PG-MOD-27-MACRO-CLOSURE"]
+  modules: ["PG-MOD-27-MACRO-CLOSURE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_hackathon_director"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/hackathon_director"
+  keywords: ["hackathon director", "AUTONOMOUS HACKATHON DIRECTOR", "MOD_AUTONOMOUS_HACKATHON_DIRECTOR"]
+  modules: ["MOD_AUTONOMOUS_HACKATHON_DIRECTOR", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_hil_tribrain_mcp_v2"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/hil_tribrain_mcp_v2"
+  keywords: ["hil tribrain mcp v2", "60-HIL-TRIBRAIN-MCP-V2", "PG-MOD-60-HIL-TRIBRAIN-MCP-V2"]
+  modules: ["PG-MOD-60-HIL-TRIBRAIN-MCP-V2", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_humanoid_diffusion_policy"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/humanoid_diffusion_policy"
+  keywords: ["humanoid diffusion policy", "HUMANOID-DIFFUSION-POLICY", "PG-MOD-HUMANOID-DIFFUSION-POLICY"]
+  modules: ["PG-MOD-HUMANOID-DIFFUSION-POLICY", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_humanoid_safety_cage"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/humanoid_safety_cage"
+  keywords: ["humanoid safety cage", "HUMANOID-SAFETY-CAGE", "PG-MOD-HUMANOID-SAFETY-CAGE"]
+  modules: ["PG-MOD-HUMANOID-SAFETY-CAGE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_hybrid_token_swarm"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/hybrid_token_swarm"
+  keywords: ["hybrid token swarm", "26-TOKEN-SWARM", "PG-MOD-26-TOKEN-SWARM"]
+  modules: ["PG-MOD-26-TOKEN-SWARM", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_industrial_agent_cad_hal_nexus"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/industrial_agent_cad_hal_nexus"
+  keywords: ["industrial agent cad hal nexus", "59-INDUSTRIAL-AGENT-CAD-HAL-NEXUS", "PG-MOD-59-INDUSTRIAL-AGENT-CAD-HAL-NEXUS"]
+  modules: ["PG-MOD-59-INDUSTRIAL-AGENT-CAD-HAL-NEXUS", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_kicad_hil_engine"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/kicad_hil_engine"
+  keywords: ["kicad hil engine", "KICAD-HIL-ENGINE", "PG-MOD-KICAD-HIL-ENGINE"]
+  modules: ["PG-MOD-KICAD-HIL-ENGINE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_kk2049_super_individual_nexus"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/kk2049_super_individual_nexus"
+  keywords: ["kk2049 super individual nexus", "58-KK2049-SUPER-INDIVIDUAL", "PG-MOD-58-KK2049-SUPER-INDIVIDUAL"]
+  modules: ["PG-MOD-58-KK2049-SUPER-INDIVIDUAL", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_lattice_crypto_guard"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/lattice_crypto_guard"
+  keywords: ["lattice crypto guard", "22-LATTICE-GUARD", "PG-MOD-22-LATTICE-GUARD"]
+  modules: ["PG-MOD-22-LATTICE-GUARD", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_lora_hot_swap_engine"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/lora_hot_swap_engine"
+  keywords: ["lora hot swap engine", "LORA-ENGINE", "PG-MOD-LORA-ENGINE"]
+  modules: ["PG-MOD-LORA-ENGINE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_master_sovereign_project"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/master_sovereign_project"
+  keywords: ["master sovereign project", "MASTER", "PG-MOD-MASTER"]
+  modules: ["PG-MOD-MASTER", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mission_dashboard"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mission_dashboard"
+  keywords: ["mission dashboard", "MISSION-DASHBOARD", "PG-MOD-MISSION-DASHBOARD"]
+  modules: ["PG-MOD-MISSION-DASHBOARD", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_4d_spatial_anchor"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_4d_spatial_anchor"
+  keywords: ["mod 4d spatial anchor", "4D SPATIAL ANCHOR", "MOD_4D_SPATIAL_ANCHOR"]
+  modules: ["MOD_4D_SPATIAL_ANCHOR", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_74_macro_topology_compactor"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_74_macro_topology_compactor"
+  keywords: ["mod 74 macro topology compactor", "74 MACRO TOPOLOGY COMPACTOR", "MOD_74_MACRO_TOPOLOGY_COMPACTOR"]
+  modules: ["MOD_74_MACRO_TOPOLOGY_COMPACTOR", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_75_lint_and_schema_auditor"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_75_lint_and_schema_auditor"
+  keywords: ["mod 75 lint and schema auditor", "75 LINT AND SCHEMA AUDITOR", "MOD_75_LINT_AND_SCHEMA_AUDITOR"]
+  modules: ["MOD_75_LINT_AND_SCHEMA_AUDITOR", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_agentic_swarm_sre"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_agentic_swarm_sre"
+  keywords: ["mod agentic swarm sre", "AGENTIC SWARM SRE", "MOD_AGENTIC_SWARM_SRE"]
+  modules: ["MOD_AGENTIC_SWARM_SRE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_agentic_synthesizer"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_agentic_synthesizer"
+  keywords: ["mod agentic synthesizer", "AGENTIC SYNTHESIZER", "MOD_AGENTIC_SYNTHESIZER"]
+  modules: ["MOD_AGENTIC_SYNTHESIZER", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_ai_music_video_pipeline"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_ai_music_video_pipeline"
+  keywords: ["mod ai music video pipeline", "AI MUSIC VIDEO PIPELINE", "MOD_AI_MUSIC_VIDEO_PIPELINE"]
+  modules: ["MOD_AI_MUSIC_VIDEO_PIPELINE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_alexa_mcp_server"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_alexa_mcp_server"
+  keywords: ["mod alexa mcp server", "ALEXA MCP SERVER", "MOD_ALEXA_MCP_SERVER"]
+  modules: ["MOD_ALEXA_MCP_SERVER", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_amd_rag_nexus_core"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_amd_rag_nexus_core"
+  keywords: ["mod amd rag nexus core", "AMD RAG NEXUS CORE", "MOD_AMD_RAG_NEXUS_CORE"]
+  modules: ["MOD_AMD_RAG_NEXUS_CORE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_arc_prize_agi3_engine"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_arc_prize_agi3_engine"
+  keywords: ["mod arc prize agi3 engine", "ARC PRIZE AGI3 ENGINE", "MOD_ARC_PRIZE_AGI3_ENGINE"]
+  modules: ["MOD_ARC_PRIZE_AGI3_ENGINE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_chi_bench_healthcare_agent"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_chi_bench_healthcare_agent"
+  keywords: ["mod chi bench healthcare agent", "CHI BENCH HEALTHCARE AGENT", "MOD_CHI_BENCH_HEALTHCARE_AGENT"]
+  modules: ["MOD_CHI_BENCH_HEALTHCARE_AGENT", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_cognitive_evolution_40"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_cognitive_evolution_40"
+  keywords: ["mod cognitive evolution 40", "COGNITIVE EVOLUTION 40", "MOD_COGNITIVE_EVOLUTION_40"]
+  modules: ["MOD_COGNITIVE_EVOLUTION_40", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_cortensor_agentic_sdk"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_cortensor_agentic_sdk"
+  keywords: ["mod cortensor agentic sdk", "CORTENSOR AGENTIC SDK", "MOD_CORTENSOR_AGENTIC_SDK"]
+  modules: ["MOD_CORTENSOR_AGENTIC_SDK", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_embodied_world_model_anchor"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_embodied_world_model_anchor"
+  keywords: ["mod embodied world model anchor", "EMBODIED WORLD MODEL ANCHOR", "MOD_EMBODIED_WORLD_MODEL_ANCHOR"]
+  modules: ["MOD_EMBODIED_WORLD_MODEL_ANCHOR", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_gemma4_coding_agent"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_gemma4_coding_agent"
+  keywords: ["mod gemma4 coding agent", "GEMMA4 CODING AGENT", "MOD_GEMMA4_CODING_AGENT"]
+  modules: ["MOD_GEMMA4_CODING_AGENT", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_global_no1_supremacy"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_global_no1_supremacy"
+  keywords: ["mod global no1 supremacy", "GLOBAL NO1 SUPREMACY", "MOD_GLOBAL_NO1_SUPREMACY"]
+  modules: ["MOD_GLOBAL_NO1_SUPREMACY", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_governance_zdr"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_governance_zdr"
+  keywords: ["mod governance zdr", "GOVERNANCE ZDR", "MOD_GOVERNANCE_ZDR"]
+  modules: ["MOD_GOVERNANCE_ZDR", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_llm_fingerprint_classifier"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_llm_fingerprint_classifier"
+  keywords: ["mod llm fingerprint classifier", "LLM FINGERPRINT CLASSIFIER", "MOD_LLM_FINGERPRINT_CLASSIFIER"]
+  modules: ["MOD_LLM_FINGERPRINT_CLASSIFIER", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_mozilla_otari_gateway"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_mozilla_otari_gateway"
+  keywords: ["mod mozilla otari gateway", "MOZILLA OTARI GATEWAY", "MOD_MOZILLA_OTARI_GATEWAY"]
+  modules: ["MOD_MOZILLA_OTARI_GATEWAY", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_neural_gravity_manifold"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_neural_gravity_manifold"
+  keywords: ["mod neural gravity manifold", "NEURAL GRAVITY MANIFOLD", "MOD_NEURAL_GRAVITY_MANIFOLD"]
+  modules: ["MOD_NEURAL_GRAVITY_MANIFOLD", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_operation_sovereign_dominion"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_operation_sovereign_dominion"
+  keywords: ["mod operation sovereign dominion", "OPERATION SOVEREIGN DOMINION", "MOD_OPERATION_SOVEREIGN_DOMINION"]
+  modules: ["MOD_OPERATION_SOVEREIGN_DOMINION", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_pipeline_dual_stream"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_pipeline_dual_stream"
+  keywords: ["mod pipeline dual stream", "PIPELINE DUAL STREAM", "MOD_PIPELINE_DUAL_STREAM"]
+  modules: ["MOD_PIPELINE_DUAL_STREAM", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_pure_rl_adversarial_swarm"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_pure_rl_adversarial_swarm"
+  keywords: ["mod pure rl adversarial swarm", "PURE RL ADVERSARIAL SWARM", "MOD_PURE_RL_ADVERSARIAL_SWARM"]
+  modules: ["MOD_PURE_RL_ADVERSARIAL_SWARM", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_quantum_circuit_compiler"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_quantum_circuit_compiler"
+  keywords: ["mod quantum circuit compiler", "QUANTUM CIRCUIT COMPILER", "MOD_QUANTUM_CIRCUIT_COMPILER"]
+  modules: ["MOD_QUANTUM_CIRCUIT_COMPILER", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_quantum_swarm_router"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_quantum_swarm_router"
+  keywords: ["mod quantum swarm router", "QUANTUM SWARM ROUTER", "MOD_QUANTUM_SWARM_ROUTER"]
+  modules: ["MOD_QUANTUM_SWARM_ROUTER", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_solana_dvp_fsm"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_solana_dvp_fsm"
+  keywords: ["mod solana dvp fsm", "SOLANA DVP FSM", "MOD_SOLANA_DVP_FSM"]
+  modules: ["MOD_SOLANA_DVP_FSM", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_spec_first_generator"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_spec_first_generator"
+  keywords: ["mod spec first generator", "SPEC FIRST GENERATOR", "MOD_SPEC_FIRST_GENERATOR"]
+  modules: ["MOD_SPEC_FIRST_GENERATOR", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_synapse_quantum_entanglement"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_synapse_quantum_entanglement"
+  keywords: ["mod synapse quantum entanglement", "SYNAPSE QUANTUM ENTANGLEMENT", "MOD_SYNAPSE_QUANTUM_ENTANGLEMENT"]
+  modules: ["MOD_SYNAPSE_QUANTUM_ENTANGLEMENT", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_teleprompter_3d"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_teleprompter_3d"
+  keywords: ["mod teleprompter 3d", "TELEPROMPTER 3D", "MOD_TELEPROMPTER_3D"]
+  modules: ["MOD_TELEPROMPTER_3D", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_tensor_fusion_vortex"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_tensor_fusion_vortex"
+  keywords: ["mod tensor fusion vortex", "TENSOR FUSION VORTEX", "MOD_TENSOR_FUSION_VORTEX"]
+  modules: ["MOD_TENSOR_FUSION_VORTEX", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_test_time_compute_router"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_test_time_compute_router"
+  keywords: ["mod test time compute router", "TEST TIME COMPUTE ROUTER", "MOD_TEST_TIME_COMPUTE_ROUTER"]
+  modules: ["MOD_TEST_TIME_COMPUTE_ROUTER", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_titanpay_core"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_titanpay_core"
+  keywords: ["mod titanpay core", "TITANPAY CORE", "MOD_TITANPAY_CORE"]
+  modules: ["MOD_TITANPAY_CORE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_typesetting_scroll"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_typesetting_scroll"
+  keywords: ["mod typesetting scroll", "TYPESETTING SCROLL", "MOD_TYPESETTING_SCROLL"]
+  modules: ["MOD_TYPESETTING_SCROLL", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_typography_bridge"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_typography_bridge"
+  keywords: ["mod typography bridge", "TYPOGRAPHY BRIDGE", "MOD_TYPOGRAPHY_BRIDGE"]
+  modules: ["MOD_TYPOGRAPHY_BRIDGE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_vehicle_interface"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_vehicle_interface"
+  keywords: ["mod vehicle interface", "VEHICLE INTERFACE", "MOD_VEHICLE_INTERFACE"]
+  modules: ["MOD_VEHICLE_INTERFACE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_zdr_hard_isolation_2.0"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_zdr_hard_isolation_2.0"
+  keywords: ["mod zdr hard isolation 2.0", "ZDR HARD ISOLATION 2", "MOD_ZDR_HARD_ISOLATION_2"]
+  modules: ["MOD_ZDR_HARD_ISOLATION_2", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_mod_zero_day_zero_residual_cloak"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/mod_zero_day_zero_residual_cloak"
+  keywords: ["mod zero day zero residual cloak", "ZERO DAY ZERO RESIDUAL CLOAK", "MOD_ZERO_DAY_ZERO_RESIDUAL_CLOAK"]
+  modules: ["MOD_ZERO_DAY_ZERO_RESIDUAL_CLOAK", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_module_sovereign_fabricator"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/module_sovereign_fabricator"
+  keywords: ["module sovereign fabricator", "FACTORY", "PG-MOD-FACTORY"]
+  modules: ["PG-MOD-FACTORY", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_nexus_five_pillar_fusion"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/nexus_five_pillar_fusion"
+  keywords: ["nexus five pillar fusion", "63-NEXUS-FIVE-PILLAR-FUSION", "PG-MOD-63-NEXUS-FIVE-PILLAR-FUSION"]
+  modules: ["PG-MOD-63-NEXUS-FIVE-PILLAR-FUSION", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_pg_sram_int8_attention"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/pg_sram_int8_attention"
+  keywords: ["pg sram int8 attention", "PG SRAM INT8 ATTENTION", "PG_SRAM_INT8_ATTENTION"]
+  modules: ["PG_SRAM_INT8_ATTENTION", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_pg_twin_virtual_dyno"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/pg_twin_virtual_dyno"
+  keywords: ["pg twin virtual dyno", "PG TWIN VIRTUAL DYNO", "PG_TWIN_VIRTUAL_DYNO"]
+  modules: ["PG_TWIN_VIRTUAL_DYNO", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_phantom_evolution_suite"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/phantom_evolution_suite"
+  keywords: ["phantom evolution suite", "EVOLUTION-SUITE", "PG-MOD-EVOLUTION-SUITE"]
+  modules: ["PG-MOD-EVOLUTION-SUITE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_phantom_omni_hand"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/phantom_omni_hand"
+  keywords: ["phantom omni hand", "OMNI HAND BRIDGE", "MOD_OMNI_HAND_BRIDGE"]
+  modules: ["MOD_OMNI_HAND_BRIDGE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_phantom_ss_nexus_genesis"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/phantom_ss_nexus_genesis"
+  keywords: ["phantom ss nexus genesis", "SS-NEXUS-GENESIS", "PG-MOD-SS-NEXUS-GENESIS"]
+  modules: ["PG-MOD-SS-NEXUS-GENESIS", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_phantom_unified_grid_core"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/phantom_unified_grid_core"
+  keywords: ["phantom unified grid core", "SOVEREIGN-UNIFIED-GRID", "PG-MOD-SOVEREIGN-UNIFIED-GRID"]
+  modules: ["PG-MOD-SOVEREIGN-UNIFIED-GRID", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_physical_world_vjepa"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/physical_world_vjepa"
+  keywords: ["physical world vjepa", "14-PHYS2", "PG-MOD-14-PHYS2"]
+  modules: ["PG-MOD-14-PHYS2", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_physics_lora_healing"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/physics_lora_healing"
+  keywords: ["physics lora healing", "PHYSICS-LORA-HEALING", "PG-MOD-PHYSICS-LORA-HEALING"]
+  modules: ["PG-MOD-PHYSICS-LORA-HEALING", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_pmsm_motor_foc_engine"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/pmsm_motor_foc_engine"
+  keywords: ["pmsm motor foc engine", "PMSM-MOTOR-FOC-ENGINE", "PG-MOD-PMSM-MOTOR-FOC-ENGINE"]
+  modules: ["PG-MOD-PMSM-MOTOR-FOC-ENGINE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_pose_prior_control_engine"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/pose_prior_control_engine"
+  keywords: ["pose prior control engine", "37-POSE-PRIOR-ENGINE", "PG-MOD-37-POSE-PRIOR-ENGINE"]
+  modules: ["PG-MOD-37-POSE-PRIOR-ENGINE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_product_modular_edc"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/product_modular_edc"
+  keywords: ["product modular edc", "PRODUCT-MODULAR-EDC", "PG-MOD-PRODUCT-MODULAR-EDC"]
+  modules: ["PG-MOD-PRODUCT-MODULAR-EDC", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_real_hardware_hil"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/real_hardware_hil"
+  keywords: ["real hardware hil", "43-REAL-HARDWARE-HIL", "PG-MOD-43-REAL-HARDWARE-HIL"]
+  modules: ["PG-MOD-43-REAL-HARDWARE-HIL", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_robotics_ecosystem_2049"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/robotics_ecosystem_2049"
+  keywords: ["robotics ecosystem 2049", "62-ROBOTICS-ECOSYSTEM-2049", "PG-MOD-62-ROBOTICS-ECOSYSTEM-2049"]
+  modules: ["PG-MOD-62-ROBOTICS-ECOSYSTEM-2049", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_rust_spinal_foc_firmware"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/rust_spinal_foc_firmware"
+  keywords: ["rust spinal foc firmware", "RUST-SPINAL-FOC-FIRMWARE", "PG-MOD-RUST-SPINAL-FOC-FIRMWARE"]
+  modules: ["PG-MOD-RUST-SPINAL-FOC-FIRMWARE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_rust_zero_copy_llm"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/rust_zero_copy_llm"
+  keywords: ["rust zero copy llm", "RUST-ZERO-COPY-LLM", "PG-MOD-RUST-ZERO-COPY-LLM"]
+  modules: ["PG-MOD-RUST-ZERO-COPY-LLM", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_s_tier_report_engine"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/s_tier_report_engine"
+  keywords: ["s tier report engine", "S-TIER-REPORT-ENGINE", "PG-MOD-S-TIER-REPORT-ENGINE"]
+  modules: ["PG-MOD-S-TIER-REPORT-ENGINE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_sampler_engine"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/sampler_engine"
+  keywords: ["sampler engine", "SAMPLER-ENGINE", "PG-MOD-SAMPLER-ENGINE"]
+  modules: ["PG-MOD-SAMPLER-ENGINE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_sensor_cosmos_dream"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/sensor_cosmos_dream"
+  keywords: ["sensor cosmos dream", "SENSOR-COSMOS-DREAM", "PG-MOD-SENSOR-COSMOS-DREAM"]
+  modules: ["PG-MOD-SENSOR-COSMOS-DREAM", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_skill_distiller_reverse_learning"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/skill_distiller_reverse_learning"
+  keywords: ["skill distiller reverse learning", "65-SKILL-DISTILLER-REVERSE-LEARNING", "PG-MOD-65-SKILL-DISTILLER-REVERSE-LEARNING"]
+  modules: ["PG-MOD-65-SKILL-DISTILLER-REVERSE-LEARNING", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_sovereign_ai_autonomy"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/sovereign_ai_autonomy"
+  keywords: ["sovereign ai autonomy", "40-SOVEREIGN-AI-AUTONOMY", "PG-MOD-40-SOVEREIGN-AI-AUTONOMY"]
+  modules: ["PG-MOD-40-SOVEREIGN-AI-AUTONOMY", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_sovereign_forge_nexus"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/sovereign_forge_nexus"
+  keywords: ["sovereign forge nexus", "SOVEREIGN-FORGE-NEXUS", "PG-MOD-SOVEREIGN-FORGE-NEXUS"]
+  modules: ["PG-MOD-SOVEREIGN-FORGE-NEXUS", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_spatial_vision_eye"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/spatial_vision_eye"
+  keywords: ["spatial vision eye", "18-EYE", "PG-MOD-18-EYE"]
+  modules: ["PG-MOD-18-EYE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_state_queue_daemon"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/state_queue_daemon"
+  keywords: ["state queue daemon", "STATE-QUEUE-DAEMON", "PG-MOD-STATE-QUEUE-DAEMON"]
+  modules: ["PG-MOD-STATE-QUEUE-DAEMON", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_super_autonomous_agent"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/super_autonomous_agent"
+  keywords: ["super autonomous agent", "SUPER-AUTONOMOUS-AGENT", "PG-MOD-SUPER-AUTONOMOUS-AGENT"]
+  modules: ["PG-MOD-SUPER-AUTONOMOUS-AGENT", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_swarm_war_room"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/swarm_war_room"
+  keywords: ["swarm war room", "SWARM-WAR-ROOM", "PG-MOD-SWARM-WAR-ROOM"]
+  modules: ["PG-MOD-SWARM-WAR-ROOM", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_teleprompter_streamer"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/teleprompter_streamer"
+  keywords: ["teleprompter streamer", "TELEPROMPTER-STREAMER", "PG-MOD-TELEPROMPTER-STREAMER"]
+  modules: ["PG-MOD-TELEPROMPTER-STREAMER", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_thermal_radiation_shield"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/thermal_radiation_shield"
+  keywords: ["thermal radiation shield", "21-THERMAL-SHIELD", "PG-MOD-21-THERMAL-SHIELD"]
+  modules: ["PG-MOD-21-THERMAL-SHIELD", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_tri_brain_nexus"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/tri_brain_nexus"
+  keywords: ["tri brain nexus", "TRI-BRAIN-NEXUS", "PG-MOD-TRI-BRAIN-NEXUS"]
+  modules: ["PG-MOD-TRI-BRAIN-NEXUS", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_turbo_vla_edge"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/turbo_vla_edge"
+  keywords: ["turbo vla edge", "16-TURBO", "PG-MOD-16-TURBO"]
+  modules: ["PG-MOD-16-TURBO", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_unified_mission_command_dashboard"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/unified_mission_command_dashboard"
+  keywords: ["unified mission command dashboard", "UNIFIED-MISSION-COMMAND-DASHBOARD", "PG-MOD-UNIFIED-MISSION-COMMAND-DASHBOARD"]
+  modules: ["PG-MOD-UNIFIED-MISSION-COMMAND-DASHBOARD", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_web_3d_cinema_director"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/web_3d_cinema_director"
+  keywords: ["web 3d cinema director", "19-CINEMA", "PG-MOD-19-CINEMA"]
+  modules: ["PG-MOD-19-CINEMA", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "dock_web_3d_cinema_packaging"
+  drawer: "04_功能模組庫_Level2_Modules/完成共接/web_3d_cinema_packaging"
+  keywords: ["web 3d cinema packaging", "20-CINEMA2", "PG-MOD-20-CINEMA2"]
+  modules: ["PG-MOD-20-CINEMA2", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "pg_mod_48_chloe_context_dub"
+  drawer: "04_功能模組庫_Level2_Modules/M320_CHLOE_CONTEXT_DUB"
+  keywords: ["全局語境翻譯", "克羅伊字幕", "敬語半語鎖定", "全片脈絡配音", "CHLOE_CONTEXT_DUB", "M320_CHLOE_CONTEXT_DUB"]
+  modules: ["PG-MOD-48-CHLOE-CONTEXT-DUB", "M320_CHLOE_CONTEXT_DUB", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]
+
+- id: "pg_mod_36_autocad_doc_vault"
+  drawer: "04_功能模組庫_Level2_Modules/autocad_doc_vault"
+  keywords: ["AutoCAD資料庫", "CAD定格", "圖塊萃取", "自動出圖BOM", "AUTOCAD_DOC_VAULT", "PG-MOD-36"]
+  modules: ["PG-MOD-36-AUTOCAD-DOC-VAULT", "MOD_AUTOCAD_COMPONENT_ENGINE", "PG-MOD-00-V2-OMEGA-BOOTLOADER"]

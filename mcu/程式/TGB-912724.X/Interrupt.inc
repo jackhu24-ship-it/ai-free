@@ -49,24 +49,121 @@ CAN_RXB1_Interrupt:
 		Bank0
 		RETURN
 ;===============================================================================
-; Set CAN RX0 ID = 0x100 (11 Bits) = Gear / Byte3		
+; Set CAN RX0:
+;   FILHIT0 = 0 -> RXF0 ID = 0x100 (11 Bits) = Gear / Byte3
+;   FILHIT0 = 1 -> RXF1 ID = 0x200 (11 Bits) = Extra Vehicle CAN RX + TXB1 Echo (0x201)
 CAN_RXB0_Interrupt:
     
 ;		BANKSEL		PORTB
 ;		MOVLW		0x40
 ;		XORWF		PORTB,F
-		
+
+		BANKSEL		RXB0CON
+		BTFSC		RXB0CON,0					; FILHIT0 = 1 -> RXF1 (Extra CAN ID 0x200)
+		GOTO		CAN_RXB0_Extra_Echo
+
+		;---------- RXF0 (0x100): Gear / Byte3
 		BANKSEL		RXB0D3
 		MOVF		RXB0D3,W
 		Bank0
 		MOVWF		Gear_Register
-		
+		GOTO		CAN_RXB0_Clear_Exit
+
+CAN_RXB0_Extra_Echo:
+		;---------- RXF1 (0x200): Capture 8-Byte Payload + DLC to Bank0
+		BANKSEL		RXB0DLC
+		MOVF		RXB0DLC,W
+		ANDLW		B'00001111'
+		Bank0
+		MOVWF		Ext_CAN_DLC
+
+		BANKSEL		RXB0D0
+		MOVF		RXB0D0,W
+		Bank0
+		MOVWF		Ext_CAN_D0
+		BANKSEL		RXB0D1
+		MOVF		RXB0D1,W
+		Bank0
+		MOVWF		Ext_CAN_D1
+		BANKSEL		RXB0D2
+		MOVF		RXB0D2,W
+		Bank0
+		MOVWF		Ext_CAN_D2
+		BANKSEL		RXB0D3
+		MOVF		RXB0D3,W
+		Bank0
+		MOVWF		Ext_CAN_D3
+		BANKSEL		RXB0D4
+		MOVF		RXB0D4,W
+		Bank0
+		MOVWF		Ext_CAN_D4
+		BANKSEL		RXB0D5
+		MOVF		RXB0D5,W
+		Bank0
+		MOVWF		Ext_CAN_D5
+		BANKSEL		RXB0D6
+		MOVF		RXB0D6,W
+		Bank0
+		MOVWF		Ext_CAN_D6
+		BANKSEL		RXB0D7
+		MOVF		RXB0D7,W
+		Bank0
+		MOVWF		Ext_CAN_D7
+		BSF		Ext_CAN_RX_Flag					; Latch RX flag for main loop
+
+		;---------- Immediate ZLG CAN Echo via TXB1 (ID = 0x201) if TXB1 is free
+		BANKSEL		TXB1CON
+		BTFSC		TXB1CON,3					; Skip if previous TXB1 still pending (TXREQ=1)
+		GOTO		CAN_RXB0_Clear_Exit
+
+		Bank0
+		MOVF		Ext_CAN_DLC,W
+		BANKSEL		TXB1DLC
+		MOVWF		TXB1DLC
+
+		Bank0
+		MOVF		Ext_CAN_D0,W
+		BANKSEL		TXB1D0
+		MOVWF		TXB1D0
+		Bank0
+		MOVF		Ext_CAN_D1,W
+		BANKSEL		TXB1D1
+		MOVWF		TXB1D1
+		Bank0
+		MOVF		Ext_CAN_D2,W
+		BANKSEL		TXB1D2
+		MOVWF		TXB1D2
+		Bank0
+		MOVF		Ext_CAN_D3,W
+		BANKSEL		TXB1D3
+		MOVWF		TXB1D3
+		Bank0
+		MOVF		Ext_CAN_D4,W
+		BANKSEL		TXB1D4
+		MOVWF		TXB1D4
+		Bank0
+		MOVF		Ext_CAN_D5,W
+		BANKSEL		TXB1D5
+		MOVWF		TXB1D5
+		Bank0
+		MOVF		Ext_CAN_D6,W
+		BANKSEL		TXB1D6
+		MOVWF		TXB1D6
+		Bank0
+		MOVF		Ext_CAN_D7,W
+		BANKSEL		TXB1D7
+		MOVWF		TXB1D7
+
+		BANKSEL		TXB1CON
+		BSF		TXB1CON,3					; TXREQ = 1 -> Fire Echo Frame 0x201
+
+CAN_RXB0_Clear_Exit:
 		BANKSEL		RXB0CON
 		BCF		RXB0CON,7
 		BANKSEL		PIR5
 		BCF	        PIR5,RXB0IF
 		Bank0
-		RETURN		
+		RETURN
 ;===============================================================================
 INT2_Interrupt:	
 	

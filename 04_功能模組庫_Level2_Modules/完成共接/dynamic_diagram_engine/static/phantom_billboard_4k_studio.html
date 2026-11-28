@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHANToM GRID :: 4K Billboard Pro Studio (PG-MOD-31)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #03050A;
+    color: #FFFFFF;
+    font-family: "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+  }
+
+  /* 16:9 Cinema & Giant LED Billboard Stage */
+  #billboard-stage {
+    position: relative;
+    width: 100vw;
+    height: 56.25vw;
+    max-height: 100vh;
+    max-width: 177.78vh;
+    background: radial-gradient(circle at 68% 50%, #0E294B 0%, #050914 58%, #020308 100%);
+    overflow: hidden;
+    box-shadow: 0 0 80px rgba(0, 0, 0, 0.95);
+    transition: background 0.6s ease;
+  }
+
+  /* Theme Presets */
+  #billboard-stage.theme-luxury {
+    background: radial-gradient(circle at 68% 50%, #2B2110 0%, #0B0A08 60%, #040302 100%);
+  }
+  #billboard-stage.theme-swiss {
+    background: radial-gradient(circle at 68% 50%, #FFFFFF 0%, #F2EFE9 65%, #E5E0D8 100%);
+    color: #111111;
+  }
+
+  /* Anamorphic Volumetric Light Rays & Grid Floor */
+  .cinema-glow {
+    position: absolute;
+    right: 8%;
+    top: 15%;
+    width: 48%;
+    height: 70%;
+    background: conic-gradient(from 45deg, transparent 0%, rgba(56, 189, 248, 0.18) 25%, transparent 50%, rgba(34, 197, 94, 0.15) 75%, transparent 100%);
+    filter: blur(45px);
+    animation: slowSpin 14s linear infinite;
+    pointer-events: none;
+  }
+  .theme-luxury .cinema-glow {
+    background: conic-gradient(from 45deg, transparent 0%, rgba(212, 175, 55, 0.25) 25%, transparent 50%, rgba(245, 158, 11, 0.18) 75%, transparent 100%);
+  }
+  .theme-swiss .cinema-glow {
+    background: radial-gradient(circle, rgba(255, 79, 0, 0.18) 0%, transparent 70%);
+  }
+  @keyframes slowSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* 80% Title Safe Broadcast Guide (Toggleable) */
+  #safe-zone-guide {
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    width: 80%;
+    height: 80%;
+    border: 1.5px dashed rgba(56, 189, 248, 0.45);
+    pointer-events: none;
+    z-index: 20;
+    transition: opacity 0.3s;
+  }
+  #safe-zone-guide::after {
+    content: "80% TITLE SAFE BOUNDARY (LED BILLBOARD GUARD)";
+    position: absolute;
+    top: -22px;
+    left: 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: rgba(56, 189, 248, 0.75);
+  }
+  #safe-zone-guide.hidden { opacity: 0; }
+
+  /* Content Inside 80% Title Safe Area */
+  .safe-container {
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    width: 80%;
+    height: 80%;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    z-index: 10;
+  }
+
+  /* Left: Retina-Penetrating Billboard Typography */
+  .copy-block {
+    padding-right: 4%;
+  }
+  .kicker {
+    display: inline-block;
+    font-size: clamp(12px, 1.1vw, 18px);
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #38BDF8;
+    margin-bottom: 14px;
+    padding: 6px 14px;
+    border-left: 4px solid #38BDF8;
+    background: rgba(56, 189, 248, 0.12);
+  }
+  .theme-luxury .kicker { color: #D4AF37; border-color: #D4AF37; background: rgba(212, 175, 55, 0.12); }
+  .theme-swiss .kicker { color: #FF4F00; border-color: #FF4F00; background: rgba(255, 79, 0, 0.1); }
+
+  .headline {
+    font-size: clamp(36px, 4.8vw, 76px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+  .theme-swiss .headline { text-shadow: none; }
+
+  .sub-stat {
+    display: flex;
+    gap: 28px;
+    margin-top: 24px;
+  }
+  .stat-box {
+    border-top: 2px solid rgba(255, 255, 255, 0.25);
+    padding-top: 10px;
+  }
+  .theme-swiss .stat-box { border-top-color: rgba(17, 17, 17, 0.25); }
+  .stat-val {
+    font-size: clamp(22px, 2.4vw, 38px);
+    font-weight: 900;
+    color: #4ADE80;
+  }
+  .theme-luxury .stat-val { color: #FBBF24; }
+  .theme-swiss .stat-val { color: #FF4F00; }
+  .stat-lbl {
+    font-size: clamp(11px, 0.9vw, 14px);
+    opacity: 0.78;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  /* Right: Anamorphic 3D Hero Core Visual */
+  .hero-visual {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  .hero-svg {
+    width: 100%;
+    max-width: 440px;
+    overflow: visible;
+    animation: floatHero 4.5s ease-in-out infinite;
+  }
+  @keyframes floatHero {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-14px) scale(1.02); }
+  }
+  .orbit-ring {
+    fill: none;
+    stroke: #38BDF8;
+    stroke-width: 2;
+    stroke-dasharray: 14 8;
+    animation: dashOrbit 3s linear infinite;
+  }
+  .theme-luxury .orbit-ring { stroke: #D4AF37; }
+  .theme-swiss .orbit-ring { stroke: #FF4F00; }
+  @keyframes dashOrbit {
+    to { stroke-dashoffset: -44; }
+  }
+
+  /* Floating Studio Control Dock (Auto-hides in Broadcast Mode) */
+  #studio-dock {
+    position: fixed;
+    top: 16px;
+    right: 20px;
+    display: flex;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.85);
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    z-index: 50;
+  }
+  .dock-btn {
+    background: #1E293B;
+    color: #F8FAFC;
+    border: 1px solid #334155;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .dock-btn:hover, .dock-btn.active {
+    background: #0284C7;
+    border-color: #38BDF8;
+  }
+  .dock-btn.recording {
+    background: #DC2626;
+    border-color: #EF4444;
+    animation: pulseRec 1s infinite alternate;
+  }
+  @keyframes pulseRec {
+    from { opacity: 1; }
+    to { opacity: 0.6; }
+  }
+</style>
+</head>
+<body>
+
+  <div id="studio-dock">
+    <button class="dock-btn active" onclick="setTheme('cyber', this)">賽博電影藍</button>
+    <button class="dock-btn" onclick="setTheme('luxury', this)">黑金高奢版</button>
+    <button class="dock-btn" onclick="setTheme('swiss', this)">瑞士極簡白</button>
+    <button class="dock-btn" onclick="toggleSafeZone(this)">隱藏 80% 安全框</button>
+    <button class="dock-btn" id="record-btn" onclick="toggleRecord(this)">錄製 60FPS 宣傳片</button>
+  </div>
+
+  <div id="billboard-stage">
+    <div class="cinema-glow"></div>
+    <div id="safe-zone-guide"></div>
+
+    <div class="safe-container">
+      <!-- Left: High-Impact 3-Second Billboard Copy -->
+      <div class="copy-block">
+        <div class="kicker" id="kicker-text">PHANToM GRID :: AUTONOMOUS CORE</div>
+        <h1 class="headline" id="headline-text">微秒級神經算力<br>重塑硬實時邊界</h1>
+        <div class="sub-stat">
+          <div class="stat-box">
+            <div class="stat-val">&le; 1.85 &mu;s</div>
+            <div class="stat-lbl">確定性響應延遲</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">0.00 MB</div>
+            <div class="stat-lbl">ZDR 物理清零殘留</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">60 FPS</div>
+            <div class="stat-lbl">4K 電影級光影輸出</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Isometric 3D Core Visual -->
+      <div class="hero-visual">
+        <svg class="hero-svg" viewBox="-200 -200 400 400">
+          <defs>
+            <linearGradient id="coreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.85" />
+            </linearGradient>
+          </defs>
+          <!-- Outer Energy Rings -->
+          <ellipse class="orbit-ring" cx="0" cy="20" rx="175" ry="75" transform="rotate(-18)" />
+          <ellipse class="orbit-ring" cx="0" cy="20" rx="145" ry="60" transform="rotate(14)" />
+
+          <!-- Isometric 3D Core Cube -->
+          <polygon points="0,-115 110,-52 0,10 -110,-52" fill="#7DD3FC" opacity="0.9" />
+          <polygon points="-110,-52 0,10 0,135 -110,72" fill="#0284C7" opacity="0.92" />
+          <polygon points="110,-52 0,10 0,135 110,72" fill="#0F172A" stroke="#38BDF8" stroke-width="2" />
+
+          <!-- Floating Center Energy Core -->
+          <circle cx="0" cy="-52" r="22" fill="#FFFFFF" opacity="0.95" />
+          <circle cx="0" cy="-52" r="36" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="6 6" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setTheme(mode, btn) {
+      document.querySelectorAll('#studio-dock .dock-btn').forEach((b, i) => {
+        if (i < 3) b.classList.remove('active');
+      });
+      btn.classList.add('active');
+      const stage = document.getElementById('billboard-stage');
+      stage.classList.remove('theme-luxury', 'theme-swiss');
+      if (mode === 'luxury') stage.classList.add('theme-luxury');
+      if (mode === 'swiss') stage.classList.add('theme-swiss');
+    }
+
+    function toggleSafeZone(btn) {
+      const guide = document.getElementById('safe-zone-guide');
+      const isHidden = guide.classList.toggle('hidden');
+      btn.textContent = isHidden ? '顯示 80% 安全框' : '隱藏 80% 安全框';
+    }
+
+    // 60 FPS Native WebM Screen/Stage Recording Engine
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let isRecording = false;
+
+    async function toggleRecord(btn) {
+      if (!isRecording) {
+        try {
+          const stream = await navigator.mediaDevices.getDisplayMedia({
+            video: { frameRate: { ideal: 60, max: 60 } },
+            audio: false
+          });
+
+          // Automatically hide safe zone during recording for pure aesthetic output
+          const guide = document.getElementById('safe-zone-guide');
+          guide.classList.add('hidden');
+
+          recordedChunks = [];
+          mediaRecorder = new MediaRecorder(stream, {
+            mimeType: MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm'
+          });
+
+          mediaRecorder.ondataavailable = (e) => {
+            if (e.data.size > 0) recordedChunks.push(e.data);
+          };
+
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(recordedChunks, { type: 'video/webm' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = `PHANToM_Billboard_4K_${Date.now()}.webm`;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+              document.body.removeChild(a);
+              window.URL.revokeObjectURL(url);
+            }, 100);
+
+            // Restore safe zone
+            guide.classList.remove('hidden');
+            btn.classList.remove('recording');
+            btn.textContent = '錄製 60FPS 宣傳片';
+            isRecording = false;
+          };
+
+          mediaRecorder.start();
+          isRecording = true;
+          btn.classList.add('recording');
+          btn.textContent = '停止錄製並下載';
+
+          // Handle if user clicks browser's native "Stop Sharing"
+          stream.getVideoTracks()[0].onended = () => {
+            if (isRecording) {
+              mediaRecorder.stop();
+            }
+          };
+        } catch (err) {
+          console.error("Recording error or canceled:", err);
+        }
+      } else {
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          mediaRecorder.stop();
+        }
+      }
+    }
+  </script>
+</body>
+</html>

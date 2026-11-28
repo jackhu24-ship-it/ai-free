@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta charset="UTF-8"><title>Test Commercial Deck</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #E5E3DD; color: #111111; font-family: "Helvetica Neue", Arial, "PingFang TC", sans-serif; }
+  .slide { width: 1280px; height: 720px; margin: 20px auto; background: #F8F7F4; border: 2px solid #111111;
+            padding: 48px 64px; display: flex; flex-direction: column; justify-content: space-between;
+            page-break-after: always; break-after: page; }
+  .slide:last-of-type { page-break-after: auto; break-after: auto; }
+  @page { size: 1280px 720px; margin: 0; }
+  @media print { body { background: #F8F7F4; -webkit-print-color-adjust: exact; } .slide { margin: 0; border: none; } }
+  .header { display: flex; justify-content: space-between; border-bottom: 2px solid #111111; padding-bottom: 14px; }
+  .kicker { font-size: 12px; font-weight: 800; letter-spacing: 2px; color: #FF4F00; }
+  .title { font-size: 32px; font-weight: 900; margin-top: 6px; }
+  .pnum { font-size: 14px; font-weight: 900; border: 1.5px solid #111111; padding: 4px 10px; }
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 18px 0; }
+  .grid-1 { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { background: #FFFFFF; border: 1.5px solid #111111; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+  .card.accent-top { border-top: 6px solid #FF4F00; }
+  .num { font-size: 40px; font-weight: 900; color: #FF4F00; margin-bottom: 8px; }
+  .num-dark { font-size: 40px; font-weight: 900; color: #111111; margin-bottom: 8px; }
+  .card h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+  .card p { font-size: 15px; color: #333333; line-height: 1.6; }
+  .footer { display: flex; justify-content: space-between; font-size: 11px; color: #333333; border-top: 1px solid #111111; padding-top: 10px; }
+</style></head>
+<body>
+            <section class="slide">
+              <div class="header">
+                <div><span class="kicker">SECTION 01</span><h2 class="title">Commercial Slide Title 1</h2></div>
+                <span class="pnum">01 / 12</span>
+              </div>
+              <div class="body"><div class="grid-3"><div class="card accent-top"><div><div class="num">$10M</div><h3>Market Pillar 1</h3></div><p>Verified TAM/SAM data</p></div><div class="card "><div><div class="num-dark">18.5%</div><h3>Projected IRR 1</h3></div><p>Audited financial model</p></div><div class="card "><div><div class="num-dark">0.00MB</div><h3>ZDR Security 1</h3></div><p>Zero memory residual</p></div></div></div>
+              <div class="footer"><span>Grand View Research 2025</span><span>PAGE 01 OF 12</span></div>
+            </section>
+            
+            <section class="slide">
+              <div class="header">
+                <div><span class="kicker">SECTION 02</span><h2 class="title">Commercial Slide Title 2</h2></div>
+                <span class="pnum">02 / 12</span>
+              </div>
+              <div class="body"><div class="grid-3"><div class="card accent-top"><div><div class="num">$20M</div><h3>Market Pillar 2</h3></div><p>Verified TAM/SAM data</p></div><div class="card "><div><div class="num-dark">18.5%</div><h3>Projected IRR 2</h3></div><p>Audited financial model</p></div><div class="card "><div><div class="num-dark">0.00MB</div><h3>ZDR Security 2</h3></div><p>Zero memory residual</p></div></div></div>
+              <div class="footer"><span>Grand View Research 2025</span><span>PAGE 02 OF 12</span></div>
+            </section>
+            
+            <section class="slide">
+              <div class="header">
+                <div><span class="kicker">SECTION 03</span><h2 class="title">Commercial Slide Title 3</h2></div>
+                <span class="pnum">03 / 12</span>
+              </div>
+              <div class="body"><div class="grid-3"><div class="card accent-top"><div><div class="num">$30M</div><h3>Market Pillar 3</h3></div><p>Verified TAM/SAM data</p></div><div class="card "><div><div class="num-dark">18.5%</div><h3>Projected IRR 3</h3></div><p>Audited financial model</p></div><div class="card "><div><div class="num-dark">0.00MB</div><h3>ZDR Security 3</h3></div><p>Zero memory residual</p></div></div></div>
+              <div class="footer"><span>Grand View Research 2025</span><span>PAGE 03 OF 12</span></div>
+            </section>
+            
+            <section class="slide">
+              <div class="header">
+                <div><span class="kicker">SECTION 04</span><h2 class="title">Commercial Slide Title 4</h2></div>
+                <span class="pnum">04 / 12</span>
+              </div>
+              <div class="body"><div class="grid-3"><div class="card accent-top"><div><div class="num">$40M</div><h3>Market Pillar 4</h3></div><p>Verified TAM/SAM data</p></div><div class="card "><div><div class="num-dark">18.5%</div><h3>Projected IRR 4</h3></div><p>Audited financial model</p></div><div class="card "><div><div class="num-dark">0.00MB</div><h3>ZDR Security 4</h3></div><p>Zero memory residual</p></div></div></div>
+              <div class="footer"><span>Grand View Research 2025</span><span>PAGE 04 OF 12</span></div>
+            </section>
+            
+            <section class="slide">
+              <div class="header">
+                <div><span class="kicker">SECTION 05</span><h2 class="title">Commercial Slide Title 5</h2></div>
+                <span class="pnum">05 / 12</span>
+              </div>
+              <div class="body"><div class="grid-3"><div class="card accent-top"><div><div class="num">$50M</div><h3>Market Pillar 5</h3></div><p>Verified TAM/SAM data</p></div><div class="card "><div><div class="num-dark">18.5%</div><h3>Projected IRR 5</h3></div><p>Audited financial model</p></div><div class="card "><div><div class="num-dark">0.00MB</div><h3>ZDR Security 5</h3></div><p>Zero memory residual</p></div></div></div>
+              <div class="footer"><span>Grand View Research 2025</span><span>PAGE 05 OF 12</span></div>
+            </section>
+            
+            <section class="slide">
+              <div class="header">
+                <div><span class="kicker">SECTION 06</span><h2 class="title">Commercial Slide Title 6</h2></div>
+                <span class="pnum">06 / 12</span>
+              </div>
+              <div class="body"><div class="grid-3"><div class="card accent-top"><div><div class="num">$60M</div><h3>Market Pillar 6</h3></div><p>Verified TAM/SAM data</p></div><div class="card "><div><div class="num-dark">18.5%</div><h3>Projected IRR 6</h3></div><p>Audited financial model</p></div><div class="card "><div><div class="num-dark">0.00MB</div><h3>ZDR Security 6</h3></div><p>Zero memory residual</p></div></div></div>
+              <div class="footer"><span>Grand View Research 2025</span><span>PAGE 06 OF 12</span></div>
+            </section>
+            
+            <section class="slide">
+              <div class="header">
+                <div><span class="kicker">SECTION 07</span><h2 class="title">Commercial Slide Title 7</h2></div>
+                <span class="pnum">07 / 12</span>
+              </div>
+              <div class="body"><div class="grid-3"><div class="card accent-top"><div><div class="num">$70M</div><h3>Market Pillar 7</h3></div><p>Verified TAM/SAM data</p></div><div class="card "><div><div class="num-dark">18.5%</div><h3>Projected IRR 7</h3></div><p>Audited financial model</p></div><div class="card "><div><div class="num-dark">0.00MB</div><h3>ZDR Security 7</h3></div><p>Zero memory residual</p></div></div></div>
+              <div class="footer"><span>Grand View Research 2025</span><span>PAGE 07 OF 12</span></div>
+            </section>
+            
+            <section class="slide">
+              <div class="header">
+                <div><span class="kicker">SECTION 08</span><h2 class="title">Commercial Slide Title 8</h2></div>
+                <span class="pnum">08 / 12</span>
+              </div>
+              <div class="body"><div class="grid-3"><div class="card accent-top"><div><div class="num">$80M</div><h3>Market Pillar 8</h3></div><p>Verified TAM/SAM data</p></div><div class="card "><div><div class="num-dark">18.5%</div><h3>Projected IRR 8</h3></div><p>Audited financial model</p></div><div class="card "><div><div class="num-dark">0.00MB</div><h3>ZDR Security 8</h3></div><p>Zero memory residual</p></div></div></div>
+              <div class="footer"><span>Grand View Research 2025</span><span>PAGE 08 OF 12</span></div>
+            </section>
+            
+            <section class="slide">
+              <div class="header">
+                <div><span class="kicker">SECTION 09</span><h2 class="title">Commercial Slide Title 9</h2></div>
+                <span class="pnum">09 / 12</span>
+              </div>
+              <div class="body"><div class="grid-3"><div class="card accent-top"><div><div class="num">$90M</div><h3>Market Pillar 9</h3></div><p>Verified TAM/SAM data</p></div><div class="card "><div><div class="num-dark">18.5%</div><h3>Projected IRR 9</h3></div><p>Audited financial model</p></div><div class="card "><div><div class="num-dark">0.00MB</div><h3>ZDR Security 9</h3></div><p>Zero memory residual</p></div></div></div>
+              <div class="footer"><span>Grand View Research 2025</span><span>PAGE 09 OF 12</span></div>
+            </section>
+            
+            <section class="slide">
+              <div class="header">
+                <div><span class="kicker">SECTION 10</span><h2 class="title">Commercial Slide Title 10</h2></div>
+                <span class="pnum">10 / 12</span>
+              </div>
+              <div class="body"><div class="grid-3"><div class="card accent-top"><div><div class="num">$100M</div><h3>Market Pillar 10</h3></div><p>Verified TAM/SAM data</p></div><div class="card "><div><div class="num-dark">18.5%</div><h3>Projected IRR 10</h3></div><p>Audited financial model</p></div><div class="card "><div><div class="num-dark">0.00MB</div><h3>ZDR Security 10</h3></div><p>Zero memory residual</p></div></div></div>
+              <div class="footer"><span>Grand View Research 2025</span><span>PAGE 10 OF 12</span></div>
+            </section>
+            
+            <section class="slide">
+              <div class="header">
+                <div><span class="kicker">SECTION 11</span><h2 class="title">Commercial Slide Title 11</h2></div>
+                <span class="pnum">11 / 12</span>
+              </div>
+              <div class="body"><div class="grid-3"><div class="card accent-top"><div><div class="num">$110M</div><h3>Market Pillar 11</h3></div><p>Verified TAM/SAM data</p></div><div class="card "><div><div class="num-dark">18.5%</div><h3>Projected IRR 11</h3></div><p>Audited financial model</p></div><div class="card "><div><div class="num-dark">0.00MB</div><h3>ZDR Security 11</h3></div><p>Zero memory residual</p></div></div></div>
+              <div class="footer"><span>Grand View Research 2025</span><span>PAGE 11 OF 12</span></div>
+            </section>
+            
+            <section class="slide">
+              <div class="header">
+                <div><span class="kicker">SECTION 12</span><h2 class="title">Commercial Slide Title 12</h2></div>
+                <span class="pnum">12 / 12</span>
+              </div>
+              <div class="body"><div class="grid-3"><div class="card accent-top"><div><div class="num">$120M</div><h3>Market Pillar 12</h3></div><p>Verified TAM/SAM data</p></div><div class="card "><div><div class="num-dark">18.5%</div><h3>Projected IRR 12</h3></div><p>Audited financial model</p></div><div class="card "><div><div class="num-dark">0.00MB</div><h3>ZDR Security 12</h3></div><p>Zero memory residual</p></div></div></div>
+              <div class="footer"><span>Grand View Research 2025</span><span>PAGE 12 OF 12</span></div>
+            </section>
+            </body></html>
