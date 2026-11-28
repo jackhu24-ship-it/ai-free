@@ -163,7 +163,7 @@
 - **海關死卡天條**：嚴禁腳本自毀，凡落盤強制 Test-Path 與 Get-Content 實體回顯。
 
 ### 坑位 33：Python bytearray 弱引用崩潰天坑
-- **錯誤現象**：原生 ytearray 呼叫 weakref.ref() 拋出 TypeError: cannot create weak reference。
+- **錯誤現象**：原生 bytearray 呼叫 weakref.ref() 拋出 TypeError: cannot create weak reference。
 - **海關死卡天條**：ZDR 暫存容器必須使用類別（如 StagingPayloadContainer）繼承封裝。
 
 ### 坑位 34：PowerShell 行內 -c 三引號撕裂天坑

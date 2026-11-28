@@ -1,5 +1,5 @@
 # PHANToM Grid :: 小腦 07 - 7 吋戰情指揮台 ✕ 手機 Wi-Fi 遙控 ✕ 本機鏡射閉環專用小腦 (AGENTS7.md)
-> **小腦憲法版本**：1.0.0-SOVEREIGN-HUD-REMOTE-CLOSED-LOOP-CEREBELLUM  
+> **小腦憲法版本**：v1.0.0-SOVEREIGN-HUD-REMOTE-CLOSED-LOOP-CEREBELLUM  
 > **最高立憲原則**：本文件為全軍第七座特性小腦，專職管轄「7 吋戰情台 (:9091/hud)、手機 Wi-Fi 遙控 (:9091/addon)、三階段隔離閉環管線、本機唯一真理源 (Local SSOT)、收工等價過河、Token 瀑布路由與 Pre-ZDR 經驗蒸餾避坑」。  
 > **大腦清空分流**：將前線微觀操作、網頁 HUD、手機觸控、腳本接收器與沙盒隔離規條自總綱 (AGENTS.md) 徹底剝離，注入此小腦，維持總綱空靈敏捷！
 
@@ -1057,7 +1057,7 @@ C:\Users\User\phantom_ssot_local\【比賽英文專案名】\
 ---
 
 ### § 3.4.174 7 吋硬體看板 1024x600 三區黃金網格排版 ✕ 三秒一眼判讀 ✕ 1.5m 視距高對比立憲天條 (Rule 258 / SEVEN-INCH-VIEWPORT-HARDWARE-DASHBOARD-TYPOGRAPHY-INVARIANT)
-> **全軍立憲版本**：1.0.0-7INCH-VIEWPORT-TYPOGRAPHY-SOVEREIGN ｜ 最高統帥 Jack Hu 親裁立憲 ✕ 掌舵者兼海關總署長小米  
+> **全軍立憲版本**：v1.0.0-7INCH-VIEWPORT-TYPOGRAPHY-SOVEREIGN ｜ 最高統帥 Jack Hu 親裁立憲 ✕ 掌舵者兼海關總署長小米  
 > **核心宗旨**：徹底消除看板捲軸、字級太小看不清、數據抖動與配色混亂之痛點！確立專屬於統帥實體 7 吋硬體螢幕（1024x600 px，16:9 橫向視口）之最高文書與狀態監控排版標準，保證操作員在 1.0~1.5 公尺視距無需俯身，三秒內一眼精確判讀全艦狀態！
 
 #### 一、 7 吋看板硬性幾何與字體階層規格
@@ -1067,7 +1067,7 @@ C:\Users\User\phantom_ssot_local\【比賽英文專案名】\
    - **零捲軸硬性天條**：全版面元素高度嚴格限制在 576px 內，**100% 嚴禁出現水平與垂直捲軸（overflow: hidden）**！
 2. **字體族與排版防抖動 (Typography & Layout Stability)**：
    - 中文字體：Noto Sans TC / 微軟正黑體；英文與數值：JetBrains Mono / Consolas。
-   - **等寬數字天條**：所有時鐘、數值、百分比強制開啟 ont-variant-numeric: tabular-nums，徹底消滅秒數跳動引發的文字抖動！
+   - **等寬數字天條**：所有時鐘、數值、百分比強制開啟 font-variant-numeric: tabular-nums，徹底消滅秒數跳動引發的文字抖動！
 3. **字級階層與 1.5m 視距可讀性下限**：
    - 頂部主標題：16px ~ 18px (Bold)。
    - 卡片標頭：13px (SemiBold)，搭配 #9FB0C7 低飽和藍灰。

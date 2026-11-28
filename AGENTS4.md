@@ -1541,14 +1541,11 @@ C:\Users\User\phantom_ssot_local\【比賽英文專案名】\
 ---
 
 ### 🌐 § 3.4.173 雲端同步磁碟編譯隔離與本地高速構建立憲天條 (Rule 257 / CLOUD-DRIVE-COMPILATION-ISOLATION-INVARIANT)
-> **全軍立憲版本**：1.0.0-COMPILATION-ISOLATION ｜ 最高統帥 Jack Hu 親裁立憲 ✕ 掌舵者兼海關總署長小米  
-> **核心宗旨**：針對外部 Agent 試圖在雲端磁區（G 槽）執行 cargo build / 
-pm install 企圖引發萬檔死鎖與同步爆倉之風險，最高統帥親裁立憲：死守本地 NVMe 高速沙盒閉環，嚴禁雲端磁區編譯污染！
+> **全軍立憲版本**：v1.0.0-COMPILATION-ISOLATION ｜ 最高統帥 Jack Hu 親裁立憲 ✕ 掌舵者兼海關總署長小米  
+> **核心宗旨**：針對外部 Agent 試圖在雲端磁區（G 槽）執行 cargo build / npm install 企圖引發萬檔死鎖與同步爆倉之風險，最高統帥親裁立憲：死守本地 NVMe 高速沙盒閉環，嚴禁雲端磁區編譯污染！
 
 #### 一、 三大核心防衛鐵律
-1. **雲端磁區零編譯律 (Zero Cloud Compilation)**：全軍徹底嚴禁在 G:\我的雲端硬碟\ 或任何外部雲端映射路徑下執行 cargo build、
-pm install、cmake 或生成 	arget/、
-ode_modules/、uild/ 目錄。
+1. **雲端磁區零編譯律 (Zero Cloud Compilation)**：全軍徹底嚴禁在 G:\我的雲端硬碟\ 或任何外部雲端映射路徑下執行 cargo build、npm install、cmake 或生成 target/、node_modules/、build/ 目錄。
 2. **本地 NVMe 高速沙盒隔離律 (Local NVMe Sandbox)**：所有底層微內核與高性能算子（Rust/C++）之編譯、單元壓測與 FFI 驗收，強制分流至純本地工作區（C:\Users\user\phantom_ssot_local\ 或本機沙盒 mirror_sandbox/）完成。
 3. **雲端母庫輕量同構律**：雲端母庫永遠只保留乾淨原始碼、規格白皮書與測試合約，絕不提交、不快照、不同步任何龐大編譯中介檔案（.obj, .pdb, .rlib）！
 
@@ -1559,7 +1556,7 @@ ode_modules/、uild/ 目錄。
 
 
 ### 🌐 § 3.4.179 全軍白話意圖直呼與三層自動路由零記憶負擔天條 (Rule 263 / ZERO-MEMORIZATION-HUMAN-INTENT-AUTO-ROUTER-INVARIANT)
-> **全軍立憲版本**：1.0.0-ZERO-MEMORIZATION-ROUTER ｜ 最高統帥 Jack Hu 親裁立憲 ✕ 掌舵者兼指揮官秘書長小米  
+> **全軍立憲版本**：v1.0.0-ZERO-MEMORIZATION-ROUTER ｜ 最高統帥 Jack Hu 親裁立憲 ✕ 掌舵者兼指揮官秘書長小米  
 > **核心宗旨**：當系統授權模組突破上百個時，硬背代號消耗寶貴認知頻寬！指揮所全面確立「三層自動路由與中文意圖直呼機制」——統帥永遠不需要背任何模組編號，只要用白話中文說出「想做什麼」，中樞路由器（PG-NEXUS-CORE ✕ config/intent_alias_router.yaml）在背景自動翻譯並動態掛載對應模組群！
 
 #### 一、 廢除人工背誦：中文白話意圖直呼映射矩陣
