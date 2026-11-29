@@ -1,0 +1,21 @@
+graph LR
+subgraph Untrusted [Untrusted Desktop UI & External Text]
+U1[Window Text with Prompt Injection]
+U2[Password / TW ID / Card Fields]
+U3[Destructive Buttons: Format / Delete]
+end
+subgraph Customs [SS-Tier Zero-Trust Boundary]
+C1[Data-vs-Instructions Guard]
+C2[ZDR PII Redactor]
+C3[Destructive Gate & 8% HITL Lock]
+C4[DO-254 TMR + 50GB VRAM Fuse]
+end
+subgraph Vault [Governance & Telemetry]
+V1[Pre-ZDR Zero-PII Distiller]
+V2[3-Pass DoD Wipe: 0xAA->0x55->0x00]
+V3[SQLite WAL + WORM SHA-256 + 7-Inch HUD]
+end
+U1 --> C1 --> C4
+U2 --> C2 --> C4
+U3 --> C3 --> C4
+C4 --> V1 --> V2 --> V3

@@ -1,0 +1,7 @@
+graph TD
+    A[Ingress: Pose & Petal Tensors] --> B[Phase 1: Contiguity & NaN/Inf Gate]
+    B --> C[Phase 2: Static Staging Arena]
+    C --> D[Phase 3: Rust PyO3 / NumPy 4D Compute]
+    D --> E[Phase 4: 3-Pass DoD ZDR & SHA-256 Audit]
+    F[AdaptiveVRAMGuard 50.0GB Fuse] -.-> C
+    F -.-> D

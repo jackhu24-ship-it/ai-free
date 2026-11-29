@@ -1,0 +1,16 @@
+sequenceDiagram
+autonumber
+participant AI as MCP Client / Orchestrator
+participant Core as AXCoreKernelSS
+participant TMR as DO-254 TMR Voter
+participant Dist as Pre-ZDR Distiller
+participant Bus as SQLite WAL & HUD
+AI->>Core: execute_window_task (AX Tree e1..eN)
+Core->>Core: Phase 1 PII Mask + Prompt Injection & Destructive Gate
+Core->>TMR: Phase 2 Vote 3-Channel VRAM & UI Hash (Anti-SEU)
+TMR-->>Core: Majority Consensus + SEU Flag
+Core->>Core: Phase 3 0-Token Macro / Tiered Router / Confidence Gate
+Core->>Dist: Distill Zero-PII Rule before wipe
+Core->>Core: Phase 4 3-Pass DoD Wipe (0xAA->0x55->0x00) + WeakRef==0
+Core->>Bus: Commit WAL State + Push HUD Telemetry + WORM SHA-256
+Core-->>AI: Return SSAXAuditResult

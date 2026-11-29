@@ -300,9 +300,9 @@ def open_brazil_fund_deck():
         "04_功能模組庫_Level2_Modules",
         "dynamic_diagram_engine",
         "static",
-        "kihanya_brazil_fund_12_slides_swiss.html",
+        "hanya_brazil_fund_12_slides_swiss.html",
     )
-    print(f"\n🌐 正在開啟基翰亞巴西基金投資提案（瑞士極簡白嚴格 12 頁）：{html_path}")
+    print(f"\n🌐 正在開啟翰亞巴西基金投資提案（瑞士極簡白嚴格 12 頁）：{html_path}")
     webbrowser.open(f"file:///{os.path.abspath(html_path)}")
     time.sleep(1)
 
@@ -513,7 +513,8 @@ def main_loop():
         print("  [36] 👑 (工作室) 開啟統帥實務工程作業工作室 (studio ➔ :9091/studio 簡報/表單/SOP/CAD/硬體/軟體)")
         print("  [37] 🎬 (4K看板) 開啟 4K 廣告看板 Pro 攝影棚 (billboard ➔ 4K 裸眼3D/80%安全框/60FPS錄製)")
         print("  [38] 📑 (高管簡報) 開啟 85/10/5 資訊為主高管決策簡報 (deck ➔ 35%留白/三箱架構/高管指標)")
-        print("  [39] 🇧🇷 (巴西基金) 開啟基翰亞巴西基金投資提案 (brazil_fund ➔ 瑞士極簡白/嚴格12頁/1頁1張/0%利得稅)")
+        print("  [39] 🇧🇷 (巴西基金) 開啟翰亞巴西基金投資提案 (brazil_fund ➔ 瑞士極簡白/嚴格12頁/1頁1張/0%利得稅)")
+        print("  [40] 🧭 (統一終端UI) 開啟 Rust+Ollama+Free Cloud 統一終端 (ui ➔ :9099 Orchestrator⇄Executor / 0 付費額度)")
         print("  [0]  🚪 退出練功房\n")
         print("=" * 86)
         choice = input("👑 請統帥下達作戰指令 [數字代號]: ").strip()
@@ -604,6 +605,8 @@ def main_loop():
             open_content_first_executive_deck()
         elif choice in ["39", "brazil_fund", "brazil", "kihanya", "fund"]:
             open_brazil_fund_deck()
+        elif choice in ["40", "ui", "unified_ui", "terminal_ui"]:
+            open_unified_terminal_ui()
         elif choice == "0":
             print("\n🫡 指揮所待命中，恭送最高統帥 Jack Hu（霸丸哥）！")
             break
@@ -611,7 +614,30 @@ def main_loop():
             print("⚠️ 無效輸入，請重新選擇。")
             time.sleep(0.8)
 
+def open_unified_terminal_ui():
+    """[40] Launch Rust + Ollama + Free Cloud Unified Terminal UI on http://127.0.0.1:9099 (detached, reuse if running)."""
+    import socket
+    import subprocess
+    import webbrowser
+    ui_script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo_unified_ui.py")
+    url = "http://127.0.0.1:9099"
+    s = socket.socket()
+    s.settimeout(0.6)
+    running = s.connect_ex(("127.0.0.1", 9099)) == 0
+    s.close()
+    if not running:
+        flags = getattr(subprocess, "CREATE_NEW_CONSOLE", 0)
+        subprocess.Popen([sys.executable, ui_script, "--no-browser"], creationflags=flags)
+        time.sleep(1.5)
+    webbrowser.open(url)
+    print(f"🧭 統一終端 UI 已就緒 ➔ {url}")
+    time.sleep(1.0)
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] in ("--ui", "--unified_ui"):
+        open_unified_terminal_ui()
+        sys.exit(0)
     if len(sys.argv) > 1 and sys.argv[1] == "--web":
         open_3d_web_studio()
     elif len(sys.argv) > 1 and sys.argv[1] in ("--hud", "--7inch"):
@@ -624,7 +650,7 @@ if __name__ == "__main__":
         open_billboard_4k_studio()
     elif len(sys.argv) > 1 and sys.argv[1] in ("--deck", "--exec_deck"):
         open_content_first_executive_deck()
-    elif len(sys.argv) > 1 and sys.argv[1] in ("--fund", "--brazil", "--kihanya"):
+    elif len(sys.argv) > 1 and sys.argv[1] in ("--fund", "--brazil", "--hanya", "--kihanya"):
         open_brazil_fund_deck()
     else:
         main_loop()

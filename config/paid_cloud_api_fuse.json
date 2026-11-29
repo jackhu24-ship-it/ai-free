@@ -11,6 +11,8 @@
     "切到雲端大腦"
   ],
   "auto_relock_on_sandbox": true,
-  "updated_at": "2026-11-28T19:48:07+08:00",
-  "updated_by": "Commander Xiaomi (Authorized by Jack Hu)"
+  "updated_at": "2026-11-29T05:36:30+08:00",
+  "updated_by": "Commander Xiaomi (Jack Hu: 切到沙盒大腦)",
+  "paid_cloud_api_fuse": "TRIPPED",
+  "reason": "SWITCHED_TO_LOCAL_SANDBOX_BRAIN"
 }

@@ -12,7 +12,7 @@
 
 ### 坑位 01：跨模組調用「參數簽名未對齊」天坑 (TypeError)
 - **錯誤現象**：終端機噴出 `TypeError: ... unexpected keyword argument 'module_matrix'`。
-- **根本病灶**：小米在虛擬沙盒只單獨測試終端繪圖函式，僅傳入 	elemetry；而主控台呼叫時傳入包含十二大模組狀態的 module_matrix，調用介面未凍結。
+- **根本病灶**：小米在虛擬沙盒只單獨測試終端繪圖函式，僅傳入 telemetry；而主控台呼叫時傳入包含十二大模組狀態的 module_matrix，調用介面未凍結。
 - **海關死卡天條**：跨模組呼叫嚴格執行介面契約前置檢查，函式簽名未對齊者一律禁止交接。
 
 ### 坑位 02：磁碟寫入延遲與「快取幽靈」天坑 (ImportError)
@@ -1020,9 +1020,7 @@
 
 
 ### 坑位 51：在雲端同步磁碟 (G:\) 盲目執行 Rust/Node 編譯構建導致檔案死鎖與同步爆倉天坑 (PITFALL-119)
-- **錯誤現象**：在 Google Drive 或 OneDrive 映射之雲端硬碟（如 G:\我的雲端硬碟\...）內直接執行 cargo build 或 
-pm install，生成龐大 	arget/ 或 
-ode_modules/（數千上萬個暫存二進位與中介檔），引發磁碟 I/O 100%、Access is denied (os error 5) 編譯報錯，以及雲端同步程序死鎖塞車。
+- **錯誤現象**：在 Google Drive 或 OneDrive 映射之雲端硬碟（如 G:\我的雲端硬碟\...）內直接執行 cargo build 或 npm install，生成龐大 target/ 或 node_modules/（數千上萬個暫存二進位與中介檔），引發磁碟 I/O 100%、Access is denied (os error 5) 編譯報錯，以及雲端同步程序死鎖塞車。
 - **根本病灶**：雲端同步守護程序在背景實時掃描並鎖定新建檔案準備上傳，與編譯器高頻並發寫入衝突互鎖；且編譯暫存產物無版本控制價值，嚴重污染雲端存儲空間。
 - **海關死卡天條 (Rule 257)**：全軍嚴禁在雲端同步路徑（G:\）下直接執行任何二進位編譯構建（Rust cargo build、C++ cmake、Node 
 pm install）！所有涉及編譯構建之底層微內核與算子，強制於本機純本地 NVMe 高速磁區（如 C:\Users\user\phantom_ssot_local\ 或 mirror_sandbox\）執行閉環測試；雲端母庫僅保留輕量源碼與規格白皮書，絕不保留編譯中介資產！

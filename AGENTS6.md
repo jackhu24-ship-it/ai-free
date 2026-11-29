@@ -41,7 +41,7 @@
      * 僅對觸發痛覺之異常樣本，擷取前後 3 秒精準切片（數 KB 至數 MB），並經敏感資訊剝離閘門抹除個資機敏特徵。
    - **雲-端抗體自生 (Edge-to-Cloud LoRA Anti-body Loop)**：
      * 邊緣採樣樣本封裝推入 handoff.md 過河卒子暫存器，同步回雲端母庫。
-     * 雲端大腦（Gemini ✕ NotebookLM）在背景以少樣本進行增量低秩訓練，產出 20~50MB 的專屬場景抗體 LoRA 矩陣（如 automotive_noisy_harness_v2.bin）。
+     * 雲端大腦（Gemini ✕ NotebookLM）在背景以少樣本進行增量低秩訓練，產出 20~50MB 的專屬場景抗體 LoRA 矩陣（如 Automotive_noisy_harness_v2.bin）。
      * 回傳本地透過 PG-MOD-LORA-ENGINE 在 $< 10 內瞬態熱插拔掛載，本地大腦原地獲得該弱點免疫力！
    - **車規 ZDR 物理清零 (ASIL-D Purge Guarantee)**：
      * 採樣與傳輸完成後，底層立即執行 2-Pass ZDR（0xAA -> 0x00）實體記憶體清零，確保本地殘留絕對精確為 0.00MB！

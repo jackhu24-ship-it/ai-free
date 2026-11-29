@@ -186,3 +186,11 @@
 | **PG-MOD-48-CHLOE-CONTEXT-DUB** (`M320_CHLOE_CONTEXT_DUB`) | 全局語境圖譜與多語階位字幕引擎（Pass-1 位階鎖定 / Pass-2 阻尼翻譯 / <=8% 門禁 / 3-Pass ZDR 0.00MB） | `04_功能模組庫_Level2_Modules/M320_CHLOE_CONTEXT_DUB/` | SIL-VERIFIED 24/24 PASS (WORM-M320-CHLOE-5AF5D6C0AF2050B2) |
 | **PG-MOD-36-AUTOCAD-DOC-VAULT** (`autocad_doc_vault`) | AutoCAD (.dxf) 唯讀快照定格、ezdxf 圖塊/屬性萃取 SQLite WAL 資料庫、1.35x 防重疊自動出圖與 Excel BOM 合成引擎 | `04_功能模組庫_Level2_Modules/autocad_doc_vault/` | SIL-VERIFIED Gate 1+2 PASS (WORM-CAD36-A812475037D43852) |
 - **PG-MOD-53-PPT-LAYOUT-SANITIZER** (`ppt_layout_sanitizer`) | Domain: `HUD_PITCH_PROVOST` | Path: `04_功能模組庫_Level2_Modules/完成共接/ppt_layout_sanitizer` | OpenXML `.pptx` Blank-Master Sanitizer & Zero-Drift TextBox Rebuilder (3-Pass ZDR 0.00MB)
+
+- `MOD_AGENT_DESKTOP_AX_CORE_V5_SS` | Level 2 | SS-TIER (SIL-VERIFIED / ASIL-D READY) | `04_功能模組庫_Level2_Modules/mod_agent_desktop_ax_core` | Screenshot-Free UIA + Rust --mcp
+
+- **M_Cinematic_Custom_Scene** | Tier: `SS-TIER` | Domain: `HUD_PITCH_PROVOST` | Path: `04_功能模組庫_Level2_Modules/M_Cinematic_Custom_Scene` | Sealed: `2026-11-29 08:25:17` (WORM-FACTORY-B4F6254F1BE1A76E)
+
+- **M_Cinematic_Blossom_Pruning_Wisdom** | Tier: `SS-TIER` | Domain: `HUD_PITCH_PROVOST` | Path: `04_功能模組庫_Level2_Modules/M_Cinematic_Blossom_Pruning_Wisdom/` | 100% SS-TIER SEALED (WORM-BLOSSOM-4821D1E503136DB0)
+
+- **mod_blossom_pruning_wisdom** | Tier: `SS-TIER` | Domain: `HUD_PITCH_PROVOST` | Path: `04_功能模組庫_Level2_Modules/mod_blossom_pruning_wisdom` | Sealed: `2026-11-29 08:40:23` (WORM-FACTORY-ED6C1EF0D5E488A0)

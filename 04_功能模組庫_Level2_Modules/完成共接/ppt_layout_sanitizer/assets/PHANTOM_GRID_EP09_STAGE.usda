@@ -1,0 +1,44 @@
+#usda 1.0
+(
+    defaultPrim = "PhantomGridStage"
+    doc = "PHANToM Grid PG-MOD-53 v4.0-OMEGA 16:9 45-Deg Mask & Linear Parallax 3D Stage"
+    framesPerSecond = 60
+    startTimeCode = 0
+    endTimeCode = 240
+    upAxis = "Y"
+)
+
+def Xform "PhantomGridStage"
+{
+    def Mesh "ParallaxBackdrop120Pct"
+    {
+        float3[] extent = [(-9.6, -4.5, 0), (9.6, 4.5, 0)]
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(-9.6, -4.5, -0.2), (9.6, -4.5, -0.2), (9.6, 4.5, -0.2), (-9.6, 4.5, -0.2)]
+        double3 xformOp:translate.timeSamples = {
+            0: (1.6, 0, 0),
+            240: (-1.6, 0, 0),
+        }
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        string customData:textureAsset = "cover_titanium_luxury.png"
+        string customData:easingMode = "LINEAR_0.0S_SMOOTH"
+    }
+
+    def Mesh "DiagonalCutoutMaskPlane"
+    {
+        float3[] extent = [(-8.0, -4.5, 0), (8.0, 4.5, 0)]
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(-8.0, -4.5, 0.05), (8.0, -4.5, 0.05), (8.0, 4.5, 0.05), (-8.0, 4.5, 0.05)]
+        color3f[] primvars:displayColor = [(0.0471, 0.0471, 0.0549)]
+        string customData:paletteId = "titanium_luxury"
+        string customData:gridType = "vertical_louvers"
+    }
+
+    def DistantLight "AccentKeyLight"
+    {
+        color3f inputs:color = (0.8314, 0.6863, 0.2157)
+        float inputs:intensity = 1.35
+    }
+}

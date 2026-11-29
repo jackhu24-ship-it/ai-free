@@ -67,7 +67,7 @@
    - **視覺與對話全權交給 Ollama**：所有看圖、多模態 VLM 統一經由標準 Ollama REST API (`POST /api/generate` 帶 `images` 參數) 調用。
    - **Rust 專職純數字/純文字確定性運算**：小克專門主理微秒級吞吐、矩陣算子、網表拓撲與高頻壓測。
 3. **Tokio 異步非阻塞隔離天條 (Async Non-Blocking Worker)**：
-   - Ollama 看圖推論時間為秒級（數秒至十幾秒），Rust 壓測為微秒級 ($\le 1.85\mu	ext{s}$)。
+   - Ollama 看圖推論時間為秒級（數秒至十幾秒），Rust 壓測為微秒級 ($\le 1.85\mu\text{s}$)。
    - 兩者絕對禁止共用阻塞式同步通訊迴圈；Rust 端強制採用 Tokio 異步執行環境，將 Ollama 的視覺請求設為獨立的背景任務 (Background Worker)，絕不讓低頻慢速視覺拖垮高頻高速壓測！
 
 ### § 2.4 雙大腦分流與沙盒實戰總結規章 (Rule 119 Dual-Brain Stream-Split & Sandbox Production Protocol)
@@ -308,7 +308,7 @@ Protocol Version: v1.0-Supreme-SSOT-Pyramid | Supreme Sovereign Jack Hu ✕ Prov
 - **立憲宗旨**：消滅三腦在工業實戰與車規級（ASIL-D / 零故障）標準下的三大核心硬傷（顯存互斥過於粗暴、HTTP/JSON 序列化開銷、缺乏線上熱修復能力），全面升級為「四大神經強化補丁」。
 - **四大神經強化架構**：
   1. **動態顯存氣囊 (Dynamic VRAM Ballooning)**：淘汰粗暴殺進程模式；當 Rust 啟動高負載運算時，強制 Ollama/vLLM 分頁收縮 KV-Cache 上下文長度至 512 tokens，釋放 $\ge 70\%$ 臨時 VRAM 給 Rust 算子，Ollama 保持常駐熱機零冷啟動。
-  2. **零拷貝共享記憶體 (Zero-Copy IPC SHM)**：在作業系統層建立 `/dev/shm`（POSIX SHM）或 Win32 MMF 環狀緩衝池；Ollama 推論結果以 Token Stream 寫入，Rust 核心以 Raw Pointer Binding / StructCast 直接讀取裸指針，延遲從 20ms 驟降至 $< 50\mu	ext{s}$。
+  2. **零拷貝共享記憶體 (Zero-Copy IPC SHM)**：在作業系統層建立 `/dev/shm`（POSIX SHM）或 Win32 MMF 環狀緩衝池；Ollama 推論結果以 Token Stream 寫入，Rust 核心以 Raw Pointer Binding / StructCast 直接讀取裸指針，延遲從 20ms 驟降至 $< 50\mu\text{s}$。
   3. **Multi-LoRA 記憶卡動態快取 (Multi-LoRA Cache)**：常駐單一基礎模型，配置 3 張專屬 LoRA 記憶卡（`lora_automotive_contract.bin`、`lora_cad_spec_reader.bin`、`lora_chat_copilot.bin`），10ms 內動態熱插拔切換。
   4. **硬體級看門狗與雙軌阻尼熔斷 (Dual-Track Hardware Watchdog)**：車規級防禦下沉至 Rust 微內核；掛載 50ms 硬實時心跳計時器。若超時未更新，Rust 核心即刻切斷非必要推論，零延遲接管主控權至 Safe-State Mode，執行 2-Pass ZDR (0.00MB) 清零。
 - **規格白皮書**：`03_研發專區/PHANTOM_GRID_Neural_Hardening/docs/SPEC_NEURAL_HARDENING.md`；技能 `.agents/skills/pg-mod-44-neural-hardening/`；控制台 `hardening.bat`。
@@ -1711,4 +1711,19 @@ C:\Users\User\phantom_ssot_local\【比賽英文專案名】\
    - **法定名詞對齊**：以後全軍統一——**「雲端大腦」＝ `Paid Cloud`**；**「沙盒大腦」＝ `Rust + Ollama + Free Cloud`（全免費三聯體）**！
    - **「沙盒大腦」（`Rust + Ollama + Free Cloud`）不受休整開關限制，全天候 24/7 依工序自動互斥切換**：高頻壓測／SIMD／即時控制／ZDR 清零自動切 **Rust**（同步釋放 Ollama VRAM `keep_alive=0` 防互殺）；視覺解析／對話轉譯自動切 **Ollama**；輕量免付費雲端自動切 **Free Cloud**。
    - **「雲端大腦」（`Paid Cloud`）預設由統帥親控鎖死**；**僅當統帥說出「哥休息了」**（`commander-rest-autopilot` 技能），才納入受護欄自動巡航；喊出「哥回來了」即刻收回「雲端大腦」親控權！
+
+---
+
+### 🛡️ § 3.4.196 全軍最新避坑裝甲庫 (PITFALL-134 ~ PITFALL-135)
+
+#### 一、 裝甲防坑指針 (PITFALL-134)
+> ⚠️ **PITFALL-134（跨端與多槽目錄路徑存在性盲判陷阱 / G槽母庫目錄結構未預建導致 Copy-Item 靜默失敗天坑）**：  
+> - **現象根因**：在執行本機工作區至 Google 雲端母庫（SSOT）之檔案同步時，若目標母庫之父層或多階子資料夾尚未建立，PowerShell `Copy-Item ... -Destination "$dest\..."` 會因目標資料夾不存在而報錯，導致母庫同步虛晃一槍、雲端真理源漏檔。
+> - **終生免疫解法**：跨端同步腳本或命令一律顯式執行 `New-Item -ItemType Directory -Path "$dest\..." -Force | Out-Null` 預先確保目錄結構存在，或調用 Python `os.makedirs(..., exist_ok=True)` 遞迴創建後再同步，並加上檔案數量比對斷言（`assert len(os.listdir(dst)) == len(os.listdir(src))`），保證 100% 物理落盤！
+
+#### 二、 裝甲防坑指針 (PITFALL-135)
+> ⚠️ **PITFALL-135（WeakRef 弱引用歸零檢查與暫存張量外部容器作用域殘留天坑）**：  
+> - **現象根因**：在 Phase 4 ZDR 治理層驗證 `weakref.ref(transient_tensor)` 歸零時，若將該暫存張量置入外部普通列表（List）或呼叫閉包傳遞，在執行 `del transient_tensor` 後可能因外部列表引用尚未解開，導致 `ref() is not None` 引發治理熔斷誤報。
+> - **終生免疫解法**：治理層在清零與銷毀暫存張量時，必須遵循「傳參擦除 ➔ 清理外部容器列表 ➔ 顯式 `del` ➔ `gc.collect()` ➔ `torch.cuda.empty_cache()`」的黃金 5 步標準清理順序，確保弱引用能在下一行精準歸零！
+
 

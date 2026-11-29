@@ -49,6 +49,9 @@ class ZeroCostCascadeRouter:
         self.max_local_retries = max_local_retries
         self.vram_warn_gb = vram_warn_gb
         self.daily_paid_call_cap = daily_paid_call_cap
+        self.max_tokens_per_paid_call = 2048
+        self.daily_paid_token_cap = 20000
+        self.paid_tokens_today = 0
         self.paid_calls_today = 0
         self.paid_cloud_enabled = paid_cloud_enabled
 

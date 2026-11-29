@@ -1,0 +1,71 @@
+{
+  "status": "SUCCESS_100_PERCENT_GREEN",
+  "video_title": "馬斯克要在太空蓋AI機房！真正的瓶頸不是晶片，而是散熱",
+  "module": "MOD_SPACE_AI_INFOMOTION_LEARNER_V3_SS (PG-MOD-82)",
+  "thermal_radiator_area_m2": 172.45,
+  "theme": {
+    "name": "太空機房 5 章節 (Space AI Datacenter)",
+    "rule_ratio": "85/10/5",
+    "background_85": "#05070D",
+    "structure_10": "#1E2A4A",
+    "accent_5": "#00E5FF",
+    "chapters": {
+      "c1_orbital_node": "#00E5FF",
+      "c2_vacuum_trap": "#9D4EDD",
+      "c3_stefan_boltzmann": "#FFD166",
+      "c4_radiator_wings": "#EF476F",
+      "c5_graphene_cooling": "#06D6A0"
+    },
+    "wcag_contrast_ratio": 7.82
+  },
+  "resolved_chapters": [
+    {
+      "id": "CH1",
+      "title": "🚀 第一章：100萬顆衛星星座 (Starmind 軌道資料中心)",
+      "raw_y": 680.0,
+      "safe_y": 1250.0,
+      "avoidance_triggered": true,
+      "delta_y": 570.0
+    },
+    {
+      "id": "CH2",
+      "title": "⚠️ 第二章：真空絕熱陷阱 (無對流傳導，熱無處可去)",
+      "raw_y": 800.0,
+      "safe_y": 1250.0,
+      "avoidance_triggered": true,
+      "delta_y": 450.0
+    },
+    {
+      "id": "CH3",
+      "title": "📐 第三章：Stefan-Boltzmann 輻射方程 (P = ε σ A T⁴)",
+      "raw_y": 950.0,
+      "safe_y": 1250.0,
+      "avoidance_triggered": true,
+      "delta_y": 300.0
+    },
+    {
+      "id": "CH4",
+      "title": "🛸 第四章：巨型散熱翼展 (需展開 127.8 m² 翼板)",
+      "raw_y": 1100.0,
+      "safe_y": 1250.0,
+      "avoidance_triggered": true,
+      "delta_y": 150.0
+    },
+    {
+      "id": "CH5",
+      "title": "🛡️ 第五章：石墨烯超導與星間雷射熱遷移閉環",
+      "raw_y": 1320.0,
+      "safe_y": 1320.0,
+      "avoidance_triggered": false,
+      "delta_y": 0.0
+    }
+  ],
+  "usda_asset_file": "C:\\Users\\user\\.gemini\\antigravity\\worktrees\\260803_opencode\\lets_get_started\\04_功能模組庫_Level2_Modules\\mod_space_ai_infomotion_learner\\assets\\space_ai_datacenter_scene.usda",
+  "zdr_status": "ZERO_RESIDUAL_VERIFIED_0.00MB",
+  "fmeda": {
+    "SPFM": 0.9942,
+    "LFM": 0.9415,
+    "PMHF_FIT": 4.8,
+    "ASIL_D_COMPLIANT": true
+  }
+}

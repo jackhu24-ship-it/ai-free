@@ -2149,3 +2149,124 @@ routes:
   - ppt_phantom_grid_mask_engine
   - 幻影網格封面
   - 45度膠囊鏤空遮罩
+  - 圓角矩形封面
+  - 鏤空網格封面
+  - 多風格PNG封面
+  - 動態視差封面
+  - PHANTOM封面
+- id: pg_mod_77_role_gate_sentinel
+  module_id: PG-MOD-77-ROLE-GATE-SENTINEL
+  domain: ZDR_GOVERNANCE
+  target_path: 04_功能模組庫_Level2_Modules/完成共接/role_gate_sentinel
+  aliases:
+  - 角色權限硬隔離
+  - 確定性狀態機門禁
+  - gatekeeper
+  - role_gate_sentinel
+  - MOD_77
+  - PG-MOD-77
+  - pg77
+  - 工具白名單隔離
+  - 不可變性門禁
+  - RAMDisk門禁
+
+  - id: "agent_desktop_ax_v5_ss"
+    keywords:
+      - "免截圖操作"
+      - "幫我背景點這個"
+      - "背景操控電腦"
+      - "不搶滑鼠操作"
+      - "無障礙樹代理"
+      - "agent-desktop"
+    modules:
+      - "MOD_AGENT_DESKTOP_AX_CORE_V5_SS"
+    hard_gates:
+      vram_limit_gb: 50.0
+      damping_factor: 1.35
+      confidence_gate: 0.95
+      zdr_sequence: "0xAA -> 0x55 -> 0x00"
+
+  - id: "cognitive_lingua_evolver"
+    keywords:
+      - "語言改變思維"
+      - "先有語言還是先有思想"
+      - "自動學習模組"
+      - "自我對話學習"
+      - "語言本能進化"
+      - "cognitive-lingua"
+    modules:
+      - "PG-MOD-81-COGNITIVE-LINGUA-EVOLVER"
+    hard_gates:
+      vram_limit_gb: 50.0
+      damping_factor: 1.35
+      zdr_sequence: "0xAA -> 0x55 -> 0x00"
+
+  - id: "video_cognitive_evolver"
+    keywords:
+      - "提煉影片"
+      - "影片昇華"
+      - "影片進化"
+      - "video-evolve"
+      - "影片自學"
+      - "影片提煉核心"
+    skills:
+      - "video-cognitive-evolver"
+    hard_gates:
+      vram_limit_gb: 50.0
+      damping_factor: 1.35
+      zdr_sequence: "0xAA -> 0x55 -> 0x00"
+
+  - id: "space_ai_infomotion_learner"
+    keywords:
+      - "太空AI機房"
+      - "太空散熱"
+      - "散熱不是晶片"
+      - "動態字幕避讓"
+      - "OpenUSD導出"
+      - "太空資料中心"
+      - "infomotion"
+      - "space-ai"
+    modules:
+      - "PG-MOD-82-SPACE-AI-INFOMOTION-LEARNER"
+    hard_gates:
+      vram_limit_gb: 50.0
+      damping_factor: 1.35
+      zdr_sequence: "0xAA -> 0x55 -> 0x00"
+
+  - id: "m_cinematic_custom_scene"
+    keywords:
+      - "自訂視覺模組"
+      - "4D動態算子"
+      - "OpenUSD導出"
+      - "好萊塢視效"
+    modules:
+      - "M_Cinematic_Custom_Scene"
+    hard_gates:
+      vram_limit_gb: 50.0
+      damping_factor: 1.35
+      zdr_sequence: "0xAA -> 0x55 -> 0x00"
+
+  - id: "blossom_pruning_wisdom_ss"
+    keywords: ["花林修枝", "枯枝剪除", "花瓣SSS", "修枝剪PBR", "JeQTWBxG5nY", "影片模組工廠"]
+    modules: ["M_Cinematic_Blossom_Pruning_Wisdom", "MOD_TELEMETRY_VRAM_GUARD"]
+    hard_gates:
+      vram_limit_gb: 50.0
+      damping_factor: 1.35
+      zdr_sequence: "0xAA -> 0x55 -> 0x00"
+
+  - id: "mod_blossom_pruning_wisdom"
+    keywords:
+      - "花林修枝"
+      - "枯枝剪除"
+      - "花瓣SSS"
+      - "修枝剪PBR"
+      - "JeQTWBxG5nY"
+      - "影片模組工廠"
+      - "blossom_pruning_wisdom"
+      - "PG-MOD-83"
+    modules:
+      - "mod_blossom_pruning_wisdom"
+    hard_gates:
+      vram_limit_gb: 50.0
+      damping_factor: 1.35
+      zdr_sequence: "0xAA -> 0x55 -> 0x00"

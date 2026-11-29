@@ -1,0 +1,15 @@
+sequenceDiagram
+    autonumber
+    participant Orch as PHANToM_Orchestrator
+    participant Run as src_runner
+    participant Critic as Ollama_Vision_33_66
+    participant Kern as src_kernels_module_kernel
+    participant ZDR as zdr_audit
+    Orch->>Run: step_hook(pose, petals, step_ratio, frame_bytes)
+    alt step_ratio == 0.33 or step_ratio == 0.66
+        Run->>Critic: Inspect frame (clipping / overexposure)
+        Critic-->>Run: Clamped damping [1.10,1.80] & SSS [0.45,0.90]
+    end
+    Run->>Kern: Phase 1..3 (1.35x Damping / PBR / Petal Fluid)
+    Kern->>ZDR: Phase 4 (0xAA->0x55->0x00 ZDR + SHA-256)
+    ZDR-->>Orch: Audit Receipt + 7inch HUD Telemetry

@@ -625,4 +625,140 @@ class TestPPTLayoutSanitizerClosure(unittest.TestCase):
             with Image.open(out_png) as im:
                 self.assertEqual(im.size, (1920, 1080))
 
-    def test22_ep09_automotive_grade_asil_d_png_cover_and_f
+    def test22_ep09_automotive_grade_asil_d_png_cover_and_fmeda_gate(self):
+        import importlib.util
+        from PIL import Image
+
+        gen_path = Path(__file__).resolve().parent.parent / "scripts" / "generate_ep09_cover_image.py"
+        spec = importlib.util.spec_from_file_location("ep09_auto_test", str(gen_path))
+        mod = importlib.util.module_from_spec(spec)
+        assert spec and spec.loader
+        spec.loader.exec_module(mod)
+
+        with tempfile.TemporaryDirectory() as td:
+            out_png = Path(td) / "asil_d_cover.png"
+            # Fail-closed on FMEDA violation (SPFM < 99.0%)
+            with self.assertRaises(ValueError):
+                mod.render_automotive_grade_cover("車規底盤", "DBW", "ECU", "Bad FMEDA", out_png, spfm_pct=95.0)
+            # Valid ASIL-D FMEDA passes and writes 1920x1080 PNG
+            mod.render_automotive_grade_cover(
+                "車規級 ASIL-D 線控底盤",
+                "DRIVE-BY-WIRE",
+                "ASIL-D ECU",
+                "ISO 26262 Functional Safety",
+                out_png,
+                spfm_pct=99.42,
+                lfm_pct=94.15,
+                pmhf_fit=4.8,
+            )
+            self.assertTrue(out_png.exists())
+            self.assertGreater(out_png.stat().st_size, 10000)
+            with Image.open(out_png) as im:
+                self.assertEqual(im.size, (1920, 1080))
+
+    def test23_ep09_4way_chaos_guards_and_multitopic_stress(self):
+        import importlib.util
+
+        gen_path = Path(__file__).resolve().parent.parent / "scripts" / "generate_ep09_cover_image.py"
+        spec = importlib.util.spec_from_file_location("ep09_chaos_test", str(gen_path))
+        mod = importlib.util.module_from_spec(spec)
+        assert spec and spec.loader
+        spec.loader.exec_module(mod)
+
+        # Chaos B1: VRAM > 50GB hard circuit breaker
+        b1 = mod.run_ep09_guarded_pipeline({"topic": "Chaos VRAM", "vram_used_gb": 53.2})
+        self.assertEqual(b1["status"], "VRAM_CIRCUIT_BREAKER_TRIPPED")
+        self.assertEqual(b1["zdr_residual_mb"], 0.0)
+
+        # Chaos B2: Non-zero smooth ease jitter rejected
+        b2 = mod.run_ep09_guarded_pipeline({"topic": "Chaos Jitter", "override_smooth_start": 0.75})
+        self.assertEqual(b2["status"], "DAMPING_INVARIANT_VIOLATION")
+
+        # Chaos B3: Under-width backdrop edge-bleed rejected
+        b3 = mod.run_ep09_guarded_pipeline({"topic": "Chaos Bleed", "override_backdrop_ratio": 0.95})
+        self.assertEqual(b3["status"], "BACKDROP_EDGE_BLEED_TRIPPED")
+
+        # Chaos B4 + Multi-topic diversity (6+ distinct palettes, 500-char title clamped inside 40% zone)
+        with tempfile.TemporaryDirectory() as td:
+            out_png = Path(td) / "stress.png"
+            b4 = mod.run_ep09_guarded_pipeline({
+                "topic": "Chaos Overflow",
+                "title1": "X" * 500,
+                "title2": "Y" * 500,
+                "out_png": str(out_png),
+            })
+            self.assertEqual(b4["status"], "SUCCESS")
+            self.assertTrue(b4["title_clamped_to_40pct_zone"])
+
+            topics = [
+                ("AI 算力神經網路", "commercial"),
+                ("車規級 ASIL-D 線控底盤", "automotive"),
+                ("生醫新藥研發", "commercial"),
+                ("創投募資商業白皮書", "commercial"),
+                ("後量子密碼學資安", "commercial"),
+                ("AutoCAD 911976 線束工程圖", "commercial"),
+                ("深海聲納雷射通訊", "commercial"),
+            ]
+            palettes = set()
+            for t, m in topics:
+                r = mod.run_ep09_guarded_pipeline({"topic": t, "title1": "PHANTOM", "title2": "GRID", "mode": m, "out_png": str(out_png)})
+                self.assertEqual(r["status"], "SUCCESS")
+                self.assertEqual(r["zdr_residual_mb"], 0.0)
+                palettes.add(r["palette_id"])
+            self.assertGreaterEqual(len(palettes), 6)
+
+    def test24_ep09_v3_ultimate_css_learner_critic_and_60fps_mp4(self):
+        import importlib.util
+        import shutil
+
+        gen_path = Path(__file__).resolve().parent.parent / "scripts" / "generate_ep09_cover_image.py"
+        spec = importlib.util.spec_from_file_location("ep09_v3_test", str(gen_path))
+        mod = importlib.util.module_from_spec(spec)
+        assert spec and spec.loader
+        spec.loader.exec_module(mod)
+
+        # 1. CSS/URL palette learner (85/10/5 + WCAG >= 4.5:1)
+        learned = mod.learn_palette_from_css_text(":root { --brand: #00E5FF; --bg: #050814; }", "demo_web_neon", ["demo"], save_to_vault=False)
+        self.assertEqual(learned["accent_rgb"], [0, 229, 255])
+
+        # 2. Real 1920x1080 60FPS linear parallax MP4 + 33%/66% Critic + 3-Pass ZDR
+        if shutil.which("ffmpeg"):
+            with tempfile.TemporaryDirectory() as td:
+                out_mp4 = Path(td) / "ep09_parallax_60fps.mp4"
+                res = mod.render_parallax_mp4_60fps(
+                    "AI 算力神經網路",
+                    "PHANTOM",
+                    "MASK GRID",
+                    "4.0s 60FPS Linear Parallax",
+                    out_mp4,
+                    duration_sec=1.0,
+                    fps=30,
+                )
+                self.assertEqual(res["status"], "SUCCESS")
+                self.assertEqual(res["zdr_passes"], 3)
+                self.assertEqual(res["zdr_residual_mb"], 0.0)
+                self.assertEqual(len(res["critic_33_66"]["keyframes"]), 2)
+                self.assertGreater(res["bytes"], 5000)
+
+    def test25_ep09_v4_omega_openusd_usda_3d_stage(self):
+        import importlib.util
+
+        gen_path = Path(__file__).resolve().parent.parent / "scripts" / "generate_ep09_cover_image.py"
+        spec = importlib.util.spec_from_file_location("ep09_v4_test", str(gen_path))
+        mod = importlib.util.module_from_spec(spec)
+        assert spec and spec.loader
+        spec.loader.exec_module(mod)
+
+        with tempfile.TemporaryDirectory() as td:
+            out_usda = Path(td) / "stage.usda"
+            res = mod.export_openusd_stage("車規級 ASIL-D 線控底盤", out_usda, duration_frames=240, fps=60)
+            self.assertEqual(res["status"], "SUCCESS")
+            txt = out_usda.read_text(encoding="utf-8")
+            self.assertTrue(txt.startswith("#usda 1.0"))
+            self.assertIn("LINEAR_0.0S_SMOOTH", txt)
+            self.assertIn("endTimeCode = 240", txt)
+            self.assertTrue(all(ord(c) < 128 for c in txt))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

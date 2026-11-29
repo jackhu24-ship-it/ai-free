@@ -1,0 +1,26 @@
+# ER Policy Configuration for PG-MOD-78
+version: "1.0.0"
+sla:
+  max_remediation_seconds: 1114 # 18m34s
+  alert_threshold_seconds: 900
+safety:
+  intent_isolation_strict: true
+  pii_masking_enabled: true
+  max_diff_lines: 5
+  mutation_test_count: 12
+  required_interception_rate: 1.0 # 100%
+verification:
+  side_by_side_layers:
+    - ui_snapshot
+    - api_response
+    - db_mutations
+  min_fix_confidence: 1.0
+closure:
+  allowed_modes:
+    - in_app_thumbs_up
+    - twilio_voice_yes
+  reopen_on_hesitation: true
+airbag:
+  smoke_timeout_seconds: 30
+  auto_rollback_on_failure: true
+  notify_on_call_developer: true

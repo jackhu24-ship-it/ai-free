@@ -21,11 +21,22 @@ invariants:
   ansi_code_page_enforcement: PURE_ASCII_DISPATCH
   paid_cloud_api_fuse: TRIPPED
   paid_cloud_api_fuse_rule: Rule 274
-  paid_cloud_api_fuse_updated_at: '2026-11-28T19:48:07+08:00'
+  paid_cloud_api_fuse_updated_at: '2026-11-29T00:44:24+08:00'
   paid_cloud_api_unlock_conditions:
   - COMMANDER_REST
   - EXPLICIT_CLOUD_BRAIN_SWITCH
   paid_cloud_api_auto_relock_on_sandbox: true
+  er_board_pipeline:
+    rule: Rule 277
+    status: ACTIVE
+    agents:
+      triage: Xiao Xiaomi & Xiao Kai (Playwright Repro)
+      surgery: Xiao Ke (Minimal Diff Isolation)
+      second_opinion: Xiao Shen & Rust Muscle (Dual-Run Side-by-Side)
+      deploy: Xiao Ma & Commander Xiaomi (Cloud Run & Rollback)
+      closure: Margaret & Commander Jack Hu (User-Driven Closed-Loop)
+    confidence_target: 1.0
+    zero_leak_invariant: true
 sovereign_arsenals:
   omni_hand:
     code: PG-MOD-OMNI-HAND-01
@@ -1109,3 +1120,26 @@ agentic_synthesizer_global_settings:
   action_safe_ratio: 0.9
   vram_ceiling_gb: 50.0
   zdr_wipe: 2-Pass Bitwise (0xAA -> 0x00)
+agent_desktop_ax_core_global_settings:
+  enabled: true
+  version: "3.0.0-SOVEREIGN-ULTIMATE"
+  module_root: 04_功能模組庫_Level2_Modules/mod_agent_desktop_ax_core
+  entrypoint: 04_功能模組庫_Level2_Modules/mod_agent_desktop_ax_core/module_kernel.py
+  integration: 04_功能模組庫_Level2_Modules/mod_agent_desktop_ax_core/pipeline_integration.py
+  test_suite: 04_功能模組庫_Level2_Modules/mod_agent_desktop_ax_core/run_test_task.py
+  bearer_policy: ALL_26_ACTIVE_AGENTS_UNIVERSAL_EQUIP (PENAL-01 Xiao Bangshou Strictly Forbidden)
+  pillars:
+    pillar_1: Self-Healing Zero-Token Macro (0-Token Replay & Auto-Repair)
+    pillar_2: Multi-Window Background Parallelism (Max 8 Windows, Non-Preemptive)
+    pillar_3: Event-Driven Watchdog (CPU < 3%, Auto-Wakeup on Popup/Progress/Files)
+  compute_tiers:
+    tier1: RUST_ZERO_TOKEN_MACRO (0 Token Local Replay)
+    tier2: FREE_CLOUD_OR_OLLAMA (Initial Intent Mapping & Canvas Vision)
+    tier3: PAID_CLOUD (Escalation on 2x Tree Diff Failure)
+  safety_guards:
+    destructive_interception: DestructiveActionBlockedError
+    resource_fuse: ResourceFuseTrippedError (Max 8 Windows, 4096 Nodes, 50GB)
+    zdr_pii_masking: true
+sovereign_boot_mode: LOCAL_SANDBOX_BOOT
+paid_cloud_api_fuse: TRIPPED
+paid_cloud_api_allowed: false

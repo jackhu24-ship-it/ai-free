@@ -1,0 +1,17 @@
+stateDiagram-v2
+[*] --> IDLE
+IDLE --> INGRESS_CHECK : Receive AX Payload
+INGRESS_CHECK --> BLOCKED_SECURITY : Injection or Destructive Keyword
+INGRESS_CHECK --> TMR_STAGING : Clean & Redacted
+TMR_STAGING --> VRAM_FUSE_TRIPPED : Voted VRAM >= 50.0 GB
+TMR_STAGING --> MACRO_ZERO_TOKEN : Signature Hit (0 Tokens)
+TMR_STAGING --> TIERED_AI_ROUTE : Miss / Drift / Canvas Vision
+MACRO_ZERO_TOKEN --> HITL_8PCT_LOCKED : Confidence < 0.95
+TIERED_AI_ROUTE --> HITL_8PCT_LOCKED : Confidence < 0.95
+MACRO_ZERO_TOKEN --> PRE_ZDR_DISTILL : Verified
+TIERED_AI_ROUTE --> PRE_ZDR_DISTILL : Verified
+PRE_ZDR_DISTILL --> ZDR_3PASS_PURGE : 0xAA -> 0x55 -> 0x00 (0.00 MB)
+ZDR_3PASS_PURGE --> [*] : WORM SHA-256 Sealed
+BLOCKED_SECURITY --> [*]
+HITL_8PCT_LOCKED --> [*]
+VRAM_FUSE_TRIPPED --> [*]

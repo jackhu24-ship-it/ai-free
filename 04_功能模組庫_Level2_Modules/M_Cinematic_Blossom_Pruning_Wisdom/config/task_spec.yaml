@@ -1,0 +1,25 @@
+module_id: M_Cinematic_Blossom_Pruning_Wisdom
+version: "3.0.0-SS"
+level: "Level2_Standard"
+domain: "HUD_PITCH_PROVOST"
+source_url: "http://www.youtube.com/watch?v=JeQTWBxG5nY"
+hardware_guard:
+  vram_hard_limit_gb: 50.0
+  zero_dynamic_reallocation: true
+physics_and_materials:
+  skeletal_damping:
+    max_angular_velocity_rad_s: 1.8
+    damping_multiplier: 1.35
+    critic_checkpoint_ratios: [0.33, 0.66]
+  pbr_sss_profile:
+    shear_steel_metallic: 0.88
+    shear_steel_roughness: 0.24
+    linen_robe_roughness: 0.82
+    petal_sss_translucency: 0.72
+  particle_fluid:
+    petal_count: 1024
+    terminal_velocity_range_m_s: [0.35, 0.85]
+zdr_governance:
+  passes: 3
+  pattern: "0xAA->0x55->0x00"
+  residual_mb_limit: 0.0
