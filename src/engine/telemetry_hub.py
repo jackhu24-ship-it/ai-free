@@ -295,9 +295,14 @@ class TelemetryHub:
                 }
                 bk = str(brain).strip().upper() if isinstance(brain, str) else brain
                 new_brain = brain_map.get(bk, self.current_brain)
+                # Rule 207: the telemetry bus may *report* which brain is
+                # executing, but the commander's selection lives in
+                # config/active_brain_state.json and is written only by
+                # switch_brain.py. Persisting here let any /telemetry/event
+                # silently rewrite the sovereign brain, so we keep this
+                # in-memory only and never touch the SSOT file.
                 self.current_brain = new_brain
                 self.active_sovereign_brain = new_brain
-                self._persist_brain_state_file(new_brain)
 
             if vram_mb is not None:
                 self.simulated_vram_mb = vram_mb

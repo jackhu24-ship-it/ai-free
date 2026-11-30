@@ -800,7 +800,7 @@
 - **海關死卡天條 (Rule 174 雙向動態切腦閉環五大鐵律)**：
   1. **統帥授權硬門禁**：商業付費 Token 必須由最高統帥 Jack Hu 親自下令方可動用，未見命令擅自調用者直接物理阻斷！
   2. **頂層定調主動降級宣告**：雲端商業大腦戰略定調後，強制主動宣告：`📢「小米切到免費商業的大腦和沙盒！」`，付費 Token 消耗秒級歸零。
-  3. **免費水庫與沙盒重工**：4 階免費商業大腦 (Groq 14.4K / Google AI Studio 1.5K / OpenRouter 50) ✕ 本地離線沙盒 (Ollama/Rust/CAD) 承接 100% 繁重任務。
+  3. **免費水庫與沙盒重工**：三階免費商業大腦 (Groq 14.4K / Google AI Studio 1.5K / 本地 Ollama) ✕ 本地離線沙盒 (Rust/CAD) 承接 100% 繁重任務。
   4. **極限死鎖破局回切通道**：若免費 Token 額度耗盡 ✕ 沙盒大腦能力受限無法解算，系統觸發極限求援上升通道，切回雲端商業大腦高階破局；破局除障後即刻再度宣告降級回免費沙盒繼續重工！
   5. **付費成本永遠保持 $0.00 USD**，大腦認知頻寬維持 $\le 200$ Tokens。
 
@@ -871,3 +871,23 @@
 - **錯誤現象**：PowerShell 執行 robocopy 成功複製檔案後，回傳 Exit Code 1，若後續腳本串接未做容錯處理，會被部分自動化流程判定為 Failure。
 - **根本病灶**：Windows Robocopy 設計中，Exit Code 1 代表「1 個或多個檔案成功複製（One or more files were copied successfully）」，Exit Code 0 代表「無檔案變更」，兩者皆為成功狀態（<= 7 皆為正常）。
 - **海關死卡天條**：在自動化腳本或 BAT 中，判斷 Robocopy 成功條件應為 if ( -le 7) 或在 BAT 中 if %ERRORLEVEL% leq 7，杜絕將正常檔案複製誤殺為熔斷異常。
+
+
+---
+
+## 🔧 區塊九：2026-11-30 大腦換血與救援三坑 (PITFALL-136 ~ 138)
+
+### 坑位 57 (PITFALL-136)：把「平台額度鎖」誤判成「路由商額度鎖」坑
+- **錯誤現象**：OpenCode 每隔約一小時停擺，反覆噴 `AI.Error: Free usage limit reached. Free models work in OpenCode; subscribe to OpenCode Go to keep going`，隔天才恢復；追查時一路懷疑 OpenRouter（已於 2026-11-30 永久退役）／Groq 額度。
+- **根本病灶**：鎖的是 **OpenCode 自家的 zen 免費模型池**（`opencode/deepseek-v4.1-flash-free` 等），與 OpenRouter（已於 2026-11-30 永久退役）無關。只要把 OpenCode 的 provider 指向自有金鑰（Groq），就完全繞開 zen 池。另 Groq 對 Python 預設 UA 回 `403`（Cloudflare 攞截），補 `User-Agent` 標頭即 `200`。
+- **海關死卡天條**：① 平台停擺先讀官方日誌原文比對錯誤字串，確認「是誰的額度」再動手；② OpenCode 一律綁自有 provider（`providers: ['groq']`、`baseURL https://api.groq.com/openai/v1`、`apiKey {env:GROQ_API_KEY}`）；③ 所有程式化呼叫 Groq 必須顯式帶 `User-Agent`。
+
+### 坑位 58 (PITFALL-137)：殘留掃描用「檔案層」判定，把歷史與退役註記算成現役坑
+- **錯誤現象**：全庫殘留掃描回報 88 檔 / 295 處，實際現役只有 15 檔；補上退役註記後仍被判 FAIL。
+- **根本病灶**：① 掃描以「整檔是否含關鍵字」計數，把 `99_*` 歷史封存、第三方安裝資料、`.bak_` 備份全算進去；② 退役標記詞只收「已退役」，實際撰寫的是「永久退役」，字串不匹配導致已標註行仍被計為現役。
+- **海關死卡天條**：殘留掃描必須**行級判讀**＋排除 `99_*`／`安裝資料`／`.bak_`／自身與報告 JSON；退役標記詞取最小共同子串（`退役`），不可只收單一寫法。
+
+### 坑位 59 (PITFALL-138)：隨身碟 Dirty ＋ fsutil 0x9 直接硬修導致資料遺失坑
+- **錯誤現象**：D 槽（30 GB USB）跳出「修復此磁碟機」，`fsutil repair query` 回 `0x9`（允許修復但警告可能資料遺失），`chkdsk /scan` 因非管理員回 `Access is denied` / `A snapshot error occured`。
+- **根本病灶**：`0x9` 代表「檔案系統地圖已損、自我修復可能造成資料遺失」。此時直接 `chkdsk /f` 有機會把可救援的目錄結構改寫掉。
+- **海關死卡天條**：順序不可顶倒——① 先全量複製到另一顆碟並逐檔 SHA-256 校驗（本次 14/14 全數通過，證明資料本體無損）；② 備份 100% 通過後，才以管理員權限 `chkdsk /f`；③ 修完 `0x9` 旗標不會消失，那是歷史警告，只要 `HealthStatus=Healthy` / `Dirty=NOT Dirty` / 0 KB 損毀即算完修，不必再追。

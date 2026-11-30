@@ -4,7 +4,7 @@
 Five-Agent AI OS 【PROJ-25 混合雲模型端點可用率與延遲探測監控腳本 2.0】：model_endpoint_monitor.py
 ========================================================================================
 職責：
-  定期與即時探測四大端點 (Groq LPU, Google AI Studio, OpenRouter Free, 本地 Ollama) 之可用性與延遲 SLA (Heartbeat & Latency SLA)
+  定期與即時探測三大端點 (Groq LPU / QRE, Google AI Studio, 本地 Ollama) 之可用性與延遲 SLA (Heartbeat & Latency SLA)
   支援單次快速探測、常駐 Daemon 輪詢模式，並與 HybridAgentRouter 深度整合實現主動預先降級。
 """
 
@@ -118,26 +118,6 @@ class EndpointMonitor:
             lat = round((time.perf_counter() - start_t) * 1000, 2)
             return {"name": "Google AI Studio (Tier-2)", "status": "UNAVAILABLE", "http_code": None, "latency_ms": lat, "error": str(e)}
 
-    def probe_openrouter(self, timeout: float = 6.0) -> Dict[str, Any]:
-        """探測雲端 OpenRouter API 端點可用性"""
-        openrouter_cfg = self.config.get("endpoints", {}).get("openrouter", {})
-        base_url = openrouter_cfg.get("base_url", "https://openrouter.ai/api/v1").rstrip("/")
-        api_key = os.getenv(openrouter_cfg.get("api_key_env", "OPENROUTER_API_KEY"), "")
-        if not api_key:
-            return {"name": "Cloud OpenRouter (Tier-3)", "status": "UNCONFIGURED", "http_code": None, "latency_ms": 0.0, "error": "MISSING_KEY"}
-
-        target_url = f"{base_url}/auth/key"
-        headers = {"User-Agent": "AI-OS-Monitor/2.0", "Authorization": f"Bearer {api_key}"}
-        start_t = time.perf_counter()
-        try:
-            req = urllib.request.Request(target_url, headers=headers)
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                lat = round((time.perf_counter() - start_t) * 1000, 2)
-                return {"name": "Cloud OpenRouter (Tier-3)", "status": "HEALTHY", "http_code": resp.status, "latency_ms": lat, "error": None}
-        except Exception as e:
-            lat = round((time.perf_counter() - start_t) * 1000, 2)
-            return {"name": "Cloud OpenRouter (Tier-3)", "status": "UNAVAILABLE", "http_code": None, "latency_ms": lat, "error": str(e)}
-
     def probe_ollama(self, timeout: float = 3.0) -> Dict[str, Any]:
         """探測本地 Ollama 服務狀態與模型清單"""
         ollama_cfg = self.config.get("endpoints", {}).get("ollama", {})
@@ -182,7 +162,6 @@ class EndpointMonitor:
         results = [
             self.probe_groq(),
             self.probe_google(),
-            self.probe_openrouter(),
             self.probe_ollama()
         ]
 

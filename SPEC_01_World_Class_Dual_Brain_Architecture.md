@@ -20,7 +20,7 @@
 5. **「頂層處理後主動宣告：『小米切到免費商業的大腦和沙盒』」(Rule 174 第二鐵律 · 主動降級宣告)**：
    - 雲端大腦完成頂層戰略拆解後，後續代碼編寫、長鏈推理、測試驗收、CAD 走線、多媒體渲染**嚴禁繼續霸佔昂貴的商業 Token**！
    - 秘書處強制主動觸發降級廣播口令：**「小米切到免費商業的大腦和沙盒！」**
-   - 全面切換至 **4 階免費商業大腦水庫**（Groq LPU 14.4K / Google AI Studio 1.5K / OpenRouter 50）與 **本地離線沙盒**（本地 Ollama ✕ Rust 微內核 ✕ C:\ 沙盒），承擔 100% 粗活重工，付費 Token 消耗鎖死為 **$0.00 USD**！
+   - 全面切換至 **三階免費商業大腦水庫**（Groq LPU 14.4K → Google AI Studio 1.5K → 本地 Ollama）與 **本地離線沙盒**（Rust 微內核 ✕ C:\ 沙盒），承擔 100% 粗活重工，付費 Token 消耗鎖死為 **$0.00 USD**！
 6. **「極限死鎖求援：免費額度耗盡 ✕ 沙盒無能為力時，切回商業 Token 大腦」(Rule 174 第三鐵律 · 緊急升級回切)**：
    - **防死鎖安全生命線**：當免費商業 Token 額度耗盡（429 速率限制或配額用完），且本地沙盒大腦（本地 Ollama / 小型模型 / 確定性代碼）因演算法維度過高、參數量不足或能力邊界受限而**無法處理（Out-of-Capacity / Deadlock / Fail to Solve）**時！
    - 系統立即觸發**【極限求援與升級回切機制】**，切回**雲端商業大腦（商業 TOKEN）**動用高階智力進行破局除障！
@@ -47,14 +47,14 @@ graph TB
     subgraph FREE_AND_SANDBOX["🌊 免費商業大腦水庫 ✕ 本地離線沙盒矩陣 (付費 Token = $0.00 USD)"]
         direction TB
         
-        subgraph FREE_BRAIN_WATERFALLS["🌊 4 階免費商業大腦水庫"]
+        subgraph FREE_BRAIN_WATERFALLS["🌊 三階免費商業大腦水庫"]
             Groq["⚡ Tier 1: Groq LPU (14,400 RPD)<br/>小開 Agent_Coder 極速修錯 / 小馬 Reviewer"]
             Google["🧠 Tier 2: Google AI Studio (1,500 RPD / 1M Context)<br/>小深 Agent_DeepSeek 因果長鏈推理"]
-            OpenRouter["☁️ Tier 3: OpenRouter Free (50 RPD)<br/>開源前沿模型雲端備援"]
+            OllamaFree["🦙 Tier 3: 本地 Ollama ($0.00 / 零限流)<br/>視覺多模態 ✕ 離線兜底"]
         end
 
         subgraph LOCAL_SANDBOX["🔒 本地離線重工沙盒 (Local Sandbox C:\ ✕ 零洩漏)"]
-            OllamaLocal["🦙 Tier 4: 本地 Ollama (Qwen-VL / Llama3.2-Vision)<br/>多模態視覺看圖 ✕ 100% 國防隱私隔離"]
+            OllamaLocal["🦙 本地 Ollama 實體引擎 (Qwen-VL / Llama3.2-Vision)<br/>Tier 3 落地執行 ✕ 100% 國防隱私隔離"]
             RustKernel["⚡ 本地 Rust 微內核 ✕ CAN-FD 500k ✕ Triton 算子<br/>微秒級高頻運算 ✕ 50GB 熔斷 ✕ 2-Pass ZDR (0.00MB)"]
             LocalCAD["📐 無頭 AutoCAD accoreconsole ✕ LISP 腳本<br/>線束 7 板層淨化 ✕ 端點座標萃取 ✕ 雙 PDF 編譯"]
         end
@@ -226,7 +226,7 @@ graph TD
     subgraph PERIMETER_DEFENSE["🛡️ 第一道防線：商業 Token 統帥下令硬閘 ✕ 雙向動態切換防禦牆"]
         L1_HITL["🎖️ 最高統帥專屬下令門禁 (HITL Commercial Token Authorizer)<br/>商業付費 Token 必須由 Jack Hu 親自下令方可動用，系統嚴禁擅自消耗！"]
         L1_Downgrade["📢 主動降級宣告廣播器 (Rule 174 Downgrade Broadcaster)<br/>戰略定調完成後，強制宣告『小米切到免費商業的大腦和沙盒』，切斷付費流量！"]
-        L1_Free["🌊 4 階免費商業大腦水庫 (Rule 97 2.1 Free Tier Gate)<br/>Groq (14.4K) ➔ Google AI Studio (1.5K) ➔ OpenRouter (50) ➔ 本地 Ollama ($0.00 USD)"]
+        L1_Free["🌊 三階免費商業大腦水庫 (Rule 97 2.1 Free Tier Gate)<br/>Groq (14.4K) ➔ Google AI Studio (1.5K) ➔ 本地 Ollama ($0.00 USD / 零限流)"]
         L1_Escalation["🚨 極限防死鎖回切通道 (Emergency Escalation Path)<br/>當免費額度耗盡 ✕ 沙盒大腦無法處理時，切回商業大腦破局，破局後即刻回切！"]
     end
 

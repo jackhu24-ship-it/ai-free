@@ -1,7 +1,7 @@
 {
-  "active_brain": 4,
-  "brain_name": "Free Cloud Token (Priority #1)",
-  "module_id": "SOVEREIGN_COMMAND_POST",
-  "phase": 4,
-  "updated_at": 1795495631.6550765
+  "active_brain": 3,
+  "brain_name": "Dual-Brain (Rust + Ollama)",
+  "module_id": "PHANToM_GRID_Aria_Titan",
+  "phase": 1,
+  "updated_at": 1795920671.818835
 }

@@ -27,8 +27,7 @@
    - **4-Tier 全自動免費水庫分流矩陣 (`agent_router_gateway.py` 2.0)**：
      * **Tier 1 (極速 LPU 免費水庫 - Groq)**：14,400 RPD 免費額度，延遲 < 800ms。主責小開（Agent_Coder）高頻代碼生成 (`openai/gpt-oss-120b`) 與小馬（Agent_Reviewer）代碼審查 (`qwen/qwen3.8-27b`)。
      * **Tier 2 (海量上下文與因果推演免費水庫 - Google AI Studio)**：1,500 RPD 免費額度，100 萬 Token 上下文。主責小深（Agent_DeepSeek）架構推理與因果鏈推演 (`gemini-3-flash-preview`)。
-     * **Tier 3 (開源前沿模型免費水庫 - OpenRouter Free)**：50 RPD 免費額度。主責雲端開放權重模型備援 (`nvidia/nemotron-3.5-lightning:free` / `cohere/north-mini-code:free`)。
-     * **Tier 4 (100% 離線真身與視覺隱私 - 本地 Ollama)**：零外部流量、零隱私洩漏。主責小O（Agent_LocalVision）多模態視覺看圖 (`qwen3-vl:2b` / `llama3.2-vision`) 與斷網離線保底。
+     * **Tier 3 (100% 離線真身與視覺隱私 - 本地 Ollama)**：$0.00 零成本、零限流、零外部流量、零隱私洩漏。主責小O（Agent_LocalVision）多模態視覺看圖 (`qwen3-vl:2b` / `llama3.2-vision`) 與斷網離線保底。**（原 Tier 4 上移；OpenRouter 已於 2026-11-30 依統帥令永久退役，四階水庫正式收斂為三階。）**
    - **階梯 0（前置分流門禁 Task Classifier Gate）**：
      - A 類（戰略/物理本質/統帥對話）：由商業大腦（小米）承接，Token 嚴鎖 $\le 200$。
      - B 類（座標計算/切圖/排版/格式清洗/代碼生成）：100% 走 4-Tier 免費水庫與本地工兵線，商業付費 Token = 0。
@@ -43,13 +42,13 @@
    - **§ 2.2.1 四維動態感知觸發協議立憲天條 (Rule 97 2.1 4D Dynamic Trigger Protocol)**：
      - **維度一【國防隱私感知 (Defense Privacy)】**：命中 CAD 原廠專案、私鑰密碼、商業核心機密時，強制鎖死本機 Ollama 離線沙盒，外部雲端調度全阻斷 (0 洩漏)。
      - **維度二【顯存氣囊感知 (VRAM Airbag Defense)】**：本機執行 Rust 微秒壓測、CAN 總線高頻嗅探或 3D 渲染時，LLM 請求自動 100% 卸載至雲端免費水庫 (Groq / Google)，本機 GPU 負載瞬間歸零，防範顯存硬熔斷。
-     - **維度三【幾何特徵感知 (Geometric Task Profile)】**：短代碼修改、錯誤定位首選 Groq LPU (極速出字)；架構白皮書、四圖一表長文生成首選 Google AI Studio (100 萬 Token)；開放權重備援走 OpenRouter Free；視覺多模態走本機 Ollama。
-     - **維度四【瀑布防塞降級 (Waterfall Fallback Resiliency)】**：任何端點觸發 429 速率限制或網路抖動，0.1 秒自動切換降級：`Groq` -> `Google AI Studio` -> `OpenRouter Free` -> `Local Ollama`，保證 24/7 推理高可用！
+     - **維度三【幾何特徵感知 (Geometric Task Profile)】**：短代碼修改、錯誤定位首選 Groq LPU (極速出字)；架構白皮書、四圖一表長文生成首選 Google AI Studio (100 萬 Token)；開放權重備援與視覺多模態一律走本機 Ollama。
+     - **維度四【瀑布防塞降級 (Waterfall Fallback Resiliency)】**：任何端點觸發 429 速率限制或網路抖動，0.1 秒自動切換降級：`Groq` -> `Google AI Studio` -> `Local Ollama`，保證 24/7 推理高可用！
      - **一鍵捷徑與控制台**：全域支援 `router.bat --prompt "..."` 與 `src/agent_router_gateway.py` 自動調度，實現付費 Token = 0.00 USD。
    - **§ 2.2.2 商業 Token 統帥專屬下令門禁 ✕ 雙向動態切腦與極限防死鎖回切立憲天條 (Rule 174)**：
      - **鐵律一（統帥授權門禁）**：商業付費 Token 必須由最高統帥 Jack Hu 親自下令方可動用，系統嚴禁擅自消耗！
      - **鐵律二（主動降級宣告）**：雲端商業大腦戰略定調後，強制宣告：`「小米切到免費商業的大腦和沙盒！」`，付費 Token 消耗歸零。
-     - **鐵律三（免費與沙盒重工）**：由 4 階免費水庫 (Groq/Google) 與本地離線沙盒 (Ollama/Rust/CAD) 承接 100% 繁重任務。
+     - **鐵律三（免費與沙盒重工）**：由三階免費水庫 (Groq → Google AI Studio → 本地 Ollama) 與本地離線沙盒 (Rust/CAD) 承接 100% 繁重任務。
      - **鐵律四（極限防死鎖緊急回切）**：若免費 Token 額度耗盡且沙盒大腦無法處理時，緊急切回雲端商業大腦破局；破局後即刻再度降級回免費沙盒！
 3. **50GB 顯存硬熔斷天條 (ASIL-D VRAM E-STOP)**：
    - 所有神經網絡推論與高頻運算，顯存動態佔用嚴禁超過 50GB（或硬體 85% 上限）；一旦越界立即啟動物理硬熔斷，保護宿主機硬體安全。

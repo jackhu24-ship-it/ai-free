@@ -1,0 +1,112 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "01 ▶ 全艦輪測總表（一鍵跑完看計數器）",
+      "type": "process",
+      "command": "python",
+      "args": ["-X", "utf8", "scripts/run_selftest_matrix.py"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "test", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true, "focus": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "02 ▶ 快速輪測（只查本地，不打雲端）",
+      "type": "process",
+      "command": "python",
+      "args": ["-X", "utf8", "scripts/run_selftest_matrix.py", "--fast"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true, "focus": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "03 ▶ 點火 7 吋遙測中樞 :9090",
+      "type": "process",
+      "command": "python",
+      "args": ["-X", "utf8", "scripts/telemetry_boot.py"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true, "focus": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "04 ▶ 大腦三模式輪測（Free→RUST→OLLAMA→DUAL）",
+      "type": "process",
+      "command": "python",
+      "args": ["-X", "utf8", "scripts/brain_mode_rotation.py"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true, "focus": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "05 ▶ Handoff / Antigravity 對接檢查（唯讀）",
+      "type": "process",
+      "command": "python",
+      "args": ["-X", "utf8", "scripts/antigravity_handoff_bridge.py", "--check"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true, "focus": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "06 ▶ 開啟輪測報告 JSON",
+      "type": "process",
+      "command": "code",
+      "args": ["config/selftest_matrix_report.json"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "silent" },
+      "problemMatcher": []
+    },
+    {
+      "label": "07 ▶ 軟體庫快篩（自動偵測新放的映像檔）",
+      "type": "process",
+      "command": "python",
+      "args": ["-X", "utf8", "scripts/iso_health_audit.py", "--root", "G:\\我的雲端硬碟\\20261104-軟體"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true, "focus": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "08 ▶ 只驗新檔（--new-only，找出還沒備註的軟體）",
+      "type": "process",
+      "command": "python",
+      "args": ["-X", "utf8", "scripts/iso_health_audit.py", "--root", "G:\\我的雲端硬碟\\20261104-軟體", "--new-only"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true, "focus": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "09 ▶ 全量基準 SHA-256（約 21 分鐘，可放著跑）",
+      "type": "process",
+      "command": "python",
+      "args": ["-X", "utf8", "scripts/iso_health_audit.py", "--root", "G:\\我的雲端硬碟\\20261104-軟體", "--full"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true, "focus": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "10 ▶ 開啟軟體清單 MD",
+      "type": "process",
+      "command": "code",
+      "args": ["G:\\我的雲端硬碟\\20261104-軟體\\軟體清單.md"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "silent" },
+      "problemMatcher": []
+    },
+    {
+      "label": "11 ▶ HIL 救援批複驗（C 槽備份 10 個映像檔）",
+      "type": "process",
+      "command": "python",
+      "args": ["-X", "utf8", "scripts/iso_health_audit.py", "--root", "C:\\_HIL救援_20261130"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true, "focus": true },
+      "problemMatcher": []
+    }
+  ]
+}

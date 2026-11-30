@@ -193,3 +193,5 @@ video_studio_cache/
 !04_功能模組庫_Level2_Modules/zero_cost_token_router/**
 !scripts/deploy_ss_token_router_100pct.py
 
+# 智慧備份檔（帶時間戳的就地備份，不入庫）
+*.bak_*

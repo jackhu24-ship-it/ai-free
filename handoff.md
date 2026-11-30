@@ -12,6 +12,45 @@
 
 ## 🎖️ 一、當前作戰核心進度與真理狀態 \(Ground Truth State\)
 
+### 🏁🌊 [SOVEREIGN-CROSSING-QRE-REBIND-AND-HIL-RESCUE-2026-11-30-2300] 2026-11-30 23:00:00 CST :: 平台鎖死根因終結 ✕ OpenRouter 永久退役 ✕ OpenCode 改綁 QRE(Groq) ✕ 全艦輪測與軟體清單落地 ✕ D 槽救援 14/14 校驗＋chkdsk 零損毀 ✕ PITFALL-136~138 入庫
+
+* **一、平台反覆鎖死根因終結（Rule 207 ✕ PITFALL-136）**：
+  1. 官方日誌實錘：`AI.Error: Free usage limit reached` 鎖的是 **OpenCode zen 免費模型池**，與路由商額度無關；
+  2. OpenCode 全域與專案 `opencode.json` 改綁自有 QRE：`providers: ['groq']`、`baseURL https://api.groq.com/openai/v1`、`apiKey {env:GROQ_API_KEY}`、預設 `groq/openai/gpt-oss-120b`（備份 `opencode.json.bak_20261130_213534`）；
+  3. Groq `403` 為 Cloudflare 擋 Python 預設 UA，補 `User-Agent` 後 `200`，金鑰有效（11 模型、max_ctx 131072，實打回覆 `MATRIX-OK`）。
+
+* **二、OpenRouter 永久退役與物理拆除（0 現役殘留）**：
+  1. `auth.json` 刪除已退役之 `openrouter` 憑證（備份 `auth.json.bak_20261130_213602`，現存 `google/groq/opencode`）；`OPENROUTER_API_KEY` User scope 清除；
+  2. 兩份 `model_router_config.json` 端點收斂為 `groq → google_ai_studio → ollama`（根目錄版備份 `.bak_20261130_220457`），五 Agent primary=groq、`Agent_LocalVision` 維持 ollama；
+  3. `src/model_endpoint_monitor.py`／`xiaomi_brain_service.py`／`agent_router_gateway.py` 之 OpenRouter（永久退役）分支全刪；`AGENTS4.md`／`AGENTS8.md`／`pitfalls.md`／`SPEC_01`／`STD_COMMERCIAL_TOKEN_*`／`CORE_PITFALLS_LEDGER`×2／`Agent_Deep.md` 現役敘述全改三階；
+  4. `handoff.md` 歷史段 9 處僅加〔OpenRouter 已於 2026-11-30 永久退役〕標記，**不改寫歷史審計軌跡**（Rule 252）。
+
+* **三、一鍵體檢與軟體庫治理（工具落地）**：
+  1. `scripts/run_selftest_matrix.py`（11 項輪測＋計數器）、`scripts/telemetry_boot.py`、`scripts/brain_mode_rotation.py`、`scripts/iso_health_audit.py`、`scripts/file_copy_verify.py` 全數落盤；
+  2. `.vscode/tasks.json` 11 項一鍵任務（01 輪測…11 HIL 救援批複驗）、根目錄 `ship_health.bat`；
+  3. 殘留檢查改 **行級判讀**＋排除 `99_*`／`安裝資料`／`.bak_`／自身與報告 JSON，退役標記詞收斂為「退役」（PITFALL-137）；最終輪測結果 **PASS｜openrouter_hits=0 / scanned=10125 / retired_marks=24**；
+  4. `G:\我的雲端硬碟\20261104-軟體\軟體清單.md` 建檔：7 映像檔健康度 7/7 = 100% EXCELLENT（含 ✅/⬜ 記號欄、逐項詳解、`iso_health_ledger.json` 基準帳本、待補清單、變更紀錄）。
+
+* **四、D 槽 HIL 軟體救援（PITFALL-138 順序鐵律）**：
+  1. 診斷：30 GB USB、NTFS、Dirty Bit 已標記、`fsutil repair query = 0x9`（警告可能資料遺失）、`chkdsk /scan` 非管理員不可執行；
+  2. **先全量複製再修**：`scripts/file_copy_verify.py` 搬 23.1 GB 至 `C:\_HIL救援_20261130\`，**14/14 逐檔 SHA-256 全數通過**（28.2 分鐘、14.0 MB/s）→ 證明壞的是檔案系統地圖、不是資料；
+  3. 備份通過後才以管理員 `chkdsk D: /f` → **「已修復檔案系統，未發現問題，不需進一步動作」、損毀 0 KB**；複驗 `Healthy / OK / NOT Dirty`，14 檔 23.07 GB 一檔不少；
+  4. HIL 批 10 映像檔已辨識並登錄清單（Altium Designer 24、Altium Nexus 5.8.2、PTC Creo Schematics 10.0、AFT Fathom 2023、Splunk 8.1.2、ComponentOne 2019、MOBILedit Forensic 7、Office 2024×3），**10/10 健康度 100% EXCELLENT**。
+
+* **五、踩坑裝甲入庫（PITFALL-136 ~ 138）**：
+  - `PITFALL-136`：平台額度鎖誤判為路由商額度鎖（先讀官方日誌原文再動手；Groq 必帶 UA）。
+  - `PITFALL-137`：殘留掃描檔案層判定＋退役標記詞不全（改行級、標記取最小共同子串）。
+  - `PITFALL-138`：Dirty/0x9 直接硬修（先全量複製校驗，後 chkdsk；0x9 為歷史旗標不代表未修好）。
+
+* **六、最終驗收（2026-12-01 01:32 全艦輪測）**：
+  - **裁決 GREEN｜PASS 10 / WARN 1 / FAIL 0**（唯一 WARN 為本進程繼承舊環境變數，重開視窗即歸零）；報告 `config/selftest_matrix_report.json`；7 吋遙測 `:9090` 5ms 真實回應、`vram=1320MB`。
+
+* **六、後續即刻待命事項 (Next Operational Orders)**：
+  - [ ] 請哥重開 OpenCode 視窗，驗收新大腦（`groq/openai/gpt-oss-120b`）與平台鎖死是否終結。
+  - [x] 統帥裁示（2026-12-01）：**雲端只存清單與 SHA-256 基準**，ISO 本體留 D 槽＋C 槽備份。已落盤 `G:\我的雲端硬碟\20261104-軟體\HIL工業軟體批_20261130\`（`說明.md`＋`_copy_verify_report.json`＋`iso_health_ledger.json`＋`映像檔健康度報告.md`）。
+  - [ ] `C:\_HIL救援_20261130\`（23.07 GB）確認無誤後可釋放 C 槽空間（目前 C 槽剩約 22 GB）。
+  - [ ] 待命工單：① 911976 線束標準化（待哥檢閱 `911976_MOTION_HARNESS_DISSECTION.xlsx`）② TGB-911745 CAN 額外訊號與周立功 Echo 回傳。
+
 ### [AUTO-RELAY-SEALED] 2026-11-28 20:00:51 CST :: RULE274_AUDIT (RULE274-REDTEAM-01)
 - Verdict: TIER1_LOCAL_ZERO_COST_PASS (Confidence: 0.99)
 - Summary: Verified locally ($0 Paid Cloud spend).
@@ -1795,7 +1834,7 @@ ust_core。
 
     1. **Rule 247/249 生物計量雙重互鎖**：MAR 唇動比 > 0.15 ✕ DPAPI 聲紋餘弦 $\ge 82\%$，他人與雜音 100% 物理靜音！
 
-    2. **Rule 250 視聽室多模態視覺與聯網大腦**：320x240 JPEG 即時快照打包 ✕ OpenRouter Nemotron-VL/Gemini-VL 識圖 ✕ 維基百科/DuckDuckGo 即時檢索 ✕ Groq 14.4K LPU 俐落語音作答！
+    2. **Rule 250 視聽室多模態視覺與聯網大腦**：320x240 JPEG 即時快照打包 ✕ OpenRouter Nemotron-VL/Gemini-VL 識圖 ✕ 維基百科/DuckDuckGo 即時檢索 ✕ Groq 14.4K LPU 俐落語音作答！〔OpenRouter 已於 2026-11-30 依 Rule 207 永久退役〕
 
     3. **三師爸 `mathruffian-dot` 150+ 專案專屬庫房**：落盤於 `00_👑_霸丸總指揮官專用特區/08_三師爸_mathruffian_AI_Agent_研究專區/`，萬字研發白皮書完備！
 
@@ -1873,7 +1912,7 @@ ust_core。
 
 * **正任指揮官小米 Rule 214 自主裁決 ✕ 工匠級先驗自檢實施**：
 
-  - **裁決大印**：**【全模態視覺與聯網大腦共接 (EXECUTE & SOLIDIFY)】**（320x240 即時視訊快照自動打包・OpenRouter Nemotron-VL/Gemini 多模態解析・維基百科與 DuckDuckGo 實時檢索・Groq 14.4K LPU 俐落語音合成）
+  - **裁決大印**：**【全模態視覺與聯網大腦共接 (EXECUTE & SOLIDIFY)】**（320x240 即時視訊快照自動打包・OpenRouter Nemotron-VL/Gemini 多模態解析・維基百科與 DuckDuckGo 實時檢索・Groq 14.4K LPU 俐落語音合成）〔OpenRouter 已於 2026-11-30 依 Rule 207 永久退役〕
 
   - **落地四大核心戰略價值**：
 
@@ -1883,7 +1922,7 @@ ust_core。
 
     2. **多模態攝影機畫面視覺解析 (Multimodal Vision Comprehension)**：
 
-       - 後端 `src/xiaomi_brain_service.py` 建立視覺意圖自動探測；凡涉及「你看得到我嗎」、「畫面裡有什麼」、「我穿什麼/拿什麼」等視覺發問，自動調用 OpenRouter Nemotron-VL / Gemini 3.5 Flash 提取畫面元素（背景顏色、手持物品、五官神態、衣著幾何），實測 2.80 秒內精確回報！
+       - 後端 `src/xiaomi_brain_service.py` 建立視覺意圖自動探測；凡涉及「你看得到我嗎」、「畫面裡有什麼」、「我穿什麼/拿什麼」等視覺發問，自動調用 OpenRouter Nemotron-VL / Gemini 3.5 Flash 提取畫面元素（背景顏色、手持物品、五官神態、衣著幾何），實測 2.80 秒內精確回報！〔OpenRouter 已於 2026-11-30 依 Rule 207 永久退役〕
 
     3. **即時聯網搜查與百科真理動態掛載 (Live Web & Wikipedia Grounding)**：
 
@@ -4706,7 +4745,7 @@ ust_core。
 
 * **作戰背景與最高統帥定音**：
 
-  - 協助最高統帥排查桌面開源平台 OpenCode (`OpenCode.exe`) 連環卡死報錯（OpenRouter 50 次請求用盡、OpenCode Console Key 過期、Gemini 2.5 Flash 端點退役、Groq 8000 TPM 限額擊穿），徹底拔除過期 Key，對齊零成本大水庫，並將秘書長小米靈魂完整注入 OpenCode。
+  - 協助最高統帥排查桌面開源平台 OpenCode (`OpenCode.exe`) 連環卡死報錯（OpenRouter 50 次請求用盡、OpenCode Console Key 過期、Gemini 2.5 Flash 端點退役、Groq 8000 TPM 限額擊穿），徹底拔除過期 Key，對齊零成本大水庫，並將秘書長小米靈魂完整注入 OpenCode。〔OpenRouter 已於 2026-11-30 依 Rule 207 永久退役〕
 
 * **核心技術落地與排障實績**：
 
@@ -10100,7 +10139,7 @@ graph LR
 
      3. **主動降級宣告**：頂層定調完畢，秘書處強制廣播：「小米切到免費商業的大腦和沙盒！」，付費流量秒級切斷。
 
-     4. **免費水庫與沙盒重工**：4 階免費大腦（Groq 14.4K / Google 1.5K / OpenRouter 50）✕ 本地離線沙盒（Ollama / Rust / CAD）承擔 100% 繁重粗活，付費 Token 消耗鎖死 $0.00 USD。
+     4. **免費水庫與沙盒重工**：4 階免費大腦（Groq 14.4K / Google 1.5K / OpenRouter 50）✕ 本地離線沙盒（Ollama / Rust / CAD）承擔 100% 繁重粗活，付費 Token 消耗鎖死 $0.00 USD。〔OpenRouter 已於 2026-11-30 依 Rule 207 永久退役〕
 
      5. **極限死鎖求援與緊急回切**：若免費 Token 額度用盡且沙盒大腦能力受限無法解算，系統觸發極限求援上升通道切回雲端商業大腦高階破局；破局後即刻再度宣告降級回免費沙盒！
 
@@ -10114,7 +10153,7 @@ graph LR
 
    - **四圖一表大圓滿更新**：
 
-     * 圖一 (Master Topology): 注入 4-Tier 商業免費 Token 瀑布閘道 (Groq/Google/OpenRouter/Ollama)、DOJO 戰車 ✕ PG-MOD-45 車載 CAN-FD 500k、萬能操控之手 L1~L4、三大黑科技 (PG-MOD-39/40/41) 與 Rule 173 5 大賽事主題調色盤。
+     * 圖一 (Master Topology): 注入 4-Tier 商業免費 Token 瀑布閘道 (Groq/Google/OpenRouter/Ollama)、DOJO 戰車 ✕ PG-MOD-45 車載 CAN-FD 500k、萬能操控之手 L1~L4、三大黑科技 (PG-MOD-39/40/41) 與 Rule 173 5 大賽事主題調色盤。〔OpenRouter 已於 2026-11-30 依 Rule 207 永久退役〕
 
      * 圖二 (Sequence Interaction): 注入四維動態感知前置分流、無頭 AutoCAD / CAN 500k 實測與 Rule 172 工匠級先驗抽幀自檢。
 
@@ -10132,7 +10171,7 @@ graph LR
 
 0.000000000000000000000000000000000 **【Rule 97 2.1 免費商業 Token 4 階瀑布閘道升格全域設定】(2026-11-15)**:
 
-   - **全域設定正式落盤**：依照統帥指示，將 4 階商業免費 Token 瀑布閘道（Groq 14.4K / Google AI Studio 1.5K / OpenRouter Free 50 / 本地 Ollama）與四維動態感知觸發協議（國防隱私、顯存氣囊、幾何特徵、瀑布防塞）正式寫入全域最高憲法 `C:\Users\user\.gemini\AGENTS.md`（系統 `<RULE[user_global]>` 全局設定檔）！
+   - **全域設定正式落盤**：依照統帥指示，將 4 階商業免費 Token 瀑布閘道（Groq 14.4K / Google AI Studio 1.5K / OpenRouter Free 50 / 本地 Ollama）與四維動態感知觸發協議（國防隱私、顯存氣囊、幾何特徵、瀑布防塞）正式寫入全域最高憲法 `C:\Users\user\.gemini\AGENTS.md`（系統 `<RULE[user_global]>` 全局設定檔）！〔OpenRouter 已於 2026-11-30 依 Rule 207 永久退役〕
 
    - **四層同步閉環**：
 
@@ -10212,7 +10251,7 @@ graph LR
 
      * 維度三 (幾何特徵): 短代碼/修錯 -> 首選 Groq (0.48s 極速出字)；四圖一表/白皮書 -> 首選 Google AI Studio (100萬 Token)。
 
-     * 維度四 (瀑布防塞): Groq 429 -> 秒切 Google AI Studio -> 秒切 OpenRouter Free -> 本地 Ollama 兜底。
+     * 維度四 (瀑布防塞): Groq 429 -> 秒切 Google AI Studio -> 秒切 OpenRouter Free -> 本地 Ollama 兜底。〔OpenRouter 已於 2026-11-30 依 Rule 207 永久退役〕
 
    - 驗收全綠: tests/test_agent_router_gateway.py 5/5 單元測試全綠 (5.22s)！router.bat CLI 端到端測試通過！
 
@@ -10230,7 +10269,7 @@ graph LR
 
      * Tier 2: Google AI Studio (1,500 RPD 免費額度，100萬 Token 上下文，延遲 849ms) -> 小深 Agent_DeepSeek (`gemini-3-flash-preview`)。
 
-     * Tier 3: OpenRouter Free (50 RPD 免費額度，延遲 642ms) -> 雲端開放權重備援 (`nvidia/nemotron-3.5-lightning:free` / `cohere/north-mini-code:free`)。
+     * Tier 3: OpenRouter Free (50 RPD 免費額度，延遲 642ms) -> 雲端開放權重備援 (`nvidia/nemotron-3.5-lightning:free` / `cohere/north-mini-code:free`)。〔OpenRouter 已於 2026-11-30 依 Rule 207 永久退役〕
 
      * Tier 4: Local Ollama (延遲 324ms) -> 小O Agent_LocalVision (`qwen3-vl:2b` / `llama3.2-vision`) 零隱私外洩。
 

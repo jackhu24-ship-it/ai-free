@@ -103,7 +103,7 @@ C:\Users\user\phantom_ssot_local\
    - 徹底消滅「只傳文字沒傳畫面」的感測斷層，實現真正多模態音視合一。
 2. **多模態神經視覺大腦 (Vision MLLM)**：
    - 後端接收端自動探測視覺意圖（如「你看得到我嗎」、「畫面裡有什麼」、「我穿什麼/拿什麼」）。
-   - 調用 OpenRouter Nemotron-VL (`nvidia/nemotron-3.5-super-vl:free`) 與 Gemini 3.5 Flash 提取畫面元素（背景顏色、物品、神態、衣著）。
+   - 調用 Gemini 3.5 Flash（雲端）與本機 Ollama 視覺模型（離線）提取畫面元素（背景顏色、物品、神態、衣著）。
    - 2.80 秒內精確辨讀畫面特徵。
 3. **即時聯網搜查與維基百科真理動態對接 (Live Web & Wikipedia Grounding)**：
    - 整合中文維基百科 OpenSearch API 與 DuckDuckGo Instant Answers 即時檢索管線。

@@ -23,7 +23,7 @@
    - 將複雜系統模組拆解為標準 Tools/Skills 插件規格。
    - 於 dsh 隔離沙箱中進行可行性先期驗證，產出 Trajectory 決策審計日誌。
 4. **100% 免費 LLM 自動調配**：
-   - 首選 OpenRouter 滿血 `deepseek-r1:free` ➔ 自動熔斷切換至本地 Ollama `qwen3:8b` / `qwen2.5:3b`。
+   - 首選 Groq 滿血 `openai/gpt-oss-120b` ➔ 429 熔斷後自動切換至本地 Ollama `qwen3:8b` / `qwen2.5:3b`。
 
 ---
 

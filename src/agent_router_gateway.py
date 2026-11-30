@@ -8,7 +8,8 @@ Five-Agent AI OS 【PROJ-25 混合雲智慧模型自動調度網關 2.1】：age
   • 維度一 (國防隱私)：機敏關鍵字/原廠圖紙/私鑰 ➔ 強制鎖定本地 Ollama 物理離線隔離 (ASIL-D 0 洩漏)。
   • 維度二 (顯存氣囊)：本機 Rust/AutoCAD 重載壓測 ➔ 強制全雲端免費卸載，本機 VRAM 騰出 100%。
   • 維度三 (幾何特徵)：短代碼/修錯 ➔ 首選 Groq (0.48s 極速出字)；四圖一表/白皮書 ➔ 首選 Google AI Studio (100萬 Token)。
-  • 維度四 (瀑布防塞)：Groq 429 ➔ 秒切 Google ➔ 秒切 OpenRouter Free ➔ 本地 Ollama 兜底。
+  • 維度四 (瀑布防塞)：Groq 429 ➔ 秒切 Google AI Studio ➔ 本地 Ollama 兜底。
+  • 統帥令 (Rule 207)：OpenRouter 已自全艦路由物理移除，永不回流。
 
 商業付費 Token 消耗鎖定：0.00 USD！
 """
@@ -73,17 +74,7 @@ class HybridAgentRouter:
                           os.getenv(gemini_cfg.get("alt_api_key_env", "GOOGLE_API_KEY"), "")
         self.gemini_base_url = gemini_cfg.get("base_url", "https://generativelanguage.googleapis.com/v1beta")
 
-        # 3. OpenRouter Client 初始化 (Tier-3 Free Open-Weight Models)
-        openrouter_cfg = self.config.get("endpoints", {}).get("openrouter", {})
-        self.openrouter_key = os.getenv(openrouter_cfg.get("api_key_env", "OPENROUTER_API_KEY"), "")
-        self.openrouter_base_url = openrouter_cfg.get("base_url", "https://openrouter.ai/api/v1")
-        self.openrouter_client = OpenAI(
-            base_url=self.openrouter_base_url,
-            api_key=self.openrouter_key or "sk-dummy-openrouter",
-            timeout=35.0
-        ) if self.openrouter_key else None
-
-        # 4. 本地 Ollama Endpoints (Tier-4 100% Offline Muscle)
+        # 3. 本地 Ollama Endpoints (Tier-3 100% Offline Muscle)
         ollama_cfg = self.config.get("endpoints", {}).get("ollama", {})
         self.ollama_generate_url = ollama_cfg.get("base_url", "http://127.0.0.1:11434/api/generate")
         self.ollama_chat_url = ollama_cfg.get("chat_url", "http://127.0.0.1:11434/api/chat")
@@ -229,24 +220,6 @@ class HybridAgentRouter:
             raise RuntimeError(f"Google AI Studio 回傳為空: {data}")
         return candidates[0].get("content", {}).get("parts", [{}])[0].get("text", "")
 
-    def _call_openrouter(self, model: str, prompt: str, system_prompt: str, timeout: float) -> str:
-        if not self.openrouter_client:
-            raise RuntimeError("未檢測到 OPENROUTER_API_KEY，無法調用 OpenRouter 端點")
-        messages = []
-        if system_prompt:
-            messages.append({"role": "system", "content": system_prompt})
-        messages.append({"role": "user", "content": prompt})
-        resp = self.openrouter_client.chat.completions.create(
-            model=model,
-            messages=messages,
-            extra_headers={
-                "HTTP-Referer": "https://github.com/phantom-grid",
-                "X-Title": "PHANToM-Grid-OS"
-            },
-            timeout=timeout
-        )
-        return resp.choices[0].message.content or ""
-
     def _call_ollama(self, model: str, prompt: str, system_prompt: str, timeout: float) -> str:
         payload = {
             "model": model,
@@ -295,8 +268,6 @@ class HybridAgentRouter:
                     content = self._call_groq(curr_m, prompt, system_prompt, timeout)
                 elif curr_p in ("google_ai_studio", "gemini"):
                     content = self._call_google(curr_m, prompt, system_prompt, timeout)
-                elif curr_p == "openrouter":
-                    content = self._call_openrouter(curr_m, prompt, system_prompt, timeout)
                 elif curr_p == "ollama":
                     content = self._call_ollama(curr_m, prompt, system_prompt, timeout)
                 else:
@@ -355,7 +326,6 @@ class HybridAgentRouter:
         status: Dict[str, Any] = {
             "groq": {"available": bool(self.groq_key), "latency_ms": None},
             "google_ai_studio": {"available": bool(self.gemini_key), "latency_ms": None},
-            "openrouter": {"available": bool(self.openrouter_key), "latency_ms": None},
             "ollama": {"available": False, "models": []}
         }
 
@@ -381,18 +351,7 @@ class HybridAgentRouter:
             except Exception:
                 status["google_ai_studio"]["available"] = False
 
-        # 3. 探測 OpenRouter
-        if self.openrouter_key:
-            t0 = time.perf_counter()
-            try:
-                r = requests.get(f"{self.openrouter_base_url}/auth/key", headers={"Authorization": f"Bearer {self.openrouter_key}"}, timeout=5.0)
-                if r.status_code == 200:
-                    status["openrouter"]["available"] = True
-                    status["openrouter"]["latency_ms"] = round((time.perf_counter() - t0) * 1000, 2)
-            except Exception:
-                status["openrouter"]["available"] = False
-
-        # 4. 探測 Ollama
+        # 3. 探測 Ollama
         try:
             r = requests.get(self.ollama_tags_url, timeout=2.0)
             if r.status_code == 200:

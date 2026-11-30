@@ -4,7 +4,7 @@ PHANToM GRID :: Commander Xiaomi Multimodal Vision & Live Web Knowledge Brain
 (PG-MOD-XIAOMI-BRAIN-CORE-01)
 Features:
 1. Live Web Knowledge Search (Wikipedia OpenSearch API & DuckDuckGo Instant Answers).
-2. Multimodal Camera Vision Ingress (OpenRouter nemotron-vl / Gemini / Ollama qwen3-vl).
+2. Multimodal Camera Vision Ingress (Gemini 3.5 Flash / Ollama qwen3-vl).
 3. Ultra-low Latency Groq LPU 14,400 T/s Synthesis for official HsiaoYu voice broadcast.
 """
 
@@ -53,45 +53,7 @@ def extract_raw_vision_analysis(image_b64):
     if not image_b64:
         return ""
 
-    # Priority 1: OpenRouter Free Vision (nvidia/nemotron-3.5-super-vl:free)
-    openrouter_key = os.environ.get("OPENROUTER_API_KEY", "")
-    if openrouter_key:
-        try:
-            url = "https://openrouter.ai/api/v1/chat/completions"
-            headers = {
-                "Authorization": f"Bearer {openrouter_key}",
-                "HTTP-Referer": "http://127.0.0.1",
-                "X-Title": "PHANToM-GRID",
-                "Content-Type": "application/json"
-            }
-            payload = {
-                "model": "nvidia/nemotron-3.5-super-vl:free",
-                "messages": [
-                    {
-                        "role": "user",
-                        "content": [
-                            {
-                                "type": "text", 
-                                "text": "Describe the person, gestures, expressions, objects, shapes and colors in this camera frame in detail."
-                            },
-                            {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{image_b64}"}}
-                        ]
-                    }
-                ],
-                "max_tokens": 150,
-                "temperature": 0.3
-            }
-            r = requests.post(url, headers=headers, json=payload, timeout=8)
-            if r.status_code == 200:
-                data = r.json()
-                msg = data["choices"][0]["message"]
-                raw = msg.get("content") or msg.get("reasoning", "")
-                if raw:
-                    return raw[:500]
-        except Exception as e:
-            print("[Vision] OpenRouter error:", e)
-
-    # Priority 2: Gemini 3.5 Flash
+    # Priority 1: Gemini 3.5 Flash (OpenRouter 已依統帥令 Rule 207 自全艦移除，永不回流)
     gemini_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
     if gemini_key:
         for m in ["gemini-3.5-flash", "gemini-3.1-flash-lite"]:
