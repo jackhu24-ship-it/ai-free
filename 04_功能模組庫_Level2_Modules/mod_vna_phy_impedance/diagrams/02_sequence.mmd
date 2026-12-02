@@ -1,0 +1,13 @@
+sequenceDiagram
+    autonumber
+    participant Client as Instrument / pipeline
+    participant Guard as VRAMGuard50GB
+    participant Kernel as VNAPhyOracleKernel
+    participant ZDR as ZDRAudit
+    Client->>Guard: submit sweep S-param tensor + fixture delay/loss
+    Guard-->>Kernel: VRAM safe (<= 50.0 GB)
+    Kernel->>Kernel: _phase1_ingress finite + passivity + cal-kit + monotonic axis
+    Kernel->>Kernel: _phase2_staging fixed buffer + Port Extension de-embed
+    Kernel->>Kernel: _phase3_compute route S11 / Shunt-Thru S21 -> |Z| R X phase SRF
+    Kernel->>ZDR: _phase4_governance 3-Pass wipe 0xAA->0x55->0x00
+    ZDR-->>Client: impedance model R/L/C ESR/ESL SRF + WORM SHA-256 receipt

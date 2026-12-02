@@ -1,0 +1,16 @@
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> INGRESS_CAL_CHECK : load S-parameter tensor
+    INGRESS_CAL_CHECK --> FAULT_LOCKED : NaN / Inf / |S|>1 / bad cal-kit / non-monotonic axis
+    INGRESS_CAL_CHECK --> FIXTURE_DEEMBED : passivity OK
+    FIXTURE_DEEMBED --> MODE_S11_REFLECT : est |Z| >= 1 Ohm
+    FIXTURE_DEEMBED --> MODE_S21_SHUNT_THRU : est |Z| < 1 Ohm + S21 (anti-sensitivity-collapse)
+    MODE_S11_REFLECT --> SRF_MONITOR : curve converges
+    MODE_S21_SHUNT_THRU --> GROUND_LOOP_ALERT : low-freq floor >= 5 mOhm
+    GROUND_LOOP_ALERT --> MODE_S21_SHUNT_THRU : Braid Breaker + lower IFBW then retest
+    MODE_S21_SHUNT_THRU --> SRF_MONITOR : milli-Ohm curve converges
+    SRF_MONITOR --> DAMPING_INTERVENTION : working band near/past SRF polarity flip
+    DAMPING_INTERVENTION --> ZDR_PURGE : lock 1.35x + parasitic output
+    SRF_MONITOR --> ZDR_PURGE : nominal component
+    FAULT_LOCKED --> ZDR_PURGE : emergency buffer clear
+    ZDR_PURGE --> [*] : residual 0.00 MB + WORM SHA-256

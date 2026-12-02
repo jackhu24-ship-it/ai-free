@@ -1,0 +1,5 @@
+# Module itself has NO required runtime dependency.
+# Optional: Pillow to regenerate assets/cover_image.png (scripts/make_cover.py)
+Pillow>=10
+# Optional: pytest to run tests/test_closure.py
+pytest>=8

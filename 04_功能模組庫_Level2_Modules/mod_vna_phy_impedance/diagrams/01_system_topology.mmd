@@ -1,0 +1,12 @@
+graph TD
+    A[Ingress: Touchstone-style S-param tensor + SOL Cal Kit C0-C3 L0-L3] --> B{Phase 1: physical boundary + passivity check}
+    B -- NaN/Inf or |S| > 1.0 (negative resistance) --> ERR[Hard-Abort circuit breaker FAULT_LOCKED]
+    B -- OK --> C[Phase 2: fixed staging buffer + Port Extension de-embed + 50.0 GB VRAM guard]
+    C --> D{Dual-topology measurement router}
+    D -- |Z| >= 1 Ohm --> E[1-Port S11 reflection solver Z = Z0*(1+S11)/(1-S11)]
+    D -- |Z| < 1 Ohm milli-Ohm + S21 --> F[2-Port Shunt-Thru S21 solver Z = 25*S21/(1-S21)]
+    F --> G{Low-freq ground-loop floor check}
+    G -- plateau >= 5 mOhm --> H[Alert: Braid Breaker + lower IFBW 10-100 Hz]
+    E & F & H --> I[SRF phase-zero polarity check + 33%/66% honest checkpoints]
+    I -- working band near/past SRF --> J[1.35x rigid damping + element re-selection note]
+    I -- stable --> K[Phase 4: 3-Pass DoD ZDR 0xAA->0x55->0x00 + WORM SHA-256 receipt]
