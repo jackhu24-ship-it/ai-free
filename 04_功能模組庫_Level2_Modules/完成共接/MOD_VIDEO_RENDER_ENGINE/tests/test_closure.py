@@ -77,6 +77,35 @@ def test_all_gates():
     except ValueError:
         pass
 
+    # 8. Verify Rule 281 Diorama AI Agent & 3D Accessibility Tree Physics Spec
+    from src.engine.diorama_physics_spec import DioramaPhysicsSpec
+    import yaml
+    with open(os.path.join(base_dir, "assets", "theme_profiles.yaml"), "r", encoding="utf-8") as f:
+        profiles = yaml.safe_load(f)
+    assert "diorama_accessibility_agent" in profiles["tracks"], "Missing diorama_accessibility_agent track in theme_profiles.yaml"
+    diorama_track = profiles["tracks"]["diorama_accessibility_agent"]
+    assert diorama_track["physics_profile"]["damping_factor"] == 1.35
+    assert diorama_track["physics_profile"]["max_angular_velocity_rad_s"] == 2.8
+
+    # Verify PBR Materials & Kinematic Constraints
+    assert DioramaPhysicsSpec.PBR_MATERIALS["cardboard_agent"].roughness == 0.78
+    assert DioramaPhysicsSpec.PBR_MATERIALS["accessibility_ui"].transmission == 0.72
+    assert DioramaPhysicsSpec.PBR_MATERIALS["trophy_and_stars"].metallic == 0.95
+    assert len(DioramaPhysicsSpec.TIMELINE) == 10
+
+    # Verify Kinematic Damping Trigger (> 2.8 rad/s and at 33% / 66%)
+    res_normal = DioramaPhysicsSpec.validate_physics_constraints(angular_velocity=2.0, checkpoint_ratio=0.10)
+    assert not res_normal["damping_active"]
+    assert res_normal["damping_factor"] == 1.0
+
+    res_overspeed = DioramaPhysicsSpec.validate_physics_constraints(angular_velocity=3.2, checkpoint_ratio=0.10)
+    assert res_overspeed["damping_active"]
+    assert res_overspeed["damping_factor"] == 1.35
+
+    res_checkpoint = DioramaPhysicsSpec.validate_physics_constraints(angular_velocity=1.5, checkpoint_ratio=0.33)
+    assert res_checkpoint["damping_active"]
+    assert res_checkpoint["damping_factor"] == 1.35
+
     print("ALL_SKELETON_PALETTE_AND_STD_VIDEO_GATES_PASSED")
 
 if __name__ == "__main__":

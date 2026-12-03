@@ -59,3 +59,28 @@ tracks:
       active_border_width_px: 8
       title_pt: 34
       body_pt: 26
+
+  diorama_accessibility_agent:
+    name: "Walnut Diorama, Stitched Cardboard Agent & 3D Accessibility Tree"
+    template_id: "TEMPLATE-05-DIORAMA-PHYSICS"
+    primary_accent: "#00F5D4"
+    secondary_accent: "#FBBF24"
+    pacing_mode: "DIORAMA_TACTILE_PACING"
+    shot_duration_range_s: [3.0, 6.0]
+    visual_metaphor: "Warm walnut tabletop diorama with shallow DoF bokeh, bipedal cardboard agent and frosted 3D accessibility glass"
+    narrative_archetype: "SCREENSHOT_COLLAPSE_TO_A11Y_AUTOMATION_TRIUMPH"
+    card_geometry:
+      active_border_color: "#00F5D4"
+      active_border_width_px: 8
+      title_pt: 32
+      body_pt: 26
+    physics_profile:
+      desk_wood: "Warm Walnut"
+      max_angular_velocity_rad_s: 2.8
+      damping_factor: 1.35
+      cardboard_roughness: 0.78
+      cardboard_metallic: 0.05
+      glass_transmission: 0.72
+      gold_metallic: 0.95
+      gold_roughness: 0.18
+

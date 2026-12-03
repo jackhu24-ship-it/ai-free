@@ -1,11 +1,18 @@
-version: 1.0.0
-generated_at: '2026-12-03 12:19:03'
-policy: Every integrated module must be reachable by global setting (matrix + router + registry) and/or a global skill.
+version: 2.0.0
+generated_at: '2026-12-03 20:47:47'
+policy: Every canonical module has a unique module_id (0 duplicates) and zero-collision dedicated trigger phrases; broad category
+  terms live in the quick domain index.
 totals:
-  modules: 199
-  global_setting: 199
-  global_skill: 199
-  both: 199
+  modules: 192
+  unique_module_ids: 192
+  duplicate_ids_removed: 0
+  trigger_collisions: 0
+  global_setting: 192
+  global_skill: 192
+  both: 192
+  implemented: 192
+  init_stub_only: 0
+  spec_only: 0
 modules:
 - module_id: MOD_AUTOCAD_COMPONENT_ENGINE
   name: Mod Autocad Component Engine
@@ -19,9 +26,9 @@ modules:
   trigger_phrases:
   - MOD_AUTOCAD_COMPONENT_ENGINE
   - Autocad Component
-  - Autocad
-  - CAD 圖面
   usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
 - module_id: MOD_AUTOCAD_DRAWING_INSPECTOR
   name: Mod Autocad Drawing Inspector
   domain: CAD_DIGITAL_TWIN
@@ -34,9 +41,9 @@ modules:
   trigger_phrases:
   - MOD_AUTOCAD_DRAWING_INSPECTOR
   - Autocad Drawing Inspector
-  - Autocad
-  - CAD 圖面
   usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
 - module_id: MOD_AUTOCAD_ROUTING
   name: Mod Autocad Routing
   domain: CAD_DIGITAL_TWIN
@@ -49,10 +56,9 @@ modules:
   trigger_phrases:
   - MOD_AUTOCAD_ROUTING
   - Autocad Routing
-  - Autocad
-  - CAD 圖面
-  - 線束走線
   usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 12
 - module_id: MOD_CAD_HARNESS_ENGINE
   name: Cad Modules
   domain: CAD_DIGITAL_TWIN
@@ -65,11 +71,10 @@ modules:
   trigger_phrases:
   - MOD_CAD_HARNESS_ENGINE
   - Cad Modules
-  - Cad
-  - CAD 圖面
-  - 模組工廠
   - cad_modules
   usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 56
 - module_id: MOD_CAD_SOVEREIGN_SUITE
   name: Pg Mod Cad Sovereign Suite
   domain: CAD_DIGITAL_TWIN
@@ -82,10 +87,10 @@ modules:
   trigger_phrases:
   - MOD_CAD_SOVEREIGN_SUITE
   - Cad Sovereign Suite
-  - Cad
-  - CAD 圖面
   - PG_MOD_CAD_SOVEREIGN_SUITE
   usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 27
 - module_id: MOD_HARNESS_ENGINE
   name: Mod Harness Engine
   domain: CAD_DIGITAL_TWIN
@@ -97,9 +102,10 @@ modules:
   skill_id: mod-harness-engine
   trigger_phrases:
   - MOD_HARNESS_ENGINE
-  - Harness
-  - 線束走線
+  - MOD HARNESS ENGINE
   usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: MOD_KICAD_EDA_NEXUS
   name: Mod Kicad Eda Nexus
   domain: CAD_DIGITAL_TWIN
@@ -112,10 +118,9 @@ modules:
   trigger_phrases:
   - MOD_KICAD_EDA_NEXUS
   - Kicad Eda Nexus
-  - Kicad
-  - CAD 圖面
-  - KiCad 電路
   usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: MOD_SOLIDWORKS_EXPORT_ENGINE
   name: Mod Solidworks Export Engine
   domain: CAD_DIGITAL_TWIN
@@ -128,9 +133,9 @@ modules:
   trigger_phrases:
   - MOD_SOLIDWORKS_EXPORT_ENGINE
   - Solidworks Export
-  - Solidworks
-  - 3D 幾何
   usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
 - module_id: MOD_SOLIDWORKS_PARAMETRIC_ENGINE
   name: Mod Solidworks Parametric Engine
   domain: CAD_DIGITAL_TWIN
@@ -143,14 +148,14 @@ modules:
   trigger_phrases:
   - MOD_SOLIDWORKS_PARAMETRIC_ENGINE
   - Solidworks Parametric
-  - Solidworks
-  - 3D 幾何
   usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 2
 - module_id: PG-MOD-36-AUTOCAD-DOC-VAULT
   name: Autocad Doc Vault
   domain: CAD_DIGITAL_TWIN
   tier: LEVEL-2-SIL-VERIFIED
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\autocad_doc_vault
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\autocad_doc_vault
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -158,10 +163,10 @@ modules:
   trigger_phrases:
   - PG-MOD-36-AUTOCAD-DOC-VAULT
   - Autocad Doc Vault
-  - Autocad
-  - CAD 圖面
   - autocad_doc_vault
   usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
 - module_id: PG-MOD-50-PCB-ENCLOSURE-V3-SS
   name: PCB Enclosure STEP/STL Dual-Track Generator (V3-SS)
   domain: CAD_DIGITAL_TWIN
@@ -174,11 +179,11 @@ modules:
   trigger_phrases:
   - PG-MOD-50-PCB-ENCLOSURE-V3-SS
   - Pcb Enclosure Step
-  - PCB
   - PCB 外殼
-  - 3D 幾何
   - mod_pcb_enclosure_generator
   usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: PG-MOD-59-INDUSTRIAL-AGENT-CAD-HAL-NEXUS
   name: Industrial Agent Cad Hal Nexus
   domain: CAD_DIGITAL_TWIN
@@ -192,10 +197,10 @@ modules:
   - PG-MOD-59-INDUSTRIAL-AGENT-CAD-HAL-NEXUS
   - Industrial Agent Cad
   - Industrial
-  - CAD 圖面
-  - 多智能體
   - industrial_agent_cad_hal_nexus
   usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-CAD-LAYOUT-PRODUCTION-ENGINE
   name: Cad Layout Production Engine
   domain: CAD_DIGITAL_TWIN
@@ -208,10 +213,10 @@ modules:
   trigger_phrases:
   - PG-MOD-CAD-LAYOUT-PRODUCTION-ENGINE
   - Cad Layout Production
-  - Cad
-  - CAD 圖面
   - cad_layout_production_engine
   usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
 - module_id: PG-MOD-ECAD-MCAD-HIL-ENGINE
   name: Ecad Mcad Hil Engine
   domain: CAD_DIGITAL_TWIN
@@ -224,11 +229,10 @@ modules:
   trigger_phrases:
   - PG-MOD-ECAD-MCAD-HIL-ENGINE
   - Ecad Mcad Hil
-  - Ecad
-  - CAD 圖面
-  - 硬體在環
   - ecad_mcad_hil_engine
   usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
 - module_id: PG-MOD-KICAD-HIL-ENGINE
   name: Kicad Hil Engine
   domain: CAD_DIGITAL_TWIN
@@ -241,16 +245,14 @@ modules:
   trigger_phrases:
   - PG-MOD-KICAD-HIL-ENGINE
   - Kicad Hil
-  - Kicad
-  - CAD 圖面
-  - KiCad 電路
-  - 硬體在環
   usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: PG-MOD-81-COGNITIVE-LINGUA-EVOLVER
   name: mod_cognitive_lingua_evolver
   domain: COGNITIVE_AUTONOMOUS_LEARNING
   tier: SS-TIER
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\mod_cognitive_lingua_evolver
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_cognitive_lingua_evolver
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -258,10 +260,10 @@ modules:
   trigger_phrases:
   - PG-MOD-81-COGNITIVE-LINGUA-EVOLVER
   - Mod Cognitive Lingua
-  - mod
-  - 技能演化
   - mod_cognitive_lingua_evolver
   usage_when: 當任務需要此模組的專屬能力時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: M116_AUTONOMOUS_VISUAL_SERVO_GIMBAL_HIL_V1_SS
   name: M116 Autonomous Visual Servo Gimbal Hil
   domain: EDGE_PHYSICS
@@ -274,10 +276,10 @@ modules:
   trigger_phrases:
   - M116_AUTONOMOUS_VISUAL_SERVO_GIMBAL_HIL_V1_SS
   - M116 Autonomous Visual
-  - M116
-  - 硬體在環
   - M116_Autonomous_Visual_Servo_Gimbal_HIL
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: MOD_EMBODIED_WORLD_MODEL_ANCHOR
   name: Mod Embodied World Model Anchor
   domain: EDGE_PHYSICS
@@ -289,10 +291,10 @@ modules:
   skill_id: pg_ultimate_blacktech
   trigger_phrases:
   - MOD_EMBODIED_WORLD_MODEL_ANCHOR
-  - Embodied World Model
-  - Embodied
-  - 物理模擬
+  - mod embodied world model anchor
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 2
 - module_id: MOD_STM32_HIL_BRIDGE
   name: Mod Stm32 Hil Bridge
   domain: EDGE_PHYSICS
@@ -305,9 +307,9 @@ modules:
   trigger_phrases:
   - MOD_STM32_HIL_BRIDGE
   - Stm32 Hil Bridge
-  - Stm32
-  - 硬體在環
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
 - module_id: MOD_VEHICLE_INTERFACE
   name: Mod Vehicle Interface
   domain: EDGE_PHYSICS
@@ -319,10 +321,10 @@ modules:
   skill_id: mod_vehicle_interface
   trigger_phrases:
   - MOD_VEHICLE_INTERFACE
-  - Vehicle Interface
-  - Vehicle
-  - 車載匯流排
+  - mod vehicle interface
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 45
 - module_id: PG-MOD-14-PHYS2
   name: Physical World Vjepa
   domain: EDGE_PHYSICS
@@ -335,10 +337,10 @@ modules:
   trigger_phrases:
   - PG-MOD-14-PHYS2
   - Physical World Vjepa
-  - Physical
-  - 物理模擬
   - physical_world_vjepa
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-16-TURBO
   name: Turbo Vla Edge
   domain: EDGE_PHYSICS
@@ -351,9 +353,10 @@ modules:
   trigger_phrases:
   - PG-MOD-16-TURBO
   - Turbo Vla Edge
-  - Turbo
   - turbo_vla_edge
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-17-COSMOS
   name: Cosmos Physical Sandbox
   domain: EDGE_PHYSICS
@@ -366,10 +369,10 @@ modules:
   trigger_phrases:
   - PG-MOD-17-COSMOS
   - Cosmos Physical Sandbox
-  - Cosmos
-  - 物理模擬
   - cosmos_physical_sandbox
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-21-THERMAL-SHIELD
   name: Thermal Radiation Shield
   domain: EDGE_PHYSICS
@@ -382,10 +385,10 @@ modules:
   trigger_phrases:
   - PG-MOD-21-THERMAL-SHIELD
   - Thermal Radiation Shield
-  - Thermal
-  - 電池熱管理
   - thermal_radiation_shield
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-23-EMBODIED-WORLD
   name: Embodied World Model
   domain: EDGE_PHYSICS
@@ -397,11 +400,10 @@ modules:
   skill_id: pg-embodied-world-model
   trigger_phrases:
   - PG-MOD-23-EMBODIED-WORLD
-  - Embodied World Model
-  - Embodied
-  - 物理模擬
   - embodied_world_model
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-39-WAM-PHYSICS
   name: Mod 39 Wam Physics
   domain: EDGE_PHYSICS
@@ -414,10 +416,10 @@ modules:
   trigger_phrases:
   - PG-MOD-39-WAM-PHYSICS
   - Wam Physics
-  - Wam
-  - 物理模擬
   - MOD_39_WAM_PHYSICS
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: PG-MOD-43-REAL-HARDWARE-HIL
   name: Real Hardware Hil
   domain: EDGE_PHYSICS
@@ -430,10 +432,10 @@ modules:
   trigger_phrases:
   - PG-MOD-43-REAL-HARDWARE-HIL
   - Real Hardware Hil
-  - Real
-  - 硬體在環
   - real_hardware_hil
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: PG-MOD-45-VEHICLE-INTERFACE
   name: Mod 45 Vehicle Interface
   domain: EDGE_PHYSICS
@@ -445,16 +447,15 @@ modules:
   skill_id: pg-mod-45-vehicle-interface
   trigger_phrases:
   - PG-MOD-45-VEHICLE-INTERFACE
-  - Vehicle Interface
-  - Vehicle
-  - 車載匯流排
   - MOD_45_VEHICLE_INTERFACE
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 12
 - module_id: PG-MOD-46-VEHICLE-CAN-EMC-HIL
   name: Vehicle Can Emc Hil
   domain: EDGE_PHYSICS
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\vehicle_can_emc_hil
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\vehicle_can_emc_hil
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -462,11 +463,10 @@ modules:
   trigger_phrases:
   - PG-MOD-46-VEHICLE-CAN-EMC-HIL
   - Vehicle Can Emc
-  - Vehicle
-  - 硬體在環
-  - 車載匯流排
   - vehicle_can_emc_hil
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
 - module_id: PG-MOD-60-HIL-TRIBRAIN-MCP-V2
   name: Hil Tribrain Mcp V2
   domain: EDGE_PHYSICS
@@ -479,10 +479,10 @@ modules:
   trigger_phrases:
   - PG-MOD-60-HIL-TRIBRAIN-MCP-V2
   - Hil Tribrain Mcp
-  - Hil
-  - 硬體在環
   - hil_tribrain_mcp_v2
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-62-ROBOTICS-ECOSYSTEM-2049
   name: Robotics Ecosystem 2049
   domain: EDGE_PHYSICS
@@ -495,9 +495,10 @@ modules:
   trigger_phrases:
   - PG-MOD-62-ROBOTICS-ECOSYSTEM-2049
   - Robotics Ecosystem 2049
-  - Robotics
   - robotics_ecosystem_2049
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 7
 - module_id: PG-MOD-84-VNA-PHY-ORACLE
   name: VNA Physical-Layer Impedance, Dual-Topology Routing & SRF Defense Engine
   domain: EDGE_PHYSICS
@@ -510,11 +511,28 @@ modules:
   trigger_phrases:
   - PG-MOD-84-VNA-PHY-ORACLE
   - Vna Physical Layer
-  - VNA
-  - KiCad 電路
-  - 線束走線
   - mod_vna_phy_impedance
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
+- module_id: PG-MOD-85-MASYAF-EXECUTION-COUNTER
+  name: Masyaf Execution Counter & XPBD Shockwave Kernel
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_masyaf_execution_counter
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-masyaf-execution-counter
+  trigger_phrases:
+  - PG-MOD-85-MASYAF-EXECUTION-COUNTER
+  - MOD_MASYAF_EXECUTION_COUNTER
+  - Masyaf Execution Counter
+  - 馬西亞夫反擊處決
+  - XPBD 繩索衝擊波
+  usage_when: 需要 4D 反擊處決運動學、Root/關節解耦阻尼、XPBD 繩索張力與雪塵衝擊波時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: PG-MOD-ARDUINO-CAN-BRIDGE
   name: Arduino Can Bridge
   domain: EDGE_PHYSICS
@@ -527,10 +545,10 @@ modules:
   trigger_phrases:
   - PG-MOD-ARDUINO-CAN-BRIDGE
   - Arduino Can Bridge
-  - Arduino
-  - 車載匯流排
   - arduino_can_bridge
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: PG-MOD-EMBODIED-SYNAPSE-ENGINE
   name: Embodied Synapse Engine
   domain: EDGE_PHYSICS
@@ -543,9 +561,10 @@ modules:
   trigger_phrases:
   - PG-MOD-EMBODIED-SYNAPSE-ENGINE
   - Embodied Synapse
-  - Embodied
   - embodied_synapse_engine
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 27
 - module_id: PG-MOD-PHYS-ACTUATED-AUTONOMY
   name: Physical Actuated Autonomy
   domain: EDGE_PHYSICS
@@ -558,10 +577,10 @@ modules:
   trigger_phrases:
   - PG-MOD-PHYS-ACTUATED-AUTONOMY
   - Physical Actuated Autonomy
-  - Physical
-  - 馬達控制
   - physical_actuated_autonomy
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
 - module_id: PG-MOD-PHYSICS-LORA-HEALING
   name: Physics Lora Healing
   domain: EDGE_PHYSICS
@@ -574,11 +593,10 @@ modules:
   trigger_phrases:
   - PG-MOD-PHYSICS-LORA-HEALING
   - Physics Lora Healing
-  - Physics
-  - LoRA 微調
-  - 物理模擬
   - physics_lora_healing
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: PG-MOD-PMSM-MOTOR-FOC-ENGINE
   name: Pmsm Motor Foc Engine
   domain: EDGE_PHYSICS
@@ -591,10 +609,10 @@ modules:
   trigger_phrases:
   - PG-MOD-PMSM-MOTOR-FOC-ENGINE
   - Pmsm Motor Foc
-  - Pmsm
-  - 馬達控制
   - pmsm_motor_foc_engine
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
 - module_id: PG-MOD-SENSOR-COSMOS-DREAM
   name: Sensor Cosmos Dream
   domain: EDGE_PHYSICS
@@ -607,10 +625,10 @@ modules:
   trigger_phrases:
   - PG-MOD-SENSOR-COSMOS-DREAM
   - Sensor Cosmos Dream
-  - Sensor
-  - 物理模擬
   - sensor_cosmos_dream
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
 - module_id: PG-MOD-THERMAL-LOOP
   name: Thermal Loop Engine
   domain: EDGE_PHYSICS
@@ -623,10 +641,10 @@ modules:
   trigger_phrases:
   - PG-MOD-THERMAL-LOOP
   - Thermal Loop
-  - Thermal
-  - 電池熱管理
   - thermal_loop_engine
   usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
 - module_id: KNOWLEDGE_INGESTION_PIPELINE
   name: Knowledge Ingestion Pipeline
   domain: FACTORY_KNOWLEDGE
@@ -641,6 +659,8 @@ modules:
   - Knowledge Ingestion Pipeline
   - Knowledge
   usage_when: 需要建置新模組、撰寫規格白皮書、賽事合規或文書排版時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
 - module_id: MOD_74_MACRO_TOPOLOGY_COMPACTOR
   name: Mod 74 Macro Topology Compactor
   domain: FACTORY_KNOWLEDGE
@@ -653,8 +673,9 @@ modules:
   trigger_phrases:
   - MOD_74_MACRO_TOPOLOGY_COMPACTOR
   - Macro Topology Compactor
-  - Macro
   usage_when: 需要建置新模組、撰寫規格白皮書、賽事合規或文書排版時
+  implementation_status: IMPLEMENTED
+  code_file_count: 16
 - module_id: MOD_SPEC_FIRST_GENERATOR
   name: Mod Spec First Generator
   domain: FACTORY_KNOWLEDGE
@@ -667,8 +688,9 @@ modules:
   trigger_phrases:
   - MOD_SPEC_FIRST_GENERATOR
   - Spec First Generator
-  - Spec
   usage_when: 需要建置新模組、撰寫規格白皮書、賽事合規或文書排版時
+  implementation_status: IMPLEMENTED
+  code_file_count: 13
 - module_id: PG-MOD-65-SKILL-DISTILLER-REVERSE-LEARNING
   name: Skill Distiller Reverse Learning
   domain: FACTORY_KNOWLEDGE
@@ -681,10 +703,10 @@ modules:
   trigger_phrases:
   - PG-MOD-65-SKILL-DISTILLER-REVERSE-LEARNING
   - Skill Distiller Reverse
-  - Skill
-  - 技能演化
   - skill_distiller_reverse_learning
   usage_when: 需要建置新模組、撰寫規格白皮書、賽事合規或文書排版時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
 - module_id: PG-MOD-FACTORY
   name: Module Sovereign Fabricator
   domain: FACTORY_KNOWLEDGE
@@ -697,10 +719,10 @@ modules:
   trigger_phrases:
   - PG-MOD-FACTORY
   - Sovereign Fabricator
-  - Sovereign
-  - 模組工廠
   - module_sovereign_fabricator
   usage_when: 需要建置新模組、撰寫規格白皮書、賽事合規或文書排版時
+  implementation_status: IMPLEMENTED
+  code_file_count: 13
 - module_id: PG-MOD-S-TIER-REPORT-ENGINE
   name: S Tier Report Engine
   domain: FACTORY_KNOWLEDGE
@@ -712,10 +734,10 @@ modules:
   skill_id: s-tier-report-engine
   trigger_phrases:
   - PG-MOD-S-TIER-REPORT-ENGINE
-  - Report
-  - 文書排版
   - s_tier_report_engine
   usage_when: 需要建置新模組、撰寫規格白皮書、賽事合規或文書排版時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
 - module_id: MOD_73_PITCH_ENGINE
   name: Mod 73 Pitch Engine
   domain: HUD_PITCH_PROVOST
@@ -727,9 +749,10 @@ modules:
   skill_id: mod_73_pitch_engine
   trigger_phrases:
   - MOD_73_PITCH_ENGINE
-  - Pitch
-  - 簡報演說
+  - mod 73 pitch engine
   usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 13
 - module_id: MOD_AI_MUSIC_VIDEO_PIPELINE
   name: Mod Ai Music Video Pipeline
   domain: HUD_PITCH_PROVOST
@@ -742,9 +765,9 @@ modules:
   trigger_phrases:
   - MOD_AI_MUSIC_VIDEO_PIPELINE
   - Music Video Pipeline
-  - Music
-  - 影片渲染
   usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
 - module_id: MOD_CINEMA_HOLLYWOOD_EXT
   name: Cinema Extension
   domain: HUD_PITCH_PROVOST
@@ -757,10 +780,10 @@ modules:
   trigger_phrases:
   - MOD_CINEMA_HOLLYWOOD_EXT
   - Cinema Extension
-  - Cinema
-  - 影片渲染
   - cinema_extension
   usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 16
 - module_id: MOD_TELEPROMPTER_3D
   name: Mod Teleprompter 3D
   domain: HUD_PITCH_PROVOST
@@ -772,10 +795,10 @@ modules:
   skill_id: mod-teleprompter-3d
   trigger_phrases:
   - MOD_TELEPROMPTER_3D
-  - Teleprompter
-  - 提詞字幕
-  - 3D 幾何
+  - mod teleprompter 3d
   usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
 - module_id: MOD_TYPOGRAPHY_BRIDGE
   name: Mod Typography Bridge
   domain: HUD_PITCH_PROVOST
@@ -789,13 +812,14 @@ modules:
   - MOD_TYPOGRAPHY_BRIDGE
   - Typography Bridge
   - Typography
-  - 文書排版
   usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
 - module_id: MOD_VIDEO_RENDER_ENGINE
   name: Mod Video Render Engine
   domain: HUD_PITCH_PROVOST
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\MOD_VIDEO_RENDER_ENGINE
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_VIDEO_RENDER_ENGINE
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -803,14 +827,14 @@ modules:
   trigger_phrases:
   - MOD_VIDEO_RENDER_ENGINE
   - Video Render
-  - Video
-  - 影片渲染
   usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 2
 - module_id: M_Cinematic_Blossom_Pruning_Wisdom
   name: m_cinematic_blossom_pruning_wisdom
   domain: HUD_PITCH_PROVOST
   tier: SS-TIER
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\M_Cinematic_Blossom_Pruning_Wisdom
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\M_Cinematic_Blossom_Pruning_Wisdom
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -818,14 +842,14 @@ modules:
   trigger_phrases:
   - M_Cinematic_Blossom_Pruning_Wisdom
   - Cinematic Blossom Pruning
-  - cinematic
-  - 影片渲染
   usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
 - module_id: M_Cinematic_Custom_Scene
   name: m_cinematic_custom_scene
   domain: HUD_PITCH_PROVOST
   tier: SS-TIER
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\M_Cinematic_Custom_Scene
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\M_Cinematic_Custom_Scene
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -833,9 +857,9 @@ modules:
   trigger_phrases:
   - M_Cinematic_Custom_Scene
   - Cinematic Custom Scene
-  - cinematic
-  - 影片渲染
   usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-19-CINEMA
   name: Web 3D Cinema Director
   domain: HUD_PITCH_PROVOST
@@ -848,11 +872,10 @@ modules:
   trigger_phrases:
   - PG-MOD-19-CINEMA
   - Web Cinema Director
-  - Web
-  - 影片渲染
-  - 3D 幾何
   - web_3d_cinema_director
   usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 11
 - module_id: PG-MOD-20-CINEMA2
   name: Web 3D Cinema Packaging
   domain: HUD_PITCH_PROVOST
@@ -865,11 +888,10 @@ modules:
   trigger_phrases:
   - PG-MOD-20-CINEMA2
   - Web Cinema Packaging
-  - Web
-  - 影片渲染
-  - 3D 幾何
   - web_3d_cinema_packaging
   usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 11
 - module_id: PG-MOD-42-SOVEREIGN-DEVSEC-CINEMA
   name: Sovereign Devsec Cinema Ss
   domain: HUD_PITCH_PROVOST
@@ -882,10 +904,10 @@ modules:
   trigger_phrases:
   - PG-MOD-42-SOVEREIGN-DEVSEC-CINEMA
   - Sovereign Devsec Cinema
-  - Sovereign
-  - 影片渲染
   - sovereign_devsec_cinema_ss
   usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: PG-MOD-47-TELEMETRY-DASHBOARD
   name: Mod 47 Telemetry Dashboard
   domain: HUD_PITCH_PROVOST
@@ -898,11 +920,10 @@ modules:
   trigger_phrases:
   - PG-MOD-47-TELEMETRY-DASHBOARD
   - Telemetry Dashboard
-  - Telemetry
-  - 戰情看板
-  - 顯存守衛
   - MOD_47_TELEMETRY_DASHBOARD
   usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
 - module_id: PG-MOD-53-PPT-LAYOUT-SANITIZER
   name: ppt_layout_sanitizer
   domain: HUD_PITCH_PROVOST
@@ -915,9 +936,10 @@ modules:
   trigger_phrases:
   - PG-MOD-53-PPT-LAYOUT-SANITIZER
   - Ppt Layout Sanitizer
-  - ppt
   - ppt_layout_sanitizer
   usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 10
 - module_id: PG-MOD-MISSION-DASHBOARD
   name: Mission Dashboard
   domain: HUD_PITCH_PROVOST
@@ -930,10 +952,10 @@ modules:
   trigger_phrases:
   - PG-MOD-MISSION-DASHBOARD
   - Mission Dashboard
-  - Mission
-  - 戰情看板
   - mission_dashboard
   usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-PITCH-ENGINE
   name: Pitch Engine
   domain: HUD_PITCH_PROVOST
@@ -945,10 +967,10 @@ modules:
   skill_id: mod_73_pitch_engine
   trigger_phrases:
   - PG-MOD-PITCH-ENGINE
-  - Pitch
-  - 簡報演說
   - pitch_engine
   usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
 - module_id: PG-MOD-TELEPROMPTER-STREAMER
   name: Teleprompter Streamer
   domain: HUD_PITCH_PROVOST
@@ -961,10 +983,10 @@ modules:
   trigger_phrases:
   - PG-MOD-TELEPROMPTER-STREAMER
   - Teleprompter Streamer
-  - Teleprompter
-  - 提詞字幕
   - teleprompter_streamer
   usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-UNIFIED-MISSION-COMMAND-DASHBOARD
   name: Unified Mission Command Dashboard
   domain: HUD_PITCH_PROVOST
@@ -977,10 +999,10 @@ modules:
   trigger_phrases:
   - PG-MOD-UNIFIED-MISSION-COMMAND-DASHBOARD
   - Unified Mission Command
-  - Unified
-  - 戰情看板
   - unified_mission_command_dashboard
   usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-VIDEO-AFTERMATH-STUDIO
   name: Sovereign 60FPS Video Storyboard, Vector Forensics Renderer, and 80% Title-Safe Typography Gate
   domain: HUD_PITCH_PROVOST
@@ -993,11 +1015,10 @@ modules:
   trigger_phrases:
   - PG-MOD-VIDEO-AFTERMATH-STUDIO
   - Sovereign 60Fps Video
-  - Sovereign
-  - 影片渲染
-  - 文書排版
   - aftermath_demo_video_engine
   usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: VERIFISUIT_DEMO_VIDEO_ENGINE
   name: Verifisuit Demo Video Engine
   domain: HUD_PITCH_PROVOST
@@ -1011,13 +1032,14 @@ modules:
   - VERIFISUIT_DEMO_VIDEO_ENGINE
   - Verifisuit Demo Video
   - Verifisuit
-  - 影片渲染
   usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
 - module_id: mod_blossom_pruning_wisdom
   name: mod_blossom_pruning_wisdom
   domain: HUD_PITCH_PROVOST
   tier: SS-TIER
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\mod_blossom_pruning_wisdom
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_blossom_pruning_wisdom
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1025,13 +1047,14 @@ modules:
   trigger_phrases:
   - mod_blossom_pruning_wisdom
   - Mod Blossom Pruning
-  - mod
   usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-82-SPACE-AI-INFOMOTION-LEARNER
   name: mod_space_ai_infomotion_learner
   domain: INFOMOTION_SPACE_THERMAL_ENGINE
   tier: SS-TIER-ULTIMATE
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\mod_space_ai_infomotion_learner
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_space_ai_infomotion_learner
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1039,11 +1062,10 @@ modules:
   trigger_phrases:
   - PG-MOD-82-SPACE-AI-INFOMOTION-LEARNER
   - Mod Space Infomotion
-  - mod
-  - 太空天文
-  - 技能演化
   - mod_space_ai_infomotion_learner
   usage_when: 當任務需要此模組的專屬能力時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
 - module_id: M112_Bilateral_Force_Safety_Fuse
   name: M112 Bilateral Force Safety Fuse
   domain: ORCHESTRATOR
@@ -1056,8 +1078,9 @@ modules:
   trigger_phrases:
   - M112_Bilateral_Force_Safety_Fuse
   - M112 Bilateral Force
-  - M112
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: M115_SOVEREIGN_OMNI_AEGIS_V3_SS
   name: M115 Sovereign Omni Aegis
   domain: ORCHESTRATOR
@@ -1070,10 +1093,10 @@ modules:
   trigger_phrases:
   - M115_SOVEREIGN_OMNI_AEGIS_V3_SS
   - M115 Sovereign Omni
-  - M115
-  - 桌面操控
   - M115_Sovereign_Omni_Aegis
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: MOD_4D_SPATIAL_ANCHOR
   name: Mod 4D Spatial Anchor
   domain: ORCHESTRATOR
@@ -1086,8 +1109,9 @@ modules:
   trigger_phrases:
   - MOD_4D_SPATIAL_ANCHOR
   - Spatial Anchor
-  - Spatial
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
 - module_id: MOD_72_RAPID_STRIKE
   name: Mod 72 Rapid Strike
   domain: ORCHESTRATOR
@@ -1100,8 +1124,9 @@ modules:
   trigger_phrases:
   - MOD_72_RAPID_STRIKE
   - Rapid Strike
-  - Rapid
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 27
 - module_id: MOD_75_PROVOST_MARSHAL
   name: Mod 75 Provost Marshal
   domain: ORCHESTRATOR
@@ -1114,8 +1139,9 @@ modules:
   trigger_phrases:
   - MOD_75_PROVOST_MARSHAL
   - Provost Marshal
-  - Provost
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 7
 - module_id: MOD_77_ROLE_GATE_SENTINEL
   name: Mod 77 Role Gate Sentinel
   domain: ORCHESTRATOR
@@ -1127,25 +1153,10 @@ modules:
   skill_id: pg-mod-77-role-gate-sentinel
   trigger_phrases:
   - MOD_77_ROLE_GATE_SENTINEL
-  - Role Gate Sentinel
-  - Role
+  - MOD 77 ROLE GATE SENTINEL
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
-- module_id: MOD_ADVERSARIAL_SWARM_INJECTION
-  name: Adversarial Swarm
-  domain: ORCHESTRATOR
-  tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\adversarial_swarm
-  global_setting: true
-  global_skill: true
-  activation_mode: BOTH
-  skill_id: adversarial_swarm
-  trigger_phrases:
-  - MOD_ADVERSARIAL_SWARM_INJECTION
-  - Adversarial Swarm
-  - Adversarial
-  - 多智能體
-  - adversarial_swarm
-  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
 - module_id: MOD_ADVERSARIAL_SWARM_INJECTION
   name: Mod Adversarial Swarm Injection
   domain: ORCHESTRATOR
@@ -1158,9 +1169,9 @@ modules:
   trigger_phrases:
   - MOD_ADVERSARIAL_SWARM_INJECTION
   - Adversarial Swarm Injection
-  - Adversarial
-  - 多智能體
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: MOD_AGENTIC_KYC_FORENSICS
   name: Mod Agentic Kyc Forensics
   domain: ORCHESTRATOR
@@ -1173,9 +1184,9 @@ modules:
   trigger_phrases:
   - MOD_AGENTIC_KYC_FORENSICS
   - Agentic Kyc Forensics
-  - Agentic
-  - 多智能體
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 2
 - module_id: MOD_AGENTIC_SWARM_SRE
   name: Mod Agentic Swarm Sre
   domain: ORCHESTRATOR
@@ -1188,9 +1199,9 @@ modules:
   trigger_phrases:
   - MOD_AGENTIC_SWARM_SRE
   - Agentic Swarm Sre
-  - Agentic
-  - 多智能體
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
 - module_id: MOD_AGENTIC_SYNTHESIZER
   name: Mod Agentic Synthesizer
   domain: ORCHESTRATOR
@@ -1203,14 +1214,14 @@ modules:
   trigger_phrases:
   - MOD_AGENTIC_SYNTHESIZER
   - Agentic Synthesizer
-  - Agentic
-  - 多智能體
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: MOD_AGENT_DESKTOP_AX_CORE_V5_SS
   name: Mod Agent Desktop Ax Core
   domain: ORCHESTRATOR
   tier: SS-TIER
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\mod_agent_desktop_ax_core
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_agent_desktop_ax_core
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1218,11 +1229,10 @@ modules:
   trigger_phrases:
   - MOD_AGENT_DESKTOP_AX_CORE_V5_SS
   - Agent Desktop
-  - Agent
-  - 多智能體
-  - 桌面操控
   - mod_agent_desktop_ax_core
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 13
 - module_id: MOD_AGENT_DESKTOP_DIORAMA_4D
   name: Mod Agent Desktop Diorama 4D
   domain: ORCHESTRATOR
@@ -1235,10 +1245,9 @@ modules:
   trigger_phrases:
   - MOD_AGENT_DESKTOP_DIORAMA_4D
   - Agent Desktop Diorama
-  - Agent
-  - 多智能體
-  - 桌面操控
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
 - module_id: MOD_ALEXA_MCP_SERVER
   name: Mod Alexa Mcp Server
   domain: ORCHESTRATOR
@@ -1251,8 +1260,9 @@ modules:
   trigger_phrases:
   - MOD_ALEXA_MCP_SERVER
   - Alexa Mcp Server
-  - Alexa
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
 - module_id: MOD_AMD_RAG_NEXUS_CORE
   name: Mod Amd Rag Nexus Core
   domain: ORCHESTRATOR
@@ -1265,8 +1275,9 @@ modules:
   trigger_phrases:
   - MOD_AMD_RAG_NEXUS_CORE
   - Amd Rag Nexus
-  - Amd
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
 - module_id: MOD_ARC_PRIZE_AGI3_ENGINE
   name: Mod Arc Prize Agi3 Engine
   domain: ORCHESTRATOR
@@ -1279,23 +1290,9 @@ modules:
   trigger_phrases:
   - MOD_ARC_PRIZE_AGI3_ENGINE
   - Arc Prize Agi3
-  - Arc
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
-- module_id: MOD_AUTONOMOUS_HACKATHON_DIRECTOR
-  name: Hackathon Director
-  domain: ORCHESTRATOR
-  tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\hackathon_director
-  global_setting: true
-  global_skill: true
-  activation_mode: BOTH
-  skill_id: hackathon_director
-  trigger_phrases:
-  - MOD_AUTONOMOUS_HACKATHON_DIRECTOR
-  - Hackathon Director
-  - Hackathon
-  - hackathon_director
-  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
 - module_id: MOD_AUTONOMOUS_HACKATHON_DIRECTOR
   name: Mod Autonomous Hackathon Director
   domain: ORCHESTRATOR
@@ -1308,8 +1305,9 @@ modules:
   trigger_phrases:
   - MOD_AUTONOMOUS_HACKATHON_DIRECTOR
   - Autonomous Hackathon Director
-  - Autonomous
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: MOD_C1_UI_TELEMETRY_BRIDGE
   name: Mod C1 Ui Telemetry Bridge
   domain: ORCHESTRATOR
@@ -1322,10 +1320,9 @@ modules:
   trigger_phrases:
   - MOD_C1_UI_TELEMETRY_BRIDGE
   - Telemetry Bridge
-  - Telemetry
-  - 戰情看板
-  - 顯存守衛
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: MOD_CHI_BENCH_HEALTHCARE_AGENT
   name: Mod Chi Bench Healthcare Agent
   domain: ORCHESTRATOR
@@ -1338,25 +1335,10 @@ modules:
   trigger_phrases:
   - MOD_CHI_BENCH_HEALTHCARE_AGENT
   - Chi Bench Healthcare
-  - Chi
-  - 多智能體
   - 醫療生醫
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
-- module_id: MOD_CHRONO_PREDICTIVE_SHIELD
-  name: Chrono Predictive Shield
-  domain: ORCHESTRATOR
-  tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\chrono_predictive_shield
-  global_setting: true
-  global_skill: true
-  activation_mode: BOTH
-  skill_id: chrono_predictive_shield
-  trigger_phrases:
-  - MOD_CHRONO_PREDICTIVE_SHIELD
-  - Chrono Predictive Shield
-  - Chrono
-  - chrono_predictive_shield
-  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
 - module_id: MOD_CHRONO_PREDICTIVE_SHIELD
   name: Mod Chrono Predictive Shield
   domain: ORCHESTRATOR
@@ -1369,8 +1351,9 @@ modules:
   trigger_phrases:
   - MOD_CHRONO_PREDICTIVE_SHIELD
   - Chrono Predictive Shield
-  - Chrono
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: MOD_COGNITIVE_EVOLUTION_40
   name: Mod Cognitive Evolution 40
   domain: ORCHESTRATOR
@@ -1385,6 +1368,8 @@ modules:
   - Cognitive Evolution
   - Cognitive
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 47
 - module_id: MOD_CORTENSOR_AGENTIC_SDK
   name: Mod Cortensor Agentic Sdk
   domain: ORCHESTRATOR
@@ -1398,8 +1383,9 @@ modules:
   - MOD_CORTENSOR_AGENTIC_SDK
   - Cortensor Agentic Sdk
   - Cortensor
-  - 多智能體
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: MOD_CROSS_DOMAIN_SYNTHESIS_ENGINE
   name: Mod Cross Domain Synthesis Engine
   domain: ORCHESTRATOR
@@ -1412,8 +1398,9 @@ modules:
   trigger_phrases:
   - MOD_CROSS_DOMAIN_SYNTHESIS_ENGINE
   - Cross Domain Synthesis
-  - Cross
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: MOD_ENV_CHASSIS_BUS
   name: Mod Env Chassis Bus
   domain: ORCHESTRATOR
@@ -1426,9 +1413,9 @@ modules:
   trigger_phrases:
   - MOD_ENV_CHASSIS_BUS
   - Env Chassis Bus
-  - Env
-  - 車載匯流排
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: MOD_FUSED_KERNEL_CORE
   name: Mod Fused Kernel Core
   domain: ORCHESTRATOR
@@ -1441,8 +1428,9 @@ modules:
   trigger_phrases:
   - MOD_FUSED_KERNEL_CORE
   - Fused Kernel
-  - Fused
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
 - module_id: MOD_GEMMA4_CODING_AGENT
   name: Mod Gemma4 Coding Agent
   domain: ORCHESTRATOR
@@ -1455,9 +1443,9 @@ modules:
   trigger_phrases:
   - MOD_GEMMA4_CODING_AGENT
   - Gemma4 Coding Agent
-  - Gemma4
-  - 多智能體
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
 - module_id: MOD_GLOBAL_NO1_SUPREMACY
   name: Mod Global No1 Supremacy
   domain: ORCHESTRATOR
@@ -1470,8 +1458,9 @@ modules:
   trigger_phrases:
   - MOD_GLOBAL_NO1_SUPREMACY
   - Global No1 Supremacy
-  - Global
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 34
 - module_id: MOD_JARVIS_DESK_VISION_MODE
   name: Mod Jarvis Desk Vision Mode
   domain: ORCHESTRATOR
@@ -1484,8 +1473,9 @@ modules:
   trigger_phrases:
   - MOD_JARVIS_DESK_VISION_MODE
   - Jarvis Desk Vision
-  - Jarvis
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
 - module_id: MOD_LLM_FINGERPRINT_CLASSIFIER
   name: Mod Llm Fingerprint Classifier
   domain: ORCHESTRATOR
@@ -1498,22 +1488,9 @@ modules:
   trigger_phrases:
   - MOD_LLM_FINGERPRINT_CLASSIFIER
   - Llm Fingerprint Classifier
-  - Llm
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
-- module_id: MOD_MASYAF_EXECUTION_COUNTER
-  name: Mod Masyaf Execution Counter
-  domain: ORCHESTRATOR
-  tier: LEVEL-2
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\mod_masyaf_execution_counter
-  global_setting: true
-  global_skill: true
-  activation_mode: BOTH
-  skill_id: mod-masyaf-execution-counter
-  trigger_phrases:
-  - MOD_MASYAF_EXECUTION_COUNTER
-  - Masyaf Execution Counter
-  - Masyaf
-  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
 - module_id: MOD_MOZILLA_OTARI_GATEWAY
   name: Mod Mozilla Otari Gateway
   domain: ORCHESTRATOR
@@ -1526,8 +1503,9 @@ modules:
   trigger_phrases:
   - MOD_MOZILLA_OTARI_GATEWAY
   - Mozilla Otari Gateway
-  - Mozilla
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: MOD_NEURAL_GRAVITY_MANIFOLD
   name: Mod Neural Gravity Manifold
   domain: ORCHESTRATOR
@@ -1540,23 +1518,9 @@ modules:
   trigger_phrases:
   - MOD_NEURAL_GRAVITY_MANIFOLD
   - Neural Gravity Manifold
-  - Neural
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
-- module_id: MOD_NEURAL_GRAVITY_MANIFOLD
-  name: Neural Gravity Manifold
-  domain: ORCHESTRATOR
-  tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\neural_gravity_manifold
-  global_setting: true
-  global_skill: true
-  activation_mode: BOTH
-  skill_id: neural_gravity_manifold
-  trigger_phrases:
-  - MOD_NEURAL_GRAVITY_MANIFOLD
-  - Neural Gravity Manifold
-  - Neural
-  - neural_gravity_manifold
-  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: MOD_OMNI_CONTEST_CREATIVE_ENGINE
   name: Mod Omni Contest Creative Engine
   domain: ORCHESTRATOR
@@ -1569,9 +1533,9 @@ modules:
   trigger_phrases:
   - MOD_OMNI_CONTEST_CREATIVE_ENGINE
   - Omni Contest Creative
-  - Omni
-  - 桌面操控
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
 - module_id: MOD_OMNI_HAND_BRIDGE
   name: Phantom Omni Hand
   domain: ORCHESTRATOR
@@ -1584,10 +1548,10 @@ modules:
   trigger_phrases:
   - MOD_OMNI_HAND_BRIDGE
   - Phantom Omni Hand
-  - Phantom
-  - 桌面操控
   - phantom_omni_hand
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 11
 - module_id: MOD_OPERATION_SOVEREIGN_DOMINION
   name: Mod Operation Sovereign Dominion
   domain: ORCHESTRATOR
@@ -1602,21 +1566,8 @@ modules:
   - Operation Sovereign Dominion
   - Operation
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
-- module_id: MOD_OPERATION_SOVEREIGN_DOMINION
-  name: Operation Sovereign Dominion
-  domain: ORCHESTRATOR
-  tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\operation_sovereign_dominion
-  global_setting: true
-  global_skill: true
-  activation_mode: BOTH
-  skill_id: operation_sovereign_dominion
-  trigger_phrases:
-  - MOD_OPERATION_SOVEREIGN_DOMINION
-  - Operation Sovereign Dominion
-  - Operation
-  - operation_sovereign_dominion
-  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: MOD_PHANTOM_SOVEREIGN_APEX_SS
   name: Mod Phantom Sovereign Apex Ss
   domain: ORCHESTRATOR
@@ -1629,8 +1580,9 @@ modules:
   trigger_phrases:
   - MOD_PHANTOM_SOVEREIGN_APEX_SS
   - Phantom Sovereign Apex
-  - Phantom
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: MOD_PIPELINE_DUAL_STREAM
   name: Mod Pipeline Dual Stream
   domain: ORCHESTRATOR
@@ -1643,8 +1595,9 @@ modules:
   trigger_phrases:
   - MOD_PIPELINE_DUAL_STREAM
   - Pipeline Dual Stream
-  - Pipeline
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
 - module_id: MOD_PURE_RL_ADVERSARIAL_SWARM
   name: Mod Pure Rl Adversarial Swarm
   domain: ORCHESTRATOR
@@ -1657,9 +1610,9 @@ modules:
   trigger_phrases:
   - MOD_PURE_RL_ADVERSARIAL_SWARM
   - Pure Adversarial Swarm
-  - Pure
-  - 多智能體
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 2
 - module_id: MOD_QUANTUM_CIRCUIT_COMPILER
   name: Mod Quantum Circuit Compiler
   domain: ORCHESTRATOR
@@ -1672,9 +1625,9 @@ modules:
   trigger_phrases:
   - MOD_QUANTUM_CIRCUIT_COMPILER
   - Quantum Circuit Compiler
-  - Quantum
-  - 量子運算
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
 - module_id: MOD_QUANTUM_SWARM_ROUTER
   name: Mod Quantum Swarm Router
   domain: ORCHESTRATOR
@@ -1687,11 +1640,9 @@ modules:
   trigger_phrases:
   - MOD_QUANTUM_SWARM_ROUTER
   - Quantum Swarm Router
-  - Quantum
-  - 多智能體
-  - 量子運算
-  - 調度路由
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: MOD_SOLANA_DVP_FSM
   name: Mod Solana Dvp Fsm
   domain: ORCHESTRATOR
@@ -1704,8 +1655,9 @@ modules:
   trigger_phrases:
   - MOD_SOLANA_DVP_FSM
   - Solana Dvp Fsm
-  - Solana
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
 - module_id: MOD_SPLUNK_TELEMETRY_BRIDGE
   name: Mod Splunk Telemetry Bridge
   domain: ORCHESTRATOR
@@ -1718,10 +1670,9 @@ modules:
   trigger_phrases:
   - MOD_SPLUNK_TELEMETRY_BRIDGE
   - Splunk Telemetry Bridge
-  - Splunk
-  - 戰情看板
-  - 顯存守衛
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
 - module_id: MOD_SYNAPSE_QUANTUM_ENTANGLEMENT
   name: Mod Synapse Quantum Entanglement
   domain: ORCHESTRATOR
@@ -1734,25 +1685,9 @@ modules:
   trigger_phrases:
   - MOD_SYNAPSE_QUANTUM_ENTANGLEMENT
   - Synapse Quantum Entanglement
-  - Synapse
-  - 量子運算
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
-- module_id: MOD_SYNAPSE_QUANTUM_ENTANGLEMENT
-  name: Synapse Quantum Entanglement
-  domain: ORCHESTRATOR
-  tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\synapse_quantum_entanglement
-  global_setting: true
-  global_skill: true
-  activation_mode: BOTH
-  skill_id: synapse_quantum_entanglement
-  trigger_phrases:
-  - MOD_SYNAPSE_QUANTUM_ENTANGLEMENT
-  - Synapse Quantum Entanglement
-  - Synapse
-  - 量子運算
-  - synapse_quantum_entanglement
-  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: MOD_TELEMETRY_VRAM_GUARD
   name: Mod Telemetry Vram Guard
   domain: ORCHESTRATOR
@@ -1765,10 +1700,9 @@ modules:
   trigger_phrases:
   - MOD_TELEMETRY_VRAM_GUARD
   - Telemetry Vram Guard
-  - Telemetry
-  - 戰情看板
-  - 顯存守衛
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 15
 - module_id: MOD_TENSOR_FUSION_VORTEX
   name: Mod Tensor Fusion Vortex
   domain: ORCHESTRATOR
@@ -1781,8 +1715,9 @@ modules:
   trigger_phrases:
   - MOD_TENSOR_FUSION_VORTEX
   - Tensor Fusion Vortex
-  - Tensor
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: MOD_TERRAIN_FLORA_DYN
   name: Mod Terrain Flora Dyn
   domain: ORCHESTRATOR
@@ -1794,10 +1729,11 @@ modules:
   skill_id: mod-terrain-flora-dyn
   trigger_phrases:
   - MOD_TERRAIN_FLORA_DYN
-  - Terrain Flora Dyn
-  - Terrain
-  - LoRA 微調
+  - Terrain Flora Dynamics
+  - 地形植物動力
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
 - module_id: MOD_TEST_TIME_COMPUTE_ROUTER
   name: Mod Test Time Compute Router
   domain: ORCHESTRATOR
@@ -1810,9 +1746,9 @@ modules:
   trigger_phrases:
   - MOD_TEST_TIME_COMPUTE_ROUTER
   - Test Time Compute
-  - Test
-  - 調度路由
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 2
 - module_id: MOD_TITANPAY_CORE
   name: Mod Titanpay Core
   domain: ORCHESTRATOR
@@ -1824,8 +1760,10 @@ modules:
   skill_id: mod-titanpay-core
   trigger_phrases:
   - MOD_TITANPAY_CORE
-  - Titanpay
+  - mod titanpay core
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
 - module_id: MOD_TYPESETTING_SCROLL
   name: Mod Typesetting Scroll
   domain: ORCHESTRATOR
@@ -1839,8 +1777,9 @@ modules:
   - MOD_TYPESETTING_SCROLL
   - Typesetting Scroll
   - Typesetting
-  - 文書排版
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 47
 - module_id: PG-MOD-00-SOVEREIGN-CNS-CHARTER
   name: Sovereign Cns Charter Bootloader
   domain: ORCHESTRATOR
@@ -1853,9 +1792,10 @@ modules:
   trigger_phrases:
   - PG-MOD-00-SOVEREIGN-CNS-CHARTER
   - Sovereign Cns Charter
-  - Sovereign
   - sovereign_cns_charter_bootloader
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
 - module_id: PG-MOD-15-FORCE
   name: Force Tactile Sandbox
   domain: ORCHESTRATOR
@@ -1868,9 +1808,10 @@ modules:
   trigger_phrases:
   - PG-MOD-15-FORCE
   - Force Tactile Sandbox
-  - Force
   - force_tactile_sandbox
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-18-EYE
   name: Spatial Vision Eye
   domain: ORCHESTRATOR
@@ -1883,9 +1824,10 @@ modules:
   trigger_phrases:
   - PG-MOD-18-EYE
   - Spatial Vision Eye
-  - Spatial
   - spatial_vision_eye
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-26-TOKEN-SWARM
   name: Hybrid Token Swarm
   domain: ORCHESTRATOR
@@ -1898,10 +1840,10 @@ modules:
   trigger_phrases:
   - PG-MOD-26-TOKEN-SWARM
   - Hybrid Token Swarm
-  - Hybrid
-  - 多智能體
   - hybrid_token_swarm
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 21
 - module_id: PG-MOD-27-MACRO-CLOSURE
   name: Global Macro Integration
   domain: ORCHESTRATOR
@@ -1914,9 +1856,10 @@ modules:
   trigger_phrases:
   - PG-MOD-27-MACRO-CLOSURE
   - Global Macro Integration
-  - Global
   - global_macro_integration
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 12
 - module_id: PG-MOD-28
   name: Abudhabi Health Edge Guard
   domain: ORCHESTRATOR
@@ -1928,12 +1871,11 @@ modules:
   skill_id: abudhabi-health-edge-guard
   trigger_phrases:
   - PG-MOD-28
-  - Abudhabi Health Edge
-  - Abudhabi
-  - 顯存守衛
-  - 醫療生醫
-  - abudhabi_health_edge_guard
+  - Abudhabi Health Edge Guard
+  - 阿布達比醫療邊緣
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-29-MOLD
   name: Mod Mold Engine
   domain: ORCHESTRATOR
@@ -1945,9 +1887,10 @@ modules:
   skill_id: mod-mold-engine
   trigger_phrases:
   - PG-MOD-29-MOLD
-  - Mold
   - MOD_MOLD_ENGINE
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
 - module_id: PG-MOD-29-SELF-EVOLVE
   name: Autonomous Self Play Evolver
   domain: ORCHESTRATOR
@@ -1960,25 +1903,26 @@ modules:
   trigger_phrases:
   - PG-MOD-29-SELF-EVOLVE
   - Autonomous Self Play
-  - Autonomous
-  - 技能演化
   - autonomous_self_play_evolver
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-31-DYNAMIC-DIAGRAM
   name: Dynamic Interactive Diagram & 4K Billboard Pro Studio Engine
   domain: ORCHESTRATOR
   tier: SS-TIER
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\dynamic_diagram_engine
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\dynamic_diagram_engine
   global_setting: true
   global_skill: true
   activation_mode: BOTH
   skill_id: dynamic-diagram-engine
   trigger_phrases:
   - PG-MOD-31-DYNAMIC-DIAGRAM
-  - Dynamic Interactive Diagram
-  - Dynamic
-  - dynamic_diagram_engine
+  - Dynamic Interactive Diagram Engine
+  - 動態互動圖表引擎
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 11
 - module_id: PG-MOD-37-OPTO-ELECTRO-COUPLING
   name: Mod Opto Electro Coupling
   domain: ORCHESTRATOR
@@ -1991,9 +1935,10 @@ modules:
   trigger_phrases:
   - PG-MOD-37-OPTO-ELECTRO-COUPLING
   - Opto Electro Coupling
-  - Opto
   - MOD_OPTO_ELECTRO_COUPLING
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-37-POSE-PRIOR-ENGINE
   name: Pose Prior Control Engine
   domain: ORCHESTRATOR
@@ -2006,9 +1951,10 @@ modules:
   trigger_phrases:
   - PG-MOD-37-POSE-PRIOR-ENGINE
   - Pose Prior Control
-  - Pose
   - pose_prior_control_engine
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 7
 - module_id: PG-MOD-38-ATMOS-PHYS-FIELD
   name: Mod Atmos Phys Field
   domain: ORCHESTRATOR
@@ -2021,9 +1967,10 @@ modules:
   trigger_phrases:
   - PG-MOD-38-ATMOS-PHYS-FIELD
   - Atmos Phys Field
-  - Atmos
   - MOD_ATMOS_PHYS_FIELD
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 16
 - module_id: PG-MOD-40-SOVEREIGN-AI-AUTONOMY
   name: Sovereign Ai Autonomy
   domain: ORCHESTRATOR
@@ -2036,9 +1983,10 @@ modules:
   trigger_phrases:
   - PG-MOD-40-SOVEREIGN-AI-AUTONOMY
   - Sovereign Autonomy
-  - Sovereign
   - sovereign_ai_autonomy
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 7
 - module_id: PG-MOD-40-TERNARY-KERNEL
   name: Mod 40 Ternary Kernel
   domain: ORCHESTRATOR
@@ -2051,9 +1999,10 @@ modules:
   trigger_phrases:
   - PG-MOD-40-TERNARY-KERNEL
   - Ternary Kernel
-  - Ternary
   - MOD_40_TERNARY_KERNEL
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: PG-MOD-41-RLVR-REASONER
   name: Mod 41 Rlvr Reasoner
   domain: ORCHESTRATOR
@@ -2066,9 +2015,10 @@ modules:
   trigger_phrases:
   - PG-MOD-41-RLVR-REASONER
   - Rlvr Reasoner
-  - Rlvr
   - MOD_41_RLVR_REASONER
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: PG-MOD-43-SOVEREIGN-SSOT-CROSSING-V2-SS
   name: Sovereign Ssot Crossing
   domain: ORCHESTRATOR
@@ -2081,9 +2031,10 @@ modules:
   trigger_phrases:
   - PG-MOD-43-SOVEREIGN-SSOT-CROSSING-V2-SS
   - Sovereign Ssot Crossing
-  - Sovereign
   - sovereign_ssot_crossing
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: PG-MOD-47-AUTO-SUBMISSION-MATRIX
   name: Global Hackathon Auto Submission Matrix
   domain: ORCHESTRATOR
@@ -2096,14 +2047,15 @@ modules:
   trigger_phrases:
   - PG-MOD-47-AUTO-SUBMISSION-MATRIX
   - Global Hackathon Auto
-  - Global
   - global_hackathon_auto_submission_matrix
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 11
 - module_id: PG-MOD-48-CHLOE-CONTEXT-DUB
   name: M320 Chloe Context Dub
   domain: ORCHESTRATOR
   tier: LEVEL-2-SIL-VERIFIED
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\M320_CHLOE_CONTEXT_DUB
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\M320_CHLOE_CONTEXT_DUB
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2111,9 +2063,10 @@ modules:
   trigger_phrases:
   - PG-MOD-48-CHLOE-CONTEXT-DUB
   - M320 Chloe Context
-  - M320
   - M320_CHLOE_CONTEXT_DUB
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 17
 - module_id: PG-MOD-49-STATELESS-ANTI-OVERLOAD
   name: Stateless Anti Overload Guard
   domain: ORCHESTRATOR
@@ -2127,9 +2080,10 @@ modules:
   - PG-MOD-49-STATELESS-ANTI-OVERLOAD
   - Stateless Anti Overload
   - Stateless
-  - 顯存守衛
   - stateless_anti_overload_guard
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
 - module_id: PG-MOD-4D-SPATIOTEMPORAL-ANCHOR
   name: 4D Spatiotemporal Anchor
   domain: ORCHESTRATOR
@@ -2145,6 +2099,8 @@ modules:
   - Spatiotemporal
   - 4d_spatiotemporal_anchor
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 16
 - module_id: PG-MOD-50-SINGULARITY-AX-BRIDGE
   name: Singularity Ax Nerve Bridge
   domain: ORCHESTRATOR
@@ -2157,10 +2113,10 @@ modules:
   trigger_phrases:
   - PG-MOD-50-SINGULARITY-AX-BRIDGE
   - Singularity Nerve Bridge
-  - Singularity
-  - 桌面操控
   - singularity_ax_nerve_bridge
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: PG-MOD-51-SINGULARITY-DREAM-DAEMON
   name: Singularity Nocturnal Dream Daemon
   domain: ORCHESTRATOR
@@ -2173,9 +2129,10 @@ modules:
   trigger_phrases:
   - PG-MOD-51-SINGULARITY-DREAM-DAEMON
   - Singularity Nocturnal Dream
-  - Singularity
   - singularity_nocturnal_dream_daemon
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: PG-MOD-56-COLOSSEUM-CODEX
   name: Colosseum Codex Nexus
   domain: ORCHESTRATOR
@@ -2191,6 +2148,8 @@ modules:
   - Colosseum
   - colosseum_codex_nexus
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
 - module_id: PG-MOD-57-FDE-HYBRID-QNX-NEXUS
   name: Fde Hybrid Qnx Nexus
   domain: ORCHESTRATOR
@@ -2203,9 +2162,10 @@ modules:
   trigger_phrases:
   - PG-MOD-57-FDE-HYBRID-QNX-NEXUS
   - Fde Hybrid Qnx
-  - Fde
   - fde_hybrid_qnx_nexus
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
 - module_id: PG-MOD-58-KK2049-SUPER-INDIVIDUAL
   name: Kk2049 Super Individual Nexus
   domain: ORCHESTRATOR
@@ -2218,9 +2178,10 @@ modules:
   trigger_phrases:
   - PG-MOD-58-KK2049-SUPER-INDIVIDUAL
   - Kk2049 Super Individual
-  - Kk2049
   - kk2049_super_individual_nexus
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-61-AGENT-FULLSTACK-NEXUS
   name: Agent Fullstack Nexus
   domain: ORCHESTRATOR
@@ -2233,10 +2194,10 @@ modules:
   trigger_phrases:
   - PG-MOD-61-AGENT-FULLSTACK-NEXUS
   - Agent Fullstack Nexus
-  - Agent
-  - 多智能體
   - agent_fullstack_nexus
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 26
 - module_id: PG-MOD-63-NEXUS-FIVE-PILLAR-FUSION
   name: Nexus Five Pillar Fusion
   domain: ORCHESTRATOR
@@ -2249,9 +2210,10 @@ modules:
   trigger_phrases:
   - PG-MOD-63-NEXUS-FIVE-PILLAR-FUSION
   - Nexus Five Pillar
-  - Nexus
   - nexus_five_pillar_fusion
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-66-AUTONOMOUS-TOOL-GENESIS
   name: Autonomous Tool Genesis
   domain: ORCHESTRATOR
@@ -2264,9 +2226,10 @@ modules:
   trigger_phrases:
   - PG-MOD-66-AUTONOMOUS-TOOL-GENESIS
   - Autonomous Tool Genesis
-  - Autonomous
   - autonomous_tool_genesis
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 10
 - module_id: PG-MOD-ADVERSARIAL-DREAMING-ENGINE
   name: Adversarial Dreaming Engine
   domain: ORCHESTRATOR
@@ -2279,9 +2242,10 @@ modules:
   trigger_phrases:
   - PG-MOD-ADVERSARIAL-DREAMING-ENGINE
   - Adversarial Dreaming
-  - Adversarial
   - adversarial_dreaming_engine
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
 - module_id: PG-MOD-AI-PROVENANCE-GATE
   name: Pg-Mod-Ai-Provenance-Gate
   domain: ORCHESTRATOR
@@ -2296,6 +2260,8 @@ modules:
   - Provenance Gate
   - Provenance
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
 - module_id: PG-MOD-AUTO-SUBMIT
   name: Auto Submit
   domain: ORCHESTRATOR
@@ -2308,9 +2274,10 @@ modules:
   trigger_phrases:
   - PG-MOD-AUTO-SUBMIT
   - Auto Submit
-  - Auto
   - auto_submit
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-AUTONOMOUS-AGENT-SWARM-WAR-ROOM
   name: Autonomous Agent Swarm War Room
   domain: ORCHESTRATOR
@@ -2323,10 +2290,10 @@ modules:
   trigger_phrases:
   - PG-MOD-AUTONOMOUS-AGENT-SWARM-WAR-ROOM
   - Autonomous Agent Swarm
-  - Autonomous
-  - 多智能體
   - autonomous_agent_swarm_war_room
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-AUTONOMOUS-COMMERCE-NODE
   name: Autonomous Commerce Node
   domain: ORCHESTRATOR
@@ -2339,9 +2306,10 @@ modules:
   trigger_phrases:
   - PG-MOD-AUTONOMOUS-COMMERCE-NODE
   - Autonomous Commerce Node
-  - Autonomous
   - autonomous_commerce_node
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
 - module_id: PG-MOD-AUTONOMOUS-ORGANISM
   name: Autonomous Organism
   domain: ORCHESTRATOR
@@ -2354,9 +2322,10 @@ modules:
   trigger_phrases:
   - PG-MOD-AUTONOMOUS-ORGANISM
   - Autonomous Organism
-  - Autonomous
   - autonomous_organism
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 10
 - module_id: PG-MOD-CERTIFICATION-ARTIFACT-GENERATOR
   name: Certification Artifact Generator
   domain: ORCHESTRATOR
@@ -2372,6 +2341,8 @@ modules:
   - Certification
   - certification_artifact_generator
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
 - module_id: PG-MOD-CERTIFIED-CHASSIS-ECU
   name: Certified Chassis Ecu
   domain: ORCHESTRATOR
@@ -2385,9 +2356,10 @@ modules:
   - PG-MOD-CERTIFIED-CHASSIS-ECU
   - Certified Chassis Ecu
   - Certified
-  - 車載匯流排
   - certified_chassis_ecu
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
 - module_id: PG-MOD-CIRCUIT-ANALYST
   name: Pg-Mod-Circuit-Analyst
   domain: ORCHESTRATOR
@@ -2399,10 +2371,11 @@ modules:
   skill_id: pg-mod-circuit-analyst
   trigger_phrases:
   - PG-MOD-CIRCUIT-ANALYST
-  - Circuit Analyst
-  - Circuit
-  - 量子運算
+  - Circuit Analyst Engine
+  - 電路分析師
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 7
 - module_id: PG-MOD-EVOLUTION-SUITE
   name: Phantom Evolution Suite
   domain: ORCHESTRATOR
@@ -2415,24 +2388,10 @@ modules:
   trigger_phrases:
   - PG-MOD-EVOLUTION-SUITE
   - Phantom Evolution Suite
-  - Phantom
   - phantom_evolution_suite
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
-- module_id: PG-MOD-FACTORY
-  name: Sovereign Fabricator
-  domain: ORCHESTRATOR
-  tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\sovereign_fabricator
-  global_setting: true
-  global_skill: true
-  activation_mode: BOTH
-  skill_id: pg-module-sovereign-fabricator
-  trigger_phrases:
-  - PG-MOD-FACTORY
-  - Sovereign Fabricator
-  - Sovereign
-  - sovereign_fabricator
-  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
 - module_id: PG-MOD-FLAGSHIP-DRIVE-BY-WIRE-CCU
   name: Flagship Drive By Wire Ccu
   domain: ORCHESTRATOR
@@ -2445,9 +2404,10 @@ modules:
   trigger_phrases:
   - PG-MOD-FLAGSHIP-DRIVE-BY-WIRE-CCU
   - Flagship Drive Wire
-  - Flagship
   - flagship_drive_by_wire_ccu
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 2
 - module_id: PG-MOD-HUMANOID-DIFFUSION-POLICY
   name: Humanoid Diffusion Policy
   domain: ORCHESTRATOR
@@ -2460,9 +2420,10 @@ modules:
   trigger_phrases:
   - PG-MOD-HUMANOID-DIFFUSION-POLICY
   - Humanoid Diffusion Policy
-  - Humanoid
   - humanoid_diffusion_policy
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: PG-MOD-HUMANOID-SAFETY-CAGE
   name: Humanoid Safety Cage
   domain: ORCHESTRATOR
@@ -2475,9 +2436,10 @@ modules:
   trigger_phrases:
   - PG-MOD-HUMANOID-SAFETY-CAGE
   - Humanoid Safety Cage
-  - Humanoid
   - humanoid_safety_cage
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: PG-MOD-HW-INTERCEPTOR
   name: Mod Hw Interceptor
   domain: ORCHESTRATOR
@@ -2492,6 +2454,8 @@ modules:
   - Interceptor
   - MOD_HW_INTERCEPTOR
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
 - module_id: PG-MOD-LORA-ENGINE
   name: Lora Hot Swap Engine
   domain: ORCHESTRATOR
@@ -2504,10 +2468,10 @@ modules:
   trigger_phrases:
   - PG-MOD-LORA-ENGINE
   - Lora Hot Swap
-  - Lora
-  - LoRA 微調
   - lora_hot_swap_engine
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 13
 - module_id: PG-MOD-MASTER
   name: Master Sovereign Project
   domain: ORCHESTRATOR
@@ -2520,9 +2484,10 @@ modules:
   trigger_phrases:
   - PG-MOD-MASTER
   - Master Sovereign Project
-  - Master
   - master_sovereign_project
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 12
 - module_id: PG-MOD-NEURAL-FEEDBACK
   name: Neural Feedback Synapse
   domain: ORCHESTRATOR
@@ -2535,9 +2500,10 @@ modules:
   trigger_phrases:
   - PG-MOD-NEURAL-FEEDBACK
   - Neural Feedback Synapse
-  - Neural
   - neural_feedback_synapse
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
 - module_id: PG-MOD-PHYS-BMS
   name: Phys Bms Engine
   domain: ORCHESTRATOR
@@ -2550,10 +2516,10 @@ modules:
   trigger_phrases:
   - PG-MOD-PHYS-BMS
   - Phys Bms
-  - Phys
-  - 電池熱管理
   - phys_bms_engine
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
 - module_id: PG-MOD-PHYS-QUAD-TITAN
   name: Physical Quad Titan
   domain: ORCHESTRATOR
@@ -2566,9 +2532,10 @@ modules:
   trigger_phrases:
   - PG-MOD-PHYS-QUAD-TITAN
   - Physical Quad Titan
-  - Physical
   - physical_quad_titan
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
 - module_id: PG-MOD-PHYSICAL-FOUNDATION
   name: Pg-Mod-Physical-Foundation
   domain: ORCHESTRATOR
@@ -2581,8 +2548,9 @@ modules:
   trigger_phrases:
   - PG-MOD-PHYSICAL-FOUNDATION
   - Physical Foundation
-  - Physical
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-PRODUCT-MODULAR-EDC
   name: Product Modular Edc
   domain: ORCHESTRATOR
@@ -2595,9 +2563,10 @@ modules:
   trigger_phrases:
   - PG-MOD-PRODUCT-MODULAR-EDC
   - Product Modular Edc
-  - Product
   - product_modular_edc
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 11
 - module_id: PG-MOD-RUST-SPINAL-FOC-FIRMWARE
   name: Rust Spinal Foc Firmware
   domain: ORCHESTRATOR
@@ -2610,10 +2579,10 @@ modules:
   trigger_phrases:
   - PG-MOD-RUST-SPINAL-FOC-FIRMWARE
   - Rust Spinal Foc
-  - Rust
-  - 馬達控制
   - rust_spinal_foc_firmware
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-SAMPLER-ENGINE
   name: Sampler Engine
   domain: ORCHESTRATOR
@@ -2625,9 +2594,10 @@ modules:
   skill_id: pg-sampler-engine
   trigger_phrases:
   - PG-MOD-SAMPLER-ENGINE
-  - Sampler
   - sampler_engine
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
 - module_id: PG-MOD-SOVEREIGN-FORGE-NEXUS
   name: Sovereign Forge Nexus
   domain: ORCHESTRATOR
@@ -2640,10 +2610,10 @@ modules:
   trigger_phrases:
   - PG-MOD-SOVEREIGN-FORGE-NEXUS
   - Sovereign Forge Nexus
-  - Sovereign
-  - 模組工廠
   - sovereign_forge_nexus
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 2
 - module_id: PG-MOD-SOVEREIGN-UNIFIED-GRID
   name: Phantom Unified Grid Core
   domain: ORCHESTRATOR
@@ -2656,9 +2626,10 @@ modules:
   trigger_phrases:
   - PG-MOD-SOVEREIGN-UNIFIED-GRID
   - Phantom Unified Grid
-  - Phantom
   - phantom_unified_grid_core
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
 - module_id: PG-MOD-SS-NEXUS-GENESIS
   name: Phantom Ss Nexus Genesis
   domain: ORCHESTRATOR
@@ -2671,9 +2642,10 @@ modules:
   trigger_phrases:
   - PG-MOD-SS-NEXUS-GENESIS
   - Phantom Nexus Genesis
-  - Phantom
   - phantom_ss_nexus_genesis
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: PG-MOD-STATE-QUEUE-DAEMON
   name: State Queue Daemon
   domain: ORCHESTRATOR
@@ -2686,9 +2658,10 @@ modules:
   trigger_phrases:
   - PG-MOD-STATE-QUEUE-DAEMON
   - State Queue Daemon
-  - State
   - state_queue_daemon
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 21
 - module_id: PG-MOD-SUPER-AUTONOMOUS-AGENT
   name: Super Autonomous Agent
   domain: ORCHESTRATOR
@@ -2701,10 +2674,10 @@ modules:
   trigger_phrases:
   - PG-MOD-SUPER-AUTONOMOUS-AGENT
   - Super Autonomous Agent
-  - Super
-  - 多智能體
   - super_autonomous_agent
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
 - module_id: PG-MOD-SWARM-WAR-ROOM
   name: Swarm War Room
   domain: ORCHESTRATOR
@@ -2717,10 +2690,10 @@ modules:
   trigger_phrases:
   - PG-MOD-SWARM-WAR-ROOM
   - Swarm War Room
-  - Swarm
-  - 多智能體
   - swarm_war_room
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-TRI-BRAIN-NEXUS
   name: Tri Brain Nexus
   domain: ORCHESTRATOR
@@ -2733,9 +2706,10 @@ modules:
   trigger_phrases:
   - PG-MOD-TRI-BRAIN-NEXUS
   - Tri Brain Nexus
-  - Tri
   - tri_brain_nexus
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 14
 - module_id: PG-MOD-VIBRA-FATIGUE
   name: Vibra Fatigue Engine
   domain: ORCHESTRATOR
@@ -2747,11 +2721,11 @@ modules:
   skill_id: vibra-fatigue-engine
   trigger_phrases:
   - PG-MOD-VIBRA-FATIGUE
-  - Vibra Fatigue
-  - Vibra
-  - 電池熱管理
-  - vibra_fatigue_engine
+  - Vibra Fatigue Engine
+  - 多軸振動疲勞
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
 - module_id: PG_SRAM_INT8_ATTENTION
   name: Pg Sram Int8 Attention
   domain: ORCHESTRATOR
@@ -2764,8 +2738,9 @@ modules:
   trigger_phrases:
   - PG_SRAM_INT8_ATTENTION
   - Sram Int8 Attention
-  - Sram
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: PG_TWIN_VIRTUAL_DYNO
   name: Pg Twin Virtual Dyno
   domain: ORCHESTRATOR
@@ -2778,8 +2753,9 @@ modules:
   trigger_phrases:
   - PG_TWIN_VIRTUAL_DYNO
   - Twin Virtual Dyno
-  - Twin
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
 - module_id: QUANTUM_ROUTER
   name: Quantum Router
   domain: ORCHESTRATOR
@@ -2792,10 +2768,9 @@ modules:
   trigger_phrases:
   - QUANTUM_ROUTER
   - Quantum Router
-  - Quantum
-  - 量子運算
-  - 調度路由
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: ROLE_GATE_SENTINEL
   name: Role Gate Sentinel
   domain: ORCHESTRATOR
@@ -2807,9 +2782,10 @@ modules:
   skill_id: pg-mod-77-role-gate-sentinel
   trigger_phrases:
   - ROLE_GATE_SENTINEL
-  - Role Gate Sentinel
-  - Role
+  - role gate sentinel
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
 - module_id: TENSOR_VORTEX
   name: Tensor Vortex
   domain: ORCHESTRATOR
@@ -2822,8 +2798,9 @@ modules:
   trigger_phrases:
   - TENSOR_VORTEX
   - Tensor Vortex
-  - Tensor
   usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: MOD_75_LINT_AND_SCHEMA_AUDITOR
   name: Mod 75 Lint And Schema Auditor
   domain: ZDR_GOVERNANCE
@@ -2836,8 +2813,9 @@ modules:
   trigger_phrases:
   - MOD_75_LINT_AND_SCHEMA_AUDITOR
   - Lint And Schema
-  - Lint
   usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 16
 - module_id: MOD_78_ZERO_TOUCH_AUTO_HEALER
   name: Mod 78 Zero Touch Auto Healer
   domain: ZDR_GOVERNANCE
@@ -2850,8 +2828,9 @@ modules:
   trigger_phrases:
   - MOD_78_ZERO_TOUCH_AUTO_HEALER
   - Zero Touch Auto
-  - Zero
   usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: MOD_GOVERNANCE_ZDR
   name: Mod Governance Zdr
   domain: ZDR_GOVERNANCE
@@ -2865,8 +2844,9 @@ modules:
   - MOD_GOVERNANCE_ZDR
   - Governance Zdr
   - Governance
-  - 零殘留資安
   usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
 - module_id: MOD_ZDR_HARD_ISOLATION_2
   name: Mod Zdr Hard Isolation 2.0
   domain: ZDR_GOVERNANCE
@@ -2879,10 +2859,10 @@ modules:
   trigger_phrases:
   - MOD_ZDR_HARD_ISOLATION_2
   - Zdr Hard Isolation
-  - Zdr
-  - 零殘留資安
   - mod_zdr_hard_isolation_2.0
   usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: MOD_ZERO_DAY_ZERO_RESIDUAL_CLOAK
   name: Mod Zero Day Zero Residual Cloak
   domain: ZDR_GOVERNANCE
@@ -2895,8 +2875,9 @@ modules:
   trigger_phrases:
   - MOD_ZERO_DAY_ZERO_RESIDUAL_CLOAK
   - Zero Day Zero
-  - Zero
   usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-20-AGENT-VIGIL
   name: Agent Vigil Guard
   domain: ZDR_GOVERNANCE
@@ -2909,11 +2890,10 @@ modules:
   trigger_phrases:
   - PG-MOD-20-AGENT-VIGIL
   - Agent Vigil Guard
-  - Agent
-  - 多智能體
-  - 顯存守衛
   - agent_vigil_guard
   usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: PG-MOD-22-LATTICE-GUARD
   name: Lattice Crypto Guard
   domain: ZDR_GOVERNANCE
@@ -2926,11 +2906,10 @@ modules:
   trigger_phrases:
   - PG-MOD-22-LATTICE-GUARD
   - Lattice Crypto Guard
-  - Lattice
-  - 零殘留資安
-  - 顯存守衛
   - lattice_crypto_guard
   usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
 - module_id: PG-MOD-44-ZERO-COST-TOKEN-ROUTER
   name: Zero Cost Token Router
   domain: ZDR_GOVERNANCE
@@ -2942,12 +2921,12 @@ modules:
   skill_id: pg-mod-44-zero-cost-token-router
   trigger_phrases:
   - PG-MOD-44-ZERO-COST-TOKEN-ROUTER
-  - Zero Cost Token
-  - Zero
-  - BOM 成本
-  - 調度路由
-  - zero_cost_token_router
+  - Zero Cost Token Router
+  - 零成本 Token 路由
+  - Token 瀑布路由
   usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
 - module_id: PG-MOD-52-SINGULARITY-PYO3-CORE
   name: Singularity Pyo3 Zerocopy Core
   domain: ZDR_GOVERNANCE
@@ -2960,9 +2939,10 @@ modules:
   trigger_phrases:
   - PG-MOD-52-SINGULARITY-PYO3-CORE
   - Singularity Pyo3 Zerocopy
-  - Singularity
   - singularity_pyo3_zerocopy_core
   usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
 - module_id: PG-MOD-BYZANTINE-LATTICE-MESH
   name: Byzantine Lattice Mesh
   domain: ZDR_GOVERNANCE
@@ -2976,10 +2956,10 @@ modules:
   - PG-MOD-BYZANTINE-LATTICE-MESH
   - Byzantine Lattice Mesh
   - Byzantine
-  - 零殘留資安
-  - 3D 幾何
   - byzantine_lattice_mesh
   usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
 - module_id: PG-MOD-PUF-TRUST
   name: Puf Trust Engine
   domain: ZDR_GOVERNANCE
@@ -2992,10 +2972,10 @@ modules:
   trigger_phrases:
   - PG-MOD-PUF-TRUST
   - Puf Trust
-  - Puf
-  - 零殘留資安
   - puf_trust_engine
   usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
 - module_id: PG-MOD-RUST-ZERO-COPY-LLM
   name: Rust Zero Copy Llm
   domain: ZDR_GOVERNANCE
@@ -3008,9 +2988,10 @@ modules:
   trigger_phrases:
   - PG-MOD-RUST-ZERO-COPY-LLM
   - Rust Zero Copy
-  - Rust
   - rust_zero_copy_llm
   usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
 - module_id: ZDR_V2
   name: Zdr V2
   domain: ZDR_GOVERNANCE
@@ -3022,9 +3003,10 @@ modules:
   skill_id: zdr_v2
   trigger_phrases:
   - ZDR_V2
-  - Zdr
-  - 零殘留資安
+  - zdr v2
   usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
 - module_id: ZERO_DAY_CLOAK
   name: Zero Day Cloak
   domain: ZDR_GOVERNANCE
@@ -3037,5 +3019,7 @@ modules:
   trigger_phrases:
   - ZERO_DAY_CLOAK
   - Zero Day Cloak
-  - Zero
   usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+deduplicated_legacy_drawers: []

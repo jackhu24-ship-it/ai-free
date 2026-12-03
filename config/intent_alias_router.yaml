@@ -2306,7 +2306,7 @@ routes:
   - PG-MOD-20-CINEMA2
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: pg_mod_48_chloe_context_dub
-  drawer: 04_功能模組庫_Level2_Modules/M320_CHLOE_CONTEXT_DUB
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/M320_CHLOE_CONTEXT_DUB
   keywords:
   - 全局語境翻譯
   - 克羅伊字幕
@@ -2319,7 +2319,7 @@ routes:
   - M320_CHLOE_CONTEXT_DUB
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: pg_mod_36_autocad_doc_vault
-  drawer: 04_功能模組庫_Level2_Modules/autocad_doc_vault
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/autocad_doc_vault
   keywords:
   - AutoCAD資料庫
   - CAD定格
@@ -2538,7 +2538,7 @@ routes:
     - MOD_AGENTIC_KYC_FORENSICS
 
   - id: dock_pg_mod_84_vna_phy_oracle
-    drawer: 04_功能模組庫_Level2_Modules/mod_vna_phy_impedance
+    drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_vna_phy_impedance
     keywords:
     - VNA measurement
     - Smith chart
@@ -2572,3 +2572,14 @@ routes:
     - PG-MOD-50-PCB-ENCLOSURE-V3-SS
     - PG-MOD-49-KICAD-MCP-AUTOPCB
     output_spec: STEP ingest -> TMR vote -> damped shell -> STL + STEP + BOM, 3-Pass ZDR 0.00 MB.
+
+  masyaf_execution_counter_pg85:
+    keywords:
+    - 馬西亞夫反擊處決
+    - XPBD 繩索衝擊波
+    - Root 關節解耦壓測
+    - Masyaf Execution Counter
+    - PG-MOD-85
+    auto_dispatch:
+    - PG-MOD-85-MASYAF-EXECUTION-COUNTER
+    output_spec: Rust 雙軌 4D 運動學、Root/關節解耦、XPBD 12 節點繩索張力、落地雪塵衝擊波與 3-Pass DoD ZDR (0.00 MB)。
