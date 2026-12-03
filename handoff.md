@@ -17051,3 +17051,57 @@ esolve_theme() 自然語言解析器。
 - **7 吋戰情台 (:9090)**：本輪為純檔案／Git 工序，未點火遙測推流
 - **遠端狀態**：`master` ahead 102 / behind 244（Rule 209 禁 `git pull`、禁 force push），維持本地 SSOT 不動搖
 - **新增技能存證**：`zdr-pre-distiller`、`PG-MOD-85-MASYAF-EXECUTION-COUNTER`（Rust 雙軌 4D 運動學 ✕ XPBD 12 節點繩索 ✕ 3-Pass ZDR）
+
+### [SOVEREIGN-CROSSING] 2026-12-03 22:29:00 :: GMAIL-CLEANUP-541-AND-KIROWEEN-AMD-RESCUE
+* **一、Gmail 收件匣大掃除（共清理 541 封移至垃圾桶，0 誤刪）**：
+  - 386 封露天「最愛賣家新商品上架」積壓推播 100% 清零（保留訂單 `25100933286497` 出貨與露露通訊息）；
+  - 110 封純促銷與行銷電子報清空（搶救保留 4 篇 Gary Chen Patreon 實戰教學 + 1 封 `Vultr: Agent Rush` 得獎公告）；
+  - 34 封 Facebook / LinkedIn 通知清空；11 封重複與過期賽事通知清空，精選保留 7 封關鍵賽事信。
+* **二、全軍 563/563 份 `SKILL.md` YAML Frontmatter 修復**：
+  - 修復 `zdr-pre-distiller/SKILL.md` 缺檔頭、`pg_ultimate_blacktech/SKILL.md` UTF-8 BOM 及 83 檔未引號冒號，跨 4 技能目錄 563/563 嚴格 YAML 校驗 0 錯誤。
+* **三、Kiroween 2026（Devpost，$100K，12/05 06:00 AM 截止）全線補件救回並拆除失格地雷**：
+  - 公開 Repo `jackhu24-ship-it/phantom-grid-kiroween-dark-mode`（commit `3941863`）部署免登入互動 Live Web App（GitHub Pages `https://jackhu24-ship-it.github.io/phantom-grid-kiroween-dark-mode/`，HTTP 200），新增 `PRE_EXISTING_CODE_DISCLOSURE.md` 與 `/.kiro/` 補強，5/5 pytest PASS；
+  - 內建瀏覽器完成 Devpost 表單 Project Details + Additional Info 全補件（Live URL、30 秒測試指引、既有程式碼揭露），**並拆除了原表單 `AWS employee = Yes (disqualified)` 致命誤勾改為 `No`**、對調 Kiro Crew 說明至 `Best Kiro Crew Bonus Prize`，重載確認 `Submitted · 5/5 steps done`，同時回覆 Keri Kramer 訊息串成功。
+* **四、AMD AI League（`lablab.build`）實地查驗與留存**：
+  - 定位真實平台 `lablab.build/ai-hackathons/amd-lablab-ai-academy-challenge/phantom-grid`；確認該賽已於 `2026-12-01 19:00 UTC` 截止進入評審（`Ended · Judging in progress`），表單鎖定；
+  - 核實公開作品頁上 `GitHub Repository`（`https://github.com/jackhu24-ship-it/phantom-grid-rag-nexus`）、封面圖、技術標籤與完整介紹皆已完好鎖定並進入評審；另已備妥 1920x1080 零撞框 `Mini_Challenge_4_Image_1920x1080.png` 供必要時於 Discord 補交主辦方。
+* **過河簽章**：`WORM-CROSSING-20261203-2229-CONTEST-RESCUE-SEALED` ｜ Paid Cloud 熔斷：`TRIPPED`（$0）｜ `active_brain_state.json` 雙端對齊 `Brain 1 Local Sandbox` ｜ ZDR：`0.00 MB`。
+
+### [SOVEREIGN-CROSSING] 2026-12-04 01:53:14 :: MODULE-GRAND-CLEANUP-13
+
+* **一、A/B/C 三批模組歸位大掃除（共 13 尊全部收進 `完成共接\`）**：
+  - 前批 2 尊：`mod_vna_phy_impedance`（PG-MOD-84，4/4 PASS）、`mod_pcb_enclosure_generator`（PG-MOD-50-V3-SS，4/4 PASS）。
+  - A 批 6 尊（Rule 272 工序債）：`mod_blossom_pruning_wisdom`（4/4，10K 幀 ZDR 0.00MB）、`mod_cognitive_lingua_evolver`（4/4）、`mod_space_ai_infomotion_learner`（9/9）、`mod_agent_desktop_ax_core`（4/4 V3）、`M_Cinematic_Blossom_Pruning_Wisdom`（4/4）、`M_Cinematic_Custom_Scene`（4/4）。
+  - B 批 2 尊（孿生收斂）：`M320_CHLOE_CONTEXT_DUB`、`autocad_doc_vault`，舊頂層副本 `git mv` 封存 `00_歷史封箱壓縮備份庫_Archives\*_dup_20261204`。
+  - C 批 3 尊（深度分歧）：`vehicle_can_emc_hil` 以頂層 v3.0-OMEGA 為正本（28 檔，12/12 誘捕全攔、ZDR 0.00MB）；`MOD_VIDEO_RENDER_ENGINE` 超集合併（theme_profiles 19 行、test_closure 24 行、diorama_physics_spec 新碼）後 GATES PASSED；`dynamic_diagram_engine` 保留完成共接完整版 46 檔、頂層骨架封存（5/5 SCENARIOS PASS）。
+* **二、SSOT 總帳全面對齊**：5 份總帳（`comprehensive_module_matrix` / `intent_alias_router` / `global_module_activation` / `GLOBAL_ELEMENTS_REGISTRY` / `MODULE_INTEGRATION_MASTER_LIST`）`drawer_path` 全指向 `04_功能模組庫_Level2_Modules/完成共接/`，舊頂層路徑 **0 殘留**；YAML 語法複驗全綠。
+* **三、避坑裝甲新增**：`PITFALL-143`（批次重生成骨架覆蓋正本坑）已立入 `00_System/Standards/CORE_PITFALLS_LEDGER.md`（template_registry 9520B→1540B、VIDEO README 1266B→846B 等縮水實證）。
+* **四、差異報告存證**：`00_System/Reports/TWIN_DIFF_REPORT_20261204.md`（C 批逐檔大小/時間/新舊裁決）。
+* **五、Git 物理存證**：`53ea4f0`（13 尊歸位 + 5 總帳 + 差異報告，294 檔）、`bee154c`（PITFALL-143 立帳）。舊本一律 `git mv` 封存、零刪除（Rule 252）。
+* **盤點**：`完成共接/` = **189 尊**｜`Level2_Modules/` 頂層 = **10 尊現役工作目錄**（總帳登記在頂層、刻意保留）。
+* **過河簽章**：`WORM-CROSSING-20261204-0153-MODULE-GRAND-CLEANUP-13` ｜ Paid Cloud 熔斷：`TRIPPED`（$0）｜ 大腦：`Brain 4 Free Cloud` ｜ ZDR：`0.00 MB` ｜ 本會話直接作業於 G 槽母庫，commit 即母庫落盤，無反向覆蓋。
+
+### [SOVEREIGN-CROSSING] 2026-12-04 01:54:00 :: SESSION-COMPLETE-104-GOLD-RESUME-16-JOBS-AND-PITFALLS-144-148
+* **一、本輪後半段完工戰果（104 黃金履歷 ✕ 16 家近家好職缺 ✕ 踩坑裝甲）**：
+  1. **104 人力銀行履歷雙語終極升級（已逐欄存檔重載驗收，維持 `履歷關閉中`）**：
+     - **總工作年資**：更新為 `25年(含)以上工作經驗`；
+     - **希望職稱**：更新為 `車載電裝開發主管、整車線束與E/E架構主管、硬體研發主管、電子/電源工程師`；
+     - **求職條件工作內容**：去錯字並升級為 422 字專業摘要；
+     - **台灣金蜂工作內容（809 字）**：將 **【核心專長】整車主電線組與線束設計（Wire Harness Design）** 置於第一順位 C 位，完整涵蓋全車中控系統、速度錶／TFT 數位儀表、ABS、Tri-Mode EPS、前後差速器與差速鎖（Diff-Lock / Turf Mode）、650W 配電／繼電器保險絲盒、4,500 lb 電動絞盤、歐盟 Road Legal 合規燈具、Full Cab 座艙電裝、CAN Bus、`UN ECE R10` 車規 EMC 認證（`TGB Blade 1000 LTX` ATV ✕ `TGB Landmax 1000 Pro Full Cab` UTV）；
+     - **其他擅長工具**：更新為 `Wire Harness Design, AutoCAD, Vehicle Central Control, E/E Architecture, ABS, EPS, Diff-Lock, Speedometer/TFT, CAN Bus, UN ECE R10 (EMC), Python, Rust, Git, FastAPI, AI Agentic Systems`；
+     - **中文自傳（3205/4000 字）與英文自傳（6281/8000 字元，0% CJK）**：完整融入中科院軍規工藝、TGB 整車線束／中控／UN ECE R10、AI 時代跨語言協作（外語誠實維持基礎不動＋「小米」專屬最強技術翻譯官）、**Devpost 公開頁**（`https://devpost.com/jackhu24`：17 件公開 `PHANToM GRID` 作品、14 場完賽、`X Hackathons — Level 14` 等 6 項徽章）、**LabLab.build 公開頁**（`https://lablab.build/u/@jackhu24shipit792`：全球排行榜 `#836` / 845 pts、`5x Hacker Silver` 徽章、3 張官方完賽證書編號 `C277A253C012` / `CMUQV0NIX00S` / `CMULAQG2I011` 與驗證連結）、GitHub 26 倉與 10 支 1440P YouTube Demo；
+     - **雲端備份**：`G:\我的雲端硬碟\260803_opencode\00_👑_霸丸總指揮官專用特區\104_黃金履歷最終備份_20261203.md`。
+  2. **104 近家優質職缺精選儲存（16 家，0 私自投遞）**：
+     - 鎖定比永安更近東港之通勤圈（屏東新園／屏東市 4 筆、南高雄大寮／小港／前鎮／苓雅／三民／仁武 10 筆、楠梓 2 筆，嚴格排除永安以北與台灣金蜂）；
+     - 全部僅按「儲存」進入「儲存未應徵」（23 ➔ **39 筆，+16 驗證到位**），重點標的含：新園成運電巴（`8kd09`）、屏東元晶無人機主任工程師（`96nlc`）、前鎮東哥遊艇微機電整合主管年薪 150 萬+（`90s7w`）、大寮倫飛工程主管（`8so4k`）、小港台船 EMC 電機（`97mbq`）、楠梓光寶汽車電子（`8w98g`）與高科大鐵道技術經理（`7sydd`）。
+  3. **踩坑裝甲入庫（`PITFALL-144` ~ `PITFALL-148`）**：
+     - Append-only 雙端寫入 `pitfalls.md` 與 `00_System/Standards/CORE_PITFALLS_LEDGER.md`（涵蓋 Windows Rust llvm-mingw 衝突、563 技能 YAML/BOM、外掛 CLI 憑證與 `lablab.build` 轉址、Devpost 失格地雷掃描、瀏覽器長文與 uploads 清空防呆）。
+
+* **二、交接待辦事項（Next Operational Orders）**：
+  - [ ] **[P0-1] 統帥檢閱 104「儲存未應徵」新增之 16 家近家好公司**，選定心儀標的後親自或指示小米客製投遞（目前履歷維持關閉中、0 曝光）。
+  - [ ] **[P0-2] 追蹤國際賽事結果**：① Amazon Developer Hackathon 得獎揭曉（台灣時間 12/04 凌晨 04:00～06:00 YouTube 首播）② Kiroween 2026（台灣時間 12/05 06:00 AM 截止，表單已 5/5 齊備勿再誤動）。
+  - [ ] **[P1-3] 維運與延續工單**：① 檢查 `jackhu24-ship-it/supabase-keeper` GitHub Actions 執行失敗以免休眠 ② 確認 `C:\_HIL救援_20261130\`（23.07 GB）無誤後釋放 C 槽空間 ③ 911976 線束標準化檢閱 ④ TGB-911745 CAN 額外訊號與周立功 Echo 回傳。
+
+* **三、過河治理與安全存證**：
+  - **WORM 過河簽章**：`WORM-CROSSING-20261204-0154-104-GOLD-16JOBS-PITFALLS-144-148`
+  - **Paid Cloud API 熔斷**：`TRIPPED`（$0 付費雲端呼叫）｜ **active_brain_state.json**：雙端 `Brain 1 Local Sandbox` ｜ **ZDR 暫存殘留**：`0.00 MB` ｜ **大腦狀態**：清空回歸 IDLE 待命。
