@@ -1,0 +1,12 @@
+graph TD
+    A[Ingress Text Stream / Document Chunk] --> B[_phase1_ingress: ASCII & Token Boundary Gate]
+    B --> C{VRAM Check < 50.0 GB?}
+    C -- Exceeded --> D[Circuit Breaker: Safe Fallback & Abort]
+    C -- Pass --> E[_phase2_staging: Dual-Track Tensor Staging]
+    E --> F1[Track A: Triton Perplexity & Burstiness Kernel]
+    E --> F2[Track B: 1D-CNN + BiGRU Sequence Micro-Kernel]
+    F1 --> G[_phase3_compute: 1.35x Rigid Damping Fusion]
+    F2 --> G
+    G --> H[_phase4_governance: Provenance Verdict & Confidence]
+    H --> I[zdr_audit.py: 2-Pass 0xAA -> 0x00 Memory Wipe]
+    I --> J[Emit Audit Receipt & Clean Output]

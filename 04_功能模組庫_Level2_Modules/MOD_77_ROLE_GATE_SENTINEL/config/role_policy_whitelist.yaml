@@ -1,0 +1,76 @@
+# Role-Level Tool Policy Whitelist Configuration
+# Module: PG-MOD-77-ROLE-GATE-SENTINEL
+# Enforces API Schema physical interception & Git immutability
+
+version: "1.0.0"
+module_id: "PG-MOD-77-ROLE-GATE-SENTINEL"
+policy_mode: "STRICT_PHYSICAL_DISPATCH"
+
+roles:
+  phase_1_spec_architect:
+    name: "Phase 1: Architecture & Specification (小深)"
+    allowed_tools:
+      - "read_file"
+      - "list_dir"
+      - "search_code"
+      - "write_doc"
+    blocked_tools:
+      - "write_code"
+      - "patch_file"
+      - "delete_file"
+      - "git_commit"
+      - "exec_shell"
+    writable_paths:
+      - "docs/"
+      - "SPEC_WHITE_PAPER.md"
+      - "ARCHITECTURE_DIAGRAMS.md"
+    read_only_root: true
+
+  phase_2_core_implementer:
+    name: "Phase 2: Core Dual-Track Implementer (小克 / 小開)"
+    allowed_tools:
+      - "read_file"
+      - "write_file"
+      - "patch_file"
+      - "run_linter"
+      - "cargo"
+      - "python"
+    blocked_tools:
+      - "git_push"
+      - "delete_repo"
+      - "system_config_tamper"
+    writable_paths:
+      - "04_功能模組庫_Level2_Modules/"
+    scoped_isolation: true
+
+  phase_3_blackbox_verifier:
+    name: "Phase 3: Blackbox Verification & Audit Gate (小馬)"
+    allowed_tools:
+      - "read_file"
+      - "run_pytest"
+      - "git_status"
+      - "git_diff"
+      - "calc_sha256"
+      - "inspect_results"
+    blocked_tools:
+      - "write_file"
+      - "patch_file"
+      - "delete_file"
+      - "sed"
+      - "awk"
+      - "git_commit"
+    writable_paths: []
+    read_only_all: true
+    temp_storage: "RAM_DISK_ONLY"
+
+  phase_4_customs_approver:
+    name: "Phase 4: Customs Signing & Sovereign Landing (指揮官小米)"
+    allowed_tools:
+      - "git_commit"
+      - "pawn_sync"
+      - "zdr_verify"
+      - "registry_elevate"
+      - "read_file"
+      - "write_file"
+    blocked_tools: []
+    authority: "SUPREME_SEAL"

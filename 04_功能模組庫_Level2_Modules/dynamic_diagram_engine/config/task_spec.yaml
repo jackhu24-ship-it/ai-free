@@ -1,0 +1,15 @@
+module_id: PG-MOD-31-DYNAMIC-DIAGRAM
+name: Dynamic Interactive Diagram & 4K Billboard Pro Studio Engine
+domain: ORCHESTRATOR
+tier: SS-TIER
+drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\dynamic_diagram_engine
+hard_gates:
+  resolution: 3840x2160 (4K Billboard) / Responsive Vector
+  fps: 60
+  title_safe_ratio: 0.8
+  negative_space_ratio: 0.35
+  max_cognitive_nodes: 5
+  palette_restraint: 85% Neutral / 10% Structure / 5% Accent
+  zdr_wipe_passes: 2
+global_setting: true
+global_skill: dynamic-diagram-engine

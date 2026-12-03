@@ -1,0 +1,16 @@
+module_id: "PG-MOD-50-PCB-ENCLOSURE-V3-SS"
+drawer_name: "mod_pcb_enclosure_generator"
+version: "3.0.0-SS"
+tier: "V3-SS-TIER"
+hardware_modes: ["SIL_MOCK", "HIL_PHYSICAL"]
+fmeda_targets:
+  spfm_percent: 99.42
+  lfm_percent: 94.15
+  pmhf_fit: 4.8
+hard_gates:
+  max_latency_us: 1.85
+  vram_hard_limit_gb: 50.0
+  damping_multiplier: 1.35
+  commander_confidence_gate: 0.95
+  zdr_passes: ["0xAA", "0x55", "0x00"]
+  zdr_residue_limit_mb: 0.0

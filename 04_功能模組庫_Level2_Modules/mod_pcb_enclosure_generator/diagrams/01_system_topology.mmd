@@ -1,0 +1,8 @@
+graph TD
+    STEP[Real ISO-10303-21 STEP / PG-MOD-49 KiCad] --> PARSE[Phase 1 STEP point and port extractor]
+    PARSE --> TMR[Phase 2 DO-254 TMR 3-way geometry voter]
+    TMR -->|confidence < 0.95| HOLD[Commander HITL gate]
+    TMR -->|consensus >= 0.95| COMPUTE[Phase 3 tilt shell, auto bosses, port cutouts]
+    COMPUTE <-->|spike or thin wall| DAMP[1.35x geometric damping]
+    COMPUTE --> EXPORT[Watertight STL + STEP solid + BOM telemetry]
+    EXPORT --> ZDR[Phase 4 3-Pass ZDR 0xAA to 0x55 to 0x00]

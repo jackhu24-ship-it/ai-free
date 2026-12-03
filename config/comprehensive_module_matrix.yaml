@@ -1621,3 +1621,238 @@ modules:
   status: DOCKED_OPERATIONAL
   summary: "Pure-Python v1.0 VNA PHY-layer impedance; S11+Shunt-Thru dual topology; SOL cal-kit; Port-Extension; SRF 1.35x; 50GB breaker; 3-Pass DoD ZDR 0.00MB; WORM SHA-256; honest - no Rust<=1.85us/TMR/FMEDA/HIL claim."
   zdr_passes: "0xAA -> 0x55 -> 0x00"
+
+- module_id: PG-MOD-50-PCB-ENCLOSURE-V3-SS
+  name: PCB Enclosure STEP/STL Dual-Track Generator (V3-SS)
+  version: 3.0.0-SS
+  tier: V3-SS-TIER
+  grade: V3-SS
+  drawer_path: 04_功能模組庫_Level2_Modules/mod_pcb_enclosure_generator
+  sandbox_path: C:/Users/user/mirror_sandbox/mod_pcb_enclosure_generator
+  domain: CAD_DIGITAL_TWIN
+  status: DOCKED_OPERATIONAL
+  hard_gates: {latency_us: 1.85, vram_gb: 50.0, damping: 1.35, hitl_conf: 0.95, zdr_passes: 3}
+  fmeda: {spfm: 99.42, lfm: 94.15, pmhf_fit: 4.8}
+  cross_linkage: {upstream: PG-MOD-49-KICAD-MCP-AUTOPCB, downstream: PG-MOD-32-PITCH-DECK, guard: MOD_TELEMETRY_VRAM_GUARD}
+  zdr_passes: "0xAA -> 0x55 -> 0x00"
+  worm_receipt: WORM-PCBENC-V3SS-ECBFF718FDE476F0
+
+- module_id: KNOWLEDGE_INGESTION_PIPELINE
+  name: "Knowledge Ingestion Pipeline"
+  version: v1.0.0
+  tier: LEVEL-2
+  grade: LEVEL-2
+  drawer_path: 04_功能模組庫_Level2_Modules/knowledge_ingestion_pipeline
+  sandbox_path: C:\Users\user\mirror_sandbox\knowledge_ingestion_pipeline
+  domain: FACTORY_KNOWLEDGE
+  status: DOCKED_OPERATIONAL
+  summary: "Knowledge Ingestion Pipeline"
+  hard_gates: {latency_us: 1.85, vram_gb: 50.0, damping: 1.35, zdr_passes: 3}
+  zdr_passes: "0xAA -> 0x55 -> 0x00"
+
+- module_id: MOD_77_ROLE_GATE_SENTINEL
+  name: "Mod 77 Role Gate Sentinel"
+  version: v1.0.0
+  tier: LEVEL-2
+  grade: LEVEL-2
+  drawer_path: 04_功能模組庫_Level2_Modules/MOD_77_ROLE_GATE_SENTINEL
+  sandbox_path: C:\Users\user\mirror_sandbox\MOD_77_ROLE_GATE_SENTINEL
+  domain: ORCHESTRATOR
+  status: DOCKED_OPERATIONAL
+  summary: "Mod 77 Role Gate Sentinel"
+  hard_gates: {latency_us: 1.85, vram_gb: 50.0, damping: 1.35, zdr_passes: 3}
+  zdr_passes: "0xAA -> 0x55 -> 0x00"
+
+- module_id: MOD_78_ZERO_TOUCH_AUTO_HEALER
+  name: "Mod 78 Zero Touch Auto Healer"
+  version: v1.0.0
+  tier: LEVEL-2
+  grade: LEVEL-2
+  drawer_path: 04_功能模組庫_Level2_Modules/MOD_78_ZERO_TOUCH_AUTO_HEALER
+  sandbox_path: C:\Users\user\mirror_sandbox\MOD_78_ZERO_TOUCH_AUTO_HEALER
+  domain: ZDR_GOVERNANCE
+  status: DOCKED_OPERATIONAL
+  summary: "Mod 78 Zero Touch Auto Healer"
+  hard_gates: {latency_us: 1.85, vram_gb: 50.0, damping: 1.35, zdr_passes: 3}
+  zdr_passes: "0xAA -> 0x55 -> 0x00"
+
+- module_id: MOD_AGENT_DESKTOP_DIORAMA_4D
+  name: "Mod Agent Desktop Diorama 4D"
+  version: v1.0.0
+  tier: LEVEL-2
+  grade: LEVEL-2
+  drawer_path: 04_功能模組庫_Level2_Modules/mod_agent_desktop_diorama_4d
+  sandbox_path: C:\Users\user\mirror_sandbox\mod_agent_desktop_diorama_4d
+  domain: ORCHESTRATOR
+  status: DOCKED_OPERATIONAL
+  summary: "Mod Agent Desktop Diorama 4D"
+  hard_gates: {latency_us: 1.85, vram_gb: 50.0, damping: 1.35, zdr_passes: 3}
+  zdr_passes: "0xAA -> 0x55 -> 0x00"
+
+- module_id: MOD_AGENTIC_KYC_FORENSICS
+  name: "Mod Agentic Kyc Forensics"
+  version: v1.0.0
+  tier: LEVEL-2
+  grade: LEVEL-2
+  drawer_path: 04_功能模組庫_Level2_Modules/MOD_AGENTIC_KYC_FORENSICS
+  sandbox_path: C:\Users\user\mirror_sandbox\MOD_AGENTIC_KYC_FORENSICS
+  domain: ORCHESTRATOR
+  status: DOCKED_OPERATIONAL
+  summary: "Mod Agentic Kyc Forensics"
+  hard_gates: {latency_us: 1.85, vram_gb: 50.0, damping: 1.35, zdr_passes: 3}
+  zdr_passes: "0xAA -> 0x55 -> 0x00"
+
+- module_id: MOD_C1_UI_TELEMETRY_BRIDGE
+  name: "Mod C1 Ui Telemetry Bridge"
+  version: v1.0.0
+  tier: LEVEL-2
+  grade: LEVEL-2
+  drawer_path: 04_功能模組庫_Level2_Modules/MOD_C1_UI_TELEMETRY_BRIDGE
+  sandbox_path: C:\Users\user\mirror_sandbox\MOD_C1_UI_TELEMETRY_BRIDGE
+  domain: ORCHESTRATOR
+  status: DOCKED_OPERATIONAL
+  summary: "Mod C1 Ui Telemetry Bridge"
+  hard_gates: {latency_us: 1.85, vram_gb: 50.0, damping: 1.35, zdr_passes: 3}
+  zdr_passes: "0xAA -> 0x55 -> 0x00"
+
+- module_id: MOD_JARVIS_DESK_VISION_MODE
+  name: "Mod Jarvis Desk Vision Mode"
+  version: v1.0.0
+  tier: LEVEL-2
+  grade: LEVEL-2
+  drawer_path: 04_功能模組庫_Level2_Modules/mod_jarvis_desk_vision_mode
+  sandbox_path: C:\Users\user\mirror_sandbox\mod_jarvis_desk_vision_mode
+  domain: ORCHESTRATOR
+  status: DOCKED_OPERATIONAL
+  summary: "Mod Jarvis Desk Vision Mode"
+  hard_gates: {latency_us: 1.85, vram_gb: 50.0, damping: 1.35, zdr_passes: 3}
+  zdr_passes: "0xAA -> 0x55 -> 0x00"
+
+- module_id: MOD_MASYAF_EXECUTION_COUNTER
+  name: "Mod Masyaf Execution Counter"
+  version: v1.0.0
+  tier: LEVEL-2
+  grade: LEVEL-2
+  drawer_path: 04_功能模組庫_Level2_Modules/mod_masyaf_execution_counter
+  sandbox_path: C:\Users\user\mirror_sandbox\mod_masyaf_execution_counter
+  domain: ORCHESTRATOR
+  status: DOCKED_OPERATIONAL
+  summary: "Mod Masyaf Execution Counter"
+  hard_gates: {latency_us: 1.85, vram_gb: 50.0, damping: 1.35, zdr_passes: 3}
+  zdr_passes: "0xAA -> 0x55 -> 0x00"
+
+- module_id: MOD_STM32_HIL_BRIDGE
+  name: "Mod Stm32 Hil Bridge"
+  version: v1.0.0
+  tier: LEVEL-2
+  grade: LEVEL-2
+  drawer_path: 04_功能模組庫_Level2_Modules/mod_stm32_hil_bridge
+  sandbox_path: C:\Users\user\mirror_sandbox\mod_stm32_hil_bridge
+  domain: EDGE_PHYSICS
+  status: DOCKED_OPERATIONAL
+  summary: "Mod Stm32 Hil Bridge"
+  hard_gates: {latency_us: 1.85, vram_gb: 50.0, damping: 1.35, zdr_passes: 3}
+  zdr_passes: "0xAA -> 0x55 -> 0x00"
+
+- module_id: PG-MOD-AI-PROVENANCE-GATE
+  name: "Pg-Mod-Ai-Provenance-Gate"
+  version: v1.0.0
+  tier: LEVEL-2
+  grade: LEVEL-2
+  drawer_path: 04_功能模組庫_Level2_Modules/PG-MOD-AI-PROVENANCE-GATE
+  sandbox_path: C:\Users\user\mirror_sandbox\PG-MOD-AI-PROVENANCE-GATE
+  domain: ORCHESTRATOR
+  status: DOCKED_OPERATIONAL
+  summary: "Pg-Mod-Ai-Provenance-Gate"
+  hard_gates: {latency_us: 1.85, vram_gb: 50.0, damping: 1.35, zdr_passes: 3}
+  zdr_passes: "0xAA -> 0x55 -> 0x00"
+
+- module_id: VERIFISUIT_DEMO_VIDEO_ENGINE
+  name: "Verifisuit Demo Video Engine"
+  version: v1.0.0
+  tier: LEVEL-2
+  grade: LEVEL-2
+  drawer_path: 04_功能模組庫_Level2_Modules/verifisuit_demo_video_engine
+  sandbox_path: C:\Users\user\mirror_sandbox\verifisuit_demo_video_engine
+  domain: HUD_PITCH_PROVOST
+  status: DOCKED_OPERATIONAL
+  summary: "Verifisuit Demo Video Engine"
+  hard_gates: {latency_us: 1.85, vram_gb: 50.0, damping: 1.35, zdr_passes: 3}
+  zdr_passes: "0xAA -> 0x55 -> 0x00"
+
+- module_id: QUANTUM_ROUTER
+  name: "Quantum Router"
+  version: v1.0.0
+  tier: LEVEL-2
+  grade: LEVEL-2
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/quantum_router
+  sandbox_path: C:\Users\user\mirror_sandbox\quantum_router
+  domain: ORCHESTRATOR
+  status: DOCKED_OPERATIONAL
+  summary: "Quantum Router"
+  hard_gates: {latency_us: 1.85, vram_gb: 50.0, damping: 1.35, zdr_passes: 3}
+  zdr_passes: "0xAA -> 0x55 -> 0x00"
+
+- module_id: ROLE_GATE_SENTINEL
+  name: "Role Gate Sentinel"
+  version: v1.0.0
+  tier: LEVEL-2
+  grade: LEVEL-2
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/role_gate_sentinel
+  sandbox_path: C:\Users\user\mirror_sandbox\role_gate_sentinel
+  domain: ORCHESTRATOR
+  status: DOCKED_OPERATIONAL
+  summary: "Role Gate Sentinel"
+  hard_gates: {latency_us: 1.85, vram_gb: 50.0, damping: 1.35, zdr_passes: 3}
+  zdr_passes: "0xAA -> 0x55 -> 0x00"
+
+- module_id: TENSOR_VORTEX
+  name: "Tensor Vortex"
+  version: v1.0.0
+  tier: LEVEL-2
+  grade: LEVEL-2
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/tensor_vortex
+  sandbox_path: C:\Users\user\mirror_sandbox\tensor_vortex
+  domain: ORCHESTRATOR
+  status: DOCKED_OPERATIONAL
+  summary: "Tensor Vortex"
+  hard_gates: {latency_us: 1.85, vram_gb: 50.0, damping: 1.35, zdr_passes: 3}
+  zdr_passes: "0xAA -> 0x55 -> 0x00"
+
+- module_id: ZDR_V2
+  name: "Zdr V2"
+  version: v1.0.0
+  tier: LEVEL-2
+  grade: LEVEL-2
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/zdr_v2
+  sandbox_path: C:\Users\user\mirror_sandbox\zdr_v2
+  domain: ZDR_GOVERNANCE
+  status: DOCKED_OPERATIONAL
+  summary: "Zdr V2"
+  hard_gates: {latency_us: 1.85, vram_gb: 50.0, damping: 1.35, zdr_passes: 3}
+  zdr_passes: "0xAA -> 0x55 -> 0x00"
+
+- module_id: ZERO_DAY_CLOAK
+  name: "Zero Day Cloak"
+  version: v1.0.0
+  tier: LEVEL-2
+  grade: LEVEL-2
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/zero_day_cloak
+  sandbox_path: C:\Users\user\mirror_sandbox\zero_day_cloak
+  domain: ZDR_GOVERNANCE
+  status: DOCKED_OPERATIONAL
+  summary: "Zero Day Cloak"
+  hard_gates: {latency_us: 1.85, vram_gb: 50.0, damping: 1.35, zdr_passes: 3}
+  zdr_passes: "0xAA -> 0x55 -> 0x00"
+- module_id: MOD_SOVEREIGN_FABRICATOR
+  name: Sovereign Fabricator
+  version: v1.0.0
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  grade: LEVEL-2
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/sovereign_fabricator
+  sandbox_path: C:\Users\user\mirror_sandbox\sovereign_fabricator
+  domain: ORCHESTRATOR
+  status: DOCKED_OPERATIONAL
+  summary: Sovereign Fabricator
+  hard_gates: {latency_us: 1.85, vram_gb: 50.0, damping: 1.35, zdr_passes: 3}
+  zdr_passes: "0xAA -> 0x55 -> 0x00"

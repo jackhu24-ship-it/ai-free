@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MOD_C1_UI_TELEMETRY_BRIDGE Telemetry Data Schema",
+  "type": "object",
+  "required": ["timestamp", "brain_slot", "vram_gb", "latency_us", "zdr_residual_mb", "status_flag"],
+  "properties": {
+    "timestamp": {
+      "description": "ISO 8601 epoch timestamp (ms)",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}.\\d{3}Z$"
+    },
+    "brain_slot": {
+      "description": "Active brain slot code (0=Idle, 1=RUST, 2=OLLAMA, 3=DUAL-BRAIN, 4=FREE CLOUD, 5=PAID CLOUD)",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "vram_gb": {
+      "description": "Current VRAM usage in gigabytes",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 50.0,
+      "exclusiveMaximum": true
+    },
+    "latency_us": {
+      "description": "Kernel operation latency in microseconds",
+      "type": "number",
+      "maximum": 1.85
+    },
+    "zdr_residual_mb": {
+      "description": "2-Pass ZDR residual memory in megabytes",
+      "type": "number",
+        "minimum": 0,
+        "maximum": 0.001
+    },
+    "status_flag": {
+      "description": "Current operational status",
+      "type": "string",
+      "enum": ["IDLE", "INGRESS", "COMPUTE", "GOVERNANCE", "FUSE_TRIPPED", "ZDR_PURGED"]
+    },
+    "engine_core": {
+      "description": "Underlying compute engine",
+      "type": "string",
+      "enum": ["RUST", "OLLAMA", "DUAL", "IDLE"]
+    },
+    "consensus": {
+      "description": "TMR consensus flag (DO-254 DAL-A)",
+      "type": "boolean"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "module_id": {"type": "string"},
+        "schema_version": {"type": "string", "default": "1.0.0"},
+        "worm_sha256": {"type": "string", "pattern": "^WORM-[A-F0-9]{32}$"}
+      },
+      "required": ["module_id"],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

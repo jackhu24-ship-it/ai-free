@@ -1,0 +1,89 @@
+version: 2.0.0
+updated_at: '2026-12-02T09:30:00+08:00'
+policy: Telemetry bridge intent routing; Orchestrator resolves module IDs automatically.
+governance_seal: WORM-XMOD-C1BRIDGE-A1B2C3D4E5F6
+
+intent_routes:
+  bridge_monitor:
+    keywords:
+    - 監控
+    - 即時戰情室
+    - 查看狀態
+    - 即時監控
+    auto_dispatch:
+    - MOD_C1_UI_TELEMETRY_BRIDGE
+    - MOD_TELEMETRY_VRAM_GUARD
+    output_spec: 即時顯示多腦調度狀態、VRAM負載水位、張量運算延遲，支援 Wijmo FlexGrid 直接渲染。
+
+  bridge_report:
+    keywords:
+    - 報表
+    - PDF生成
+    - 規格書
+    - 自動化輸出
+    - 審計收據
+    auto_dispatch:
+    - MOD_C1_UI_TELEMETRY_BRIDGE
+    - MOD_75_LINT_AND_SCHEMA_AUDITOR
+    output_spec: 將系統生成的 JSON 審計數據、BOM 清單、架構規格表，套用 .flxr 報表模板，背景靜默渲染並匯出為 PDF、Excel 或 Word。
+
+  bridge_config:
+    keywords:
+    - 配置
+    - 參數調整
+    - 閾值設定
+    - 介面自訂
+    auto_dispatch:
+    - MOD_C1_UI_TELEMETRY_BRIDGE
+    - MOD_75_PROVOST_MARSHAL
+    output_spec: 介面參數閾值調整、色板設定、ZDR閾值鎖定。
+
+  bridge_trigger:
+    keywords:
+    - 觸發
+    - 壓力測試
+    - ZDR 清零
+    - 手動介入
+    auto_dispatch:
+    - MOD_C1_UI_TELEMETRY_BRIDGE
+    - MOD_78_ZERO_TOUCH_AUTO_HEALER
+    output_spec: 手動觸發背景靜默 PDF 報表生成與 2-Pass ZDR (0xAA->0x00) 物理清零。
+
+  bridge_audit:
+    keywords:
+    - 審計
+    - WORM收執
+    - SHA-256
+    - 零殘留驗收
+    auto_dispatch:
+    - MOD_C1_UI_TELEMETRY_BRIDGE
+    - MOD_TELEMETRY_VRAM_GUARD
+    output_spec: WORM 審計收據、SHA-256 雜湊鏈、0.00MB ZDR 復驗報告。
+
+routes:
+- id: telemetry_monitor
+  keywords:
+  - 即時戰情室
+  - 算力調度
+  - VRAM監控
+  modules:
+  - MOD_C1_UI_TELEMETRY_BRIDGE
+- id: telemetry_report
+  keywords:
+  - 報表生成
+  - PDF輸出
+  - 規格書
+  modules:
+  - MOD_C1_UI_TELEMETRY_BRIDGE
+- id: telemetry_config
+  keywords:
+  - 參數調整
+  - 閾值設定
+  modules:
+  - MOD_C1_UI_TELEMETRY_BRIDGE
+- id: telemetry_trigger
+  keywords:
+  - 壓力測試
+  - ZDR清零
+  modules:
+  - MOD_C1_UI_TELEMETRY_BRIDGE

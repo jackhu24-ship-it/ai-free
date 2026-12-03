@@ -1,0 +1,46 @@
+{
+  "template_id": "tpl_regtech_trust_demo",
+  "alias_keywords": [
+    "金融合規信任風",
+    "合規信任風",
+    "VerifiSuit風",
+    "企業SaaS演示風"
+  ],
+  "default_acts_or_pages": 7,
+  "video_spec": {
+    "resolution": "1920x1080",
+    "fps": 60,
+    "duration_sec": 185,
+    "audio_lufs": -14,
+    "title_safe_ratio": 0.80
+  },
+  "palette_85_10_5": {
+    "canvas_bg_85pct": "#F8FAFC",
+    "card_surface_10pct": "#FFFFFF",
+    "dark_header_ink": "#0F172A",
+    "accent_primary_cobalt": "#2563EB",
+    "accent_verified_emerald": "#10B981",
+    "accent_warning_amber": "#F59E0B"
+  },
+  "typography_scale_1080p": {
+    "scene_h1_px": 60,
+    "module_h2_px": 36,
+    "card_h3_px": 28,
+    "body_mono_px": 24,
+    "subtitle_px": 36
+  },
+  "act_structure_7_acts": [
+    "Act 1 (00:00-00:25): 痛點破題與一句話產品定位",
+    "Act 2 (00:25-00:50): 核心技術棧亮牌與全生命週期閉環",
+    "Act 3 (00:50-01:08): 零摩擦入口展示（左 65% 控制台 / 右 35% 手機 QR 預覽）",
+    "Act 4 (01:08-01:28): 核心業務資料庫核驗實操（點擊波紋 + 翡翠綠狀態切換）",
+    "Act 5 (01:28-02:05): 防篡改鑑識與細節驗證（1.35x 局部聚光放大）",
+    "Act 6 (02:05-02:16): 憑證核驗與審計時間軸追蹤",
+    "Act 7 (02:16-03:05): 跨平台實機對話驗證跑通與品牌收尾定格"
+  ],
+  "skeleton_files": [
+    "templates_vault/tpl_hero_painpoint.html",
+    "templates_vault/tpl_split_portal_whatsapp.html",
+    "templates_vault/tpl_forensics_timeline.html"
+  ]
+}

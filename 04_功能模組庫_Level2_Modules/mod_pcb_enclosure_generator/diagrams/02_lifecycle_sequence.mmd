@@ -1,0 +1,15 @@
+sequenceDiagram
+    autonumber
+    participant Orch as Orchestrator / PG-MOD-49
+    participant Runner as EnclosureV3Runner (Track A)
+    participant Kernel as StepEnclosureV3Kernel (Track B)
+    participant TMR as TMR geometry voter
+    participant ZDR as DoD 3-Pass auditor
+
+    Orch->>Runner: run_pipeline(step_text or dims)
+    Runner->>Kernel: phase1 parse and validate
+    Kernel->>TMR: vote outline, holes, ports
+    TMR-->>Kernel: consensus + confidence
+    Kernel->>Kernel: synthesize shell, STL, STEP, BOM
+    Kernel->>ZDR: phase4 wipe 0xAA to 0x55 to 0x00
+    ZDR-->>Orch: STL + STEP + BOM + WORM receipt (0.00 MB)

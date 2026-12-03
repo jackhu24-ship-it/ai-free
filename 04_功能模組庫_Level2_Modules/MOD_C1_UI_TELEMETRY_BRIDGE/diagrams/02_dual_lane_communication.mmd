@@ -1,0 +1,41 @@
+%% PHANToM Grid :: MOD_C1_UI_TELEMETRY_BRIDGE :: Dual-Lane Communication (Fig 2)
+%% Reference: Rule 176 - Cross-Brain Rigid Contract 64B Zero-Copy FFI Invariant
+
+sequenceDiagram
+    participant RUST [Rust Core Engine]
+    participant BR1 [Bridge Lane 1<br/>WebSocket/gRPC Ingest]
+    participant TB1 [Wijmo FlexGrid<br/>(React/Vue/Blazor)]
+    participant BR2 [Bridge Lane 2<br/>Event JSON Ingest]
+    participant CC [PHANToM Grid<br/>Command Post]
+    participant RF [FlexReport Engine]
+    participant ZDR [2-Pass ZDR<br/>(0xAA→0x00)]
+
+    %% Forward Data Flow: Core → Bridge → Presentation
+    loop Every 100ms (Normal Telemetry)
+        RUST->>BR1: JSON Telemetry (VRAM, Latency, ZDR Status)
+        BR1->>TB1: Update FlexGrid Render
+    end
+
+    loop Every 500ms (Anomaly Detection)
+        RUST->>BR1: Anomaly Alert (VRAM > 48GB)
+        BR1->>TB1: Color-Cell Highlight (FlexGrid)
+        BR1->>TB2: Forward Event JSON
+    end
+
+    %% Reverse Learning Flow: UI → Core
+    Note over TB1: User adjusts threshold<br/>(e.g. VRAM alert level)
+    TB1->>BR1: Event JSON (Threshold Change)
+    BR1->>CC: Governance Input
+    CC->>RUST: Update Scheduling Weight
+    RUST->>ZDR: Memory Re-evaluation
+
+    %% Report Generation
+    Note over RF: Background Silent Render
+    TB2->>RF: JSON Audit Data + Template
+    RF-->>UI: PDF/Excel/Word Output
+    RF->>ZDR: Post-Render Memory Wipe
+
+    %% Governance & Audit
+    ZDR->>RUST: Post-Operation Zero Residual
+    RF-->>CC: Audit Receipt (WORM)
+```

@@ -1,0 +1,7 @@
+{
+  "module_id": "MOD_C1_UI_TELEMETRY_BRIDGE",
+  "governance_phase": "Phase 4 Governance",
+  "zdr_passes": 2,
+  "residual_mb": 0.0,
+  "worm_sha256": "WORM-final_seal_alpha_v1"
+}

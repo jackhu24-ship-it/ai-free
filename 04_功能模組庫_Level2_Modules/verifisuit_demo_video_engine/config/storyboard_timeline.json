@@ -1,0 +1,153 @@
+{
+  "storyboard": "VerifiSuit Agentic KYC and KYB Onboarding (03:05)",
+  "total_duration": "03:05",
+  "acts": [
+    {
+      "act": 1,
+      "time_range": "00:00 – 00:25",
+      "narrative": "痛點破題與定位",
+      "template": "A",
+      "visuals": [
+        {
+          "element": "top_bar",
+          "color": "#0F172A",
+          "content": "雜午夜藍 #0F172A 頂欄搭配雲白 #F8FAFC 畫布"
+        },
+        {
+          "element": "painpoint_tags",
+          "color": "#F8FAFC",
+          "content": "左側飛入 FinTech / HealthTech 痛點標籤（人工審核慢、需跑分行）"
+        },
+        {
+          "element": "main_card",
+          "color": "#2563EB",
+          "content": "右側彈出「VerifySuit Omnichannel Agentic KYC/KYB」主視覺卡片與信任鈷藍 #2563EB 品牌徽章"
+        }
+      ],
+      "motion": "痛點標籤飛入動畫；主卡片彈出縮放"
+    },
+    {
+      "act": 2,
+      "time_range": "00:25 – 00:50",
+      "narrative": "技術棧亮牌與全生命週期閉環",
+      "template": "A",
+      "visuals": [
+        {
+          "element": "tech_charts",
+          "color": "#0F172A",
+          "content": "依序點亮三個核心架構徽章：Amazon Bedrock AgentCore、Strands Framework、AWS Communication Developer Services"
+        },
+        {
+          "element": "timeline_circle",
+          "color": "#F8FAFC",
+          "content": "下方展開循環時間軸：初次入駐 → 合規監控 → 審計琥珀金 #F59E0B 到期前主動提醒 → 自動二次驗證"
+        }
+      ],
+      "motion": "徽章點亮動畫；時間軸圓環展開動畫"
+    },
+    {
+      "act": 3,
+      "time_range": "00:50 – 01:08",
+      "narrative": "Verification Studio (QR & WhatsApp 入口)",
+      "template": "B",
+      "visuals": [
+        {
+          "element": "qr_code",
+          "color": "#2563EB",
+          "content": "游標點擊進入 Verification Studio，畫面中央出現高對比 WhatsApp QR Code 與綠色「Verify on WhatsApp」按鈕"
+        },
+        {
+          "element": "zoom_in",
+          "color": "#10B981",
+          "content": "鏡頭推近（Zoom-In 1.25x）掃碼區，預告全渠道零摩擦對話入口"
+        }
+      ],
+      "motion": "QR 碼浮現動畫；鏡頭推近動畫"
+    },
+    {
+      "act": 4,
+      "time_range": "01:08 – 01:28",
+      "narrative": "Business KYB 企業官方商登查驗",
+      "template": "C",
+      "visuals": [
+        {
+          "element": "blue_button",
+          "color": "#2563EB",
+          "content": "切換至 Business KYB 門戶，游標點擊 「Verify CAC」 藍色主按鈕（觸發點擊波紋動效）"
+        },
+        {
+          "element": "verified_tag",
+          "color": "#10B981",
+          "content": "系統彈出即時通知框，狀態標籤瞬間由灰色轉為驗證翡翠綠 #10B981（Verified）"
+        }
+      ],
+      "motion": "按鈕點擊波紋；標籤顏色即時轉換動畫"
+    },
+    {
+      "act": 5,
+      "time_range": "01:28 – 02:05",
+      "narrative": "Document Forensics & Anti-Tamper Lab",
+      "template": "C",
+      "visuals": [
+        {
+          "element": "forensics_lab",
+          "color": "#0F172A",
+          "content": "進入防篡改鑑識實驗室，選取待檢憑證並點擊「Authenticator」"
+        },
+        {
+          "element": "metadata_panel",
+          "color": "#F8FAFC",
+          "content": "右側 Metadata 提取與防篡改檢測面板執行 1.35x 聚光放大（背景微暗），等寬字體逐行亮出文件真偽與完整性指標"
+        }
+      ],
+      "motion": "1.35x 局部聚光放大動畫；Metadata 面板逐行揭示動畫"
+    },
+    {
+      "act": 6,
+      "time_range": "02:05 – 02:16",
+      "narrative": "Verify Certificate & Audit Timelines",
+      "template": "C",
+      "visuals": [
+        {
+          "element": "certificate_page",
+          "color": "#F8FAFC",
+          "content": "展示憑證核驗頁（Verify Certificate）與完整審計時間軸（Timelines），每個節點標註綠勾狀態"
+        },
+        {
+          "element": "timeline_highlight",
+          "color": "#10B981",
+          "content": "時間軸底部高亮顯示「Continue Verification on WhatsApp」無縫接續按鈕"
+        }
+      ],
+      "motion": "時間軸節點依序亮起；底部按鈕淡入動畫"
+    },
+    {
+      "act": 7,
+      "time_range": "02:16 – 03:05",
+      "narrative": "端到端 WhatsApp 實機對話驗證與收尾",
+      "template": "B",
+      "visuals": [
+        {
+          "element": "whatsapp_flow",
+          "color": "#2563EB",
+          "content": "點擊網頁端「Verify on WhatsApp」按鈕，右側 35% 手機模擬框即時開啟 WhatsApp 對話視窗"
+        },
+        {
+          "element": "ai_agent",
+          "color": "#10B981",
+          "content": "輸入「Start verification」，AI 代理人秒級回覆並引導完成驗證流程；最後 10 秒定格於「VerifiSuit :: Your Best Solution for Business Insights」全幅品牌收尾卡"
+        }
+      ],
+      "motion": "WhatsApp 對話視窗彈出動畫；AI 代理人回話氣泡動畫；最後 10 秒定格品牌卡"
+    }
+  ],
+  "global_styling": {
+    "primary_color": "#F8FAFC",
+    "accent_color_1": "#2563EB",
+    "accent_color_2": "#10B981",
+    "accent_color_3": "#F59E0B",
+    "dark_text": "#0F172A",
+    "font_stack": "Inter, SF Pro Display, PingFang TC, sans-serif",
+    "monospace_font": "JetBrains Mono, Consolas, monospace"
+  }
+}

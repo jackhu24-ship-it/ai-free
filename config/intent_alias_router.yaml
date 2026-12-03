@@ -253,6 +253,255 @@ intent_routes:
     - MOD_73_PITCH_ENGINE
     - MOD_72_RAPID_STRIKE
     output_spec: 一鍵生成 10 頁賽事奪冠版、12 頁商業提案版或四圖一表白皮書，保證 1 頁 1 張零空白頁 PDF 交付。
+  knowledge_ingestion_pipeline:
+    keywords:
+    - KNOWLEDGE_INGESTION_PIPELINE
+    - Knowledge Ingestion Pipeline
+    - Knowledge
+    auto_dispatch:
+    - KNOWLEDGE_INGESTION_PIPELINE
+    output_spec: 以 KNOWLEDGE_INGESTION_PIPELINE 執行 Knowledge Ingestion Pipeline，硬門禁 ASIL-D 50GB/ZDR。
+  mod_77_role_gate_sentinel:
+    keywords:
+    - MOD_77_ROLE_GATE_SENTINEL
+    - Role Gate Sentinel
+    - Role
+    auto_dispatch:
+    - MOD_77_ROLE_GATE_SENTINEL
+    output_spec: 以 MOD_77_ROLE_GATE_SENTINEL 執行 Mod 77 Role Gate Sentinel，硬門禁 ASIL-D 50GB/ZDR。
+  mod_78_zero_touch_auto_healer:
+    keywords:
+    - MOD_78_ZERO_TOUCH_AUTO_HEALER
+    - Zero Touch Auto
+    - Zero
+    auto_dispatch:
+    - MOD_78_ZERO_TOUCH_AUTO_HEALER
+    output_spec: 以 MOD_78_ZERO_TOUCH_AUTO_HEALER 執行 Mod 78 Zero Touch Auto Healer，硬門禁 ASIL-D 50GB/ZDR。
+  mod_agent_desktop_diorama_4d:
+    keywords:
+    - MOD_AGENT_DESKTOP_DIORAMA_4D
+    - Agent Desktop Diorama
+    - Agent
+    - 多智能體
+    - 桌面操控
+    auto_dispatch:
+    - MOD_AGENT_DESKTOP_DIORAMA_4D
+    output_spec: 以 MOD_AGENT_DESKTOP_DIORAMA_4D 執行 Mod Agent Desktop Diorama 4D，硬門禁 ASIL-D 50GB/ZDR。
+  mod_c1_ui_telemetry_bridge:
+    keywords:
+    - MOD_C1_UI_TELEMETRY_BRIDGE
+    - Telemetry Bridge
+    - Telemetry
+    - 戰情看板
+    - 顯存守衛
+    auto_dispatch:
+    - MOD_C1_UI_TELEMETRY_BRIDGE
+    output_spec: 以 MOD_C1_UI_TELEMETRY_BRIDGE 執行 Mod C1 Ui Telemetry Bridge，硬門禁 ASIL-D 50GB/ZDR。
+  mod_jarvis_desk_vision_mode:
+    keywords:
+    - MOD_JARVIS_DESK_VISION_MODE
+    - Jarvis Desk Vision
+    - Jarvis
+    auto_dispatch:
+    - MOD_JARVIS_DESK_VISION_MODE
+    output_spec: 以 MOD_JARVIS_DESK_VISION_MODE 執行 Mod Jarvis Desk Vision Mode，硬門禁 ASIL-D 50GB/ZDR。
+  mod_masyaf_execution_counter:
+    keywords:
+    - MOD_MASYAF_EXECUTION_COUNTER
+    - Masyaf Execution Counter
+    - Masyaf
+    auto_dispatch:
+    - MOD_MASYAF_EXECUTION_COUNTER
+    output_spec: 以 MOD_MASYAF_EXECUTION_COUNTER 執行 Mod Masyaf Execution Counter，硬門禁 ASIL-D 50GB/ZDR。
+  mod_stm32_hil_bridge:
+    keywords:
+    - MOD_STM32_HIL_BRIDGE
+    - Stm32 Hil Bridge
+    - Stm32
+    - 硬體在環
+    auto_dispatch:
+    - MOD_STM32_HIL_BRIDGE
+    output_spec: 以 MOD_STM32_HIL_BRIDGE 執行 Mod Stm32 Hil Bridge，硬門禁 ASIL-D 50GB/ZDR。
+  pg_mod_ai_provenance_gate:
+    keywords:
+    - PG-MOD-AI-PROVENANCE-GATE
+    - Provenance Gate
+    - Provenance
+    auto_dispatch:
+    - PG-MOD-AI-PROVENANCE-GATE
+    output_spec: 以 PG-MOD-AI-PROVENANCE-GATE 執行 Pg-Mod-Ai-Provenance-Gate，硬門禁 ASIL-D 50GB/ZDR。
+  verifisuit_demo_video_engine:
+    keywords:
+    - VERIFISUIT_DEMO_VIDEO_ENGINE
+    - Verifisuit Demo Video
+    - Verifisuit
+    - 影片渲染
+    auto_dispatch:
+    - VERIFISUIT_DEMO_VIDEO_ENGINE
+    output_spec: 以 VERIFISUIT_DEMO_VIDEO_ENGINE 執行 Verifisuit Demo Video Engine，硬門禁 ASIL-D 50GB/ZDR。
+  pitch_engine:
+    keywords:
+    - PG-MOD-PITCH-ENGINE
+    - Pitch
+    - 簡報演說
+    - pitch_engine
+    auto_dispatch:
+    - PG-MOD-PITCH-ENGINE
+    output_spec: 以 PG-MOD-PITCH-ENGINE 執行 Pitch Engine，硬門禁 latency_us=1.85, vram_gb=50.0, damping=1.35, zdr_passes=3。
+  quantum_router:
+    keywords:
+    - QUANTUM_ROUTER
+    - Quantum Router
+    - Quantum
+    - 量子運算
+    - 調度路由
+    auto_dispatch:
+    - QUANTUM_ROUTER
+    output_spec: 以 QUANTUM_ROUTER 執行 Quantum Router，硬門禁 ASIL-D 50GB/ZDR。
+  tensor_vortex:
+    keywords:
+    - TENSOR_VORTEX
+    - Tensor Vortex
+    - Tensor
+    auto_dispatch:
+    - TENSOR_VORTEX
+    output_spec: 以 TENSOR_VORTEX 執行 Tensor Vortex，硬門禁 ASIL-D 50GB/ZDR。
+  zdr_v2:
+    keywords:
+    - ZDR_V2
+    - Zdr
+    - 零殘留資安
+    auto_dispatch:
+    - ZDR_V2
+    output_spec: 以 ZDR_V2 執行 Zdr V2，硬門禁 ASIL-D 50GB/ZDR。
+  zero_day_cloak:
+    keywords:
+    - ZERO_DAY_CLOAK
+    - Zero Day Cloak
+    - Zero
+    auto_dispatch:
+    - ZERO_DAY_CLOAK
+    output_spec: 以 ZERO_DAY_CLOAK 執行 Zero Day Cloak，硬門禁 ASIL-D 50GB/ZDR。
+  mod_omni_contest_creative_engine:
+    keywords:
+    - "MOD_OMNI_CONTEST_CREATIVE_ENGINE"
+    - "Omni Contest Creative"
+    - "Omni"
+    - "桌面操控"
+    - "Mod Omni Contest Creative Engine"
+    auto_dispatch:
+    - "MOD_OMNI_CONTEST_CREATIVE_ENGINE"
+    output_spec: "以 MOD_OMNI_CONTEST_CREATIVE_ENGINE 啟動 Mod Omni Contest Creative Engine，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+  mod_solidworks_export_engine:
+    keywords:
+    - "MOD_SOLIDWORKS_EXPORT_ENGINE"
+    - "Solidworks Export"
+    - "Solidworks"
+    - "3D 幾何"
+    - "Mod Solidworks Export Engine"
+    auto_dispatch:
+    - "MOD_SOLIDWORKS_EXPORT_ENGINE"
+    output_spec: "以 MOD_SOLIDWORKS_EXPORT_ENGINE 啟動 Mod Solidworks Export Engine，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+  mod_video_render_engine:
+    keywords:
+    - "MOD_VIDEO_RENDER_ENGINE"
+    - "Video Render"
+    - "Video"
+    - "影片渲染"
+    - "Mod Video Render Engine"
+    auto_dispatch:
+    - "MOD_VIDEO_RENDER_ENGINE"
+    output_spec: "以 MOD_VIDEO_RENDER_ENGINE 啟動 Mod Video Render Engine，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+  pg_mod_42_sovereign_devsec_cinema:
+    keywords:
+    - "PG-MOD-42-SOVEREIGN-DEVSEC-CINEMA"
+    - "Sovereign Devsec Cinema"
+    - "Sovereign"
+    - "影片渲染"
+    - "sovereign_devsec_cinema_ss"
+    - "Sovereign Devsec Cinema Ss"
+    auto_dispatch:
+    - "PG-MOD-42-SOVEREIGN-DEVSEC-CINEMA"
+    output_spec: "以 PG-MOD-42-SOVEREIGN-DEVSEC-CINEMA 啟動 Sovereign Devsec Cinema Ss，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+  pg_mod_46_vehicle_can_emc_hil:
+    keywords:
+    - "PG-MOD-46-VEHICLE-CAN-EMC-HIL"
+    - "Vehicle Can Emc"
+    - "Vehicle"
+    - "硬體在環"
+    - "車載匯流排"
+    - "vehicle_can_emc_hil"
+    auto_dispatch:
+    - "PG-MOD-46-VEHICLE-CAN-EMC-HIL"
+    output_spec: "以 PG-MOD-46-VEHICLE-CAN-EMC-HIL 啟動 Vehicle Can Emc Hil，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+  pg_mod_circuit_analyst:
+    keywords:
+    - "PG-MOD-CIRCUIT-ANALYST"
+    - "Circuit Analyst"
+    - "Circuit"
+    - "量子運算"
+    - "Pg-Mod-Circuit-Analyst"
+    auto_dispatch:
+    - "PG-MOD-CIRCUIT-ANALYST"
+    output_spec: "以 PG-MOD-CIRCUIT-ANALYST 啟動 Pg-Mod-Circuit-Analyst，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+  sovereign_fabricator:
+    keywords:
+    - "PG-MOD-FACTORY"
+    - "Sovereign Fabricator"
+    - "Sovereign"
+    - "sovereign_fabricator"
+    auto_dispatch:
+    - "PG-MOD-FACTORY"
+    - "MOD_SOVEREIGN_FABRICATOR"
+    output_spec: "以 PG-MOD-FACTORY 與 MOD_SOVEREIGN_FABRICATOR 啟動 Sovereign Fabricator，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+  pg_mod_neural_feedback:
+    keywords:
+    - "PG-MOD-NEURAL-FEEDBACK"
+    - "Neural Feedback Synapse"
+    - "Neural"
+    - "neural_feedback_synapse"
+    auto_dispatch:
+    - "PG-MOD-NEURAL-FEEDBACK"
+    output_spec: "以 PG-MOD-NEURAL-FEEDBACK 啟動 Neural Feedback Synapse，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+  pg_mod_phys_actuated_autonomy:
+    keywords:
+    - "PG-MOD-PHYS-ACTUATED-AUTONOMY"
+    - "Physical Actuated Autonomy"
+    - "Physical"
+    - "馬達控制"
+    - "physical_actuated_autonomy"
+    auto_dispatch:
+    - "PG-MOD-PHYS-ACTUATED-AUTONOMY"
+    output_spec: "以 PG-MOD-PHYS-ACTUATED-AUTONOMY 啟動 Physical Actuated Autonomy，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+  pg_mod_phys_quad_titan:
+    keywords:
+    - "PG-MOD-PHYS-QUAD-TITAN"
+    - "Physical Quad Titan"
+    - "Physical"
+    - "physical_quad_titan"
+    auto_dispatch:
+    - "PG-MOD-PHYS-QUAD-TITAN"
+    output_spec: "以 PG-MOD-PHYS-QUAD-TITAN 啟動 Physical Quad Titan，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+  pg_mod_physical_foundation:
+    keywords:
+    - "PG-MOD-PHYSICAL-FOUNDATION"
+    - "Physical Foundation"
+    - "Physical"
+    - "Pg-Mod-Physical-Foundation"
+    auto_dispatch:
+    - "PG-MOD-PHYSICAL-FOUNDATION"
+    output_spec: "以 PG-MOD-PHYSICAL-FOUNDATION 啟動 Pg-Mod-Physical-Foundation，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+  pg_mod_video_aftermath_studio:
+    keywords:
+    - "PG-MOD-VIDEO-AFTERMATH-STUDIO"
+    - "Sovereign 60Fps Video"
+    - "Sovereign"
+    - "影片渲染"
+    - "文書排版"
+    - "aftermath_demo_video_engine"
+    auto_dispatch:
+    - "PG-MOD-VIDEO-AFTERMATH-STUDIO"
+    output_spec: "以 PG-MOD-VIDEO-AFTERMATH-STUDIO 啟動 Sovereign 60FPS Video Storyboard, Vector Forensics Renderer, and 80% Title-Safe Typography Gate，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
 routes:
 - id: dynamic_charts_and_diagrams
   keywords:
@@ -2270,3 +2519,56 @@ routes:
       vram_limit_gb: 50.0
       damping_factor: 1.35
       zdr_sequence: "0xAA -> 0x55 -> 0x00"
+
+  - id: "knowledge_provenance_hud_chain"
+    keywords: ["知識庫海關", "戰情看板鑑識", "洗稿攔截", "入庫過濾"]
+    modules: ["PG-MOD-SS-PROVENANCE-SOVEREIGN", "PG-MOD-26-KNOWLEDGE", "MOD_TELEMETRY_VRAM_GUARD"]
+  - id: "dock_mod_agentic_kyc_forensics"
+    drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_AGENTIC_KYC_FORENSICS
+    keywords:
+    - 合規驗證
+    - 防篡改鑑識
+    - KYC
+    - KYB
+    - 零知識憑證
+    - Agentic KYC KYB
+    - ZKP 合規承諾
+    - 3-Pass ZDR
+    modules:
+    - MOD_AGENTIC_KYC_FORENSICS
+
+  - id: dock_pg_mod_84_vna_phy_oracle
+    drawer: 04_功能模組庫_Level2_Modules/mod_vna_phy_impedance
+    keywords:
+    - VNA measurement
+    - Smith chart
+    - SOL calibration
+    - fixture compensation
+    - self-resonance SRF
+    - Shunt-Thru
+    - milli-Ohm impedance
+    - PDN impedance
+    - port extension
+    - VNA量測
+    - 史密斯圖
+    - SOL校準
+    - 治具補償
+    - 自諧振SRF
+    - Shunt-Thru
+    - 毫歐姆阻抗
+    modules: [PG-MOD-84-VNA-PHY-ORACLE]
+
+  pcb_enclosure_v3_ss:
+    keywords:
+    - 電路板外殼
+    - PCB外殼
+    - STEP轉外殼
+    - 3D列印外殼
+    - 雙軌外殼CAD
+    - BOM外殼估算
+    - pcb enclosure
+    - step to stl
+    auto_dispatch:
+    - PG-MOD-50-PCB-ENCLOSURE-V3-SS
+    - PG-MOD-49-KICAD-MCP-AUTOPCB
+    output_spec: STEP ingest -> TMR vote -> damped shell -> STL + STEP + BOM, 3-Pass ZDR 0.00 MB.

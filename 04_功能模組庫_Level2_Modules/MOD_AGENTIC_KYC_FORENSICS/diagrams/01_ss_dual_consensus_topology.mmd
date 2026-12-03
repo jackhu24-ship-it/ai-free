@@ -1,0 +1,34 @@
+%% PHANToM Grid :: MOD_AGENTIC_KYC_FORENSICS SS-Tier :: Fig 1
+%% SS-Tier Dual-Consensus Topology with Zero-Copy Ingress
+%% Reference: Rule 176 / Rule 184 / Rule 181
+
+graph TD
+    %% Zero-Copy Ingress Layer
+    subgraph Zero_Copy_Ingress [零拷貝通訊入口層 <= 450ns]
+        direction TB
+        WA[WhatsApp / QR / Webhook] --> RING[SPSC 無鎖共享記憶體環形緩衝區]
+    end
+
+    %% Dual-Redundant Verification Layer
+    subgraph Dual_Redundant_Verification [ASIL-D 異構雙軌共識層]
+        direction TB
+        RING --> TRACK_A[軌道 A: 頻域 ELA 與影像防篡改微內核]
+        RING --> TRACK_B[軌道 B: Z3 SMT 形式化合規邏輯求解器]
+        TRACK_A & TRACK_B --> VOTER{雙軌共識表決器 + 1.35x 自適應阻尼}
+    end
+
+    %% ZKP & Proactive Loop Layer
+    subgraph ZKP_And_Proactive_Loop [零知識存證與主動生命週期]
+        direction TB
+        VOTER -->|Consensus Pass| ZKP[ZK-Pedersen 零知識合規承諾簽發]
+        ZKP --> TTL[TTL 主動到期監控守護進程]
+        TTL -.->|T-30天 主動觸達二次驗證| WA
+    end
+
+    %% Hardware Circuit Breaker Layer
+    subgraph Hardware_Circuit_Breaker [硬件熔斷與 3-Pass 銷毀層]
+        direction TB
+        VOTER --> VRAM{50GB VRAM 硬件熔斷器}
+        VRAM -->|Normal| ZDR[3-Pass DoD ZDR: 0xAA -> 0x55 -> 0x00]
+        ZDR --> CHAIN[(鏈式雜湊審計收執)]
+    end

@@ -1,0 +1,5 @@
+graph LR
+    U[Untrusted input] --> G1[Schema sanitizer]
+    G1 --> G2[Consensus gate]
+    G2 --> G3[50GB fuse + 1.35x damping]
+    G3 --> Z[3-Pass ZDR + WORM]

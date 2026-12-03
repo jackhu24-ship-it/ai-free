@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> INGRESS
+    INGRESS --> COMPUTE: valid
+    INGRESS --> REJECTED: invalid
+    COMPUTE --> HOLD: confidence below gate
+    COMPUTE --> ZDR: sealed
+    ZDR --> [*]
+    HOLD --> [*]
+    REJECTED --> [*]

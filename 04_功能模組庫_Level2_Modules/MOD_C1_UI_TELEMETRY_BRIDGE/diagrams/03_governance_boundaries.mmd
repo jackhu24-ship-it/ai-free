@@ -1,0 +1,27 @@
+%% PHANToM Grid :: MOD_C1_UI_TELEMETRY_BRIDGE :: Governance Boundaries (Fig 4)
+%% Reference: Rule 174 - Dual-Directional Brain Arbitration Lifecycle Invariant
+%% Rule 184 - Sandbox Physical Pulse Telemetry Idle Anti-Cheat Invariant
+
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE -->ingress_verified: Telemetry Ingest Validated<br/>(VRAM < 50GB & Schema OK)
+    IDLE -->fuse_tripped: VRAM >= 50GB<br/>(Hard Circuit Breaker Tripped)
+    ingress_verified --> causal_anchored: SHA-256 Anchor Sealed
+    causal_anchored --> nominal_audit: Perturbation == 0.0
+    causal_anchored --> anomaly_injected: Synthetic EMI/Drift Active
+    nominal_audit --> damping_stabilized: Gain = 1.0x
+    anomaly_injected --> damping_stabilized: Enforce 1.35x Rigidity Damping
+    anomaly_injected --> fuse_tripped: Unbounded Divergence<br/>/ Latency > 1.85us
+    damping_stabilized --> zdr_purged: 0xAA -> 0x00 Memory Wipe<br/>(2-Pass DoD 5220.22-M)
+    fuse_tripped --> zdr_purged: Emergency Purge & Alert
+    zdr_purged --> [*]: WORM Receipt Sealed<br/>(Zero Residual MB)
+
+    %% UI Interaction States
+    state -->ui_interaction: User Input Detected<br/>(FlexGrid/Chart Interaction)
+    ui_interaction -->governance_trigger: Event JSON Emitted
+    governance_trigger -->policy_adjust: Scheduling Weight Policy Update
+    policy_adjust -->reanchor: Causal Anchor Re-Seal
+
+    %% ZDR Enforcement
+    note right of zdr_purged: Zero Residual<br/>(0.00MB) Physical Wipe
+    note right of fuse_tripped: Hard Interlock<br/>(100% Locked)

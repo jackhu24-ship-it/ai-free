@@ -1,0 +1,5 @@
+graph LR
+    U[Untrusted STEP / user params] --> G1[Phase 1 finite and bounds sanitizer]
+    G1 --> G2[TMR 3-way voter + 0.95 confidence gate]
+    G2 --> G3[VRAM guard 50.0 GB + 1.35x damping]
+    G3 --> Z[3-Pass DoD ZDR and WORM vault]

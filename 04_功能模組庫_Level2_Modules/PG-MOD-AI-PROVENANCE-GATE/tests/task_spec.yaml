@@ -1,0 +1,16 @@
+# tests/task_spec.yaml
+module_id: PG-MOD-AI-PROVENANCE-GATE
+target_path: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\PG-MOD-AI-PROVENANCE-GATE
+gates:
+  - id: TASK_1_GOLDEN_PATH
+    description: Long-form human vs. LLM text classification accuracy & latency <= 1.85 us
+    max_kernel_latency_us: 1.85
+  - id: TASK_2_RIGID_DAMPING
+    description: Short text (< 128 tokens) triggers 1.35x damping to suppress false positives
+    damping_factor: 1.35
+  - id: TASK_3_VRAM_CIRCUIT_BREAKER
+    description: Simulated > 50.0 GB VRAM allocation raises VRAMCircuitBreakerError
+    vram_ceiling_gb: 50.0
+  - id: TASK_4_ZDR_PHYSICAL_WIPE
+    description: Staging buffer undergoes 0xAA -> 0x00 overwrite and emits SHA-256 audit receipt
+    zdr_passes: [0xAA, 0x00]

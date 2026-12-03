@@ -1,0 +1,112 @@
+<!-- PHANToM Grid :: tpl_forensics_timeline.html v2.0-SS -->
+<!-- 分鏡視覺模板 C：防篡改鑑識實驗室 Metadata 放大鏡與時間軸追蹤 -->
+<!-- Reference: Rule 65 / Rule 184 / VerifiSuit 03:05 Act 5 -->
+
+<div class="forensics-timeline-template">
+  <header class="lab-header">
+    <div class="bg-dark-accent" style="background-color: #0F172a;">
+      <div class="container" style="max-width: 1920px;">
+        <h1 class="text-white" style="font-size: 48px; font-weight: 700; color: #ffffff;">
+          {{BRAND_NAME}} Forensics & Anti-Tamper Lab
+        </h1>
+        <p class="text-gray" style="color: #CBD5E1; font-size: 20px;">
+          Preventing Document Tampering & Ensuring Certification Integrity
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="lab-main" style="padding: 192px 192px 0 192px;">
+    <!-- Authenticator Button -->
+    <div class="authenticator-btn" style="width: 100%; max-width: 600px; margin: 0 auto 64px; text-align: center;">
+      <button class="btn-primary" style="background: #2563eb; color: white; border: none; padding: 24px 48px; font-size: 32px; font-weight: 700; border-radius: 8px; width: 100%; cursor: pointer; font-family: 'Inter', sans-serif;">
+        Authenticator
+      </button>
+    </div>
+
+    <!-- Metadata Panel (with 1.35x Spotlight) -->
+    <div class="metadata-panel" style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; max-width: 1600px; margin: 0 auto;">
+      
+      <!-- Left Panel: Document Details -->
+      <div class="metadata-left" style="background: #F8FAFC; padding: 48px; border-radius: 8px; min-height: 600px;">
+        <h3 class="text-dark-accent" style="color: #0F172a; font-size: 28px; font-weight: 700; margin-bottom: 32px;">文件真實性指標</h3>
+        
+        <div class="metric" style="margin-bottom: 24px;">
+          <span class="metric-label" style="color: #64748b; font-size: 18px; display: block;">檔案哈希</span>
+          <span class="metric-value" style="color: #1e293b; font-family: 'JetBrains Mono', monospace; font-size: 20px;">SHA-256: <code style="color: #2563eb;">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code></span>
+        </div>
+
+        <div class="metric" style="margin-bottom: 24px;">
+          <span class="metric-label" style="color: #64748b; font-size: 18px; display: block;">最後修改時間</span>
+          <span class="metric-value" style="color: #1e293b; font-size: 20px;">2026-12-02 10:30:00</span>
+        </div>
+
+        <div class="metric" style="margin-bottom: 24px;">
+          <span class="metric-label" style="color: #64748b; font-size: 18px; display: block;">版本編號</span>
+          <span class="metric-value" style="color: #1e293b; font-size: 20px;">v2.0.0-SS</span>
+        </div>
+
+        <div class="metric" style="margin-bottom: 24px;">
+          <span class="metric-label" style="color: #64748b; font-size: 18px; display: block;">簽發者</span>
+          <span class="metric-value" style="color: #1e293b; font-size: 20px;">VerifiSuit Certification Authority</span>
+        </div>
+      </div>
+
+      <!-- Right Panel: Tamper Detection -->
+      <div class="metadata-right" style="background: #F0F9FF; padding: 48px; border-radius: 8px; min-height: 600px; position: relative;">
+        <h3 class="text-dark-accent" style="color: #0F172a; font-size: 28px; font-weight: 700; margin-bottom: 32px;">防篡改檢測</h3>
+        
+        <div class="detection-badge" style="position: absolute; top: 32px; right: 48px; background: #10B981; color: white; padding: 12px 24px; border-radius: 50px; font-size: 20px; font-weight: 700;">
+          PASS
+        </div>
+
+        <div class="tamper-indicators" style="margin-top: 64px;">
+          <h4 class="text-dark-accent" style="color: #0F172a; font-size: 24px; font-weight: 700; margin-bottom: 24px;">篡改警示區</h4>
+          <ul style="color: #64748b; font-size: 18px; line-height: 2;">
+            <li>✓ 檔案結構完整性驗證通過</li>
+            <li>✓ Metadata 欄位未遭修改</li>
+            <li>✓ 數位簽章驗證通過</li>
+            <li>✓ 圖層配置符合 80% Title Safe 標準</li>
+          </ul>
+        </div>
+
+        <!-- 1.35x Spotlight Indicator -->
+        <div class="spotlight-indicator" style="position: absolute; bottom: 48px; left: 48px; background: rgba(37, 99, 235, 0.1); border: 2px solid #2563eb; padding: 24px; border-radius: 8px; width: calc(100% - 96px);">
+          <div style="font-size: 24px; font-weight: 700; color: #2563eb; margin-bottom: 16px;">
+            🔍 1.35x 局部聚光放大啟用
+          </div>
+          <div style="font-size: 18px; color: #475569;">
+            Metadata 區已放大 1.35 倍以檢測微篡改痕跡，背景微暗以聚焦關鍵資訊
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Motion Footer -->
+  <footer class="lab-footer" style="background: #F8FAFC; padding: 64px 192px; margin-top: auto; border-top: 1px solid #E2E8F0;">
+    <p class="text-gray" style="color: #64748b; font-size: 18px; text-align: center;">
+      次階段檢驗：時間軸追蹤 → WhatsApp 無縫接續 → 品牌收尾卡
+    </p>
+  </footer>
+</div>
+
+<style>
+.forensics-timeline-template { font-family: 'Inter', 'SF Pro Display', 'PingFang TC', sans-serif; }
+.lab-header { text-align: center; }
+.lab-main { max-width: 1920px; margin: 0 auto; }
+.metadata-left { float: left; width: 60%; }
+.metadata-right { float: right; width: 40%; }
+.metric { margin-bottom: 32px; }
+.metric-label { color: #64748b; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; }
+.metric-value { color: #1e293b; }
+.tamper-indicators { margin-top: 48px; }
+.spotlight-indicator { transition: background 0.3s; }
+
+/* SCENES JSON PLACEHOLDER: 外部系統可在此處注入場景配置
+   範例：{{SCENES_JSON}} = {
+     "act5": {"focus": "metadata", "damping": 1.35},
+     "act7": {"brandTransition": true}
+   }*/
+.spotlight-indicator:hover { background: rgba(37, 99, 235, 0.15); }
+</style>
