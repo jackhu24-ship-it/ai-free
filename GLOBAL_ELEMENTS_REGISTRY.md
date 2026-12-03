@@ -194,3 +194,5 @@
 - **M_Cinematic_Blossom_Pruning_Wisdom** | Tier: `SS-TIER` | Domain: `HUD_PITCH_PROVOST` | Path: `04_功能模組庫_Level2_Modules/M_Cinematic_Blossom_Pruning_Wisdom/` | 100% SS-TIER SEALED (WORM-BLOSSOM-4821D1E503136DB0)
 
 - **mod_blossom_pruning_wisdom** | Tier: `SS-TIER` | Domain: `HUD_PITCH_PROVOST` | Path: `04_功能模組庫_Level2_Modules/mod_blossom_pruning_wisdom` | Sealed: `2026-11-29 08:40:23` (WORM-FACTORY-ED6C1EF0D5E488A0)
+
+- **PG-MOD-84-VNA-PHY-ORACLE** | VNA Physical-Layer Impedance, Dual-Topology Routing & SRF Defense Engine (pure-Python v1.0; 50GB; 1.35x; 3-Pass DoD ZDR 0.00MB; WORM SHA-256; honest: no Rust/HIL/TMR/FMEDA claim) | 04_功能模組庫_Level2_Modules/mod_vna_phy_impedance | 100% SEALED (WORM-VNAPHY-BBBD63F5CED9F2BB)

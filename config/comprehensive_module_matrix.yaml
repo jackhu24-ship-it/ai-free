@@ -1609,3 +1609,15 @@ modules:
   summary: "SS-Grade Universal 4D Video Module with PBR/SSS, 33%/66% Ollama Critic, OpenUSD Export, and 3-Pass ZDR."
   fmeda: {spfm_pct: 99.45, lfm_pct: 94.20, pmhf_fit: 4.6}
   zdr_passes: "0xAA -> 0x55 -> 0x00"
+
+- module_id: PG-MOD-84-VNA-PHY-ORACLE
+  name: VNA Physical-Layer Impedance, Dual-Topology Routing & SRF Defense Engine
+  version: v1.0.0
+  tier: SS-TIER
+  grade: SS-TIER
+  drawer_path: 04_功能模組庫_Level2_Modules/mod_vna_phy_impedance
+  sandbox_path: C:\Users\user\mirror_sandbox\mod_vna_phy_impedance
+  domain: EDGE_PHYSICS
+  status: DOCKED_OPERATIONAL
+  summary: "Pure-Python v1.0 VNA PHY-layer impedance; S11+Shunt-Thru dual topology; SOL cal-kit; Port-Extension; SRF 1.35x; 50GB breaker; 3-Pass DoD ZDR 0.00MB; WORM SHA-256; honest - no Rust<=1.85us/TMR/FMEDA/HIL claim."
+  zdr_passes: "0xAA -> 0x55 -> 0x00"

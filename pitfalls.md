@@ -1075,3 +1075,6 @@ pm install）！所有涉及編譯構建之底層微內核與算子，強制於�
 - **觸發情境**：在批量研發新模組時，若只寫好代碼與抽屜卻未即時接入六大架構、總帳與意圖路由，後續需要大動干戈回頭對比、補齊技能與重複測試，極易造成孤兒模組、路徑漂移與載入錯誤。
 - **實體根因**：缺乏「出廠即共接」的強制性約束，將「模組鍛造」與「系統裝配」視為兩階段脫節工序。
 - **防禦裝甲 (Rule 272 / § 3.4.51)**：嚴格執行最高統帥親立之「即產即接、出廠即服役」五步一體化全自動流水線立憲天條（Rule 272）。模組雙關壓測通過當下，強制同步完成「六大架構歸隊標籤、母庫總帳註冊、白話路由綁定與 Rule 170 自主升格」，直接存入「完成共接」專區，徹底消除孤兒模組與庫存債！
+
+### PITFALL-128: VNA module - pure-Python cannot claim hardware <=1.85us; bytearray not weakref-able; Shunt-Thru needs through-reference + shunt-to-ground; |S|>1 non-physical; do not delete; verify numbering.
+- **Defense**: honest measured latency; weakref-able probe; Shunt-Thru Z=25*S21/(1-S21) with calibrated through reference; hard-abort on passivity; Rule 152 next-free numbering; append-only zero-deletion ledgers.
