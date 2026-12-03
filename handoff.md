@@ -16995,3 +16995,59 @@ esolve_theme() 自然語言解析器。
 - Repaired: 12 router aliases + MOD_SOVEREIGN_FABRICATOR matrix entry (YAML re-validated with safe_load).
 - Code drawers: src 167/199 | tests 172/199; remaining are spec-only legacy drawers whose canonical implementations live under 完成共接 (no fabricated stubs; Rule 186 honesty).
 - Runtime: Brain 4 / local sandbox only; 0 commercial tokens; no destructive git operations.
+### [SOVEREIGN-CROSSING] 2026-12-03 20:05:00 :: MASYAF-STEP1-2-PITFALLS-AND-HANDOVER
+* **一、本輪已驗收落盤戰果（本機沙盒模式 B｜0 商業 Token）**：
+  1. **花林修枝 (`mod_blossom_pruning_wisdom` / `PG-MOD-83`) 六大架構全對齊封箱**：
+     - 產出四圖一表技術白皮書 `04_功能模組庫_Level2_Modules/mod_blossom_pruning_wisdom/ARCHITECTURE_WHITEPAPER.md`（雙端同步至 G 槽母庫）；
+     - 沙盒黑盒壓測 Gate 1~4 全綠 PASS（2,000 幀 @ 24.6 FPS、記憶體增量 `+151.27 KB < 512 KB`、ZDR 殘留 `0.00 MB`、SHA-256 `e31b9c8b7dbcd0a6a4111ff57f71f259911d5254a22bcb569b97a6a24dae23f9`）。
+  2. **馬西亞夫反擊處決算子 (`mod_masyaf_execution_counter`) Step 1 + Step 2 完工驗收**：
+     - 路徑：`04_功能模組庫_Level2_Modules/mod_masyaf_execution_counter/`（已排除 `target/` 同步原始碼與 `README_ARCH_SPEC.md` 至 G 槽母庫，恪守 Rule 257 雲端零編譯律）；
+     - Step 1 Rust 核心（`rust_core/src/lib.rs`）：實裝四階段閉環、50.0 GB VRAM 熔斷與 **3-Pass DoD (`0xAA -> 0x55 -> 0x00`) 物理覆寫 + `ZeroizeOnDrop`**；
+     - Step 2 物理求解（`rust_core/src/physics_xpbd.rs`）：實裝 XPBD 12 節點繩索張力約束（多輪投影收斂殘差 `err=0.1966m < 0.5m`）與落地雪塵徑向衝擊波（256 顆粒子滿額觸發）；
+     - Rust Release 原生黑盒驗收 **Task 1~5 全綠 PASS**（Output SHA-256 `332f02a26a91554f762543377a0eb14a537c1b86fed1f1f0d6296d11386290d9` / Audit `dbb267d356408a3d2eb94f1d366a3b924d05c980baf0d79e7892bd22cff69b19`）。
+  3. **誠實揭露（Rule 186）**：Step 3（`track_b_stress.rs` 與 `deploy_module_v2.py`）奉統帥最新裁示「先記踩坑＋做交辦事項後過河」**尚未執行**，已完整列為下方交辦首項；且 `mod_masyaf_execution_counter` 尚未登錄四份總帳與全域技能，待 Step 3 完成後依 Rule 152 / Rule 272 一併封箱共接。
+
+* **二、本輪新增踩坑裝甲入庫（`PITFALL-139` ～ `PITFALL-142`，append-only 寫入 `CORE_PITFALLS_LEDGER.md` 與 `pitfalls.md`）**：
+  - `PITFALL-139`：XPBD 繩索張力誤差在約束投影前採樣誤報發散（須於每子步多輪投影收斂後再計算 `post_stretch_error`）。
+  - `PITFALL-140`：骨骼角速度剛性阻尼夾緊（`0.4167m/frame`）與落地衝擊波觸地條件（`y <= 0.05m`）互斥（須符合物理連續落體軌跡，且後續應解耦 Root 平移與關節角阻尼）。
+  - `PITFALL-141`：PowerShell `-replace` 正則跳脫汙染 `handoff.md` 標題與跨日盲覆寫風險（強制 append-only ＋ `scripts/handoff_guard.py` 驗收同步）。
+  - `PITFALL-142`：跨會話暫定編號碰撞預警（`PG-MOD-84` 已由 `PG-MOD-84-VNA-PHY-ORACLE` 核發，本模組正式封箱時須依 Rule 152 重查空號改編 `PG-MOD-85`）。
+
+* **三、交辦待辦事項（Next Action Items / Handover Orders）**：
+  - [ ] **[P0-1] `mod_masyaf_execution_counter` Step 3 二軌高併發壓測與固化腳本**：新增 `rust_core/src/bin/track_b_stress.rs`（8 執行緒 × 50 輪 = 400 次零漂移 SHA-256 + Fuzzing + 100% 物理 Zeroize）與 `deploy_module_v2.py`（雙軌壓測全綠後自動以 append-only 寫入指紋並清零暫存）。
+  - [ ] **[P0-2] Rule 152 空號改編與 Rule 272 六大架構全總帳共接**：重掃母庫四總帳確認下一個空號（預期 `PG-MOD-85`），修正 `README_ARCH_SPEC.md` 暫編號、補齊 `comprehensive_module_matrix.yaml` / `intent_alias_router.yaml` / `GLOBAL_ELEMENTS_REGISTRY.md` / 全域技能與標準抽屜封面三件套，歸位至 `04_功能模組庫_Level2_Modules/完成共接/`。
+  - [ ] **[P1-3] Phase 3 Root 平移與關節角阻尼解耦（PITFALL-140 根治）**：將自由落體質心速度與局部骨骼角速度阻尼分離計算，避免高空高速落地被角速度上限截斷。
+  - [ ] **[延續工單]** ① 重開 OpenCode 視窗驗收 `groq/openai/gpt-oss-120b` ② 確認 `C:\_HIL救援_20261130\` 無誤後釋放 C 槽空間 ③ 911976 線束標準化檢閱 ④ TGB-911745 CAN 額外訊號與周立功 Echo 回傳。
+
+* **四、過河治理與安全存證**：
+  - **WORM 過河簽章**：`WORM-CROSSING-20261203-2005-MASYAF-PITFALLS-139-142`
+  - **Paid Cloud API 熔斷**：`TRIPPED`（$0 付費雲端呼叫）｜ **ZDR 暫存殘留**：`0.00 MB` ｜ **Handoff 守門**：`scripts/handoff_guard.py --copy / --check / --check-constitution` 三綠驗收 ｜ **大腦狀態**：清空回歸 IDLE 待命。
+
+### [SOVEREIGN-CROSSING] 2026-12-03 20:48:30 :: PHASE-1-2-3-PG85-DEDUP-ZERO-COLLISION-192-FULL-IMPL
+* **最高統帥裁示執行（「先 1 再 2 後 3」全線閉環驗收）**：
+  1. **階段 1 — `PG-MOD-85-MASYAF-EXECUTION-COUNTER` 正式封箱與歸位 `完成共接/`**：
+     - 依 Rule 152 正式改編空號為 `PG-MOD-85-MASYAF-EXECUTION-COUNTER`（防與 `PG-MOD-84-VNA-PHY-ORACLE` 碰撞），完成 PITFALL-140 根治（`rust_core/src/lib.rs` 解耦 Root 質心平移上限 `25.0 m/s` 與局部關節角速度阻尼 `12.5 rad/s`）；
+     - 新增 `rust_core/src/bin/track_b_stress.rs` 與 `deploy_module_v2.py`（嚴守 Rule 257，自動同步至本機 NVMe 沙盒 `C:\Users\user\mirror_sandbox\masyaf_pg85_stage` 以 self-contained `x86_64-pc-windows-gnu` 編譯，絕不在 G 槽執行 `cargo build`）；
+     - 雙軌原生 Release 黑盒驗收全綠：Track A 5/5 PASS、Track B 8 執行緒×50 輪 = **400/400 比特級零漂移**（平均延遲 **8.22 us/run**）、**200/200 混沌 Fuzz PASS**、**PITFALL-140 高空墜落 `19.52 m/s` 滿額觸發 256 顆雪塵衝擊波 PASS**、3-Pass DoD ZDR 殘留 **`0.00 MB`**；
+     - WORM 憑證：`WORM-PG85-195F0DB9F8CD4841` ｜ Output SHA256：`f2bd8d8addf79af16c136f64635cd068d5edc3b183fabed1cdfb44a66d564d9a`；歸位雙端 `04_功能模組庫_Level2_Modules/完成共接/mod_masyaf_execution_counter/` 並移除外層重複舊抽屜。
+  2. **階段 2 — 總清單去重 ✕ 零撞車觸發語 ✕ 雙端 SSOT 對齊**：
+     - 7 組重複 `module_id`（`MOD_ADVERSARIAL_SWARM_INJECTION`、`MOD_AUTONOMOUS_HACKATHON_DIRECTOR`、`MOD_CHRONO_PREDICTIVE_SHIELD`、`MOD_NEURAL_GRAVITY_MANIFOLD`、`MOD_OPERATION_SOVEREIGN_DOMINION`、`MOD_SYNAPSE_QUANTUM_ENTANGLEMENT`、`PG-MOD-FACTORY`）全數收斂為唯一 Canonical 正本（`199 -> 192` 唯一模組，0 重複 ID；舊短名抽屜保留於磁碟並登錄審計段）；
+     - 清除 `MOD_TERRAIN_FLORA_DYN -> LoRA 微調`、`PG-MOD-44 -> BOM 成本`、`PG-MOD-CIRCUIT-ANALYST -> 量子運算`、`PG-MOD-VIBRA-FATIGUE -> 電池熱管理`、`PG-MOD-28 -> 顯存守衛` 等誤配與所有泛詞撞車，達成 **192 筆模組專屬觸發語 0 撞車**，寬泛大類詞收斂於文末「領域寬泛口語總路由」；
+     - `MODULE_INTEGRATION_MASTER_LIST.md` 補齊「抽屜路徑」與「實作狀態」欄；五份連動 SSOT ✕ `+46` 全域技能（雙端齊平 **258 個**）原子同步回本機 Worktree。
+  3. **階段 3 — 5 個缺實作模組全數實地補齊（192/192 = 100% 真實實作，0 空殼）**：
+     - `PG-MOD-31-DYNAMIC-DIAGRAM`：合併 `templates_vault` 並重指正本 `完成共接/dynamic_diagram_engine/`；
+     - `MOD_AGENTIC_KYC_FORENSICS`（雙軌 ELA 代理 + 台灣統編官方檢核/日期驗證 + ZKP 承諾 + TTL 預警 + 3-Pass ZDR）、`MOD_TEST_TIME_COMPUTE_ROUTER`（熵值自適應快/平衡/深度 MCTS 預算路由）、`MOD_PURE_RL_ADVERSARIAL_SWARM`（無標籤 GRPO 群體相對優勢紅藍軍演化）、`MOD_EMBODIED_WORLD_MODEL_ANCHOR`（潛在流形錨定 + 1.35x 殘差阻尼）：四尊皆於雙端落盤真實 `src/` + `tests/`，合計 **10/10 單元黑盒測試實跑 100% PASS**。
+* **最終過河簽章**：`WORM-CROSSING-20261203-2048-P123-192-FULL-IMPL` ｜ Paid Cloud 熔斷：`TRIPPED`（$0 商業 Token）｜ ZDR 殘留：`0.00 MB` ｜ Rule 257 G 槽零編譯：PASS ｜ 雙端 SSOT SHA-256 100% 一致 ｜ 大腦歸位 IDLE 待命。
+
+
+### ♟️ 過河卒子暫存器最新收執 (Pawn Register Receipt - 2026-12-03 21:36:01)
+- **主權模式**：本機沙盒完成 (Mode B) ➔ 雲端大腦就緒 (Mode A)
+- **Git Commit**：`ecf11a7`
+- **模組共接總清單**：`MODULE_INTEGRATION_MASTER_LIST.md`（199 模組 / 47,543 B / 8 大領域分表）
+- **SSOT 四軌覆蓋**：`comprehensive_module_matrix` 199 / `intent_alias_router` 199 / `GLOBAL_ELEMENTS_REGISTRY` 199 / 全域技能 199（100%）
+- **肌肉大腦 (Rust)**：PG-MOD-25 沙盒待命；本機無 NVIDIA 探針（`nvidia-smi` 不存在），採 CPU 沙盒運算，殘留 `0.00 MB`
+- **眼睛大腦 (Ollama)**：`http://127.0.0.1:11434` 回傳 200 ONLINE（nomic-embed-text / phantom-coder-sola:v2 / phantom-desktopops / phantom-deepalgo / phantom-reviewer）
+- **ZDR 狀態**：2-Pass (0xAA → 0x00) 物理清零 `0.00 MB`
+- **7 吋戰情台 (:9090)**：本輪為純檔案／Git 工序，未點火遙測推流
+- **遠端狀態**：`master` ahead 102 / behind 244（Rule 209 禁 `git pull`、禁 force push），維持本地 SSOT 不動搖
+- **新增技能存證**：`zdr-pre-distiller`、`PG-MOD-85-MASYAF-EXECUTION-COUNTER`（Rust 雙軌 4D 運動學 ✕ XPBD 12 節點繩索 ✕ 3-Pass ZDR）
