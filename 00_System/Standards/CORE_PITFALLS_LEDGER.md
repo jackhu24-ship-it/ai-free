@@ -891,3 +891,35 @@
 - **錯誤現象**：D 槽（30 GB USB）跳出「修復此磁碟機」，`fsutil repair query` 回 `0x9`（允許修復但警告可能資料遺失），`chkdsk /scan` 因非管理員回 `Access is denied` / `A snapshot error occured`。
 - **根本病灶**：`0x9` 代表「檔案系統地圖已損、自我修復可能造成資料遺失」。此時直接 `chkdsk /f` 有機會把可救援的目錄結構改寫掉。
 - **海關死卡天條**：順序不可顶倒——① 先全量複製到另一顆碟並逐檔 SHA-256 校驗（本次 14/14 全數通過，證明資料本體無損）；② 備份 100% 通過後，才以管理員權限 `chkdsk /f`；③ 修完 `0x9` 旗標不會消失，那是歷史警告，只要 `HealthStatus=Healthy` / `Dirty=NOT Dirty` / 0 KB 損毀即算完修，不必再追。
+---
+
+## 🔧 區塊十：2026-12-03 馬西亞夫物理算子 Step 1~2 ✕ 過河防腦裂四坑 (PITFALL-139 ~ 142)
+
+### 坑位 60 (PITFALL-139)：XPBD 繩索張力誤差在約束投影前採樣誤報發散坑
+- **錯誤現象**：在 `mod_masyaf_execution_counter` Step 2 實裝 `step_xpbd_rope` 並執行 Rust Task 5 驗收時，斷言拋出 `XPBD 繩索張力發散` panic。
+- **根本病灶**：在每個子步（substep）中將繩索末端節點強拉向 `tail_target` 後，於距離約束投影迴圈**內部（投影修正前）**直接累積 `max_stretch_error = max_stretch_error.max(c.abs())`，測得的是未投影前的瞬間拉扯位移差，而非約束求解收斂後的殘差；且單輪投影不足以消化大跨距牽引。
+- **海關死卡天條**：① XPBD 每子步至少執行多輪（≥2 輪）距離約束投影收斂；② 嚴格於**所有子步與投影迭代完成後**，才遍歷各繩段計算真實殘差 `post_stretch_error`（實測收斂至 `0.1966m < 0.5m`）。
+
+### 坑位 61 (PITFALL-140)：骨骼角速度剛性阻尼夾緊與落地衝擊波觸發條件互斥坑
+- **錯誤現象**：`mod_masyaf_execution_counter` Task 5 模擬角色自高空 `y=1.2m` 單幀驟降至 `y=0.0m`（36 m/s）時，回報 `shockwave_affected_particles == 0` 並觸發 `落地雪塵衝擊波未觸發` panic。
+- **根本病灶**：Phase 3 的 `1.35x` 剛性角速度阻尼（上限 `12.5 rad/s` ⇒ 單幀位移上限 `max_step_disp = 0.4167m`）於 XPBD 與觸地偵測**之前**執行，將骨盆單幀位移夾緊至 `y=0.7833m > 0.05m`，導致觸地門檻（`y <= 0.05m`）無法達成。
+- **海關死卡天條**：① 落地測試軌跡須符合物理連續下墜速度邊界（如末幀 `y=0.35m -> 0.0m`、`10.5 m/s`，實測 256 顆雪塵滿額激發）；② 後續算子升級須將「根節點質心自由落體平移（Root Translation）」與「局部骨骼關節角速度阻尼（Joint Angular Damping）」物理拆解解耦，避免質心落體被關節角速度鎖死。
+
+### 坑位 62 (PITFALL-141)：PowerShell `-replace` 正則跳脫汙染標題與跨日盲覆寫 `handoff.md` 風險坑
+- **錯誤現象**：以 PowerShell `$content -replace $pattern, "$pattern..."` 寫入 `handoff.md` 時，若 `$pattern` 帶正則跳脫字元，會將標題汙染成反斜線字面（如 `\(Ground Truth State\)`）；且跨多日會話若未先核對 G 槽母庫 SSOT 最新章節便以舊本機檔覆寫，將引發雙端交接檔腦裂或遺失他人最新戰果。
+- **根本病灶**：手寫正則替換拼裝 SSOT 檔案，繞過了 `scripts/handoff_guard.py` 零遺失檢查與純附加寫入紀律。
+- **海關死卡天條**：寫入 `handoff.md` 強制採用純文字附加（append-only，零刪除、零改寫歷史段）；過河前必先跑 `scripts/handoff_guard.py --check` 確認母庫基底，同步時一律走 `handoff_guard.py --copy` / `--merge` 並通過 `--check` 與 `--check-constitution` 雙綠門禁。
+
+### 坑位 63 (PITFALL-142)：跨會話暫定模組編號碰撞預警坑（Rule 152 編號時效性）
+- **錯誤現象**：2026-11-29 撰寫 `mod_masyaf_execution_counter/README_ARCH_SPEC.md` 時暫編 `PG-MOD-84`，但 2026-12-03 另一會話已正式將 `PG-MOD-84` 核發給 `PG-MOD-84-VNA-PHY-ORACLE` 並寫入四份總帳。
+- **根本病灶**：模組尚未完成 Step 3 與四總帳正式註冊前，跨日延續開發未重查當下最新空號。
+- **海關死卡天條**：嚴格執行 Rule 152——凡模組正式封箱登錄四份總帳前，必先重掃母庫總帳取「當下下一個空號」（`mod_masyaf_execution_counter` 封箱時改掛 `PG-MOD-85` 或核對最新空號），嚴禁硬編碼舊暫編號。
+
+---
+
+## 🔧 區塊十一：2026-12-04 模組歸位大掃除 ✕ 批次重生成骨架覆蓋正本坑 (PITFALL-143)
+
+### 坑位 64 (PITFALL-143)：批次重生成骨架壓過正本內容坑
+- **錯誤現象**：2026-12-03 12:21 前後批次「模組資產總清」時，多尊模組在頂層被重新生成薄骨架，內容較 `完成共接\` 正本大幅縮水：`dynamic_diagram_engine/templates_vault/template_registry.json` 由 9,520B 縮為 1,540B；`MOD_VIDEO_RENDER_ENGINE` README 由完整 v5.3.0 引擎文檔（1,266B）縮成 846B 泛用樣板；diagrams 由數百 B 縮成 200B 級骨架。若盲信時間戳「新者為正本」，將把豐富正本覆蓋成空殼。
+- **根本病灶**：重生成腳本以「有檔就好」為判定，未先比對既有正本的內容量與行數，直接以模板覆寫同名檔案；加上頂層與 `完成共接\` 曾同時存在同名孿生副本，時間戳較新的骨架反而被誤認為正本。
+- **海關死卡天條**：① 任何批次重生成／模板鋪設前，強制先做「內容量與行數比對」，新檔若為既有檔之嚴格子集（縮水），一律拒絕覆蓋；② 孿生副本收斂一律「先補後收、較豐富者為正本」，不可只憑 `LastWriteTime` 判新舊；③ 收斂動作全程 `git mv` 封存舊本（`00_歷史封箱壓縮備份庫_Archives`）、零刪除，並同步 5 份 SSOT 總帳 `drawer_path`；④ 同日批次重生成後，強制抽樣比對 3 尊以上內容量，確認無縮水始准放行。
