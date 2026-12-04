@@ -62,6 +62,11 @@ PAGES = (
     "/api/multilingual",
 )
 HEAD_SAMPLES = ("/hud", "/api/hud_status", "/api/xiaomi_avatar", "/diagram")
+ASSET_SAMPLES = (
+    "/assets/COMMANDER_XIAOMI_PORTRAIT.jpg",
+    "/assets/cover_image.png",
+    "/assets/xiaomi_hud_greeting.mp3",
+)
 TELEMETRY_KEYS = (
     "ollama_online",
     "rust_online",
@@ -154,6 +159,32 @@ def check_head(report: Report, base: str, timeout: float) -> None:
         "hud.head",
         not bad,
         f"{len(HEAD_SAMPLES)}/{len(HEAD_SAMPLES)} HEAD consistent with GET"
+        if not bad
+        else "; ".join(bad),
+    )
+
+
+def check_assets(report: Report, base: str, timeout: float) -> None:
+    bad = []
+    for path in ASSET_SAMPLES:
+        try:
+            status, headers, size, _ = http(base + path, timeout=timeout)
+        except Exception as exc:  # noqa: BLE001
+            bad.append(f"{path} ({type(exc).__name__})")
+            continue
+        ctype = headers.get("Content-Type", "")
+        if status != 200 or size <= 0:
+            bad.append(f"{path} (HTTP {status}, {size} B)")
+        elif path.endswith(".jpg") and not ctype.startswith("image/jpeg"):
+            bad.append(f"{path} (Content-Type {ctype})")
+        elif path.endswith(".png") and not ctype.startswith("image/png"):
+            bad.append(f"{path} (Content-Type {ctype})")
+        elif path.endswith(".mp3") and not ctype.startswith("audio/"):
+            bad.append(f"{path} (Content-Type {ctype})")
+    report.add(
+        "hud.assets",
+        not bad,
+        f"{len(ASSET_SAMPLES)}/{len(ASSET_SAMPLES)} assets served with correct MIME"
         if not bad
         else "; ".join(bad),
     )
@@ -269,6 +300,7 @@ def main(argv=None) -> int:
     report = Report()
     check_pages(report, args.base, args.timeout)
     check_head(report, args.base, args.timeout)
+    check_assets(report, args.base, args.timeout)
     check_telemetry(report, args.base, args.timeout)
     check_state_bus(report, args.db)
     check_upstream(report)
