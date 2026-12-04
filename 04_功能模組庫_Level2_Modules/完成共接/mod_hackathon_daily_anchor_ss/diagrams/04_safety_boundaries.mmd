@@ -1,0 +1,8 @@
+graph LR
+    Ingress[Raw Contest Data] --> B1{VRAM < 50GB?}
+    B1 -- No --> T1[Trip 50GB MemoryError]
+    B1 -- Yes --> B2{0 Jargon in Opening 30s?}
+    B2 -- No --> T2[AntiTheoryGate Block & Rewrite]
+    B2 -- Yes --> B3{Confidence >= 0.95?}
+    B3 -- No --> T3[8% Commander HITL Gate]
+    B3 -- Yes --> PASS[Distill Zero-PII Rule + Output Battle Pack]

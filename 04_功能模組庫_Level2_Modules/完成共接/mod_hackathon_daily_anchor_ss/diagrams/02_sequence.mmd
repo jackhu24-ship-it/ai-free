@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    participant User as Sovereign Commander
+    participant Guard as 50GB VRAM Guard
+    participant Kernel as DailySceneTranslatorV3
+    participant Distill as PreZDRPatternDistiller
+    participant ZDR as ZDRGovernanceGuard
+
+    User->>Guard: Submit raw contest rules or URL text
+    Guard->>Kernel: Validate VRAM < 50GB
+    Kernel->>Kernel: Strip theory jargon and match >=3 daily scenes
+    alt Confidence < 0.95
+        Kernel-->>User: Lock HITL_APPROVAL_REQUIRED_8PCT_GATE with 3 options
+    else Confidence >= 0.95
+        Kernel->>Distill: Distill zero-PII track pattern to distilled_skills_ss.jsonl
+        Distill->>ZDR: Execute 3-Pass ZDR (0xAA->0x55->0x00) + WORM SHA-256
+        ZDR-->>User: Deliver MOD_72/74/73/PG-MOD-32 Battle Pack + 0.00MB Receipt
+    end
