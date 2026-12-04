@@ -151,6 +151,10 @@
 >   1. **「休息」**（`ARMED_BY_COMMANDER_REST`）；
 >   2. **「切到雲端大腦」**（手動切換至模式 A：`ARMED_BY_CLOUD_BRAIN_SWITCH`）。
 > - **回切沙盒自動重鎖**：一旦統帥下達「切到沙盒大腦」或進入本機沙盒開工狀態，熔斷器即刻自動重新鎖死（`TRIPPED`），100% 牢牢掌控 Paid Cloud 成本零偷跑！
+> - **【全域小量硬斷點 ✕ 唯 Brain 5 完全解鎖律（2026-12-04 統帥親裁追加）】**：
+>   1. 全域預設完全鎖死 Paid Cloud（`TRIPPED`）；若特例小量啟用，**單次呼叫嚴格 `< 200` Tokens**（硬斷點 `200`）；
+>   2. **超標即停一切工序**：凡非 Brain 5 狀態下 Paid Cloud 請求 **$\ge 200$ Tokens**，立即觸發一級硬斷點（`TIER_HALT_ALL_AWAITING_COMMANDER_RECOVERY`），**馬上停止一切工序並鎖死**，唯一由統帥（哥）親自手動恢復；
+>   3. **唯一完全解除 Token 限制條件**：**只有統帥親自切換至 `Brain 5（Paid Cloud 大腦）`** 始可完全解除 `< 200` Token 上限，切離 Brain 5 即自動重鎖。
 
 ---
 

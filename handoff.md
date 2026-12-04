@@ -17105,3 +17105,32 @@ esolve_theme() 自然語言解析器。
 * **三、過河治理與安全存證**：
   - **WORM 過河簽章**：`WORM-CROSSING-20261204-0154-104-GOLD-16JOBS-PITFALLS-144-148`
   - **Paid Cloud API 熔斷**：`TRIPPED`（$0 付費雲端呼叫）｜ **active_brain_state.json**：雙端 `Brain 1 Local Sandbox` ｜ **ZDR 暫存殘留**：`0.00 MB` ｜ **大腦狀態**：清空回歸 IDLE 待命。
+
+
+### [SOVEREIGN-CROSSING] 2026-12-04 14:55:00 :: BRAIN4-FREE-CLOUD-PAID-BREAKPOINT-200-HALT-ALL-AND-P1-3-AUDIT
+* **一、本輪已驗收落盤戰果（全域安全治理 ✕ 賽事查榜 ✕ P1-3 維運排查）**：
+  1. **切換至 `Brain 4 — Free Cloud` 大腦就位**：
+     - 透過 `src/engine/switch_brain.py` 正式切換 `active_brain = 4`（`Free Cloud Token (Priority #1 / Zero Cost)`），7 吋遙測 `:9090` 同步 `telemetry_synced: true`，雙端 `config/active_brain_state.json` 100% 一致。
+  2. **全域 Paid Cloud 硬鎖 ✕ `< 200` Token 超標停機斷點 ✕ 唯 Brain 5 完全解鎖（Rule 274 升級，5/5 黑盒測試 PASS）**：
+     - 雙端實裝 `config/paid_cloud_api_fuse.json` 與 `src/zero_cost_cascade_router.py`、三端同步立憲 `AGENTS.md`（全域 `~/.gemini/AGENTS.md` ✕ 本機 ✕ G 槽母庫）；
+     - 預設完全鎖死（`TRIPPED`）；非 Brain 5 狀態特例小量調用嚴格 `< 200` Tokens（`max_tokens_per_call = 199`）；**一旦請求 $\ge 200$ Tokens 立即觸發 `TIER_HALT_ALL_AWAITING_COMMANDER_RECOVERY`（`halt_all_workflows=True`），馬上停止一切工序並鎖死**，唯有統帥（哥）親自手動恢復；
+     - **只有統帥親自切換至 `Brain 5（Paid Cloud 大腦）`** 始可完全解除 `< 200` Token 限制，切離即自動重鎖。
+  3. **國際賽事查榜完畢（Gmail ✕ Devpost 雙重核實）**：
+     - **Build, Ship, Shape: Amazon Developer Hackathon**（12/04 凌晨 04:04 揭曉，\$138K+，35,000+ 人、12 件得獎）：`PHANTOM GRID :: Alexa+ Autonomous SRE Hub` 本次未入列前 12 名（評審偏向 B2C 家庭／長輩照護題材）；`Vultr: Agent Rush`（11/10）亦為平台群發公告。
+     - 仍在線上：**AMD AI League (`lablab.build`)** 評審中；**Kiroween 2026（Devpost，\$100K）** 12/05 06:00 AM 截止，已 5/5 齊備待審。
+  4. **[P1-3] 四項維運排查結果**：
+     - ① `jackhu24-ship-it/supabase-keeper`：定位根因為 `jbnznfrnzcjeuminiwak.supabase.co`（`wordcloud-app` 班級文字雲）已休眠／DNS NXDOMAIN，待哥決定「Restore 並升級 `/rest/v1/` 保活」或「停用排程」；
+     - ② `C:\_HIL救援_20261130\`：**已清理結案**，C 槽可用空間充裕（`195.06 GB`）；
+     - ③ 911976 線束標準化成品已定位於 `完成共接/autocad_doc_vault/dist_output/` 待檢閱；
+     - ④ TGB-911745 韌體 `TGB-912724.X.production.hex`（4,995 bytes）與 SIL 已就緒，本機目前未插周立功 USBCAN。
+  5. **踩坑裝甲入庫（`PITFALL-149` ～ `PITFALL-151`）**：append-only 雙端寫入 `pitfalls.md` 與 `00_System/Standards/CORE_PITFALLS_LEDGER.md`。
+
+* **二、新 Session 交接待辦事項（Next Operational Orders）**：
+  - [ ] **[P0-1] 統帥裁決 `supabase-keeper`**：決定「停用 GitHub Actions 排程」或「去 Supabase Dashboard Restore 專案並升級 `/rest/v1/` 保活」（另可順查 `jackhu24-ship-it/dotfiles` 12/03 Action 失敗）。
+  - [ ] **[P0-2] 統帥檢閱 104「儲存未應徵」新增之 16 家近家好公司**，選定後決定客製投遞（目前履歷維持關閉中、0 曝光）。
+  - [ ] **[P1-3] 追蹤賽事結果**：① AMD AI League (`lablab.build`) 評審放榜 ② Kiroween 2026（12/05 06:00 AM 截止，勿再誤動已提交表單）。
+  - [ ] **[P1-4] 實體工程待辦**：① 檢閱 `911976_MOTION_BOM.xlsx` / `911976_MOTION_REPORT.html` ② 插上周立功 USBCAN 跑 `TGB-911745` `--live` 實機 Echo 對打。
+
+* **三、過河治理與安全存證**：
+  - **WORM 過河簽章**：`WORM-CROSSING-20261204-1455-BRAIN4-BREAKPOINT200-PITFALLS-149-151`
+  - **Active Brain**：`Brain 4 — Free Cloud (Zero Cost)` ｜ **Paid Cloud 熔斷**：`TRIPPED`（`< 200` Token 超標即停一切工序 ✕ 唯 Brain 5 解鎖，\$0 商業 Token）｜ **ZDR 暫存殘留**：`0.00 MB` ｜ **大腦狀態**：清空回歸 IDLE 待命，可隨時開啟新 Session 喚醒接續。

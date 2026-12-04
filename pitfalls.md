@@ -1078,3 +1078,75 @@ pm install）！所有涉及編譯構建之底層微內核與算子，強制於�
 
 ### PITFALL-128: VNA module - pure-Python cannot claim hardware <=1.85us; bytearray not weakref-able; Shunt-Thru needs through-reference + shunt-to-ground; |S|>1 non-physical; do not delete; verify numbering.
 - **Defense**: honest measured latency; weakref-able probe; Shunt-Thru Z=25*S21/(1-S21) with calibrated through reference; hard-abort on passivity; Rule 152 next-free numbering; append-only zero-deletion ledgers.
+---
+
+## 🔧 區塊十：2026-12-03 馬西亞夫物理算子 Step 1~2 ✕ 過河防腦裂四坑 (PITFALL-139 ~ 142)
+
+### 坑位 60 (PITFALL-139)：XPBD 繩索張力誤差在約束投影前採樣誤報發散坑
+- **錯誤現象**：在 `mod_masyaf_execution_counter` Step 2 實裝 `step_xpbd_rope` 並執行 Rust Task 5 驗收時，斷言拋出 `XPBD 繩索張力發散` panic。
+- **根本病灶**：在每個子步（substep）中將繩索末端節點強拉向 `tail_target` 後，於距離約束投影迴圈**內部（投影修正前）**直接累積 `max_stretch_error = max_stretch_error.max(c.abs())`，測得的是未投影前的瞬間拉扯位移差，而非約束求解收斂後的殘差；且單輪投影不足以消化大跨距牽引。
+- **海關死卡天條**：① XPBD 每子步至少執行多輪（≥2 輪）距離約束投影收斂；② 嚴格於**所有子步與投影迭代完成後**，才遍歷各繩段計算真實殘差 `post_stretch_error`（實測收斂至 `0.1966m < 0.5m`）。
+
+### 坑位 61 (PITFALL-140)：骨骼角速度剛性阻尼夾緊與落地衝擊波觸發條件互斥坑
+- **錯誤現象**：`mod_masyaf_execution_counter` Task 5 模擬角色自高空 `y=1.2m` 單幀驟降至 `y=0.0m`（36 m/s）時，回報 `shockwave_affected_particles == 0` 並觸發 `落地雪塵衝擊波未觸發` panic。
+- **根本病灶**：Phase 3 的 `1.35x` 剛性角速度阻尼（上限 `12.5 rad/s` ⇒ 單幀位移上限 `max_step_disp = 0.4167m`）於 XPBD 與觸地偵測**之前**執行，將骨盆單幀位移夾緊至 `y=0.7833m > 0.05m`，導致觸地門檻（`y <= 0.05m`）無法達成。
+- **海關死卡天條**：① 落地測試軌跡須符合物理連續下墜速度邊界（如末幀 `y=0.35m -> 0.0m`、`10.5 m/s`，實測 256 顆雪塵滿額激發）；② 後續算子升級須將「根節點質心自由落體平移（Root Translation）」與「局部骨骼關節角速度阻尼（Joint Angular Damping）」物理拆解解耦，避免質心落體被關節角速度鎖死。
+
+### 坑位 62 (PITFALL-141)：PowerShell `-replace` 正則跳脫汙染標題與跨日盲覆寫 `handoff.md` 風險坑
+- **錯誤現象**：以 PowerShell `$content -replace $pattern, "$pattern..."` 寫入 `handoff.md` 時，若 `$pattern` 帶正則跳脫字元，會將標題汙染成反斜線字面（如 `\(Ground Truth State\)`）；且跨多日會話若未先核對 G 槽母庫 SSOT 最新章節便以舊本機檔覆寫，將引發雙端交接檔腦裂或遺失他人最新戰果。
+- **根本病灶**：手寫正則替換拼裝 SSOT 檔案，繞過了 `scripts/handoff_guard.py` 零遺失檢查與純附加寫入紀律。
+- **海關死卡天條**：寫入 `handoff.md` 強制採用純文字附加（append-only，零刪除、零改寫歷史段）；過河前必先跑 `scripts/handoff_guard.py --check` 確認母庫基底，同步時一律走 `handoff_guard.py --copy` / `--merge` 並通過 `--check` 與 `--check-constitution` 雙綠門禁。
+
+### 坑位 63 (PITFALL-142)：跨會話暫定模組編號碰撞預警坑（Rule 152 編號時效性）
+- **錯誤現象**：2026-11-29 撰寫 `mod_masyaf_execution_counter/README_ARCH_SPEC.md` 時暫編 `PG-MOD-84`，但 2026-12-03 另一會話已正式將 `PG-MOD-84` 核發給 `PG-MOD-84-VNA-PHY-ORACLE` 並寫入四份總帳。
+- **根本病灶**：模組尚未完成 Step 3 與四總帳正式註冊前，跨日延續開發未重查當下最新空號。
+- **海關死卡天條**：嚴格執行 Rule 152——凡模組正式封箱登錄四份總帳前，必先重掃母庫總帳取「當下下一個空號」（`mod_masyaf_execution_counter` 封箱時改掛 `PG-MOD-85` 或核對最新空號），嚴禁硬編碼舊暫編號。
+
+---
+
+## 🛡️ 區塊十二：2026-12-03~04 Rust 編譯、技能 YAML、賽事補件與瀏覽器自動化實戰踩坑裝甲 (PITFALL-144 ~ PITFALL-148)
+
+### 踩坑 65 (PITFALL-144)：Windows Rust `stable-x86_64-pc-windows-gnu` 遭 PATH `llvm-mingw` 搶佔 linker 導致 `-lgcc_eh / -lgcc` 連結失敗
+- **錯誤症狀**：本機 NVMe 沙盒執行 `cargo build --release` 時，build script 報 `lld: error: unable to find library -lgcc_eh` 與 `-lgcc`。
+- **根本原因**：系統 PATH 中的 `llvm-mingw` 內含同名 `x86_64-w64-mingw32-gcc.exe`，搶走 Rust `stable-x86_64-pc-windows-gnu` 原生內建 `self-contained` GNU linker，但 llvm-mingw 不含 `libgcc_eh`。
+- **永久防坑天條**：Windows 建置腳本（如 `PG-MOD-85` `deploy_module_v2.py`）一律在子程序環境過濾 PATH 移除 `llvm-mingw`，並顯式指定 `--target x86_64-pc-windows-gnu`，讓 Rust 走內建 `self-contained` linker 零錯誤編譯。
+
+### 踩坑 66 (PITFALL-145)：`SKILL.md` 缺 YAML 檔頭、帶 UTF-8 BOM (`\ufeff`) 或 `description:` 未雙引號封裝 `::` 導致技能載入失敗
+- **錯誤症狀**：載入器報 `failed to parse frontmatter: yaml: line 3: did not find expected alphabetic or numeric character`（`zdr-pre-distiller`）或 `mapping values are not allowed here`（83 檔）或 `NO_FRONTMATTER`（`pg_ultimate_blacktech` 帶 UTF-8 BOM）。
+- **根本原因**：無 `---` 檔頭時 Markdown 分隔線被誤當 YAML；UTF-8 BOM 阻斷 `^---` 匹配；未加引號之 `::` 違反嚴格 YAML 語法。
+- **永久防坑天條**：所有 `SKILL.md` 強制採無 BOM UTF-8，頂部必含合法 `---` 檔頭且 `description` 一律以 JSON 雙引號封裝跳脫；本輪已批次修復 4 目錄 **563/563** 檔並通過嚴格 `yaml.safe_load` 零錯誤驗收。
+
+### 踩坑 67 (PITFALL-146)：外掛 CLI 於 Python `subprocess` 內執行遺失 OAuth 憑證；且 `lablab.ai` 轉址未遷移舊賽之 `starfieldlabs.ai`
+- **錯誤症狀**：從 Python `subprocess.run(['gmail', ...])` 呼叫外掛 CLI 報 `no credentials found`；另導航 `lablab.ai` 被轉址至 `starfieldlabs.ai` 後查無 AMD AI League 舊提交紀錄。
+- **根本原因**：外掛沙盒憑證僅於頂層 Shell 直接呼叫外掛 CLI 時注入；`lablab.ai` 已更名改版為 `starfieldlabs.ai` 且未遷移舊帳號與舊賽，實際賽事仍在 `lablab.build`。
+- **永久防坑天條**：① 一律於頂層 PowerShell 直接呼叫 `gmail` 等外掛 CLI（先以 Python 備妥 JSONL 檔再交頂層 CLI 執行）；② 賽事補件一律從官方通知信原文擷取真實直達網域（如 `lablab.build`），不盲猜舊網域。
+
+### 踩坑 68 (PITFALL-147)：Devpost 表單資格地雷（預建 Repo 日期早於起跑日、`AWS employee` 誤勾 `Yes`、缺免登入 Live URL、僅回訊息串無效）
+- **錯誤症狀**：Kiroween 2026 主辦方 Keri Kramer 來信警告專案疑早於 10/30 建立且缺存取連結；實查 `Additional Info` 更發現 `* Are you an employee of the hackathon sponsor (AWS)?` 被誤勾 `Yes (disqualified)` 且 Bonus Prize 填錯欄。
+- **根本原因**：訊息串評審不可見（僅看 Submission Form）；且表單既有欄位易殘留致命誤勾。
+- **永久防坑天條**：凡賽事交卷／補件必須① 全頁掃描所有資格與法律勾選欄；② 以 GitHub Pages 部署免登入互動 Live App 並實測 HTTP 200；③ 附 `PRE_EXISTING_CODE_DISCLOSURE.md` 誠實區分既有基礎與賽期新開發內容。
+
+### 踩坑 69 (PITFALL-148)：瀏覽器子代理長文本 `send_message` 遭壓縮截斷，及 `browser_sandbox/uploads/` 於 turn 結束／跨網域跳轉自動清空
+- **錯誤症狀**：單次 `send_message` 內嵌超過 10KB 中英文自傳時被壓縮截斷（`<truncated 12178 bytes>`）；上傳檔若未於當次 `send_message` 前重新 stage 會在前一次 turn 結束時被清除。
+- **根本原因**：子代理通訊長文本會觸發上下文壓縮；`uploads/` 依安全規範於 turn exit 與跨網域導航自動清零。
+- **永久防坑天條**：長文本（如中英文自傳／長篇文案）一律先寫入 `<ArtifactDir>/browser_sandbox/references/<filename>` 交由瀏覽器 `read_file` 零截斷讀取；上傳檔案一律於發送 `invoke_subagent` / `send_message` 前重新複製至 `browser_sandbox/uploads/` 且避免跨網域跳轉。
+
+
+---
+
+## 🛡️ 區塊十三：2026-12-04 喚醒尾段讀取、Supabase 保活與 Paid Cloud 硬斷點實戰踩坑裝甲 (PITFALL-149 ~ PITFALL-151)
+
+### 踩坑 70 (PITFALL-149)：喚醒讀取 `handoff.md` 僅讀前 300 行導致漏看文末 Append-Only 最新跨日紀錄
+- **錯誤症狀**：執行「喚醒 PHANToM GRID」時僅讀取 `handoff.md` 第 1~300 行，誤報上次過河為 `11/30`，漏掉文末 `12/02 ~ 12/04` 新追加的過河段與最新待辦。
+- **根本原因**：自 `PITFALL-141` 確立純附加（append-only）紀律後，最新過河簽章皆追加至 `handoff.md` 最末端，檔頭保留歷史頂置章節。
+- **永久防坑天條**：凡喚醒或交接檢核 `handoff.md`，強制「頭尾雙讀」——必讀 **文末最後 200 行** 作為最新 Ground Truth，杜絕回報過期進度。
+
+### 踩坑 71 (PITFALL-150)：Supabase 免費版保活僅打 `/auth/v1/health` 仍觸發 7 天休眠（DNS NXDOMAIN）
+- **錯誤症狀**：`jackhu24-ship-it/supabase-keeper` 每 3 天排程於 `11/25` 起連續 3 次失敗，報 `urllib.error.URLError: <urlopen error [Errno -2] Name or service not known>`，實測 `jbnznfrnzcjeuminiwak.supabase.co` 為 DNS NXDOMAIN。
+- **根本原因**：僅 ping `/auth/v1/health` 未觸發 PostgREST 實際 DB 查詢，Supabase 免費方案逾 7 天無 DB 活動即自動暫停專案並撤銷 DNS。
+- **永久防坑天條**：Supabase 保活排程須同步請求 `/rest/v1/` 產生實際 DB 活動；若專案已停用（如舊版 `wordcloud-app` 班級文字雲），應直接停用 GitHub Actions 排程免除無效失敗告警。
+
+### 踩坑 72 (PITFALL-151)：`ZeroCostCascadeRouter` 未讀 `paid_cloud_api_fuse.json` 且缺單次 `< 200` Token 超標停機鎖存
+- **錯誤症狀**：舊版 `src/zero_cost_cascade_router.py` 預設 `max_tokens_per_paid_call = 2048`，既未即時讀取 `config/paid_cloud_api_fuse.json`，也未在非 Brain 5 狀態超標時強制鎖停全工序。
+- **根本原因**：熔斷設定檔與路由器邏輯尚未雙向連動，缺少超標硬斷點（Halt-All Latch）與 Brain 5 專屬解鎖判別。
+- **永久防坑天條**：全域預設鎖死 Paid Cloud（`TRIPPED`）；非 Brain 5 狀態下小量調用嚴格 `< 200` Tokens，**$\ge 200$ Tokens 立即觸發 `TIER_HALT_ALL_AWAITING_COMMANDER_RECOVERY` 停止一切工序**，唯有統帥手動恢復或切換至 **Brain 5（Paid Cloud 大腦）** 始可完全解除限制。
