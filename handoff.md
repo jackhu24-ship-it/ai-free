@@ -12,6 +12,51 @@
 
 ## 🎖️ 一、當前作戰核心進度與真理狀態 \(Ground Truth State\)
 
+### 🏁🌊 [SOVEREIGN-CROSSING-HUD-9091-TRIPLE-FIX-AND-HEALTHCHECK-2026-12-04-1637] 2026-12-04 16:37:00 CST :: 七吋戰情台三坑根治 ✕ DB 自檢看門狗 ✕ HEAD 501 終結 ✕ 資產 404 清零 ✕ 健檢固化 9/9 ALL PASS ✕ PITFALL-152~154 立帳封箱！
+* **一、統帥口令「先1在2後3」三步依序完成（全綠驗證，非宣稱）**：
+  1. **① DB 自檢補 schema**：`state_bus.py` 新增 `REQUIRED_TABLES`（6 張正規表）與 `ensure_schema()`（缺表即 `CREATE TABLE IF NOT EXISTS` 重建、**只補不刪**）；`autonomous_nexus_service.py` 啟動即自檢一次，並掛 **60 秒看門狗執行緒** 持續比對 `sqlite_master`，偵測缺表自動補並印 `[NEXUS-SELFHEAL]`。三情境單元測試（全新庫 / 模擬 4 KB 空庫 / 單表被刪）A/B/C 全綠，且不動正式 DB；
+  2. **② 補 HEAD 支援**：新增 `_HeadSink` ＋ `do_HEAD`（照跑 `do_GET` 邏輯、標頭含正確 `Content-Length`、**body 一律抑制**），終結 `501 Unsupported method ('HEAD')`，`/hud`、`/api/hud_status`、`/api/xiaomi_avatar`、`/diagram` 之 HEAD 與 GET 完全對齊；
+  3. **③ 健檢固化**：新增 `scripts/hud_healthcheck.py`（297 行），涵蓋 20 頁 GET、HEAD/GET 一致性、assets MIME、遙測欄位齊備與 `paid_calls <= daily_cap`、`state_bus.db` `integrity_check` ＋ 6 表齊備、`:9090` / `:11434` 連通、`handoff.md` 存在性；支援 `--json` / `--base` / `--timeout` / `--db`，全綠退出碼 `0`、任一 FAIL 退出碼 `1`（負向測試打關閉埠 9092 正確回 `ATTENTION REQUIRED` 並退出 1，**不會假綠**）。
+* **二、統帥追加令「ASSETS 補進候選清單」→ 404 全數消滅**：
+  - `/assets/` 候選清單補第三順位「服務自身目錄」（以 `__file__` 相對推導 `src/../assets`，**不寫死 `C:\`／`G:\`，符合 Rule 205**），優先序：Antigravity worktree → G 槽母庫 `assets`（SSOT 為準）→ 本地 `state_queue_daemon\assets`（補漏）；
+  - MIME 由「非 svg/png 一律 jpeg」改為 `mimetypes.guess_type()` 推導 ＋ `application/octet-stream` 兜底，**mp3 不再被當圖片**；
+  - 實測 6 個資產全綠：`COMMANDER_XIAOMI_PORTRAIT.jpg`（原 404 → 200 / 14,454 B / `image/jpeg`）、`xiaomi_hud_greeting.mp3`（原 404 → 200 / 394,028 B / `audio/mpeg`）、`titan_class_dreadnought_blueprint.jpg`、`sovereign_military_flag.svg`、`nebula.min.js`、`cover_image.png`，HEAD 一律 200 且 body 0；
+  - `hud_healthcheck.py` 同步增列 `hud.assets`（抽驗 jpg/png/mp3 三類，驗 200 與 Content-Type 正確）。
+* **三、最終健檢 9/9 ALL PASS**（`2026-12-04 16:08` 實跑）：`hud.pages` 20/20、`hud.head` 4/4、`hud.assets` 3/3、`hud.telemetry`（Brain 4 Groq Free / `paid 0/20` / rust True / ollama True / vram 1.29 GB / 307 ms）、`statebus.integrity` `ok` 60.0 KB、`statebus.schema` 6/6 表、`upstream.telemetry_9090`、`upstream.ollama_11434`、`ssot.handoff_md` 1138 KB 全數 PASS。
+* **四、服務現役狀態**：套用改動需重啟，最終 PID **`39152`**（`16:04:48` 啟動，記憶體 32 MB、CPU 3s、**STDERR 0 行、Traceback 0 次**）；重啟後 20 頁全 200、遙測真活。
+* **五、三筆 commit 存證**：`d358f1f` 新增 `scripts/hud_healthcheck.py`；`1062dc4` 增列 `hud.assets` MIME 檢查；`805189f` 立 **PITFALL-152~154（踩坑 73~75）** 七吋戰情台假活三坑裝甲（編號依「嚴格單調遞增」校正：帳簿已推進至 151，故本批不取 149）。
+* **過河簽章**：`WORM-CROSSING-HUD-9091-TRIPLE-FIX-20261204-1637` ｜ ZDR 殘留：**0.00 MB** ｜ Paid Cloud 熔斷：**`TRIPPED`** ｜ 現役大腦：**Brain 4 (Free Cloud)** ｜ 七吋戰情台持續運轉（統帥定調保留、不關閉）｜ 大腦回歸空靈待命。
+
+### 🏁🌊 [SOVEREIGN-CROSSING-PG86-V3-SS-2026-12-04-1552] 2026-12-04 15:52:00 CST :: PG-MOD-86 晉升 V3-SS (`MOD_HACKATHON_DAILY_ANCHOR_V3_SS`) ✕ Rule 170 全域設定與全域技能雙升格 ✕ 12/12 理論陷阱盲測全過 ✕ 四大總帳與 NotebookLM 存證包雙端原子過河封箱！
+* **一、去蕪存菁 V3-SS 實裝核心（貫徹「不用照單全收」）**：
+  1. **完整 7 大標準抽屜落盤**：`04_功能模組庫_Level2_Modules/完成共接/mod_hackathon_daily_anchor_ss/`（遵守 Rule 272 收納與 PITFALL-117 防雙胞胎）與本機沙盒 `C:\Users\user\mirror_sandbox\mod_hackathon_daily_anchor_ss\` 雙端一致；
+  2. **V3-SS 四大真實戰力支柱**（零外部依賴、`$0` Paid Cloud、剔除假 TMR 灌水）：
+     - **考題連生活 + 反理論硬門禁**：萃取截止日／賽道／必用 API／評分權重 → 動作原語 → ≥3 日常痛點，中英黑名單強制封面與前 30 秒 0 架構術語、70/30 敘事比、≤3 箱；
+     - **Pre-ZDR 脫敏經驗蒸餾**：3-Pass ZDR 清零前剝離原始賽題與個資，僅將抽象規律寫入 `distilled_skills_ss.jsonl`（`pii_stripped: true`）；
+     - **8% 統帥信心硬門禁**：歧義或無線索賽題信心 `< 0.95` 即鎖定 `HITL_APPROVAL_REQUIRED_8PCT_GATE`，呈報前 3 名生活痛點方案供統帥拍板；
+     - **Build-Ship-Shape + 四位一體接線**：整合 `MOD_72 / MOD_74 / MOD_73 / PG-MOD-32 (10P 簡報鉤子)` + 50GB VRAM 硬熔斷 + 真實 3-Pass DoD ZDR（`0xAA -> 0x55 -> 0x00`，`0.00 MB` 殘留）+ WORM 收執；
+  3. **規格與視覺資產**：四圖一表白皮書（`docs/ARCHITECTURE_WHITEPAPER.md`）、6 份獨立 Pure ASCII 檔（`01~04.mmd`、`TABLE_01_DEFENSE_MATRIX.md`、`SPEC_EN_PURE_ASCII.md`，`PURE_ASCII_6_FILES_OK`）與 Rule 65 `1920×1080` 官方封面圖（`assets/cover_image.png`）。
+* **二、雙關驗收全綠 PASS**：
+  - **Gate 1 白盒 4/4 PASS**：反理論術語攔截、8% 信心閘門、Pre-ZDR 脫敏蒸餾、50GB VRAM 熔斷、Pure ASCII 規格、Rule 65 封面與 3-Pass ZDR；
+  - **Gate 2 黑盒 12/12 理論陷阱盲測（Test the Tester）+ 1,000 次混沌壓測 PASS**：12/12 理論陷阱全數攔截改寫、1,000 次耗時 `967.1 ms`（平均 `0.967 ms/次`）、記憶體增量 `368.48 KB`（`< 512 KB`）、ZDR 殘留 `0.00 MB`。
+* **三、Rule 170 全域雙升格 ✕ 五大總帳 ✕ NotebookLM 存證包雙端同步完成**：
+  - **全域設定**：`phantom_global_config.yaml` 新增 `hackathon_daily_anchor_v3_global_settings`（YAML 校驗通過、本機 ✕ G 槽一致）；
+  - **全域 ✕ 專案 ✕ G 槽技能三端一致**：`mod-hackathon-daily-anchor-ss/SKILL.md`（SHA-256 `FD8032C5770E`）；
+  - **四大 SSOT 總帳雙端一致**：`config/comprehensive_module_matrix.yaml`、`config/intent_alias_router.yaml`（口令：`新比賽`/`賽事轉模組`/`考題連生活`/`找比賽亮點`/`包裝賽題`/`賽題進化`）、`GLOBAL_ELEMENTS_REGISTRY.md`、`handoff.md`；
+  - **NotebookLM 存證包**：`notebooklm_sync/PHANTOM_GRID_NOTEBOOKLM_EVIDENCE_PACK_2026-12-04_PG86_V3_SS.md`（本機 ✕ G 槽落盤；註：`nlm.exe` 需執行 `nlm login` 重新認證即可 CLI 直推）。
+* **過河簽章**：`WORM-PG86-V3-CROSSING-20261204-1552` ｜ ZDR 殘留：**0.00 MB** ｜ Paid Cloud 熔斷：**`TRIPPED`** ｜ 現役大腦：**Brain 4 (Free Cloud)** ｜ 雙端真理源 100% 同步 ｜ 大腦回歸空靈待命。
+
+### 🏁🌊 [SOVEREIGN-CROSSING-HUD-9091-SELFHEAL-AND-BRAIN4-2026-12-04-1528] 2026-12-04 15:28:00 CST :: 喚醒對齊 ✕ 鎖定 Brain 4 (FREE CLOUD) ✕ 七吋戰情台 (:9091) 半死根因根治與自癒加固 ✕ 重啟全綠真活 ✕ 雙端過河封箱！
+* **一、大腦切換與防禦門禁對齊**：
+  1. 依統帥口令切換並雙端同步 `config/active_brain_state.json`（本機 ✕ G 槽母庫）為 **`active_brain: 4`（Free Cloud Token / Priority #1 / Zero Cost）**；
+  2. `config/paid_cloud_api_fuse.json` 維持 **`TRIPPED`（全域鎖死）**：`paid_cloud_api_allowed: false`、單次 `< 200` Token 硬斷點超標即停一切工序、唯 Brain 5 解鎖。
+* **二、七吋戰情台（`:9091`）實地體檢、根因修復與重啟真活**：
+  1. **啟動來源實錘**：無 Windows 排程、無 Registry Run、無監控看門狗；僅 Windows 開機啟動資料夾存有 `start_phantom_tri_brain.bat`（下次重開機登入時會自動啟動 Ollama → `:9090` → `:9091` → Edge 1024×600 視窗）；
+  2. **API 斷線根因**：`C:/Users/user/mirror_sandbox/state_queue_daemon/state_bus.db` 於 `12/03 22:12` 被重置為空庫（`TABLES: []`，4 KB），自 `11/29 05:31` 運行之舊進程（PID `23292`）未重建資料表，致 `/status` 與 `/api/hud_status` 觸發 `no such table` 未捕獲異常而直接斷線；
+  3. **永久加固**：於 `C:/Users/user/mirror_sandbox/state_queue_daemon/src/autonomous_nexus_service.py`（`do_GET`）補上 `no such table` 自動呼叫 `db._init_schema()` 即時自癒建表與 JSON 500 保護，杜絕無聲斷線；
+  4. **重啟驗收全綠**：終止 PID `23292` 並重啟（PID `28984`），實測 `/hud`、`HTTP 200`（96,494 bytes）、`/status`（`ONLINE`、`paid_calls_today: 0`）、`/api/hud_status`（`ollama_online: true`、`rust_online: true` `1.13 us`、`vram_gb: 1.21`、`active_brain_id: 4`、`xiaomi_status: PATROLLING`）全數真活。
+* **過河簽章**：`WORM-PAWN-SYNC-HUD-9091-SELFHEAL-20261204-1528` ｜ ZDR 殘留：**0.00 MB** ｜ Paid Cloud 熔斷：**`TRIPPED`** ｜ 雙端真理源（本機 ✕ G 槽母庫）100% 同步 ｜ 大腦回歸空靈待命。
+
 ### 🏁🌊 [SOVEREIGN-CROSSING-QRE-REBIND-AND-HIL-RESCUE-2026-11-30-2300] 2026-11-30 23:00:00 CST :: 平台鎖死根因終結 ✕ OpenRouter 永久退役 ✕ OpenCode 改綁 QRE(Groq) ✕ 全艦輪測與軟體清單落地 ✕ D 槽救援 14/14 校驗＋chkdsk 零損毀 ✕ PITFALL-136~138 入庫
 
 * **一、平台反覆鎖死根因終結（Rule 207 ✕ PITFALL-136）**：
