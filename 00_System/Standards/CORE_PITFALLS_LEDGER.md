@@ -972,3 +972,22 @@
 - **錯誤症狀**：舊版 `src/zero_cost_cascade_router.py` 預設 `max_tokens_per_paid_call = 2048`，既未即時讀取 `config/paid_cloud_api_fuse.json`，也未在非 Brain 5 狀態超標時強制鎖停全工序。
 - **根本原因**：熔斷設定檔與路由器邏輯尚未雙向連動，缺少超標硬斷點（Halt-All Latch）與 Brain 5 專屬解鎖判別。
 - **永久防坑天條**：全域預設鎖死 Paid Cloud（`TRIPPED`）；非 Brain 5 狀態下小量調用嚴格 `< 200` Tokens，**$\ge 200$ Tokens 立即觸發 `TIER_HALT_ALL_AWAITING_COMMANDER_RECOVERY` 停止一切工序**，唯有統帥手動恢復或切換至 **Brain 5（Paid Cloud 大腦）** 始可完全解除限制。
+
+---
+
+## 🛡️ 區塊十四：2026-12-04 七吋戰情台「假活」三坑 — 空表斷線 ✕ HEAD 501 ✕ 資產 404 (PITFALL-152 ~ PITFALL-154)
+
+### 踩坑 73 (PITFALL-152)：狀態庫空表導致 HUD「假活」、遙測 API 直接斷線坑
+- **錯誤症狀**：`http://127.0.0.1:9091/hud` 回 200、103 KB 完全正常，但 `/api/hud_status`、`/api/cognitive_memories` 一律 `RemoteDisconnected`（連線被直接關閉、零回應），七吋面板遙測全空；`state_bus.db` 僅 4,096 B、`sqlite_master` 查得 **0 張表**。
+- **根本原因**：`StateBusDB._init_schema()` 只在物件建構時執行一次；DB 檔於執行期被重置／截斷（或舊實例啟動時未完成建表）後，服務仍照常監聽埠位，但每個查詢 `tasks`／`worm_receipts`／`state_snapshots` 都拋 `no such table`，例外未捕捉 → 連線直接斷，形成「頁面開得起來、神經沒接上」的假活狀態。
+- **永久防坑天條**：① 任何 SQLite 服務啟動後強制執行「必要表齊備」自檢（`ensure_schema()`）；② 執行期須掛看門狗（本輪實作 60 秒）比對 `sqlite_master` 與必要表清單，缺表即以 `CREATE TABLE IF NOT EXISTS` 重建，**只補不刪**；③ 健康檢查嚴禁只驗首頁 200，必須驗遙測 API 回傳可解析 JSON 且關鍵欄位齊備；④ **頁面可開 ≠ 服務健康**，凡「殼在、資料不在」一律判 FAIL。
+
+### 踩坑 74 (PITFALL-153)：自建 HTTP 服務未實作 HEAD 導致監控探針誤報 501 坑
+- **錯誤症狀**：`HEAD /assets/...` 回 `501 Unsupported method ('HEAD')`，但同路徑 `GET` 完全正常；以 HEAD 為探測方式的監控（Uptime Kuma、部分負載均衡健檢）全數誤判為故障。
+- **根本原因**：`BaseHTTPRequestHandler` 僅實作 `do_GET`／`do_POST`，未實作 `do_HEAD`；HTTP 規範要求 HEAD 必須回與 GET 相同之標頭、但 **body 為零**。
+- **永久防坑天條**：① 任何自建 HTTP 服務必須實作 `do_HEAD`；② 正確實作為「照跑 GET 邏輯、僅抑制 body 寫出」，嚴禁只回 200 空殼（否則 `Content-Length` 失真、快取與下載器誤判）；③ 驗收須硬性比對 `HEAD.Content-Length == GET.body_len` 且 `HEAD.body == 0`。
+
+### 踩坑 75 (PITFALL-154)：靜態資產候選路徑寫死雙目錄＋MIME 一律 jpeg 坑
+- **錯誤症狀**：`/assets/COMMANDER_XIAOMI_PORTRAIT.jpg`、`/assets/xiaomi_hud_greeting.mp3` 回 404（檔案其實就躺在服務自己的 `assets/` 目錄內）；且任何非 `.svg`／`.png` 檔一律以 `image/jpeg` 送出，mp3 被當成圖片。
+- **根本原因**：候選清單只列 worktree 與 G 槽兩條**絕對路徑**，漏掉服務自身目錄；MIME 以三段式三元判斷硬編碼，未依副檔名推導。
+- **永久防坑天條**：① 靜態資產候選必須含「服務自身目錄（以 `__file__` 相對推導）」，且禁止寫死 `C:\`／`G:\` 絕對路徑（Rule 205）；② MIME 一律以 `mimetypes.guess_type()` 推導，並以 `application/octet-stream` 兜底；③ 健康檢查須抽驗 jpg／png／mp3 至少三類，同時驗 200 與 Content-Type 正確。
