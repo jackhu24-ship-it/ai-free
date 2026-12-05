@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import math
 import struct
 import sys
@@ -170,7 +171,8 @@ def chaos_path_sandbox() -> None:
     bridge = OpenCadStudioMcpBridge(tmp)
     try:
         blocked = 0
-        for evil in ("../escape.dxf", str(tmp.parent / "outside.dxf"), "C:/Windows/evil.dxf"):
+        abs_evil = os.path.abspath(os.sep + "evil.dxf")
+        for evil in ("../escape.dxf", str(tmp.parent / "outside.dxf"), abs_evil):
             try:
                 bridge._resolve_safe_path(evil)
             except (CadPathBoundaryError, ValueError):

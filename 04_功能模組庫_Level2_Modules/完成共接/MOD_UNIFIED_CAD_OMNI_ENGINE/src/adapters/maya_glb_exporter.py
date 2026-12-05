@@ -149,10 +149,13 @@ class MayaGlbExporter:
         found = shutil.which("mayapy")
         if found:
             return found
-        for pattern in (
-            r"C:\Program Files\Autodesk\Maya*\bin\mayapy.exe",
-            r"C:\Program Files\Autodesk\Maya*\bin\mayapy",
-        ):
+        patterns = []
+        for key in ("ProgramFiles", "ProgramFiles(x86)"):
+            root = os.environ.get(key)
+            if root and os.path.isdir(root):
+                patterns.append(os.path.join(root, "Autodesk", "Maya*", "bin", "mayapy.exe"))
+                patterns.append(os.path.join(root, "Autodesk", "Maya*", "bin", "mayapy"))
+        for pattern in patterns:
             hits = sorted(glob.glob(pattern), reverse=True)
             if hits:
                 return hits[0]

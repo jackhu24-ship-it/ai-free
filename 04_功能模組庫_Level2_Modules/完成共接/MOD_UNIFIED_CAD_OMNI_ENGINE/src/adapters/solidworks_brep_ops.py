@@ -41,24 +41,29 @@ class SolidWorksBrepOps:
         return False
 
     @staticmethod
-    def _install_dirs() -> List[str]:
+    def _program_roots() -> List[str]:
+        roots: List[str] = []
+        for key in ("ProgramFiles", "ProgramFiles(x86)"):
+            value = os.environ.get(key)
+            if value and os.path.isdir(value):
+                roots.append(value)
+        return roots
+
+    @classmethod
+    def _install_dirs(cls) -> List[str]:
         hits: List[str] = []
-        for pattern in (
-            r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS*",
-            r"C:\Program Files (x86)\SOLIDWORKS Corp\SOLIDWORKS*",
-        ):
-            hits.extend(glob.glob(pattern))
+        for root in cls._program_roots():
+            hits.extend(glob.glob(os.path.join(root, "SOLIDWORKS Corp", "SOLIDWORKS*")))
         return hits
 
-    @staticmethod
-    def _smlib_present() -> List[str]:
+    @classmethod
+    def _smlib_present(cls) -> List[str]:
         hits: List[str] = []
-        for pattern in (
-            r"C:\Program Files\**\SMLib*.dll",
-            r"C:\Program Files (x86)\**\SMLib*.dll",
-            r"C:\Users\**\SMLib*.dll",
-        ):
-            hits.extend(glob.glob(pattern, recursive=True)[:5])
+        for root in cls._program_roots():
+            hits.extend(glob.glob(os.path.join(root, "**", "SMLib*.dll"), recursive=True)[:5])
+        home = Path.home()
+        if home.is_dir():
+            hits.extend(glob.glob(os.path.join(str(home), "**", "SMLib*.dll"), recursive=True)[:5])
         return hits
 
     def _run_probe(self) -> Dict[str, Any]:

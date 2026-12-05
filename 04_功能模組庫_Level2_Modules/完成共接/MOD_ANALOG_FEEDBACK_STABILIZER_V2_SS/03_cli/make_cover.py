@@ -14,13 +14,22 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1920, 1080
 MARGIN = 120
-FONT_DIR = Path(r"C:\Windows\Fonts")
+def _font_root() -> Path:
+    for key in ("SystemRoot", "WINDIR"):
+        value = os.environ.get(key)
+        if value and (Path(value) / "Fonts").is_dir():
+            return Path(value) / "Fonts"
+    return Path("/usr/share/fonts")
+
+
+FONT_DIR = _font_root()
 F_BOLD = FONT_DIR / "arialbd.ttf"
 F_REG = FONT_DIR / "arial.ttf"
 F_MONO = FONT_DIR / "consola.ttf"

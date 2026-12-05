@@ -29,19 +29,36 @@ class ChromeUnavailableError(CaptureError):
     pass
 
 
-CHROME_CANDIDATES = (
-    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-    r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
-    r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
-    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+BROWSER_PRODUCTS = (
+    "Google/Chrome/Application/chrome.exe",
+    "Microsoft/Edge/Application/msedge.exe",
 )
+INSTALL_ROOT_ENV_KEYS = ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA")
+
+
+def install_roots() -> list:
+    """Resolve install roots from the environment -- never a hard-coded drive."""
+    roots = []
+    for key in INSTALL_ROOT_ENV_KEYS:
+        value = os.environ.get(key)
+        if value and Path(value).is_dir():
+            roots.append(value)
+    return roots
+
+
+def browser_candidates() -> tuple:
+    return tuple(
+        str(Path(root) / product)
+        for product in BROWSER_PRODUCTS
+        for root in install_roots()
+    )
 
 
 def find_chrome() -> str:
     env = os.environ.get("PG_CHROME_BIN")
     if env and Path(env).is_file():
         return env
-    for candidate in CHROME_CANDIDATES:
+    for candidate in browser_candidates():
         if Path(candidate).is_file():
             return candidate
     raise ChromeUnavailableError(

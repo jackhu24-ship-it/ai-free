@@ -3,8 +3,8 @@ level: 2
 tier: SS-TIER-V3
 domain: HUD_PITCH_PROVOST
 drawer: MOD_REMOTION_HEADLESS_RENDER
-sandbox_root: "C:/Users/user/mirror_sandbox/MOD_REMOTION_HEADLESS_RENDER"
-target_root: "04_功能模組庫_Level2_Modules/完成共接/MOD_REMOTION_HEADLESS_RENDER"
+sandbox_root: "${PG_SANDBOX_ROOT:-mirror_sandbox/MOD_REMOTION_HEADLESS_RENDER}"
+target_root: "${PG_MODULE_LIBRARY:-modules}/MOD_REMOTION_HEADLESS_RENDER"
 
 render_contract:
   engine: ChromeHeadless
