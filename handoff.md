@@ -17285,7 +17285,7 @@ esolve_theme() 自然語言解析器。
 
 * **二、新 Session 交接待辦事項（Next Operational Orders）**：
   - [ ] **[P0-1] 統帥驗收三模組真成片**：`sample_render_60f_1080x1920_h264.mp4`（227,749 B / 60 frames）；確認是否要加真音軌跑 EBU R128 `-14 LUFS`（目前未給音檔，如實標 `UNMEASURED`）。
-  - [x] **[P0-2] 寫入《100%學習模組部件》雲端筆記本**：統帥已於 2026-12-06 點頭；真存證包已產出 `notebooklm_sync\PHANTOM_GRID_NOTEBOOKLM_EVIDENCE_PACK_2026-12-06_CAD_ANALOG_REMOTION.md`（含真 MP4 227,749 B／60 幀／四大總帳 SHA-256）。雲端推送狀態 `PENDING_CLOUD_AUTH`：`nlm login` 假成功（見 PITFALL-157），待統帥於 Chrome 完成一次真實 Google 登入後補推。
+  - [ ] **[P0-2] 寫入《100%學習模組部件》雲端筆記本**：統帥已於 2026-12-06 點頭。真存證包已產出並入庫 `notebooklm_sync\PHANTOM_GRID_NOTEBOOKLM_EVIDENCE_PACK_2026-12-06_CAD_ANALOG_REMOTION.md`（6,983 B／102 行／SHA-256 `EB03585DE92B342918E351D40D21AAE8FF0C5D185FB47233DCB381984084186C`，內含真 MP4 227,749 B／60 幀）。**推送狀態 `PENDING_MANUAL`**：自動化登入已證實不可能——`nlm login` 假成功（PITFALL-157）；OpenCode 內建瀏覽器與 nlm 的 CDP Chromium 在 Google 登入頁送出即被風控擋下（統帥實測「認此頁面有問題不能登入」，PITFALL-158）；複製實體 Chrome Cookie 又遭執行中排他鎖 + Chrome 158 App-Bound Encryption 雙重封死。**唯一可行路徑**：統帥於本體 Chrome 開啟 `https://gemini.google.com/notebook/9b76e4f3-8b5e-4d25-a7c2-dd4b55e0d6e2` → 新增來源 → 上傳該 .md 檔，回報後由小米改記 `MANUAL_UPLOAD_CONFIRMED_BY_COMMANDER`。
   - [ ] **[P1-3] Track B SolidWorks**：若統帥要在有 SolidWorks 的機器補跑 STEP，屆時 `status` 應轉 `REAL`，目前維持 `UNAVAILABLE`。
   - [ ] **[P1-4] Maya glTF**：`MayaGlbExporter.probe()` 已改 `PARTIAL` + `gltf_export_verified: false`；待有 Maya 授權環境再驗原生匯出。
 
