@@ -502,6 +502,46 @@ intent_routes:
     auto_dispatch:
     - "PG-MOD-VIDEO-AFTERMATH-STUDIO"
     output_spec: "以 PG-MOD-VIDEO-AFTERMATH-STUDIO 啟動 Sovereign 60FPS Video Storyboard, Vector Forensics Renderer, and 80% Title-Safe Typography Gate，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+  unified_cad_omni_pg:
+    keywords:
+    - 整合CAD
+    - 三軌CAD
+    - DXF加GLB
+    - 零件轉檔三軌
+    - CAD實話狀態
+    - unified cad
+    - omni cad
+    auto_dispatch:
+    - MOD_UNIFIED_CAD_OMNI_ENGINE
+    output_spec: 單一任務合約 -> Track A ezdxf DXF 重開驗證 / Track B SolidWorks 缺席即 UNAVAILABLE / Track C mayapy 失敗改原生 GLB 位元組寫出，2-Pass ZDR 0.00 MB。
+
+  analog_feedback_stabilizer_ss:
+    keywords:
+    - 類比回授
+    - 回授穩定
+    - 相位裕度
+    - 米勒電容
+    - 靜態工作點
+    - 感測器前級
+    - analog feedback
+    - phase margin
+    auto_dispatch:
+    - MOD_ANALOG_FEEDBACK_STABILIZER_V2_SS
+    output_spec: 兩極點迴路求解 -> 增益/主極點/米勒倍率/單位增益二分法 -> 33 與 66 百分比稽核點 1.35x 阻尼 -> HIL 無量測源即拒絕合成 -> 3-Pass ZDR 0.00 MB。
+
+  remotion_headless_render_ss:
+    keywords:
+    - 無頭渲染
+    - 參數化影片
+    - JSON轉影片
+    - 逐格截圖
+    - ffprobe驗幀
+    - 安全區像素檢查
+    - headless render
+    - remotion render
+    auto_dispatch:
+    - MOD_REMOTION_HEADLESS_RENDER
+    output_spec: 模型只准寫 JSON -> Chrome headless 逐格 PNG -> IHDR 檢查 + TMR 投票 -> libx264 編碼 -> ffprobe 幀數回讀 -> 真像素安全區 + 12 陷阱 -> 3-Pass ZDR 0.00 MB。
 routes:
 - id: dynamic_charts_and_diagrams
   keywords:
@@ -2306,7 +2346,7 @@ routes:
   - PG-MOD-20-CINEMA2
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: pg_mod_48_chloe_context_dub
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/M320_CHLOE_CONTEXT_DUB
+  drawer: 04_功能模組庫_Level2_Modules/M320_CHLOE_CONTEXT_DUB
   keywords:
   - 全局語境翻譯
   - 克羅伊字幕
@@ -2319,7 +2359,7 @@ routes:
   - M320_CHLOE_CONTEXT_DUB
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: pg_mod_36_autocad_doc_vault
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/autocad_doc_vault
+  drawer: 04_功能模組庫_Level2_Modules/autocad_doc_vault
   keywords:
   - AutoCAD資料庫
   - CAD定格
@@ -2538,7 +2578,7 @@ routes:
     - MOD_AGENTIC_KYC_FORENSICS
 
   - id: dock_pg_mod_84_vna_phy_oracle
-    drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_vna_phy_impedance
+    drawer: 04_功能模組庫_Level2_Modules/mod_vna_phy_impedance
     keywords:
     - VNA measurement
     - Smith chart
@@ -2583,3 +2623,54 @@ routes:
     auto_dispatch:
     - PG-MOD-85-MASYAF-EXECUTION-COUNTER
     output_spec: Rust 雙軌 4D 運動學、Root/關節解耦、XPBD 12 節點繩索張力、落地雪塵衝擊波與 3-Pass DoD ZDR (0.00 MB)。
+
+  hackathon_daily_anchor_pg86:
+    keywords:
+    - 新比賽
+    - 賽事轉模組
+    - 考題連生活
+    - 找比賽亮點
+    - 包裝賽題
+    - 賽題進化
+    - PG-MOD-86
+    auto_dispatch:
+    - PG-MOD-86-HACKATHON-DAILY-ANCHOR
+    - MOD_72_RAPID_STRIKE
+    - MOD_74_MACRO_COMPACTOR
+    - MOD_73_PITCH_ENGINE
+    output_spec: 賽事自動攝取 -> 技術剝殼動作原語 -> >=3 日常高痛點配對 -> 封面與前30秒 0 架構術語門禁 -> Build-Ship-Shape + MOD_72/74/73 交接包 + 3-Pass ZDR (0.00 MB)。
+- id: unified_cad_omni_pg
+  keywords:
+  - 整合CAD
+  - 三軌CAD
+  - DXF加GLB
+  - 零件轉檔三軌
+  - CAD實話狀態
+  - unified cad
+  - omni cad
+  modules:
+  - MOD_UNIFIED_CAD_OMNI_ENGINE
+- id: analog_feedback_stabilizer_ss
+  keywords:
+  - 類比回授
+  - 回授穩定
+  - 相位裕度
+  - 米勒電容
+  - 靜態工作點
+  - 感測器前級
+  - analog feedback
+  - phase margin
+  modules:
+  - MOD_ANALOG_FEEDBACK_STABILIZER_V2_SS
+- id: remotion_headless_render_ss
+  keywords:
+  - 無頭渲染
+  - 參數化影片
+  - JSON轉影片
+  - 逐格截圖
+  - ffprobe驗幀
+  - 安全區像素檢查
+  - headless render
+  - remotion render
+  modules:
+  - MOD_REMOTION_HEADLESS_RENDER

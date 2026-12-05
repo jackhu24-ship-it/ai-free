@@ -1,0 +1,25 @@
+graph LR
+    subgraph AI_Writable["AI Writable Zone"]
+        JSON["scenes.json"]
+    end
+    subgraph Frozen["Read-Only Template Zone"]
+        TPL["locked_hero.html"]
+        HASH["SHA-256 Lock"]
+        CSS["CSS Blacklist"]
+    end
+    subgraph Hardware["Hardware and Runtime Guard"]
+        VRAM{"VRAM < 50 GB"}
+        DAMP["1.35x Damping"]
+        TMR["TMR Frame Vote"]
+    end
+    subgraph Vault["Governance Vault"]
+        PIX["Pixel Safe-Zone Audit"]
+        DIST["Zero-PII Distiller"]
+        WIPE["3-Pass ZDR"]
+        WORM["WORM Receipt"]
+    end
+    JSON --> CSS
+    TPL --> HASH --> CSS
+    CSS --> VRAM
+    VRAM --> DAMP --> TMR
+    TMR --> PIX --> DIST --> WIPE --> WORM

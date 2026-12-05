@@ -1,0 +1,1 @@
+{"beta_bucket": 0.1, "miller_bucket_pf": 100000, "module": "MOD_ANALOG_FEEDBACK_STABILIZER_V2_SS", "pii_stripped": true, "pm_bucket_deg": 60, "q_point_safe": true, "recommended_damping": 1.35, "transient_only": true, "ts": "2026-12-05T13:53:38Z"}

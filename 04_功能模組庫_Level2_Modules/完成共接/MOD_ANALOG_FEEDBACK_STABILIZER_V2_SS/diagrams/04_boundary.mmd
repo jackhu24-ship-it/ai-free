@@ -1,0 +1,30 @@
+graph LR
+    subgraph Caller["Caller supplied"]
+        SPEC["vcc, v_bias, A_ol, GBW,<br/>beta, C_miller"]
+        SAMP["sample stream<br/>or measurement_source"]
+    end
+    subgraph Ingress["Ingress wall"]
+        FIN["guard_finite<br/>reject bool str NaN Inf"]
+        REQ["six required keys<br/>no silent default"]
+    end
+    subgraph Solve["Two-pole solver"]
+        ACL["A_cl and f_p1"]
+        MIL["Miller multiplier<br/>C_eff = C x (1 + A_ol)"]
+        BIS["bisection for w_u"]
+        PM["phase margin"]
+    end
+    subgraph Guard["Safety guard"]
+        Q["Q-point headroom"]
+        CLIP["clipping counter"]
+        DAMP["1.35x damping at 33 and 66 percent"]
+    end
+    subgraph Vault["Governance"]
+        DIST["zero PII distill"]
+        WIPE["3-pass ZDR"]
+        SCAN["byte scan residual 0"]
+    end
+    SPEC --> FIN --> REQ
+    REQ --> ACL --> MIL --> BIS --> PM
+    PM --> Q --> CLIP
+    SAMP --> CLIP
+    CLIP --> DAMP --> DIST --> WIPE --> SCAN

@@ -1,0 +1,30 @@
+{
+  "scenes": [
+    {
+      "scene_id": "open",
+      "template_name": "locked_hero.html",
+      "start_sec": 0.0,
+      "duration_sec": 1.0,
+      "safe_y_norm": 0.50,
+      "lufs": -14.0,
+      "confidence": 0.99,
+      "assets": {
+        "title": "SOVEREIGN RENDER",
+        "sub": "DETERMINISTIC FRAME CAPTURE"
+      }
+    },
+    {
+      "scene_id": "proof",
+      "template_name": "locked_hero.html",
+      "start_sec": 1.0,
+      "duration_sec": 1.0,
+      "safe_y_norm": 0.52,
+      "lufs": -14.0,
+      "confidence": 0.98,
+      "assets": {
+        "title": "TEMPLATE FROZEN",
+        "sub": "CHROME HEADLESS TO H264"
+      }
+    }
+  ]
+}

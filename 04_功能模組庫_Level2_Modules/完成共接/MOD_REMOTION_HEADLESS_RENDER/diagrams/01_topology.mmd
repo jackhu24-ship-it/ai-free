@@ -1,0 +1,14 @@
+graph TD
+    A["Phase 1: Ingress<br/>Parameterized JSON Schedule"] --> B{"Template Freeze Gate<br/>SHA-256 + CSS Blacklist"}
+    B -- Tampered / Async CSS --> X["Hard Reject"]
+    B -- Valid --> C["Schedule Gate<br/>Type / Time / SafeZone / LUFS / HITL"]
+    C -- Gate Failure --> X
+    C -- Valid --> D["Phase 2: Staging<br/>VRAM Fuse 50GB + EBU R128 Measure"]
+    D --> E["Phase 3: Compute<br/>Chrome Headless Frame Capture"]
+    E --> F["DO-254 TMR Frame Vote"]
+    F --> G["ffmpeg libx264 Stitch"]
+    G --> H["ffprobe Frame Count Verify"]
+    H --> I["Phase 4: Governance<br/>Pixel Title-Safe Audit"]
+    I --> J["Pre-ZDR Distill (Zero PII)"]
+    J --> K["3-Pass ZDR 0xAA to 0x55 to 0x00"]
+    K --> L["WORM Receipt"]

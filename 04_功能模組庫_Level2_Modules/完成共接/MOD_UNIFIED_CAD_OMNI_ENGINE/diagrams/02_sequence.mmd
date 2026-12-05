@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    participant Caller as Caller
+    participant Orch as omni_orchestrator
+    participant Probe as capability_probe
+    participant Ez as ezdxf_writer
+    participant Sw as solidworks_bridge
+    participant Glb as native_gltf_writer
+    participant Vault as ZdrVault
+
+    Caller->>Orch: run(task_spec)
+    Orch->>Orch: guard_finite on every numeric field
+    Orch->>Probe: probe all four backends
+    Probe-->>Orch: REAL / UNAVAILABLE / ERROR per track
+    alt backend_policy is strict and a track is not REAL
+        Orch-->>Caller: BackendUnavailableError with track list
+    else auto routing
+        Orch->>Ez: write DXF with entities and BOM attributes
+        Ez-->>Orch: bytes on disk + entity count
+        Orch->>Sw: attempt B-Rep fillet and extrude
+        Sw-->>Orch: UNAVAILABLE when COM dispatch fails
+        Orch->>Glb: write superellipsoid GLB
+        Glb-->>Orch: bytes, magic, vertex and triangle counts
+        Orch->>Vault: wipe retained buffers 0xAA then 0x00
+        Vault-->>Orch: residual bytes from a real scan
+        Orch-->>Caller: report with statuses, counts and zdr scan result
+    end

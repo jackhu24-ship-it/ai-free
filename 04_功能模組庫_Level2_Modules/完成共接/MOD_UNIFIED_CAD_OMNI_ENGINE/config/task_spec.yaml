@@ -1,0 +1,46 @@
+# PHANToM Grid :: MOD_UNIFIED_CAD_OMNI_ENGINE
+# Unified task contract. Every field here is enforced by src/omni_orchestrator.py.
+module_id: "MOD_UNIFIED_CAD_OMNI_ENGINE"
+version: "1.0.0"
+layer: "Level2_Omni_CAD_Synthesis"
+domain: "CAD_DIGITAL_TWIN"
+parent_alignment: "MOD_CROSS_DOMAIN_SYNTHESIS_ENGINE"
+spec_first: "four_diagrams_one_table"
+
+routing_modes:
+  enable_open_cad_mcp: true      # Track A: DXF via ezdxf, DWG only through an external converter
+  enable_solidworks_brep: true   # Track B: SolidWorks COM / SMLib B-Rep (absent -> UNAVAILABLE)
+  enable_maya_glb_studio: true   # Track C: Maya headless PBR -> GLB showcase
+
+execution:
+  # "auto" routes only to backends whose capability probe returned REAL.
+  # "strict" fails the run if any enabled backend is not REAL.
+  backend_policy: "auto"
+  follow_up_actions_required: true
+
+hardware_and_damping:
+  vram_hard_limit_gb: 50.0
+  max_polygon_limit: 100000
+  target_fps: 60
+  critic_checkpoints: [0.33, 0.66]
+  damping_factor: 1.35
+  # Honest telemetry: when no GPU probe exists the value is reported as UNMEASURED,
+  # never as a fabricated number.
+  allow_gpu_absent: true
+
+geometry_limits:
+  min_dimension_mm: 0.01
+  max_dimension_mm: 100000.0
+  forbid_nan_inf: true
+  require_positive_fillet: true
+
+governance:
+  zdr_passes: 2                  # 0xAA -> 0x00
+  residual_target_mb: 0.00
+  worm_audit_enabled: true
+  workspace_sandbox: true
+
+paths:
+  # Relative names only. Absolute machine paths are resolved at runtime.
+  output_dir: "output"
+  work_dir: ".omni_work"

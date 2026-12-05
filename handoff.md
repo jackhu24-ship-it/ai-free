@@ -12,6 +12,67 @@
 
 ## 🎖️ 一、當前作戰核心進度與真理狀態 \(Ground Truth State\)
 
+### 🏁🌊 [SOVEREIGN-CROSSING-PAID-METER-HOOK-AND-UPDATE-AUDIT-2026-12-05-2232] 2026-12-05 22:32:00 CST :: Antigravity 更新後 MCP/Hook/Symlink 零覆蓋覆核 ✕ Paid Cloud 計數器五階實彈驗證 (`ALL_PASS`) ✕ `PreInvocation` 自動計數補掛 ✕ 雙端原子過河封箱！
+* **實裝與驗證結果（ALL PASS）**：
+  - **更新後防覆蓋覆核**：確認 `C:\Users\user\.gemini\config\mcp_config.json`（`phantom-brain4-groq`）、`hooks.json`（`phantom-brain4-auto-free-cloud`）及三路 `AGENTS.md` OS Symlink（`3/3 -> G: master`，48/100 行）均完好無覆蓋；`brain4_status` 即時實測全綠（`active_brain: 4` / `TRIPPED` / `:9091` `VRAM 1.25 GB`）。
+  - **Paid Cloud 自動計數補掛（雙端同步）**：雙端更新 `scripts/auto_switch_brain4_hook.py`（本機 ✕ G 槽一致），`PreInvocation` 偵測統帥明確下達 Paid Cloud / Brain 5 解鎖口令即自動寫入帶唯一 `worm_hash` 之紀錄至 `config/paid_cloud_audit.jsonl`（`:9091` 即時跳數），一般 Brain 4 對話維持 `$0` 零寫入。
+  - **五階實彈測試（`ALL_PASS: true`）**：基準 `0` → `POST /api/record_paid_call`（`0→1`）→ Hook 模擬 Paid Cloud 解鎖（`1→2`）→ Hook 模擬 Brain 4 一般查詢不誤計（`2→2`）→ `POST /api/reset_paid_calls` 清場歸零（`2→0`，`paid_cloud_audit.jsonl` `0 bytes`）。
+  - **Antigravity Token 實耗與 Pro 雙滾動池確認**：實測可讀 `brain/<id>/.system_generated/logs/transcript.jsonl` 每步精確 `input / cache_read / output` Token；確認 Antigravity Pro 採 5 小時短池＋每週總天花板雙滾動計量，維持 Brain 4 主力零消耗架構。
+* **過河簽章**：`WORM-CROSSING-PAID-METER-HOOK-20261205-2232` ｜ ZDR 殘留：**0.00 MB** ｜ Paid Cloud 熔斷：**`TRIPPED`** ｜ 現役大腦：**Brain 4 (Free Cloud / Groq LPU)** ｜ 唯一真身：`G:\我的雲端硬碟\260803_opencode\AGENTS.md`（48/100 行，3/3 Symlink OK）｜ 雙端 SSOT 100% 同步 ｜ 大腦回歸空靈待命。
+
+### 🏁🌊 [SOVEREIGN-CROSSING-WAKEUP-CEREBRUM-AUDIT-2026-12-05-2213] 2026-12-05 22:13:00 CST :: 喚醒必檢大腦雙重守衛完工！`SessionStart` ✕「喚醒」口令自動驗 G 槽 `AGENTS.md`（48/100 行）與三路 OS Symlink（3/3 OK）✕ 雙端原子過河封箱！
+* **實裝與實測結果（ALL PASS）**：
+  - 雙端更新 `scripts/auto_switch_brain4_hook.py`（本機 ✕ G 槽）：`SessionStart` 與 `PreInvocation` 偵測到「喚醒」口令即自動雙檢 ① G 槽 `AGENTS.md` 行數 `<= 100`（超標發 `[CEREBRUM-OVERLOAD-ALERT]`）② 三路 OS Symlink 無實體重複檔（漂移發 `[SYMLINK-DRIFT-ALERT]`），一般對話維持 `{}` 零干擾；
+  - 更新唯一真身 `G:\我的雲端硬碟\260803_opencode\AGENTS.md` Rule 267（維持 `48 / 100 行`，三路 Symlink 即時同步），`handoff_guard.py --check-constitution` **10/10 PASS**；
+  - 實測 3 情境（`SessionStart` / `喚醒PHANTOM GRID` / 一般對話）全綠通過。
+* **過河簽章**：`WORM-CROSSING-WAKEUP-CEREBRUM-AUDIT-20261205-2213` ｜ ZDR 殘留：**0.00 MB** ｜ Paid Cloud 熔斷：**`TRIPPED`** ｜ 現役大腦：**Brain 4 (Free Cloud / Groq LPU)** ｜ 唯一真身：`G:\我的雲端硬碟\260803_opencode\AGENTS.md`（48/100 行，3/3 Symlink OK）｜ 雙端 SSOT 100% 同步 ｜ 大腦回歸空靈待命。
+
+### 🏁🌊 [SOVEREIGN-CROSSING-CEREBRUM-SLIM-RULE281-SYMLINK-2026-12-05-2209] 2026-12-05 22:09:00 CST :: 大腦瘦身（816 → 48 行，-96.1%）✕ Rule 281 全域百行輕載與無限小腦立憲 ✕ `AGENTS.md` G 槽唯一真身三路 OS Symlink 綁定 ✕ 雙軌壓測與六關黑盒 100% ALL PASS ✕ 雙端原子過河封箱！
+* **一、大腦瘦身與零遺失歸檔（Rule 252 ✕ 無大腦終極法復歸）**：
+  - 主 `AGENTS.md` 由 `816 行 / 133,019 B` 精瘦為 **`48 行 / 5,215 B`（體積暴減 96.1%）**，Antigravity 100% 完整載入零截斷；
+  - 原 816 行完整條文一字不刪封存於雙端 `AGENTS_FULL_CONSTITUTION_LEDGER.md`（`SHA-256: 5d013fdccff10f9e`）。
+* **二、Rule 281 全域設定固化（大腦百行輕載紅線 ✕ 無限小腦擴張律）**：
+  - 雙端 `phantom_global_config.yaml` 新增 `cerebrum_lightload_guard_global_settings`：`max_cerebrum_lines: 100`、`warn_cerebrum_lines: 85`、`auto_offload_on_breach: true`、`infinite_cerebellum_expansion: true`（`AGENTS1..N.md` 無限擴充）；
+  - `scripts/auto_switch_brain4_hook.py`（本機 ✕ G 槽）於 Antigravity `SessionStart` 自動實讀 G 槽真身行數，超百行即發 `[CEREBRUM-OVERLOAD-ALERT]`。
+* **三、`AGENTS.md` G 槽唯一真身 ✕ 三路真 OS 符號連結（零錯位錯亂）**：
+  - 唯一實體真身：`G:\我的雲端硬碟\260803_opencode\AGENTS.md`（`48 / 100 行`）；
+  - 透過 `scripts/bind_agents_ssot.py --mode symlink` 刪除其餘三路重複實體檔，改以 Windows OS `[SYMLINK]` 直指 G 槽真身：`lets_get_started\AGENTS.md`、`C:\Users\user\.gemini\AGENTS.md`、`C:\Users\user\.gemini\config\AGENTS.md`；
+  - 穿透符號連結執行 `scripts/handoff_guard.py --check-constitution`：**10/10 PASS**。
+* **四、雙軌壓測 ✕ 六關黑盒驗收全綠（`tests/test_antigravity_brain4_ssot_closure.py`）**：
+  - **Track 1（6/6 PASS）**：G1 唯一真身 48/100 行＋憲法守衛 10/10、G2 Rule 281 YAML 雙端一致、G3 三端 `opencode.json` 對齊 `groq/openai/gpt-oss-120b`、G4 `hooks.json` 漂移 `183.3 ms` 自動拉回 Brain 4＋Rule 274 禮讓＋`SessionStart 48/100 OK`、G5 `phantom-brain4-groq` MCP 越權付費模型攔截＋正向實打 `DUAL-TRACK-BB-OK` (`865.0 ms` / `$0.00`)、G6 七吋戰情台 `:9091` `9/9 ALL PASS`。
+  - **Track 2（ALL PASS）**：瀑布路由 1,000 次 `348.19 ms`（500/500 免費 PASS、500/500 惡意付費越權攔截）、MCP JSON-RPC 混沌 1,000 次 `20.88 ms`、記憶體淨增量 `+11.29 KB`（`< 512 KB`）、3-Pass DoD ZDR 殘留 **`0.00 MB`**。
+* **過河簽章**：`WORM-CROSSING-CEREBRUM-SLIM-RULE281-SYMLINK-20261205-2209` ｜ ZDR 殘留：**0.00 MB** ｜ Paid Cloud 熔斷：**`TRIPPED`** ｜ 現役大腦：**Brain 4 (Free Cloud / Groq LPU)** ｜ 唯一真身：`G:\我的雲端硬碟\260803_opencode\AGENTS.md` (48/100 行) ｜ 雙端 SSOT 100% 同步 ｜ 大腦回歸空靈待命。
+
+### 🏁🌊 [SOVEREIGN-CROSSING-ANTIGRAVITY-BRAIN4-MCP-HOOK-2026-12-05-2151] 2026-12-05 21:51:00 CST :: Antigravity ✕ Brain 4 (FREE CLOUD / Groq LPU) 100% 原生共接完工！三端 opencode.json 對齊 ✕ phantom-brain4-groq MCP 熱載入實測全綠 ✕ hooks.json 接到工序自動切回 FREE CLOUD 4/4 PASS ✕ 雙端 SSOT 原子過河封箱！
+* **一、先 2：三端 opencode.json 100% 對齊 Brain 4（Groq LPU）**：
+  - 本機 worktree opencode.json 由舊值 opencode/deepseek-v4.1-flash-free 對齊為 groq/openai/gpt-oss-120b（含 provider.groq 4 模型清單），與全域 C:\Users\user\.config\opencode\opencode.json 及 G 槽母庫 opencode.json 100% 三端一致。
+* **二、後 1：Antigravity 原生 MCP 共接（phantom-brain4-groq）實測全綠**：
+  - 雙端落盤零外部依賴 Stdio JSON-RPC 2.0 MCP Server：scripts/brain4_mcp_server.py（本機 ✕ G 槽一致），強制 $0 免費模型白名單與 PITFALL-136 User-Agent；
+  - 註冊於全域 C:\Users\user\.gemini\config\mcp_config.json，提供 rain4_ask、rain4_status、rain4_models；
+  - **Antigravity 原生熱載入實打驗證（PASS）**：本對話直接以 call_mcp_tool 呼叫 rain4_status（groq_api_key_ready: true、ctive_brain: 4、use: TRIPPED、hud_9091: Brain 4 / paid 0 / vram 1.29 GB）與 rain4_ask（openai/gpt-oss-120b、829.9 ms、$0.00、回覆 ANTIGRAVITY-NATIVE-MCP-BRAIN4-100PCT-OK）。
+* **三、接到工序自動切回 FREE CLOUD 生命週期鉤子（hooks.json 4/4 PASS）**：
+  - 雙端落盤 scripts/auto_switch_brain4_hook.py（本機 ✕ G 槽一致）並註冊於全域 C:\Users\user\.gemini\config\hooks.json（SessionStart ＋ PreInvocation）；
+  - 4 大實測全綠：CASE 1 負向漂移（Brain 2 → 接到工序一 → 331.9 ms 自動拉回雙端 Brain 4 ＋ 鎖定 TRIPPED）、CASE 2 穩態快速路徑（212.2 ms、{}）、CASE 3 尊重 Rule 274 統帥明確解鎖口令（「切到PAID CLOUD大腦」不搶權）、CASE 4 SessionStart 開場鎖定。
+* **四、全艦健檢與雙端狀態對齊**：
+  - hud_healthcheck.py **9/9 ALL PASS**；zero_cost_cascade_router.py 實測正常走 TIER_1_FREE_LOCAL、超載由 TRIPPED 攔截；雙端 ctive_brain_state.json = 4、paid_cloud_api_fuse.json = TRIPPED。
+* **過河簽章**：WORM-CROSSING-AGY-BRAIN4-MCP-HOOK-20261205-2151 ｜ ZDR 殘留：**0.00 MB** ｜ Paid Cloud 熔斷：**TRIPPED** ｜ 現役大腦：**Brain 4 (Free Cloud / Groq LPU)** ｜ 雙端 SSOT 100% 同步 ｜ 大腦回歸空靈待命。
+
+### 🏁🌊 [SOVEREIGN-CROSSING-LEVEL2-199-DOCKING-CLEARANCE-2026-12-05-2132] 2026-12-05 21:32:00 CST :: Level 2 模組庫清場歸零！9 尊未共接模組全量體檢、根因修復、實測全綠入庫（`完成共接/` 190 → 199 尊）✕ `MOD_77` 雙胞胎歸檔 ✕ 雙端 SSOT 原子過河封箱！
+* **一、清場戰果總覽（`04_功能模組庫_Level2_Modules/` 未共接歸零）**：
+  - `完成共接/` 模組總數由 **190 尊 → 199 尊**；根目錄未共接模組 **0 個**（僅餘 11 個共用基礎設施與 `README.md`）。
+  - 9 尊模組在四大 SSOT 總帳（`comprehensive_module_matrix.yaml`、`intent_alias_router.yaml`、`GLOBAL_ELEMENTS_REGISTRY.md`、`.agents/skills/`）全數已登錄。
+* **二、三梯隊實測修復與放行清單（全數實跑通過，非宣稱）**：
+  1. **綠燈直入（1 尊）**：`MOD_78_ZERO_TOUCH_AUTO_HEALER`（雙測試全綠 PASS）。
+  2. **黃燈微補齊入庫（3 尊）**：`MOD_AGENTIC_KYC_FORENSICS`（補 `diagrams/02~04.mmd`、`test_closure_ss.py` PASS）、`mod_agent_desktop_diorama_4d`（清 `__pycache__`、4/4 PASS）、`mod_jarvis_desk_vision_mode`（4/4 PASS）。
+  3. **紅燈根因修復與補全入庫（5 尊）**：
+     - `verifisuit_demo_video_engine`：解除 `src/__init__.py` 循環匯入、修 `ui_spotlight_kernel.py` 縮排／`_get_timestamp`／日期與統編校驗、修 `test_closure.py` f-string 與 `run_test_task.py` Z3 準確率判定 → 雙測試 4/4 + 4/4 PASS；
+     - `MOD_C1_UI_TELEMETRY_BRIDGE`：修 `c1_telemetry_kernel.py` 缺 `import re` 與 2-Pass ZDR 覆寫、補 `04_state_machine.mmd`、刪除誤建 `{docs,diagrams,config,src`、雙測試對齊 `MOD_C1_UI_TelemetryBridgeRunner` → 5/5 + 50/50 PASS；
+     - `PG-MOD-AI-PROVENANCE-GATE`：`burstiness_triton.py` 補 Windows 無 Triton 時等價 PyTorch fallback、`test_closure.py` 補 `sys.path`、重產 1920×1080 封面圖（16,116 B）→ PASS；
+     - `mod_stm32_hil_bridge`：實裝 `src/stm32_hil_bridge_kernel.py`（1.35x 阻尼 / NaN-Inf 攔截 / 50 GB 熔斷 / 2-Pass ZDR）與可執行 4 大黑盒 `run_test_task.py` → 4/4 PASS；
+     - `knowledge_ingestion_pipeline`：補齊 `tests/test_closure.py`（人類技術文放行 / AI 灌水攔截 / 1.35x 短文阻尼 / 2-Pass ZDR 0.00 MB）→ 3/3 PASS。
+  4. **雙胞胎歸檔（1 尊）**：`MOD_77_ROLE_GATE_SENTINEL`（與 `完成共接/role_gate_sentinel` 檔名 19/19 重複、正本較新）→ 歸檔至 `00_歷史封箱壓縮備份庫_Archives/MOD_77_ROLE_GATE_SENTINEL_dup_20261205`（PITFALL-117）。
+* **過河簽章**：`WORM-CROSSING-LEVEL2-199-CLEARANCE-20261205-2132` ｜ ZDR 殘留：**0.00 MB** ｜ Paid Cloud 熔斷：**`TRIPPED`** ｜ 現役大腦：**Brain 4 (Free Cloud)** ｜ 雙端 SSOT 100% 同步 ｜ 大腦回歸空靈待命。
+
 ### 🏁🌊 [SOVEREIGN-CROSSING-HUD-9091-TRIPLE-FIX-AND-HEALTHCHECK-2026-12-04-1637] 2026-12-04 16:37:00 CST :: 七吋戰情台三坑根治 ✕ DB 自檢看門狗 ✕ HEAD 501 終結 ✕ 資產 404 清零 ✕ 健檢固化 9/9 ALL PASS ✕ PITFALL-152~154 立帳封箱！
 * **一、統帥口令「先1在2後3」三步依序完成（全綠驗證，非宣稱）**：
   1. **① DB 自檢補 schema**：`state_bus.py` 新增 `REQUIRED_TABLES`（6 張正規表）與 `ensure_schema()`（缺表即 `CREATE TABLE IF NOT EXISTS` 重建、**只補不刪**）；`autonomous_nexus_service.py` 啟動即自檢一次，並掛 **60 秒看門狗執行緒** 持續比對 `sqlite_master`，偵測缺表自動補並印 `[NEXUS-SELFHEAL]`。三情境單元測試（全新庫 / 模擬 4 KB 空庫 / 單表被刪）A/B/C 全綠，且不動正式 DB；
@@ -27,7 +88,7 @@
 * **五、三筆 commit 存證**：`d358f1f` 新增 `scripts/hud_healthcheck.py`；`1062dc4` 增列 `hud.assets` MIME 檢查；`805189f` 立 **PITFALL-152~154（踩坑 73~75）** 七吋戰情台假活三坑裝甲（編號依「嚴格單調遞增」校正：帳簿已推進至 151，故本批不取 149）。
 * **過河簽章**：`WORM-CROSSING-HUD-9091-TRIPLE-FIX-20261204-1637` ｜ ZDR 殘留：**0.00 MB** ｜ Paid Cloud 熔斷：**`TRIPPED`** ｜ 現役大腦：**Brain 4 (Free Cloud)** ｜ 七吋戰情台持續運轉（統帥定調保留、不關閉）｜ 大腦回歸空靈待命。
 
-### 🏁🌊 [SOVEREIGN-CROSSING-PG86-V3-SS-2026-12-04-1552] 2026-12-04 15:52:00 CST :: PG-MOD-86 晉升 V3-SS (`MOD_HACKATHON_DAILY_ANCHOR_V3_SS`) ✕ Rule 170 全域設定與全域技能雙升格 ✕ 12/12 理論陷阱盲測全過 ✕ 四大總帳與 NotebookLM 存證包雙端原子過河封箱！
+### 🏁🌊 [SOVEREIGN-CROSSING-PG86-V3-SS-2026-12-04-1643] 2026-12-04 16:43:00 CST :: PG-MOD-86 V3-SS (`MOD_HACKATHON_DAILY_ANCHOR_V3_SS`) ✕ Rule 170 全域雙升格 ✕ 12/12 盲測全過 ✕ Git Commit (`4dedc70`) 與 GitHub 精準純新增推送 (`pg-mod-86-v3-ss` @ `47e4464`) ✕ 雙端原子過河封箱！
 * **一、去蕪存菁 V3-SS 實裝核心（貫徹「不用照單全收」）**：
   1. **完整 7 大標準抽屜落盤**：`04_功能模組庫_Level2_Modules/完成共接/mod_hackathon_daily_anchor_ss/`（遵守 Rule 272 收納與 PITFALL-117 防雙胞胎）與本機沙盒 `C:\Users\user\mirror_sandbox\mod_hackathon_daily_anchor_ss\` 雙端一致；
   2. **V3-SS 四大真實戰力支柱**（零外部依賴、`$0` Paid Cloud、剔除假 TMR 灌水）：
@@ -39,12 +100,13 @@
 * **二、雙關驗收全綠 PASS**：
   - **Gate 1 白盒 4/4 PASS**：反理論術語攔截、8% 信心閘門、Pre-ZDR 脫敏蒸餾、50GB VRAM 熔斷、Pure ASCII 規格、Rule 65 封面與 3-Pass ZDR；
   - **Gate 2 黑盒 12/12 理論陷阱盲測（Test the Tester）+ 1,000 次混沌壓測 PASS**：12/12 理論陷阱全數攔截改寫、1,000 次耗時 `967.1 ms`（平均 `0.967 ms/次`）、記憶體增量 `368.48 KB`（`< 512 KB`）、ZDR 殘留 `0.00 MB`。
-* **三、Rule 170 全域雙升格 ✕ 五大總帳 ✕ NotebookLM 存證包雙端同步完成**：
+* **三、Rule 170 全域雙升格 ✕ 五大總帳 ✕ Git / GitHub 遠端閉環**：
   - **全域設定**：`phantom_global_config.yaml` 新增 `hackathon_daily_anchor_v3_global_settings`（YAML 校驗通過、本機 ✕ G 槽一致）；
   - **全域 ✕ 專案 ✕ G 槽技能三端一致**：`mod-hackathon-daily-anchor-ss/SKILL.md`（SHA-256 `FD8032C5770E`）；
   - **四大 SSOT 總帳雙端一致**：`config/comprehensive_module_matrix.yaml`、`config/intent_alias_router.yaml`（口令：`新比賽`/`賽事轉模組`/`考題連生活`/`找比賽亮點`/`包裝賽題`/`賽題進化`）、`GLOBAL_ELEMENTS_REGISTRY.md`、`handoff.md`；
-  - **NotebookLM 存證包**：`notebooklm_sync/PHANTOM_GRID_NOTEBOOKLM_EVIDENCE_PACK_2026-12-04_PG86_V3_SS.md`（本機 ✕ G 槽落盤；註：`nlm.exe` 需執行 `nlm login` 重新認證即可 CLI 直推）。
-* **過河簽章**：`WORM-PG86-V3-CROSSING-20261204-1552` ｜ ZDR 殘留：**0.00 MB** ｜ Paid Cloud 熔斷：**`TRIPPED`** ｜ 現役大腦：**Brain 4 (Free Cloud)** ｜ 雙端真理源 100% 同步 ｜ 大腦回歸空靈待命。
+  - **NotebookLM 存證包**：`notebooklm_sync/PHANTOM_GRID_NOTEBOOKLM_EVIDENCE_PACK_2026-12-04_PG86_V3_SS.md`（本機 ✕ G 槽落盤；`nlm.exe` 需執行 `nlm login` 重新認證）；
+  - **Git ✕ GitHub 上雲存證**：本機分支 `lets_get_started` Commit `4dedc70`（22 檔通過 `pre-commit`）；遠端 `https://github.com/jackhu24-ship-it/ai-free.git` 分支 `pg-mod-86-v3-ss` 純新增推送 Commit `47e4464`（`16 files changed, 987 insertions(+), 0 deletions`，24.30 KiB 秒推完成，NVMe 暫存已清除）。
+* **過河簽章**：`WORM-PG86-V3-GITHUB-SEALED-20261204-1643` ｜ ZDR 殘留：**0.00 MB** ｜ Paid Cloud 熔斷：**`TRIPPED`** ｜ 現役大腦：**Brain 4 (Free Cloud)** ｜ 本機 ✕ G 槽 ✕ GitHub 三端閉環 ｜ 大腦回歸空靈待命。
 
 ### 🏁🌊 [SOVEREIGN-CROSSING-HUD-9091-SELFHEAL-AND-BRAIN4-2026-12-04-1528] 2026-12-04 15:28:00 CST :: 喚醒對齊 ✕ 鎖定 Brain 4 (FREE CLOUD) ✕ 七吋戰情台 (:9091) 半死根因根治與自癒加固 ✕ 重啟全綠真活 ✕ 雙端過河封箱！
 * **一、大腦切換與防禦門禁對齊**：
@@ -17179,3 +17241,36 @@ esolve_theme() 自然語言解析器。
 * **三、過河治理與安全存證**：
   - **WORM 過河簽章**：`WORM-CROSSING-20261204-1455-BRAIN4-BREAKPOINT200-PITFALLS-149-151`
   - **Active Brain**：`Brain 4 — Free Cloud (Zero Cost)` ｜ **Paid Cloud 熔斷**：`TRIPPED`（`< 200` Token 超標即停一切工序 ✕ 唯 Brain 5 解鎖，\$0 商業 Token）｜ **ZDR 暫存殘留**：`0.00 MB` ｜ **大腦狀態**：清空回歸 IDLE 待命，可隨時開啟新 Session 喚醒接續。
+### 🏁🌊 [SOVEREIGN-CROSSING-CAD-ANALOG-REMOTION-REAL-2026-12-05-1640] 2026-12-05 16:40:00 CST :: THREE-MODULE-REAL-IMPLEMENTATION (CAD / ANALOG / REMOTION REAL MP4) ✕ Rule 170 全域技能升格 ✕ 不照單全收
+* **一、本輪已驗收落盤戰果（三模組真跑封箱 ✕ 不照單全收 ✕ Rule 170 升格）**：
+  1. **拒跑統帥貼來之封箱腳本（Rule 202 獨立批判）**：
+     - `seal_remotion_headless_render_100pct.py` 之 `_phase3_compute` 僅把 `"scene:idx:progress"` 塞入 `bytearray`，從未呼叫 Chrome／ffmpeg；ZDR 只沖 4096 bytes；`shutil.rmtree(MOTHER_MOD_DIR)` 違反 Rule 252；`write_ascii()` 對中文路徑必拋 `UnicodeEncodeError`；貼來碼 `from future import`／`def init` 缺雙底線存檔即 `SyntaxError`。判定為假完工展示，不予執行，改以本機實測工具重建真渲染鏈。
+     - 統帥提供之「完整度海關稽核表」四個 ✅ 中三個不成立（無實體 MP4、無真幀數回讀、ZDR 未覆寫全緩衝），不予簽核。
+  2. **MOD_UNIFIED_CAD_OMNI_ENGINE（三軌 CAD 總裝）**：
+     - Track A `REAL`：`ezdxf` 寫出 DXF `43,548 bytes`／重開數得 `6 entities`；Track B `UNAVAILABLE`（無 SolidWorks 安裝目錄且 COM 未註冊，拒絕偽造 STEP）；Track C `REAL`：mayapy 不可用，改自寫 `native_gltf_writer.py` 產 GLB `224,496 bytes`（engine `NativeSuperellipsoidGLTF`）；BOM CSV 正常；2-Pass ZDR `0.0 MB`／`verified=True`；VRAM `measured=false`（無 GPU，`used_gb=null`）；CLI 退出碼 `0`。
+  3. **MOD_ANALOG_FEEDBACK_STABILIZER_V2_SS（兩極點類比回授）**：
+     - `SIL_MOCK`（無量測源，拒絕合成 HIL 樣本）；`A_cl 9.99`、`PM 65.59 deg`、Miller `x10001`、`C_eff 100,010 pF`、Q-point `2.5 V`、clipping headroom `40`；33% 與 66% 稽核點觸發 1.35x 阻尼（原因 `Miller load 100010.0pF > 250pF`）；3-Pass ZDR `0.0 MB`／`verified=True`；VRAM `measured=false`。
+  4. **MOD_REMOTION_HEADLESS_RENDER（V3-SS 確定性無頭渲染，真成片）**：
+     - 模型只准寫 JSON，模板 `templates/locked_hero.html` 以 SHA-256 封印。實跑鏈：Chrome `--headless=new --screenshot` 逐格 → PNG IHDR 檢查 → TMR 三票 → ffmpeg `libx264` → `ffprobe -count_frames` 回讀。
+     - 真 MP4：`render_out/output/render.mp4` `227,749 bytes`；ffprobe `h264 / 1080x1920 / yuv420p / 30 fps / 2.000 s`、`nb_read_frames=60`；已存證 `assets/evidence/sample_render_60f_1080x1920_h264.mp4`。3-Pass ZDR `0.0 MB`／`verified=True`；VRAM `measured=false`。
+     - 修 `headless_capture.capture_frame()` 相對輸出路徑失敗（Chrome rc=0 但未寫檔），改 `out_png.resolve()`。
+  5. **三模組雙關壓測全綠（沙盒與母庫各跑一次，數字一致）**：CAD 47/47 checks、類比 45/45、Remotion 47/47，皆 `PASS`；Remotion Test-the-Tester 12/12 陷阱全數攔截。
+  6. **四份 SSOT 總帳落盤**：
+     - `config/comprehensive_module_matrix.yaml`：追加三筆（`CAD_DIGITAL_TWIN` / `EDGE_PHYSICS` / `HUD_PITCH_PROVOST`，含 drawer_path、hard_gates、zdr_passes），總數 `199`。
+     - `config/intent_alias_router.yaml`：`intent_routes` 追加三條白話路由（46 條）、`routes` 追加三筆模組條目（192 筆），noBOM + CRLF 保持。
+     - `GLOBAL_ELEMENTS_REGISTRY.md`：追加三筆 `DOCKED_OPERATIONAL` 條目（含實測數字）。
+     - 三模組實體落盤 `04_功能模組庫_Level2_Modules/完成共接/`（CAD 22 檔、類比 19 檔、Remotion 23 檔）。
+  7. **Rule 170 小米自主裁決：三模組皆升格為「全域技能」（不新增全域設定）**：
+     - `mod-unified-cad-omni-engine`、`mod-analog-feedback-stabilizer`、`mod-remotion-headless-render`，落盤 `C:\Users\user\.config\opencode\skills\`。
+     - 理由：三者皆為可直接調用的具體工具鏈，屬「跨兵種實體調用工藝價值」；「不得以文字逐字稿冒充影片、不得偽造 VRAM／ZDR」已由既有 Rule 186／Rule 179 覆蓋，無需再增憲法條文，避免大腦膨脹。
+
+* **二、新 Session 交接待辦事項（Next Operational Orders）**：
+  - [ ] **[P0-1] 統帥驗收三模組真成片**：`sample_render_60f_1080x1920_h264.mp4`（227,749 B / 60 frames）；確認是否要加真音軌跑 EBU R128 `-14 LUFS`（目前未給音檔，如實標 `UNMEASURED`）。
+  - [ ] **[P0-2] 是否寫入《100%學習模組部件》雲端筆記本**：等統帥點頭再一次性寫真（含真 MP4 路徑與實測數字），不再寫假完工存證。
+  - [ ] **[P1-3] Track B SolidWorks**：若統帥要在有 SolidWorks 的機器補跑 STEP，屆時 `status` 應轉 `REAL`，目前維持 `UNAVAILABLE`。
+  - [ ] **[P1-4] Maya glTF**：`MayaGlbExporter.probe()` 已改 `PARTIAL` + `gltf_export_verified: false`；待有 Maya 授權環境再驗原生匯出。
+
+* **三、過河治理與安全存證**：
+  - **WORM 過河簽章**：`WORM-CROSSING-20261205-1640-CAD-ANALOG-REMOTION-REAL-RENDER-RULE170-SKILLS`
+  - **Paid Cloud API 熔斷**：`TRIPPED`（$0 付費雲端呼叫）｜ **ZDR 暫存殘留**：`0.00 MB` ｜ **大腦狀態**：`Brain 4 Free Cloud`，IDLE 待命。
+

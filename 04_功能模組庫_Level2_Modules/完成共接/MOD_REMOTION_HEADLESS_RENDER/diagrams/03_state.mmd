@@ -1,0 +1,18 @@
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> INGRESS : receive schedule
+    INGRESS --> REJECT : template hash drift or CSS animation
+    INGRESS --> REJECT : schema / time / safezone / LUFS / HITL failure
+    INGRESS --> STAGED : all ingress gates pass
+    STAGED --> CIRCUIT_TRIP : declared VRAM >= 50 GB
+    STAGED --> COMPUTE : VRAM below breaker
+    COMPUTE --> DAMPED : concurrency spike 1.35x
+    DAMPED --> COMPUTE : stabilised
+    COMPUTE --> STITCH : frames captured
+    STITCH --> GOVERNANCE : ffprobe frame count matches
+    GOVERNANCE --> PIXEL_REJECT : title-safe band violation
+    GOVERNANCE --> SEALED : pixel audit clean
+    CIRCUIT_TRIP --> SEALED : scratch purged
+    SEALED --> [*] : 3-pass ZDR 0.00 MB
+    REJECT --> [*]
+    PIXEL_REJECT --> [*]
