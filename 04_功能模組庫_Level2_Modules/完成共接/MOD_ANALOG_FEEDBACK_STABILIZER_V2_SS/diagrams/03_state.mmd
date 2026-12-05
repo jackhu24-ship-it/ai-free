@@ -1,0 +1,20 @@
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> INGRESS : run requested
+    INGRESS --> REJECT : missing required key
+    INGRESS --> REJECT : bool or str supplied as number
+    INGRESS --> REJECT : NaN or Inf supplied
+    INGRESS --> STAGED : ingress clean
+    STAGED --> REJECT : HIL_PHYSICAL without measurement source
+    STAGED --> COMPUTE : samples available
+    COMPUTE --> COMPUTE : critic C1 at 33 percent
+    COMPUTE --> DAMPED : PM below required or Q-point marginal or clipping
+    COMPUTE --> COMPUTE : critic C2 at 66 percent
+    DAMPED --> DAMPED : critic C2 confirms
+    DAMPED --> GOVERNANCE : factor 1.35 recorded with reasons
+    COMPUTE --> GOVERNANCE : all critics safe
+    GOVERNANCE --> SEALED : distill written and residual 0
+    GOVERNANCE --> GOVERNANCE_FAULT : residual greater than 0
+    SEALED --> IDLE
+    REJECT --> IDLE
+    GOVERNANCE_FAULT --> IDLE

@@ -1,0 +1,41 @@
+module_id: MOD_REMOTION_HEADLESS_RENDER_V3_SS
+level: 2
+tier: SS-TIER-V3
+domain: HUD_PITCH_PROVOST
+drawer: MOD_REMOTION_HEADLESS_RENDER
+sandbox_root: "${PG_SANDBOX_ROOT:-mirror_sandbox/MOD_REMOTION_HEADLESS_RENDER}"
+target_root: "${PG_MODULE_LIBRARY:-modules}/MOD_REMOTION_HEADLESS_RENDER"
+
+render_contract:
+  engine: ChromeHeadless
+  fps: 30
+  width: 1080
+  height: 1920
+  codec: libx264
+  pixel_format: yuv420p
+  frame_naming: "frame_%04d.png"
+
+hard_gates:
+  template_read_only: true
+  template_hash_algorithm: sha256
+  ban_css_animations: true
+  title_safe_min: 0.10
+  title_safe_max: 0.90
+  title_safe_luma_threshold: 118
+  lufs_ceiling: -14.0
+  hitl_confidence_floor: 0.95
+  vram_hard_cap_gb: 50.0
+  damping_factor: 1.35
+  tmr_channels: 3
+
+governance:
+  pre_zdr_distillation: true
+  zdr_passes: 3
+  zdr_patterns: ["0xAA", "0x55", "0x00"]
+  residual_target_mb: 0.00
+  audit_receipt: assets/audit_receipts/distilled_skills.jsonl
+
+honesty:
+  vram_source: nvml_or_unmeasured
+  lufs_source: ebur128_measured_when_audio_supplied
+  fps_claim: measured_from_ffprobe_frames

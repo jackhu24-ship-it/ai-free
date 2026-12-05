@@ -1,0 +1,11 @@
+{
+  "part_name": "Omni_Chassis_Bracket",
+  "dimensions": {
+    "length": 120.0,
+    "width": 80.0,
+    "height": 25.0,
+    "fillet_radius": 6.0
+  },
+  "modes": ["open_cad_mcp", "solidworks_brep", "maya_glb"],
+  "layer": "OUTLINE"
+}

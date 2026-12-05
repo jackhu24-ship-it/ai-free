@@ -1,0 +1,17 @@
+graph TD
+    A["INGRESS<br/>config/task_spec.yaml"] --> B["PHASE 1 VALIDATION<br/>schema + finite + envelope + fillet"]
+    B -- invalid --> X["HARD REJECT"]
+    B --> C["CAPABILITY PROBE<br/>dxf_writer / solidworks / maya / gltf_native"]
+    C --> D{"backend_policy<br/>auto or strict"}
+    D -- strict with non REAL --> Y["REJECT_BACKEND"]
+    D -- auto --> E["STAGED<br/>route to REAL tracks only"]
+    E --> F1["Track A<br/>ezdxf DXF writer"]
+    E --> F2["Track B<br/>SolidWorks B-Rep COM"]
+    E --> F3["Track C<br/>native glTF 2.0 binary writer"]
+    F1 --> G["COMPUTE<br/>33 and 66 percent critic checkpoints"]
+    F2 --> G
+    F3 --> G
+    G --> H["GOVERNANCE<br/>ZDR 0xAA to 0x00 + byte scan"]
+    H --> I["IDLE<br/>report with measured statuses"]
+    X --> I
+    Y --> I
