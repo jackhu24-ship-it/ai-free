@@ -17274,3 +17274,11 @@ esolve_theme() 自然語言解析器。
   - **WORM 過河簽章**：`WORM-CROSSING-20261205-1640-CAD-ANALOG-REMOTION-REAL-RENDER-RULE170-SKILLS`
   - **Paid Cloud API 熔斷**：`TRIPPED`（$0 付費雲端呼叫）｜ **ZDR 暫存殘留**：`0.00 MB` ｜ **大腦狀態**：`Brain 4 Free Cloud`，IDLE 待命。
 
+
+### 🏁🌊 [SOVEREIGN-CROSSING-SEAL-ASSET-FORCE-TRACK-2026-12-05-1725] 2026-12-05 17:25:00 CST :: 封箱資產強制入庫 ✕ PITFALL-156 刻石 ✕ 三模組抽屜原位閘門複驗
+
+- **真實現況**：`630b509` 首封 commit 之後逐檔比對「磁碟 vs `git ls-tree -r HEAD`」才發現 `.gitignore:68 *.png` 與 `.gitignore:73 *.mp4` 已把 3 張 1920x1080 封面 PNG 與 1 支 227,749 B 真渲染 MP4 證據全部濾掉；`git add` 對 ignored 檔靜默不報錯、`git status` 也完全不顯示，形成「commit 成功 ≠ 資產入庫」的假完工。已於 `3e90265` 以 `git add -f` 明式強制入庫（4 檔、合計 454,384 B）。
+- **入庫實測**：CAD 封面 68,715 B、類比封面 83,804 B、Remotion 封面 74,116 B（皆 1920x1080 RGB、PIL 實讀）；`assets/evidence/sample_render_60f_1080x1920_h264.mp4` 227,749 B（MP4 `ftyp` 標頭正確）。
+- **資產完整性**：磁碟 vs HEAD 逐檔集合比對 **PASS**（CAD 22/22、類比 19/19、Remotion 23/23，零缺零贅）。
+- **原位閘門複驗**（直接跑 `完成共接` 抽屜內的 `04_tests_and_verification/run_test_task.py`，非沙盒複本）：CAD `EXIT=0`、類比 `EXIT=0`、Remotion `EXIT=0`（12/12 對抗陷阱全攔、TMR 三方分歧正確拋 `TMRConsensusFaultError`）。
+- **坑位刻石**：`PITFALL-156`（第 77 坑）已寫入 `00_System/Standards/CORE_PITFALLS_LEDGER.md`；防禦條款＝封箱後強制「磁碟 vs HEAD 集合比對」＋Rule 179 法定資產一律 `git add -f` 明式入庫。

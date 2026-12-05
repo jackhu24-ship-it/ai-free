@@ -991,3 +991,18 @@
 - **錯誤症狀**：`/assets/COMMANDER_XIAOMI_PORTRAIT.jpg`、`/assets/xiaomi_hud_greeting.mp3` 回 404（檔案其實就躺在服務自己的 `assets/` 目錄內）；且任何非 `.svg`／`.png` 檔一律以 `image/jpeg` 送出，mp3 被當成圖片。
 - **根本原因**：候選清單只列 worktree 與 G 槽兩條**絕對路徑**，漏掉服務自身目錄；MIME 以三段式三元判斷硬編碼，未依副檔名推導。
 - **永久防坑天條**：① 靜態資產候選必須含「服務自身目錄（以 `__file__` 相對推導）」，且禁止寫死 `C:\`／`G:\` 絕對路徑（Rule 205）；② MIME 一律以 `mimetypes.guess_type()` 推導，並以 `application/octet-stream` 兜底；③ 健康檢查須抽驗 jpg／png／mp3 至少三類，同時驗 200 與 Content-Type 正確。
+
+
+---
+
+## 🛡️ 2026-12-05 外部資訊流與重要訊息主動報備踩坑裝甲 (PITFALL-155)
+
+### 踩坑 76 (PITFALL-155)：整理信箱僅掃主旨清垃圾信，未拆閱保留之賽事／急件內文主動向統帥報備
+- **錯誤症狀**：2026-12-05 整理 Gmail 收件匣時，雖正確保留 17 封賽事信件未誤刪，卻只回報「清掉 55 封、保留 88 封」，未主動拆閱內文向統帥報備 DoraHacks 來信內含 **7 場新賽事**、LabLab `AMD AI League` **`Action Required` 缺件警告**、Devpost `Kiroween 2026` **鎖定禁動令** 與 `actava-ai/leaderboard` PR #36 關閉理由。
+- **根本原因**：把任務窄化為單一機械動作（清垃圾信），忽略「凡接觸重要外部情報必同步拆閱並主動呈報統帥」的指揮官職責。
+- **永久防坑天條（對應 Rule 282）**：凡巡檢信箱、通知、GitHub PR/Actions、賽事平台或系統日誌時，遇「新賽事情報、Action Required 補件、作品鎖定、帳務／資安告警、CI 失敗」等高價值訊息，**一律主動拆閱內文並在同一次回覆中摘要報備與提出下一步建議**，嚴禁只交差單一表層動作。
+
+### 坑 77 (PITFALL-156)：`.gitignore` 全域 `*.png` / `*.mp4` 會讓「整包 add 模組抽屜」靜默吞掉封面與實體證據，commit 仍回報成功
+- **踩錯經過**：2026-12-05 三模組（CAD / 類比 / Remotion）封箱時以 `git add "04_功能模組庫_Level2_Modules/完成共接/<MOD>"` 整包暫存，commit 回報 `64 files changed, 7146 insertions(+)`，看似完整；事後逐檔比對才發現 `.gitignore:68 *.png` 與 `.gitignore:73 *.mp4` 已把 **3 張 1920x1080 封面 PNG 與 1 支 227,749 B 真渲染 MP4 證據** 全部濾掉，`git add` 對被忽略檔不報錯、不提示，只有一句易被忽略的 hint。
+- **根因**：`.gitignore` 為阻擋影音素材而全域封殺 `*.png` / `*.mp4`，但 Rule 179 要求賽事與模組抽屜必須有「實體封面 PNG + 實體 MP4 成片」；「檔案存在於磁碟」與「檔案存在於版本庫」是兩件事，`git status --short` 對 ignored 檔完全不顯示，形成完美的靜默遺漏。
+- **永久防禦條款**：① 封箱 commit 後**強制跑「磁碟 vs `git ls-tree -r HEAD` 逐檔集合比對」**，兩邊檔案數與相對路徑必須 100% 相等，缺一即 FAIL；② 封面與 MP4 證據屬 Rule 179 法定資產，**必須 `git add -f` 明式強制納入**（本機僅 4 檔、合計約 454 KB，體積可接受），禁止以「有在硬碟上」充當已交付；③ 交付前抽驗 `git show --name-only HEAD | Select-String "\.(png|mp4)$"` 必須命中，杜絕「commit 成功 ≠ 資產入庫」的假完工。
