@@ -42,8 +42,8 @@
   - 物件庫實測：loose **23,073** 顆／**3.68 GiB**、packs **5**／16.10 MiB、garbage **4**／1.71 GiB、prune-packable **627**。
   - 結論：GitHub 100 MB 硬牆只卡那 **1 顆** 3.57 GB blob；封箱分支 `967861d7…` 不含它、已安全上雲；完整 117 commit 若仍要上雲，唯一合法途徑仍是改寫歷史移除該 blob（**須統帥明令特許**）；4 顆 tmp 垃圾可於「無孤兒 `git` ＋ DriveFS 歸零」後以 `git prune --expire=now` 清除（**本輪未執行，待放行**）。
   - 量測現場（`PITFALL-160` 復發實錄）：本輪以 `git rev-list --objects --all` 補路徑時，DriveFS 主行程 Handle 衝到 **11,102**、日誌 1,500 行內出現 **255 次** `TOO_MANY_OPEN_FILES`，`git` 立刻回 `fatal: not a git repository`（假死）；已停列舉、殺淨 `git` 並重啟 `GoogleDriveFS.exe`（Handle 降至 199／2,552）後恢復，改以「直接列舉 `.git/objects` 檔名與大小」完成清單。
-  - 讀取不穩複驗（誠實揭露）：DriveFS 重啟後同一支 `handoff.md` 曾連續讀到 **1,198,884／1,200,258／2,381,128（整檔重複兩份）／1,202,498 B** 四種位元組數；以不可變物件 `git cat-file blob 9a1671e:handoff.md` 為基準逐節核對，確認 **538 節（commit 537 節 ＋ `PG87` 1 節）零章節遺失**，前述異常為虛擬碟快取抖動，**非檔案損壞、非腦裂**；凡遇位元組數突變一律以 git 物件為準再落筆。
-  - 數字校正：`HEAD` 已由並行 session 推進至 **`9a1671e`**（`docs(ssot): log PITFALL-160 …`，`28ea571` 為其父節點）；本節原列之 `CORE_PITFALLS_LEDGER.md` 120,041 B／`handoff.md` 1,196,646 B 為 `PITFALL-160` 插入前量測值，現值見本段落地後之複驗行。
+  - 併行覆寫與修復事故（誠實揭露，已入庫 `PITFALL-161`／`PITFALL-162`）：本輪同一支 `handoff.md` 曾量到 **1,198,884／1,200,258／2,381,128／1,202,498 B** 四種位元組數——`2,381,128 B` 是另一 session 修復時誤用 `\r\n### ` 邊界（git blob 實為純 LF）造成**整檔被複製一份**的真實損壞；`1,200,258 B` 則是本節（`0852`）被並行 session「置頂插入」時整段吞掉的狀態（雙端一起錯，`handoff_guard` 因此無告警）。以不可變物件 `git cat-file blob` 為基準逐節核對，**538 節（含 `PG87`）零章節遺失**，本節已於 commit `cd0c54d` 取回並復原。
+  - 數字校正：`HEAD` 已由並行 session 連推至 **`cd0c54d`**（取回 0852 段並記錄 `PITFALL-161`／`PITFALL-162`；其父 `9a1671e`，再上 `28ea571`）；`CORE_PITFALLS_LEDGER.md` 現為 **126,675 B（PITFALL-160～162 在庫）**，本節原列 120,041 B 為插入前量測值。`AGENTS.md` 同期由 49 行／5,885 B 變為 **817 行／133,005 B**（他 session 版更，非本輪所為、未動）。
 * **四、過河簽章**：`WORM-CROSSING-POST-REBOOT-VERIFY-20261206-0852` ｜ ZDR：本輪無敏感緩衝需清毀（**不宣稱** 0.00 MB 實測值）｜ Paid Cloud 熔斷：**`TRIPPED`**（`max_tokens_per_call=199`、`$0`）｜ 現役大腦：**Brain 4 (Free Cloud)** ｜ 未推遠端、零 force push、零歷史改寫。
 
 
