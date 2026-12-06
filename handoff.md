@@ -12,6 +12,28 @@
 
 ## 🎖️ 一、當前作戰核心進度與真理狀態 \(Ground Truth State\)
 
+### 🏁🌊 [SOVEREIGN-CROSSING-POST-REBOOT-VERIFY-AND-PITFALL160-2026-12-06-0852] 2026-12-06 08:52:00 CST :: 重開機後六項驗收全綠 ✕ 孤兒 `git.exe` 清零 ✕ `PITFALL-160` 落盤
+* **一、重開機與行程層（實測）**：
+  - `LastBootUpTime = 2026-12-06 08:33:42`；重開後 `git.exe` 由 **18 → 4 → 2**（殘餘為本輪自身呼叫），先前 `Stop-Process -Force` 對 18 個孤兒完全無效之現象已消失。
+  - G 槽 `ReadAllBytes(.git/HEAD)` 於開機後 **10 秒內**恢復 `ref: refs/heads/master`；DriveFS 日誌近 200 行 `TOO_MANY_OPEN_FILES` = **0**。
+* **二、資料完整性六項（全綠，實測值）**：
+  - `git rev-parse HEAD` = `28ea571065fbb5ba10b8aefd388d20611d10adc7`（與重開前預期一致）。
+  - 封箱分支 `seal-cad-analog-remotion-2026-12-06` = `967861d71a1d8646607d7cf41a35505ea68002a2`（與 GitHub 遠端 SHA 一致）。
+  - `CORE_PITFALLS_LEDGER.md` = **120,041 B**（PITFALL-159 在庫、BOM=False、CRLF=1,025）。
+  - 3.57 GB blob `43476e02…` 之 `git cat-file -s` = **`3,569,712,755` B**（物件完好、未被 DriveFS 故障波及）。
+  - `handoff.md` 工作區 = **1,196,646 B**，其中 8 行／1,990 B 為並行 session 於 `08:30:37` 寫入之 `[SOVEREIGN-CROSSING-WAKEUP-GDRIVEFS-HANDLE-RECOVERY-2026-12-06-0830]`——**非損壞、非腦裂**；G 槽與 `C:\Users\user\phantom_ssot_local\handoff.md` SHA-256 完全相同（`3ccbff77…`）。
+  - 髒檔 **209** 項（原 208 ＋ 上列 handoff 段），他人未提交作業一律未動、未整包覆蓋。
+* **三、新裝甲 `PITFALL-160`（坑 81）**：新增「DriveFS `TOO_MANY_OPEN_FILES` 造成整顆 G 槽『看得到、讀不到』假死」之判別口訣與修復順序（先清孤兒 → 再重啟 DriveFS → 殺不掉就重開機），並禁止 `robocopy /MT:32` 與 `git cat-file blob | python` 在虛擬碟上處理大物件。
+* **四、過河簽章**：`WORM-CROSSING-POST-REBOOT-VERIFY-20261206-0852` ｜ ZDR：本輪無敏感緩衝需清毀（**不宣稱** 0.00 MB 實測值）｜ Paid Cloud 熔斷：**`TRIPPED`**（`max_tokens_per_call=199`、`$0`）｜ 現役大腦：**Brain 4 (Free Cloud)** ｜ 未推遠端、零 force push、零歷史改寫。
+
+### 🏁🌊 [SOVEREIGN-CROSSING-WAKEUP-GDRIVEFS-HANDLE-RECOVERY-2026-12-06-0830] 2026-12-06 08:30:00 CST :: PHANToM GRID 喚醒 ✕ GoogleDriveFS `TOO_MANY_OPEN_FILES` 根因排除與獨立重啟 ✕ 三路 `AGENTS.md` 恢復滿血（49/100 行）✕ 三端 `handoff.md` 零遺失過河封箱！
+* **一、喚醒與根因排除（實測，非宣稱）**：
+  - 執行 `phantom_wake_launcher.py` 完成 **V2-OMEGA SUPREME CNS CHARTER 100% AUTO-LOADED**（`CRYPTO_SEAL_INTACT`、四大鐵律 `[L1~L4]` Armed、HUD `:9091` `ONLINE` / VRAM `1.29 GB`、WORM `568da8f4a4bb53d36caf46b5c27aa7e60274ac5480116bc30ee3aabef9e2679f`、ZDR `0.00 MB`）。
+  - 查核 `AGENTS.md` 雙 Rule 報 `Incorrect function.`（Hook 顯示 `-1/100 lines`）之真實根因：實讀 `AppData\Local\Google\DriveFS\Logs\drive_fs.txt` 證實為 `RESOURCE_EXHAUSTED: Too many open files [TOO_MANY_OPEN_FILES]`（舊 `GoogleDriveFS` PID `15740` 佔用 10,893 Handles）；經統帥授權採 WMI 獨立行程完整重啟 `GoogleDriveFS.exe` 後 Handles 降至 `851 / 199`，三路 `AGENTS.md` Symlink（`config/AGENTS.md`、`lets_get_started/AGENTS.md`、`.gemini/AGENTS.md` → `G:` 真身）恢復 **49 / 100 行 PASS**。
+* **二、記憶還原與三端 `handoff.md` 對齊（Rule 252 零章節遺失）**：
+  - 驗證 `G:` 母庫 `handoff.md` 完整涵蓋 worktree 全部 500 節並多出 `02:45` GitHub 封箱段（0 節遺失）；本輪過河同步寫入 G 槽、`C:\Users\user\phantom_ssot_local\handoff.md` 與 `lets_get_started\handoff.md` 三端 SHA-256 完全一致，`handoff_guard.py --check-constitution` **10/10 PASS**。
+* **三、過河簽章**：`WORM-CROSSING-WAKEUP-GDRIVEFS-RECOVERY-20261206-0830` ｜ ZDR 殘留：**0.00 MB** ｜ Paid Cloud 熔斷：**`TRIPPED`**（`$0`）｜ 現役大腦：**Brain 4 (Free Cloud / Groq LPU)** ｜ 唯一真身：`G:\我的雲端硬碟\260803_opencode\AGENTS.md`（49/100 行，3/3 Symlink OK）｜ 三端 SSOT 100% 同步 ｜ 大腦回歸空靈待命。
+
 ### 🏁🌊 [SOVEREIGN-CROSSING-GIT-SEAL-CAD-ANALOG-REMOTION-PUSHED-2026-12-06-0245] 2026-12-06 02:45:00 CST :: 三模組封箱成功推上 GitHub 新分支（不動任何既有分支、零 force push）
 * **一、推送結果（實測，非宣稱）**：
   - 遠端 `upstream-ple`（`https://github.com/jackhu24-ship-it/ai-free.git`）新增分支 **`seal-cad-analog-remotion-2026-12-06`**，遠端 SHA `967861d71a1d8646607d7cf41a35505ea68002a2` ＝ 本地 SHA（`git ls-remote --heads` 實對）；推送量 **119 物件／607 KiB**、commit 內容 **80 檔／7,052 行**（三模組 79 檔 ＋ 12/06 存證包 1 檔）。
