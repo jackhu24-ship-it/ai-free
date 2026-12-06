@@ -448,7 +448,7 @@ def write_ssot(grid: Path) -> Dict[str, Any]:
         f" DO-254 DAL-A TMR vote, ASIL-D FMEDA, bidirectional RTM, anti-SEU HIL switch, 8% sovereign"
         f" HITL gate, Pre-ZDR zero-PII distillation and 3-Pass DoD ZDR (0.00 MB).\n"
     )
-    results["matrix"] = _insert_once(matrix, f"alias: {ALIAS}", "modules:\n", matrix_block)
+    results["matrix"] = _insert_once(matrix, f"alias: {ALIAS}", "modules:\n", matrix_block, before=False)
 
     router = grid / "config" / "intent_alias_router.yaml"
     router_block = (
@@ -495,6 +495,22 @@ def write_ssot(grid: Path) -> Dict[str, Any]:
         skill_dir.mkdir(parents=True, exist_ok=True)
         skill_path.write_text(SKILL_MD, encoding="utf-8")
         results["skill"] = {"file": "SKILL.md", "written": True, "bytes": skill_path.stat().st_size}
+
+    # structural validation: the ledgers must stay parseable and keep the entry
+    try:
+        import yaml
+        mt = yaml.safe_load(matrix.read_text(encoding="utf-8-sig")) if matrix.exists() else {}
+        rt = yaml.safe_load(router.read_text(encoding="utf-8-sig")) if router.exists() else {}
+        modules = mt.get("modules", []) if isinstance(mt, dict) else []
+        results["validation"] = {
+            "matrix_modules": len(modules),
+            "matrix_has_alias": any(m.get("alias") == ALIAS for m in modules),
+            "router_has_key": "hallucination_guard_pg88_v3" in (rt.get("intent_routes") or {}),
+            "pass": any(m.get("alias") == ALIAS for m in modules)
+            and "hallucination_guard_pg88_v3" in (rt.get("intent_routes") or {}),
+        }
+    except Exception as exc:
+        results["validation"] = {"pass": False, "error": f"{type(exc).__name__}: {exc}"}
     return results
 
 
@@ -640,8 +656,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     else:
         ssot_ok = all(
             (v.get("skipped") or v.get("written") or v.get("verified"))
-            for v in ssot.values() if isinstance(v, dict)
-        )
+            for k, v in ssot.items() if isinstance(v, dict) and k != "validation"
+        ) and bool((ssot.get("validation") or {}).get("pass"))
     sync_ok = report.get("sync", {}).get("pass", True)
 
     report["elapsed_ms"] = round((time.perf_counter() - started) * 1000, 2)

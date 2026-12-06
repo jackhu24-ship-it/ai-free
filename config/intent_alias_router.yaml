@@ -519,6 +519,46 @@ intent_routes:
     auto_dispatch:
     - "PG-MOD-VIDEO-AFTERMATH-STUDIO"
     output_spec: "以 PG-MOD-VIDEO-AFTERMATH-STUDIO 啟動 Sovereign 60FPS Video Storyboard, Vector Forensics Renderer, and 80% Title-Safe Typography Gate，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+  unified_cad_omni_pg:
+    keywords:
+    - 整合CAD
+    - 三軌CAD
+    - DXF加GLB
+    - 零件轉檔三軌
+    - CAD實話狀態
+    - unified cad
+    - omni cad
+    auto_dispatch:
+    - MOD_UNIFIED_CAD_OMNI_ENGINE
+    output_spec: 單一任務合約 -> Track A ezdxf DXF 重開驗證 / Track B SolidWorks 缺席即 UNAVAILABLE / Track C mayapy 失敗改原生 GLB 位元組寫出，2-Pass ZDR 0.00 MB。
+
+  analog_feedback_stabilizer_ss:
+    keywords:
+    - 類比回授
+    - 回授穩定
+    - 相位裕度
+    - 米勒電容
+    - 靜態工作點
+    - 感測器前級
+    - analog feedback
+    - phase margin
+    auto_dispatch:
+    - MOD_ANALOG_FEEDBACK_STABILIZER_V2_SS
+    output_spec: 兩極點迴路求解 -> 增益/主極點/米勒倍率/單位增益二分法 -> 33 與 66 百分比稽核點 1.35x 阻尼 -> HIL 無量測源即拒絕合成 -> 3-Pass ZDR 0.00 MB。
+
+  remotion_headless_render_ss:
+    keywords:
+    - 無頭渲染
+    - 參數化影片
+    - JSON轉影片
+    - 逐格截圖
+    - ffprobe驗幀
+    - 安全區像素檢查
+    - headless render
+    - remotion render
+    auto_dispatch:
+    - MOD_REMOTION_HEADLESS_RENDER
+    output_spec: 模型只准寫 JSON -> Chrome headless 逐格 PNG -> IHDR 檢查 + TMR 投票 -> libx264 編碼 -> ffprobe 幀數回讀 -> 真像素安全區 + 12 陷阱 -> 3-Pass ZDR 0.00 MB。
 routes:
 - id: dynamic_charts_and_diagrams
   keywords:
@@ -2616,36 +2656,38 @@ routes:
     - MOD_74_MACRO_COMPACTOR
     - MOD_73_PITCH_ENGINE
     output_spec: 賽事自動攝取 -> 技術剝殼動作原語 -> >=3 日常高痛點配對 -> 封面與前30秒 0 架構術語門禁 -> Build-Ship-Shape + MOD_72/74/73 交接包 + 3-Pass ZDR (0.00 MB)。
-
-  proof_distiller_tcb_pg87:
-    keywords:
-    - 證明壓縮
-    - 壓縮證明
-    - 依賴圖壓縮
-    - 公理審計
-    - 公理白名單
-    - 型別合約門禁
-    - 失敗型別合約
-    - 三箱簡報
-    - 證明審計閘門
-    - TCB驗證
-    - 去黑箱驗收
-    - PG-MOD-87
-    auto_dispatch:
-    - PG-MOD-87-PROOF-DISTILLER
-    output_spec: 起點命題 SHA-256 基線鎖死 -> 公理指紋白名單與禁詞攔截 -> Kahn DAG 停機檢查與關鍵引理壓縮 -> Curry-Howard 型別合約門禁 -> 3 盒簡報 + 8% HITL 閘門 + 3-Pass ZDR (0.00 MB)。
-
-  hallucination_guard_pg88:
-    keywords:
-    - AI幻覺
-    - 防胡說八道
-    - 查來源
-    - 數字必查
-    - 問法中立
-    - 不知道就說不知道
-    - 幻覺診斷
-    - PG-MOD-88
-    auto_dispatch:
-    - PG-MOD-88-HALLUCINATION-GUARD
-    - PG-MOD-87-PROOF-DISTILLER
-    output_spec: 三成因確定性攔截（求像不求對／猜測抑制留白開關／模糊熟悉灰區 0.35~0.80）-> 四大實務硬檢核（點開來源／數字必查／問法中立／重要找真人 8% HITL）-> 3 盒簡報 + 1.35x 阻尼 + 3-Pass ZDR (0.00 MB)。
+- id: unified_cad_omni_pg
+  keywords:
+  - 整合CAD
+  - 三軌CAD
+  - DXF加GLB
+  - 零件轉檔三軌
+  - CAD實話狀態
+  - unified cad
+  - omni cad
+  modules:
+  - MOD_UNIFIED_CAD_OMNI_ENGINE
+- id: analog_feedback_stabilizer_ss
+  keywords:
+  - 類比回授
+  - 回授穩定
+  - 相位裕度
+  - 米勒電容
+  - 靜態工作點
+  - 感測器前級
+  - analog feedback
+  - phase margin
+  modules:
+  - MOD_ANALOG_FEEDBACK_STABILIZER_V2_SS
+- id: remotion_headless_render_ss
+  keywords:
+  - 無頭渲染
+  - 參數化影片
+  - JSON轉影片
+  - 逐格截圖
+  - ffprobe驗幀
+  - 安全區像素檢查
+  - headless render
+  - remotion render
+  modules:
+  - MOD_REMOTION_HEADLESS_RENDER

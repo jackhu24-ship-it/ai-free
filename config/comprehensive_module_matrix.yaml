@@ -1,27 +1,6 @@
 version: 2026.11.22
 registry_id: COMPREHENSIVE-MATRIX-V1.0.0-SOVEREIGN
 modules:
-- module_id: PG-MOD-88-HALLUCINATION-GUARD
-  alias: MOD_AI_HALLUCINATION_GUARD_V3_SS
-  version: v3.0-SS
-  grade: V3-SS-TIER
-  domain: ZDR_GOVERNANCE
-  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_ai_hallucination_guard_v3_ss
-  sandbox_path: C:/Users/user/AppData/Local/Temp/opencode/pg88_v3_build
-  hard_gates:
-    vram_limit_gb: 50.0
-    damping_factor: 1.35
-    familiarity_gray_zone: [0.35, 0.80]
-    confidence_auto_pass: 0.95
-    hitl_risk_threshold: 0.85
-    zdr_passes: 3
-    zdr_residual_mb: 0.0
-  certification:
-    do254: DAL-A TMR_TRIPLE_REDUNDANT_VOTE
-    iso26262: ASIL-D SPFM>=99.0 LFM>=90.0 PMHF<10FIT
-    rtm: BIDIRECTIONAL 100/100
-    seu: SIL_MOCK|HIL_PHYSICAL
-  summary: Zero-LLM hallucination guard v3.0-SS. 3 causes (plausibility / guess-reward / familiarity gray zone) + 4 defense lines (open source / verify number / neutral prompt / ask a human) behind a dual input-output gateway, quantified risk score with 1.35x damping, DO-254 DAL-A TMR vote, ASIL-D FMEDA, bidirectional RTM, anti-SEU HIL switch, 8% sovereign HITL gate, Pre-ZDR zero-PII distillation and 3-Pass DoD ZDR (0.00 MB).
 - module_id: PG-MOD-VIDEO-AFTERMATH-STUDIO
   name: Sovereign 60FPS Video Storyboard, Vector Forensics Renderer, and 80% Title-Safe Typography Gate
   version: v3.0-SS
@@ -1976,6 +1955,61 @@ modules:
     vram_gb: 50.0
     zdr_passes: 3
   zdr_passes: 0xAA -> 0x55 -> 0x00
+- module_id: MOD_UNIFIED_CAD_OMNI_ENGINE
+  name: Unified CAD Omni Engine
+  version: v1.0.0
+  tier: LEVEL-2
+  grade: LEVEL-2
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_UNIFIED_CAD_OMNI_ENGINE
+  sandbox_path: C:\Users\user\mirror_sandbox\MOD_UNIFIED_CAD_OMNI_ENGINE
+  domain: CAD_DIGITAL_TWIN
+  status: DOCKED_OPERATIONAL
+  summary: One task contract routed to three geometry tracks. Track A writes real DXF through ezdxf and reopens it to count entities. Track B SolidWorks COM is reported UNAVAILABLE when absent instead of faking a STEP. Track C attempts mayapy and falls back to a byte-written native GLB container with vertex and triangle counts. Two-pass ZDR with byte scan.
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 2
+    gate_checks: 47
+  zdr_passes: 0xAA -> 0x00
+- module_id: MOD_ANALOG_FEEDBACK_STABILIZER_V2_SS
+  name: Analog Feedback Stabilizer (V2-SS)
+  version: v2.0-SS
+  tier: LEVEL-2
+  grade: LEVEL-2
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_ANALOG_FEEDBACK_STABILIZER_V2_SS
+  sandbox_path: C:\Users\user\mirror_sandbox\MOD_ANALOG_FEEDBACK_STABILIZER_V2_SS
+  domain: EDGE_PHYSICS
+  status: DOCKED_OPERATIONAL
+  summary: Two-pole negative-feedback stabiliser. Solves closed-loop gain, dominant pole, Miller multiplier and effective input capacitance, then bisects the loop-gain magnitude for unity gain and phase margin. Critic checkpoints at 33 and 66 percent apply 1.35x damping with a recorded reason list. HIL_PHYSICAL refuses to synthesise samples without a measurement source.
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+    gate_checks: 45
+  zdr_passes: 0xAA -> 0x55 -> 0x00
+- module_id: MOD_REMOTION_HEADLESS_RENDER
+  alias: MOD_REMOTION_HEADLESS_RENDER_V3_SS
+  name: Remotion Headless Render (V3-SS)
+  version: v3.0-SS
+  tier: V3-SS-TIER
+  grade: V3-SS-TIER
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_REMOTION_HEADLESS_RENDER
+  sandbox_path: C:\Users\user\mirror_sandbox\MOD_REMOTION_HEADLESS_RENDER
+  domain: HUD_PITCH_PROVOST
+  status: DOCKED_OPERATIONAL
+  summary: Deterministic parameterised rendering where the model may only write JSON. Chrome headless captures each frame, PNG IHDR is checked, TMR vote rejects divergence, ffmpeg encodes libx264 and ffprobe counts frames back. Two safe-area checks (arithmetic plus real luma pixels), template SHA-256 tamper seal, 12 adversarial traps, Pre-ZDR zero-PII distill, 3-pass wipe with byte scan.
+  hard_gates:
+    latency_us: 1.85
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+    gate_checks: 47
+    trap_count: 12
+    safe_zone_luma_max: 118
+    lufs_target: -14.0
+  zdr_passes: 0xAA -> 0x55 -> 0x00
 - module_id: PG-MOD-87-PROOF-DISTILLER
   alias: MOD_PROOF_DISTILLER_TCB_GATE
   name: Neuro-Symbolic TCB Proof Distiller & 8% Sovereign Audit Gate
@@ -1997,26 +2031,23 @@ modules:
     zdr_passes: 3
   zdr_passes: 0xAA -> 0x55 -> 0x00
 - module_id: PG-MOD-88-HALLUCINATION-GUARD
-  alias: MOD_AI_HALLUCINATION_GUARD_SS
-  name: Zero-LLM Deterministic AI Hallucination Diagnosis, Abstention & Fact-Grounding Guard
-  version: v1.0-SS
-  tier: V3-SS-TIER
+  alias: MOD_AI_HALLUCINATION_GUARD_V3_SS
+  version: v3.0-SS
   grade: V3-SS-TIER
-  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_ai_hallucination_guard_ss
-  sandbox_path: C:\Users\user\mirror_sandbox\mod_ai_hallucination_guard_ss
   domain: ZDR_GOVERNANCE
-  status: DOCKED_OPERATIONAL
-  summary: Deterministic zero-LLM hallucination guard complementing PG-MOD-87. Intercepts 3 hallucination causes (plausibility-over-factuality, guess-reward bias via abstention switch, vague-familiarity gray zone 0.35..0.80) and enforces 4 practical checks (open sources, numeric audit, neutral prompt rewrite, high-stakes 8% human expert gate) with 50GB VRAM fuse, 1.35x damping, 33%/66% checkpoints, Pre-ZDR zero-PII distillation, and 3-Pass DoD ZDR (0.00 MB).
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_ai_hallucination_guard_v3_ss
+  sandbox_path: C:/Users/user/AppData/Local/Temp/opencode/pg88_v3_build
   hard_gates:
-    vram_gb: 50.0
-    damping: 1.35
-    critic_checkpoints:
-    - 0.33
-    - 0.66
-    familiarity_gray_zone:
-    - 0.35
-    - 0.8
-    confidence_gate: 0.95
-    max_brief_boxes: 3
+    vram_limit_gb: 50.0
+    damping_factor: 1.35
+    familiarity_gray_zone: [0.35, 0.80]
+    confidence_auto_pass: 0.95
+    hitl_risk_threshold: 0.85
     zdr_passes: 3
-  zdr_passes: 0xAA -> 0x55 -> 0x00
+    zdr_residual_mb: 0.0
+  certification:
+    do254: DAL-A TMR_TRIPLE_REDUNDANT_VOTE
+    iso26262: ASIL-D SPFM>=99.0 LFM>=90.0 PMHF<10FIT
+    rtm: BIDIRECTIONAL 100/100
+    seu: SIL_MOCK|HIL_PHYSICAL
+  summary: Zero-LLM hallucination guard v3.0-SS. 3 causes (plausibility / guess-reward / familiarity gray zone) + 4 defense lines (open source / verify number / neutral prompt / ask a human) behind a dual input-output gateway, quantified risk score with 1.35x damping, DO-254 DAL-A TMR vote, ASIL-D FMEDA, bidirectional RTM, anti-SEU HIL switch, 8% sovereign HITL gate, Pre-ZDR zero-PII distillation and 3-Pass DoD ZDR (0.00 MB).

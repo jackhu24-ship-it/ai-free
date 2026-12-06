@@ -2,20 +2,20 @@
   "module_id": "PG-MOD-88-HALLUCINATION-GUARD",
   "alias": "MOD_AI_HALLUCINATION_GUARD_V3_SS",
   "version": "v3.0-SS",
-  "generated_utc": "20261206T015517Z",
+  "generated_utc": "20261206T020209Z",
   "files": 24,
-  "total_bytes": 226478,
+  "total_bytes": 227470,
   "entries": {
     "assets/audit_receipts/CERTIFICATE_PG88V3.json": {
-      "sha256": "49b1b3de2098b1b251979ef3edd58dc1647e4a0ca7cb9f0c672f25501317bd42",
+      "sha256": "e88e3d2607e12d9440ddd26aea00f33dbf806bdf55e37220777da92c4c5e3819",
       "bytes": 1946
     },
     "assets/audit_receipts/DISTILL_WORM_RECEIPT.json": {
-      "sha256": "434e07e8157f9c7044aa840d571537edc205549583778ec7a98be5865a9fb258",
+      "sha256": "23b21b6cb8823ad71a3810979cbd9dfeb3ec91dcd66a1a1bc116f2d6025a0021",
       "bytes": 532
     },
     "assets/audit_receipts/distilled_skills_ss.jsonl": {
-      "sha256": "f6b938b1e2f3a1f64ac044e034800dfdb95459da751a32a6f323620eb0671813",
+      "sha256": "be2b9da04a1bf3ebeca1f38823905ef3812cb91f9bbd6a2a6f1078ae579c1a08",
       "bytes": 3026
     },
     "assets/cover_image.png": {
@@ -67,8 +67,8 @@
       "bytes": 3242
     },
     "scripts/seal_v3_ss.py": {
-      "sha256": "e77369f02e22a6c4ee17e735af35ce9340a43a7b9d0aa1a75278480f827ec04e",
-      "bytes": 28371
+      "sha256": "0a5dae4613408fb3b1cc3975f7f124820c2307e873f65ff18a920be9bc71ea35",
+      "bytes": 29363
     },
     "src/__init__.py": {
       "sha256": "26dfcd5b9a4a29ac12ce86cc32fa87f0982d259b9175894f89725e31fcfda597",
@@ -103,5 +103,5 @@
       "bytes": 11211
     }
   },
-  "manifest_sha256": "cce97b4c14cb905e64ae5c20031af6f2c017367e91f2998cd5eeb6f55f8314c5"
+  "manifest_sha256": "2a594ad7748130734f8ace279a90032b8128adeac2a552b2784e9fa6ca0040d8"
 }

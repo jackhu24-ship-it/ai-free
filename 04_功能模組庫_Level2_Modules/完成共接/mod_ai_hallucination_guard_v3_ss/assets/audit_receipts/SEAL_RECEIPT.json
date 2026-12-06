@@ -4,7 +4,7 @@
   "version": "v3.0-SS",
   "mode": "FULL",
   "grid_root": "G:\\我的雲端硬碟\\260803_opencode",
-  "started_utc": "20261206T015124Z",
+  "started_utc": "20261206T015514Z",
   "preflight": {
     "drawers": 7,
     "drawers_missing": [],
@@ -18,7 +18,7 @@
     "exit_code": 0,
     "expect": "16/16 PASS",
     "found": true,
-    "elapsed_ms": 167.67,
+    "elapsed_ms": 168.16,
     "pass": true,
     "tail": [
       "    }",
@@ -31,7 +31,7 @@
     "exit_code": 0,
     "expect": "ALL PASS",
     "found": true,
-    "elapsed_ms": 1076.76,
+    "elapsed_ms": 1131.55,
     "pass": true,
     "tail": [
       "    }",
@@ -45,7 +45,7 @@
     "records": 7,
     "pii_leaked": false,
     "forbidden_fields": [],
-    "worm": "WORM-DISTILL-PG88V3-F6E0D1A68996A00A",
+    "worm": "WORM-DISTILL-PG88V3-F6B938B1E2F3A1F6",
     "pass": true
   },
   "cover": {
@@ -79,21 +79,19 @@
   },
   "manifest": {
     "files": 24,
-    "total_bytes": 226489,
-    "manifest_sha256": "ab84a99bb1fd5d3373f49d13ca3df3e1326d92dd6d0a27c74dc1fc77b38a9c53"
+    "total_bytes": 226478,
+    "manifest_sha256": "cce97b4c14cb905e64ae5c20031af6f2c017367e91f2998cd5eeb6f55f8314c5"
   },
   "ssot": {
     "matrix": {
       "file": "comprehensive_module_matrix.yaml",
-      "written": true,
-      "bytes": 69347,
-      "verified": true
+      "skipped": "already_registered",
+      "bytes": 69347
     },
     "router": {
       "file": "intent_alias_router.yaml",
-      "written": true,
-      "bytes": 81744,
-      "verified": true
+      "skipped": "already_registered",
+      "bytes": 81744
     },
     "registry": {
       "file": "GLOBAL_ELEMENTS_REGISTRY.md",
@@ -111,7 +109,7 @@
     "failed_count": 0,
     "pass": true
   },
-  "elapsed_ms": 4593.32,
+  "elapsed_ms": 4401.56,
   "result": "SEALED_V3_SS",
-  "receipt": "WORM-SEAL-PG88V3-644042F09FB41D11"
+  "receipt": "WORM-SEAL-PG88V3-E16E4B163F8D1BE4"
 }
