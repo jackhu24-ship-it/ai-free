@@ -1033,3 +1033,21 @@
 - **根因**：DriveFS 內部「同時開啟串流」上限被耗盡。日誌 `%LOCALAPPDATA%\Google\DriveFS\Logs\drive_fs.txt` 實測單次 4,000 行內出現 **746 次** `content_cache.cc:601 OpenInputStreamInternal ... RESOURCE_EXHAUSTED: Too many open files [TOO_MANY_OPEN_FILES]`。三股重活疊加所致：① `robocopy /MT:32` 讀 5.8 GB／23,273 檔（32 執行緒同時開檔）；② **18 個孤兒 `git.exe`** 各自列舉 12,301 個物件（每個物件一次遠端開啟）；③ 為盤點 3.57 GB blob 而以 `git cat-file blob | python` **串流單一 3.4 GB 物件**。另外 DriveFS 主行程 Handle 數在故障時達 10,893。
 - **修復順序（實測有效，順序不可顛倒）**：① 先確認 `Get-Process git` 有無孤兒堆積；② 孤兒可殺則殺（`Stop-Process -Force`），**殺不掉代表卡在核心 I/O 等待，使用者層無解**；③ 再重啟 `GoogleDriveFS.exe`（本輪重啟後 **10 秒**恢復可讀）；④ 若孤兒仍在，單獨重啟 DriveFS **約 10 分鐘後復發**（本輪實測），唯一解為**重開機**（重開後 `git.exe` 18 → 4，DriveFS 日誌 `TOO_MANY_OPEN_FILES` 歸零）。
 - **永久防禦條款**：① **禁止在虛擬碟做 GB 級單檔串流或萬檔級遞迴讀**：`robocopy /MT:32` 與 `git cat-file blob | python` 直灌皆列為地雷；大物件一律「單執行緒、1 MB 分塊」先複製到本機 NVMe（C 槽）再解析。② **長時 git 操作一律背景啟動**（`Start-Process` + 日誌導向），避免工具逾時留下孤兒行程。③ **故障判別口訣**：「看得到（`Test-Path`／`Length` 正常）但讀不到（任何 read 皆 `作業錯誤`）」＝ 幾乎必為 DriveFS 串流耗盡，立即查 `drive_fs.txt` 是否 `TOO_MANY_OPEN_FILES`，不要誤判為磁碟壞軌或資料損毀。④ **重開機後強制六項複驗**：`git rev-parse HEAD`、封箱分支 SHA、`handoff.md` bytes、`CORE_PITFALLS_LEDGER.md` bytes、目標 blob `cat-file -s`、DriveFS 日誌錯誤歸零；任一不符即從本機 SSOT 備份還原。⑤ 交付物若已推上 GitHub（雲端獨立保存），此類本機虛擬碟故障**不影響已封箱成果**，優先安撫而非搶修。
+
+---
+
+## 🛡️ 2026-12-06 並行 session 置頂插入互吞：`handoff.md` 段落「兩端同時消失」 (PITFALL-161)
+
+### 坑 82 (PITFALL-161)：兩個 session 同時以「置頂插入」寫 `handoff.md`，後寫者整段吞掉前者剛落盤的過河段
+- **錯誤症狀**：2026-12-06 08:52 本 session 寫入 `[SOVEREIGN-CROSSING-POST-REBOOT-VERIFY-AND-PITFALL160-2026-12-06-0852]`（12 行）並 commit `9a1671e`；08:55 另一 session 寫入 `[SOVEREIGN-CROSSING-PG87-PROOF-DISTILLER-V2-SS-2026-12-06-0855]` 後，G 槽與 `C:\Users\user\phantom_ssot_local\handoff.md` **兩端的 0852 段同時消失**（`grep PITFALL160-2026-12-06-0852` = 0），只剩 git 物件裡還活著；`handoff_guard --check` 因兩端「一起錯」而回報同步，毫無告警。
+- **根因**：兩邊都採「在 `## 一、當前作戰核心進度` 之後插入」的置頂寫法；後寫者以自己讀到的舊快照重寫該區段，前者新增段被整段取代。`handoff_guard --merge` 只在「執行它的那一刻」比對母庫與本機，**無法阻止之後的覆蓋**；而兩端同步更新時，雙端一致反而讓 split-brain 偵測失效。
+- **永久防禦條款**：① 多 session 併行時，寫入前先看 `git status`／檔案 `mtime`，**60 秒內有人改動就先等或先 commit**；② 過河段落一律「section-level 插入」而非重寫區段，且**插入後立即 commit**——commit 才是不可覆蓋的唯一存證；③ 發現段落消失，**唯一合法復原路徑**是 `git show <commit>:handoff.md` 取回原段再插回，嚴禁憑記憶重打（必失真）；④ 併行期採「時間戳排序、新段在上」，插入後務必跑 `handoff_guard --check`，並以 `git log -p -- handoff.md` 核對無段遺失。
+
+---
+
+## 🛡️ 2026-12-06 從 `git show` 取回段落時誤用 `\r\n` 邊界搜尋，導致整份 `handoff.md` 被複製一份 (PITFALL-162)
+
+### 坑 83 (PITFALL-162)：以 `find("\r\n### ")` 切段失敗（回 `-1`），`section = text[i:-1]` 把整檔尾段當成一段插入，`handoff.md` 由 1.20 MB 暴增為 2.38 MB 且 CRLF 被打成裸 LF
+- **錯誤症狀**：修復 PITFALL-161 時，從 `git show 9a1671e:handoff.md` 取回過河段；結果 `handoff.md` 從 **1,200,258 B** 變成 **2,381,128 B**，`bareLF` 出現 **17,323** 個，肉眼看似正常但已整段重複。腳本自身的「已存在就跳過」檢查也失效（因為檢查字串本身就在重複段內）。
+- **根因（雙重）**：① **git blob 以 LF 儲存**（實測 `git show` 輸出 `crlf=0, lf=17,338`），工作區才是 CRLF，故在 blob 內搜尋 `\r\n### ` 必然回 `-1`；② `j = text.find(..., i+10)` 未對 `-1` 做防護，Python 的 `text[i:-1]` 合法切片（取到倒數第二字元），於是「假成功」地把剩餘 **801,695 字元**當成段落塞回，且因 Python 字串切片繞過換行正規化，造成裸 LF 混入。
+- **永久防禦條款**：① 解析 git blob **一律先 `text.replace("\r\n", "\n")` 正規化為 LF**，再以 `split("\n")` 行導向切段，`end` 以「下一行 `startswith("### ")`」判定，**絕不用 `find` 猜偏移**；② 任何 `find`／`index` 的回傳值**必須斷言 `>= 0`**，禁止讓 `-1` 流進切片；③ 寫回前強制斷言「段落行數 < 40」與「`\n` 總數 == `\r\n` 總數」；④ 回寫後立即比對 `bytes`、`crlf`、`bareLF`、`sha256` 四項，任一異常即刻以本機 SSOT（`C:\Users\user\phantom_ssot_local\handoff.md`）為乾淨基底重做，**禁止在已污染的檔案上疊加修補**；⑤ 本輪已實證：本機 SSOT 未被腳本波及，是修復 PITFALL-161／162 的唯一可靠基底。

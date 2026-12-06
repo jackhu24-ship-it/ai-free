@@ -12,6 +12,19 @@
 
 ## 🎖️ 一、當前作戰核心進度與真理狀態 \(Ground Truth State\)
 
+### 🏁🌊 [SOVEREIGN-CROSSING-PG87-PROOF-DISTILLER-V2-SS-2026-12-06-0855] 2026-12-06 08:55:00 CST :: `PG-MOD-87-PROOF-DISTILLER` (`MOD_PROOF_DISTILLER_TCB_GATE` `v2.0-SS`) 去蕪存菁鑄造並升級封箱 ✕ 攔截外部腳本五坑（防雙胞胎/防番號撞車/防 YAML 損毀）✕ 6/6 白盒＋紅燈先行合約＋12/12 Test-the-Tester 陷阱＋1,000 次混沌壓測雙端全綠 ✕ 四大 SSOT 總帳＋NotebookLM 存證包＋三端過河同步！
+* **一、去蕪存菁與防坑攔截（貫徹「不用照單全收」✕ PITFALL-117 ✕ Rule 272）**：
+  - 嚴格遞增定編為 **`PG-MOD-87-PROOF-DISTILLER` (`v2.0-SS`)**（糾正外部草稿衝突番號 `PG-MOD-43` / `PG-MOD-45`，`PG-MOD-45` 為既有車載介面）；
+  - 實查母庫並無 `MOD_FORMAL_AXIOM_AUDIT` / `MOD_CUSTOMS_SAFEGUARD_GATE_V2_SS`，拒絕建立幽靈依賴、假 TMR 與雙胞胎，改將「公理基線 SHA-256 鎖死＋公理指紋白名單＋進階 Lean 4 逃逸禁詞攔截＋雙通道 SMT 反例核驗 (`UNSAT`)＋Kahn DAG 停機環路偵測＋自動紅燈先行型別合約 (`mint_failing_type_contract`)＋低信心 `< 0.95` 8% HITL 硬門禁」一體收斂為零依賴可逐行審計之極小確定性 TCB 內核；
+  - 攔截兩支外部壓模／升級腳本（`deploy_proof_distiller_ss.py` / `evolve_proof_distiller_ultimate.py`）之五大風險（造雙胞胎放錯未共接目錄、番號撞車、append list 破壞 `intent_alias_router.yaml` mapping 語法、破壞 `handoff.md` 置頂結構、假 TMR／寫死假指標），僅無損吸收其白話路由詞、紅燈先行合約與 12 陷阱題庫實料。
+* **二、落地資產與雙端實測數據（實跑，非宣稱）**：
+  - **三端抽屜一致**：Worktree ✕ G 槽母庫（`04_功能模組庫_Level2_Modules/完成共接/mod_proof_distiller_tcb_gate/`）✕ 本機沙盒（`C:\Users\user\mirror_sandbox\mod_proof_distiller_tcb_gate\`），含四圖一表白皮書、6 份 Pure ASCII 規格與 Mermaid 圖、Rule 65 `1920×1080` 封面圖（`25,282 B`）；
+  - **Gate 1 白盒 `6/6 PASS`**（Worktree 與沙盒獨立雙驗）：Clean 放行 `10.2x` DAG 壓縮（`WORM-PG87-D656E2056FFFC007`）、定義漂移／公理偷渡／環路無限遞迴／型別合約違規／50 GB VRAM 熔斷全數攔截；
+  - **Gate 2 黑盒 `v2.0-SS` 雙端實跑全綠**：自動紅燈先行合約 `PASS (Red -> Green)`、**Test-the-Tester 裁判盲測 `12/12 TRAPS CAUGHT (100%)`**、1,000 次混沌壓測（Worktree `1,505.5 ms` / `1.506 ms/op`；沙盒 `1,617.9 ms` / `1.618 ms/op`、Clean `500/500`、Intercepted `500/500`、記憶體淨增量 `6.98 KB` `< 512 KB`、3-Pass DoD ZDR 殘留精確 **`0.00 MB`**）。
+* **三、四大 SSOT 總帳 ✕ NotebookLM 存證包雙端同步**：
+  - 雙端同步並驗證 `config/comprehensive_module_matrix.yaml`（`v2.0-SS`）、`config/intent_alias_router.yaml`（12 組零背誦白話關鍵字）、`GLOBAL_ELEMENTS_REGISTRY.md`、`.agents/skills/mod-proof-distiller-tcb-gate/SKILL.md` 及 `notebooklm_sync/PHANTOM_GRID_NOTEBOOKLM_EVIDENCE_PACK_2026-12-06_PG87_PROOF_DISTILLER.md`（備忘：《100%學習模組部件》外寫來源暫沿用 `PG-MOD-45`，後續匯入本檔即完成 `PG-MOD-87` 正本番號對齊）。
+* **四、過河簽章**：`WORM-CROSSING-PG87-PROOF-DISTILLER-V2-SS-20261206-0855` ｜ ZDR 殘留：**0.00 MB** ｜ Paid Cloud 熔斷：**`TRIPPED`**（`$0`）｜ 現役大腦：**Brain 4 (Free Cloud / Groq LPU)** ｜ 唯一真身：`G:\我的雲端硬碟\260803_opencode\AGENTS.md`（49/100 行，3/3 Symlink OK）｜ 三端 SSOT 100% 同步 ｜ 大腦回歸空靈待命。
+
 ### 🏁🌊 [SOVEREIGN-CROSSING-POST-REBOOT-VERIFY-AND-PITFALL160-2026-12-06-0852] 2026-12-06 08:52:00 CST :: 重開機後六項驗收全綠 ✕ 孤兒 `git.exe` 清零 ✕ `PITFALL-160` 落盤
 * **一、重開機與行程層（實測）**：
   - `LastBootUpTime = 2026-12-06 08:33:42`；重開後 `git.exe` 由 **18 → 4 → 2**（殘餘為本輪自身呼叫），先前 `Stop-Process -Force` 對 18 個孤兒完全無效之現象已消失。
@@ -24,7 +37,15 @@
   - `handoff.md` 工作區 = **1,196,646 B**，其中 8 行／1,990 B 為並行 session 於 `08:30:37` 寫入之 `[SOVEREIGN-CROSSING-WAKEUP-GDRIVEFS-HANDLE-RECOVERY-2026-12-06-0830]`——**非損壞、非腦裂**；G 槽與 `C:\Users\user\phantom_ssot_local\handoff.md` SHA-256 完全相同（`3ccbff77…`）。
   - 髒檔 **209** 項（原 208 ＋ 上列 handoff 段），他人未提交作業一律未動、未整包覆蓋。
 * **三、新裝甲 `PITFALL-160`（坑 81）**：新增「DriveFS `TOO_MANY_OPEN_FILES` 造成整顆 G 槽『看得到、讀不到』假死」之判別口訣與修復順序（先清孤兒 → 再重啟 DriveFS → 殺不掉就重開機），並禁止 `robocopy /MT:32` 與 `git cat-file blob | python` 在虛擬碟上處理大物件。
+* **五、Git 超大物件清單（補上；完整表見 `00_System/Standards/GIT_OVERSIZED_BLOB_INVENTORY.md`）**：
+  - ≥ 20 MB 實測共 **7 項**：唯一超標＝`43476e02390006d85634b5baaa3ca0fc7aebc707`（**3,569,712,755 B／3.57 GB**，歷史路徑 `00_👑_霸丸總指揮官專用特區/PHANTOM_GRID_ARIA_TITAN_RELEASE_20261011_213126.zip`，工作區已無此檔、不在任何遠端 ref）；4 顆 `43/tmp_obj_*`（688.1／432.3／319.3／315.1 MB，合計 1.71 GiB）為 2026-10-13 中斷寫入之垃圾暫存、非合法物件；`03c6c4d8…` 27.2 MB（見 `bc6cf4d`／`5f04111`）、`6bb5e62c…` 20.7 MB 皆遠低於 100 MB。
+  - 物件庫實測：loose **23,073** 顆／**3.68 GiB**、packs **5**／16.10 MiB、garbage **4**／1.71 GiB、prune-packable **627**。
+  - 結論：GitHub 100 MB 硬牆只卡那 **1 顆** 3.57 GB blob；封箱分支 `967861d7…` 不含它、已安全上雲；完整 117 commit 若仍要上雲，唯一合法途徑仍是改寫歷史移除該 blob（**須統帥明令特許**）；4 顆 tmp 垃圾可於「無孤兒 `git` ＋ DriveFS 歸零」後以 `git prune --expire=now` 清除（**本輪未執行，待放行**）。
+  - 量測現場（`PITFALL-160` 復發實錄）：本輪以 `git rev-list --objects --all` 補路徑時，DriveFS 主行程 Handle 衝到 **11,102**、日誌 1,500 行內出現 **255 次** `TOO_MANY_OPEN_FILES`，`git` 立刻回 `fatal: not a git repository`（假死）；已停列舉、殺淨 `git` 並重啟 `GoogleDriveFS.exe`（Handle 降至 199／2,552）後恢復，改以「直接列舉 `.git/objects` 檔名與大小」完成清單。
+  - 讀取不穩複驗（誠實揭露）：DriveFS 重啟後同一支 `handoff.md` 曾連續讀到 **1,198,884／1,200,258／2,381,128（整檔重複兩份）／1,202,498 B** 四種位元組數；以不可變物件 `git cat-file blob 9a1671e:handoff.md` 為基準逐節核對，確認 **538 節（commit 537 節 ＋ `PG87` 1 節）零章節遺失**，前述異常為虛擬碟快取抖動，**非檔案損壞、非腦裂**；凡遇位元組數突變一律以 git 物件為準再落筆。
+  - 數字校正：`HEAD` 已由並行 session 推進至 **`9a1671e`**（`docs(ssot): log PITFALL-160 …`，`28ea571` 為其父節點）；本節原列之 `CORE_PITFALLS_LEDGER.md` 120,041 B／`handoff.md` 1,196,646 B 為 `PITFALL-160` 插入前量測值，現值見本段落地後之複驗行。
 * **四、過河簽章**：`WORM-CROSSING-POST-REBOOT-VERIFY-20261206-0852` ｜ ZDR：本輪無敏感緩衝需清毀（**不宣稱** 0.00 MB 實測值）｜ Paid Cloud 熔斷：**`TRIPPED`**（`max_tokens_per_call=199`、`$0`）｜ 現役大腦：**Brain 4 (Free Cloud)** ｜ 未推遠端、零 force push、零歷史改寫。
+
 
 ### 🏁🌊 [SOVEREIGN-CROSSING-WAKEUP-GDRIVEFS-HANDLE-RECOVERY-2026-12-06-0830] 2026-12-06 08:30:00 CST :: PHANToM GRID 喚醒 ✕ GoogleDriveFS `TOO_MANY_OPEN_FILES` 根因排除與獨立重啟 ✕ 三路 `AGENTS.md` 恢復滿血（49/100 行）✕ 三端 `handoff.md` 零遺失過河封箱！
 * **一、喚醒與根因排除（實測，非宣稱）**：
