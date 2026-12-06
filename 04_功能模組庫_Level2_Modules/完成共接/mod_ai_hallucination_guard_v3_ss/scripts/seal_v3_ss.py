@@ -417,8 +417,23 @@ def _append_once(path: Path, marker: str, block: str) -> Dict[str, Any]:
             "verified": marker in back}
 
 
+def registered_sandbox_path(grid: Path, module_dir_name: str) -> str:
+    """Sandbox path recorded in the SSOT. If the seal runs from a throw-away
+    build directory (Temp/AppData), record the durable mirror sandbox instead
+    so the ledger never points at a path that will be deleted."""
+    env = os.environ.get("PHANTOM_SANDBOX_ROOT")
+    if env:
+        return Path(env).as_posix()
+    posix = MOD_ROOT.as_posix()
+    if "/Temp/" in posix or "/AppData/" in posix:
+        return f"C:/Users/{os.environ.get('USERNAME', 'user')}/mirror_sandbox/{module_dir_name}"
+    return posix
+
+
 def write_ssot(grid: Path) -> Dict[str, Any]:
     results: Dict[str, Any] = {}
+    module_dir_name = "mod_ai_hallucination_guard_v3_ss"
+    sandbox_path = registered_sandbox_path(grid, module_dir_name)
 
     matrix = grid / "config" / "comprehensive_module_matrix.yaml"
     matrix_block = (
@@ -428,7 +443,7 @@ def write_ssot(grid: Path) -> Dict[str, Any]:
         f"  grade: V3-SS-TIER\n"
         f"  domain: {DOMAIN}\n"
         f"  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_ai_hallucination_guard_v3_ss\n"
-        f"  sandbox_path: {MOD_ROOT.as_posix()}\n"
+        f"  sandbox_path: {sandbox_path}\n"
         f"  hard_gates:\n"
         f"    vram_limit_gb: 50.0\n"
         f"    damping_factor: 1.35\n"

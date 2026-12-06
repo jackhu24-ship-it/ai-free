@@ -2,9 +2,9 @@
   "module_id": "PG-MOD-88-HALLUCINATION-GUARD",
   "alias": "MOD_AI_HALLUCINATION_GUARD_V3_SS",
   "version": "v3.0-SS",
-  "mode": "FULL",
+  "mode": "SKIP_SYNC",
   "grid_root": "G:\\我的雲端硬碟\\260803_opencode",
-  "started_utc": "20261206T015514Z",
+  "started_utc": "20261206T021047Z",
   "preflight": {
     "drawers": 7,
     "drawers_missing": [],
@@ -18,7 +18,7 @@
     "exit_code": 0,
     "expect": "16/16 PASS",
     "found": true,
-    "elapsed_ms": 168.16,
+    "elapsed_ms": 236.98,
     "pass": true,
     "tail": [
       "    }",
@@ -31,7 +31,7 @@
     "exit_code": 0,
     "expect": "ALL PASS",
     "found": true,
-    "elapsed_ms": 1131.55,
+    "elapsed_ms": 1404.85,
     "pass": true,
     "tail": [
       "    }",
@@ -45,7 +45,7 @@
     "records": 7,
     "pii_leaked": false,
     "forbidden_fields": [],
-    "worm": "WORM-DISTILL-PG88V3-F6B938B1E2F3A1F6",
+    "worm": "WORM-DISTILL-PG88V3-31BF70776DEEE081",
     "pass": true
   },
   "cover": {
@@ -79,19 +79,19 @@
   },
   "manifest": {
     "files": 24,
-    "total_bytes": 226478,
-    "manifest_sha256": "cce97b4c14cb905e64ae5c20031af6f2c017367e91f2998cd5eeb6f55f8314c5"
+    "total_bytes": 228172,
+    "manifest_sha256": "f6dac02652288e733a5fe13bd333d14e40966a7ec46aba5e0ec6305751b22246"
   },
   "ssot": {
     "matrix": {
       "file": "comprehensive_module_matrix.yaml",
       "skipped": "already_registered",
-      "bytes": 69347
+      "bytes": 70966
     },
     "router": {
       "file": "intent_alias_router.yaml",
       "skipped": "already_registered",
-      "bytes": 81744
+      "bytes": 82685
     },
     "registry": {
       "file": "GLOBAL_ELEMENTS_REGISTRY.md",
@@ -100,16 +100,18 @@
     "skill": {
       "file": "SKILL.md",
       "skipped": "already_registered"
+    },
+    "validation": {
+      "matrix_modules": 201,
+      "matrix_has_alias": true,
+      "router_has_key": true,
+      "pass": true
     }
   },
   "sync": {
-    "target": "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\完成共接\\mod_ai_hallucination_guard_v3_ss",
-    "copied": 26,
-    "failed": [],
-    "failed_count": 0,
-    "pass": true
+    "skipped": "flag"
   },
-  "elapsed_ms": 4401.56,
+  "elapsed_ms": 4355.03,
   "result": "SEALED_V3_SS",
-  "receipt": "WORM-SEAL-PG88V3-E16E4B163F8D1BE4"
+  "receipt": "WORM-SEAL-PG88V3-C2F32785FC1D63BF"
 }

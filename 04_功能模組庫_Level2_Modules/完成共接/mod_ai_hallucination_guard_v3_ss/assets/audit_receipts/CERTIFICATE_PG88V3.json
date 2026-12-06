@@ -3,7 +3,7 @@
   "alias": "MOD_AI_HALLUCINATION_GUARD_V3_SS",
   "version": "v3.0-SS",
   "cert_version": "v3.0-SS",
-  "issued_utc": "20261206T020209Z",
+  "issued_utc": "20261206T021108Z",
   "do254": {
     "level": "DAL-A",
     "technique": "TMR_TRIPLE_REDUNDANT_VOTE",

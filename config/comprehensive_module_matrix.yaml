@@ -2036,7 +2036,7 @@ modules:
   grade: V3-SS-TIER
   domain: ZDR_GOVERNANCE
   drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_ai_hallucination_guard_v3_ss
-  sandbox_path: C:/Users/user/AppData/Local/Temp/opencode/pg88_v3_build
+  sandbox_path: C:/Users/user/mirror_sandbox/mod_ai_hallucination_guard_v3_ss
   hard_gates:
     vram_limit_gb: 50.0
     damping_factor: 1.35
