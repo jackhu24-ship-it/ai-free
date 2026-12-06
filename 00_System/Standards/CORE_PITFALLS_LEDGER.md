@@ -1051,3 +1051,12 @@
 - **錯誤症狀**：修復 PITFALL-161 時，從 `git show 9a1671e:handoff.md` 取回過河段；結果 `handoff.md` 從 **1,200,258 B** 變成 **2,381,128 B**，`bareLF` 出現 **17,323** 個，肉眼看似正常但已整段重複。腳本自身的「已存在就跳過」檢查也失效（因為檢查字串本身就在重複段內）。
 - **根因（雙重）**：① **git blob 以 LF 儲存**（實測 `git show` 輸出 `crlf=0, lf=17,338`），工作區才是 CRLF，故在 blob 內搜尋 `\r\n### ` 必然回 `-1`；② `j = text.find(..., i+10)` 未對 `-1` 做防護，Python 的 `text[i:-1]` 合法切片（取到倒數第二字元），於是「假成功」地把剩餘 **801,695 字元**當成段落塞回，且因 Python 字串切片繞過換行正規化，造成裸 LF 混入。
 - **永久防禦條款**：① 解析 git blob **一律先 `text.replace("\r\n", "\n")` 正規化為 LF**，再以 `split("\n")` 行導向切段，`end` 以「下一行 `startswith("### ")`」判定，**絕不用 `find` 猜偏移**；② 任何 `find`／`index` 的回傳值**必須斷言 `>= 0`**，禁止讓 `-1` 流進切片；③ 寫回前強制斷言「段落行數 < 40」與「`\n` 總數 == `\r\n` 總數」；④ 回寫後立即比對 `bytes`、`crlf`、`bareLF`、`sha256` 四項，任一異常即刻以本機 SSOT（`C:\Users\user\phantom_ssot_local\handoff.md`）為乾淨基底重做，**禁止在已污染的檔案上疊加修補**；⑤ 本輪已實證：本機 SSOT 未被腳本波及，是修復 PITFALL-161／162 的唯一可靠基底。
+
+## PITFALL-163：SSOT 總帳「錨點插在鍵之前」＋「陳舊工作區」雙擊，靜默吃掉 3 個模組
+
+- **現場**：PG-MOD-88 v3.0-SS 封箱時，seal_v3_ss.py 以 nchor="modules:\n"、efore=True 把模組區塊插在 modules: 這個鍵「之前」，導致根層出現裸 - module_id:，YAML 立即不合法（expected <block end>, but found '-'）。修復時又以「文字切片」把區塊搬到 modules: 之後，卻因工作區檔案已被並行 session／DriveFS 換成**陳舊版本**（少 MOD_UNIFIED_CAD_OMNI_ENGINE／MOD_ANALOG_FEEDBACK_STABILIZER_V2_SS／MOD_REMOTION_HEADLESS_RENDER），一併把這 3 個模組與其路由刪掉，且 PG-MOD-88 出現兩筆重複。**當時 yaml.safe_load 是通過的**（199 筆、但只有 198 個唯一 id），所以「能解析」不等於「沒掉資料」。
+- **根因（三層）**：① 錨點語意錯誤——清單項在 column 0 時，只能插在 modules: **之後**（efore=False），插在前面必定破壞結構；② 直接編輯工作區檔案，未先與 git show HEAD:<path> 的解析結果比對，陳舊副本被當成真相；③ 提交前只做「YAML 可解析」，沒做「與 HEAD 的物件級差異證明」，回歸因此進入 commit。
+- **永久防禦條款**：① SSOT 插入一律「鍵後插入」並在寫回後 yaml.safe_load ＋ 斷言目標 alias 存在；② 動 SSOT 前先比對「工作區解析物件」與「git show HEAD:<path> 解析物件」，不同即視為陳舊，**以 HEAD 為基底重建**，禁止就地補丁；③ commit 前必做物件級回歸證明：module_id 集合、intent_routes 鍵集合、registry 行前綴（
+ew[:len(old)] == old）三者皆須「只增不減」，append-only 總帳的 --numstat 刪除行數必須為 0（或已逐條說明）；④ 同一模組番號只准一筆，len(ids) == len(set(ids)) 設為硬斷言。
+- **本輪實證**：修復後 matrix 201 筆／201 唯一（原 199 + PG-MOD-87 + PG-MOD-88 v3）、router intent_routes 47／
+outes 192（與 HEAD~1 完全相等）、registry 228 行且前 223 行逐行相同；seal_v3_ss.py 已加 alidation 區塊（matrix 筆數／alias 存在／router 鍵存在）並納入 ssot_ok。
