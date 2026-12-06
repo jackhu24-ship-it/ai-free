@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant U as User Prompt
+    participant R as Runner 4-Phase
+    participant K as Guard Kernel
+    participant T as TMR Voter
+    participant C as Certifier
+    participant Z as ZDR and WORM
+    U->>R: prompt + candidate_output + sources
+    R->>K: Phase1 Ingress schema check + VRAM fuse
+    K-->>R: VRAM_NOMINAL or HARD_STOP
+    R->>K: Phase2 Staging fixed slots zero bloat
+    R->>K: Phase3 Compute C1..C3 and D1..D3
+    K->>T: vote(C1, C2, C3)
+    T-->>K: majority + agreement + fault latch
+    K-->>R: risk_score, confidence, verdict
+    R->>C: certify(operators, tests, mode)
+    C-->>R: DAL-A + ASIL-D + RTM + ANTI-SEU
+    R->>Z: Pre-ZDR distill PII stripped
+    R->>Z: 3-Pass wipe 0xAA 0x55 0x00
+    Z-->>R: residual 0.00 MB + WORM-PG88V3
+    R-->>U: 3-Box Brief + HUD payload

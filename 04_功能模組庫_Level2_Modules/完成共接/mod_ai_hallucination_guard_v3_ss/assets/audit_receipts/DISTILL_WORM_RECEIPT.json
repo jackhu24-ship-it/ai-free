@@ -1,0 +1,18 @@
+{
+  "module_id": "PG-MOD-88-HALLUCINATION-GUARD",
+  "version": "v3.0-SS",
+  "artifact": "distilled_skills_ss.jsonl",
+  "records": 7,
+  "trap_types": [
+    "GRAY_FAMILIARITY",
+    "HIGH_STAKES_DOMAIN",
+    "LEADING_PROMPT",
+    "UNANCHORED_NUMERIC"
+  ],
+  "pii_stripped": true,
+  "pii_canary_leaked": false,
+  "forbidden_fields_present": [],
+  "sha256": "f6b938b1e2f3a1f64ac044e034800dfdb95459da751a32a6f323620eb0671813",
+  "worm_receipt": "WORM-DISTILL-PG88V3-F6B938B1E2F3A1F6",
+  "issued_utc": "20261206T015515Z"
+}

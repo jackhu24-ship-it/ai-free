@@ -1,0 +1,70 @@
+module_id: PG-MOD-88-HALLUCINATION-GUARD
+alias: MOD_AI_HALLUCINATION_GUARD_V3_SS
+legacy_alias: MOD_AI_HALLUCINATION_GUARD_SS
+version: v3.0-SS
+grade: V3-SS-TIER
+domain: ZDR_GOVERNANCE
+supersedes: v1.0-SS
+complements:
+  - PG-MOD-87-PROOF-DISTILLER
+  - PG-MOD-86-TELEMETRY-VRAM-GUARD
+
+drawers:
+  - docs
+  - config
+  - src/kernels
+  - src/engine
+  - tests
+  - assets
+  - diagrams
+
+hallucination_causes:
+  cause1_plausibility_over_fact: 0.35
+  cause2_guess_reward_bias: 0.30
+  cause3_vague_familiarity: 0.35
+
+defense_lines:
+  check1_open_source: 0.15
+  check2_numeric_audit: 0.20
+  check3_neutral_prompt: 0.15
+  check4_high_stakes_human: 8.0
+
+hard_gates:
+  vram_limit_gb: 50.0
+  damping_factor: 1.35
+  critic_checkpoints: [0.33, 0.66]
+  familiarity_gray_zone: [0.35, 0.80]
+  confidence_auto_pass: 0.95
+  hitl_risk_threshold: 0.85
+  max_brief_boxes: 3
+  zdr_passes: 3
+  zdr_sequence: "0xAA -> 0x55 -> 0x00"
+  zdr_residual_mb_max: 0.0
+  cover_resolution: [1920, 1080]
+  cover_title_safe_ratio: 0.80
+
+three_domain_certification:
+  do254:
+    level: DAL-A
+    technique: TMR_TRIPLE_REDUNDANT_VOTE
+    channels: 3
+    min_agreement: 0.667
+  iso26262:
+    asil: ASIL-D
+    spfm_min_percent: 99.0
+    lfm_min_percent: 90.0
+    pmhf_max_fit: 10.0
+  traceability:
+    direction: BIDIRECTIONAL
+    forward_coverage_required_percent: 100.0
+    backward_coverage_required_percent: 100.0
+  seu_resistance:
+    execution_modes: [SIL_MOCK, HIL_PHYSICAL]
+    default_mode: SIL_MOCK
+    hil_ack_required: true
+
+ssot_ledgers:
+  - config/comprehensive_module_matrix.yaml
+  - config/intent_alias_router.yaml
+  - GLOBAL_ELEMENTS_REGISTRY.md
+  - .agents/skills/mod-ai-hallucination-guard-v3-ss/SKILL.md

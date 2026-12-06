@@ -1,0 +1,25 @@
+flowchart LR
+    subgraph B1[Hard Boundaries]
+        V[VRAM 50.0 GB fuse]
+        H[HIL_PHYSICAL ack required]
+        Z[ZDR residual must be 0.00 MB]
+    end
+    subgraph B2[Sovereign Boundary]
+        S[8% HITL legal medical finance ASIL-D]
+        N[unverified numbers never auto-ship]
+    end
+    subgraph B3[Evidence Boundaries]
+        T[DAL-A TMR agreement >= 0.667]
+        F[SPFM >= 99.0 / LFM >= 90.0 / PMHF < 10 FIT]
+        R[RTM forward 100% and backward 100%]
+    end
+    subgraph B4[Data Boundaries]
+        P[Pre-ZDR no raw prompt in distill log]
+        W[WORM SHA-256 per verdict]
+    end
+    B1 --> SHIP[Ship or Stop]
+    B2 --> SHIP
+    B3 --> SHIP
+    B4 --> SHIP
+    SHIP -->|all green| OK[RELEASE]
+    SHIP -->|any red| STOP[HARD STOP / ABSTAIN]
