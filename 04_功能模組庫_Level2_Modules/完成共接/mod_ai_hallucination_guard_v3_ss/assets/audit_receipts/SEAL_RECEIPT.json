@@ -2,9 +2,9 @@
   "module_id": "PG-MOD-88-HALLUCINATION-GUARD",
   "alias": "MOD_AI_HALLUCINATION_GUARD_V3_SS",
   "version": "v3.0-SS",
-  "mode": "SKIP_SYNC",
+  "mode": "FULL",
   "grid_root": "G:\\我的雲端硬碟\\260803_opencode",
-  "started_utc": "20261206T021047Z",
+  "started_utc": "20261206T021104Z",
   "preflight": {
     "drawers": 7,
     "drawers_missing": [],
@@ -18,7 +18,7 @@
     "exit_code": 0,
     "expect": "16/16 PASS",
     "found": true,
-    "elapsed_ms": 236.98,
+    "elapsed_ms": 156.04,
     "pass": true,
     "tail": [
       "    }",
@@ -31,7 +31,7 @@
     "exit_code": 0,
     "expect": "ALL PASS",
     "found": true,
-    "elapsed_ms": 1404.85,
+    "elapsed_ms": 1128.54,
     "pass": true,
     "tail": [
       "    }",
@@ -45,7 +45,7 @@
     "records": 7,
     "pii_leaked": false,
     "forbidden_fields": [],
-    "worm": "WORM-DISTILL-PG88V3-31BF70776DEEE081",
+    "worm": "WORM-DISTILL-PG88V3-F865312413AB459B",
     "pass": true
   },
   "cover": {
@@ -80,7 +80,7 @@
   "manifest": {
     "files": 24,
     "total_bytes": 228172,
-    "manifest_sha256": "f6dac02652288e733a5fe13bd333d14e40966a7ec46aba5e0ec6305751b22246"
+    "manifest_sha256": "6cf71eadeceb0d1e9f784053e13a8040963866ed0bc5de321429091d2cedd7e9"
   },
   "ssot": {
     "matrix": {
@@ -109,9 +109,13 @@
     }
   },
   "sync": {
-    "skipped": "flag"
+    "target": "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\完成共接\\mod_ai_hallucination_guard_v3_ss",
+    "copied": 26,
+    "failed": [],
+    "failed_count": 0,
+    "pass": true
   },
-  "elapsed_ms": 4355.03,
+  "elapsed_ms": 4499.31,
   "result": "SEALED_V3_SS",
-  "receipt": "WORM-SEAL-PG88V3-C2F32785FC1D63BF"
+  "receipt": "WORM-SEAL-PG88V3-3FF4A8B19DBA7E59"
 }
