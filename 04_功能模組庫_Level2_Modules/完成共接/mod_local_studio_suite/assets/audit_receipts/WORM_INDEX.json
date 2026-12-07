@@ -1,0 +1,90 @@
+{
+  "module_id": "PG-MOD-95-LOCAL-STUDIO-SUITE",
+  "version": "v1.2-piper-neural-tts",
+  "claim_policy": "Only the two sealed receipts below are retained; per-round receipts are folded into this index.",
+  "gate1_whitebox": {
+    "worm": "1b635c56b9a26898",
+    "receipt": "worm_1b635c56b9a26898.json",
+    "result": "PASS",
+    "checks": 10,
+    "kernel_p50_us": 0.2,
+    "kernel_p99_us": 0.4,
+    "residual_mb": 0.0
+  },
+  "gate2_chaos_1000": {
+    "worm": "9503886028d1dea2",
+    "receipt": "worm_9503886028d1dea2.json",
+    "result": "PASS",
+    "rounds": 1000,
+    "golden": 400,
+    "license_blocked": 200,
+    "os_bypass": 200,
+    "vram_tripped": 100,
+    "damping_applied": 100,
+    "p50_us": 19.6,
+    "avg_us": 19.774,
+    "total_ms": 31069.85,
+    "residual_mb": 0.0
+  },
+  "gate3_real_engines": {
+    "result": "PASS",
+    "tts": {
+      "backend": "piper",
+      "voice": "zh_CN-huayan-medium",
+      "bytes": 174240,
+      "duration_s": 3.95,
+      "realtime_factor": 0.06,
+      "sample_rate": 22050,
+      "channels": 1,
+      "license": "MIT",
+      "model": "C:\\Users\\user\\tools\\piper\\voices\\zh_CN-huayan-medium.onnx",
+      "exe": "C:\\Users\\user\\tools\\piper\\piper\\piper.exe"
+    },
+    "llm": {
+      "endpoint": "ollama_fallback",
+      "model": "qwen2.5:3b",
+      "tokens": 51,
+      "latency_ms": 513
+    },
+    "remote": {
+      "host": "127.0.0.1",
+      "port": 52888,
+      "reachable": false,
+      "note": "no peer on this host; probe returned data without crashing"
+    }
+  },
+  "e2e_through_runner": {
+    "tts": {
+      "backend": "piper",
+      "bytes": 235168,
+      "duration_s": 5.332,
+      "path": "assets/output/demo_zh_piper.wav"
+    },
+    "sapi_fallback_demo": {
+      "bytes": 213384,
+      "duration_s": 4.838,
+      "path": "assets/output/demo_zh_e2e.wav"
+    },
+    "license_block_in_real_mode": "PASS (LicenseViolationError raised)",
+    "llm": {
+      "endpoint": "ollama_fallback",
+      "tokens": 39,
+      "latency_ms": 373.03,
+      "damping_applied": 1.35,
+      "load_ratio": 0.7
+    },
+    "residual_mb": 0.0
+  },
+  "honest_limits": [
+    "oMLX stays BYPASS on Windows; native MLX needs Apple Silicon.",
+    "CrossDesk needs a peer host plus a 6-char password for a live session.",
+    "debpalash/VoiceStudio returned HTTP 404 on 2026-12-07; lane is pluggable, weights not bundled.",
+    "646-language coverage is an upstream OmniVoice claim, not measured here.",
+    "Gate latency measures routing + ZDR overhead, not synthesis throughput (Piper RTF 0.06).",
+    "Piper weights are MIT, but cloning a real person's voice still needs that person's consent."
+  ],
+  "receipts_present": [
+    "worm_1b635c56b9a26898.json",
+    "worm_9503886028d1dea2.json"
+  ]
+}

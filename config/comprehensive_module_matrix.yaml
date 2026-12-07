@@ -1,8 +1,108 @@
 version: 2026.11.22
 registry_id: COMPREHENSIVE-MATRIX-V1.0.0-SOVEREIGN
 modules:
+- module_id: PG-MOD-90-VERIFIVAULT-WASM
+  alias: MOD_VERIFIVAULT_WASM
+  version: v1.0-SS
+  domain: ZDR_GOVERNANCE
+  status: DOCKED_VERIFIED
+  path: 04_功能模組庫_Level2_Modules/完成共接/mod_verifivault_wasm
+  sandbox_path: C:/Users/user/mirror_sandbox/terminal3-verifivault-wasm
+  skill: mod-verifivault-wasm
+  summary: Zero-dependency 26 KB Rust+WASM browser privacy sandbox distilled from
+    Terminal 3 Grant (4/4 cargo test, 1000x 4.56ms, ZDR 0.00MB).
+- module_id: PG-MOD-91-FACTPULSE-EVIDENCE
+  alias: MOD_FACTPULSE_EVIDENCE
+  version: v1.0-SS
+  domain: ZDR_GOVERNANCE
+  status: DOCKED_VERIFIED
+  path: 04_功能模組庫_Level2_Modules/完成共接/mod_factpulse_evidence
+  sandbox_path: C:/Users/user/mirror_sandbox/phantom-factpulse-agent-arena
+  skill: mod-factpulse-evidence
+  summary: High-speed evidence mining & claim grounding engine distilled from Agent
+    Arena (1500x 512.2ms, P99 0.7052ms, ZDR 0.00MB).
+- module_id: PG-MOD-92-AGENT-3D-67JS
+  alias: MOD_AGENT_3D_67JS_V3_SS
+  legacy_alias: PG-MOD-90-AGENT-3D-67JS
+  version: v3.0-SS
+  tier: V3-SS-ASIL-D-TMR
+  domain: CINEMA_3D_DIRECTOR
+  status: DOCKED_VERIFIED
+  path: 04_功能模組庫_Level2_Modules/完成共接/mod_agent_3d_67js
+  sandbox_path: C:/Users/user/mirror_sandbox/mod_agent_3d_67js
+  skill: mod-agent-3d-67js
+  summary: Sovereign V3-SS Agentic 3D Director Engine (67js WebGL2 / 23 MCP Tools)
+    with DO-254 DAL-A TMR 3-ch SEU voting, Miner S^3 dual-threshold hysteresis (D>=0.70/0.55/0.92,
+    1.35x damp), 33%/66% critic + 8% HITL gate (<0.95), OpenUSD (.usda) export, JSON-RPC
+    2.0 Stdio MCP, Pre-ZDR Zero-PII JSONL, 50GB VRAM fuse, and 3-Pass DoD ZDR (0.00
+    MB).
+  hard_gates:
+    vram_warning_gb: 48.0
+    vram_limit_gb: 50.0
+    damping_factor: 1.35
+    hysteresis_engage_d: 0.7
+    hysteresis_release_d: 0.55
+    hysteresis_reconfig_d: 0.92
+    hitl_confidence_min: 0.95
+    min_topology_compression: 100.0
+    zdr_passes: 3
+- module_id: PG-MOD-93-POE-NET-SENTINEL
+  alias: MOD_POE_NET_SENTINEL_V3_SS
+  legacy_alias: PG-MOD-49-POE-NET-SENTINEL-V3-SS
+  version: v3.0-SS
+  tier: V3-SS-ASIL-D-TMR
+  domain: EDGE_PHYSICS
+  status: DOCKED_VERIFIED
+  path: 04_功能模組庫_Level2_Modules/完成共接/mod_poe_net_sentinel
+  sandbox_path: C:/Users/user/mirror_sandbox/mod_poe_net_sentinel
+  skill: mod-poe-net-sentinel
+  summary: Sovereign V3-SS PoE Power Budget, LAN/VLAN Camera Isolation & Cable Degradation
+    Sentinel with IEEE 802.3af/at/bt classification, 25kOhm PD signature gate [23.75..26.25],
+    120W budget arbitration (>=96W 1.35x low-priority shedding), <=100m cable guard
+    (>85m 100Mbps fallback), Camera-vs-Host VLAN firewall, DO-254 TMR 3-ch voting,
+    Miner S^3 hysteresis, 50GB VRAM fuse, 8% HITL gate, OpenUSD rack export, Zero-IP/MAC
+    Pre-ZDR, and 3-Pass DoD ZDR (0.00 MB).
+  hard_gates:
+    poe_total_budget_w: 120.0
+    poe_warn_budget_w: 96.0
+    pd_signature_kohm:
+    - 23.75
+    - 26.25
+    max_cable_length_m: 100.0
+    vram_limit_gb: 50.0
+    damping_factor: 1.35
+    hysteresis_engage_d: 0.7
+    hysteresis_release_d: 0.55
+    hysteresis_reconfig_d: 0.92
+    hitl_confidence_min: 0.95
+    zdr_passes: 3
+- module_id: PG-MOD-94-COMMANDER-SWARM
+  alias: MOD_COMMANDER_SWARM_ORCHESTRATOR_V3_SS
+  legacy_alias: PG-MOD-52-COMMANDER-SWARM-SS
+  version: v3.0-SS
+  tier: V3-SS-ASIL-D-DAL-A
+  domain: ORCHESTRATOR
+  status: DOCKED_VERIFIED
+  path: 04_功能模組庫_Level2_Modules/完成共接/mod_commander_swarm_orchestrator
+  sandbox_path: C:/Users/user/mirror_sandbox/mod_commander_swarm_orchestrator
+  skill: mod-commander-swarm-orchestrator
+  summary: Sovereign V3-SS Multi-Agent Commander Swarm Orchestrator with Rust core
+    + Python fast-path DO-254 DAL-A TMR 3-ch voter (4/4 cargo test, P50=0.30us <=1.85us),
+    Local-First compute & Anti-Spin router (<=3 retries, 33%/66% Critic), Zero-Trust
+    prompt-injection sanitizer (12/12 traps caught), 8% HITL gate (<0.95), 50GB VRAM
+    fuse, Pre-ZDR Zero-PII JSONL, and 3-Pass DoD ZDR (0.00 MB).
+  hard_gates:
+    latency_p50_max_us: 1.85
+    measured_p50_us: 0.3
+    max_retries: 3
+    vram_limit_gb: 50.0
+    damping_factor: 1.35
+    hitl_confidence_min: 0.95
+    adversarial_traps_caught: 12
+    zdr_passes: 3
 - module_id: PG-MOD-VIDEO-AFTERMATH-STUDIO
-  name: Sovereign 60FPS Video Storyboard, Vector Forensics Renderer, and 80% Title-Safe Typography Gate
+  name: Sovereign 60FPS Video Storyboard, Vector Forensics Renderer, and 80% Title-Safe
+    Typography Gate
   version: v3.0-SS
   grade: SS-TIER
   drawer_path: 04_功能模組庫_Level2_Modules/完成共接/aftermath_demo_video_engine
@@ -1551,8 +1651,8 @@ modules:
   path: 04_功能模組庫_Level2_Modules/完成共接/ppt_layout_sanitizer
   tier: S-TIER-ASIL-D-ZDR
   status: DOCKED_OPERATIONAL
-  summary: OpenXML .pptx Blank-Master Sanitizer & Zero-Drift Independent TextBox Rebuilder (>=40pt Title, >=18pt Body, 80%
-    Title Safe, 1.35x Damping, 3-Pass ZDR 0.00MB)
+  summary: OpenXML .pptx Blank-Master Sanitizer & Zero-Drift Independent TextBox Rebuilder
+    (>=40pt Title, >=18pt Body, 80% Title Safe, 1.35x Damping, 3-Pass ZDR 0.00MB)
 - module_id: MOD_AGENT_DESKTOP_AX_CORE_V5_SS
   tier: SS-TIER
   path: 04_功能模組庫_Level2_Modules/mod_agent_desktop_ax_core
@@ -1567,8 +1667,9 @@ modules:
   path: 04_功能模組庫_Level2_Modules/mod_cognitive_lingua_evolver
   domain: COGNITIVE_AUTONOMOUS_LEARNING
   status: DOCKED_OPERATIONAL
-  summary: Cognitive Lingua-Genesis & Self-Talk Evolver with Continuous-to-Symbolic Lingua-Anchor, Emergent Nicaraguan Micro-DSL,
-    Third-Person Evaluator Decoupling, and Loftus Anti-Poisoning WORM Guard.
+  summary: Cognitive Lingua-Genesis & Self-Talk Evolver with Continuous-to-Symbolic
+    Lingua-Anchor, Emergent Nicaraguan Micro-DSL, Third-Person Evaluator Decoupling,
+    and Loftus Anti-Poisoning WORM Guard.
   fmeda:
     spfm_pct: 99.5
     lfm_pct: 95.1
@@ -1580,8 +1681,9 @@ modules:
   path: 04_功能模組庫_Level2_Modules/mod_space_ai_infomotion_learner
   domain: INFOMOTION_SPACE_THERMAL_ENGINE
   status: DOCKED_OPERATIONAL
-  summary: Space AI Datacenter Infomotion Learner v3.0-SS-ULTIMATE with Semantic Theme Skinning Router (85/10/5), AABB Subtitle
-    Collision Avoidance, DO-254 DAL-A TMR, Zero-Dep OpenUSD (.usda) Export, and Pre-ZDR Distillation.
+  summary: Space AI Datacenter Infomotion Learner v3.0-SS-ULTIMATE with Semantic Theme
+    Skinning Router (85/10/5), AABB Subtitle Collision Avoidance, DO-254 DAL-A TMR,
+    Zero-Dep OpenUSD (.usda) Export, and Pre-ZDR Distillation.
   fmeda:
     spfm_pct: 99.42
     lfm_pct: 94.15
@@ -1593,7 +1695,8 @@ modules:
   path: 04_功能模組庫_Level2_Modules/M_Cinematic_Custom_Scene
   domain: HUD_PITCH_PROVOST
   status: DOCKED_OPERATIONAL
-  summary: SS-Grade Universal 4D Video Module with PBR/SSS, 33%/66% Ollama Critic, OpenUSD Export, and 3-Pass ZDR.
+  summary: SS-Grade Universal 4D Video Module with PBR/SSS, 33%/66% Ollama Critic,
+    OpenUSD Export, and 3-Pass ZDR.
   fmeda:
     spfm_pct: 99.45
     lfm_pct: 94.2
@@ -1605,7 +1708,8 @@ modules:
   path: 04_功能模組庫_Level2_Modules/M_Cinematic_Blossom_Pruning_Wisdom
   domain: HUD_PITCH_PROVOST
   status: DOCKED_OPERATIONAL
-  summary: SS-Tier 4D Blossom Pruning Kinematics, Ollama 33%/66% Critic, OpenUSD & Stdio MCP.
+  summary: SS-Tier 4D Blossom Pruning Kinematics, Ollama 33%/66% Critic, OpenUSD &
+    Stdio MCP.
   fmeda:
     spfm_pct: 99.45
     lfm_pct: 94.2
@@ -1617,7 +1721,8 @@ modules:
   path: 04_功能模組庫_Level2_Modules/mod_blossom_pruning_wisdom
   domain: HUD_PITCH_PROVOST
   status: DOCKED_OPERATIONAL
-  summary: SS-Grade Universal 4D Video Module with PBR/SSS, 33%/66% Ollama Critic, OpenUSD Export, and 3-Pass ZDR.
+  summary: SS-Grade Universal 4D Video Module with PBR/SSS, 33%/66% Ollama Critic,
+    OpenUSD Export, and 3-Pass ZDR.
   fmeda:
     spfm_pct: 99.45
     lfm_pct: 94.2
@@ -1632,8 +1737,9 @@ modules:
   sandbox_path: C:\Users\user\mirror_sandbox\mod_vna_phy_impedance
   domain: EDGE_PHYSICS
   status: DOCKED_OPERATIONAL
-  summary: Pure-Python v1.0 VNA PHY-layer impedance; S11+Shunt-Thru dual topology; SOL cal-kit; Port-Extension; SRF 1.35x;
-    50GB breaker; 3-Pass DoD ZDR 0.00MB; WORM SHA-256; honest - no Rust<=1.85us/TMR/FMEDA/HIL claim.
+  summary: Pure-Python v1.0 VNA PHY-layer impedance; S11+Shunt-Thru dual topology;
+    SOL cal-kit; Port-Extension; SRF 1.35x; 50GB breaker; 3-Pass DoD ZDR 0.00MB; WORM
+    SHA-256; honest - no Rust<=1.85us/TMR/FMEDA/HIL claim.
   zdr_passes: 0xAA -> 0x55 -> 0x00
 - module_id: PG-MOD-50-PCB-ENCLOSURE-V3-SS
   name: PCB Enclosure STEP/STL Dual-Track Generator (V3-SS)
@@ -1946,7 +2052,10 @@ modules:
   sandbox_path: C:\Users\user\mirror_sandbox\mod_hackathon_daily_anchor_ss
   domain: HUD_PITCH_PROVOST
   status: DOCKED_OPERATIONAL
-  summary: Contest ingress parser, action primitive extractor, daily-scene matcher (>=3), anti-theory jargon gate (0 opening jargon), Pre-ZDR zero-PII skill distiller, 8% confidence HITL gate (<0.95), 12-trap Test-the-Tester critic, Build-Ship-Shape loop, MOD_72/74/73/PG-MOD-32 handoff, 50GB VRAM fuse, and 3-Pass ZDR (0.00 MB).
+  summary: Contest ingress parser, action primitive extractor, daily-scene matcher
+    (>=3), anti-theory jargon gate (0 opening jargon), Pre-ZDR zero-PII skill distiller,
+    8% confidence HITL gate (<0.95), 12-trap Test-the-Tester critic, Build-Ship-Shape
+    loop, MOD_72/74/73/PG-MOD-32 handoff, 50GB VRAM fuse, and 3-Pass ZDR (0.00 MB).
   hard_gates:
     opening_jargon_max: 0
     min_daily_scene_candidates: 3
@@ -1954,61 +2063,6 @@ modules:
     confidence_gate: 0.95
     vram_gb: 50.0
     zdr_passes: 3
-  zdr_passes: 0xAA -> 0x55 -> 0x00
-- module_id: MOD_UNIFIED_CAD_OMNI_ENGINE
-  name: Unified CAD Omni Engine
-  version: v1.0.0
-  tier: LEVEL-2
-  grade: LEVEL-2
-  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_UNIFIED_CAD_OMNI_ENGINE
-  sandbox_path: C:\Users\user\mirror_sandbox\MOD_UNIFIED_CAD_OMNI_ENGINE
-  domain: CAD_DIGITAL_TWIN
-  status: DOCKED_OPERATIONAL
-  summary: One task contract routed to three geometry tracks. Track A writes real DXF through ezdxf and reopens it to count entities. Track B SolidWorks COM is reported UNAVAILABLE when absent instead of faking a STEP. Track C attempts mayapy and falls back to a byte-written native GLB container with vertex and triangle counts. Two-pass ZDR with byte scan.
-  hard_gates:
-    latency_us: 1.85
-    vram_gb: 50.0
-    damping: 1.35
-    zdr_passes: 2
-    gate_checks: 47
-  zdr_passes: 0xAA -> 0x00
-- module_id: MOD_ANALOG_FEEDBACK_STABILIZER_V2_SS
-  name: Analog Feedback Stabilizer (V2-SS)
-  version: v2.0-SS
-  tier: LEVEL-2
-  grade: LEVEL-2
-  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_ANALOG_FEEDBACK_STABILIZER_V2_SS
-  sandbox_path: C:\Users\user\mirror_sandbox\MOD_ANALOG_FEEDBACK_STABILIZER_V2_SS
-  domain: EDGE_PHYSICS
-  status: DOCKED_OPERATIONAL
-  summary: Two-pole negative-feedback stabiliser. Solves closed-loop gain, dominant pole, Miller multiplier and effective input capacitance, then bisects the loop-gain magnitude for unity gain and phase margin. Critic checkpoints at 33 and 66 percent apply 1.35x damping with a recorded reason list. HIL_PHYSICAL refuses to synthesise samples without a measurement source.
-  hard_gates:
-    latency_us: 1.85
-    vram_gb: 50.0
-    damping: 1.35
-    zdr_passes: 3
-    gate_checks: 45
-  zdr_passes: 0xAA -> 0x55 -> 0x00
-- module_id: MOD_REMOTION_HEADLESS_RENDER
-  alias: MOD_REMOTION_HEADLESS_RENDER_V3_SS
-  name: Remotion Headless Render (V3-SS)
-  version: v3.0-SS
-  tier: V3-SS-TIER
-  grade: V3-SS-TIER
-  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/MOD_REMOTION_HEADLESS_RENDER
-  sandbox_path: C:\Users\user\mirror_sandbox\MOD_REMOTION_HEADLESS_RENDER
-  domain: HUD_PITCH_PROVOST
-  status: DOCKED_OPERATIONAL
-  summary: Deterministic parameterised rendering where the model may only write JSON. Chrome headless captures each frame, PNG IHDR is checked, TMR vote rejects divergence, ffmpeg encodes libx264 and ffprobe counts frames back. Two safe-area checks (arithmetic plus real luma pixels), template SHA-256 tamper seal, 12 adversarial traps, Pre-ZDR zero-PII distill, 3-pass wipe with byte scan.
-  hard_gates:
-    latency_us: 1.85
-    vram_gb: 50.0
-    damping: 1.35
-    zdr_passes: 3
-    gate_checks: 47
-    trap_count: 12
-    safe_zone_luma_max: 118
-    lufs_target: -14.0
   zdr_passes: 0xAA -> 0x55 -> 0x00
 - module_id: PG-MOD-87-PROOF-DISTILLER
   alias: MOD_PROOF_DISTILLER_TCB_GATE
@@ -2020,7 +2074,11 @@ modules:
   sandbox_path: C:\Users\user\mirror_sandbox\mod_proof_distiller_tcb_gate
   domain: ZDR_GOVERNANCE
   status: DOCKED_OPERATIONAL
-  summary: Dual-track Neuro-Symbolic TCB gate combining SHA-256 spec baseline lock, axiom footprint whitelist & forbidden keyword interception, Kahn DAG cycle/termination check & key-lemma compression, Curry-Howard failing type contract pre-check, 3-Box cognitive brief, 8% HITL gate (<0.95), 50GB VRAM fuse, 1.35x damping, Pre-ZDR zero-PII distillation, and 3-Pass ZDR (0.00 MB).
+  summary: Dual-track Neuro-Symbolic TCB gate combining SHA-256 spec baseline lock,
+    axiom footprint whitelist & forbidden keyword interception, Kahn DAG cycle/termination
+    check & key-lemma compression, Curry-Howard failing type contract pre-check, 3-Box
+    cognitive brief, 8% HITL gate (<0.95), 50GB VRAM fuse, 1.35x damping, Pre-ZDR
+    zero-PII distillation, and 3-Pass ZDR (0.00 MB).
   hard_gates:
     unauthorized_axioms_max: 0
     dag_cycles_max: 0
@@ -2031,23 +2089,93 @@ modules:
     zdr_passes: 3
   zdr_passes: 0xAA -> 0x55 -> 0x00
 - module_id: PG-MOD-88-HALLUCINATION-GUARD
-  alias: MOD_AI_HALLUCINATION_GUARD_V3_SS
-  version: v3.0-SS
+  alias: MOD_AI_HALLUCINATION_GUARD_SS
+  name: Zero-LLM Deterministic AI Hallucination Diagnosis, Abstention & Fact-Grounding
+    Guard
+  version: v1.0-SS
+  tier: V3-SS-TIER
   grade: V3-SS-TIER
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_ai_hallucination_guard_ss
+  sandbox_path: C:\Users\user\mirror_sandbox\mod_ai_hallucination_guard_ss
   domain: ZDR_GOVERNANCE
-  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/mod_ai_hallucination_guard_v3_ss
-  sandbox_path: C:/Users/user/mirror_sandbox/mod_ai_hallucination_guard_v3_ss
+  status: DOCKED_OPERATIONAL
+  summary: Deterministic zero-LLM hallucination guard complementing PG-MOD-87. Intercepts
+    3 hallucination causes (plausibility-over-factuality, guess-reward bias via abstention
+    switch, vague-familiarity gray zone 0.35..0.80) and enforces 4 practical checks
+    (open sources, numeric audit, neutral prompt rewrite, high-stakes 8% human expert
+    gate) with 50GB VRAM fuse, 1.35x damping, 33%/66% checkpoints, Pre-ZDR zero-PII
+    distillation, and 3-Pass DoD ZDR (0.00 MB).
   hard_gates:
-    vram_limit_gb: 50.0
-    damping_factor: 1.35
-    familiarity_gray_zone: [0.35, 0.80]
-    confidence_auto_pass: 0.95
-    hitl_risk_threshold: 0.85
+    vram_gb: 50.0
+    damping: 1.35
+    critic_checkpoints:
+    - 0.33
+    - 0.66
+    familiarity_gray_zone:
+    - 0.35
+    - 0.8
+    confidence_gate: 0.95
+    max_brief_boxes: 3
     zdr_passes: 3
-    zdr_residual_mb: 0.0
-  certification:
-    do254: DAL-A TMR_TRIPLE_REDUNDANT_VOTE
-    iso26262: ASIL-D SPFM>=99.0 LFM>=90.0 PMHF<10FIT
-    rtm: BIDIRECTIONAL 100/100
-    seu: SIL_MOCK|HIL_PHYSICAL
-  summary: Zero-LLM hallucination guard v3.0-SS. 3 causes (plausibility / guess-reward / familiarity gray zone) + 4 defense lines (open source / verify number / neutral prompt / ask a human) behind a dual input-output gateway, quantified risk score with 1.35x damping, DO-254 DAL-A TMR vote, ASIL-D FMEDA, bidirectional RTM, anti-SEU HIL switch, 8% sovereign HITL gate, Pre-ZDR zero-PII distillation and 3-Pass DoD ZDR (0.00 MB).
+  zdr_passes: 0xAA -> 0x55 -> 0x00
+- module_id: PG-MOD-89-EDGE-NCNN-VISION
+  canonical_name: mod_edge_ncnn_vision_stream
+  version: v2.0-SS
+  path: 04_功能模組庫_Level2_Modules/完成共接/mod_edge_ncnn_vision_stream/
+  status: DOCKED_OPERATIONAL
+  summary: ARM/Pi5 NCNN 320px/FP16 low-latency edge vision stream with dual-threshold
+    confidence hysteresis (0.55/0.35), 2-frame class-lock anti-flicker, fixed-capacity
+    dual-stream ring buffer (Stream A vision / Stream B Arduino UART Pan-Tilt), 5-state
+    1.35x damped centroid tracker, 50GB VRAM / 75C-82C thermal / FPS floor fuse, Pre-ZDR
+    zero-PII distillation, 8% HITL gate bridge, and 3-Pass DoD ZDR (0.00 MB).
+  hard_gates:
+    vram_gb: 50.0
+    temp_warn_c: 75.0
+    temp_trip_c: 82.0
+    min_fps_warn: 15.0
+    min_fps_trip: 8.0
+    damping: 1.35
+    hysteresis_acquire: 0.55
+    hysteresis_hold: 0.35
+    zdr_passes: 3
+  zdr_passes: 0xAA -> 0x55 -> 0x00
+- module_id: PG-MOD-95-LOCAL-STUDIO-SUITE
+  canonical_name: mod_local_studio_suite
+  alias: MOD_LOCAL_STUDIO_SUITE_V1_SS
+  version: v1.2-SS
+  path: 04_功能模組庫_Level2_Modules/完成共接/mod_local_studio_suite/
+  sandbox: C:\Users\user\mirror_sandbox\MOD_LOCAL_STUDIO_SUITE
+  status: DOCKED_OPERATIONAL
+  summary: Local multimodal and remote-ops workstation suite bundling VoiceStudio
+    offline TTS/voice clone (piper/SAPI zh-TW), oMLX Apple Silicon MLX LLM server
+    (Darwin-only graceful bypass -> Ollama qwen2.5:3b fallback), and CrossDesk LAN
+    remote desktop TCP 52888 probe. Enforces commercial licence hard gate, 50.0 GB
+    VRAM fuse, 1.35x damping, Pre-ZDR zero-PII distillation, and 3-Pass DoD ZDR (0.00
+    MB). Gate 3 live evidence (2026-12-07) Piper zh_CN-huayan-medium WAV 174,240 bytes
+    / 3.95 s at RTF 0.06, qwen2.5:3b 51 tokens / 513 ms, TCP 52888 probe handled without
+    a crash; Gate 1 10/10 and Gate 2 1000/1000 also green.
+  hard_gates:
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+    commercial_licence_gate: true
+    omlx_darwin_bypass: true
+  zdr_passes: 0xAA -> 0x55 -> 0x00
+- module_id: PG-MOD-96-MOTION-SKILLS-ORCHESTRATOR
+  canonical_name: mod_motion_skills_orchestrator
+  alias: MOD_MOTION_SKILLS_ORCHESTRATOR_V1_SS
+  version: v1.0-SS
+  path: 04_功能模組庫_Level2_Modules/完成共接/mod_motion_skills_orchestrator/
+  sandbox: C:\Users\user\mirror_sandbox\MOD_MOTION_SKILLS_ORCHESTRATOR
+  status: DOCKED_OPERATIONAL
+  summary: 'Distilled from 7 AI Animation Skills (anti-blind-acceptance): deterministic
+    frame-exact timeline & 1.35x damped spring kernel, staggered SVG/UI choreography,
+    automated 5-frame contact-sheet & Title-Safe/overlap critic, zero-overlap routing
+    (3D->PG-MOD-92, 4K->PG-MOD-31), 50GB VRAM fuse, and 3-Pass DoD ZDR (0.00 MB).'
+  hard_gates:
+    vram_gb: 50.0
+    damping: 1.35
+    zdr_passes: 3
+    determinism_audit: true
+    title_safe_min_y: 110
+  zdr_passes: 0xAA -> 0x55 -> 0x00

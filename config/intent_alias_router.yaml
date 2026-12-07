@@ -3,23 +3,76 @@ updated_at: '2026-11-27T21:50:00+08:00'
 policy: Human speaks natural Chinese intent; Orchestrator resolves module IDs automatically.
 governance_seal: WORM-XMOD-CLOSURE-D4EECC34E7B2BDC0
 intent_routes:
-  hallucination_guard_pg88_v3:
+  verifivault_wasm_pg90:
     keywords:
-    - AI幻覺
-    - 幻覺診斷
-    - 猜測抑制
-    - 事實溯源
-    - 數字必查
-    - 點開來源
-    - 問法中立
-    - 重要的事找真人
-    - HITL
-    - PG-MOD-88
-    - V3-SS
-    auto_dispatch:
+    - WASM隱私沙盒
+    - VerifiVault
+    - 瀏覽器隱私
+    - PII遮罩
+    - PG-MOD-90
+    target_modules:
+    - PG-MOD-90-VERIFIVAULT-WASM
+  factpulse_evidence_pg91:
+    keywords:
+    - 證據挖掘
+    - FactPulse
+    - 事實查核引擎
+    - 主張溯源
+    - PG-MOD-91
+    target_modules:
+    - PG-MOD-91-FACTPULSE-EVIDENCE
     - PG-MOD-88-HALLUCINATION-GUARD
-    - PG-MOD-87-PROOF-DISTILLER
-    output_spec: 三項幻覺成因風險評分（預測求像 / 猜題獎勵 / 好像認識）x 四道自保防線（點開來源 / 數字必查 / 問法中立 / 找真人）-> 雙閘（輸入+輸出）-> 1.35x 阻尼 -> PASS / ABSTAIN / HITL_APPROVAL_REQUIRED -> 3 框簡報 + DAL-A TMR + ASIL-D FMEDA + RTM 100% + Pre-ZDR 蒸餾 + 3-Pass ZDR 0.00 MB。
+  agent_3d_67js_pg92:
+    keywords:
+    - 67js
+    - AI3D動畫
+    - 3D導演代理
+    - 場景拓撲壓縮
+    - 預覽回退
+    - OpenUSD
+    - 商品台
+    - 商品展示台
+    - 3D商品
+    - 商品旋轉影片
+    - 360度展示
+    - 棚拍渲染
+    - 賣場3D
+    - 產品展廳
+    - PG-MOD-92
+    - PG-MOD-90-AGENT-3D-67JS
+    target_modules:
+    - PG-MOD-92-AGENT-3D-67JS
+    - MOD_TELEMETRY_VRAM_GUARD
+  poe_net_sentinel_pg93:
+    keywords:
+    - PoE
+    - PoE供電
+    - PoE預算
+    - 網路攝影機
+    - 監視器供電
+    - LAN拓撲
+    - VLAN隔離
+    - 網路線長度
+    - PoE交換器
+    - PG-MOD-93
+    - PG-MOD-49-POE-NET-SENTINEL-V3-SS
+    target_modules:
+    - PG-MOD-93-POE-NET-SENTINEL
+    - MOD_TELEMETRY_VRAM_GUARD
+  commander_swarm_pg94:
+    keywords:
+    - 多智能體協同
+    - 指揮官調度
+    - 防算力空轉
+    - 軍規協同
+    - 車規多腦
+    - 防提示詞注入
+    - PG-MOD-94
+    - MOD_COMMANDER_SWARM_ORCHESTRATOR_V3_SS
+    - PG-MOD-52-COMMANDER-SWARM-SS
+    target_modules:
+    - PG-MOD-94-COMMANDER-SWARM
+    - MOD_TELEMETRY_VRAM_GUARD
   build_new_module:
     keywords:
     - 建新模組
@@ -277,7 +330,8 @@ intent_routes:
     - Knowledge
     auto_dispatch:
     - KNOWLEDGE_INGESTION_PIPELINE
-    output_spec: 以 KNOWLEDGE_INGESTION_PIPELINE 執行 Knowledge Ingestion Pipeline，硬門禁 ASIL-D 50GB/ZDR。
+    output_spec: 以 KNOWLEDGE_INGESTION_PIPELINE 執行 Knowledge Ingestion Pipeline，硬門禁
+      ASIL-D 50GB/ZDR。
   mod_77_role_gate_sentinel:
     keywords:
     - MOD_77_ROLE_GATE_SENTINEL
@@ -285,7 +339,8 @@ intent_routes:
     - Role
     auto_dispatch:
     - MOD_77_ROLE_GATE_SENTINEL
-    output_spec: 以 MOD_77_ROLE_GATE_SENTINEL 執行 Mod 77 Role Gate Sentinel，硬門禁 ASIL-D 50GB/ZDR。
+    output_spec: 以 MOD_77_ROLE_GATE_SENTINEL 執行 Mod 77 Role Gate Sentinel，硬門禁 ASIL-D
+      50GB/ZDR。
   mod_78_zero_touch_auto_healer:
     keywords:
     - MOD_78_ZERO_TOUCH_AUTO_HEALER
@@ -293,7 +348,8 @@ intent_routes:
     - Zero
     auto_dispatch:
     - MOD_78_ZERO_TOUCH_AUTO_HEALER
-    output_spec: 以 MOD_78_ZERO_TOUCH_AUTO_HEALER 執行 Mod 78 Zero Touch Auto Healer，硬門禁 ASIL-D 50GB/ZDR。
+    output_spec: 以 MOD_78_ZERO_TOUCH_AUTO_HEALER 執行 Mod 78 Zero Touch Auto Healer，硬門禁
+      ASIL-D 50GB/ZDR。
   mod_agent_desktop_diorama_4d:
     keywords:
     - MOD_AGENT_DESKTOP_DIORAMA_4D
@@ -303,7 +359,8 @@ intent_routes:
     - 桌面操控
     auto_dispatch:
     - MOD_AGENT_DESKTOP_DIORAMA_4D
-    output_spec: 以 MOD_AGENT_DESKTOP_DIORAMA_4D 執行 Mod Agent Desktop Diorama 4D，硬門禁 ASIL-D 50GB/ZDR。
+    output_spec: 以 MOD_AGENT_DESKTOP_DIORAMA_4D 執行 Mod Agent Desktop Diorama 4D，硬門禁
+      ASIL-D 50GB/ZDR。
   mod_c1_ui_telemetry_bridge:
     keywords:
     - MOD_C1_UI_TELEMETRY_BRIDGE
@@ -313,7 +370,8 @@ intent_routes:
     - 顯存守衛
     auto_dispatch:
     - MOD_C1_UI_TELEMETRY_BRIDGE
-    output_spec: 以 MOD_C1_UI_TELEMETRY_BRIDGE 執行 Mod C1 Ui Telemetry Bridge，硬門禁 ASIL-D 50GB/ZDR。
+    output_spec: 以 MOD_C1_UI_TELEMETRY_BRIDGE 執行 Mod C1 Ui Telemetry Bridge，硬門禁 ASIL-D
+      50GB/ZDR。
   mod_jarvis_desk_vision_mode:
     keywords:
     - MOD_JARVIS_DESK_VISION_MODE
@@ -321,7 +379,8 @@ intent_routes:
     - Jarvis
     auto_dispatch:
     - MOD_JARVIS_DESK_VISION_MODE
-    output_spec: 以 MOD_JARVIS_DESK_VISION_MODE 執行 Mod Jarvis Desk Vision Mode，硬門禁 ASIL-D 50GB/ZDR。
+    output_spec: 以 MOD_JARVIS_DESK_VISION_MODE 執行 Mod Jarvis Desk Vision Mode，硬門禁
+      ASIL-D 50GB/ZDR。
   mod_masyaf_execution_counter:
     keywords:
     - MOD_MASYAF_EXECUTION_COUNTER
@@ -329,7 +388,8 @@ intent_routes:
     - Masyaf
     auto_dispatch:
     - MOD_MASYAF_EXECUTION_COUNTER
-    output_spec: 以 MOD_MASYAF_EXECUTION_COUNTER 執行 Mod Masyaf Execution Counter，硬門禁 ASIL-D 50GB/ZDR。
+    output_spec: 以 MOD_MASYAF_EXECUTION_COUNTER 執行 Mod Masyaf Execution Counter，硬門禁
+      ASIL-D 50GB/ZDR。
   mod_stm32_hil_bridge:
     keywords:
     - MOD_STM32_HIL_BRIDGE
@@ -346,7 +406,8 @@ intent_routes:
     - Provenance
     auto_dispatch:
     - PG-MOD-AI-PROVENANCE-GATE
-    output_spec: 以 PG-MOD-AI-PROVENANCE-GATE 執行 Pg-Mod-Ai-Provenance-Gate，硬門禁 ASIL-D 50GB/ZDR。
+    output_spec: 以 PG-MOD-AI-PROVENANCE-GATE 執行 Pg-Mod-Ai-Provenance-Gate，硬門禁 ASIL-D
+      50GB/ZDR。
   verifisuit_demo_video_engine:
     keywords:
     - VERIFISUIT_DEMO_VIDEO_ENGINE
@@ -355,7 +416,8 @@ intent_routes:
     - 影片渲染
     auto_dispatch:
     - VERIFISUIT_DEMO_VIDEO_ENGINE
-    output_spec: 以 VERIFISUIT_DEMO_VIDEO_ENGINE 執行 Verifisuit Demo Video Engine，硬門禁 ASIL-D 50GB/ZDR。
+    output_spec: 以 VERIFISUIT_DEMO_VIDEO_ENGINE 執行 Verifisuit Demo Video Engine，硬門禁
+      ASIL-D 50GB/ZDR。
   pitch_engine:
     keywords:
     - PG-MOD-PITCH-ENGINE
@@ -364,7 +426,8 @@ intent_routes:
     - pitch_engine
     auto_dispatch:
     - PG-MOD-PITCH-ENGINE
-    output_spec: 以 PG-MOD-PITCH-ENGINE 執行 Pitch Engine，硬門禁 latency_us=1.85, vram_gb=50.0, damping=1.35, zdr_passes=3。
+    output_spec: 以 PG-MOD-PITCH-ENGINE 執行 Pitch Engine，硬門禁 latency_us=1.85, vram_gb=50.0,
+      damping=1.35, zdr_passes=3。
   quantum_router:
     keywords:
     - QUANTUM_ROUTER
@@ -401,164 +464,168 @@ intent_routes:
     output_spec: 以 ZERO_DAY_CLOAK 執行 Zero Day Cloak，硬門禁 ASIL-D 50GB/ZDR。
   mod_omni_contest_creative_engine:
     keywords:
-    - "MOD_OMNI_CONTEST_CREATIVE_ENGINE"
-    - "Omni Contest Creative"
-    - "Omni"
-    - "桌面操控"
-    - "Mod Omni Contest Creative Engine"
+    - MOD_OMNI_CONTEST_CREATIVE_ENGINE
+    - Omni Contest Creative
+    - Omni
+    - 桌面操控
+    - Mod Omni Contest Creative Engine
     auto_dispatch:
-    - "MOD_OMNI_CONTEST_CREATIVE_ENGINE"
-    output_spec: "以 MOD_OMNI_CONTEST_CREATIVE_ENGINE 啟動 Mod Omni Contest Creative Engine，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+    - MOD_OMNI_CONTEST_CREATIVE_ENGINE
+    output_spec: 以 MOD_OMNI_CONTEST_CREATIVE_ENGINE 啟動 Mod Omni Contest Creative Engine，沿用
+      ASIL-D 50GB/3-Pass ZDR 硬門禁。
   mod_solidworks_export_engine:
     keywords:
-    - "MOD_SOLIDWORKS_EXPORT_ENGINE"
-    - "Solidworks Export"
-    - "Solidworks"
-    - "3D 幾何"
-    - "Mod Solidworks Export Engine"
+    - MOD_SOLIDWORKS_EXPORT_ENGINE
+    - Solidworks Export
+    - Solidworks
+    - 3D 幾何
+    - Mod Solidworks Export Engine
     auto_dispatch:
-    - "MOD_SOLIDWORKS_EXPORT_ENGINE"
-    output_spec: "以 MOD_SOLIDWORKS_EXPORT_ENGINE 啟動 Mod Solidworks Export Engine，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+    - MOD_SOLIDWORKS_EXPORT_ENGINE
+    output_spec: 以 MOD_SOLIDWORKS_EXPORT_ENGINE 啟動 Mod Solidworks Export Engine，沿用
+      ASIL-D 50GB/3-Pass ZDR 硬門禁。
   mod_video_render_engine:
     keywords:
-    - "MOD_VIDEO_RENDER_ENGINE"
-    - "Video Render"
-    - "Video"
-    - "影片渲染"
-    - "Mod Video Render Engine"
+    - MOD_VIDEO_RENDER_ENGINE
+    - Video Render
+    - Video
+    - 影片渲染
+    - Mod Video Render Engine
     auto_dispatch:
-    - "MOD_VIDEO_RENDER_ENGINE"
-    output_spec: "以 MOD_VIDEO_RENDER_ENGINE 啟動 Mod Video Render Engine，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+    - MOD_VIDEO_RENDER_ENGINE
+    output_spec: 以 MOD_VIDEO_RENDER_ENGINE 啟動 Mod Video Render Engine，沿用 ASIL-D 50GB/3-Pass
+      ZDR 硬門禁。
   pg_mod_42_sovereign_devsec_cinema:
     keywords:
-    - "PG-MOD-42-SOVEREIGN-DEVSEC-CINEMA"
-    - "Sovereign Devsec Cinema"
-    - "Sovereign"
-    - "影片渲染"
-    - "sovereign_devsec_cinema_ss"
-    - "Sovereign Devsec Cinema Ss"
+    - PG-MOD-42-SOVEREIGN-DEVSEC-CINEMA
+    - Sovereign Devsec Cinema
+    - Sovereign
+    - 影片渲染
+    - sovereign_devsec_cinema_ss
+    - Sovereign Devsec Cinema Ss
     auto_dispatch:
-    - "PG-MOD-42-SOVEREIGN-DEVSEC-CINEMA"
-    output_spec: "以 PG-MOD-42-SOVEREIGN-DEVSEC-CINEMA 啟動 Sovereign Devsec Cinema Ss，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+    - PG-MOD-42-SOVEREIGN-DEVSEC-CINEMA
+    output_spec: 以 PG-MOD-42-SOVEREIGN-DEVSEC-CINEMA 啟動 Sovereign Devsec Cinema Ss，沿用
+      ASIL-D 50GB/3-Pass ZDR 硬門禁。
   pg_mod_46_vehicle_can_emc_hil:
     keywords:
-    - "PG-MOD-46-VEHICLE-CAN-EMC-HIL"
-    - "Vehicle Can Emc"
-    - "Vehicle"
-    - "硬體在環"
-    - "車載匯流排"
-    - "vehicle_can_emc_hil"
+    - PG-MOD-46-VEHICLE-CAN-EMC-HIL
+    - Vehicle Can Emc
+    - Vehicle
+    - 硬體在環
+    - 車載匯流排
+    - vehicle_can_emc_hil
     auto_dispatch:
-    - "PG-MOD-46-VEHICLE-CAN-EMC-HIL"
-    output_spec: "以 PG-MOD-46-VEHICLE-CAN-EMC-HIL 啟動 Vehicle Can Emc Hil，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+    - PG-MOD-46-VEHICLE-CAN-EMC-HIL
+    output_spec: 以 PG-MOD-46-VEHICLE-CAN-EMC-HIL 啟動 Vehicle Can Emc Hil，沿用 ASIL-D
+      50GB/3-Pass ZDR 硬門禁。
   pg_mod_circuit_analyst:
     keywords:
-    - "PG-MOD-CIRCUIT-ANALYST"
-    - "Circuit Analyst"
-    - "Circuit"
-    - "量子運算"
-    - "Pg-Mod-Circuit-Analyst"
+    - PG-MOD-CIRCUIT-ANALYST
+    - Circuit Analyst
+    - Circuit
+    - 量子運算
+    - Pg-Mod-Circuit-Analyst
     auto_dispatch:
-    - "PG-MOD-CIRCUIT-ANALYST"
-    output_spec: "以 PG-MOD-CIRCUIT-ANALYST 啟動 Pg-Mod-Circuit-Analyst，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+    - PG-MOD-CIRCUIT-ANALYST
+    output_spec: 以 PG-MOD-CIRCUIT-ANALYST 啟動 Pg-Mod-Circuit-Analyst，沿用 ASIL-D 50GB/3-Pass
+      ZDR 硬門禁。
   sovereign_fabricator:
     keywords:
-    - "PG-MOD-FACTORY"
-    - "Sovereign Fabricator"
-    - "Sovereign"
-    - "sovereign_fabricator"
+    - PG-MOD-FACTORY
+    - Sovereign Fabricator
+    - Sovereign
+    - sovereign_fabricator
     auto_dispatch:
-    - "PG-MOD-FACTORY"
-    - "MOD_SOVEREIGN_FABRICATOR"
-    output_spec: "以 PG-MOD-FACTORY 與 MOD_SOVEREIGN_FABRICATOR 啟動 Sovereign Fabricator，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+    - PG-MOD-FACTORY
+    - MOD_SOVEREIGN_FABRICATOR
+    output_spec: 以 PG-MOD-FACTORY 與 MOD_SOVEREIGN_FABRICATOR 啟動 Sovereign Fabricator，沿用
+      ASIL-D 50GB/3-Pass ZDR 硬門禁。
   pg_mod_neural_feedback:
     keywords:
-    - "PG-MOD-NEURAL-FEEDBACK"
-    - "Neural Feedback Synapse"
-    - "Neural"
-    - "neural_feedback_synapse"
+    - PG-MOD-NEURAL-FEEDBACK
+    - Neural Feedback Synapse
+    - Neural
+    - neural_feedback_synapse
     auto_dispatch:
-    - "PG-MOD-NEURAL-FEEDBACK"
-    output_spec: "以 PG-MOD-NEURAL-FEEDBACK 啟動 Neural Feedback Synapse，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+    - PG-MOD-NEURAL-FEEDBACK
+    output_spec: 以 PG-MOD-NEURAL-FEEDBACK 啟動 Neural Feedback Synapse，沿用 ASIL-D 50GB/3-Pass
+      ZDR 硬門禁。
   pg_mod_phys_actuated_autonomy:
     keywords:
-    - "PG-MOD-PHYS-ACTUATED-AUTONOMY"
-    - "Physical Actuated Autonomy"
-    - "Physical"
-    - "馬達控制"
-    - "physical_actuated_autonomy"
+    - PG-MOD-PHYS-ACTUATED-AUTONOMY
+    - Physical Actuated Autonomy
+    - Physical
+    - 馬達控制
+    - physical_actuated_autonomy
     auto_dispatch:
-    - "PG-MOD-PHYS-ACTUATED-AUTONOMY"
-    output_spec: "以 PG-MOD-PHYS-ACTUATED-AUTONOMY 啟動 Physical Actuated Autonomy，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+    - PG-MOD-PHYS-ACTUATED-AUTONOMY
+    output_spec: 以 PG-MOD-PHYS-ACTUATED-AUTONOMY 啟動 Physical Actuated Autonomy，沿用
+      ASIL-D 50GB/3-Pass ZDR 硬門禁。
   pg_mod_phys_quad_titan:
     keywords:
-    - "PG-MOD-PHYS-QUAD-TITAN"
-    - "Physical Quad Titan"
-    - "Physical"
-    - "physical_quad_titan"
+    - PG-MOD-PHYS-QUAD-TITAN
+    - Physical Quad Titan
+    - Physical
+    - physical_quad_titan
     auto_dispatch:
-    - "PG-MOD-PHYS-QUAD-TITAN"
-    output_spec: "以 PG-MOD-PHYS-QUAD-TITAN 啟動 Physical Quad Titan，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+    - PG-MOD-PHYS-QUAD-TITAN
+    output_spec: 以 PG-MOD-PHYS-QUAD-TITAN 啟動 Physical Quad Titan，沿用 ASIL-D 50GB/3-Pass
+      ZDR 硬門禁。
   pg_mod_physical_foundation:
     keywords:
-    - "PG-MOD-PHYSICAL-FOUNDATION"
-    - "Physical Foundation"
-    - "Physical"
-    - "Pg-Mod-Physical-Foundation"
+    - PG-MOD-PHYSICAL-FOUNDATION
+    - Physical Foundation
+    - Physical
+    - Pg-Mod-Physical-Foundation
     auto_dispatch:
-    - "PG-MOD-PHYSICAL-FOUNDATION"
-    output_spec: "以 PG-MOD-PHYSICAL-FOUNDATION 啟動 Pg-Mod-Physical-Foundation，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
+    - PG-MOD-PHYSICAL-FOUNDATION
+    output_spec: 以 PG-MOD-PHYSICAL-FOUNDATION 啟動 Pg-Mod-Physical-Foundation，沿用 ASIL-D
+      50GB/3-Pass ZDR 硬門禁。
   pg_mod_video_aftermath_studio:
     keywords:
-    - "PG-MOD-VIDEO-AFTERMATH-STUDIO"
-    - "Sovereign 60Fps Video"
-    - "Sovereign"
-    - "影片渲染"
-    - "文書排版"
-    - "aftermath_demo_video_engine"
+    - PG-MOD-VIDEO-AFTERMATH-STUDIO
+    - Sovereign 60Fps Video
+    - Sovereign
+    - 影片渲染
+    - 文書排版
+    - aftermath_demo_video_engine
     auto_dispatch:
-    - "PG-MOD-VIDEO-AFTERMATH-STUDIO"
-    output_spec: "以 PG-MOD-VIDEO-AFTERMATH-STUDIO 啟動 Sovereign 60FPS Video Storyboard, Vector Forensics Renderer, and 80% Title-Safe Typography Gate，沿用 ASIL-D 50GB/3-Pass ZDR 硬門禁。"
-  unified_cad_omni_pg:
+    - PG-MOD-VIDEO-AFTERMATH-STUDIO
+    output_spec: 以 PG-MOD-VIDEO-AFTERMATH-STUDIO 啟動 Sovereign 60FPS Video Storyboard,
+      Vector Forensics Renderer, and 80% Title-Safe Typography Gate，沿用 ASIL-D 50GB/3-Pass
+      ZDR 硬門禁。
+  local_studio_suite_pg95:
     keywords:
-    - 整合CAD
-    - 三軌CAD
-    - DXF加GLB
-    - 零件轉檔三軌
-    - CAD實話狀態
-    - unified cad
-    - omni cad
+    - local dubbing
+    - voice clone
+    - Apple MLX server
+    - oMLX
+    - browser remote desktop
+    - CrossDesk
+    - PG-MOD-95
+    - MOD_LOCAL_STUDIO_SUITE_V1_SS
+    - 本地語音合成
+    - 本地配音
+    - 遠端桌面探測
     auto_dispatch:
-    - MOD_UNIFIED_CAD_OMNI_ENGINE
-    output_spec: 單一任務合約 -> Track A ezdxf DXF 重開驗證 / Track B SolidWorks 缺席即 UNAVAILABLE / Track C mayapy 失敗改原生 GLB 位元組寫出，2-Pass ZDR 0.00 MB。
-
-  analog_feedback_stabilizer_ss:
+    - PG-MOD-95-LOCAL-STUDIO-SUITE
+    output_spec: 商業授權硬門禁 -> VoiceStudio/piper/SAPI 離線語音合成(WAV) -> oMLX(Darwin)/Ollama(qwen2.5:3b)
+      本地推論降級鏈 -> CrossDesk TCP 52888 探測 -> 50GB VRAM / 1.35x 阻尼 + Pre-ZDR Zero-PII
+      + 3-Pass DoD ZDR (0.00 MB)。
+  motion_skills_orchestrator_pg96:
     keywords:
-    - 類比回授
-    - 回授穩定
-    - 相位裕度
-    - 米勒電容
-    - 靜態工作點
-    - 感測器前級
-    - analog feedback
-    - phase margin
+    - Code-as-Motion
+    - 確定性動畫時間軸
+    - 自動看片驗收
+    - Remotion時間軸
+    - GSAP錯開進場
+    - PG-MOD-96
+    - MOD_MOTION_SKILLS_ORCHESTRATOR_V1_SS
     auto_dispatch:
-    - MOD_ANALOG_FEEDBACK_STABILIZER_V2_SS
-    output_spec: 兩極點迴路求解 -> 增益/主極點/米勒倍率/單位增益二分法 -> 33 與 66 百分比稽核點 1.35x 阻尼 -> HIL 無量測源即拒絕合成 -> 3-Pass ZDR 0.00 MB。
-
-  remotion_headless_render_ss:
-    keywords:
-    - 無頭渲染
-    - 參數化影片
-    - JSON轉影片
-    - 逐格截圖
-    - ffprobe驗幀
-    - 安全區像素檢查
-    - headless render
-    - remotion render
-    auto_dispatch:
-    - MOD_REMOTION_HEADLESS_RENDER
-    output_spec: 模型只准寫 JSON -> Chrome headless 逐格 PNG -> IHDR 檢查 + TMR 投票 -> libx264 編碼 -> ffprobe 幀數回讀 -> 真像素安全區 + 12 陷阱 -> 3-Pass ZDR 0.00 MB。
+    - PG-MOD-96-MOTION-SKILLS-ORCHESTRATOR
+    output_spec: 反盲收去重路由 -> 確定性影格插值與1.35x阻尼彈簧 -> 錯開時間軸編排 -> 5點聯絡表抽幀 + Title-Safe/重疊審查
+      -> 50GB VRAM + 3-Pass DoD ZDR (0.00 MB)。
 routes:
 - id: dynamic_charts_and_diagrams
   keywords:
@@ -598,6 +665,9 @@ routes:
   - AutoCAD
   - Maya
   - 3D展廳
+  - 商品台
+  - 商品展示台
+  - 360度展示
   - BOM成本
   - 建模
   - 轉檔
@@ -605,6 +675,7 @@ routes:
   - PG-MOD-26-SYNTHESIS
   - MOD_AUTOCAD_COMPONENT
   - MOD_SOLIDWORKS_EXPORT
+  - PG-MOD-92-AGENT-3D-67JS
 - id: electronics_and_motor
   keywords:
   - 電路
@@ -2475,112 +2546,119 @@ routes:
   - 工具白名單隔離
   - 不可變性門禁
   - RAMDisk門禁
-
-  - id: "agent_desktop_ax_v5_ss"
+  - id: agent_desktop_ax_v5_ss
     keywords:
-      - "免截圖操作"
-      - "幫我背景點這個"
-      - "背景操控電腦"
-      - "不搶滑鼠操作"
-      - "無障礙樹代理"
-      - "agent-desktop"
+    - 免截圖操作
+    - 幫我背景點這個
+    - 背景操控電腦
+    - 不搶滑鼠操作
+    - 無障礙樹代理
+    - agent-desktop
     modules:
-      - "MOD_AGENT_DESKTOP_AX_CORE_V5_SS"
+    - MOD_AGENT_DESKTOP_AX_CORE_V5_SS
     hard_gates:
       vram_limit_gb: 50.0
       damping_factor: 1.35
       confidence_gate: 0.95
-      zdr_sequence: "0xAA -> 0x55 -> 0x00"
-
-  - id: "cognitive_lingua_evolver"
+      zdr_sequence: 0xAA -> 0x55 -> 0x00
+  - id: cognitive_lingua_evolver
     keywords:
-      - "語言改變思維"
-      - "先有語言還是先有思想"
-      - "自動學習模組"
-      - "自我對話學習"
-      - "語言本能進化"
-      - "cognitive-lingua"
+    - 語言改變思維
+    - 先有語言還是先有思想
+    - 自動學習模組
+    - 自我對話學習
+    - 語言本能進化
+    - cognitive-lingua
     modules:
-      - "PG-MOD-81-COGNITIVE-LINGUA-EVOLVER"
+    - PG-MOD-81-COGNITIVE-LINGUA-EVOLVER
     hard_gates:
       vram_limit_gb: 50.0
       damping_factor: 1.35
-      zdr_sequence: "0xAA -> 0x55 -> 0x00"
-
-  - id: "video_cognitive_evolver"
+      zdr_sequence: 0xAA -> 0x55 -> 0x00
+  - id: video_cognitive_evolver
     keywords:
-      - "提煉影片"
-      - "影片昇華"
-      - "影片進化"
-      - "video-evolve"
-      - "影片自學"
-      - "影片提煉核心"
+    - 提煉影片
+    - 影片昇華
+    - 影片進化
+    - video-evolve
+    - 影片自學
+    - 影片提煉核心
     skills:
-      - "video-cognitive-evolver"
+    - video-cognitive-evolver
     hard_gates:
       vram_limit_gb: 50.0
       damping_factor: 1.35
-      zdr_sequence: "0xAA -> 0x55 -> 0x00"
-
-  - id: "space_ai_infomotion_learner"
+      zdr_sequence: 0xAA -> 0x55 -> 0x00
+  - id: space_ai_infomotion_learner
     keywords:
-      - "太空AI機房"
-      - "太空散熱"
-      - "散熱不是晶片"
-      - "動態字幕避讓"
-      - "OpenUSD導出"
-      - "太空資料中心"
-      - "infomotion"
-      - "space-ai"
+    - 太空AI機房
+    - 太空散熱
+    - 散熱不是晶片
+    - 動態字幕避讓
+    - OpenUSD導出
+    - 太空資料中心
+    - infomotion
+    - space-ai
     modules:
-      - "PG-MOD-82-SPACE-AI-INFOMOTION-LEARNER"
+    - PG-MOD-82-SPACE-AI-INFOMOTION-LEARNER
     hard_gates:
       vram_limit_gb: 50.0
       damping_factor: 1.35
-      zdr_sequence: "0xAA -> 0x55 -> 0x00"
-
-  - id: "m_cinematic_custom_scene"
+      zdr_sequence: 0xAA -> 0x55 -> 0x00
+  - id: m_cinematic_custom_scene
     keywords:
-      - "自訂視覺模組"
-      - "4D動態算子"
-      - "OpenUSD導出"
-      - "好萊塢視效"
+    - 自訂視覺模組
+    - 4D動態算子
+    - OpenUSD導出
+    - 好萊塢視效
     modules:
-      - "M_Cinematic_Custom_Scene"
+    - M_Cinematic_Custom_Scene
     hard_gates:
       vram_limit_gb: 50.0
       damping_factor: 1.35
-      zdr_sequence: "0xAA -> 0x55 -> 0x00"
-
-  - id: "blossom_pruning_wisdom_ss"
-    keywords: ["花林修枝", "枯枝剪除", "花瓣SSS", "修枝剪PBR", "JeQTWBxG5nY", "影片模組工廠"]
-    modules: ["M_Cinematic_Blossom_Pruning_Wisdom", "MOD_TELEMETRY_VRAM_GUARD"]
-    hard_gates:
-      vram_limit_gb: 50.0
-      damping_factor: 1.35
-      zdr_sequence: "0xAA -> 0x55 -> 0x00"
-
-  - id: "mod_blossom_pruning_wisdom"
+      zdr_sequence: 0xAA -> 0x55 -> 0x00
+  - id: blossom_pruning_wisdom_ss
     keywords:
-      - "花林修枝"
-      - "枯枝剪除"
-      - "花瓣SSS"
-      - "修枝剪PBR"
-      - "JeQTWBxG5nY"
-      - "影片模組工廠"
-      - "blossom_pruning_wisdom"
-      - "PG-MOD-83"
+    - 花林修枝
+    - 枯枝剪除
+    - 花瓣SSS
+    - 修枝剪PBR
+    - JeQTWBxG5nY
+    - 影片模組工廠
     modules:
-      - "mod_blossom_pruning_wisdom"
+    - M_Cinematic_Blossom_Pruning_Wisdom
+    - MOD_TELEMETRY_VRAM_GUARD
     hard_gates:
       vram_limit_gb: 50.0
       damping_factor: 1.35
-      zdr_sequence: "0xAA -> 0x55 -> 0x00"
-
-  - id: "knowledge_provenance_hud_chain"
-    keywords: ["知識庫海關", "戰情看板鑑識", "洗稿攔截", "入庫過濾"]
-    modules: ["PG-MOD-SS-PROVENANCE-SOVEREIGN", "PG-MOD-26-KNOWLEDGE", "MOD_TELEMETRY_VRAM_GUARD"]
-  - id: "dock_mod_agentic_kyc_forensics"
+      zdr_sequence: 0xAA -> 0x55 -> 0x00
+  - id: mod_blossom_pruning_wisdom
+    keywords:
+    - 花林修枝
+    - 枯枝剪除
+    - 花瓣SSS
+    - 修枝剪PBR
+    - JeQTWBxG5nY
+    - 影片模組工廠
+    - blossom_pruning_wisdom
+    - PG-MOD-83
+    modules:
+    - mod_blossom_pruning_wisdom
+    hard_gates:
+      vram_limit_gb: 50.0
+      damping_factor: 1.35
+      zdr_sequence: 0xAA -> 0x55 -> 0x00
+  - id: knowledge_provenance_hud_chain
+    keywords:
+    - 知識庫海關
+    - 戰情看板鑑識
+    - 洗稿攔截
+    - 入庫過濾
+    modules:
+    - PG-MOD-SS-PROVENANCE-SOVEREIGN
+    - PG-MOD-26-KNOWLEDGE
+    - MOD_TELEMETRY_VRAM_GUARD
+  - id: dock_mod_agentic_kyc_forensics
     drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_AGENTIC_KYC_FORENSICS
     keywords:
     - 合規驗證
@@ -2593,7 +2671,6 @@ routes:
     - 3-Pass ZDR
     modules:
     - MOD_AGENTIC_KYC_FORENSICS
-
   - id: dock_pg_mod_84_vna_phy_oracle
     drawer: 04_功能模組庫_Level2_Modules/mod_vna_phy_impedance
     keywords:
@@ -2613,8 +2690,8 @@ routes:
     - 自諧振SRF
     - Shunt-Thru
     - 毫歐姆阻抗
-    modules: [PG-MOD-84-VNA-PHY-ORACLE]
-
+    modules:
+    - PG-MOD-84-VNA-PHY-ORACLE
   pcb_enclosure_v3_ss:
     keywords:
     - 電路板外殼
@@ -2628,8 +2705,8 @@ routes:
     auto_dispatch:
     - PG-MOD-50-PCB-ENCLOSURE-V3-SS
     - PG-MOD-49-KICAD-MCP-AUTOPCB
-    output_spec: STEP ingest -> TMR vote -> damped shell -> STL + STEP + BOM, 3-Pass ZDR 0.00 MB.
-
+    output_spec: STEP ingest -> TMR vote -> damped shell -> STL + STEP + BOM, 3-Pass
+      ZDR 0.00 MB.
   masyaf_execution_counter_pg85:
     keywords:
     - 馬西亞夫反擊處決
@@ -2639,8 +2716,8 @@ routes:
     - PG-MOD-85
     auto_dispatch:
     - PG-MOD-85-MASYAF-EXECUTION-COUNTER
-    output_spec: Rust 雙軌 4D 運動學、Root/關節解耦、XPBD 12 節點繩索張力、落地雪塵衝擊波與 3-Pass DoD ZDR (0.00 MB)。
-
+    output_spec: Rust 雙軌 4D 運動學、Root/關節解耦、XPBD 12 節點繩索張力、落地雪塵衝擊波與 3-Pass DoD ZDR (0.00
+      MB)。
   hackathon_daily_anchor_pg86:
     keywords:
     - 新比賽
@@ -2655,39 +2732,71 @@ routes:
     - MOD_72_RAPID_STRIKE
     - MOD_74_MACRO_COMPACTOR
     - MOD_73_PITCH_ENGINE
-    output_spec: 賽事自動攝取 -> 技術剝殼動作原語 -> >=3 日常高痛點配對 -> 封面與前30秒 0 架構術語門禁 -> Build-Ship-Shape + MOD_72/74/73 交接包 + 3-Pass ZDR (0.00 MB)。
-- id: unified_cad_omni_pg
-  keywords:
-  - 整合CAD
-  - 三軌CAD
-  - DXF加GLB
-  - 零件轉檔三軌
-  - CAD實話狀態
-  - unified cad
-  - omni cad
-  modules:
-  - MOD_UNIFIED_CAD_OMNI_ENGINE
-- id: analog_feedback_stabilizer_ss
-  keywords:
-  - 類比回授
-  - 回授穩定
-  - 相位裕度
-  - 米勒電容
-  - 靜態工作點
-  - 感測器前級
-  - analog feedback
-  - phase margin
-  modules:
-  - MOD_ANALOG_FEEDBACK_STABILIZER_V2_SS
-- id: remotion_headless_render_ss
-  keywords:
-  - 無頭渲染
-  - 參數化影片
-  - JSON轉影片
-  - 逐格截圖
-  - ffprobe驗幀
-  - 安全區像素檢查
-  - headless render
-  - remotion render
-  modules:
-  - MOD_REMOTION_HEADLESS_RENDER
+    output_spec: 賽事自動攝取 -> 技術剝殼動作原語 -> >=3 日常高痛點配對 -> 封面與前30秒 0 架構術語門禁 -> Build-Ship-Shape
+      + MOD_72/74/73 交接包 + 3-Pass ZDR (0.00 MB)。
+  proof_distiller_tcb_pg87:
+    keywords:
+    - 證明壓縮
+    - 壓縮證明
+    - 依賴圖壓縮
+    - 公理審計
+    - 公理白名單
+    - 型別合約門禁
+    - 失敗型別合約
+    - 三箱簡報
+    - 證明審計閘門
+    - TCB驗證
+    - 去黑箱驗收
+    - PG-MOD-87
+    auto_dispatch:
+    - PG-MOD-87-PROOF-DISTILLER
+    output_spec: 起點命題 SHA-256 基線鎖死 -> 公理指紋白名單與禁詞攔截 -> Kahn DAG 停機檢查與關鍵引理壓縮 -> Curry-Howard
+      型別合約門禁 -> 3 盒簡報 + 8% HITL 閘門 + 3-Pass ZDR (0.00 MB)。
+  hallucination_guard_pg88:
+    keywords:
+    - AI幻覺
+    - 防胡說八道
+    - 查來源
+    - 數字必查
+    - 問法中立
+    - 不知道就說不知道
+    - 幻覺診斷
+    - PG-MOD-88
+    auto_dispatch:
+    - PG-MOD-88-HALLUCINATION-GUARD
+    - PG-MOD-87-PROOF-DISTILLER
+    output_spec: 三成因確定性攔截（求像不求對／猜測抑制留白開關／模糊熟悉灰區 0.35~0.80）-> 四大實務硬檢核（點開來源／數字必查／問法中立／重要找真人
+      8% HITL）-> 3 盒簡報 + 1.35x 阻尼 + 3-Pass ZDR (0.00 MB)。
+  edge_ncnn_vision_pg89:
+    keywords:
+    - 邊緣視覺
+    - 樹莓派視覺
+    - NCNN
+    - NCNN高速視覺
+    - Pi5物件追蹤
+    - 雲台追蹤
+    - 雲台阻尼
+    - 雙流視覺
+    - 滑鼠變湯匙
+    - 框體防抖
+    - PG-MOD-89
+    auto_dispatch:
+    - PG-MOD-89-EDGE-NCNN-VISION
+    output_spec: 320x320 FP16 邊緣視覺推論 -> 信心度雙門檻遲滯 (0.55/0.35) 與類別防抖 -> 固定環形緩衝區雙流解耦
+      (Stream A/B) -> 1.35x 剛性阻尼雲台 UART 指令 -> 50GB VRAM / 82C 熱控 / FPS 三重熔斷 + Pre-ZDR
+      Zero-PII + 3-Pass DoD ZDR (0.00 MB)。
+
+- id: local_studio_suite_pg95
+  module_id: PG-MOD-95-LOCAL-STUDIO-SUITE
+  domain: ORCHESTRATOR
+  target_path: 04_功能模組庫_Level2_Modules/完成共接/mod_local_studio_suite
+  aliases:
+  - 本地配音
+  - 聲音克隆
+  - Piper離線語音
+  - 本地大模型
+  - oMLX
+  - 遠端桌面
+  - CrossDesk
+  - PG-MOD-95
+  - MOD_LOCAL_STUDIO_SUITE_V1_SS

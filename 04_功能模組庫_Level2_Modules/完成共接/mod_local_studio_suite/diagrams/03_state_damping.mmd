@@ -1,0 +1,16 @@
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> INGRESS_CHECK: dispatch request
+    INGRESS_CHECK --> LICENSE_BLOCKED: commercial flag unverified
+    INGRESS_CHECK --> PLATFORM_BYPASS: oMLX on non-Darwin
+    INGRESS_CHECK --> STAGING_READY: checks pass and vram < 50.0
+    STAGING_READY --> COMPUTE_NOMINAL: 1.0x
+    COMPUTE_NOMINAL --> DAMPING_135X: checkpoint over threshold
+    DAMPING_135X --> COMPUTE_NOMINAL: load recovers
+    COMPUTE_NOMINAL --> VRAM_MELTDOWN: vram >= 50.0
+    STAGING_READY --> VRAM_MELTDOWN: estimate >= 50.0
+    LICENSE_BLOCKED --> ZDR_PURGE
+    PLATFORM_BYPASS --> ZDR_PURGE
+    VRAM_MELTDOWN --> ZDR_PURGE
+    COMPUTE_NOMINAL --> ZDR_PURGE: task done
+    ZDR_PURGE --> [*]: WORM sealed

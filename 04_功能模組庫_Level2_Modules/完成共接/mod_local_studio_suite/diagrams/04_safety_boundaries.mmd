@@ -1,0 +1,22 @@
+graph LR
+    subgraph RISK["untrusted input"]
+        I1["unlicensed commercial dubbing"]
+        I2["oMLX forced on non-Mac"]
+        I3["remote desktop exposed to WAN"]
+        I4["VRAM blow-up > 50GB"]
+    end
+    subgraph ENC["LAW-ENG-09 enclave"]
+        G1["License Gate"]
+        G2["OS Gate (Darwin only)"]
+        G3["LAN-First Gate"]
+        G4["VRAM Fuse 50GB + 1.35x damping"]
+    end
+    subgraph VAULT["zero-residue vault"]
+        Z1["3-Pass DoD ZDR 0xAA->0x55->0x00"]
+        Z2["WORM SHA-256 receipt"]
+    end
+    I1 --> G1 --> Z1
+    I2 --> G2 --> Z1
+    I3 --> G3 --> Z1
+    I4 --> G4 --> Z1
+    Z1 --> Z2

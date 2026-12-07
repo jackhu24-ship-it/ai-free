@@ -1,0 +1,27 @@
+# PG-MOD-95 real engine binding. Endpoints are probed in order; first live one wins.
+tts:
+  backend_order: [piper, sapi]
+  piper_exe: "C:\\Users\\user\\tools\\piper\\piper\\piper.exe"
+  piper_model: "C:\\Users\\user\\tools\\piper\\voices\\zh_CN-huayan-medium.onnx"
+  sapi_voice: "Microsoft Hanhan Desktop"
+  output_dir: "assets/output"
+  note: "Piper (zh_CN-huayan-medium, 22.05 kHz mono) is the default voice; SAPI is the stock-Windows fallback."
+llm:
+  probe_timeout_s: 2.0
+  request_timeout_s: 90
+  model: "qwen2.5:3b"
+  endpoint_order:
+    - name: omlx
+      base_url: "http://127.0.0.1:8000/v1"
+      native_os: Darwin
+      note: "Apple Silicon only. Never native on Windows/Linux; reachable only as remote endpoint."
+    - name: ollama_fallback
+      base_url: "http://127.0.0.1:11434/v1"
+      native_os: any
+      note: "Local OpenAI-compatible fallback so the lane is functional off-Mac."
+remote:
+  default_port: 52888
+  probe_timeout_s: 3.0
+  cli_package: "@chunkdash/crossdesk-cli"
+  cli_timeout_s: 150
+  note: "CrossDesk direct-IP mode; a live session needs a peer host + 6-char password."

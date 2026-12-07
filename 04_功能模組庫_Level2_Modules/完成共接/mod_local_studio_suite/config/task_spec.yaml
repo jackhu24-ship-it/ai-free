@@ -1,0 +1,32 @@
+module_id: "PG-MOD-95-LOCAL-STUDIO-SUITE"
+alias: "MOD_LOCAL_STUDIO_SUITE_V1_SS"
+version: "1.0.0"
+tier: "SS-TIER"
+domain: "ORCHESTRATOR"
+upstream_sources:
+  voicestudio: "https://github.com/debpalash/VoiceStudio"
+  omlx: "https://github.com/jundot/omlx"
+  crossdesk: "https://github.com/kunkundi/crossdesk"
+hard_gates:
+  max_vram_gb: 50.0
+  damping_factor: 1.35
+  critic_checkpoints: [0.33, 0.66]
+  zdr_wipe_passes: 3
+  zdr_sequence: "0xAA -> 0x55 -> 0x00"
+  kernel_p50_us_max: 1.85
+  voicestudio_require_commercial_license_flag: true
+  omlx_required_os: "Darwin"
+  crossdesk_default_lan_only: true
+engines:
+  voicestudio:
+    role: "local-tts-and-voice-clone"
+    languages: 646
+    license: "NON-COMMERCIAL-DEFAULT"
+  omlx:
+    role: "apple-silicon-llm-server"
+    os_lock: "Darwin"
+    fallback: "graceful-bypass"
+  crossdesk:
+    role: "browser-lan-remote-desktop"
+    transport: "WebRTC"
+    default_scope: "lan-only"

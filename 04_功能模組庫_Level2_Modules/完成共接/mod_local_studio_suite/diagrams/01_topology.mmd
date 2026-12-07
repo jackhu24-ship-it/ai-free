@@ -1,0 +1,16 @@
+graph TD
+    IN["Phase 1: Ingress (engine / OS / license)"] --> G1{"license & platform gate"}
+    G1 -- "commercial unlicensed" --> B1["hard block: refuse paid output"]
+    G1 -- "oMLX on non-macOS" --> B2["graceful bypass -> fallback"]
+    G1 -- "pass" --> ST["Phase 2: Staging & 50.0GB VRAM guard"]
+    ST --> C["Phase 3: Tri-Engine Dispatcher"]
+    C --> K1["VoiceStudio 646-lang TTS / clone"]
+    C --> K2["oMLX MLX server + SSD KV cache"]
+    C --> K3["CrossDesk LAN WebRTC desktop"]
+    K1 --> D{"33%/66% critic"}
+    K2 --> D
+    K3 --> D
+    D -- "overload" --> R["1.35x damping throttle"]
+    D -- "converged" --> GV["Phase 4: Pre-ZDR + 3-Pass ZDR"]
+    R --> GV
+    GV --> W["WORM SHA-256 receipt, 0.00 MB"]
