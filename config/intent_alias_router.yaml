@@ -2800,3 +2800,16 @@ routes:
   - CrossDesk
   - PG-MOD-95
   - MOD_LOCAL_STUDIO_SUITE_V1_SS
+- id: sovereign_apex_learner_pg103
+  module_id: PG-MOD-103-SOVEREIGN-APEX-LEARNER
+  domain: SELF_EVOLVING_LEARNING
+  target_path: 04_功能模組庫_Level2_Modules/完成共接/mod_sovereign_apex_learner
+  aliases:
+  - 極限學習核心
+  - 主權自演化
+  - 自對弈學習
+  - Pre-ZDR蒸餾
+  - 遲滯疲勞下切
+  - 92/8主權閘門
+  - PG-MOD-103
+  - MOD_SOVEREIGN_APEX_LEARNER

@@ -1,0 +1,32 @@
+module_identification:
+  module_id: "PG-MOD-103-SOVEREIGN-APEX-LEARNER"
+  drawer_name: "mod_sovereign_apex_learner"
+  tier: "SS-TIER"
+  sandbox_path: "C:/Users/user/mirror_sandbox/mod_sovereign_apex_learner"
+  mother_repo_path: "G:/\u6211\u7684\u96F2\u7AEF\u786C\u789F/260803_opencode/04_\u529F\u80FD\u6A21\u7D44\u5EAB_Level2_Modules/\u5B8C\u6210\u5171\u63A5/mod_sovereign_apex_learner"
+
+hard_gates:
+  max_ingress_latency_us: 1.85
+  vram_hard_limit_gb: 50.0
+  rigid_damping_factor: 1.35
+  critic_checkpoints: [0.33, 0.66]
+  confidence_threshold: 0.95
+  max_loop_depth: 12
+  fatigue_warn_threshold: 0.75
+  fatigue_downshift_threshold: 0.90
+  zdr_wipe_passes: ["0xAA", "0x55", "0x00"]
+  zdr_residual_target_mb: 0.00
+
+rtm_traceability:
+  - req_id: "REQ-APEX-01"
+    description: "Enforce finite ingress, axiom whitelist and 50.0 GB VRAM hard circuit breaker"
+    verified_by: "src/kernels/apex_damping_zdr_kernel.py"
+  - req_id: "REQ-APEX-02"
+    description: "Apply 1.35x rigid damping and hysteresis fatigue downshift at 33/66 checkpoints"
+    verified_by: "src/engine/hysteresis_fatigue_controller.py"
+  - req_id: "REQ-APEX-03"
+    description: "Pre-ZDR zero-PII skill distillation and 3-Pass ZDR physical wipe (0.00 MB residual)"
+    verified_by: "src/runner.py"
+  - req_id: "REQ-APEX-04"
+    description: "92 percent autonomous execution versus 8 percent sovereign approval gate"
+    verified_by: "src/engine/apex_learning_orchestrator.py"

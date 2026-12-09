@@ -1,0 +1,36 @@
+graph TD
+    subgraph Sources["Four Acquisition and Evolution Channels"]
+        S1["External Docs / Video / URL Ingestion"]
+        S2["Gap Self-Bootstrap / Mirror Sandbox"]
+        S3["Idle Counterfactual / Chaos Simulation"]
+        S4["HITL Co-Learning / SIL-HIL Telemetry"]
+    end
+
+    subgraph Core["PG-MOD-103-SOVEREIGN-APEX-LEARNER"]
+        P1["Phase 1: Ingress<br/>Type Contract + Axiom Whitelist"]
+        P2["Phase 2: Staging<br/>Static Slab + 50.0 GB VRAM Guard"]
+        P3["Phase 3: Compute<br/>Dual-Track Kernel + 33/66 Checkpoint + 1.35x Damping"]
+        Gate{"92% Autonomous vs 8% Sovereign Gate"}
+        Distill["Pre-ZDR Sanitized Skill Distiller<br/>(distilled_skills_ss.jsonl)"]
+        P4["Phase 4: Governance<br/>3-Pass ZDR (0xAA->0x55->0x00) + SHA-256 WORM"]
+    end
+
+    subgraph Fallback["Meltdown and Sovereign Lock"]
+        HITL["8% Sovereign Approval Lock"]
+        EStop["Hard VRAM E-STOP"]
+    end
+
+    S1 --> P1
+    S2 --> P1
+    S3 --> P1
+    S4 --> P1
+    P1 -->|Valid| P2
+    P1 -->|Violation or Forbidden Axiom| HITL
+    P2 -->|VRAM < 50.0 GB| P3
+    P2 -->|VRAM >= 50.0 GB| EStop
+    P3 --> Gate
+    Gate -->|Low Confidence or Loop Surge| HITL
+    Gate -->|Nominal High Confidence| Distill
+    HITL --> P4
+    EStop --> P4
+    Distill --> P4

@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    participant Caller as Caller / Sandbox Pipeline
+    participant P1 as Phase 1: Ingress and Axiom Gate
+    participant P2 as Phase 2: Staging and VRAM Guard
+    participant P3 as Phase 3: Apex Kernel (1.35x and Hysteresis)
+    participant Distill as Pre-ZDR Distiller
+    participant P4 as Phase 4: 3-Pass ZDR and WORM
+
+    Caller->>P1: Submit task payload, step_ratio, confidence and telemetry
+    P1->>P1: Verify finite values, Pure ASCII and Axiom Whitelist
+    alt Contract Violation or Confidence < 0.95
+        P1-->>P4: Lock 8% Sovereign Gate and trigger ZDR wipe
+    else Ingress Approved
+        P1->>P2: Verify static slab and 50.0 GB VRAM ceiling
+        alt VRAM >= 50.0 GB
+            P2-->>P4: Trip hard circuit breaker and wipe buffer
+        else VRAM Safe
+            P2->>P3: Execute core learning and fatigue integration
+            alt Checkpoint 33/66 or Fatigue / Surge Exceeded
+                P3->>P3: Apply 1.35x rigid damping and phase-shift downshift
+            end
+            P3->>Distill: Emit zero-PII rule signature and damping scalar
+            Distill->>P4: Commit abstracted skill to JSONL ledger
+            P4->>P4: Execute 3-pass overwrite and seal SHA-256
+            P4-->>Caller: Return verdict, 0.00 MB residual and WORM receipt
+        end
+    end

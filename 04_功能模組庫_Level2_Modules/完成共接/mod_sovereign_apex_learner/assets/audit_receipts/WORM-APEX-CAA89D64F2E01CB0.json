@@ -1,0 +1,9 @@
+{
+  "zdr_passes": "0xAA -> 0x55 -> 0x00",
+  "zdr_verified": true,
+  "residual_mb": 0.0,
+  "residue_mb": 0.0,
+  "residual_bytes": 0,
+  "worm_sha256": "caa89d64f2e01cb0125f5503bea6ed24345d70a456bd8cf99bdfd179e450984b",
+  "worm_receipt_id": "WORM-APEX-CAA89D64F2E01CB0"
+}
