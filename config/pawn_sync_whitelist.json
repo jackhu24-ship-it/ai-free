@@ -16,7 +16,8 @@
     "AGENTS8.md",
     "pitfalls.md",
     "handoff.md",
-    "04_功能模組庫_Level2_Modules/"
+    "04_功能模組庫_Level2_Modules/",
+    "09_DemoVideo_Factory/"
   ],
   "deny_dirs": [
     ".git",

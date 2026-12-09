@@ -1,0 +1,341 @@
+{
+  "schema": "pg.style_spec/1.0",
+  "genome_version": "1.1.0",
+  "generated_at": "2026-12-09T08:41:25",
+  "input": {
+    "title": "Physical Engineering's Last Exam",
+    "brief_chars": 323,
+    "brief_excerpt": "Kaggle competition, $400,000 prize. Solve physical engineering problems: mechanics, thermodynamics, materials, and system modelling. Submit predictions scored on a hidden test set with a public and private leaderboard. A",
+    "platform": "kaggle",
+    "platform_label": "Kaggle（數據科學競賽）",
+    "duration_s": 75.0,
+    "fps": 30
+  },
+  "detected": {
+    "domains": {},
+    "top_evidence": {
+      "dashboard_live": [
+        "leaderboard",
+        "accuracy",
+        "rmse",
+        "validation"
+      ]
+    }
+  },
+  "ranking": [
+    {
+      "pack": "dashboard_live",
+      "label": "即時儀表板",
+      "renderer": "s_dashboard",
+      "renderer_ready": false,
+      "score": 0.9926,
+      "raw_score": 0.9926,
+      "parts": {
+        "fit": 1.0,
+        "judge": 1.0,
+        "tone": 0.977,
+        "formality": 0.98,
+        "legibility": 0.98
+      },
+      "evidence": [
+        {
+          "kw": "leaderboard",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "accuracy",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "rmse",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "validation",
+          "w": 1.609,
+          "in_title": false
+        }
+      ],
+      "hit_count": 4,
+      "blocked_by": null,
+      "rank": 1
+    },
+    {
+      "pack": "terminal_native",
+      "label": "終端機原生",
+      "renderer": "s_terminal",
+      "renderer_ready": false,
+      "score": 0.6623,
+      "raw_score": 0.6623,
+      "parts": {
+        "fit": 0.452,
+        "judge": 0.7,
+        "tone": 0.883,
+        "formality": 0.78,
+        "legibility": 0.96
+      },
+      "evidence": [
+        {
+          "kw": "reproducible",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "pipeline",
+          "w": 1.299,
+          "in_title": false
+        }
+      ],
+      "hit_count": 2,
+      "blocked_by": null,
+      "rank": 2
+    },
+    {
+      "pack": "dark_hud",
+      "label": "Dark HUD 科技感",
+      "renderer": "s1_hud",
+      "renderer_ready": true,
+      "score": 0.6485,
+      "raw_score": 0.6485,
+      "parts": {
+        "fit": 0.25,
+        "judge": 0.85,
+        "tone": 0.967,
+        "formality": 0.93,
+        "legibility": 0.98
+      },
+      "evidence": [
+        {
+          "kw": "test",
+          "w": 1.609,
+          "in_title": false
+        }
+      ],
+      "hit_count": 1,
+      "blocked_by": null,
+      "rank": 3
+    },
+    {
+      "pack": "isometric_2p5d",
+      "label": "等角 2.5D 架構",
+      "renderer": "s_iso",
+      "renderer_ready": true,
+      "score": 0.6048,
+      "raw_score": 0.6048,
+      "parts": {
+        "fit": 0.452,
+        "judge": 0.35,
+        "tone": 0.95,
+        "formality": 1.0,
+        "legibility": 0.94
+      },
+      "evidence": [
+        {
+          "kw": "system",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "pipeline",
+          "w": 1.299,
+          "in_title": false
+        }
+      ],
+      "hit_count": 2,
+      "blocked_by": null,
+      "rank": 4
+    },
+    {
+      "pack": "editorial_news",
+      "label": "新聞紀錄片",
+      "renderer": "s_editorial",
+      "renderer_ready": false,
+      "score": 0.4686,
+      "raw_score": 0.4686,
+      "parts": {
+        "fit": 0.25,
+        "judge": 0.35,
+        "tone": 0.707,
+        "formality": 0.84,
+        "legibility": 0.91
+      },
+      "evidence": [
+        {
+          "kw": "public",
+          "w": 1.609,
+          "in_title": false
+        }
+      ],
+      "hit_count": 1,
+      "blocked_by": null,
+      "rank": 5
+    },
+    {
+      "pack": "cyber_neon",
+      "label": "賽博霓虹 / 故障",
+      "renderer": "s3_cyber",
+      "renderer_ready": true,
+      "score": 0.3635,
+      "raw_score": 0.3635,
+      "parts": {
+        "fit": 0.0,
+        "judge": 0.35,
+        "tone": 0.8,
+        "formality": 0.68,
+        "legibility": 0.88
+      },
+      "evidence": [],
+      "hit_count": 0,
+      "blocked_by": null,
+      "rank": 6
+    },
+    {
+      "pack": "vhs_retro",
+      "label": "復古 VHS / 80s",
+      "renderer": "s_vhs",
+      "renderer_ready": false,
+      "score": 0.3401,
+      "raw_score": 0.3401,
+      "parts": {
+        "fit": 0.0,
+        "judge": 0.35,
+        "tone": 0.777,
+        "formality": 0.58,
+        "legibility": 0.78
+      },
+      "evidence": [],
+      "hit_count": 0,
+      "blocked_by": null,
+      "rank": 7
+    },
+    {
+      "pack": "keynote_minimal",
+      "label": "Keynote 極簡",
+      "renderer": "s2_keynote",
+      "renderer_ready": true,
+      "score": 0.3356,
+      "raw_score": 0.3356,
+      "parts": {
+        "fit": 0.0,
+        "judge": 0.35,
+        "tone": 0.527,
+        "formality": 0.8,
+        "legibility": 0.89
+      },
+      "evidence": [],
+      "hit_count": 0,
+      "blocked_by": null,
+      "rank": 8
+    }
+  ],
+  "chosen": {
+    "pack": "dashboard_live",
+    "label": "即時儀表板",
+    "score": 0.9926,
+    "renderer": "s_dashboard",
+    "renderer_ready": false,
+    "palette": {
+      "bg": "#060B0A",
+      "fg": "#E9FFF6",
+      "dim": "#6B8579",
+      "accent": [
+        "#22E3A0",
+        "#FFC457"
+      ],
+      "warn": "#FF6B6B"
+    },
+    "type": {
+      "display": "Bahnschrift",
+      "body": "Segoe UI",
+      "mono": "Consolas",
+      "casing": "upper",
+      "title_pt": 88,
+      "body_pt": 32
+    },
+    "motion": {
+      "enter": "counter_rollup",
+      "ease": "out_expo",
+      "stagger_ms": 55,
+      "grid": true,
+      "scanline": false
+    },
+    "narration": {
+      "voice": "en-US-AndrewNeural",
+      "tone": "數據播報、每個形容詞都要有數字撐腰",
+      "number_first": true,
+      "sentences_max": 13,
+      "avoid": [
+        "無數據形容詞"
+      ]
+    },
+    "bed": "data tick + drone",
+    "best_for": "監控 / 效能 / 壓測 / 風控 / 任何 KPI 導向",
+    "risk": "若無真實遙測數據，會變成假儀表板",
+    "traits": {
+      "density": 0.8,
+      "energy": 0.55,
+      "trust": 0.84,
+      "formality": 0.7,
+      "brightness": 0.08,
+      "legibility": 0.82,
+      "motion_damping": 1.35
+    }
+  },
+  "storyboard": {
+    "mix": "technical",
+    "slots": [
+      {
+        "slot": "intro",
+        "job": "冷開場：先丟最硬的數字",
+        "pack": "dashboard_live",
+        "label": "即時儀表板",
+        "renderer": "s_dashboard",
+        "renderer_ready": false,
+        "share": 0.15,
+        "seconds": 11.25,
+        "frames": 338
+      },
+      {
+        "slot": "body",
+        "job": "硬證據主場",
+        "pack": "dashboard_live",
+        "label": "即時儀表板",
+        "renderer": "s_dashboard",
+        "renderer_ready": false,
+        "share": 0.65,
+        "seconds": 48.75,
+        "frames": 1462
+      },
+      {
+        "slot": "outro",
+        "job": "收斂成一句人話",
+        "pack": "terminal_native",
+        "label": "終端機原生",
+        "renderer": "s_terminal",
+        "renderer_ready": false,
+        "share": 0.2,
+        "seconds": 15.0,
+        "frames": 450
+      }
+    ],
+    "total_seconds": 75.0,
+    "total_frames": 2250
+  },
+  "guards": {
+    "triggered": [],
+    "blocked_packs": {},
+    "rules": [
+      "正文對比 >= 4.5:1，字級 >= 18pt",
+      "所有文字距邊 >= 110px（1920x1080）",
+      "國際賽交付版 CJK 字元 = 0（含字幕）",
+      "cyber_neon 佔片長 <= 30%（保護觀看耐力）"
+    ]
+  },
+  "warnings": [
+    "renderer 's_dashboard' 尚未實作；視覺契約仍完整產出，可先用 s1_hud/s2_keynote 近似，或依 spec 補實作（新增 pack 不必改路由）"
+  ],
+  "id": "36"
+}

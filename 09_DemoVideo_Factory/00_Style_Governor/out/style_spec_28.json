@@ -1,0 +1,372 @@
+{
+  "schema": "pg.style_spec/1.0",
+  "genome_version": "1.1.0",
+  "generated_at": "2026-12-09T08:41:25",
+  "input": {
+    "title": "QNX Global Hackathon",
+    "brief_chars": 408,
+    "brief_excerpt": "Build with QNX real-time RTOS for automotive and safety-critical embedded systems. Requirements: deterministic latency, ISO 26262 ASIL-D functional safety, embedded firmware on a QNX target, hardware integration with sen",
+    "platform": "devpost",
+    "platform_label": "Devpost（企業獎金賽）",
+    "duration_s": 60.0,
+    "fps": 30
+  },
+  "detected": {
+    "domains": {
+      "hardware": [
+        "rtos",
+        "embedded",
+        "firmware",
+        "ecu",
+        "automotive"
+      ]
+    },
+    "top_evidence": {
+      "isometric_2p5d": [
+        "architecture",
+        "system",
+        "hardware",
+        "integration",
+        "rtos",
+        "embedded",
+        "firmware",
+        "asil"
+      ]
+    }
+  },
+  "ranking": [
+    {
+      "pack": "isometric_2p5d",
+      "label": "等角 2.5D 架構",
+      "renderer": "s_iso",
+      "renderer_ready": true,
+      "score": 0.878,
+      "raw_score": 0.878,
+      "parts": {
+        "fit": 1.0,
+        "judge": 0.85,
+        "tone": 0.747,
+        "formality": 0.84,
+        "legibility": 0.85
+      },
+      "evidence": [
+        {
+          "kw": "architecture",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "system",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "hardware",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "integration",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "rtos",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "embedded",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "firmware",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "asil",
+          "w": 1.609,
+          "in_title": false
+        }
+      ],
+      "hit_count": 10,
+      "blocked_by": null,
+      "rank": 1
+    },
+    {
+      "pack": "keynote_minimal",
+      "label": "Keynote 極簡",
+      "renderer": "s2_keynote",
+      "renderer_ready": true,
+      "score": 0.6635,
+      "raw_score": 0.6635,
+      "parts": {
+        "fit": 0.0,
+        "judge": 1.0,
+        "tone": 0.81,
+        "formality": 0.96,
+        "legibility": 0.98
+      },
+      "evidence": [],
+      "hit_count": 0,
+      "blocked_by": null,
+      "rank": 2
+    },
+    {
+      "pack": "dark_hud",
+      "label": "Dark HUD 科技感",
+      "renderer": "s1_hud",
+      "renderer_ready": true,
+      "score": 0.5872,
+      "raw_score": 0.5872,
+      "parts": {
+        "fit": 0.204,
+        "judge": 0.7,
+        "tone": 0.717,
+        "formality": 0.77,
+        "legibility": 0.93
+      },
+      "evidence": [
+        {
+          "kw": "latency",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "deterministic",
+          "w": 1.609,
+          "in_title": false
+        }
+      ],
+      "hit_count": 2,
+      "blocked_by": null,
+      "rank": 3
+    },
+    {
+      "pack": "editorial_news",
+      "label": "新聞紀錄片",
+      "renderer": "s_editorial",
+      "renderer_ready": false,
+      "score": 0.5241,
+      "raw_score": 0.5241,
+      "parts": {
+        "fit": 0.102,
+        "judge": 0.35,
+        "tone": 0.923,
+        "formality": 1.0,
+        "legibility": 1.0
+      },
+      "evidence": [
+        {
+          "kw": "safety",
+          "w": 1.609,
+          "in_title": false
+        }
+      ],
+      "hit_count": 1,
+      "blocked_by": null,
+      "rank": 4
+    },
+    {
+      "pack": "dashboard_live",
+      "label": "即時儀表板",
+      "renderer": "s_dashboard",
+      "renderer_ready": false,
+      "score": 0.4761,
+      "raw_score": 0.4761,
+      "parts": {
+        "fit": 0.184,
+        "judge": 0.35,
+        "tone": 0.693,
+        "formality": 0.82,
+        "legibility": 0.89
+      },
+      "evidence": [
+        {
+          "kw": "performance",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "real-time",
+          "w": 1.299,
+          "in_title": false
+        }
+      ],
+      "hit_count": 2,
+      "blocked_by": null,
+      "rank": 5
+    },
+    {
+      "pack": "terminal_native",
+      "label": "終端機原生",
+      "renderer": "s_terminal",
+      "renderer_ready": false,
+      "score": 0.4206,
+      "raw_score": 0.4206,
+      "parts": {
+        "fit": 0.102,
+        "judge": 0.35,
+        "tone": 0.7,
+        "formality": 0.62,
+        "legibility": 0.87
+      },
+      "evidence": [
+        {
+          "kw": "build",
+          "w": 1.609,
+          "in_title": false
+        }
+      ],
+      "hit_count": 1,
+      "blocked_by": null,
+      "rank": 6
+    },
+    {
+      "pack": "cyber_neon",
+      "label": "賽博霓虹 / 故障",
+      "renderer": "s3_cyber",
+      "renderer_ready": true,
+      "score": 0.3576,
+      "raw_score": 0.3576,
+      "parts": {
+        "fit": 0.0,
+        "judge": 0.35,
+        "tone": 0.637,
+        "formality": 0.52,
+        "legibility": 0.79
+      },
+      "evidence": [],
+      "hit_count": 0,
+      "blocked_by": null,
+      "rank": 7
+    },
+    {
+      "pack": "vhs_retro",
+      "label": "復古 VHS / 80s",
+      "renderer": "s_vhs",
+      "renderer_ready": false,
+      "score": 0.351,
+      "raw_score": 0.351,
+      "parts": {
+        "fit": 0.0,
+        "judge": 0.35,
+        "tone": 0.76,
+        "formality": 0.42,
+        "legibility": 0.69
+      },
+      "evidence": [],
+      "hit_count": 0,
+      "blocked_by": null,
+      "rank": 8
+    }
+  ],
+  "chosen": {
+    "pack": "isometric_2p5d",
+    "label": "等角 2.5D 架構",
+    "score": 0.878,
+    "renderer": "s_iso",
+    "renderer_ready": true,
+    "palette": {
+      "bg": "#071019",
+      "fg": "#E6F1FF",
+      "dim": "#6E88A6",
+      "accent": [
+        "#3B82F6",
+        "#35E0FF"
+      ],
+      "warn": "#FFB020"
+    },
+    "type": {
+      "display": "Bahnschrift",
+      "body": "Segoe UI",
+      "mono": "Consolas",
+      "casing": "upper",
+      "title_pt": 92,
+      "body_pt": 32
+    },
+    "motion": {
+      "enter": "iso_slide",
+      "ease": "out_cubic",
+      "stagger_ms": 60,
+      "grid": true,
+      "scanline": false
+    },
+    "narration": {
+      "voice": "en-US-AndrewNeural",
+      "tone": "總工程師、先講系統再講零件、帶方向詞",
+      "number_first": false,
+      "sentences_max": 15,
+      "avoid": [
+        "行銷詞",
+        "模糊量詞"
+      ]
+    },
+    "bed": "low drone + soft pulses",
+    "best_for": "系統架構、硬體、車規、多模組總裝",
+    "risk": "必須是真實架構；畫錯比不畫更糟",
+    "traits": {
+      "density": 0.75,
+      "energy": 0.42,
+      "trust": 0.82,
+      "formality": 0.72,
+      "brightness": 0.12,
+      "legibility": 0.78,
+      "motion_damping": 1.35
+    }
+  },
+  "storyboard": {
+    "mix": "technical",
+    "slots": [
+      {
+        "slot": "intro",
+        "job": "冷開場：先丟最硬的數字",
+        "pack": "isometric_2p5d",
+        "label": "等角 2.5D 架構",
+        "renderer": "s_iso",
+        "renderer_ready": true,
+        "share": 0.15,
+        "seconds": 9.0,
+        "frames": 270
+      },
+      {
+        "slot": "body",
+        "job": "硬證據主場",
+        "pack": "isometric_2p5d",
+        "label": "等角 2.5D 架構",
+        "renderer": "s_iso",
+        "renderer_ready": true,
+        "share": 0.65,
+        "seconds": 39.0,
+        "frames": 1170
+      },
+      {
+        "slot": "outro",
+        "job": "收斂成一句人話",
+        "pack": "keynote_minimal",
+        "label": "Keynote 極簡",
+        "renderer": "s2_keynote",
+        "renderer_ready": true,
+        "share": 0.2,
+        "seconds": 12.0,
+        "frames": 360
+      }
+    ],
+    "total_seconds": 60.0,
+    "total_frames": 1800
+  },
+  "guards": {
+    "triggered": [],
+    "blocked_packs": {},
+    "rules": [
+      "正文對比 >= 4.5:1，字級 >= 18pt",
+      "所有文字距邊 >= 110px（1920x1080）",
+      "國際賽交付版 CJK 字元 = 0（含字幕）",
+      "cyber_neon 佔片長 <= 30%（保護觀看耐力）"
+    ]
+  },
+  "warnings": [],
+  "id": "28"
+}

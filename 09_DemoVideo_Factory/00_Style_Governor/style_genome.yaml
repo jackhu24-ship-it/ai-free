@@ -1,0 +1,278 @@
+# =====================================================================
+# PHANToM GRID :: STYLE GENOME v1.1
+# ---------------------------------------------------------------------
+# 設計原則：
+#   1. 每個 style pack = 一組「可程式化的視覺基因」（不含硬編碼畫面）
+#   2. 新增風格 = 新增一個 pack，路由器與渲染器都不用改
+#   3. 每個 pack 都必須自帶「旁白語氣」與「運動契約」，不只配色
+#   4. parse 端只認欄位，不認 pack 名稱 → 可無限擴充
+# 使用：style_router.py 讀本檔 → 產出 style_spec.json → 渲染器吃 spec
+# =====================================================================
+
+meta:
+  version: "1.1.0"
+  owner: "PHANToM Grid :: 09_DemoVideo_Factory"
+  contract: "pg.style_spec/1.0"
+  fps: 30
+
+# 全體共用基準（pack 未宣告的欄位繼承此處）
+defaults:
+  density: 0.60       # 資訊密度 0..1（畫面塞多少東西）
+  energy: 0.50        # 節奏/動態強度 0..1
+  trust: 0.70         # 可信/嚴肅感 0..1
+  formality: 0.60     # 正式度 0..1
+  brightness: 0.20    # 平均亮度 0..1（暗底=0）
+  legibility: 0.85    # 文字可讀性體質 0..1（設計常數，非量測值）
+  motion_damping: 1.35  # 全軍剛性阻尼常數
+
+# =====================================================================
+# 一、風格基因庫（8 個 pack）
+# =====================================================================
+packs:
+
+  dark_hud:
+    label: "Dark HUD 科技感"
+    renderer: s1_hud
+    renderer_ready: true
+    mix: technical
+    keywords: [wasm, kernel, latency, benchmark, agent, sdk, cli, api, framework, developer,
+               compiler, runtime, throughput, microsecond, millisecond, rust, python, json,
+               repo, test, sandbox, deterministic, wasm32, fuzz]
+    zh_keywords: [延遲, 微秒, 壓測, 沙盒, 可重現, 開源, 工具鏈, 基準, 門禁]
+    traits: {density: 0.85, energy: 0.45, trust: 0.82, formality: 0.65, brightness: 0.10, legibility: 0.86}
+    palette: {bg: "#060A12", fg: "#E8F4FF", dim: "#7C8CA0", accent: ["#35E0FF", "#22E3A0"], warn: "#FFC457"}
+    type: {display: "Bahnschrift", body: "Segoe UI", mono: "Consolas", casing: "upper", title_pt: 96, body_pt: 34}
+    motion: {enter: "wipe_left", ease: "out_expo", stagger_ms: 70, grid: true, scanline: false}
+    narration: {voice: "en-US-AndrewNeural", tone: "冷靜工程師、數字先行、句子 <= 12 字",
+                number_first: true, sentences_max: 14, avoid: [驚嘆號, 行銷形容詞]}
+    bed: "low drone 55Hz + detuned 82Hz"
+    best_for: "Kaggle / 開發者工具 / Agent 賽 / 任何看數字的評審"
+    risk: "商業評審可能覺得偏工程宅"
+
+  keynote_minimal:
+    label: "Keynote 極簡"
+    renderer: s2_keynote
+    renderer_ready: true
+    mix: default
+    keywords: [product, business, saas, customer, enterprise, platform, launch, roi, team,
+               workflow, productivity, pricing, marketplace, brand, ux, onboarding, revenue,
+               user, growth, subscription]
+    zh_keywords: [產品, 商業, 客戶, 團隊, 上線, 營收, 使用者, 品牌, 工作流, 訂閱]
+    traits: {density: 0.30, energy: 0.40, trust: 0.90, formality: 0.92, brightness: 0.92, legibility: 0.95}
+    palette: {bg: "#F7F7F5", fg: "#111113", dim: "#6E7076", accent: ["#111113", "#6E7076"], warn: "#B4532A"}
+    type: {display: "Segoe UI Light", body: "Segoe UI", mono: "Consolas", casing: "title", title_pt: 120, body_pt: 40}
+    motion: {enter: "fade_up", ease: "in_out_sine", stagger_ms: 90, grid: false, scanline: false}
+    narration: {voice: "en-US-AvaNeural", tone: "溫和敘事、一句一賣點、留白 300ms",
+                number_first: false, sentences_max: 18, avoid: [術語堆疊, 縮寫]}
+    bed: "soft sine pad 220Hz / 277Hz"
+    best_for: "Devpost 企業大獎 / 商務評審 / 產品發表感"
+    risk: "資訊密度低，必須靠旁白與留白撐場"
+
+  cyber_neon:
+    label: "賽博霓虹 / 故障"
+    renderer: s3_cyber
+    renderer_ready: true
+    mix: default
+    keywords: [security, threat, attack, adversarial, defense, privacy, encryption, red, team,
+               zero-day, pii, exfiltration, firewall, malware, guard, vault, wallet, audit,
+               ledger, exploit, breach, web3, on-chain, signature]
+    zh_keywords: [資安, 威脅, 攻擊, 防禦, 隱私, 加密, 紅隊, 藍隊, 零日, 洩漏, 稽核, 錢包, 合約]
+    traits: {density: 0.62, energy: 0.88, trust: 0.52, formality: 0.40, brightness: 0.06, legibility: 0.72}
+    palette: {bg: "#05030A", fg: "#F5E9FF", dim: "#8A7FA0", accent: ["#FF2E9A", "#00F0FF"], warn: "#FFD166"}
+    type: {display: "Bahnschrift", body: "Segoe UI", mono: "Consolas", casing: "upper", title_pt: 100, body_pt: 32}
+    motion: {enter: "glitch_cut", ease: "out_quart", stagger_ms: 40, grid: true, scanline: true}
+    narration: {voice: "en-US-GuyNeural", tone: "短促、威脅→反制二拍、重音落在動詞",
+                number_first: true, sentences_max: 10, avoid: [長鋪陳, 學術引用]}
+    bed: "gated synth pulse 110Hz + noise sweeps"
+    best_for: "資安 / 防禦 / 紅藍對抗 / 加密與錢包類"
+    risk: "高刺激視覺，長片易疲勞，建議 <= 30% 片長"
+
+  terminal_native:
+    label: "終端機原生"
+    renderer: s_terminal
+    renderer_ready: false
+    mix: technical
+    keywords: [cli, toolchain, install, package, docker, devops, build, pipeline, command,
+               shell, script, automation, makefile, ci, devcontainer, self-host, self-hosted,
+               reproducible, onboarding-dev, boilerplate, scaffold]
+    zh_keywords: [命令列, 安裝, 部署, 自動化, 腳本, 建置, 自架]
+    traits: {density: 0.70, energy: 0.30, trust: 0.86, formality: 0.50, brightness: 0.05, legibility: 0.80}
+    palette: {bg: "#05070A", fg: "#C6D6F0", dim: "#5C6B85", accent: ["#22E3A0", "#C6D6F0"], warn: "#FFC457"}
+    type: {display: "Consolas", body: "Consolas", mono: "Consolas", casing: "lower", title_pt: 84, body_pt: 30}
+    motion: {enter: "type_on", ease: "linear", stagger_ms: 25, grid: true, scanline: false}
+    narration: {voice: "en-US-BrianNeural", tone: "旁觀式、只念指令與結果、零形容詞",
+                number_first: true, sentences_max: 12, avoid: [形容詞, 願景句]}
+    bed: "keyboard ticks + low hum"
+    best_for: "開發者工具、CLI、Agent harness、可重現性展示"
+    risk: "對非技術評審門檻高"
+
+  isometric_2p5d:
+    label: "等角 2.5D 架構"
+    renderer: s_iso
+    renderer_ready: true
+    mix: technical
+    keywords: [architecture, system, pipeline, microservice, mesh, topology, hardware, module,
+               protocol, network, can, canbus, can-fd, sensor, robot, chip, schematic, integration,
+               rtos, embedded, firmware, iso-26262, asil, real-time, soc, ecu, harness]
+    zh_keywords: [架構, 系統, 模組, 總裝, 硬體, 車規, 感測, 機器人, 線束, 即時, 拓撲]
+    traits: {density: 0.75, energy: 0.42, trust: 0.82, formality: 0.72, brightness: 0.12, legibility: 0.78}
+    palette: {bg: "#071019", fg: "#E6F1FF", dim: "#6E88A6", accent: ["#3B82F6", "#35E0FF"], warn: "#FFB020"}
+    type: {display: "Bahnschrift", body: "Segoe UI", mono: "Consolas", casing: "upper", title_pt: 92, body_pt: 32}
+    motion: {enter: "iso_slide", ease: "out_cubic", stagger_ms: 60, grid: true, scanline: false}
+    narration: {voice: "en-US-AndrewNeural", tone: "總工程師、先講系統再講零件、帶方向詞",
+                number_first: false, sentences_max: 15, avoid: [行銷詞, 模糊量詞]}
+    bed: "low drone + soft pulses"
+    best_for: "系統架構、硬體、車規、多模組總裝"
+    risk: "必須是真實架構；畫錯比不畫更糟"
+
+  dashboard_live:
+    label: "即時儀表板"
+    renderer: s_dashboard
+    renderer_ready: false
+    mix: technical
+    keywords: [telemetry, monitoring, observability, metrics, vram, gpu, real-time, uptime,
+               alert, threshold, dashboard, performance, scaling, chaos, leaderboard, score,
+               accuracy, f1, rmse, validation, public-lb, private-lb, submission]
+    zh_keywords: [監控, 指標, 即時, 看板, 排行榜, 分數, 準確率, 壓測, 閾值]
+    traits: {density: 0.80, energy: 0.55, trust: 0.84, formality: 0.70, brightness: 0.08, legibility: 0.82}
+    palette: {bg: "#060B0A", fg: "#E9FFF6", dim: "#6B8579", accent: ["#22E3A0", "#FFC457"], warn: "#FF6B6B"}
+    type: {display: "Bahnschrift", body: "Segoe UI", mono: "Consolas", casing: "upper", title_pt: 88, body_pt: 32}
+    motion: {enter: "counter_rollup", ease: "out_expo", stagger_ms: 55, grid: true, scanline: false}
+    narration: {voice: "en-US-AndrewNeural", tone: "數據播報、每個形容詞都要有數字撐腰",
+                number_first: true, sentences_max: 13, avoid: [無數據形容詞]}
+    bed: "data tick + drone"
+    best_for: "監控 / 效能 / 壓測 / 風控 / 任何 KPI 導向"
+    risk: "若無真實遙測數據，會變成假儀表板"
+
+  editorial_news:
+    label: "新聞紀錄片"
+    renderer: s_editorial
+    renderer_ready: false
+    mix: narrative
+    keywords: [health, patient, climate, education, social, policy, research, public, impact,
+               accessibility, community, safety, ethics, children, elderly, care, hospital,
+               clinical, triage, wellbeing, nonprofit, sustainability]
+    zh_keywords: [健康, 醫療, 病患, 教育, 社會, 公共, 研究, 影響力, 公益, 長者, 兒童, 照護]
+    traits: {density: 0.45, energy: 0.32, trust: 0.95, formality: 0.88, brightness: 0.45, legibility: 0.93}
+    palette: {bg: "#0E1220", fg: "#E8EEFC", dim: "#7C86A0", accent: ["#FF9F43", "#E8EEFC"], warn: "#FF6B6B"}
+    type: {display: "Georgia", body: "Segoe UI", mono: "Consolas", casing: "title", title_pt: 86, body_pt: 34}
+    motion: {enter: "slow_pan", ease: "in_out_sine", stagger_ms: 110, grid: false, scanline: false}
+    narration: {voice: "en-US-AriaNeural", tone: "報導體、先講人再講技術、語速放慢 10%",
+                number_first: false, sentences_max: 20, avoid: [炫技, 高頻剪接]}
+    bed: "warm pad + light strings"
+    best_for: "社會影響力獎、健康醫療、公共政策 / 研究"
+    risk: "需要真實人物或案例，否則顯得空泛"
+
+  vhs_retro:
+    label: "復古 VHS / 80s"
+    renderer: s_vhs
+    renderer_ready: false
+    mix: default
+    keywords: [game, gaming, retro, arcade, fun, music, playful, pixel, 8bit, nostalgia, meme,
+               character, level, quest, player, leaderboard-fun, entertainment]
+    zh_keywords: [遊戲, 趣味, 娛樂, 玩家, 關卡, 復古]
+    traits: {density: 0.40, energy: 0.72, trust: 0.42, formality: 0.30, brightness: 0.15, legibility: 0.62}
+    palette: {bg: "#120518", fg: "#FFE9FF", dim: "#9A79A8", accent: ["#FF4FD8", "#29E0B0"], warn: "#FFD166"}
+    type: {display: "Bahnschrift", body: "Segoe UI", mono: "Consolas", casing: "upper", title_pt: 104, body_pt: 34}
+    motion: {enter: "vhs_wobble", ease: "out_bounce", stagger_ms: 45, grid: false, scanline: true}
+    narration: {voice: "en-US-EmmaNeural", tone: "亢奮、短句、允許幽默但不失焦",
+                number_first: false, sentences_max: 9, avoid: [悲觀語氣, 長數字表]}
+    bed: "synthwave arpeggio"
+    best_for: "遊戲賽、趣味賽、社群推廣"
+    risk: "與嚴肅技術內容衝突，禁用於安全 / 醫療"
+
+# =====================================================================
+# 二、平台評審畫像（weights + ideal 目標氣質向量）
+# =====================================================================
+platform_profiles:
+  kaggle:
+    label: "Kaggle（數據科學競賽）"
+    prefer: [dashboard_live, dark_hud, terminal_native]
+    ideal: {density: 0.80, energy: 0.50, trust: 0.86, formality: 0.72, brightness: 0.10, legibility: 0.84}
+    weights: {fit: 0.40, judge: 0.25, tone: 0.15, formality: 0.10, legibility: 0.10}
+    note: "評審只看分數與方法可重現性；沒數字就沒說服力"
+
+  devpost:
+    label: "Devpost（企業獎金賽）"
+    prefer: [keynote_minimal, isometric_2p5d, dark_hud]
+    ideal: {density: 0.45, energy: 0.45, trust: 0.90, formality: 0.88, brightness: 0.55, legibility: 0.93}
+    weights: {fit: 0.30, judge: 0.30, tone: 0.15, formality: 0.15, legibility: 0.10}
+    note: "評審一半是產品/行銷：要「好懂 + 想用」，不是要你炫技"
+
+  dorahacks:
+    label: "DoraHacks（Web3 / 資安）"
+    prefer: [cyber_neon, isometric_2p5d, dark_hud]
+    ideal: {density: 0.68, energy: 0.70, trust: 0.62, formality: 0.45, brightness: 0.12, legibility: 0.78}
+    weights: {fit: 0.32, judge: 0.26, tone: 0.18, formality: 0.10, legibility: 0.14}
+    note: "重技術敘事與安全邊界；敢講「我們擋下了什麼」"
+
+  lablab:
+    label: "lablab.build / Starfield（Maker 週末賽）"
+    prefer: [dark_hud, terminal_native, isometric_2p5d]
+    ideal: {density: 0.70, energy: 0.55, trust: 0.80, formality: 0.55, brightness: 0.10, legibility: 0.82}
+    weights: {fit: 0.36, judge: 0.22, tone: 0.18, formality: 0.08, legibility: 0.16}
+    note: "重「48 小時內真的跑起來」，Demo 勝過簡報"
+
+  generic:
+    label: "通用（未指定平台）"
+    prefer: [dark_hud, keynote_minimal, isometric_2p5d]
+    ideal: {density: 0.62, energy: 0.48, trust: 0.82, formality: 0.70, brightness: 0.18, legibility: 0.85}
+    weights: {fit: 0.38, judge: 0.24, tone: 0.16, formality: 0.12, legibility: 0.10}
+    note: "保險組合；考題沒講清楚平台時的預設"
+
+# =====================================================================
+# 三、題材領域偵測（供硬護欄使用）
+# =====================================================================
+domains:
+  health: [health, healthcare, patient, medical, clinical, hospital, triage, diagnosis, therapy,
+           wellbeing, 醫療, 健康, 病患, 臨床, 醫院, 照護, 診斷]
+  vulnerable: [children, kids, elderly, disability, vulnerable, 兒童, 長者, 弱勢, 身障, 銀髮]
+  security: [security, privacy, attack, threat, adversarial, exploit, breach, pii, encryption,
+             資安, 安全, 隱私, 加密, 洩漏, 攻擊, 防禦]
+  gaming: [game, gaming, arcade, player, 遊戲, 電玩, 玩家]
+  hardware: [rtos, embedded, firmware, ecu, can-bus, canbus, sensor, robot, automotive, 車規,
+             嵌入式, 感測, 機器人, 車用, 硬體]
+  education: [education, classroom, student, teacher, curriculum, 教育, 教學, 學生, 課程]
+
+# =====================================================================
+# 四、硬護欄（不滿足即降權 / 禁止）
+# =====================================================================
+guards:
+  - id: no-neon-on-health
+    if_domain: [health, vulnerable]
+    forbid: [cyber_neon, vhs_retro]
+    reason: "醫療 / 弱勢題材禁用高刺激或戲謔視覺"
+  - id: no-retro-on-security
+    if_domain: [security]
+    forbid: [vhs_retro]
+    reason: "資安題材禁用復古娛樂視覺"
+  - id: no-neon-on-enterprise
+    if_domain: [education]
+    forbid: [cyber_neon]
+    reason: "教育 / 校園題材避免黑紅壓迫感"
+  - id: contrast-min
+    rule: "正文對比 >= 4.5:1，字級 >= 18pt"
+  - id: title-safe
+    rule: "所有文字距邊 >= 110px（1920x1080）"
+  - id: cjk-zero
+    rule: "國際賽交付版 CJK 字元 = 0（含字幕）"
+  - id: neon-share-cap
+    rule: "cyber_neon 佔片長 <= 30%（保護觀看耐力）"
+
+# =====================================================================
+# 五、混合編排模板（單一風格易疲勞，固定三段式）
+#   {top}=第1名  {second}=第2名  {second|X}=第2名不存在時用 X
+# =====================================================================
+mixes:
+  default:
+    - {slot: intro, style: "keynote_minimal", share: 0.18, job: "一句話講清楚在做什麼"}
+    - {slot: body,  style: "{top}",            share: 0.62, job: "硬證據主場：數字 + 實跑畫面"}
+    - {slot: outro, style: "{second|dark_hud}", share: 0.20, job: "回收承諾 + 召喚動作"}
+  technical:
+    - {slot: intro, style: "{top}",            share: 0.15, job: "冷開場：先丟最硬的數字"}
+    - {slot: body,  style: "{top}",            share: 0.65, job: "硬證據主場"}
+    - {slot: outro, style: "{second|keynote_minimal}", share: 0.20, job: "收斂成一句人話"}
+  narrative:
+    - {slot: intro, style: "{top}",            share: 0.22, job: "先講人 / 問題"}
+    - {slot: body,  style: "{top}",            share: 0.56, job: "證據與方法"}
+    - {slot: outro, style: "{second|dark_hud}", share: 0.22, job: "影響力收束"}

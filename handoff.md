@@ -12,6 +12,85 @@
 
 ## 🎖️ 一、當前作戰核心進度與真理狀態 \(Ground Truth State\)
 
+### 🏁🌊 [SOVEREIGN-CROSSING-STYLE-GOVERNOR-2026-12-09-0856] 2026-12-09 08:56:00 CST :: 統帥收工過河封箱！考題→風格 自動決策系統建置完成（`style_genome v1.1.0` 8 風格基因 ✕ 五維可稽核評分 ✕ 7 道題材護欄 ✕ 四具渲染引擎含新建 iso）✕ 現役 6 場賽事真實判定 ✕ 同 facts 不同 spec 雙驗證片（20.00s / 19.64s）✕ `09_DemoVideo_Factory` 納入 Pawn-Sync 白名單！
+* **一、考題 → 風格 自動決策系統（`09_DemoVideo_Factory/00_Style_Governor/`）**：
+  - **`style_genome.yaml`（v1.1.0）**：8 個風格基因（dark_hud / keynote_minimal / cyber_neon / terminal_native / isometric_2p5d / dashboard_live / editorial_news / vhs_retro），每個基因自帶 traits / palette / type / motion / narration / bed / mix；5 個平台評審畫像（kaggle / devpost / dorahacks / lablab / generic）含 ideal 氣質向量與權重；7 道硬護欄（醫療弱勢禁霓虹復古、資安禁復古、教育禁黑紅、對比 ≥4.5:1、title-safe 110px、CJK=0、霓虹 ≤30% 片長）；3 組編排模板（technical / default / narrative）。
+  - **`style_router.py`**：關鍵字 IDF 加權（罕見字權重高、標題命中 ×1.5）✕ 平台評審排名 ✕ 氣質向量距離 ✕ 題材護欄封鎖 ✕ 三段式編排換算秒數幀數；輸出 `pg.style_spec/1.0` JSON（含每個判定的證據關鍵字、排行、storyboard、warnings）。**全程零 LLM、零 API 成本、可離線、結果可重現**。
+  - **`style_render.py`**：四具視覺引擎 `hud / keynote / cyber / iso`（iso 為今日新建：等角方塊＋升起動畫＋連線繪入）；**spec 只管長相、facts 只管事實**，換賽事只換 facts，不污染風格庫。
+  - **`STYLE_ROUTING_REPORT.md`**：現役 6 場真實判定全文（含理由與護欄紀錄）。
+* **二、現役 6 場賽事真實試跑（非人工指定）**：
+  - **28 QNX Global** → `isometric_2p5d` **0.878**（證據：architecture / hardware / rtos / embedded / firmware / asil）。
+  - **34 AGENT STACK 48** → `terminal_native` **0.942**（toolchain / install / build / reproducible / cli）。
+  - **36 PLE** 與 **18 LLM 指紋** → `dashboard_live` **0.993**（同平台同題型，同分為正確收斂非 bug）。
+  - **39 Ultimate AI Game** → `vhs_retro` **0.774**。
+  - **健康題護欄測試** → `editorial_news` **0.793**，並自動封鎖 `cyber_neon` / `vhs_retro`。
+* **三、驗證片（同一份事實、兩種路由結果）**：
+  - `renders/proof_iso_28_1080p.mp4`（`20.00s` / `600` 幀 / `2.42 MB`，spec 取自 28 QNX 判定）。
+  - `renders/proof_hud_34_1080p.mp4`（`19.64s` / `589` 幀 / `1.43 MB`，spec 取自 34 判定後降級）。
+  - 對照圖 `renders/ab_compare.png`；逐段聯絡簿 `iso_sheet.png` / `hud_sheet.png`；數字全部回查 `20261208_VerifiVault_66s_Sample/03_Evidence/REAL_node_test_output.txt`（`26,228 B` / `4.6 ms` / `0.00 MB` / `6-of-6`），**未假造任何 QNX 數據**。
+* **四、誠實邊界**：8 風格中 4 具引擎已實作；`terminal / dashboard / editorial / vhs` 尚未實作，spec 會標 `renderer_ready: false` 並自動降級至最接近引擎，不假裝有。
+* **五、過河簽章**：`WORM-CROSSING-STYLE-GOVERNOR-20261209-0856` ｜ Paid Cloud 熔斷：**`TRIPPED`（`$0`）** ｜ ZDR 殘留：**`0.00 MB`** ｜ 大腦輕載：**`50/100` 行**
+  - Git：本地 commit `9a09e1b`（24 檔 / +6,669 行；`*.mp4`、`*.png` 依 `.gitignore` 慣例不入庫，影片留存 G 槽）。**`push upstream-ple master` 遭拒（`ahead 131 / behind 244`，non-fast-forward）**；依 **Rule 209** 嚴禁 `git pull` / 強推，未執行任何破壞性操作，待統帥裁示由哪一端收斂。
+* **六、下個 Session 開工交辦**：
+  - **1.** 若統帥決定開打 **28 QNX（12/15）**：iso 引擎已就緒，需先備妥 QNX 真實專案數據（`LATENCY_US` 實測、IFS 映像、QEMU 開機證據）再出片，禁止用替身數字。
+  - **2.** 若要打 **34 AGENT STACK 48（12/14）**：先補 `terminal` 引擎（預估半日），再產正式片。
+  - **3.** 是否將 Style Governor 升格為正式神兵（`PG-MOD-*`）並共接四大總帳，待統帥裁示。
+
+### 🏁🌊 [SOVEREIGN-CROSSING-DASHUN-DECK-BRANDING-2026-12-09-0835] 2026-12-09 08:35:00 CST :: 統帥收工過河封箱！ASDL 雙簡報品牌換裝「大順電子科技有限公司」✕ 去除 PHANToM GRID 與日曆基準浮水印 ✕ `PG-MOD-98` pytest 全綠！
+* **一、ATV ASDL 限速控制器作動流程簡報（`PG-MOD-98` / 4 頁）**：
+  - 更新 [controller_operation_engine.py](file:///C:/Users/user/.gemini/antigravity/worktrees/260803_opencode/lets_get_started/04_功能模組庫_Level2_Modules/完成共接/mod_controller_operation_deck/controller_operation_engine.py)：全 4 頁左上角品牌標頭改為 **「大順電子科技有限公司」**（`18px`、`font-weight: 900` 粗白字＋橘色左側飾條＋微光漸層底塊），並移除第 1/4 頁右下角 `PHANToM GRID` 浮水印。
+  - `pytest` `tests/test_controller_operation_deck.py` **`2 passed in 0.16s`**；輸出至 `G:\我的雲端硬碟\260803_opencode\哥的工作\PHANToM_GRID_ATV_ASDL_限速控制器_Operation_Official_Deck_081550.pdf`（統帥已改名為 `大順電子科技有限公司ASDL控制器作動流程.pdf`）。
+* **二、ASDL 控制器開發專案時程簡報（6 頁版）**：
+  - 更新 `scratch\build_asdl_deck.py`：全 6 頁左上角品牌標頭同步改為顯眼版 **「大順電子科技有限公司」**，並移除第 1 頁右下角「日曆基準」與第 6 頁右下角 `PHANToM GRID · Official Deck`。
+  - 重新產出 6 頁向量 PDF（`798,381 bytes`）至 `G:\我的雲端硬碟\260803_opencode\哥的工作\PHANToM_GRID_ASDL_Controller_Schedule_Official_Deck_082242.pdf`（因原 `_v2.pdf` 開啟鎖定而自動另存）。
+* **三、過河簽章**：`WORM-CROSSING-DASHUN-DECK-20261209-0835` ｜ Paid Cloud 熔斷：**`TRIPPED`（`$0`）** ｜ ZDR 殘留：**`0.00 MB`** ｜ 大腦輕載：**`50/100` 行**
+
+### 🏁🌊 [SOVEREIGN-CROSSING-ASDL-PG97-PG98-2026-12-09-0126] 2026-12-09 01:26:00 CST :: 統帥收工過河封箱！ASDL 控制器 6 階段時程簡報（63 工作天/99 日曆天）✕ ATV ASDL 控制器作動簡報（4 頁含硬體拓撲外框＋T-Tap 下地分流＋波形與三階段驗證）✕ 雙模組 `PG-MOD-97` & `PG-MOD-98` 建置共接（四大總帳＋pytest 全綠）✕ `哥的工作` 資料夾交付完成！
+* **一、統帥實戰交付物（`G:\我的雲端硬碟\260803_opencode\哥的工作\`）**：
+  - **開發時程簡報**：`PHANToM_GRID_ASDL_Controller_Schedule_Official_Deck_v2.pdf`（6 頁向量 PDF；開工基準 `2026-11-27`、結案 `2027-03-05`，涵蓋 6 大工序 `7+7+7+7+21+14 = 63` 工作天，排除週末與 115/116 年國定假日，含 99 天等比例 SVG 甘特圖）。
+  - **作動流程簡報**：`PHANToM_GRID_ATV_ASDL_限速控制器_Operation_Official_Deck.pdf`（4 頁向量 PDF；含速度錶 `30~110 km/hr` CAN ID 觸發、控制器模組外框含 MOS/GND、ECU→點火/噴油 T-Tap 下拉接地干預、波形示意與三階段測試規劃）。
+  - **快速觸發口令**：`控制器時程模組_快速觸發口令.md`（收錄 `PG-MOD-97` 與 `PG-MOD-98` 一鍵口令）。
+* **二、新模組建置與四大總帳共接（Rule 177 / 272）**：
+  - **`PG-MOD-97-CONTROLLER-SCHEDULE-DECK`**（`04_功能模組庫_Level2_Modules/完成共接/mod_controller_schedule_deck/`）：`pytest` `2/2 PASS (0.11s)`、`--dry-run` PASS。
+  - **`PG-MOD-98-CONTROLLER-OPERATION-DECK`**（`04_功能模組庫_Level2_Modules/完成共接/mod_controller_operation_deck/`）：`pytest` `2/2 PASS (0.12s)`、`--dry-run` PASS。
+  - 雙模組已同步 `.agents/skills/`、`config/comprehensive_module_matrix.yaml`、`config/intent_alias_router.yaml`（YAML 解析 PASS）與 `GLOBAL_ELEMENTS_REGISTRY.md`。
+* **三、過河簽章**：`WORM-CROSSING-ASDL-PG97-PG98-20261209-0126` ｜ Paid Cloud 熔斷：**`TRIPPED`（`$0`）** ｜ ZDR 殘留：**`0.00 MB`** ｜ 大腦輕載：**`50/100` 行**
+* **四、下個 Session 開工交辦（承接 QNX P0 與 Dark Factory）**：
+  - **1.** 登入 `https://www.qnx.com/products/everywhere/` 完成 `Step 1 Submit` → `myQNX License Manager` (`Accept License` + `Deploy`) → 下載 Linux 版 `QNX Software Center`，接手 `qcc` 原生編譯 + `mkifs` + `boot_qnx_qemu.sh` 實機取證並更新 1440P 影片。
+  - **2.** 待 `12/15 01:00` 35 Dark Factory 開賽時，套用 `20261222_Dark_Factory_Hackathon/` 離線模板開戰。
+
+### 🏁🌊 [SOVEREIGN-CROSSING-QNX-P0-80PCT-DARK-FACTORY-2026-12-09-0010] 2026-12-09 00:10:00 CST :: 統帥收工過河封箱！28 QNX Global Hackathon 80% 打底全綠（Docker+QEMU+C核心 0.131us / ZDR=0 ✕ 10頁簡報PDF ✕ 1440P 60FPS影片 ✕ IFS映像藍圖 ✕ 0% CJK）✕ 35 Dark Factory 無網路隔離容器 PASS ✕ myQNX 帳號建置送審（約 01:55 後開通）！
+* **一、P0 主戰「28 · QNX Global Hackathon」（`01_賽事專區/20261216_QNX_Global_Hackathon/`）**：
+  - **程式與容器實測**：直掛 `PG-MOD-57`（`fde_hybrid_qnx_nexus`），完成原生 QNX 8.0 資源管理器 `src/qnx_resmgr_sim.c`（`#ifdef __QNXNTO__` + `--daemon` + 2-Pass ZDR）、`CMakeLists.txt`（`-Werror`）、`qnx_nto_x86_64.cmake`、`qnx_phantom.build`（IFS）、`scripts/boot_qnx_qemu.sh` 與 `Dockerfile`。於 `phantom-qnx-sim` `--network none` 容器實測 `LATENCY_US=0.131 DAMPING=1.00 ZDR_RESIDUAL=0`、`QEMU 8.2.2` 就緒、`pytest` `2/2 PASS (0.08s)`。
+  - **簡報與 1440P 影片**：產出 10 頁簡報 `04_Slides_PDF/PHANToM_GRID_FDE_QNX_Deck.pdf` 與 1440P 60FPS 實戰影片 `05_DemoVideo_1440P/PHANToM_GRID_FDE_QNX_Demo_1440P.mp4`（`59.96s`、`-14 LUFS`、140px 底部安全區）。
+  - **出海門禁**：兩大專案 `20` 份檔案掃描 `0% CJK / 0% 獎金洩漏 / 0% API 密鑰`（`HITS=0`）。
+* **二、P1 預備「35 · Dark Factory Hackathon」（`01_賽事專區/20261222_Dark_Factory_Hackathon/`）**：
+  - 建立 `FACTORY.md`、`Dockerfile`、`docker-compose.offline.yml`、`scripts/verify_offline.sh`；實測 `phantom-dark-factory-offline` `--network none` 確認離線隔離與 `FACTORY.md` 通過。
+* **三、myQNX 授權申請與帳密歸檔**：
+  - 已完成 `jackhu24@gmail.com` 帳號註冊啟用並歸檔至統帥專用帳密表第 12 筆（純英數密碼）；QNX 官網後端佈建中（提示約 `1 hr 45 min` 後開通，即 `~01:55 CST`）。
+  - **Devpost 確認**：已收到 QNX Global Hackathon 官方倒數一週提醒信（確認報名有效）。
+* **四、過河簽章**：`WORM-CROSSING-QNX-P0-80PCT-DARK-FACTORY-20261209-0010` ｜ Paid Cloud 熔斷：**`TRIPPED`（`$0`）** ｜ ZDR 殘留：**`0.00 MB`** ｜ 大腦輕載：**`50/100` 行（3/3 Symlink OK）**
+* **五、下個 Session 開工交辦**：
+  - **1.** 登入 `https://www.qnx.com/products/everywhere/` 完成 `Step 1 Submit` → `myQNX License Manager` (`Accept License` + `Deploy`) → 下載 `QNX Software Center`（Linux 版），由小米接手 `qcc` 原生編譯 + `mkifs` + `boot_qnx_qemu.sh` 實機取證並更新 1440P 影片。
+  - **2.** 待 `12/15 01:00` 35 Dark Factory 開賽時，即刻套用 `20261222_Dark_Factory_Hackathon/` 離線模板開戰。
+
+### 🏁🌊 [SOVEREIGN-CROSSING-WSL2-DOCKER-QNX-P0-2026-12-08-2305] 2026-12-08 23:05:00 CST :: 統帥收工過河封箱！Ubuntu WSL2 ✕ Docker 29.10.1 ✕ Harbor 0.20.0 全線打通 ✕ 36 PLE 依零付費鐵律取消雲端參賽（保留本機驗證）✕ 天文台 34(略過) / 28 QNX(升格 P0) / 35 Dark Factory(參戰) 三端總帳同步 ✕ 4 張官方證書查核！
+* **一、WSL2 Ubuntu ＋ Docker 實戰環境打通（`$0` 零花費）**：
+  - 安裝 **Ubuntu WSL2** 發行版並於 Docker Desktop 開啟 Ubuntu WSL Integration，實測 `/usr/bin/docker`（`29.10.1`）連通；安裝 `uv 0.13.13`、`harbor 0.20.0`（`websockets 17.4`）與 `google-cloud-cli 594.0.1`。
+  - 將 `ple_kit` 與 `phantom_ple_harness` 部署至 Linux 檔案系統 `/root/ple_work/`（LF 行尾 + Git 初始化），`kit check` 通過 `submission.yaml`；驗證 `HF_TOKEN` 具 `google/physical-engineerings-last-exam` 權限（`HTTP 200`）。
+* **二、36 PLE 依零付費原則取消參賽（未產生任何 GCP 費用）**：
+  - 登入 `gcloud`（`jackhu24@gmail.com`）稽核 7 個 GCP 專案，確認皆 `billingEnabled: false`（`0` Billing Account）；依 `eval/README.md` 與 `docs/rules.md`，Stage 1 須自付 Vertex AI API 費用。統帥裁示違反 PHANToM Grid 零付費參賽原則，**正式取消 36 PLE 參賽**，僅保留 Ubuntu WSL2＋Docker＋Ollama（`qwen3:8b`、`phantom-coder` 等）本機技術驗證能力。
+* **三、天文台 34 / 28 / 35 / 36 裁示與總帳同步**：同步更新 `00_System/FLEET_STATE_SYNC.md`、`MASTER_TOURNAMENT_LEDGER.md`、`MASTER_TOURNAMENT_DEADLINES_SCHEDULE.md`：
+  - **34 AGENT STACK 48**：**已裁示略過**（集中火力）。
+  - **28 QNX Global Hackathon**：**升格為新 P0 本命戰**（已裁示參戰，截 `2026-12-16 03:00 CST`，免費非商用 QNX 8.0 SDP / QEMU，直掛 `PG-MOD-57`）。
+  - **35 Dark Factory Hackathon**：**已裁示參戰**（P1，`$3,500`，`12/15 01:00 ~ 12/22 01:00 CST`，Docker 無網路容器剛需）。
+  - **36 PLE**：**已取消參賽**（僅保留本機驗證）。
+* **四、過河簽章**：`WORM-CROSSING-WSL2-DOCKER-QNX-P0-20261208-2305` ｜ 總帳規模：**`206` 模組／`50` 路由／`203` 現役技能** ｜ Paid Cloud 熔斷：**恢復 `TRIPPED`（`$0`）** ｜ ZDR 殘留：**`0.00 MB`** ｜ 大腦輕載：**`50/100` 行（3/3 Symlink OK）**
+* **五、下個 Session 開工交辦（用盡剩餘 21% Gemini 週額度戰略，4 天 9 小時後週日 100% 刷新）**：
+  - **1. 優先火力全開打「28 · QNX Global Hackathon」（12/16 03:00 CST 截止，\$50K+）**：盤點 `PG-MOD-57`（`fde_hybrid_qnx_nexus`）抽屜，建立 `01_賽事專區/20261216_QNX_Global_Hackathon/` 專案骨架、開源 Repo 結構與 Ubuntu WSL2 / Docker + QEMU / QNX 8.0 SDP 模擬測試腳本（目標打底至 80%）。
+  - **2. 餘額順手預備「35 · Dark Factory Hackathon」（12/15 01:00 開賽，\$3,500）**：建立無網路 Docker 容器模板與 `FACTORY.md` 骨架。
+  - **3. 額度戰術**：將剩餘 21% 商業 Token 用於上述架構總裝至見底後，改由本機 `opencode`＋Ollama 續推，待週日額度 100% 回血再返場總攻交件！
+
 ### 🏁🌊 [SOVEREIGN-CROSSING-JIMI-PLE-RULE284-PG95-PG96-2026-12-07-2315] 2026-12-07 23:15:00 CST :: 統帥收工過河封箱！吉米天文台記憶對接（2026-12-07 版確認）✕ P0（36 PLE `$400K`）官方合規 Harness（4/4 PASS）＋ Stage 1 Writeup 草稿（812 字 / 0% CJK）＋ Docker Desktop 4.101.0 與 WSL2 安裝就緒 ✕ `Rule 284` 單兵輕裝✕雙模協作立憲（`AGENTS9.md`＋`phantom_global_config.yaml`＋3/3 Symlink 修復）✕ `PG-MOD-95`＋`PG-MOD-96` 雙新模組實跑全綠共接（`206` 模組／`50` 路由／`203` Dojo 技能）✕ 三端 SSOT 100% 原子同步！
 * **一、吉米天文台對接與確認**：完成 `00_System/FLEET_STATE_SYNC.md`（由 11-01 舊版全面更新至 12-07 新版）與 `GEMINI_BOOTSTRAP_PROMPT.md` 同步，核對吉米 A~D 回覆對齊並獲統帥確認（Commit `69a415e` / `c212418`）。
 * **二、P0（36 · Physical Engineering's Last Exam, `$400K`）實戰推進**：

@@ -1,0 +1,24 @@
+{
+  "_note": "每個數字都必須可回查。本檔僅為引擎驗證用真實資料集（VerifiVault WASM），不是任何賽事投稿。",
+  "_source": "09_DemoVideo_Factory/20261208_VerifiVault_66s_Sample/README.md + 03_Evidence/REAL_node_test_output.txt",
+  "kicker": "WASM32 · BROWSER-ONLY · ZERO DEPENDENCY",
+  "title": "VerifiVault WASM",
+  "subtitle": "A privacy vault that never leaves the browser",
+  "metrics": [
+    {"value": "26,228", "unit": "bytes", "label": "wasm32 binary, zero deps"},
+    {"value": "4.6", "unit": "ms", "label": "per call · 1,000 calls"},
+    {"value": "0.00", "unit": "MB", "label": "residue after wipe"}
+  ],
+  "flow": [
+    {"label": "Agent request", "sub": "untrusted input"},
+    {"label": "wasm32 kernel", "sub": "26,228 B"},
+    {"label": "Policy JSON", "sub": "declarative rules"},
+    {"label": "ALLOW / DENY", "sub": "signed receipt"}
+  ],
+  "close": "6/6 gate audit · 4/4 tests · no server, no upload",
+  "vo": {
+    "beat1": "VerifiVault WASM. Twenty six kilobytes. Zero dependencies.",
+    "beat2": "One thousand calls, four point six milliseconds each. Zero megabytes left behind.",
+    "beat3": "Request, kernel, policy, verdict. All of it inside the browser."
+  }
+}
