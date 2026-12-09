@@ -35,6 +35,18 @@
   - **1.** 若統帥決定開打 **28 QNX（12/15）**：iso 引擎已就緒，需先備妥 QNX 真實專案數據（`LATENCY_US` 實測、IFS 映像、QEMU 開機證據）再出片，禁止用替身數字。
   - **2.** 若要打 **34 AGENT STACK 48（12/14）**：先補 `terminal` 引擎（預估半日），再產正式片。
   - **3.** 是否將 Style Governor 升格為正式神兵（`PG-MOD-*`）並共接四大總帳，待統帥裁示。
+* **七、統帥本次 Session 原始訊息逐字留存（供日後稽核，時序 1→3）**：
+  - **訊息 1**：「不錯~那如何做到依考題或題目自動設定風格呢」
+    - **處置**：建立 `09_DemoVideo_Factory/00_Style_Governor/` 四層架構（風格基因庫 → 路由器 → `pg.style_spec/1.0` 契約 → 四具渲染引擎）；完成 8 風格基因、5 平台評審畫像、7 道題材護欄、3 組編排模板；實跑 6 場現役賽事、產 6 份 spec 與兩支同 facts 不同 spec 之驗證片。
+  - **訊息 2**：「過河」
+    - **處置**：依 `pawn-sync` SOP 執行收執——handoff 封箱、`09_DemoVideo_Factory/` 納入 Pawn-Sync 白名單、`handoff_guard` PASS、本地 commit `daaffac`（24 檔 / +6,669 行）；Paid Cloud `TRIPPED ($0)`、ZDR `0.00 MB`、大腦 `50/100` 行。
+  - **訊息 3**：「把這些訊記錄到 HANDOOF.MD 中」
+    - **處置**：本節逐字留存，並同步更新交接紀錄，確保下次開工可完整回溯統帥原意。
+  - **待統帥裁示（目前阻塞中）**：
+    1. `git push upstream-ple master` 遭拒（`ahead 131 / behind 244`，non-fast-forward）；依 **Rule 209** 未執行 `git pull` 或強推，需裁示由哪一端收斂歷史。
+    2. 是否開打 **28 QNX Global（12/15，剩 6 天）**：iso 引擎已就緒，惟須先備妥真實 QNX 專案數據（`LATENCY_US` 實測、IFS 映像、QEMU 開機證據）方可出片，禁止替身數字。
+    3. 是否補 `terminal` 引擎（預估半日）以攻 **34 AGENT STACK 48（12/14）**。
+    4. 是否將 Style Governor 升格為正式神兵並共接四大總帳（`comprehensive_module_matrix.yaml` / `intent_alias_router.yaml` / `GLOBAL_ELEMENTS_REGISTRY.md` / `.agents/skills/`）。
 
 ### 🏁🌊 [SOVEREIGN-CROSSING-DASHUN-DECK-BRANDING-2026-12-09-0835] 2026-12-09 08:35:00 CST :: 統帥收工過河封箱！ASDL 雙簡報品牌換裝「大順電子科技有限公司」✕ 去除 PHANToM GRID 與日曆基準浮水印 ✕ `PG-MOD-98` pytest 全綠！
 * **一、ATV ASDL 限速控制器作動流程簡報（`PG-MOD-98` / 4 頁）**：
