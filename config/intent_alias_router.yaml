@@ -182,7 +182,6 @@ intent_routes:
     auto_dispatch:
     - PG-MOD-CIRCUIT-ANALYST
     - PG-MOD-27-HARNESS
-    - PG-MOD-28-KICAD
     - PG-MOD-29-MOTOR
   extreme_physics_and_defense:
     keywords:
@@ -755,7 +754,6 @@ routes:
   modules:
   - PG-MOD-CIRCUIT
   - PG-MOD-27-HARNESS
-  - PG-MOD-28-KICAD
   - PG-MOD-29-MOTOR
 - id: extreme_physics_and_defense
   keywords:
@@ -853,7 +851,7 @@ routes:
   - PG-MOD-38-ATMOS-PHYS-FIELD
   - PG-MOD-01
   - PG-MOD-18-EYE
-  target_module: MOD_ATMOS_PHYS_FIELD
+  target_module: PG-MOD-38-ATMOS-PHYS-FIELD
   cli_runner: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/MOD_ATMOS_PHYS_FIELD/cli.py
 - id: guarded_env_chassis_telemetry_pipeline
   keywords:
@@ -1504,10 +1502,8 @@ routes:
   drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/abudhabi_health_edge_guard
   keywords:
   - abudhabi health edge guard
-  - '28'
   - PG-MOD-28
   modules:
-  - PG-MOD-28
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_adversarial_dreaming_engine
   drawer: 04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/adversarial_dreaming_engine

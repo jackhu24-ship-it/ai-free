@@ -12,6 +12,17 @@
 
 ## 🎖️ 一、當前作戰核心進度與真理狀態 \(Ground Truth State\)
 
+### 🏁🌊 [SHUTDOWN-SYNC-20261211] 2026-12-11 07:20 CST :: 過河收工！功能模組庫大整編收官 ✕ 四圖一表白皮書落盤 ✕ 二軌壓測/黑盒揪漏全修 ✕ 存權重(275技能+QNX+避坑) → 練權重 acc 1.0！
+* **一、大整編成果（commit `6cc3c58`）**：五批殘影清剿（161 目錄處決、683 檔回填、零損失）✕ 六大架構搬移（R5116/A860/D181/M17）✕ 斷鏈修復 849+3 處 ✕ 四總帳補登錄 4 個 SKILL-ONLY 模組 ✕ DOJO CURATED +25 重建 atlas。
+* **二、最終驗收（本機實跑）**：三軸盤查 `BOTH 215/215`（SKILL-ONLY 0）✕ DOJO `215/215` ✕ matrix drawer_path 0 斷鏈（15 條舊扁平全修）✕ activation drawer 0 斷鏈（12 條全修）✕ 三本 YAML 全 `safe_load` PASS。餘 4 筆幽靈待裁（PG-MOD-42 / statutory_lookback_guardian / mod_controller_operation_deck / mod_controller_schedule_deck）。
+* **三、四圖一表**：`04_功能模組庫_Level2_Modules/ARCHITECTURE_WHITEPAPER.md`（Rule 122 母版：系統拓撲／全生命週期時序／動態狀態自癒／安全邊界多層防禦＋表一資源臨界 Fallback 矩陣）。
+* **四、壓測與黑盒（抓到真缺陷才修）**：軌A 路由 2,000 請求 **PASS**（正例命中 100%、負例誤報 0%、~24k req/s）；黑盒 B1/B2/B3/B6/B7 PASS、B4 已修（ATMOS target_module 別名→總帳 ID）；B5 為顯示名差異（26 個 module_id 未字面出現，但技能全對接、audit 215/215）；軌B 揭出 **18 個模組 matrix 有、activation 無**（非 1:1 設計或真缺口，待統帥裁示，不亂補）。
+* **五、存權重 ✕ 練權重（PG-MOD-103）**：275 份技能全量蒸餾入池（global_skills 251 / autocad 19 / hackathon 4 / qnx 1）＋ QNX 8.0/WSL2/Docker QEMU 硬核經驗 3 筆 ＋ 本場避坑 11 筆 → 池 **304** 筆；小腦 router/critic 重訓 **acc 1.0 / 1.0**；SFT 匯出 `sft_qnx_rust_kernel_debugger`(9)／`sft_atv_asdl_controller`(2)／`sft_global_skills`(251)；PEFT LoRA 真實微調 smoke PASS（loss 4.8557）。轉換器固化 `scripts/skills_to_pairs.py`，常駐規則（新模組→存權重一起存）已寫入池。
+* **六、環境事實核實**：WSL2 Ubuntu ＝ QNX 兵工廠（`/root/qnx800` ✕ `qnxsdp-env.sh` ✕ `qcc` 實測可用）；`docker-desktop` 為 WSL2 容器後端（勿手動動）；`phantom-qnx-sim:latest` 850MB 存在、Docker 引擎 29.10.1。QNX 非商業授權已取得：賽事後可續用於個人／學術，商用需另授權。
+* **七、下個 Session 開工交辦**：1. 4 幽靈條目裁示（除帳／歸檔／保留）。2. 18 個 matrix-only 模組逐個確認是「未啟用」還是「漏登錄 activation」。3. 若需更高品質技能權重，可做英文摘要強化 pass（目前 CJK 描述受 Pure-ASCII 契約限制只保留英文片段）。
+* **八、過河簽章**：ZDR 殘留 `0.00 MB` ｜ Paid Cloud `TRIPPED ($0)` ｜ 更新者：小米（Command Post）@ LAPTOP-C47IT9US ｜ Git：本機 commit 落盤、push 狀態見下方回填。
+
+
 ### 🏁🌊 [SOVEREIGN-CROSSING-HARBOR-RDMA-PG104-2026-12-10-0330] 2026-12-10 03:30:00 CST :: 統帥開工建置封箱！`PG-MOD-104-HARBOR-RDMA-BRIDGE v2.0-SS`（Apple Harbor MLX ✕ Thunderbolt 5 RDMA 異質算力橋接）三動工法 100% 完建 ✕ Gate 1/2 全綠 ✕ 四大總帳全數共接！
 * **一、戰術切口與獨立判斷（Rule 202）**：
   - 補齊全軍 103 顆模組「僅本機單節點、缺跨機張量並行」的架構斷層：TB5 對等節點選舉 → 統一記憶體加權分片 → 位元級一致 Ring All-Reduce → 雙軌派發 → ZDR 收執。

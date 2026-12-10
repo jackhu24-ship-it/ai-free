@@ -1621,7 +1621,7 @@ modules:
 - module_id: PG-MOD-48-CHLOE-CONTEXT-DUB
   alias: M320_CHLOE_CONTEXT_DUB
   tier: LEVEL-2-SIL-VERIFIED
-  drawer_path: 04_功能模組庫_Level2_Modules/M320_CHLOE_CONTEXT_DUB
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/M320_CHLOE_CONTEXT_DUB
   hard_gates:
     latency_us_target: 1.85
     latency_gpu_verified: false
@@ -1636,7 +1636,7 @@ modules:
   worm_receipt: WORM-M320-CHLOE-5AF5D6C0AF2050B2
 - module_id: PG-MOD-36-AUTOCAD-DOC-VAULT
   tier: LEVEL-2-SIL-VERIFIED
-  drawer_path: 04_功能模組庫_Level2_Modules/autocad_doc_vault
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/autocad_doc_vault
   hard_gates:
     readonly_snapshot: true
     damping_factor: 1.35
@@ -1733,7 +1733,7 @@ modules:
   version: v1.0.0
   tier: SS-TIER
   grade: SS-TIER
-  drawer_path: 04_功能模組庫_Level2_Modules/mod_vna_phy_impedance
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/mod_vna_phy_impedance
   sandbox_path: C:\Users\user\mirror_sandbox\mod_vna_phy_impedance
   domain: EDGE_PHYSICS
   status: DOCKED_OPERATIONAL
@@ -1746,7 +1746,7 @@ modules:
   version: 3.0.0-SS
   tier: V3-SS-TIER
   grade: V3-SS
-  drawer_path: 04_功能模組庫_Level2_Modules/mod_pcb_enclosure_generator
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/mod_pcb_enclosure_generator
   sandbox_path: C:/Users/user/mirror_sandbox/mod_pcb_enclosure_generator
   domain: CAD_DIGITAL_TWIN
   status: DOCKED_OPERATIONAL
@@ -1771,7 +1771,7 @@ modules:
   version: v1.0.0
   tier: LEVEL-2
   grade: LEVEL-2
-  drawer_path: 04_功能模組庫_Level2_Modules/knowledge_ingestion_pipeline
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/knowledge_ingestion_pipeline
   sandbox_path: C:\Users\user\mirror_sandbox\knowledge_ingestion_pipeline
   domain: FACTORY_KNOWLEDGE
   status: DOCKED_OPERATIONAL
@@ -1787,7 +1787,7 @@ modules:
   version: v1.0.0
   tier: LEVEL-2
   grade: LEVEL-2
-  drawer_path: 04_功能模組庫_Level2_Modules/MOD_77_ROLE_GATE_SENTINEL
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/MOD_77_ROLE_GATE_SENTINEL
   sandbox_path: C:\Users\user\mirror_sandbox\MOD_77_ROLE_GATE_SENTINEL
   domain: ORCHESTRATOR
   status: DOCKED_OPERATIONAL
@@ -1803,7 +1803,7 @@ modules:
   version: v1.0.0
   tier: LEVEL-2
   grade: LEVEL-2
-  drawer_path: 04_功能模組庫_Level2_Modules/MOD_78_ZERO_TOUCH_AUTO_HEALER
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/MOD_78_ZERO_TOUCH_AUTO_HEALER
   sandbox_path: C:\Users\user\mirror_sandbox\MOD_78_ZERO_TOUCH_AUTO_HEALER
   domain: ZDR_GOVERNANCE
   status: DOCKED_OPERATIONAL
@@ -1819,7 +1819,7 @@ modules:
   version: v1.0.0
   tier: LEVEL-2
   grade: LEVEL-2
-  drawer_path: 04_功能模組庫_Level2_Modules/mod_agent_desktop_diorama_4d
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/mod_agent_desktop_diorama_4d
   sandbox_path: C:\Users\user\mirror_sandbox\mod_agent_desktop_diorama_4d
   domain: ORCHESTRATOR
   status: DOCKED_OPERATIONAL
@@ -1835,7 +1835,7 @@ modules:
   version: v1.0.0
   tier: LEVEL-2
   grade: LEVEL-2
-  drawer_path: 04_功能模組庫_Level2_Modules/MOD_AGENTIC_KYC_FORENSICS
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/MOD_AGENTIC_KYC_FORENSICS
   sandbox_path: C:\Users\user\mirror_sandbox\MOD_AGENTIC_KYC_FORENSICS
   domain: ORCHESTRATOR
   status: DOCKED_OPERATIONAL
@@ -1851,7 +1851,7 @@ modules:
   version: v1.0.0
   tier: LEVEL-2
   grade: LEVEL-2
-  drawer_path: 04_功能模組庫_Level2_Modules/MOD_C1_UI_TELEMETRY_BRIDGE
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/MOD_C1_UI_TELEMETRY_BRIDGE
   sandbox_path: C:\Users\user\mirror_sandbox\MOD_C1_UI_TELEMETRY_BRIDGE
   domain: ORCHESTRATOR
   status: DOCKED_OPERATIONAL
@@ -1867,7 +1867,7 @@ modules:
   version: v1.0.0
   tier: LEVEL-2
   grade: LEVEL-2
-  drawer_path: 04_功能模組庫_Level2_Modules/mod_jarvis_desk_vision_mode
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/mod_jarvis_desk_vision_mode
   sandbox_path: C:\Users\user\mirror_sandbox\mod_jarvis_desk_vision_mode
   domain: ORCHESTRATOR
   status: DOCKED_OPERATIONAL
@@ -1883,7 +1883,7 @@ modules:
   version: v1.0.0
   tier: LEVEL-2-SS-DUAL-TRACK
   grade: LEVEL-2
-  drawer_path: 04_功能模組庫_Level2_Modules/mod_masyaf_execution_counter
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/mod_masyaf_execution_counter
   sandbox_path: C:\Users\user\mirror_sandbox\mod_masyaf_execution_counter
   domain: EDGE_PHYSICS
   status: DOCKED_OPERATIONAL
@@ -1903,7 +1903,7 @@ modules:
   version: v1.0.0
   tier: LEVEL-2
   grade: LEVEL-2
-  drawer_path: 04_功能模組庫_Level2_Modules/mod_stm32_hil_bridge
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/mod_stm32_hil_bridge
   sandbox_path: C:\Users\user\mirror_sandbox\mod_stm32_hil_bridge
   domain: EDGE_PHYSICS
   status: DOCKED_OPERATIONAL
@@ -1919,7 +1919,7 @@ modules:
   version: v1.0.0
   tier: LEVEL-2
   grade: LEVEL-2
-  drawer_path: 04_功能模組庫_Level2_Modules/PG-MOD-AI-PROVENANCE-GATE
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/PG-MOD-AI-PROVENANCE-GATE
   sandbox_path: C:\Users\user\mirror_sandbox\PG-MOD-AI-PROVENANCE-GATE
   domain: ORCHESTRATOR
   status: DOCKED_OPERATIONAL
@@ -1935,7 +1935,7 @@ modules:
   version: v1.0.0
   tier: LEVEL-2
   grade: LEVEL-2
-  drawer_path: 04_功能模組庫_Level2_Modules/verifisuit_demo_video_engine
+  drawer_path: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/verifisuit_demo_video_engine
   sandbox_path: C:\Users\user\mirror_sandbox\verifisuit_demo_video_engine
   domain: HUD_PITCH_PROVOST
   status: DOCKED_OPERATIONAL

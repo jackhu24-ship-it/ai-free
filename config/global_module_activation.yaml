@@ -171,7 +171,7 @@ modules:
   name: PCB Enclosure STEP/STL Dual-Track Generator (V3-SS)
   domain: CAD_DIGITAL_TWIN
   tier: V3-SS-TIER
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\mod_pcb_enclosure_generator
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\05_CAD_DIGITAL_TWIN_工程圖面與機構硬體\mod_pcb_enclosure_generator
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -299,7 +299,7 @@ modules:
   name: Mod Stm32 Hil Bridge
   domain: EDGE_PHYSICS
   tier: LEVEL-2
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\mod_stm32_hil_bridge
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\mod_stm32_hil_bridge
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -503,7 +503,7 @@ modules:
   name: VNA Physical-Layer Impedance, Dual-Topology Routing & SRF Defense Engine
   domain: EDGE_PHYSICS
   tier: SS-TIER
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\mod_vna_phy_impedance
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\mod_vna_phy_impedance
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -649,7 +649,7 @@ modules:
   name: Knowledge Ingestion Pipeline
   domain: FACTORY_KNOWLEDGE
   tier: LEVEL-2
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\knowledge_ingestion_pipeline
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\knowledge_ingestion_pipeline
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1023,7 +1023,7 @@ modules:
   name: Verifisuit Demo Video Engine
   domain: HUD_PITCH_PROVOST
   tier: LEVEL-2
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\verifisuit_demo_video_engine
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\verifisuit_demo_video_engine
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1146,7 +1146,7 @@ modules:
   name: Mod 77 Role Gate Sentinel
   domain: ORCHESTRATOR
   tier: LEVEL-2
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\MOD_77_ROLE_GATE_SENTINEL
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\MOD_77_ROLE_GATE_SENTINEL
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1176,7 +1176,7 @@ modules:
   name: Mod Agentic Kyc Forensics
   domain: ORCHESTRATOR
   tier: LEVEL-2
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\MOD_AGENTIC_KYC_FORENSICS
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\MOD_AGENTIC_KYC_FORENSICS
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1237,7 +1237,7 @@ modules:
   name: Mod Agent Desktop Diorama 4D
   domain: ORCHESTRATOR
   tier: LEVEL-2
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\mod_agent_desktop_diorama_4d
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\mod_agent_desktop_diorama_4d
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1312,7 +1312,7 @@ modules:
   name: Mod C1 Ui Telemetry Bridge
   domain: ORCHESTRATOR
   tier: LEVEL-2
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\MOD_C1_UI_TELEMETRY_BRIDGE
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\MOD_C1_UI_TELEMETRY_BRIDGE
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1465,7 +1465,7 @@ modules:
   name: Mod Jarvis Desk Vision Mode
   domain: ORCHESTRATOR
   tier: LEVEL-2
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\mod_jarvis_desk_vision_mode
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\mod_jarvis_desk_vision_mode
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2250,7 +2250,7 @@ modules:
   name: Pg-Mod-Ai-Provenance-Gate
   domain: ORCHESTRATOR
   tier: LEVEL-2
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\PG-MOD-AI-PROVENANCE-GATE
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\PG-MOD-AI-PROVENANCE-GATE
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2820,7 +2820,7 @@ modules:
   name: Mod 78 Zero Touch Auto Healer
   domain: ZDR_GOVERNANCE
   tier: LEVEL-2
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\MOD_78_ZERO_TOUCH_AUTO_HEALER
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\MOD_78_ZERO_TOUCH_AUTO_HEALER
   global_setting: true
   global_skill: true
   activation_mode: BOTH
