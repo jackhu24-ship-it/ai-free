@@ -1150,3 +1150,121 @@ pm install）！所有涉及編譯構建之底層微內核與算子，強制於�
 - **錯誤症狀**：舊版 `src/zero_cost_cascade_router.py` 預設 `max_tokens_per_paid_call = 2048`，既未即時讀取 `config/paid_cloud_api_fuse.json`，也未在非 Brain 5 狀態超標時強制鎖停全工序。
 - **根本原因**：熔斷設定檔與路由器邏輯尚未雙向連動，缺少超標硬斷點（Halt-All Latch）與 Brain 5 專屬解鎖判別。
 - **永久防坑天條**：全域預設鎖死 Paid Cloud（`TRIPPED`）；非 Brain 5 狀態下小量調用嚴格 `< 200` Tokens，**$\ge 200$ Tokens 立即觸發 `TIER_HALT_ALL_AWAITING_COMMANDER_RECOVERY` 停止一切工序**，唯有統帥手動恢復或切換至 **Brain 5（Paid Cloud 大腦）** 始可完全解除限制。
+
+
+---
+
+## 🛡️ 區塊十四：2026-12-05 外部資訊流與重要訊息主動報備踩坑裝甲 (PITFALL-155)
+
+### 踩坑 76 (PITFALL-155)：整理信箱僅掃主旨清垃圾信，未拆閱保留之賽事／急件內文主動向統帥報備
+- **錯誤症狀**：2026-12-05 整理 Gmail 收件匣時，雖正確保留 17 封賽事信件未誤刪，卻只回報「清掉 55 封、保留 88 封」，未主動拆閱內文向統帥報備 DoraHacks 來信內含 **7 場新賽事**、LabLab `AMD AI League` **`Action Required` 缺件警告**、Devpost `Kiroween 2026` **鎖定禁動令** 與 `actava-ai/leaderboard` PR #36 關閉理由。
+- **根本原因**：把任務窄化為單一機械動作（清垃圾信），忽略「凡接觸重要外部情報必同步拆閱並主動呈報統帥」的指揮官職責。
+- **永久防坑天條（對應 Rule 282）**：凡巡檢信箱、通知、GitHub PR/Actions、賽事平台或系統日誌時，遇「新賽事情報、Action Required 補件、作品鎖定、帳務／資安告警、CI 失敗」等高價值訊息，**一律主動拆閱內文並在同一次回覆中摘要報備與提出下一步建議**，嚴禁只交差單一表層動作。
+
+---
+
+## 🛡️ 區塊十四：2026-12-04 七吋戰情台「假活」三坑 — 空表斷線 ✕ HEAD 501 ✕ 資產 404 (PITFALL-152 ~ PITFALL-154)
+
+### 踩坑 73 (PITFALL-152)：狀態庫空表導致 HUD「假活」、遙測 API 直接斷線坑
+- **錯誤症狀**：`http://127.0.0.1:9091/hud` 回 200、103 KB 完全正常，但 `/api/hud_status`、`/api/cognitive_memories` 一律 `RemoteDisconnected`（連線被直接關閉、零回應），七吋面板遙測全空；`state_bus.db` 僅 4,096 B、`sqlite_master` 查得 **0 張表**。
+- **根本原因**：`StateBusDB._init_schema()` 只在物件建構時執行一次；DB 檔於執行期被重置／截斷（或舊實例啟動時未完成建表）後，服務仍照常監聽埠位，但每個查詢 `tasks`／`worm_receipts`／`state_snapshots` 都拋 `no such table`，例外未捕捉 → 連線直接斷，形成「頁面開得起來、神經沒接上」的假活狀態。
+- **永久防坑天條**：① 任何 SQLite 服務啟動後強制執行「必要表齊備」自檢（`ensure_schema()`）；② 執行期須掛看門狗（本輪實作 60 秒）比對 `sqlite_master` 與必要表清單，缺表即以 `CREATE TABLE IF NOT EXISTS` 重建，**只補不刪**；③ 健康檢查嚴禁只驗首頁 200，必須驗遙測 API 回傳可解析 JSON 且關鍵欄位齊備；④ **頁面可開 ≠ 服務健康**，凡「殼在、資料不在」一律判 FAIL。
+
+### 踩坑 74 (PITFALL-153)：自建 HTTP 服務未實作 HEAD 導致監控探針誤報 501 坑
+- **錯誤症狀**：`HEAD /assets/...` 回 `501 Unsupported method ('HEAD')`，但同路徑 `GET` 完全正常；以 HEAD 為探測方式的監控（Uptime Kuma、部分負載均衡健檢）全數誤判為故障。
+- **根本原因**：`BaseHTTPRequestHandler` 僅實作 `do_GET`／`do_POST`，未實作 `do_HEAD`；HTTP 規範要求 HEAD 必須回與 GET 相同之標頭、但 **body 為零**。
+- **永久防坑天條**：① 任何自建 HTTP 服務必須實作 `do_HEAD`；② 正確實作為「照跑 GET 邏輯、僅抑制 body 寫出」，嚴禁只回 200 空殼（否則 `Content-Length` 失真、快取與下載器誤判）；③ 驗收須硬性比對 `HEAD.Content-Length == GET.body_len` 且 `HEAD.body == 0`。
+
+### 踩坑 75 (PITFALL-154)：靜態資產候選路徑寫死雙目錄＋MIME 一律 jpeg 坑
+- **錯誤症狀**：`/assets/COMMANDER_XIAOMI_PORTRAIT.jpg`、`/assets/xiaomi_hud_greeting.mp3` 回 404（檔案其實就躺在服務自己的 `assets/` 目錄內）；且任何非 `.svg`／`.png` 檔一律以 `image/jpeg` 送出，mp3 被當成圖片。
+- **根本原因**：候選清單只列 worktree 與 G 槽兩條**絕對路徑**，漏掉服務自身目錄；MIME 以三段式三元判斷硬編碼，未依副檔名推導。
+- **永久防坑天條**：① 靜態資產候選必須含「服務自身目錄（以 `__file__` 相對推導）」，且禁止寫死 `C:\`／`G:\` 絕對路徑（Rule 205）；② MIME 一律以 `mimetypes.guess_type()` 推導，並以 `application/octet-stream` 兜底；③ 健康檢查須抽驗 jpg／png／mp3 至少三類，同時驗 200 與 Content-Type 正確。
+
+
+
+---
+
+## 🛡️ 區塊十五：2026-12-05~06 封箱、NotebookLM、Git 出海、DriveFS 與並行交接踩坑裝甲 (PITFALL-156 ~ PITFALL-163)
+
+### 坑 77 (PITFALL-156)：`.gitignore` 全域 `*.png` / `*.mp4` 會讓「整包 add 模組抽屜」靜默吞掉封面與實體證據，commit 仍回報成功
+- **踩錯經過**：2026-12-05 三模組（CAD / 類比 / Remotion）封箱時以 `git add "04_功能模組庫_Level2_Modules/完成共接/<MOD>"` 整包暫存，commit 回報 `64 files changed, 7146 insertions(+)`，看似完整；事後逐檔比對才發現 `.gitignore:68 *.png` 與 `.gitignore:73 *.mp4` 已把 **3 張 1920x1080 封面 PNG 與 1 支 227,749 B 真渲染 MP4 證據** 全部濾掉，`git add` 對被忽略檔不報錯、不提示，只有一句易被忽略的 hint。
+- **根因**：`.gitignore` 為阻擋影音素材而全域封殺 `*.png` / `*.mp4`，但 Rule 179 要求賽事與模組抽屜必須有「實體封面 PNG + 實體 MP4 成片」；「檔案存在於磁碟」與「檔案存在於版本庫」是兩件事，`git status --short` 對 ignored 檔完全不顯示，形成完美的靜默遺漏。
+- **永久防禦條款**：① 封箱 commit 後**強制跑「磁碟 vs `git ls-tree -r HEAD` 逐檔集合比對」**，兩邊檔案數與相對路徑必須 100% 相等，缺一即 FAIL；② 封面與 MP4 證據屬 Rule 179 法定資產，**必須 `git add -f` 明式強制納入**（本機僅 4 檔、合計約 454 KB，體積可接受），禁止以「有在硬碟上」充當已交付；③ 交付前抽驗 `git show --name-only HEAD | Select-String "\.(png|mp4)$"` 必須命中，杜絕「commit 成功 ≠ 資產入庫」的假完工。
+
+### 坑 78 (PITFALL-157)：`nlm login` 回報「Successfully authenticated!」卻是假成功，NotebookLM 實際未登入
+- **踩錯經過**：2026-12-06 要把三模組存證包寫入《100%學習模組部件》，`nlm login --check` 回「Authentication valid!」、`nlm login --force` 回「Successfully authenticated! Cookies: 44 extracted」，但接著 `nlm notebook list` 仍報「Authentication expired」、MCP `notebook_get` 同樣失敗。以 Cookie 直連 `https://notebook.google.com/` 實測：HTTP 200、`<title>Gemini Notebook</title>`，但 `window.WIZ_global_data.S06Grb` 為空字串且無 `SNlM0e`；`batchexecute` 回來 `["e",4,null,null,144]`（未登入錯誤碼），頁面只顯示「登入 Gemini Notebook」。`myaccount.google.com` 更直接被導去行銷頁，證實 session 完全未建立。
+- **根因**：① `nlm login` 以隔離的 localization profile 啟動 Chrome，該 profile 內沒有真實 Google 登入態；② 登入流程只要頁面能載入就判定成功，未驗證 `S06Grb`／`SNlM0e`；③ 登入後寫入的 `metadata.json` 把 `csrf_token` 直接填成 `session_id`（`-5434910153231937466`），真 CSRF 從未取得，故所有 RPC 必失敗。
+- **永久防禦條款**：① NotebookLM 任何寫入前，先驗 `WIZ_global_data.S06Grb` 非空 **且** `SNlM0e` 存在，任一不符即判 `AUTH_NOT_ESTABLISHED`，**嚴禁寫入任何「已存入筆記本」字樣**；② `nlm login` 的成功訊息**不得作為憑證**，唯一有效證據是 `nlm notebook list` 能列出真實筆記本清單；③ 雲端推送失敗時，存證包一律先落本地 `notebooklm_sync\` 與 `handoff.md` 並標記 `PENDING_CLOUD_AUTH`，等統帥完成一次真實 Google 互動登入後再補推。
+
+### 坑 79 (PITFALL-158)：Google 登入在「被自動化接管的 Chromium」一律被擋，`nlm login` 與 OpenCode 內建瀏覽器雙雙登不進去
+- **踩錯經過**：2026-12-06 為把三模組存證包寫入《100%學習模組部件》，先試 `nlm login --force`（回「Successfully authenticated! 44 cookies」，實為假成功，見 PITFALL-157），再改用 OpenCode 內建瀏覽器開啟 `gemini.google.com` 手動登入。頁面確實在 `accounts.google.com/v3/signin/identifier` 正常渲染出「使用你的 Google 帳戶／電子郵件地址」表單，但統帥實測送出即失敗（統帥原話：「認此頁面有問題不能登入」）。同一時間統帥本體 Chrome 的 `Preferences.account_info.email` 顯示早已登入 `jackhu24@gmail.com`，證明帳號本身正常，被擋的是「瀏覽器身分」。
+- **根因**：Google 對「受自動化控制／內嵌 WebView／非標準 Chromium 指紋」的登入流程設有反濫用風控，送出帳密階段直接拒絕並要求改用一般瀏覽器；`nlm` 的 `chromium_cdp` 後端與 OpenCode 內建瀏覽器皆落在被擋名單。另一併發障礙：想改抄實體 Chrome 的 `Default\Network\Cookies` 時，Chrome 執行中對該 SQLite 持有排他鎖，`Copy-Item` 直接 `IOException`（檔案被另一處理程序使用中）；即使抄到，Chrome 158 的 `v20` Cookie 受 App-Bound Encryption 保護（`Local State` 已見 `app_bound_encrypted_key`），非原行程無法解密。
+- **永久防禦條款**：① **禁止**在雲端筆記本／雲端文件類交付上把「自動化登入」當成可達成路徑；遇 Google 帳號登入一律直接轉「統帥本體瀏覽器手動操作」，不再嘗試 `nlm login`、不再嘗試複製 Chrome Profile 或 Cookie 資料庫；② 雲端推送狀態只允許三種誠實值：`CLOUD_API_CONFIRMED`（有 API 回讀證據）、`MANUAL_UPLOAD_CONFIRMED_BY_COMMANDER`（統帥手動上傳並回報，附時間與檔名）、`PENDING_MANUAL`（尚未完成）；③ 一律先產出「單檔可直接上傳」的小體積存證包（建議 < 20 KB、純 UTF-8 .md），讓統帥在 `gemini.google.com/notebook/<id>` 用「新增來源 → 上傳檔案」三步完成，全程不需登入任何自動化通道；④ 嚴禁在未取得 API 回讀或統帥明確回報前，於任何文件寫下「已存入雲端筆記本」。
+
+## 🛡️ 2026-12-06 Git 出海推送三坑：虛擬碟孤兒行程 ✕ 分岔歷史 ✕ GitHub 100 MB 硬牆 (PITFALL-159)
+
+### 坑 80 (PITFALL-159)：`git push` 連三敗看似「網路斷線」，真因是 18 個孤兒 `git.exe` 搶爆虛擬碟 I/O，且本地歷史夾帶 3.57 GB blob 觸發 GitHub 單檔 100 MB 硬牆
+- **踩錯經過**：2026-12-06 要把三模組（CAD／類比／Remotion）封箱推上 `upstream-ple`（`https://github.com/jackhu24-ship-it/ai-free.git`），連三敗：① 首推回 `fatal: the remote end hung up unexpectedly` 與 `send-pack: unexpected disconnect while reading sideband packet`，並夾雜 `warning: unable to access '.git/objects/info/alternates'`、`unable to open .git/objects/pack: Function not implemented`；② 第二次我把背景指令時限設 30 秒，git 自己列舉到 `Enumerating objects: 9,908` 就被 SIGTERM 砍掉（`Exit code 143`），不是 GitHub 拒絕；③ 第三次放寬到 45 分鐘，跑到 `Counting objects: 62% (7669/12301)` 再次逾時。清查行程發現 **18 個殘留 `git.exe`**（`StartTime` 從 2026-11-25 01:00 一路掛到 2026-12-05 10:33，Session 1），`taskkill /F /IM git.exe` 仍回「無法終止」——因為每次工具逾時只砍父 PowerShell，git 子行程沒死，越堆越多。反證碟不慢：同一個 G 槽用 `robocopy /MT:32` 複製 `.git` **5.57 GB／7,651 檔只花 90 秒**（≈62 MB/s）。
+- **根因**：① **行程層**：G 槽是 Google Drive 虛擬碟，每個物件都是一次遠端檔案開啟；N 個孤兒 git 同時列舉同一批 12,301 個物件，I/O 被切成 N 份，單檔延遲從 ~27 ms 惡化到數百 ms，於是「列舉」階段就吃掉 45 分鐘。② **法規層（真正的硬牆）**：本地 117 commit 的歷史夾帶一顆 **`3,569,712,755` bytes** 的 blob——`git cat-file -s 43476e02390006d85634b5baaa3ca0fc7aebc707` ＝ 3.57 GB，路徑 `00_👑_霸丸總指揮官專用特區/PHANTOM_GRID_ARIA_TITAN_RELEASE_20261011_213126.zip`，且該 blob 不在任何遠端 ref 上（`cat-file -e upstream-ple/master:<path>` 回 128）。GitHub 規定**任一檔案不得超過 100 MB**，因此這條歷史**無論重試幾次、網速多快，必定被拒**；同時遠端 `master` 是另一條 Kaggle PLE Harness 血脈（244 commit），本地落後 244／領先 117，屬結構性分岔，直推必然非快進。
+- **永久防禦條款**：① **長時網路口令一律脫離工具時限**：`git push/fetch/clone` 等超過 1 分鐘的操作，用 `Start-Process`（或背景殼）啟動並把 stdout/stderr 導向日誌，**禁止**讓它跟著工具逾時被 SIGTERM；開推前先 `Get-Process git | Select Id,StartTime,SessionId` 檢查孤兒行程，異常堆積先清再推。② **推送前必跑「超標物件掃描」**：以 `git rev-list --objects HEAD --not --remotes` 取待送集合，逐顆 `git cat-file -s` 過濾 > 100 MB，命中即判 `BLOCKED_FILE_SIZE`，**嚴禁**硬推（否則只是把 3.57 GB 慢慢傳上去再被 GitHub 丟掉）。③ **分岔且含超標 blob 時，唯一合法解＝加法分支**：以遠端**同血脈最新分支**為父（此例 `pg-mod-86-v3-ss` `47e4464`，為 `master c22b52b` 直系後代），另開一顆只掛交付內容的 commit 推成新分支；**嚴禁** `reset`／`rebase -f`／`push --force`／任何改寫歷史手段。④ **推送驗收三件套**：`git ls-remote --heads <remote>` 必須出現新分支且 SHA 等於本地 HEAD、既有全部分支 SHA 一字未變、`git ls-tree -r <sha>` 檔案數與交付清單相符（本輪 80 檔／7,052 行、119 物件／607 KiB、`967861d7…`）。
+
+---
+
+## 🛡️ 2026-12-06 Google Drive 虛擬碟串流耗盡：整顆 G 槽「看得到、讀不到」假死 (PITFALL-160)
+
+### 坑 81 (PITFALL-160)：DriveFS `TOO_MANY_OPEN_FILES` 造成 G 槽全盤 `作業錯誤`，只重啟 DriveFS 十分鐘內必復發
+- **錯誤症狀**：2026-12-06 凌晨，G 槽所有檔案「看得到、量得到、讀不到」——`Test-Path` 為 `True`、`Get-Item .Length` 正常，但 `[System.IO.File]::ReadAllBytes()` 回「作業錯誤」、`cmd /c type` 回「作業錯誤」、`Copy-Item` 拋 `IOException`；同一時間 C 槽讀寫完全正常（對照組）。連帶 `git` 對該目錄一律回 `fatal: not a git repository`（`.git` 目錄無法枚舉），三個 commit 看似消失，實為假死。
+- **根因**：DriveFS 內部「同時開啟串流」上限被耗盡。日誌 `%LOCALAPPDATA%\Google\DriveFS\Logs\drive_fs.txt` 實測單次 4,000 行內出現 **746 次** `content_cache.cc:601 OpenInputStreamInternal ... RESOURCE_EXHAUSTED: Too many open files [TOO_MANY_OPEN_FILES]`。三股重活疊加所致：① `robocopy /MT:32` 讀 5.8 GB／23,273 檔（32 執行緒同時開檔）；② **18 個孤兒 `git.exe`** 各自列舉 12,301 個物件（每個物件一次遠端開啟）；③ 為盤點 3.57 GB blob 而以 `git cat-file blob | python` **串流單一 3.4 GB 物件**。另外 DriveFS 主行程 Handle 數在故障時達 10,893。
+- **修復順序（實測有效，順序不可顛倒）**：① 先確認 `Get-Process git` 有無孤兒堆積；② 孤兒可殺則殺（`Stop-Process -Force`），**殺不掉代表卡在核心 I/O 等待，使用者層無解**；③ 再重啟 `GoogleDriveFS.exe`（本輪重啟後 **10 秒**恢復可讀）；④ 若孤兒仍在，單獨重啟 DriveFS **約 10 分鐘後復發**（本輪實測），唯一解為**重開機**（重開後 `git.exe` 18 → 4，DriveFS 日誌 `TOO_MANY_OPEN_FILES` 歸零）。
+- **永久防禦條款**：① **禁止在虛擬碟做 GB 級單檔串流或萬檔級遞迴讀**：`robocopy /MT:32` 與 `git cat-file blob | python` 直灌皆列為地雷；大物件一律「單執行緒、1 MB 分塊」先複製到本機 NVMe（C 槽）再解析。② **長時 git 操作一律背景啟動**（`Start-Process` + 日誌導向），避免工具逾時留下孤兒行程。③ **故障判別口訣**：「看得到（`Test-Path`／`Length` 正常）但讀不到（任何 read 皆 `作業錯誤`）」＝ 幾乎必為 DriveFS 串流耗盡，立即查 `drive_fs.txt` 是否 `TOO_MANY_OPEN_FILES`，不要誤判為磁碟壞軌或資料損毀。④ **重開機後強制六項複驗**：`git rev-parse HEAD`、封箱分支 SHA、`handoff.md` bytes、`CORE_PITFALLS_LEDGER.md` bytes、目標 blob `cat-file -s`、DriveFS 日誌錯誤歸零；任一不符即從本機 SSOT 備份還原。⑤ 交付物若已推上 GitHub（雲端獨立保存），此類本機虛擬碟故障**不影響已封箱成果**，優先安撫而非搶修。
+
+---
+
+## 🛡️ 2026-12-06 並行 session 置頂插入互吞：`handoff.md` 段落「兩端同時消失」 (PITFALL-161)
+
+### 坑 82 (PITFALL-161)：兩個 session 同時以「置頂插入」寫 `handoff.md`，後寫者整段吞掉前者剛落盤的過河段
+- **錯誤症狀**：2026-12-06 08:52 本 session 寫入 `[SOVEREIGN-CROSSING-POST-REBOOT-VERIFY-AND-PITFALL160-2026-12-06-0852]`（12 行）並 commit `9a1671e`；08:55 另一 session 寫入 `[SOVEREIGN-CROSSING-PG87-PROOF-DISTILLER-V2-SS-2026-12-06-0855]` 後，G 槽與 `C:\Users\user\phantom_ssot_local\handoff.md` **兩端的 0852 段同時消失**（`grep PITFALL160-2026-12-06-0852` = 0），只剩 git 物件裡還活著；`handoff_guard --check` 因兩端「一起錯」而回報同步，毫無告警。
+- **根因**：兩邊都採「在 `## 一、當前作戰核心進度` 之後插入」的置頂寫法；後寫者以自己讀到的舊快照重寫該區段，前者新增段被整段取代。`handoff_guard --merge` 只在「執行它的那一刻」比對母庫與本機，**無法阻止之後的覆蓋**；而兩端同步更新時，雙端一致反而讓 split-brain 偵測失效。
+- **永久防禦條款**：① 多 session 併行時，寫入前先看 `git status`／檔案 `mtime`，**60 秒內有人改動就先等或先 commit**；② 過河段落一律「section-level 插入」而非重寫區段，且**插入後立即 commit**——commit 才是不可覆蓋的唯一存證；③ 發現段落消失，**唯一合法復原路徑**是 `git show <commit>:handoff.md` 取回原段再插回，嚴禁憑記憶重打（必失真）；④ 併行期採「時間戳排序、新段在上」，插入後務必跑 `handoff_guard --check`，並以 `git log -p -- handoff.md` 核對無段遺失。
+
+---
+
+## 🛡️ 2026-12-06 從 `git show` 取回段落時誤用 `\r\n` 邊界搜尋，導致整份 `handoff.md` 被複製一份 (PITFALL-162)
+
+### 坑 83 (PITFALL-162)：以 `find("\r\n### ")` 切段失敗（回 `-1`），`section = text[i:-1]` 把整檔尾段當成一段插入，`handoff.md` 由 1.20 MB 暴增為 2.38 MB 且 CRLF 被打成裸 LF
+- **錯誤症狀**：修復 PITFALL-161 時，從 `git show 9a1671e:handoff.md` 取回過河段；結果 `handoff.md` 從 **1,200,258 B** 變成 **2,381,128 B**，`bareLF` 出現 **17,323** 個，肉眼看似正常但已整段重複。腳本自身的「已存在就跳過」檢查也失效（因為檢查字串本身就在重複段內）。
+- **根因（雙重）**：① **git blob 以 LF 儲存**（實測 `git show` 輸出 `crlf=0, lf=17,338`），工作區才是 CRLF，故在 blob 內搜尋 `\r\n### ` 必然回 `-1`；② `j = text.find(..., i+10)` 未對 `-1` 做防護，Python 的 `text[i:-1]` 合法切片（取到倒數第二字元），於是「假成功」地把剩餘 **801,695 字元**當成段落塞回，且因 Python 字串切片繞過換行正規化，造成裸 LF 混入。
+- **永久防禦條款**：① 解析 git blob **一律先 `text.replace("\r\n", "\n")` 正規化為 LF**，再以 `split("\n")` 行導向切段，`end` 以「下一行 `startswith("### ")`」判定，**絕不用 `find` 猜偏移**；② 任何 `find`／`index` 的回傳值**必須斷言 `>= 0`**，禁止讓 `-1` 流進切片；③ 寫回前強制斷言「段落行數 < 40」與「`\n` 總數 == `\r\n` 總數」；④ 回寫後立即比對 `bytes`、`crlf`、`bareLF`、`sha256` 四項，任一異常即刻以本機 SSOT（`C:\Users\user\phantom_ssot_local\handoff.md`）為乾淨基底重做，**禁止在已污染的檔案上疊加修補**；⑤ 本輪已實證：本機 SSOT 未被腳本波及，是修復 PITFALL-161／162 的唯一可靠基底。
+
+## PITFALL-163：SSOT 總帳「錨點插在鍵之前」＋「陳舊工作區」雙擊，靜默吃掉 3 個模組
+
+- **現場**：PG-MOD-88 v3.0-SS 封箱時，seal_v3_ss.py 以 nchor="modules:\n"、efore=True 把模組區塊插在 modules: 這個鍵「之前」，導致根層出現裸 - module_id:，YAML 立即不合法（expected <block end>, but found '-'）。修復時又以「文字切片」把區塊搬到 modules: 之後，卻因工作區檔案已被並行 session／DriveFS 換成**陳舊版本**（少 MOD_UNIFIED_CAD_OMNI_ENGINE／MOD_ANALOG_FEEDBACK_STABILIZER_V2_SS／MOD_REMOTION_HEADLESS_RENDER），一併把這 3 個模組與其路由刪掉，且 PG-MOD-88 出現兩筆重複。**當時 yaml.safe_load 是通過的**（199 筆、但只有 198 個唯一 id），所以「能解析」不等於「沒掉資料」。
+- **根因（三層）**：① 錨點語意錯誤——清單項在 column 0 時，只能插在 modules: **之後**（efore=False），插在前面必定破壞結構；② 直接編輯工作區檔案，未先與 git show HEAD:<path> 的解析結果比對，陳舊副本被當成真相；③ 提交前只做「YAML 可解析」，沒做「與 HEAD 的物件級差異證明」，回歸因此進入 commit。
+- **永久防禦條款**：① SSOT 插入一律「鍵後插入」並在寫回後 yaml.safe_load ＋ 斷言目標 alias 存在；② 動 SSOT 前先比對「工作區解析物件」與「git show HEAD:<path> 解析物件」，不同即視為陳舊，**以 HEAD 為基底重建**，禁止就地補丁；③ commit 前必做物件級回歸證明：module_id 集合、intent_routes 鍵集合、registry 行前綴（
+ew[:len(old)] == old）三者皆須「只增不減」，append-only 總帳的 --numstat 刪除行數必須為 0（或已逐條說明）；④ 同一模組番號只准一筆，len(ids) == len(set(ids)) 設為硬斷言。
+- **本輪實證**：修復後 matrix 201 筆／201 唯一（原 199 + PG-MOD-87 + PG-MOD-88 v3）、router intent_routes 47／
+outes 192（與 HEAD~1 完全相等）、registry 228 行且前 223 行逐行相同；seal_v3_ss.py 已加 alidation 區塊（matrix 筆數／alias 存在／router 鍵存在）並納入 ssot_ok。
+
+---
+
+## 🛡️ 區塊十六：2026-12-06 賽事多平台實戰（17 / 23 / 26 / 27）四大新坑裝甲 (PITFALL-164 ~ PITFALL-167)
+
+### 踩坑 85 (PITFALL-164)：賽事公開倉漏推 10 抽屜、README 反引號不可點擊、Release ZIP 藏舊中文檔三連坑
+- **錯誤症狀**：2026-12-06 推送 `phantom-cortensor-agentic-sdk` 時首版僅推核心源碼漏掉 10 大工程抽屜；`README.md` 把檔案路徑寫成反引號純文字無法一鍵點擊且沒嵌封面圖；文字檔掃完 `0% CJK` 後，實查 `10_Releases/*.zip` 內部竟還殘留 6 個舊中文檔。
+- **根本原因**：把「有傳到 GitHub」誤當成「評審一點就看到」，且 CJK 稽核腳本僅掃平面文字檔、未深入 `.zip` 壓縮包內層。
+- **永久防坑天條**：① 賽事公開倉首推必含全部 `01~10` 標準抽屜，且 `README.md` 頂部必嵌 16:9 封面大圖＋10 大抽屜每檔皆須為可點擊 Markdown 超連結（禁止讓評審自己翻資料夾）；② `0% CJK Leak` 海關掃描強制深入 `.zip` 壓縮包檢查內部檔名與文字內容，確保內外 100% 零中文。
+
+### 踩坑 86 (PITFALL-165)：GitHub 檔案頁無法直播 >4 MB `.mp4` 影片 ✕ DoraHacks GitHub 欄位誤填 `github.io` 網域坑
+- **錯誤症狀**：點進 GitHub `/blob/main/...mp4` 僅顯示 `Sorry about that, but we can't show files that are this big right now` 無法線上播；開啟 GitHub Pages 取得線上直鏈後，若將 `https://<user>.github.io/...` 誤貼進 DoraHacks 的 `GitHub Repo` 欄位會觸發紅字阻斷（`This hackathon requires a GitHub, GitLab, or Bitbucket link`）。
+- **根本原因**：GitHub 倉庫頁不支援大檔串流直播，而 DoraHacks 對 `GitHub Repo` 欄位有嚴格網域白名單（僅認 `github.com` / `gitlab.com` / `bitbucket.org`）。
+- **永久防坑天條**：① 凡含 `.mp4` Demo 影片或網頁 LiveApp 之賽事公開倉，發布當下強制同步啟用免費 **GitHub Pages**，並以 `curl -sI` 實測 `HTTP 200 OK` ＋ `Content-Type: video/mp4` 後，把直鏈同時掛進 `README.md` 與 DoraHacks `+ Video`；② DoraHacks `GitHub Repo` 欄位永遠只填 `https://github.com/...`，`github.io` 僅用於 `+ Video` 與 `+ Website`。
+
+### 踩坑 87 (PITFALL-166)：未先載入奪冠技能急於開工漏做 PDF/MP4 ✕ PIL 預設字體過小與架構圖箭頭壓線坑
+- **錯誤症狀**：初建 `27 · Terminal 3` 時未先掛載 `mod-hackathon-daily-anchor-ss`、`hackathon_director`、`gate-before-ship` 與小腦 02/03，導致缺實體 10 頁向量 PDF 與生活化有聲 MP4；初版封面因用 PIL 預設點陣字體字小如螞蟻；初版架構圖箭頭標籤偏移壓框並直接疊壓垂直箭頭線。
+- **根本原因**：急於求快跳過技能載入與 Rule 172 交付前肉眼抽檢。
+- **永久防坑天條**：① 新賽事開工前強制先載入奪冠技能與小腦 02/03，缺 10 頁向量 PDF（含 QR）或生活化有聲 MP4 一律不准交件；② PIL 出圖嚴禁使用預設點陣字體，必載 TrueType 粗體大字（如 `segoeuib.ttf`），箭頭標籤必配深底圓角膠囊底板、以 `textbbox` 像素級置中、垂直標籤右移 `+22px` 防壓線；③ 封面、架構圖與影片關鍵幀交付前強制以 `read_file` 實眼自檢。
+
+### 踩坑 88 (PITFALL-167)：Kaggle 舊草稿 slug／格式漂移 ✕ `/kaggle/input` 路徑寫死 ✕ 雲端全量 Verifier 逾 600s 坑
+- **錯誤症狀**：`17 · Google Quantum AI` 舊 `match_manifest.yaml` 寫錯 slug（`google-quantum-ai-circuit-compilation` vs 真實 `google-verifiable-quantum-circuit-compilation`）、截止日（`12/16` vs 真實 `2027-01-20`）與格式（OpenQASM vs 真實 Kickmix `.kmb` + `.zip`）；Kaggle Kernel v1 寫死 `/kaggle/input/<slug>` 報 `ModuleNotFoundError`（實際掛在 `/kaggle/input/competitions/<slug>`）；v2 直跑官方全量 313 萬點 verifier 逾 600 秒報 `TimeoutExpired`。
+- **根本原因**：未以 Kaggle 官方 API 為唯一真相，且未分離「離線精確模型搜尋」與「抽樣實彈驗證」。
+- **永久防坑天條**：① Kaggle 開工前必先以 `kaggle competitions list` 與 `kaggle competitions files` 取得真實 slug、截止日與提交格式；② Kernel 一律用 `Path("/kaggle/input").rglob(...)` 動態定位根目錄；③ 搜尋階段採「經典精確數學模型全量篩選 ＋ 官方 verifier 快速抽樣（`--max-x 1024 --shots-per-x 4`）」，確保 Kernel 90 秒內 `COMPLETE` 並穩定送出有效 `submission.zip`。

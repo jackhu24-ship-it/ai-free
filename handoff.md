@@ -12,41 +12,41 @@
 
 ## 🎖️ 一、當前作戰核心進度與真理狀態 \(Ground Truth State\)
 
-### 🏁🌊 [SOVEREIGN-CROSSING-STYLE-GOVERNOR-2026-12-09-0856] 2026-12-09 08:56:00 CST :: 統帥收工過河封箱！考題→風格 自動決策系統建置完成（`style_genome v1.1.0` 8 風格基因 ✕ 五維可稽核評分 ✕ 7 道題材護欄 ✕ 四具渲染引擎含新建 iso）✕ 現役 6 場賽事真實判定 ✕ 同 facts 不同 spec 雙驗證片（20.00s / 19.64s）✕ `09_DemoVideo_Factory` 納入 Pawn-Sync 白名單！
-* **一、考題 → 風格 自動決策系統（`09_DemoVideo_Factory/00_Style_Governor/`）**：
-  - **`style_genome.yaml`（v1.1.0）**：8 個風格基因（dark_hud / keynote_minimal / cyber_neon / terminal_native / isometric_2p5d / dashboard_live / editorial_news / vhs_retro），每個基因自帶 traits / palette / type / motion / narration / bed / mix；5 個平台評審畫像（kaggle / devpost / dorahacks / lablab / generic）含 ideal 氣質向量與權重；7 道硬護欄（醫療弱勢禁霓虹復古、資安禁復古、教育禁黑紅、對比 ≥4.5:1、title-safe 110px、CJK=0、霓虹 ≤30% 片長）；3 組編排模板（technical / default / narrative）。
-  - **`style_router.py`**：關鍵字 IDF 加權（罕見字權重高、標題命中 ×1.5）✕ 平台評審排名 ✕ 氣質向量距離 ✕ 題材護欄封鎖 ✕ 三段式編排換算秒數幀數；輸出 `pg.style_spec/1.0` JSON（含每個判定的證據關鍵字、排行、storyboard、warnings）。**全程零 LLM、零 API 成本、可離線、結果可重現**。
-  - **`style_render.py`**：四具視覺引擎 `hud / keynote / cyber / iso`（iso 為今日新建：等角方塊＋升起動畫＋連線繪入）；**spec 只管長相、facts 只管事實**，換賽事只換 facts，不污染風格庫。
-  - **`STYLE_ROUTING_REPORT.md`**：現役 6 場真實判定全文（含理由與護欄紀錄）。
-* **二、現役 6 場賽事真實試跑（非人工指定）**：
-  - **28 QNX Global** → `isometric_2p5d` **0.878**（證據：architecture / hardware / rtos / embedded / firmware / asil）。
-  - **34 AGENT STACK 48** → `terminal_native` **0.942**（toolchain / install / build / reproducible / cli）。
-  - **36 PLE** 與 **18 LLM 指紋** → `dashboard_live` **0.993**（同平台同題型，同分為正確收斂非 bug）。
-  - **39 Ultimate AI Game** → `vhs_retro` **0.774**。
-  - **健康題護欄測試** → `editorial_news` **0.793**，並自動封鎖 `cyber_neon` / `vhs_retro`。
-* **三、驗證片（同一份事實、兩種路由結果）**：
-  - `renders/proof_iso_28_1080p.mp4`（`20.00s` / `600` 幀 / `2.42 MB`，spec 取自 28 QNX 判定）。
-  - `renders/proof_hud_34_1080p.mp4`（`19.64s` / `589` 幀 / `1.43 MB`，spec 取自 34 判定後降級）。
-  - 對照圖 `renders/ab_compare.png`；逐段聯絡簿 `iso_sheet.png` / `hud_sheet.png`；數字全部回查 `20261208_VerifiVault_66s_Sample/03_Evidence/REAL_node_test_output.txt`（`26,228 B` / `4.6 ms` / `0.00 MB` / `6-of-6`），**未假造任何 QNX 數據**。
-* **四、誠實邊界**：8 風格中 4 具引擎已實作；`terminal / dashboard / editorial / vhs` 尚未實作，spec 會標 `renderer_ready: false` 並自動降級至最接近引擎，不假裝有。
-* **五、過河簽章**：`WORM-CROSSING-STYLE-GOVERNOR-20261209-0856` ｜ Paid Cloud 熔斷：**`TRIPPED`（`$0`）** ｜ ZDR 殘留：**`0.00 MB`** ｜ 大腦輕載：**`50/100` 行**
-  - Git：本地 commit `9a09e1b`（24 檔 / +6,669 行；`*.mp4`、`*.png` 依 `.gitignore` 慣例不入庫，影片留存 G 槽）。**`push upstream-ple master` 遭拒（`ahead 131 / behind 244`，non-fast-forward）**；依 **Rule 209** 嚴禁 `git pull` / 強推，未執行任何破壞性操作，待統帥裁示由哪一端收斂。
+### 🏁🌊 [SOVEREIGN-CROSSING-HARBOR-RDMA-PG104-2026-12-10-0330] 2026-12-10 03:30:00 CST :: 統帥開工建置封箱！`PG-MOD-104-HARBOR-RDMA-BRIDGE v2.0-SS`（Apple Harbor MLX ✕ Thunderbolt 5 RDMA 異質算力橋接）三動工法 100% 完建 ✕ Gate 1/2 全綠 ✕ 四大總帳全數共接！
+* **一、戰術切口與獨立判斷（Rule 202）**：
+  - 補齊全軍 103 顆模組「僅本機單節點、缺跨機張量並行」的架構斷層：TB5 對等節點選舉 → 統一記憶體加權分片 → 位元級一致 Ring All-Reduce → 雙軌派發 → ZDR 收執。
+  - 三處工程升級（不照單全收）：**(1)** VRAM 熔斷改 **per-node 50.0 GB**（多節點不得共用一條紅線）；**(2)** 1.35x 阻尼改綁 **RDMA 壅塞壓力 0.85**（非僅 33%/66% step 比值）；**(3)** ZDR 收執改 **逐任務 SHA-256 WORM 帳線**。
+* **二、模組交付內容（`04_功能模組庫_Level2_Modules/完成共接/mod_harbor_rdma_bridge/`）**：
+  - **Spec-First 四圖一表**：`docs/SPEC_104_HARBOR_RDMA_BRIDGE.md` ✕ `docs/TABLE_01_DEFENSE_MATRIX.md`（15 列全生命週期防禦矩陣）✕ `diagrams/01~04`（拓撲／時序／FSM／安全邊界），全檔 **100% 純 ASCII**。
+  - **Track A 狀態機**：`src/runner.py`（`IDLE → FABRIC_PROBE → SHARD_PLANNED → RDMA_EXCHANGE → NOMINAL_1_00X / DAMPED_1_35X → ZDR_PURGE → COMPLETED`，Fault 走 `FAULT_LOCKED` 後強制淨空）。
+  - **Track B 算子**：`src/kernels/rdma_fabric_kernel.py`（frame guard／50GB 熔斷／壅塞閥／3-Pass ZDR）✕ `src/engine/`（`fabric_topology_planner` 選舉 RING/TREE、`shard_planner` 容量加權分片、`collective_engine` 真環形 reduce-scatter＋all-gather 且每次加法回淬 binary32、`mlx_dispatch_bridge` MLX Metal 探測＋CPU 參考雙軌）。
+  - **零第三方依賴**：`requirements.txt` 僅標準庫，CPython 3.9+ 可跑；`assets/cover_image.png` 為 Rule 65 正版 1920×1080 HUD 封面（131 KB）。
+* **三、五道硬門禁實測（本地實跑，非宣稱）**：
+  - **Gate 1（白盒閉環 7 關）**：`python tests/test_closure.py` → `[GATE 1 COMPLETE] All whitebox closure gates 100 percent PASS`；含抽屜拓撲／四圖一表／封面 IHDR／ASCII 防火牆／零懸空指標／來源基線不可變。
+  - **Gate 2（黑盒雙情境）**：`python tests/run_test_task.py` → 50/50 黃金循環 + WORM 帳線 50 筆、壅塞風暴觸發 1.35x、52.4GB 與 120B/2-node 熔斷淨空、惡意 frame tag 攔截、環形 All-Reduce 閉式解數值對齊、鏈路抖動降級不塌 rank、NaN/Inf 攔截、33% 檢查點位元級可重現 → `[ ALL SS-TIER GATES PASSED ]`。
+  - **實測指標**：ingress `0.30 us ≤ 1.85 us`｜per-node VRAM `max 11.85 GB < 50.0 GB`｜阻尼 `1.35x`｜ZDR `0.00 MB`｜`WORM-HARBOR-623860688A54CD5B`。
+  - **踩坑修正（PITFALL 入庫）**：環形集合要求向量長度為 rank 數整數倍，初版固定 `length=64` 在 `ranks=3/5/6/7` 時直接拋 `FabricIngressError`；已改為 `length = ranks * 8` 動態對齊並重跑全綠。
+* **四、四大總帳共接（Rule 177 / 272）**：
+  - `config/comprehensive_module_matrix.yaml`（`modules` 210 筆，`status: DOCKED_OPERATIONAL`）✕ `config/intent_alias_router.yaml`（`intent_routes` 51 筆，`harbor_rdma_bridge_pg104` 支援「接TB5／拉機群／切算力池／算力橋接」自然語言）✕ `GLOBAL_ELEMENTS_REGISTRY.md` ✕ `.agents/skills/mod-harbor-rdma-bridge/SKILL.md`；三份 YAML 皆經 `yaml.safe_load` 實解析 PASS。
+  - 修正一處總帳誤植：intent route 初版誤落 `routes:` 節點，已搬回 `intent_routes:` 並驗證 `routes` 內零殘留。
+* **五、過河簽章**：`WORM-CROSSING-HARBOR-RDMA-PG104-20261210-0330` ｜ Paid Cloud 熔斷：**`TRIPPED`（`$0`）** ｜ ZDR 殘留：**`0.00 MB`** ｜ 大腦輕載：**50/100 行**
 * **六、下個 Session 開工交辦**：
-  - **1.** 若統帥決定開打 **28 QNX（12/15）**：iso 引擎已就緒，需先備妥 QNX 真實專案數據（`LATENCY_US` 實測、IFS 映像、QEMU 開機證據）再出片，禁止用替身數字。
-  - **2.** 若要打 **34 AGENT STACK 48（12/14）**：先補 `terminal` 引擎（預估半日），再產正式片。
-  - **3.** 是否將 Style Governor 升格為正式神兵（`PG-MOD-*`）並共接四大總帳，待統帥裁示。
-* **七、統帥本次 Session 原始訊息逐字留存（供日後稽核，時序 1→3）**：
-  - **訊息 1**：「不錯~那如何做到依考題或題目自動設定風格呢」
-    - **處置**：建立 `09_DemoVideo_Factory/00_Style_Governor/` 四層架構（風格基因庫 → 路由器 → `pg.style_spec/1.0` 契約 → 四具渲染引擎）；完成 8 風格基因、5 平台評審畫像、7 道題材護欄、3 組編排模板；實跑 6 場現役賽事、產 6 份 spec 與兩支同 facts 不同 spec 之驗證片。
-  - **訊息 2**：「過河」
-    - **處置**：依 `pawn-sync` SOP 執行收執——handoff 封箱、`09_DemoVideo_Factory/` 納入 Pawn-Sync 白名單、`handoff_guard` PASS、本地 commit `daaffac`（24 檔 / +6,669 行）；Paid Cloud `TRIPPED ($0)`、ZDR `0.00 MB`、大腦 `50/100` 行。
-  - **訊息 3**：「把這些訊記錄到 HANDOOF.MD 中」
-    - **處置**：本節逐字留存，並同步更新交接紀錄，確保下次開工可完整回溯統帥原意。
-  - **待統帥裁示（目前阻塞中）**：
-    1. `git push upstream-ple master` 遭拒（`ahead 131 / behind 244`，non-fast-forward）；依 **Rule 209** 未執行 `git pull` 或強推，需裁示由哪一端收斂歷史。
-    2. 是否開打 **28 QNX Global（12/15，剩 6 天）**：iso 引擎已就緒，惟須先備妥真實 QNX 專案數據（`LATENCY_US` 實測、IFS 映像、QEMU 開機證據）方可出片，禁止替身數字。
-    3. 是否補 `terminal` 引擎（預估半日）以攻 **34 AGENT STACK 48（12/14）**。
-    4. 是否將 Style Governor 升格為正式神兵並共接四大總帳（`comprehensive_module_matrix.yaml` / `intent_alias_router.yaml` / `GLOBAL_ELEMENTS_REGISTRY.md` / `.agents/skills/`）。
+  - **1.** 28 QNX Global Hackathon（`12/16 03:00 CST` 截止）與 35 Dark Factory Hackathon（`12/15 01:00 CST` 開賽）維持 P0，可隨時接手推倉／開戰。
+  - **2.** 若要真機驗證 `PG-MOD-104`，需兩台以上 Apple silicon + TB5 線材；模組目前以宣告式 fabric 模型（80/120 Gbps、MTU 4096 B）運行，接真機時僅需替換 `mlx_dispatch_bridge` 的 `METAL_MLX` 分支，其餘門禁不動。
+
+### 🏁🌊 [SOVEREIGN-CROSSING-QNX8-REAL-BOOT-2026-12-09-1455] 2026-12-09 14:55:00 CST :: 統帥收工過河封箱！28 QNX Global Hackathon 100% 完賽交付就緒（myQNX 授權部署 ✕ WSL2 QNX SDP 8.0 安裝 ✕ `qcc` 原生編譯 ＋ `mkifs` ✕ QEMU 真實 QNX 8.0 Neutrino 開機 `/dev/phantom_qnx` 154.567us / ZDR=0 ✕ 10 頁簡報與 1440P 影片更新 ✕ 0% CJK / 0% 密鑰）✕ 35 Dark Factory 離線容器複檢 PASS！
+* **一、myQNX 授權與 WSL2 QNX SDP 8.0 實戰環境建置**：
+  - 完成 `https://www.qnx.com/account/dashboard/` `Accept License` 並部署 `QNX Software Development Platform 8.0`（序號 `911285-10511184`）至 `jackhu24@gmail.com`；於 WSL2 Ubuntu 透過 `qnxsoftwarecenter_clt` 啟用授權金鑰並安裝完整 **`QNX SDP 8.0`（`com.qnx.qnx800`）** 至 `/root/qnx800`。
+* **二、`qcc` 原生編譯 ✕ `mkifs` ✕ QEMU QNX 8.0 Neutrino 實機開機取證（`01_賽事專區/20261216_QNX_Global_Hackathon/`）**：
+  - 以 `qcc -Vgcc_ntox86_64 -O2 -Wall -Wextra -Werror` 原生編譯 `src/qnx_resmgr_sim.c`，並更新 `qnx_phantom.build`（`[virtual=x86_64,multiboot]`、`startup-x86 -D8250..115200 -zz`、`ldqnx-64.so.2`、`libslog2`、`libsecpol.so.1`）以 `mkifs` 打包 IFS 映像。
+  - 於 `phantom-qnx-sim`（`--network none`）以 `qemu-system-x86_64 -cpu max -kernel /ifs.bin` 成功啟動真實 QNX 8.0 Neutrino 核心，零錯誤進入 `#` 並實測 `MODE=QNX_8_0_NEUTRINO_NATIVE DEV=/dev/phantom_qnx FRAME=1 LATENCY_US=154.567 DAMPING=1.00 ZDR_RESIDUAL=0`，完整開機日誌存於 `06_Test_Reports/qnx8_qemu_serial.log`；同步更新 `scripts/boot_qnx_qemu.sh` 與離線 `pytest`（`2 passed in 0.50s`）。
+* **三、簡報、1440P 影片更新與出海門禁**：
+  - 更新 `04_Slides_PDF/PHANToM_GRID_FDE_QNX_Deck.pdf` 與 `05_DemoVideo_1440P/PHANToM_GRID_FDE_QNX_Demo_1440P.mp4`（`62.64s`），納入 QNX 8.0 `qcc` / `mkifs` / QEMU 實機證據；清理臨時 `scratch` 後全目錄掃描 `0% CJK / 0% 密鑰外洩`（`HITS=0`）。
+  - **35 Dark Factory Hackathon（`01_賽事專區/20261222_Dark_Factory_Hackathon/`）**：複測 `phantom-dark-factory-offline` `--network none` 隔離與 `FACTORY.md` 通過。
+* **四、過河簽章**：`WORM-CROSSING-QNX8-REAL-BOOT-20261209-1455` ｜ Paid Cloud 熔斷：**`TRIPPED`（`$0`）** ｜ ZDR 殘留：**`0.00 MB`** ｜ 大腦輕載：**`50/100` 行（3/3 Symlink OK）**
+* **五、下個 Session 開工交辦**：
+  - **1.** 28 QNX Global Hackathon（`12/16 03:00 CST` 截止）：可隨時建立公開 GitHub Repo 並將 `01_賽事專區/20261216_QNX_Global_Hackathon/` 推倉提交 Devpost。
+  - **2.** 35 Dark Factory Hackathon（`12/15 01:00 CST` 開賽）：開賽後套用 `20261222_Dark_Factory_Hackathon/` 離線模板開戰。
 
 ### 🏁🌊 [SOVEREIGN-CROSSING-DASHUN-DECK-BRANDING-2026-12-09-0835] 2026-12-09 08:35:00 CST :: 統帥收工過河封箱！ASDL 雙簡報品牌換裝「大順電子科技有限公司」✕ 去除 PHANToM GRID 與日曆基準浮水印 ✕ `PG-MOD-98` pytest 全綠！
 * **一、ATV ASDL 限速控制器作動流程簡報（`PG-MOD-98` / 4 頁）**：
@@ -86,6 +86,14 @@
   - **1.** 登入 `https://www.qnx.com/products/everywhere/` 完成 `Step 1 Submit` → `myQNX License Manager` (`Accept License` + `Deploy`) → 下載 `QNX Software Center`（Linux 版），由小米接手 `qcc` 原生編譯 + `mkifs` + `boot_qnx_qemu.sh` 實機取證並更新 1440P 影片。
   - **2.** 待 `12/15 01:00` 35 Dark Factory 開賽時，即刻套用 `20261222_Dark_Factory_Hackathon/` 離線模板開戰。
 
+### [SOVEREIGN-SS-SEALED] 2026-12-09 05:33:40 UTC :: PG-MOD-103-SOVEREIGN-APEX-LEARNER
+Status : 100% PRODUCTION READY and SEALED (SS-TIER)
+
+- Module Path : 04_功能模組庫_Level2_Modules/完成共接/mod_sovereign_apex_learner
+- Sandbox Path : C:\Users\user\mirror_sandbox\mod_sovereign_apex_learner
+- Architecture : Four-channel sovereign apex learner | hysteresis fatigue downshift | 50.0 GB VRAM fuse | 1.35x damping | 92/8 sovereign gate | Pre-ZDR zero-PII distiller | 3-Pass ZDR (0xAA -> 0x55 -> 0x00, 0.00 MB)
+- Verified : Gate 1 6/6 PASS | Gate 2 7/7 PASS | best ingress 0.7000 us | ZDR 0.00 MB
+- WORM Receipt : WORM-APEX-CAA89D64F2E01CB0
 ### 🏁🌊 [SOVEREIGN-CROSSING-WSL2-DOCKER-QNX-P0-2026-12-08-2305] 2026-12-08 23:05:00 CST :: 統帥收工過河封箱！Ubuntu WSL2 ✕ Docker 29.10.1 ✕ Harbor 0.20.0 全線打通 ✕ 36 PLE 依零付費鐵律取消雲端參賽（保留本機驗證）✕ 天文台 34(略過) / 28 QNX(升格 P0) / 35 Dark Factory(參戰) 三端總帳同步 ✕ 4 張官方證書查核！
 * **一、WSL2 Ubuntu ＋ Docker 實戰環境打通（`$0` 零花費）**：
   - 安裝 **Ubuntu WSL2** 發行版並於 Docker Desktop 開啟 Ubuntu WSL Integration，實測 `/usr/bin/docker`（`29.10.1`）連通；安裝 `uv 0.13.13`、`harbor 0.20.0`（`websockets 17.4`）與 `google-cloud-cli 594.0.1`。
@@ -17660,11 +17668,40 @@ esolve_theme() 自然語言解析器。
 - **資產完整性**：磁碟 vs HEAD 逐檔集合比對 **PASS**（CAD 22/22、類比 19/19、Remotion 23/23，零缺零贅）。
 - **原位閘門複驗**（直接跑 `完成共接` 抽屜內的 `04_tests_and_verification/run_test_task.py`，非沙盒複本）：CAD `EXIT=0`、類比 `EXIT=0`、Remotion `EXIT=0`（12/12 對抗陷阱全攔、TMR 三方分歧正確拋 `TMRConsensusFaultError`）。
 - **坑位刻石**：`PITFALL-156`（第 77 坑）已寫入 `00_System/Standards/CORE_PITFALLS_LEDGER.md`；防禦條款＝封箱後強制「磁碟 vs HEAD 集合比對」＋Rule 179 法定資產一律 `git add -f` 明式入庫。
-### [SOVEREIGN-SS-SEALED] 2026-12-09 05:33:40 UTC :: PG-MOD-103-SOVEREIGN-APEX-LEARNER
-Status : 100% PRODUCTION READY and SEALED (SS-TIER)
 
-- Module Path : 04_功能模組庫_Level2_Modules/完成共接/mod_sovereign_apex_learner
-- Sandbox Path : C:\Users\user\mirror_sandbox\mod_sovereign_apex_learner
-- Architecture : Four-channel sovereign apex learner | hysteresis fatigue downshift | 50.0 GB VRAM fuse | 1.35x damping | 92/8 sovereign gate | Pre-ZDR zero-PII distiller | 3-Pass ZDR (0xAA -> 0x55 -> 0x00, 0.00 MB)
-- Verified : Gate 1 6/6 PASS | Gate 2 7/7 PASS | best ingress 0.7000 us | ZDR 0.00 MB
-- WORM Receipt : WORM-APEX-CAA89D64F2E01CB0
+### 🏁🌊 [SOVEREIGN-CROSSING-STYLE-GOVERNOR-2026-12-09-0856] 2026-12-09 08:56:00 CST :: 統帥收工過河封箱！考題→風格 自動決策系統建置完成（`style_genome v1.1.0` 8 風格基因 ✕ 五維可稽核評分 ✕ 7 道題材護欄 ✕ 四具渲染引擎含新建 iso）✕ 現役 6 場賽事真實判定 ✕ 同 facts 不同 spec 雙驗證片（20.00s / 19.64s）✕ `09_DemoVideo_Factory` 納入 Pawn-Sync 白名單！
+* **一、考題 → 風格 自動決策系統（`09_DemoVideo_Factory/00_Style_Governor/`）**：
+  - **`style_genome.yaml`（v1.1.0）**：8 個風格基因（dark_hud / keynote_minimal / cyber_neon / terminal_native / isometric_2p5d / dashboard_live / editorial_news / vhs_retro），每個基因自帶 traits / palette / type / motion / narration / bed / mix；5 個平台評審畫像（kaggle / devpost / dorahacks / lablab / generic）含 ideal 氣質向量與權重；7 道硬護欄（醫療弱勢禁霓虹復古、資安禁復古、教育禁黑紅、對比 ≥4.5:1、title-safe 110px、CJK=0、霓虹 ≤30% 片長）；3 組編排模板（technical / default / narrative）。
+  - **`style_router.py`**：關鍵字 IDF 加權（罕見字權重高、標題命中 ×1.5）✕ 平台評審排名 ✕ 氣質向量距離 ✕ 題材護欄封鎖 ✕ 三段式編排換算秒數幀數；輸出 `pg.style_spec/1.0` JSON（含每個判定的證據關鍵字、排行、storyboard、warnings）。**全程零 LLM、零 API 成本、可離線、結果可重現**。
+  - **`style_render.py`**：四具視覺引擎 `hud / keynote / cyber / iso`（iso 為今日新建：等角方塊＋升起動畫＋連線繪入）；**spec 只管長相、facts 只管事實**，換賽事只換 facts，不污染風格庫。
+  - **`STYLE_ROUTING_REPORT.md`**：現役 6 場真實判定全文（含理由與護欄紀錄）。
+* **二、現役 6 場賽事真實試跑（非人工指定）**：
+  - **28 QNX Global** → `isometric_2p5d` **0.878**（證據：architecture / hardware / rtos / embedded / firmware / asil）。
+  - **34 AGENT STACK 48** → `terminal_native` **0.942**（toolchain / install / build / reproducible / cli）。
+  - **36 PLE** 與 **18 LLM 指紋** → `dashboard_live` **0.993**（同平台同題型，同分為正確收斂非 bug）。
+  - **39 Ultimate AI Game** → `vhs_retro` **0.774**。
+  - **健康題護欄測試** → `editorial_news` **0.793**，並自動封鎖 `cyber_neon` / `vhs_retro`。
+* **三、驗證片（同一份事實、兩種路由結果）**：
+  - `renders/proof_iso_28_1080p.mp4`（`20.00s` / `600` 幀 / `2.42 MB`，spec 取自 28 QNX 判定）。
+  - `renders/proof_hud_34_1080p.mp4`（`19.64s` / `589` 幀 / `1.43 MB`，spec 取自 34 判定後降級）。
+  - 對照圖 `renders/ab_compare.png`；逐段聯絡簿 `iso_sheet.png` / `hud_sheet.png`；數字全部回查 `20261208_VerifiVault_66s_Sample/03_Evidence/REAL_node_test_output.txt`（`26,228 B` / `4.6 ms` / `0.00 MB` / `6-of-6`），**未假造任何 QNX 數據**。
+* **四、誠實邊界**：8 風格中 4 具引擎已實作；`terminal / dashboard / editorial / vhs` 尚未實作，spec 會標 `renderer_ready: false` 並自動降級至最接近引擎，不假裝有。
+* **五、過河簽章**：`WORM-CROSSING-STYLE-GOVERNOR-20261209-0856` ｜ Paid Cloud 熔斷：**`TRIPPED`（`$0`）** ｜ ZDR 殘留：**`0.00 MB`** ｜ 大腦輕載：**`50/100` 行**
+  - Git：本地 commit `9a09e1b`（24 檔 / +6,669 行；`*.mp4`、`*.png` 依 `.gitignore` 慣例不入庫，影片留存 G 槽）。**`push upstream-ple master` 遭拒（`ahead 131 / behind 244`，non-fast-forward）**；依 **Rule 209** 嚴禁 `git pull` / 強推，未執行任何破壞性操作，待統帥裁示由哪一端收斂。
+* **六、下個 Session 開工交辦**：
+  - **1.** 若統帥決定開打 **28 QNX（12/15）**：iso 引擎已就緒，需先備妥 QNX 真實專案數據（`LATENCY_US` 實測、IFS 映像、QEMU 開機證據）再出片，禁止用替身數字。
+  - **2.** 若要打 **34 AGENT STACK 48（12/14）**：先補 `terminal` 引擎（預估半日），再產正式片。
+  - **3.** 是否將 Style Governor 升格為正式神兵（`PG-MOD-*`）並共接四大總帳，待統帥裁示。
+* **七、統帥本次 Session 原始訊息逐字留存（供日後稽核，時序 1→3）**：
+  - **訊息 1**：「不錯~那如何做到依考題或題目自動設定風格呢」
+    - **處置**：建立 `09_DemoVideo_Factory/00_Style_Governor/` 四層架構（風格基因庫 → 路由器 → `pg.style_spec/1.0` 契約 → 四具渲染引擎）；完成 8 風格基因、5 平台評審畫像、7 道題材護欄、3 組編排模板；實跑 6 場現役賽事、產 6 份 spec 與兩支同 facts 不同 spec 之驗證片。
+  - **訊息 2**：「過河」
+    - **處置**：依 `pawn-sync` SOP 執行收執——handoff 封箱、`09_DemoVideo_Factory/` 納入 Pawn-Sync 白名單、`handoff_guard` PASS、本地 commit `daaffac`（24 檔 / +6,669 行）；Paid Cloud `TRIPPED ($0)`、ZDR `0.00 MB`、大腦 `50/100` 行。
+  - **訊息 3**：「把這些訊記錄到 HANDOOF.MD 中」
+    - **處置**：本節逐字留存，並同步更新交接紀錄，確保下次開工可完整回溯統帥原意。
+  - **待統帥裁示（目前阻塞中）**：
+    1. `git push upstream-ple master` 遭拒（`ahead 131 / behind 244`，non-fast-forward）；依 **Rule 209** 未執行 `git pull` 或強推，需裁示由哪一端收斂歷史。
+    2. 是否開打 **28 QNX Global（12/15，剩 6 天）**：iso 引擎已就緒，惟須先備妥真實 QNX 專案數據（`LATENCY_US` 實測、IFS 映像、QEMU 開機證據）方可出片，禁止替身數字。
+    3. 是否補 `terminal` 引擎（預估半日）以攻 **34 AGENT STACK 48（12/14）**。
+    4. 是否將 Style Governor 升格為正式神兵並共接四大總帳（`comprehensive_module_matrix.yaml` / `intent_alias_router.yaml` / `GLOBAL_ELEMENTS_REGISTRY.md` / `.agents/skills/`）。
+
