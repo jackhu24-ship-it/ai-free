@@ -20,7 +20,7 @@
 * **五、存權重 ✕ 練權重（PG-MOD-103）**：275 份技能全量蒸餾入池（global_skills 251 / autocad 19 / hackathon 4 / qnx 1）＋ QNX 8.0/WSL2/Docker QEMU 硬核經驗 3 筆 ＋ 本場避坑 11 筆 → 池 **304** 筆；小腦 router/critic 重訓 **acc 1.0 / 1.0**；SFT 匯出 `sft_qnx_rust_kernel_debugger`(9)／`sft_atv_asdl_controller`(2)／`sft_global_skills`(251)；PEFT LoRA 真實微調 smoke PASS（loss 4.8557）。轉換器固化 `scripts/skills_to_pairs.py`，常駐規則（新模組→存權重一起存）已寫入池。
 * **六、環境事實核實**：WSL2 Ubuntu ＝ QNX 兵工廠（`/root/qnx800` ✕ `qnxsdp-env.sh` ✕ `qcc` 實測可用）；`docker-desktop` 為 WSL2 容器後端（勿手動動）；`phantom-qnx-sim:latest` 850MB 存在、Docker 引擎 29.10.1。QNX 非商業授權已取得：賽事後可續用於個人／學術，商用需另授權。
 * **七、下個 Session 開工交辦**：1. 4 幽靈條目裁示（除帳／歸檔／保留）。2. 18 個 matrix-only 模組逐個確認是「未啟用」還是「漏登錄 activation」。3. 若需更高品質技能權重，可做英文摘要強化 pass（目前 CJK 描述受 Pure-ASCII 契約限制只保留英文片段）。
-* **八、過河簽章**：ZDR 殘留 `0.00 MB` ｜ Paid Cloud `TRIPPED ($0)` ｜ 更新者：小米（Command Post）@ LAPTOP-C47IT9US ｜ Git：本機 commit 落盤、push 狀態見下方回填。
+* **八、過河簽章**：ZDR 殘留 `0.00 MB` ｜ Paid Cloud `TRIPPED ($0)` ｜ 更新者：小米（Command Post）@ LAPTOP-C47IT9US ｜ Git：本機 commit f37e18c 落盤；push 未直推（遠端 master 非 fast-forward、Rule 209 禁 pull；待走 C: 鏡像快照推送流程）。
 
 
 ### 🏁🌊 [SOVEREIGN-CROSSING-HARBOR-RDMA-PG104-2026-12-10-0330] 2026-12-10 03:30:00 CST :: 統帥開工建置封箱！`PG-MOD-104-HARBOR-RDMA-BRIDGE v2.0-SS`（Apple Harbor MLX ✕ Thunderbolt 5 RDMA 異質算力橋接）三動工法 100% 完建 ✕ Gate 1/2 全綠 ✕ 四大總帳全數共接！
