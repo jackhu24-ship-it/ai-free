@@ -1,0 +1,15 @@
+graph TD
+    RawCAD([Frozen .DXF / .DWG & JSON Component Spec]) -->|Phase 1: Ingress Gate| SchemaGate[Read-Only & ASCII / ACI Schema Validator]
+
+    subgraph AUTOCAD_COMPONENT_CORE [PG-MOD-42-AUTOCAD-COMPONENT-ENGINE]
+        SchemaGate --> Scratchpad[Phase 2: Zero-Allocation Scratchpad & 50GB VRAM Guard]
+        Scratchpad --> BlockParser[Phase 3A: LISP / DXF Block & Attribute Extractor]
+        Scratchpad --> FeatureSynth[Phase 3B: Parametric Extrude / Cut / Fillet Engine]
+        BlockParser --> GeometryCheck{Topological & Overlap Guard}
+        FeatureSynth --> GeometryCheck
+        GeometryCheck -->|Nominal <= 0.25 Residual| BOMExporter[Phase 4: BOM JSON / STEP / GLB Exporter]
+        GeometryCheck -->|Overlap / Divergence| RigidDamping[Engage 1.35x Rigid Geometric Damping]
+    end
+
+    RigidDamping --> BOMExporter
+    BOMExporter --> ZDRPurge[2-Pass ZDR Wipe 0xAA->0x00 & WORM SHA-256 Receipt]

@@ -1,0 +1,22 @@
+name: StarChain YMR Full Release Build Pipeline
+
+on:
+  push:
+    tags: [ 'v0.4.0*', 'v1.0.0*' ]
+  workflow_dispatch:
+
+jobs:
+  ymr-build-and-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Package Vercel Deploy Charts
+        run: |
+          python scripts/package_vercel_charts_v0_4_0.py

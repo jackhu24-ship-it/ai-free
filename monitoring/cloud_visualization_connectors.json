@@ -1,0 +1,20 @@
+{
+  "platform_connectors": {
+    "aws_cloudwatch": {
+      "metric_namespace": "FourAgent/Production",
+      "dimensions": [
+        {
+          "Name": "Corridor",
+          "Value": "Taipei_Tokyo_Singapore"
+        }
+      ],
+      "dashboard_name": "AWS-FourAgent-Executive-View"
+    },
+    "gcp_looker_studio": {
+      "bigquery_dataset": "four_agent_telemetry_prod",
+      "dashboard_template_id": "looker_studio_fouragent_v1",
+      "refresh_interval_sec": 30
+    }
+  },
+  "status": "INTEGRATION_ACTIVE"
+}

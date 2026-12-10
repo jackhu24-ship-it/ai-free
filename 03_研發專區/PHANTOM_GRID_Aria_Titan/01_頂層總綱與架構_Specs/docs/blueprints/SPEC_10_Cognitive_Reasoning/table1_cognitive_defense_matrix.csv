@@ -1,0 +1,8 @@
+﻿phase,metric_variable,nominal_spec,critical_limit,action_taken,fallback_protocol
+Phase 1: Ingress,model_confidence_score,Score >= 0.85 高信心,Score < 0.65 認知崩潰,觸發硬熔斷抱閘 E-STOP=True 拒絕派發,切入備用安全停車態
+Phase 1: Ingress,reasoning_latency_ms,<= 1.5 ms 實時推理,> 2.5 ms 決策超時,注入 1.35x 決策謹慎阻尼延遲收斂,採用前一幀保守決策軌跡
+Phase 2: Staging,entropy_variance_v,v <= 0.15 狀態穩定,0.35 < v 混淆度偏高,啟動決策樹加權重採樣降低激進策略,降級為保守搜索模式
+Phase 3: Compute,safety_valence_check,100% 通過 ASIL-D 閘道,倫理或安全邊界衝突,攔截動作指令強制修正為安全向量,執行原地緩衝煞停
+Phase 3: Compute,cognitive_ftti_latency_ms,<= 15.0 ms 即時反應,> 50.0 ms 超出 ASIL-D 上限,觸發硬熔斷抱閘 E-STOP=True 全域凍結,鎖死伺服切入安全停車態
+Phase 4: Governance,cognitive_buffer_residual_mb,0.00 MB,> 0.00 MB 記憶體殘留,執行 0xAA->0x00 雙重覆寫清零強制GC,拋出 CRITICAL 終止進程
+Phase 4: Governance,cognitive_worm_audit_hash,SHA-256 通過,外部篡改或指紋不符,鎖死控制器匯流排拒絕派發,終止通訊並觸發告警自毀

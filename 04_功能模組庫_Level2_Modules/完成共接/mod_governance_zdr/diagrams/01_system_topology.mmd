@@ -1,0 +1,18 @@
+graph TD
+    subgraph IngressLayer [Phase 1 MOD_GOVERNANCE_ZDR Ingress]
+        A(Task Payload Ingress) --> B(Nonce & VRAM < 50GB Guard)
+        B --> C(ZDRWipeSRAMKernel <= 1.85us)
+    end
+    subgraph CoreEngine [Phase 2 GovernanceZDRletEngine]
+        C --> D(Core Tactical Computation)
+        D --> E(1.35x Geodesic Drift Damping)
+    end
+    subgraph AtomicGates [Phase 3 Four Atomic Gates]
+        E --> F{All 4 Gates Passed?}
+        F -- Yes --> G(Commit Tactical Output)
+        F -- No --> H(ASIL-D Hard E-STOP Rollback)
+    end
+    subgraph ZDRVault [Phase 4 Zero Data Retention]
+        G --> I(2-Pass Physical Wipe 0xAA -> 0x00)
+        I --> J(Seal WORM-GOVZDR Receipt)
+    end

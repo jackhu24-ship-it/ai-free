@@ -1,0 +1,11 @@
+{
+  "organism_id": "PG-MOD-AUTONOMOUS-ORGANISM",
+  "cuda_stream_priority": 0,
+  "max_preemption_latency_us": 50.0,
+  "idle_dream_threshold_ms": 5000.0,
+  "chaos_simulation_batch": 10000,
+  "micro_lora_dim": 8,
+  "micro_lora_alpha": 16.0,
+  "vram_limit_gb": 50.0,
+  "zdr_target_residual_mb": 0.00
+}

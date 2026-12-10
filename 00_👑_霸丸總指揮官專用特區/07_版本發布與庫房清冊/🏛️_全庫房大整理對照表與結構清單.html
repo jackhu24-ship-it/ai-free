@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏛️ PHANTOM GRID 全庫房大整理對照表與結構清單 (即時更新盤)</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 12mm 12mm 12mm 12mm;
+        }
+        :root {
+            --primary: #0F172A;
+            --accent: #0284C7;
+            --accent-gold: #D97706;
+            --border: #CBD5E1;
+            --bg-alt: #F8FAFC;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Microsoft JhengHei', 'Segoe UI', -apple-system, sans-serif; }
+        body { color: var(--text-main); background: #FFFFFF; line-height: 1.5; font-size: 10.5pt; padding: 15px; }
+        .header { border-bottom: 3px solid var(--accent); padding-bottom: 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end; }
+        .title-block h1 { font-size: 17pt; color: var(--primary); letter-spacing: 0.5px; margin-bottom: 4px; }
+        .title-block .subtitle { font-size: 9.5pt; color: var(--accent); font-weight: 600; }
+        .meta-block { text-align: right; font-size: 8.5pt; color: var(--text-muted); }
+        .meta-block .badge { background: #E0F2FE; color: #0369A1; padding: 2px 8px; border-radius: 4px; font-weight: bold; display: inline-block; margin-bottom: 4px; }
+        .intro-box { background: var(--bg-alt); border-left: 4px solid var(--accent-gold); padding: 8px 12px; margin-bottom: 14px; font-size: 9pt; border-radius: 0 6px 6px 0; }
+        .intro-box strong { color: #92400E; }
+        table { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin-bottom: 15px; }
+        th { background: #0F172A; color: #FFFFFF; padding: 7px 8px; text-align: left; font-weight: 600; border: 1px solid #0F172A; }
+        td { padding: 5px 8px; border: 1px solid var(--border); vertical-align: top; }
+        tr:nth-child(even) { background-color: var(--bg-alt); }
+        .lib-name { font-weight: bold; color: #0369A1; white-space: nowrap; }
+        .folder-badge { display: inline-block; background: #E2E8F0; color: #1E293B; padding: 1px 5px; border-radius: 3px; font-size: 7.5pt; font-family: 'Consolas', monospace; margin-bottom: 2px; }
+        .folder-list { list-style: none; }
+        .folder-list li { margin-bottom: 2px; }
+        .count-badge { color: #64748B; font-size: 7.5pt; }
+        .status-tag { display: inline-block; background: #DCFCE7; color: #166534; padding: 2px 5px; border-radius: 3px; font-size: 7.5pt; font-weight: bold; text-align: center; }
+        .footer { margin-top: 15px; border-top: 1px solid var(--border); padding-top: 8px; display: flex; justify-content: space-between; font-size: 8pt; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="title-block">
+            <h1>🏛️ PHANTOM GRID 全庫房大整理對照表與結構清單</h1>
+            <div class="subtitle">11庫（人員資料庫）旗艦分類標準 · 全域資產動態聯動總盤 (Rule 29 活水機制)</div>
+        </div>
+        <div class="meta-block">
+            <div class="badge">統帥專屬文件 · TOP SECRET</div>
+            <div>動態更新：<strong>2026-10-09 09:33:49</strong></div>
+            <div>呈報人：特助小米 (Agent_PM)</div>
+        </div>
+    </div>
+
+    <div class="intro-box">
+        <strong>【11庫核心分類哲學 & Rule 29 守則】</strong>：性質相同、內容接近歸入同一資料夾，資料夾名稱與檔案性質直覺貼合（自解釋命名），階層扁平不堆疊，根目錄零散落，找檔案 0 秒摩擦。往後凡新增檔案或資料夾，本表與專用 PDF 100% 自動動態刷新！
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 28%;">庫別名稱</th>
+                <th style="width: 58%;">結構化子資料夾 (11庫標準) 與當前收錄項目</th>
+                <th style="width: 14%; text-align: center;">根目錄狀態</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="lib-name">00_Command_HQ</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">01_控制腳本與中樞</span> <span class="count-badge">(1項)</span></li><li><span class="folder-badge">02_戰情日誌與權杖</span> <span class="count-badge">(2項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">00_🎨_AI生圖總庫</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">Bing_Image_Creator</span> <span class="count-badge">(待入庫)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">00_👑_霸丸總指揮官專用特區</td>
+                <td><ul class="folder-list"></ul></td>
+                <td style="text-align: center;"><span class="status-tag" style="background:#FEE2E2;color:#991B1B;">待建立</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">00_🚀_一鍵啟動與捷徑專區</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">01_批次與PowerShell捷徑</span> <span class="count-badge">(6項)</span></li><li><span class="folder-badge">02_戰情室與入口網頁</span> <span class="count-badge">(4項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">00_🚀_一鍵工具站</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">01_儀表板入口網頁</span> <span class="count-badge">(6項)</span></li><li><span class="folder-badge">02_工具安裝包與快照</span> <span class="count-badge">(5項)</span></li><li><span class="folder-badge">SLA監控與守護進程</span> <span class="count-badge">(3項)</span></li><li><span class="folder-badge">桌面GUI與示波器</span> <span class="count-badge">(13項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">01_賽事專區</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">202610_AMD_AI_League_Match3_RAG</span> <span class="count-badge">(9項)</span></li><li><span class="folder-badge">202610_Crypto_Worlds_Fair_Solana_DvP</span> <span class="count-badge">(7項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag" style="background:#FEE2E2;color:#991B1B;">待建立</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">01_軟體源碼與系統</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">01_核心微服務與代理系統</span> <span class="count-badge">(111項)</span></li><li><span class="folder-badge">02_車電嵌入式與通信組件</span> <span class="count-badge">(13項)</span></li><li><span class="folder-badge">03_交付壓縮包與發布套件</span> <span class="count-badge">(6項)</span></li><li><span class="folder-badge">04_腳本工具與測試套件</span> <span class="count-badge">(16項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">01_🎓_教學備課專區</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">課堂互動與回饋</span> <span class="count-badge">(1項)</span></li><li><span class="folder-badge">課堂教案與講義</span> <span class="count-badge">(5項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">02_📚_題庫專區</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">AI批改與學力診斷</span> <span class="count-badge">(1項)</span></li><li><span class="folder-badge">測驗考卷與解答</span> <span class="count-badge">(4項)</span></li><li><span class="folder-badge">魔王題與素養題庫</span> <span class="count-badge">(1項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">03_📊_簡報專案專區</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">00_標準母片與設計規格</span> <span class="count-badge">(5項)</span></li><li><span class="folder-badge">HTML互動簡報</span> <span class="count-badge">(3項)</span></li><li><span class="folder-badge">PPTX簡報作品</span> <span class="count-badge">(26項)</span></li><li><span class="folder-badge">講稿與大綱摘要</span> <span class="count-badge">(2項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">04_多媒體與教學素材</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">01_賽事展示影片</span> <span class="count-badge">(1項)</span></li><li><span class="folder-badge">02_封面與高解析橫幅</span> <span class="count-badge">(4項)</span></li><li><span class="folder-badge">AI生成圖片</span> <span class="count-badge">(1項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">04_📈_財經季報專區</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">基金與ETF分析</span> <span class="count-badge">(待入庫)</span></li><li><span class="folder-badge">投資季報彙編</span> <span class="count-badge">(9項)</span></li><li><span class="folder-badge">財務統計圖表</span> <span class="count-badge">(2項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">05_📝_各式表單專區</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">00_標準表單空白模板與規範</span> <span class="count-badge">(1項)</span></li><li><span class="folder-badge">TGB專案表單與文件</span> <span class="count-badge">(5項)</span></li><li><span class="folder-badge">檢核清單與Checklist</span> <span class="count-badge">(1項)</span></li><li><span class="folder-badge">簽呈與公文表單</span> <span class="count-badge">(1項)</span></li><li><span class="folder-badge">行政與申請表單</span> <span class="count-badge">(1項)</span></li><li><span class="folder-badge">調查問卷與統計</span> <span class="count-badge">(1項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">06_📊_簡報與會議專區</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">01_投影片與互動展示</span> <span class="count-badge">(4項)</span></li><li><span class="folder-badge">02_會議紀錄與產品手冊</span> <span class="count-badge">(5項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">06_🚗_車電韌體專區</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">03_技術規格與故障分析</span> <span class="count-badge">(1項)</span></li><li><span class="folder-badge">CAN報文與示波器數據</span> <span class="count-badge">(2項)</span></li><li><span class="folder-badge">MCU孿生與韌體HEX</span> <span class="count-badge">(2項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">07_📐_CAD工程圖紙</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">00_標準圖框與繪圖規範</span> <span class="count-badge">(4項)</span></li><li><span class="folder-badge">01_車輛主電線束圖</span> <span class="count-badge">(12項)</span></li><li><span class="folder-badge">02_電氣電路原理圖</span> <span class="count-badge">(7項)</span></li><li><span class="folder-badge">03_機構零件與鈑件圖</span> <span class="count-badge">(5項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">08_📄_手冊文檔專區</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">01_賽事投件與衝刺手冊</span> <span class="count-badge">(34項)</span></li><li><span class="folder-badge">02_技術規格與架構規範</span> <span class="count-badge">(92項)</span></li><li><span class="folder-badge">03_系統操作與運維指南</span> <span class="count-badge">(25項)</span></li><li><span class="folder-badge">04_總體戰略與專案專題</span> <span class="count-badge">(98項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">08_📝_測試報告與日誌專區</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">唯讀合規封存庫</span> <span class="count-badge">(2項)</span></li><li><span class="folder-badge">數據湖分區</span> <span class="count-badge">(1項)</span></li><li><span class="folder-badge">自動化驗證報告</span> <span class="count-badge">(72項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">09_🛠️_輔助工具專區</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">01_工程工作區封裝包</span> <span class="count-badge">(1項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">10_⚔️_戰隊專用技能武器庫</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">01_車規與高可靠安全庫</span> <span class="count-badge">(待入庫)</span></li><li><span class="folder-badge">02_AI_Agent自主調度庫</span> <span class="count-badge">(待入庫)</span></li><li><span class="folder-badge">03_蜂巢教研與互動精煉庫</span> <span class="count-badge">(待入庫)</span></li><li><span class="folder-badge">04_通用工具與運維庫</span> <span class="count-badge">(待入庫)</span></li><li><span class="folder-badge">05_攻防庫</span> <span class="count-badge">(2項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">10_📢_指揮所動態情報與戰報專區</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">01_每日晨報與賽事戰報</span> <span class="count-badge">(5項)</span></li><li><span class="folder-badge">02_遙測數據與戰略指令</span> <span class="count-badge">(2項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">11_📸_PHANTOMGRID_開源戰隊寫真相冊</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">01_人員名單</span> <span class="count-badge">(45項)</span></li><li><span class="folder-badge">02_官方造冊手冊與PDF</span> <span class="count-badge">(18項)</span></li><li><span class="folder-badge">03_將士個人人設檔案</span> <span class="count-badge">(待入庫)</span></li><li><span class="folder-badge">04_相簿模板逆向工程解析</span> <span class="count-badge">(8項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">12_🎨_PHANTOMGRID_戰隊四格漫畫專區</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">00_漫畫合成工具與清單</span> <span class="count-badge">(3項)</span></li><li><span class="folder-badge">01_日常生活篇</span> <span class="count-badge">(5項)</span></li><li><span class="folder-badge">02_榮耀慶功篇</span> <span class="count-badge">(6項)</span></li><li><span class="folder-badge">03_熱血賽事篇</span> <span class="count-badge">(6項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">12_📁_Knowledge</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">Typography</span> <span class="count-badge">(6項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">14_✋_小米神之手</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">01_自動化神之手腳本與驅動</span> <span class="count-badge">(進行中)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">README OK</span></td>
+            </tr>
+            <tr>
+                <td class="lib-name">15_📐_PHANTOMGRID_全域UI與TUI模板軍火庫</td>
+                <td><ul class="folder-list"><li><span class="folder-badge">01_全域UI與TUI模板_Templates</span> <span class="count-badge">(6項)</span></li><li><span class="folder-badge">02_逆向工程模板解析_ReverseEngineering</span> <span class="count-badge">(8項)</span></li><li><span class="folder-badge">03_辦公與中控簽呈模板_SignForms</span> <span class="count-badge">(9項)</span></li><li><span class="folder-badge">📜_第15庫_全域UI與TUI模板總名冊與選型圖譜.md</span> <span class="count-badge">(1項)</span></li></ul></td>
+                <td style="text-align: center;"><span class="status-tag">造冊完成 OK</span></td>
+            </tr>
+        </tbody>
+
+    </table>
+
+    <div class="footer">
+        <div>🔒 PHANTOM GRID 全域架構治理標竿 · 100% Zero-Desktop Pollution · Rule 29 自動更新定錨</div>
+        <div>存檔路徑：G:\我的雲端硬碟\AI產出成品總庫\00_👑_霸丸總指揮官專用特區\</div>
+    </div>
+</body>
+</html>

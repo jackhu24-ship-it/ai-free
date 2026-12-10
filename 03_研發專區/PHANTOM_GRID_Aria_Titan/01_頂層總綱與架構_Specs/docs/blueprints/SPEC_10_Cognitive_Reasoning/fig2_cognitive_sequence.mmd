@@ -1,0 +1,33 @@
+﻿sequenceDiagram
+    autonumber
+    actor Source as 上游編排源 (Nexus/MCP)
+    participant Engine as 認知推理引擎 (cognitive_runner)
+    participant Arbiter as 貝葉斯決策仲裁器
+    participant Safety as ASIL-D 安全過濾閘道
+    participant ZDR as ZDR 物理銷毀引擎
+    participant WORM as WORM 存證金庫
+    Source->>Engine: 1. 提交多模態決策推理請求 (Reasoning Context)
+    Engine->>Arbiter: 2. 計算信心指數與不確定性變異 (Entropy)
+    activate Arbiter
+    alt 信心顯著且推理極速 (Confidence >= 0.85, Latency <= 1.5ms)
+        Arbiter-->>Engine: 3A. 標稱決策，授權 1.0x 動作執行
+        Engine->>Safety: 4A. 物理安全與幾何合規核驗
+        Safety-->>Source: 5A. 執行具身安全動作
+    else 信心邊際或輕度混淆 (0.65 <= Confidence < 0.85)
+        Arbiter-->>Engine: 3B. 注入 1.35x 決策謹慎阻尼
+        Engine-->>Source: 4B. 返回 DAMPED 降級保守策略
+    else 認知崩潰或信心過低 (Confidence < 0.65 或逾時)
+        Arbiter-->>Engine: 3C. 觸發 ASIL-D 硬熔斷抱閘 (E-STOP=True)
+        Engine-->>Source: 4C. 下達 EMERGENCY_TRIPPED 凍結
+    end
+    deactivate Arbiter
+    Source->>ZDR: 6. 推理週期完結，請求銷毀特徵記憶體
+    activate ZDR
+    ZDR->>ZDR: 7. 雙重位元覆寫 (0xAA -> 0x00)，驗證 weakref is None
+    ZDR-->>Source: 8. 簽發 0.00 MB 零殘留銷毀回執
+    deactivate ZDR
+    Source->>WORM: 9. 提交認知決策審計鏈
+    activate WORM
+    WORM->>WORM: 10. 簽署 SHA-256 數位鋼印
+    WORM-->>Source: 11. 返回 PG-RECEIPT-COGNITIVE 權威收執碼
+    deactivate WORM

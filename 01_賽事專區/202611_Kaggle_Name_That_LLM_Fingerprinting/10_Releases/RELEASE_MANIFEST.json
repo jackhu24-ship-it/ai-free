@@ -1,0 +1,23 @@
+{
+  "release_package": "phantom_grid_competition18_name_that_llm_v1.0.0.zip",
+  "version": "v1.0.0-SOVEREIGN",
+  "sha256": "20c9a1c3b3e64ce0f70271cbf2acce20203de2ac3069a21c9326c09e46152b11",
+  "size_bytes": 47348,
+  "drawers_included": [
+    "01_Specs",
+    "02_SourceCode",
+    "03_CoverImage_16x9",
+    "04_Slides_PDF",
+    "05_DemoVideo_1440P",
+    "06_Notebooks_and_Models",
+    "07_SubmissionPackage",
+    "08_AuditReceipts",
+    "09_ChaosReports",
+    "10_Releases"
+  ],
+  "compliance": "Rule 65 Tri-Standard Full Pass",
+  "signatories": [
+    "🎖️ Supreme Commander Jack Hu (Solo HITL Sovereign)",
+    "👩‍💼 Chief of Staff Commander Xiaomi"
+  ]
+}

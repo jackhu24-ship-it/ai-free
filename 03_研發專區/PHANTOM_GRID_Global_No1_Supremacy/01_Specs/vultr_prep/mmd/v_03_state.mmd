@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> REQUESTED
+    REQUESTED --> DENIED: 不在白名單
+    REQUESTED --> RUNNING: 允許
+    RUNNING --> DONE: 正常結束
+    RUNNING --> TIMEOUT: 超時終止
+    DONE --> [*]
+    DENIED --> [*]
+    TIMEOUT --> [*]

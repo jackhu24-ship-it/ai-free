@@ -1,0 +1,42 @@
+task_id: "TASK_AUTOCAD_ROUTING_001"
+module: "MOD_AUTOCAD_ROUTING"
+version: "1.0.0"
+execution_parameters:
+  max_vertices: 5000
+  default_tolerance: 0.0001
+  zdr_enabled: true
+  audit_logging: true
+
+layer_defaults:
+  name: "MECH_OUTLINE"
+  color_index: 7
+  linetype: "Continuous"
+  lineweight: 0.5
+
+# ==========================================
+# 表一：系統資源調配、臨界邊界與防禦矩陣表
+# ==========================================
+table_1_defense_matrix:
+  - stage: "Phase 1: Ingress & Validation"
+    metrics_indicators: "Pydantic v2 Schema, Duplicate Node Check"
+    critical_boundary: "Zero duplicate consecutive nodes, ACI 1-255"
+    trigger_condition: "Node coordinates delta == 0"
+    fallback_action: "Raise ValidationError & Block Pipeline"
+
+  - stage: "Phase 2: Staging & Memory Prep"
+    metrics_indicators: "Scratchpad Arena Tensor Allocation"
+    critical_boundary: "Max vertices <= 5000, Zero-Allocation Buffer"
+    trigger_condition: "Vertex count > max_vertices"
+    fallback_action: "Truncate buffer & Raise Memory Error"
+
+  - stage: "Phase 3: Core Engine Compute"
+    metrics_indicators: "Vector Norm Length, Fillet Radius"
+    critical_boundary: "Segment length >= tolerance (1e-4)"
+    trigger_condition: "Length < tolerance"
+    fallback_action: "Skip degenerate micro-segment"
+
+  - stage: "Phase 4: Egress & Governance"
+    metrics_indicators: "ZDR In-Place Wiping & SHA-256 Audit"
+    critical_boundary: "Tensor zero_() verification, WORM hash match"
+    trigger_condition: "Audit payload unverified"
+    fallback_action: "Purge cache & Force system lock"

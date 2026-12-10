@@ -1,0 +1,46 @@
+%% PHANToM Grid :: MOD_C1_UI_TELEMETRY_BRIDGE :: System Topology (Fig 1)
+%% Reference: Rule 181 - Supreme Embodied Cut-away Visual Anchor Invariant
+
+graph LR
+    %% Core Engine Layer
+    subgraph Core_Engine [Core Engine Layer: Rust/Ollama]
+        direction TB
+        CK[Chrono Kernel<br/>(4D Causal + Anomaly Injector)] -->|JSON/Protobuf Telemetry| TS[Telemetry Stream]
+        CK -->|gRPC Commands| CC[Control Center]
+        OLL[Ollama Vision Core]<br/>(Image/Voice) -->|Multimodal Data| TS
+    end
+
+    %% Bridge Layer
+    subgraph Bridge [MOD_C1_UI_TELEMETRY_BRIDGE]
+        direction TB
+        TB1[Telemetry Bridge 1<br/>WebSocket/gRPC Ingest] -->|Normal Telemetry| W1[Wijmo FlexGrid<br/>(React/Vue/Blazor)]
+        TB1 -->|Anomaly Alerts| W2[Wijmo FlexChart<br/>(DirectX HW Accel)]
+        TB2[Telemetry Bridge 2<br/>Event JSON Ingest] -->|UI Events/Feedback| CC
+        TB2 -->|Report Commands| RF[FlexReport Engine<br/>PDF/Excel/Word]
+    end
+
+    %% Presentation Layer
+    subgraph Presentation [Presentation Layer]
+        direction TB
+        W1 -->|User Interaction| UI[User Interface]
+        W2 -->|User Interaction| UI
+        CC -->|Parameter Tuning| UI
+        RF -->|Generated Docs| UI
+    end
+
+    %% Governance Layer
+    subgraph Governance [Governance & ZDR Layer]
+        direction TB
+        ZDR[2-Pass ZDR<br/>(0xAA→0x00)] -->|Memory Wipe| TS
+        WORM[WORM Audit<br/>SHA-256 Receipt] -->|Immutable Log| TS
+        TS -->|State Validation| CK
+    end
+
+    %% Cross-Linkages
+    CK -->|Schema Validation| TB1
+    CK -->|Schema Validation| TB2
+    TS -->|Data Routing| W1
+    TS -->|Data Routing| W2
+    UI -->|Parameter Updates| CC
+    UI -->|Report Config| RF
+```

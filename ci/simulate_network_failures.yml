@@ -1,0 +1,22 @@
+name: StarChain Mainnet Worst-Case Chaos & Network Failure Simulation
+
+on:
+  schedule:
+    - cron: '0 4 * * 3'  # Every Wednesday 04:00 UTC
+  workflow_dispatch:
+
+jobs:
+  run-worst-case-chaos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Execute 4-Vector Catastrophic Failure Simulation
+        run: |
+          python src/network_failure_chaos_simulator.py

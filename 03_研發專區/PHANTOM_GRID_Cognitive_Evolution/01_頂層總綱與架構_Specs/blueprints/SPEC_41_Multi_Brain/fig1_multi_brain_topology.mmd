@@ -1,0 +1,39 @@
+flowchart TD
+    subgraph CP["🧠 指揮所大腦 (Command Post)"]
+        Sovereign["🎖️ 最高統帥 Jack Hu (霸丸哥) - 唯一終審大印"]
+        Xiaomi["👩‍💼 全軍指揮官兼秘書長 小米 - ASIL-D 零腦裂狀態機 / 海關安檢署"]
+    end
+
+    subgraph Tier1["🧠 Tier 1: 戰略推演與長鏈因果決策 (Strategic & Causal Reasoning)"]
+        T1_A["【私有化主力】DeepSeek-R1 (純RL規則獎勵・開源可控・671B MoE)"]
+        T1_B["【高精代碼裝配】Claude 3.7 Sonnet (混合推理・動態思考預算)"]
+        T1_C["【極限破壁特遣】OpenAI o3 (測試期計算天花板・死鎖終審)"]
+        T1_D["【深空多模態雷達】Google Gemini 2.0 / Flash Thinking (2M上下文・空間感知)"]
+        T1_E["【本地輕量突擊】QwQ-32B / Qwen 2.5-Coder (單卡24GB・0成本自給)"]
+    end
+
+    subgraph Tier2["📐 Tier 2: 符號形式化驗證與海關防禦 (Formal Gate & Neuro-Symbolic)"]
+        T2_A["【數學級零漏洞】Lean 4 + DeepSeek-Prover-V2 (互動式定理證明・杜絕幻覺)"]
+        T2_B["【微秒級約束求解】Microsoft Z3 SMT Solver (幾何防破框・狀態機防死鎖)"]
+    end
+
+    subgraph Tier3["🌍 Tier 3: 潛在因果世界模型與沙盒演繹 (Latent Causal World Models)"]
+        T3_A["【非生成式世界模型】Meta V-JEPA / I-JEPA (抽象特徵因果轉移・顯存小於 50GB)"]
+        T3_B["【雲端極限混沌壓測】Google DeepMind Genie 2 / DreamerV3 (1,500次沙盒演繹)"]
+    end
+
+    subgraph Tier4["⚡ Tier 4: 極限邊緣與微秒級神經形態微內核 (Edge & Neuromorphic Reflex)"]
+        T4_A["【非Transformer液態大腦】Liquid AI LFM2 (無KV-Cache膨脹・極低功耗)"]
+        T4_B["【微秒級生物防禦弧】脈衝神經網路 SNN (Intel Loihi 2 / Akida・硬即時熔斷)"]
+        T4_C["【底層微內核算子】Rust 微內核 ✕ Triton 算子 ✕ ZDR 物理銷毀 (0.00 MB)"]
+    end
+
+    Sovereign --> Xiaomi
+    Xiaomi --> T1_A
+    Xiaomi --> T1_E
+    T1_A -.-> T2_A
+    T1_E --> T2_B
+    T2_A ==>|雙簽形式化門禁放行| T3_A
+    T2_B ==>|幾何防破框雙簽放行| T4_C
+    T3_A --> T4_A
+    T4_A --> T4_C

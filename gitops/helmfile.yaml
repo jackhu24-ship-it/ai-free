@@ -1,0 +1,36 @@
+environments:
+  production:
+    values:
+      - env: production
+        globalTag: "1.0.2"
+
+releases:
+  - name: telemetry-6g-tpe
+    namespace: telemetry-tpe
+    chart: ../charts/telemetry-6g
+    values:
+      - replicaCount: 3
+        region: "Taipei-Ground"
+
+  - name: telemetry-6g-nrt
+    namespace: telemetry-nrt
+    chart: ../charts/telemetry-6g
+    values:
+      - replicaCount: 3
+        region: "Tokyo-Ground"
+
+  - name: telemetry-6g-sin
+    namespace: telemetry-sin
+    chart: ../charts/telemetry-6g
+    values:
+      - replicaCount: 3
+        region: "Singapore-Ground"
+
+  - name: l2-quantum-relay-artemis
+    namespace: telemetry-space
+    chart: ../charts/telemetry-6g
+    values:
+      - replicaCount: 1
+        region: "Lunar-Lagrange-L2"
+        quantumGateways:
+          lunarL2Enabled: true

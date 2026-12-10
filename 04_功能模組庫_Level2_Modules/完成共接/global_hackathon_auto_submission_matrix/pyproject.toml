@@ -1,0 +1,5 @@
+[project]
+name = "auto_submit"
+version = "2.0.0"
+description = "全球賽事自動化多重擊發管線 (Auto-Submission Matrix)"
+requires-python = ">=3.10"

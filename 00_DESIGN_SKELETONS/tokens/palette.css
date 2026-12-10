@@ -1,0 +1,66 @@
+/**
+ * PHANToM Grid :: Design System Tokens (palette.css)
+ * Version: v2.0.0-SOVEREIGN-PENTA-THEME
+ * Standard 5-Theme CSS Variable Registry
+ */
+
+:root {
+  /* Default: 01_FORGE_BLUEPRINT (Light Mode) */
+  --bg-primary: #F4F3EF;
+  --surface-primary: #1F2428;
+  --metal-brass: #B45309;
+  --accent-furnace: #EA580C;
+  --text-main: #16181A;
+  --text-muted: #4B5563;
+  --text-inverse: #F8FAFC;
+}
+
+[data-theme="01_FORGE_BLUEPRINT"] {
+  --bg-primary: #F4F3EF;
+  --surface-primary: #1F2428;
+  --metal-brass: #B45309;
+  --accent-furnace: #EA580C;
+  --text-main: #16181A;
+  --text-muted: #4B5563;
+  --text-inverse: #F8FAFC;
+}
+
+[data-theme="02_CRIMSON_VOID"] {
+  --bg-primary: #0B0E14;
+  --surface-primary: #8B1E24;
+  --metal-temple-gold: #C89D54;
+  --accent-ion-cyan: #A5F3FC;
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --text-inverse: #0B0E14;
+}
+
+[data-theme="03_AURELIAN_FLEET"] {
+  --bg-primary: #F8FAFC;
+  --surface-primary: #D97706;
+  --metal-navy: #0F172A;
+  --accent-antimatter-blue: #38BDF8;
+  --text-main: #0F172A;
+  --text-muted: #475569;
+  --text-inverse: #F8FAFC;
+}
+
+[data-theme="04_SYLVAN_BIOSPHERE"] {
+  --bg-primary: #FAF8F5;
+  --surface-primary: #0F766E;
+  --metal-champagne-brass: #B48A4E;
+  --accent-emerald-glow: #10B981;
+  --text-main: #134E4A;
+  --text-muted: #57534E;
+  --text-inverse: #FAF8F5;
+}
+
+[data-theme="05_OBSIDIAN_PLASMA"] {
+  --bg-primary: #111318;
+  --surface-primary: #C5A059;
+  --metal-carbon-iron: #2A2F3A;
+  --accent-plasma-blue: #60A5FA;
+  --text-main: #F9FAFB;
+  --text-muted: #9CA3AF;
+  --text-inverse: #111318;
+}

@@ -1,0 +1,12 @@
+stateDiagram-v2
+    [*] --> IngressAudit
+    IngressAudit --> FaultAbort: InvalidFile / VRAM >= 50GB
+    IngressAudit --> StagingLocked: Valid .pptx
+    StagingLocked --> PlaceholderPurge: Blank Layout Resolved
+    PlaceholderPurge --> TextBoxRebuild: Non-Empty Text Extracted
+    TextBoxRebuild --> DampingActive: Overlap Detected (1.35x Rigid Shift)
+    DampingActive --> PostAuditGate: Zero Overlaps
+    TextBoxRebuild --> PostAuditGate: Zero Overlaps
+    PostAuditGate --> ZDRPurge: 0 Placeholders & 0 AutoFit Verified
+    ZDRPurge --> [*]: 0.00MB Residual + WORM Signed
+    FaultAbort --> ZDRPurge: Safe Fail-Closed Cleanup

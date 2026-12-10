@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> ExternalDrawingIngest
+    ExternalDrawingIngest --> OrthogonalClassify: Separate L1..L9 by Geometric & Semantic Signature
+    OrthogonalClassify --> L2_ContinuityCheck: Keep Series Fuses JEF-709J in L2 (CC=1)
+    L2_ContinuityCheck --> L3_PinIsolation: Move Connector Models to L9 & Wire Lengths to L6
+    L3_PinIsolation --> L5_L7_Disambiguation: Closed Pink Square -> L5 Boot / Open Pink Bracket -> L7 Tape
+    L5_L7_Disambiguation --> ACI_ColorAssimilation: Force PHANToM GRID Canonical ACI Palette
+    ACI_ColorAssimilation --> [*]

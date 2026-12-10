@@ -1,0 +1,27 @@
+flowchart LR
+    %% ==============================================================================
+    %% PHANToM Grid :: Zero-Desktop Safety Boundary & Isolation Matrix (fig4)
+    %% Invariant: Strict Memory Scrubbing (0.00MB), 50GB VRAM Cap, 180px Bounds
+    %% ==============================================================================
+
+    subgraph MemoryIsolationZone ["【顯存與物理記憶體防禦帶】"]
+        VRAM_Cap["顯存上限監視器<br>(MAX 50.0 GB 熔斷門禁)"]
+        ZDR_Scrubber["ZDR 雙程物理記憶體清零器<br>(RESIDUAL == 0.00 MB)"]
+        Token_Watermark["上下文水位監視器<br>(HARD CAP 200 Tokens 內)"]
+    end
+
+    subgraph GeometricSafetyZone ["【幾何防破框與排版安全帶】"]
+        WCWidth_Sensor["wcwidth 字符精確寬度探測器<br>(雙字節/Emoji 幾何防護)"]
+        Margin_Guard["180px 幾何邊界安全隔離區<br>(杜絕文字截斷與破框溢出)"]
+        Anti_Lazy_Clamp["自頂向下字級貪婪試探<br>(42pt -> 28pt 遞減鉗位)"]
+    end
+
+    subgraph CustomsSecurityZone ["【海關安檢與 WORM 雙簽防線】"]
+        Rule_Oracle["Exit Code 0/1 純規則仲裁器<br>(零神經獎勵作弊)"]
+        SHA256_Signer["SHA-256 雙簽放行鋼印<br>(COMMANDER ✕ XIAOMI)"]
+        WORM_Vault["G: 槽真身母體雙向鎖定<br>(不可篡改歷史帳本)"]
+    end
+
+    ZDR_Scrubber ==>|"零殘留防禦"| ExecutionBoundary["【安全物理執行邊界 (Safe Physical Frontier)】"]
+    Margin_Guard ==>|"防破框防禦"| ExecutionBoundary
+    SHA256_Signer ==>|"海關雙簽門禁"| ExecutionBoundary

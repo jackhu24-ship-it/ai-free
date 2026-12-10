@@ -1,0 +1,59 @@
+{
+  "title": "Five-Agent 6G Telemetry & Lunar-L2 Live HUD",
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Throughput (Gbps)",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "telemetry_throughput_gbps"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "gbit/s",
+          "color": {
+            "mode": "thresholds"
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Doppler Jitter Residual (ns)",
+      "type": "gauge",
+      "targets": [
+        {
+          "expr": "telemetry_jitter_residual_ns"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 2.0,
+          "unit": "ns"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Lunar-L2 Quantum Entanglement Fidelity",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "quantum_entanglement_fidelity"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "color": {
+            "mode": "palette-classic"
+          }
+        }
+      }
+    }
+  ]
+}

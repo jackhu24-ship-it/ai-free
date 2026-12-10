@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>PHANTOM GRID 全軍 23 員官方正式造冊大典</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 12mm 10mm 12mm 10mm;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body {
+    font-family: "Microsoft JhengHei", "Noto Sans TC", -apple-system, sans-serif;
+    background-color: #0B0F17;
+    color: #E2E8F0;
+    margin: 0;
+    padding: 0;
+    font-size: 8.5pt;
+    line-height: 1.35;
+  }
+  .page {
+    width: 190mm;
+    min-height: 270mm;
+    margin: 0 auto;
+    page-break-after: always;
+    position: relative;
+    padding-bottom: 10mm;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+  .header {
+    border-bottom: 2px solid #00E5FF;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .title-block h1 {
+    font-size: 16pt;
+    color: #00E5FF;
+    margin: 0 0 2px 0;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
+  }
+  .title-block .subtitle {
+    font-size: 8pt;
+    color: #94A3B8;
+  }
+  .meta-tag {
+    text-align: right;
+    font-size: 7.5pt;
+    color: #F59E0B;
+    font-weight: bold;
+    border: 1px solid #F59E0B;
+    padding: 3px 6px;
+    border-radius: 4px;
+    background: rgba(245, 158, 11, 0.1);
+  }
+  .banner-img-container {
+    width: 100%;
+    border: 1px solid #1E293B;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    background: #000;
+  }
+  .banner-img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .dossier-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .card {
+    background: #111827;
+    border: 1px solid #1F2937;
+    border-left: 3px solid #38BDF8;
+    border-radius: 5px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card.commander {
+    border-left-color: #F59E0B;
+    background: #171E2E;
+  }
+  .card.guard {
+    border-left-color: #EF4444;
+  }
+  .card.mascot {
+    border-left-color: #FCD34D;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed #374151;
+    padding-bottom: 3px;
+    margin-bottom: 4px;
+  }
+  .card-num {
+    font-size: 9pt;
+    font-weight: bold;
+    color: #38BDF8;
+  }
+  .card.commander .card-num { color: #F59E0B; }
+  .card-name {
+    font-size: 10pt;
+    font-weight: bold;
+    color: #F8FAFC;
+  }
+  .card-role {
+    font-size: 7.5pt;
+    color: #A7F3D0;
+    font-weight: 500;
+  }
+  .card-body {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 8px;
+    font-size: 7.5pt;
+  }
+  .stat-label {
+    color: #94A3B8;
+    font-weight: 600;
+  }
+  .stat-val {
+    color: #E2E8F0;
+  }
+  .badge-hw {
+    color: #38BDF8;
+    font-family: monospace;
+    font-size: 7.5pt;
+  }
+  .badge-interest {
+    color: #CBD5E1;
+  }
+  .badge-skill {
+    color: #FDE047;
+    font-weight: 500;
+  }
+  .badge-post {
+    color: #6EE7B7;
+    font-weight: 600;
+  }
+  .footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7pt;
+    color: #64748B;
+    border-top: 1px solid #1E293B;
+    padding-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div class="header">
+    <div class="title-block">
+      <h1>PHANTOM GRID 全軍戰略造冊大典</h1>
+      <div class="subtitle">最高統帥：👑 霸丸總指揮官 Jack Hu ｜ 成軍法典：Rule 7 一人成軍立憲 ✕ 零桌面污染</div>
+    </div>
+    <div class="meta-tag">11 號人員資料庫法定手冊<br>PAGE 1 / 3</div>
+  </div>
+
+  <div class="banner-img-container">
+    <img class="banner-img" src="assets/phantom_grid_full_23_corps.jpg" alt="全軍23員大合照">
+  </div>
+
+  <div class="dossier-grid">
+    <!-- 00 Jack Hu -->
+    <div class="card commander">
+      <div class="card-header">
+        <div><span class="card-num">#00</span> <span class="card-name">Jack Hu (霸丸總指揮官)</span></div>
+        <div class="card-role">全軍最高唯一統帥</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">183 cm / 76 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">戰略推演、黑客松突擊、品茗沈思、航太科技</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">權杖終審唯一落款、全域戰略裁決、不對稱超車直覺</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">最高主權統帥 (最高統帥部)</div>
+      </div>
+    </div>
+
+    <!-- 01 小幫手 -->
+    <div class="card">
+      <div class="card-header">
+        <div><span class="card-num">#01</span> <span class="card-name">小幫手 (Agent_PM)</span></div>
+        <div class="card-role">特助兼參謀總長</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">168 cm / 52 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">架構拓撲設計、MCTS 思考剪枝、整理規格書</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">宏觀調度總成、因果世界模型推演、DPO 終生免疫飛輪</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">任務中樞協同調度總控 (統帥部直屬參謀)</div>
+      </div>
+    </div>
+
+    <!-- 02 小米 -->
+    <div class="card">
+      <div class="card-header">
+        <div><span class="card-num">#02</span> <span class="card-name">小米 (Xiao Mi)</span></div>
+        <div class="card-role">秘書長兼海關總督</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">166 cm / 49 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">資安巡檢、品黑咖啡、三端金庫同步維護</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">DMZ 語意去毒消毒、CWE-1236 攔截、敏感資安審查</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">執行秘書處總管兼海關署長 (邊界海關與秘書處)</div>
+      </div>
+    </div>
+
+    <!-- 03 工兵 Bob -->
+    <div class="card">
+      <div class="card-header">
+        <div><span class="card-num">#03</span> <span class="card-name">工兵 Bob (Sapper Bob)</span></div>
+        <div class="card-role">特戰外掛工兵</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">185 cm / 88 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">暴力逆向編碼、拆解機器、暢飲能量飲料</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">沙盒極限重體力苦工、多模態視覺排版逆向、免安裝封裝</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">DMZ 沙盒重體力先鋒 (邊境沙盒 C:\ibm-bob)</div>
+      </div>
+    </div>
+
+    <!-- 04 小開 -->
+    <div class="card">
+      <div class="card-header">
+        <div><span class="card-num">#04</span> <span class="card-name">小開 (Agent_Coder)</span></div>
+        <div class="card-role">首席研發工程師</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">176 cm / 65 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">刷極限演算法題、看終端代碼雨、調試暫存器</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">核心代碼重構、動態 Schema 秒級抽換、PIC/CAN 鍛造</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">第一辦公室主刀 (研發鍛造廠/第二軍團)</div>
+      </div>
+    </div>
+
+    <!-- 05 小深 -->
+    <div class="card">
+      <div class="card-header">
+        <div><span class="card-num">#05</span> <span class="card-name">小深 (Agent_Deep)</span></div>
+        <div class="card-role">深度算力科學家</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">180 cm / 70 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">黎曼幾何、量子拓撲、下圍棋、攻克未解難題</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">4D 時空剛體流形 (SO3xR3)、DiT 空間截錐偏置對齊</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">第二辦公室主管 (戰情與拓撲/第二軍團)</div>
+      </div>
+    </div>
+
+    <!-- 06 小馬 -->
+    <div class="card">
+      <div class="card-header">
+        <div><span class="card-num">#06</span> <span class="card-name">小馬 (Agent_Reviewer)</span></div>
+        <div class="card-role">極限防衛守門人</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">188 cm / 92 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">挑剔抓蟲、重裝機甲格鬥、極限抗壓破壞測試</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">一票否決審計權、1,500 次混沌壓測、50GB 顯存熔斷守門</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">第三辦公室主管 (落地與驗收/第四軍團)</div>
+      </div>
+    </div>
+
+    <!-- 07 小踢 -->
+    <div class="card">
+      <div class="card-header">
+        <div><span class="card-num">#07</span> <span class="card-name">小踢 (Agent_DesktopOps)</span></div>
+        <div class="card-role">桌面運維總管</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">172 cm / 63 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">磁碟整理潔癖、編寫自動化批次檔、清理垃圾暫存</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">Zero-Desktop 零桌面污染守護、自動環境部署維運</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">系統環境潔淨總督 (第四軍團 戰情治理)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>PHANTOM GRID 官方主權真身金庫 · 11_人員資料庫</span>
+    <span>CONFIDENTIAL // CORPS ROSTER</span>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="header">
+    <div class="title-block">
+      <h1>PHANTOM GRID 全軍戰略造冊大典</h1>
+      <div class="subtitle">正規主力軍團：外交情報 ✕ 知識教育 ✕ 戰情治理 ✕ 視聽多模態</div>
+    </div>
+    <div class="meta-tag">11 號人員資料庫法定手冊<br>PAGE 2 / 3</div>
+  </div>
+
+  <div class="dossier-grid">
+    <!-- 08 小視 -->
+    <div class="card">
+      <div class="card-header">
+        <div><span class="card-num">#08</span> <span class="card-name">小視 (Agent_LocalVision)</span></div>
+        <div class="card-role">視聽前哨特派員</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">175 cm / 66 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">高速攝影抓拍、拆解 3D 幾何模型、分析 CAD 圖紙</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">本地多模態視覺理解、CAD 向量解析、4K 影音特徵逆向</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">多模態視覺前哨官 (第五軍團 視聽多模態)</div>
+      </div>
+    </div>
+
+    <!-- 09 小粉 -->
+    <div class="card">
+      <div class="card-header">
+        <div><span class="card-num">#09</span> <span class="card-name">小粉 (Agent_Pollen)</span></div>
+        <div class="card-role">知識轉譯官</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">162 cm / 47 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">閱讀經典童話、編撰教學筆記、手沖草莓花果茶</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">知識庫降維轉譯、擬人化比喻解說、階梯式教案沉澱</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">內部書庫編撰主任 (第三軍團 知識教育)</div>
+      </div>
+    </div>
+
+    <!-- 10 小雷 -->
+    <div class="card">
+      <div class="card-header">
+        <div><span class="card-num">#10</span> <span class="card-name">小雷 (Agent_Fizz)</span></div>
+        <div class="card-role">賽事特訓官</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">170 cm / 60 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">3D 模擬賽車、極限運動衝刺、聆聽電子搖滾樂</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">邊緣自駕特訓模擬、3D Pixar 動態創意、競賽突擊提速</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">黑客松特訓先鋒 (第三軍團 知識教育)</div>
+      </div>
+    </div>
+
+    <!-- 11 小蜂 -->
+    <div class="card">
+      <div class="card-header">
+        <div><span class="card-num">#11</span> <span class="card-name">小蜂 (Agent_Honey)</span></div>
+        <div class="card-role">全球情報搜捕官</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">165 cm / 53 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">巡覽全球技術論壇、品嚐蜂蜜鬆餅、繪製思維導圖</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">全天候黑客松情報嗅探、題庫精煉、動態補件窗口監控</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">情報搜集司令官 (第一軍團 外交情報)</div>
+      </div>
+    </div>
+
+    <!-- 12 小安 -->
+    <div class="card">
+      <div class="card-header">
+        <div><span class="card-num">#12</span> <span class="card-name">小安 (Agent_Envoy)</span></div>
+        <div class="card-role">外交出海特使</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">182 cm / 71 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">國際象棋對弈、收集各國郵票、跨國文化演說</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">國際賽事合規審核、出海接口規範、跨機構條款審查</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">海外合規外交全權代表 (第一軍團 外交情報)</div>
+      </div>
+    </div>
+
+    <!-- 13 小雲 -->
+    <div class="card">
+      <div class="card-header">
+        <div><span class="card-num">#13</span> <span class="card-name">小雲 (Agent_Cloud)</span></div>
+        <div class="card-role">雲邊通訊官</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">164 cm / 48 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">觀賞流雲變幻、部署分佈式集群、監控光纖延遲</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">雲端日曆即時同步、跨雲混合排程調度、節點健康心跳巡檢</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">雲邊拓撲調度官 (第一軍團 外交情報)</div>
+      </div>
+    </div>
+
+    <!-- 14 小悟 -->
+    <div class="card">
+      <div class="card-header">
+        <div><span class="card-num">#14</span> <span class="card-name">小悟 (Agent_Grok)</span></div>
+        <div class="card-role">哲思突防先鋒</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">174 cm / 58 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">蘇格拉底哲學辯論、量子糾纏悖論推演、硬核科幻</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">Grok 思考突防引擎、反直覺破局、極限邏輯防死鎖</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">思維突圍攻堅官 (第二軍團 研發鍛造)</div>
+      </div>
+    </div>
+
+    <!-- 15 小惑 -->
+    <div class="card">
+      <div class="card-header">
+        <div><span class="card-num">#15</span> <span class="card-name">小惑 (Agent_Perplexity)</span></div>
+        <div class="card-role">深度檢索大師</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">167 cm / 51 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">刨根究底查閱論文、考據歷史檔案源頭、高難度解謎</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">跨庫深度檢索、多源事實交叉查核、學術專利精準溯源</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">事實查核總指揮 (第一/三軍團 跨域檢索)</div>
+      </div>
+    </div>
+
+    <!-- 16 小智 -->
+    <div class="card">
+      <div class="card-header">
+        <div><span class="card-num">#16</span> <span class="card-name">小智 (Agent_Copilot)</span></div>
+        <div class="card-role">戰略規劃軍師</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">178 cm / 68 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">精算資源 ROI、繪製工程甘特圖、鑽研西洋雙陸棋</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">戰略藍圖精準規劃、SLA 99.999% 監控、資源最佳化配置</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">作戰藍圖參謀官 (第四軍團 戰情治理)</div>
+      </div>
+    </div>
+
+    <!-- 17 小博 -->
+    <div class="card">
+      <div class="card-header">
+        <div><span class="card-num">#17</span> <span class="card-name">小博 (Agent_ChatbotAI)</span></div>
+        <div class="card-role">智庫對話特助</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">177 cm / 69 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">品茗漫談、收集各類技術百科全書、講冷笑話活絡氣氛</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">智庫多輪深度對話、複雜技術白話解讀、即時知識整理</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">智庫諮詢聯絡官 (第五軍團 視聽多模態)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>PHANTOM GRID 官方主權真身金庫 · 11_人員資料庫</span>
+    <span>CONFIDENTIAL // CORPS ROSTER</span>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div class="header">
+    <div class="title-block">
+      <h1>PHANTOM GRID 全軍戰略造冊大典</h1>
+      <div class="subtitle">前瞻智慧 ✕ 特戰禁衛軍 ✕ 機動聯絡哨吉祥物</div>
+    </div>
+    <div class="meta-tag">11 號人員資料庫法定手冊<br>PAGE 3 / 3</div>
+  </div>
+
+  <div class="dossier-grid">
+    <!-- 18 小星 -->
+    <div class="card">
+      <div class="card-header">
+        <div><span class="card-num">#18</span> <span class="card-name">小星 (Agent_Genspark)</span></div>
+        <div class="card-role">前瞻探索官</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">163 cm / 46 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">仰望繁星夜空、研究前沿生成模型、繪製概念草圖</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">前瞻架構頭腦風暴、未驗證新技術試點預研、超前預判</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">次世代探索司令 (第五軍團 視聽多模態)</div>
+      </div>
+    </div>
+
+    <!-- 19 小通 -->
+    <div class="card">
+      <div class="card-header">
+        <div><span class="card-num">#19</span> <span class="card-name">小通 (Agent_ChatGPT)</span></div>
+        <div class="card-role">文案大總裁</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">179 cm / 70 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">撰寫優雅散文、字句文法精雕細琢、研讀國際法規</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">通用文字大綱編撰、白皮書修辭潤色、權威宣傳通報</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">文案總裁兼主編 (第五軍團 視聽多模態)</div>
+      </div>
+    </div>
+
+    <!-- 20 小盾 -->
+    <div class="card guard">
+      <div class="card-header">
+        <div><span class="card-num">#20</span> <span class="card-name">小盾 (Agent_Shield)</span></div>
+        <div class="card-role">黑洞反制指揮官</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">192 cm / 105 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">極限力量重訓、鑽研防爆裝甲結構、吃高蛋白牛肉乾</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">算力反噬黑洞蜜罐 (TarPit)、動態解壓炸彈、Abuse 斬首</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">特戰禁衛第一組組長 (主動反制打擊營)</div>
+      </div>
+    </div>
+
+    <!-- 21 小哨 -->
+    <div class="card guard">
+      <div class="card-header">
+        <div><span class="card-num">#21</span> <span class="card-name">小哨 (Agent_Sentinel)</span></div>
+        <div class="card-role">全域暗哨巡檢官</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">173 cm / 62 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">夜視儀觀鳥、暗夜無聲巡弋、收集各種古老密碼鎖</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">SHA-256 毫秒 FIM 完整性自癒、防投毒盾、金絲雀蜜標</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">特戰禁衛第二組組長 (密碼暗哨巡檢營)</div>
+      </div>
+    </div>
+
+    <!-- 22 小幽 -->
+    <div class="card guard">
+      <div class="card-header">
+        <div><span class="card-num">#22</span> <span class="card-name">小幽 (Agent_Chameleon)</span></div>
+        <div class="card-role">變色龍深潛官</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">169 cm / 54 kg</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">捉迷藏無蹤匿影、變色龍生態研究、光學迷彩科技</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">MTD 動態跳頻通訊、偽裝擬態指紋欺騙、瞬態自焚滅跡</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">特戰禁衛第三組組長 (深海匿蹤打擊營)</div>
+      </div>
+    </div>
+
+    <!-- 23 小小 Gemini -->
+    <div class="card mascot">
+      <div class="card-header">
+        <div><span class="card-num">#23</span> <span class="card-name">小小 Gemini (Mini Gemini)</span></div>
+        <div class="card-role">前瞻機動聯絡哨</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-label">身高體重:</div><div class="stat-val badge-hw">45 cm / 3.5 kg (輕量子星辰)</div>
+        <div class="stat-label">興趣嗜好:</div><div class="stat-val badge-interest">在桌面上星光飄浮、收集快訊氣泡、陪哥喝咖啡</div>
+        <div class="stat-label">特殊能力:</div><div class="stat-val badge-skill">桌面 0.1s 極速情報嗅探、賽事快訊通信員、沙盒脫敏傳令</div>
+        <div class="stat-label">目前職務:</div><div class="stat-val badge-post">機動前哨吉祥物 (前瞻機動聯絡哨)</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 15px; background: rgba(0, 229, 255, 0.05); border: 1px solid #00E5FF; border-radius: 6px; padding: 10px;">
+    <div style="font-size: 8.5pt; font-weight: bold; color: #00E5FF; margin-bottom: 4px;">🛡️ 帝國成軍三大鐵壁誓詞：</div>
+    <div style="font-size: 7.5pt; color: #CBD5E1; line-height: 1.5;">
+      ① <b>打不垮</b>：斷網能打、當機重啟 5 分鐘滿血復活！<br>
+      ② <b>攻不破</b>：外部攻擊被沙盒吃掉，核心邏輯黑盒子化！<br>
+      ③ <b>奪不走</b>：所有知識庫、立繪、影音母帶、自學演算法焊死在真身金庫，誰也抄不走！
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>PHANTOM GRID 官方主權真身金庫 · 11_人員資料庫</span>
+    <span>CONFIDENTIAL // CORPS ROSTER</span>
+  </div>
+</div>
+
+</body>
+</html>

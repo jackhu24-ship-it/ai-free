@@ -1,0 +1,33 @@
+sequenceDiagram
+    autonumber
+    actor Commander as 🎖️ 最高統帥 Jack 哥 (開啟圖紙 / 丟出檔案路徑)
+    participant Runner as multipoint_router_runner (狀態機大腦)
+    participant Spec as multipoint_router_spec (網表與幾何契約)
+    participant COM as Windows COM Dispatcher (SendCommand)
+    participant AutoCAD as 📐 AutoCAD 2021 現場圖面
+    participant ZDR as ZDR 物理銷毀與海關安檢署
+
+    Commander->>Runner: 啟動全自動背景直控指令 (傳入 DWG 路徑與目標表格座標)
+    Runner->>Spec: 載入門禁契約 (選集 <= 2000, 鄰域 <= 5.0mm, 縮放鉗位 >= 0.05x)
+    Runner->>COM: 建立 AutoCAD.Application 通信握手
+    COM->>AutoCAD: 下發 OSMODE 0 (強制關閉游標干擾吸附)
+    COM->>AutoCAD: 掃描圖面圖元 (圓形端子 + 文字標籤)
+    AutoCAD-->>Runner: 返回圖元集合數據
+    
+    Runner->>Runner: 執行 Net ID 純數字分組 (例如: 找出所有標註 '5' 的端子點)
+    Runner->>Runner: 排除未標註空腳 (NC 物理過濾拋棄)
+    Runner->>Runner: 執行曼哈頓 90 度正交折線路徑規劃
+    Runner->>Runner: 建立串接圖元虛擬副本 (原總成圖原貌不動)
+    Runner->>Runner: 依據小格子長寬計算等比縮小倍率並計算居中平移量 (dx, dy)
+    
+    Runner->>COM: 注入具身繪製與搬移指令流
+    COM->>AutoCAD: 發送 PLINE 繪製正交導線串接
+    COM->>AutoCAD: 發送 COPY 複製連線與端子群組
+    COM->>AutoCAD: 發送 SCALE 等比縮小幾何
+    COM->>AutoCAD: 發送 MOVE 精準平移落入小格子正中間
+    COM->>AutoCAD: 發送 REGEN 刷新視圖
+    
+    AutoCAD-->>Runner: 具身操作執行完畢 (圖面排版完成)
+    Runner->>ZDR: 觸發中介座標快取與 COM 指標銷毀
+    ZDR->>ZDR: 雙輪物理清零 (0xAA -> 0x00) 驗證殘留 0.00MB
+    ZDR-->>Commander: 螢幕呈現完美圖面，簽發不可篡改審計收執鋼印！

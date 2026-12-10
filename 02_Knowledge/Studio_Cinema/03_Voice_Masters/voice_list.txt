@@ -1,0 +1,6 @@
+file 'G:/我的雲端硬碟/260803_opencode/02_Knowledge/Studio_Cinema/03_Voice_Masters/voice_1_jack.mp3'
+file 'G:/我的雲端硬碟/260803_opencode/02_Knowledge/Studio_Cinema/03_Voice_Masters/voice_2_bob.mp3'
+file 'G:/我的雲端硬碟/260803_opencode/02_Knowledge/Studio_Cinema/03_Voice_Masters/voice_3_xiaomi.mp3'
+file 'G:/我的雲端硬碟/260803_opencode/02_Knowledge/Studio_Cinema/03_Voice_Masters/voice_4_office2.mp3'
+file 'G:/我的雲端硬碟/260803_opencode/02_Knowledge/Studio_Cinema/03_Voice_Masters/voice_5_jack.mp3'
+file 'G:/我的雲端硬碟/260803_opencode/02_Knowledge/Studio_Cinema/03_Voice_Masters/voice_6_xiaomi.mp3'

@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json.schemastore.org/design-tokens.json",
+  "name": "PHANToM Grid Obsidian Plasma Luxury Brand Reveal Color Palette",
+  "version": "1.0.0",
+  "description": "Design tokens for Obsidian Plasma Theme (Dark Luxury Obsidian Metallic Black x Royal Champagne Gold x Nebula Plasma Blue-Violet x High-Conversion CTA)",
+  "ratio_rule": "55-25-15-5 Dark Luxury Brand Reveal Distribution Rule",
+  "distribution": {
+    "background_obsidian_black": "55%",
+    "structure_champagne_gold": "25%",
+    "card_carbon_iron_gray": "15%",
+    "highlight_plasma_violet": "5%"
+  },
+  "color": {
+    "obsidian": {
+      "base": {
+        "value": "#111318",
+        "type": "color",
+        "description": "55% Primary canvas background: deep metallic obsidian black",
+        "rgb": "rgb(17, 19, 24)",
+        "rgba": "rgba(17, 19, 24, 1.0)",
+        "hex": "#111318"
+      },
+      "metallic_sheen": {
+        "value": "#1A1D24",
+        "type": "color",
+        "description": "Secondary hull specular sheen and elevated container plates",
+        "rgb": "rgb(26, 29, 36)",
+        "rgba": "rgba(26, 29, 36, 1.0)",
+        "hex": "#1A1D24"
+      },
+      "cosmic_twilight": {
+        "value": "#0C0D12",
+        "type": "color",
+        "description": "Deepest space abyss and vignette perimeter",
+        "rgb": "rgb(12, 13, 18)",
+        "rgba": "rgba(12, 13, 18, 1.0)",
+        "hex": "#0C0D12"
+      }
+    },
+    "champagne_gold": {
+      "base": {
+        "value": "#C5A059",
+        "type": "color",
+        "description": "25% Royal champagne relief filigree, wing armor trims & title borders",
+        "rgb": "rgb(197, 160, 89)",
+        "rgba": "rgba(197, 160, 89, 1.0)",
+        "hex": "#C5A059"
+      },
+      "radiant_gold": {
+        "value": "#D4AF37",
+        "type": "color",
+        "description": "Specular high-gloss bevels and primary brand crown badge",
+        "rgb": "rgb(212, 175, 55)",
+        "rgba": "rgba(212, 175, 55, 1.0)",
+        "hex": "#D4AF37"
+      },
+      "antique_gold": {
+        "value": "#8C6F34",
+        "type": "color",
+        "description": "Deep relief filigree crevices and dark gothic runes",
+        "rgb": "rgb(140, 111, 52)",
+        "rgba": "rgba(140, 111, 52, 1.0)",
+        "hex": "#8C6F34"
+      }
+    },
+    "carbon_iron": {
+      "base": {
+        "value": "#2A2F3A",
+        "type": "color",
+        "description": "15% Subordinate telemetry cards, quad-turret housings & data partitions",
+        "rgb": "rgb(42, 47, 58)",
+        "rgba": "rgba(42, 47, 58, 1.0)",
+        "hex": "#2A2F3A"
+      },
+      "slate_border": {
+        "value": "#374151",
+        "type": "color",
+        "description": "Card frame strokes and technical divider lines",
+        "rgb": "rgb(55, 65, 81)",
+        "rgba": "rgba(55, 65, 81, 1.0)",
+        "hex": "#374151"
+      }
+    },
+    "plasma_violet": {
+      "blue_violet": {
+        "value": "#818CF8",
+        "type": "color",
+        "description": "5% Central plasma rift eye, rear engine high-heat violet halo, CTA focus",
+        "rgb": "rgb(129, 140, 248)",
+        "rgba": "rgba(129, 140, 248, 1.0)",
+        "hex": "#818CF8"
+      },
+      "electric_blue": {
+        "value": "#60A5FA",
+        "type": "color",
+        "description": "Plasma rift high-voltage electric blue arc & brand keyword highlight",
+        "rgb": "rgb(96, 165, 250)",
+        "rgba": "rgba(96, 165, 250, 1.0)",
+        "hex": "#60A5FA"
+      },
+      "thruster_white_purple": {
+        "value": "#C084FC",
+        "type": "color",
+        "description": "Extreme heat plasma engine exhaust plume halo",
+        "rgb": "rgb(192, 132, 252)",
+        "rgba": "rgba(192, 132, 252, 1.0)",
+        "hex": "#C084FC"
+      }
+    },
+    "cta_subtitle": {
+      "text_white": {
+        "value": "#FFFFFF",
+        "type": "color",
+        "description": "Pure white subtitle text body for brand reveal & conversion",
+        "rgb": "rgb(255, 255, 255)",
+        "hex": "#FFFFFF"
+      },
+      "heavy_stroke_black": {
+        "value": "#000000",
+        "type": "color",
+        "description": "8px heavy black outline for 100% legibility on dark luxury metal",
+        "rgb": "rgb(0, 0, 0)",
+        "hex": "#000000"
+      }
+    }
+  },
+  "semantic": {
+    "canvas_bg": "{color.obsidian.base.value}",
+    "card_bg": "{color.carbon_iron.base.value}",
+    "ornament_gold": "{color.champagne_gold.base.value}",
+    "energy_plasma": "{color.plasma_violet.blue_violet.value}",
+    "cta_highlight": "{color.plasma_violet.electric_blue.value}",
+    "subtitle_fill": "{color.cta_subtitle.text_white.value}",
+    "subtitle_outline": "{color.cta_subtitle.heavy_stroke_black.value}"
+  },
+  "css_variables": {
+    "--op-bg-obsidian": "#111318",
+    "--op-bg-sheen": "#1A1D24",
+    "--op-bg-carbon": "#2A2F3A",
+    "--op-gold-base": "#C5A059",
+    "--op-gold-radiant": "#D4AF37",
+    "--op-plasma-violet": "#818CF8",
+    "--op-plasma-blue": "#60A5FA",
+    "--op-plasma-purple": "#C084FC"
+  }
+}

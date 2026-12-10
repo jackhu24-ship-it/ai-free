@@ -1,0 +1,17 @@
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> INGRESS_CHECK : Receive Token Tensor
+    INGRESS_CHECK --> VRAM_TRIPPED : VRAM > 50.0 GB
+    INGRESS_CHECK --> HIGH_CONFIDENCE_MODE : Token_Len >= 128
+    INGRESS_CHECK --> RIGID_DAMPING_MODE : Token_Len < 128
+
+    state RIGID_DAMPING_MODE {
+        [*] --> Apply_1_35x_Penalty
+        Apply_1_35x_Penalty --> Suppress_False_Positive : Clamp AI Probability
+    }
+
+    HIGH_CONFIDENCE_MODE --> FUSION_COMPUTE : Weight(Burstiness=0.45, Seq=0.55)
+    RIGID_DAMPING_MODE --> FUSION_COMPUTE : Weight(Burstiness=0.20, Seq=0.80) + 1.35x Damping
+    FUSION_COMPUTE --> ZDR_PURGE : Verdict Locked
+    ZDR_PURGE --> [*] : 0xAA -> 0x00 Complete
+    VRAM_TRIPPED --> [*] : Safe Halt

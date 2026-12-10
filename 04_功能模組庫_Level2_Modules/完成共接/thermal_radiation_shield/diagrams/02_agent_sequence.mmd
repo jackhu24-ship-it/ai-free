@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    actor CIO as Datacenter CIO
+    participant Gateway as Sentinel
+    participant Engine as Thermal Engine
+    participant Kernel as Kernel
+    participant Governor as Damping Governor
+    participant Vault as Vault
+
+    CIO->>Gateway: Deploy Passive Cooling Policy
+    Gateway->>Engine: Stream Thermal Telemetry Payload
+    Engine->>Kernel: Compute Fused Thermal Matrix (<=1.85us)
+    Kernel-->>Engine: Budget Cleared
+    Engine->>Governor: Monitor Core Temp & Heat Flux
+    alt Temperature Spike or Heat Overload
+        Governor->>Governor: Trip Active 1.35x Rigid Damping & Cooling Boost
+    else Nominal Thermal Equilibrium
+        Governor->>Governor: Maintain Nominal 1.00x Cooling
+    end
+    Governor->>CIO: Real-time Zero-Power Thermal Mitigation
+    CIO->>Vault: Session Complete & Clean Memory
+    Vault->>Vault: 2-Pass Bitwise Overwrite (0xAA -> 0x00)
+    Vault-->>CIO: Signed Green Computing Receipt (WORM-THERMAL-PASS)

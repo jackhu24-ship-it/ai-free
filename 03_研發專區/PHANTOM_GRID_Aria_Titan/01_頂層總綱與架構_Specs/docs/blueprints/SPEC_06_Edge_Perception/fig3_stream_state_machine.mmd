@@ -1,0 +1,31 @@
+﻿stateDiagram-v2
+    [*] --> STREAM_STANDBY: 系統初始化 / 環形隊列預分配 / PTP 對時
+    STREAM_STANDBY --> INGRESS_STREAMING: 傳感器數據流裝載
+    state INGRESS_STREAMING {
+        [*] --> CheckSkew: 計算 PTP 時鐘溫飄 Skew
+        CheckSkew --> AlignmentNormal: Skew <= 1.5ms (高精對齊)
+        CheckSkew --> TimeInterpDamped: 1.5ms < Skew <= 3.0ms (抖動補償)
+        CheckSkew --> ClockDesyncTrip: Skew > 3.0ms (失步熔斷)
+    }
+    INGRESS_STREAMING --> STREAM_NOMINAL: 對齊完畢，微秒級廣播
+    INGRESS_STREAMING --> DAMPED_DEGRADED: 觸發時間插值阻尼
+    INGRESS_STREAMING --> EMERGENCY_TRIPPED: 時鐘失步或傳感器硬體故障
+    state DAMPED_DEGRADED {
+        [*] --> InterpolateFrame: 動態時空插值重對齊
+        InterpolateFrame --> MonitorJitter: 追蹤連續 3 幀抖動情況
+    }
+    DAMPED_DEGRADED --> STREAM_NOMINAL: 時鐘重新收斂 (Skew <= 1.5ms)
+    DAMPED_DEGRADED --> EMERGENCY_TRIPPED: 連續 3 幀未收斂，升級熔斷
+    state EMERGENCY_TRIPPED {
+        [*] --> TripESTOP: 啟動電子安全抱閘 (E-STOP=True)
+        TripESTOP --> IsolateSensor: 隔離故障傳感器通道
+    }
+    STREAM_NOMINAL --> ZDR_GOVERNANCE: 週期正常結算
+    DAMPED_DEGRADED --> ZDR_GOVERNANCE: 降級補償結算
+    EMERGENCY_TRIPPED --> ZDR_GOVERNANCE: 故障抱閘處置結算
+    state ZDR_GOVERNANCE {
+        [*] --> BitwiseScrub: 雙程物理覆寫 (0xAA -> 0x00)
+        BitwiseScrub --> AssertZeroResidual: assert weakref is None (0.00MB)
+        AssertZeroResidual --> SealSHA256: 簽署 WORM-STREAM 數位鋼印
+    }
+    ZDR_GOVERNANCE --> STREAM_STANDBY: 推進至下一感知處理週期

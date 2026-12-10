@@ -1,0 +1,6 @@
+stateDiagram-v2
+    [*] --> Ingress: Tensor Input
+    Ingress --> Staging: Shape/Dtype Validated
+    Staging --> Compute: Memory Staged
+    Compute --> Governance: Damped Fused Compute
+    Governance --> [*]: 2-Pass ZDR & WORM Sealed

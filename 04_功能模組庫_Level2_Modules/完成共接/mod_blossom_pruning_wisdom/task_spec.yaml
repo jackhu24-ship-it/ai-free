@@ -1,0 +1,39 @@
+module_id: mod_blossom_pruning_wisdom
+version: "3.0.0-SS"
+level: "Level2_Standard"
+domain: "HUD_PITCH_PROVOST"
+keywords: ["花林修枝", "枯枝剪除", "花瓣SSS", "修枝剪PBR", "JeQTWBxG5nY", "影片模組工廠", "blossom_pruning_wisdom", "PG-MOD-83"]
+source_reference:
+  platform: "YouTube"
+  url: "https://youtube.com/shorts/JeQTWBxG5nY?si=fz7TJrRjvasMlbil"
+  title: "Blossom_Pruning_Wisdom_Kinematics"
+  duration_sec: 107
+
+hardware_guard:
+  vram_hard_limit_gb: 50.0
+  enforce_non_default_stream: true
+  zero_dynamic_reallocation: true
+
+physics_and_materials:
+  skeletal_damping:
+    max_angular_velocity_rad_s: 1.8
+    damping_multiplier: 1.35
+    critic_checkpoint_ratios: [0.33, 0.66]
+  pbr_sss_profile:
+    primary_metallic: 0.88
+    primary_roughness: 0.24
+    secondary_roughness: 0.82
+    particle_sss_translucency: 0.72
+  particle_fluid:
+    particle_count: 1024
+    terminal_velocity_range_m_s: [0.35, 0.85]
+    wind_drift_vec: [0.18, -0.45, 0.06]
+
+ollama_vision_critic:
+  enabled: true
+  endpoint: "http://localhost:11434/api/generate"
+  model: "llama3.2-vision"
+  timeout_sec: 4.0
+  safe_clamp:
+    damping_range: [1.10, 1.80]
+    particle_sss_range: [0.45, 0.90]

@@ -1,0 +1,4 @@
+graph TB
+    Ingress(Phase 1 Ingress Validation) --> Staging(Phase 2 Dual Track Staging)
+    Staging --> Compute(Phase 3 SubMicrosecond Compute)
+    Compute --> Gov(Phase 4 ZDR Wipe and WORM Seal)

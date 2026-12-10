@@ -1,0 +1,34 @@
+module_identification:
+  module_id: "PG-MOD-56-COLOSSEUM-CODEX"
+  code_name: "colosseum_codex_nexus"
+  version: "1.0.0-SOVEREIGN"
+  tier: "LEVEL_4_SOVEREIGN_MASTER_CLI"
+  active_brain_policy: "FREE_CLOUD_AND_LOCAL_SANDBOX_ONLY_RULE_201"
+
+hard_invariants:
+  max_sram_latency_us: 1.85
+  vram_warning_gb: 48.0
+  vram_estop_gb: 50.0
+  rigid_damping_scalar: 1.35
+  zdr_passes: 2
+  zdr_target_residual_mb: 0.00
+  pre_zdr_cognitive_staging: true
+  pure_ascii_enforced: true
+
+blacktech_pillars:
+  aristotle_lean_prover:
+    tri_state_outputs: ["Proved", "Refuted", "Unresolved"]
+    generates_runnable_counterexample: true
+  constellation_rotor_bus:
+    slot_duration_ms: 50
+    concurrent_proposers_per_hub: 3
+    merge_window_slots: 4
+    merge_window_ms: 200
+    alpenglow_finality_ms: 150
+  tee_confidential_enclave:
+    max_attestation_compute_units: 1500
+    offchain_prompt_leak_pct: 0.0
+  xark_groth16_mandates:
+    zk_proof_bytes: 256
+    verification_compute_units: 77000
+    enforces_pull_permission_cap: true

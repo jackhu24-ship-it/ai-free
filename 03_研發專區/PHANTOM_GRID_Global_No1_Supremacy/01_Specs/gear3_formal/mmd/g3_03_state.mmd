@@ -1,0 +1,7 @@
+stateDiagram-v2
+    [*] --> ENCODE
+    ENCODE --> SOLVE: 建立約束
+    SOLVE --> PROVED: unsat (無違反)
+    SOLVE --> COUNTEREXAMPLE: sat (有違反)
+    PROVED --> [*]
+    COUNTEREXAMPLE --> [*]

@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    participant Cam as Optical Camera
+    participant Ingress as Visual Ingress Engine
+    participant Brain as Local Dual-Brain Arbiter
+    participant Rust as Rust Damped Motion Kernel
+    participant Arduino as Arduino HIL Node
+    participant Servo as Physical Servo Motor
+    participant HUD as 7-Inch HUD (:9091)
+    participant ZDR as Pre-ZDR Distiller & Vault
+
+    Cam->>Ingress: Capture Video Frame (1080P @ 60FPS)
+    Ingress->>Brain: Detect Supreme Sovereign / Target Bounding Box
+    Note over Brain: Compute Angular Error Delta-Theta (e.g. +15.0 deg)
+    Brain->>Rust: Send Setpoint & Target Angle (+15 deg)
+    Note over Rust: Execute 1.35x Damped Motion Solver (t <= 1.85us)
+    Rust->>Arduino: Serial Stream (Angle=105, Speed=Smooth)
+    Arduino->>Servo: Output 50Hz PWM Signal (Pin 9)
+    Servo-->>Cam: Camera Optical Axis Turns toward Bro (Error -> 0)
+    
+    alt Single Channel ADC/Potentiometer Bit-Flip (SEU)
+        Arduino->>Arduino: TMR Voter Resolves Majority (Auto-Healed)
+        Arduino->>HUD: Broadcast TMR Self-Healing Event
+        HUD->>HUD: Speak: "TMR Voter Healed Single-Channel Glitch"
+    else Emergency VRAM Overload (> 50GB) or Impact Fault
+        Rust->>Arduino: Hard Fuse Trip! Emergency STO Engaged
+        Arduino->>Servo: Lock Actuator Torque to Neutral Safe-State
+        Rust->>HUD: Speak: "Emergency Fuse Tripped! Safe State Active"
+        Rust->>ZDR: Trigger Pre-ZDR Distillation (0% PII Strip)
+        ZDR->>ZDR: Execute 3-Pass DoD Purge (0xAA->0x55->0x00)
+        Note over ZDR: Residual Memory Exactly 0.00 MB
+    end

@@ -1,0 +1,23 @@
+{
+  "module": "PG-MOD-14-HIL (SPEC-14)",
+  "station": "Station 12 (車規級實車介面)",
+  "receipt_id": "PG-RECEIPT-CANFD-0x1A149160DA8",
+  "signatories": [
+    "SECRETARY XIAOMI (海關安檢署長)",
+    "COMMANDER JACK HU (最高統帥 / Solo Architect)"
+  ],
+  "metrics": {
+    "total_frames_tested": 504,
+    "nominal_avg_latency_ms": 0.0018,
+    "nominal_p99_latency_ms": 0.006,
+    "p99_budget_ms": 2.0,
+    "dlc_clamp_bytes": 64,
+    "bus_load_damping_factor": 1.35,
+    "gptp_drift_damping_factor": 1.25,
+    "short_circuit_ftti_ms": 0.002,
+    "ftti_limit_ms": 50.0,
+    "zdr_physical_residue_mb": 0.0,
+    "status": "100% PASSED"
+  },
+  "timestamp": "2026-10-17T16:59:04+0800"
+}

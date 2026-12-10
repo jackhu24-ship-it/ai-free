@@ -1,0 +1,5 @@
+[project]
+name = "chrono_predictive_shield"
+version = "3.0.0"
+description = "時序預測 Transformer 與前 50ms 光速回溯熔斷防禦盾"
+requires-python = ">=3.10"

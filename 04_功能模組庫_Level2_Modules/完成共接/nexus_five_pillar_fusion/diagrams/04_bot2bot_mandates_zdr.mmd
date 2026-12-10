@@ -1,0 +1,6 @@
+flowchart LR
+    B2B["External Vendor Bot Quote"] --> CAP{"Quote <= Mandate Cap & Hash Locked?"}
+    CAP -->|"No (Gouging/Injection)"| BLOCK["Block Bot-to-Bot Settlement & 1.35x Damping"]
+    CAP -->|"Yes"| LEDGER["Update 4S Self-Healing Value Ledger & Pre-ZDR Skill Vault"]
+    BLOCK --> ZDR["2-Pass ZDR Physical Overwrite (0xAA -> 0x00 = 0.00MB)"]
+    LEDGER --> ZDR

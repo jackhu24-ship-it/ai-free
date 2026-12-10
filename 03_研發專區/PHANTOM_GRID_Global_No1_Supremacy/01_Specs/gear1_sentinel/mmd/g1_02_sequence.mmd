@@ -1,0 +1,8 @@
+sequenceDiagram
+    participant U as 統帥
+    participant MF as mail_firewall
+    participant RW as radar_watcher
+    U->>MF: check_recipient(address)
+    MF-->>U: 攔截/放行 + 建議管道
+    U->>RW: evaluate(today)
+    RW-->>U: 各賽事剩餘天數與警示等級

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json.schemastore.org/design-tokens.json",
+  "name": "PHANToM Grid Crimson Void Typography & Dynamic Subtitle Specification",
+  "version": "1.0.0",
+  "description": "Typography tokens for Crimson Void Cinematic (Mobile Short-Form Video Dynamic Subtitles + Sacred Gothic Serifs)",
+  "fontFamilies": {
+    "short_video_subtitle": {
+      "value": "'Montserrat', 'Nunito', 'Arial Rounded MT Bold', -apple-system, sans-serif",
+      "type": "fontFamily",
+      "description": "Rounded, heavy geometric sans-serif for mobile short-form video (TikTok, Reels, Shorts)"
+    },
+    "imperial_title": {
+      "value": "Cinzel, 'Cinzel Decorative', 'Trajan Pro', Georgia, serif",
+      "type": "fontFamily",
+      "description": "Sacred gothic imperial title serif in gold"
+    },
+    "telemetry_hud": {
+      "value": "Rajdhani, 'JetBrains Mono', Consolas, monospace",
+      "type": "fontFamily",
+      "description": "Sci-Fi HUD angular sans-serif and monospace numbers"
+    },
+    "chinese_subtitle": {
+      "value": "'Source Han Sans TC Heavy', 'Taipei Sans TC Bold', 'PingFang TC', sans-serif",
+      "type": "fontFamily",
+      "description": "Traditional Chinese high-weight bold sans-serif with rounded stroke contrast"
+    }
+  },
+  "subtitle_styling": {
+    "font_size_mobile": "48px ~ 56px (at 1080x1920)",
+    "font_size_qhd": "64px ~ 76px (at 1440x2560)",
+    "font_weight": 900,
+    "text_fill_color": "#FFFFFF",
+    "stroke_color": "#000000",
+    "stroke_width_px": 8,
+    "drop_shadow": {
+      "color": "rgba(0, 0, 0, 0.75)",
+      "offset_x": 0,
+      "offset_y": 6,
+      "blur_radius": 12
+    },
+    "letter_spacing": "0.02em",
+    "line_height": 1.25,
+    "max_words_per_line": "3 to 4 words",
+    "max_lines": 2,
+    "safe_zone": {
+      "vertical_placement": "Lower 1/3 of the frame (Y: 65% ~ 75%)",
+      "bottom_margin_px": "Avoid bottom 20% (system controls & caption zone)",
+      "side_margin_px": "Avoid right 15% (like/share/comment buttons on TikTok/Reels)"
+    }
+  },
+  "hierarchy": {
+    "L1_imperator_title": {
+      "fontSize": "52px",
+      "fontWeight": 900,
+      "color": "#C89D54",
+      "letterSpacing": "0.20em"
+    },
+    "L2_short_subtitle": {
+      "fontSize": "48px",
+      "fontWeight": 900,
+      "color": "#FFFFFF",
+      "stroke": "8px #000000"
+    },
+    "L3_tactical_hud": {
+      "fontSize": "20px",
+      "fontWeight": 700,
+      "color": "#A5F3FC",
+      "letterSpacing": "0.15em"
+    }
+  }
+}

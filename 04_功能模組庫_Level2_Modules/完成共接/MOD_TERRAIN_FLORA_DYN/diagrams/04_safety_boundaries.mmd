@@ -1,0 +1,11 @@
+graph LR
+    Input(Terrain & Weather Tensors) --> Check1{NaN or k <= 0?}
+    Check1 -->|Yes| Stop1(ValueError Ingress Block)
+    Check1 -->|No| Check2{VRAM > 51,200 MB?}
+    Check2 -->|Yes| Stop2(RuntimeError VRAM Meltdown Guard)
+    Check2 -->|No| Check3{Canopy Bend > 0.7854 rad?}
+    Check3 -->|Yes| Damp(Apply 1.35x Damping + Record LoRA Event)
+    Check3 -->|No| Nom(Nominal 1.0x Terrain Dynamics)
+    Damp --> Bound(Clamp Mud Beta in 5.0..45.0)
+    Nom --> Bound
+    Bound --> Wipe(2-Pass ZDR 0xAA -> 0x00 -> 0.00MB WORM Seal)

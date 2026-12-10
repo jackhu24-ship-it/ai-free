@@ -1,0 +1,28 @@
+graph TD
+    subgraph IngressLayer [Phase 1 Ingress Sentinel]
+        A[Crypto Request Ingress] --> B[Nonce & VRAM Pre-check]
+        B --> C[Memory Staging]
+    end
+    subgraph LatticeEngine [Level 1 Lattice Crypto Engine]
+        C --> D[Kyber Encapsulation & Dilithium Signature]
+        D --> E[Matrix Polynomial Arithmetic]
+        E --> Watchdog[Triton Microsecond Watchdog]
+    end
+    subgraph SRAMKernel [Level 2 1.85us Kernel]
+        Watchdog --> F[Triton Fused Lattice Microkernel]
+        F --> G[Side-Channel Leakage Monitor]
+    end
+    subgraph DampingGovernor [Phase 3 Damping Governor]
+        G --> H{Timing Jitter > 0.15 or Surge > 85%}
+        H -- Nominal --> I[Nominal Damping 1.00x]
+        H -- Violation --> J[Active Damping 1.35x & Key Isolation]
+        I --> K[Secure Execution Handshake]
+        J --> K
+    end
+    subgraph PhysicalSafety [Phase 4 ASIL-D Vault]
+        K --> L{VRAM >= 50GB}
+        L -- Yes --> M[Hardware E-STOP & Key Zeroization]
+        L -- No --> N[Audit Receipt Seal]
+        N --> O[2-Pass ZDR Purge]
+        O --> P[WORM Audit Vault]
+    end

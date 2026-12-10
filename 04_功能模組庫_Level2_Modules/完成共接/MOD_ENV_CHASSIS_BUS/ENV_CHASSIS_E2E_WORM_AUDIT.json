@@ -1,0 +1,37 @@
+{
+  "e2e_worm_receipt": "WORM-E2E-ENVBUS-8FD4A24AF1D628BC",
+  "master_sha256": "8fd4a24af1d628bca030cebb878afc9d36b91589fc6bc80dfadb8bbf44c44f87",
+  "timestamp_utc": "2026-11-16T16:37:51.587896+00:00",
+  "pipeline_chain": [
+    "PG-MOD-38-ATMOS-PHYS-FIELD",
+    "PG-MOD-39-TERRAIN-FLORA-DYN",
+    "PG-MOD-40-ENV-CHASSIS-BUS"
+  ],
+  "scenario_a_avg_cycle_ms": 2.272,
+  "scenario_b_chaos_arbitration": {
+    "active_routes": [
+      "ROUTE-01-OPTICAL-DEGRADATION",
+      "ROUTE-02-HYDROPLANING-AND-MUD-SLIP",
+      "ROUTE-03-EXTREME-CROSSWIND-SHEAR"
+    ],
+    "telemetry_summary": {
+      "min_transmittance": 0.1083,
+      "effective_mu": 0.1931,
+      "max_wind_ms": 63.5,
+      "max_deflection_rad": 1.4382
+    },
+    "bus_commands": {
+      "sensor_fusion_mode": "MIE_DECOUPLED_RADAR_PRIORITY",
+      "chassis_damping_scalar": 1.35,
+      "foc_torque_limit_nm": 85.0,
+      "lock_ppm_vault_checkpoint": true
+    }
+  },
+  "component_receipts": {
+    "pg_mod_38": "WORM-ATMOS38-EVO-EFD63E0859E2034E",
+    "pg_mod_39": "WORM-TERRAIN39-EVO-DD089EC0FC745F3F",
+    "pg_mod_40": "WORM-ENVBUS40-0CB114D1770974C8"
+  },
+  "zdr_residual_mb": 0.0,
+  "elapsed_total_sec": 0.112
+}

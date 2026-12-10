@@ -1,0 +1,33 @@
+module_identification:
+  module_id: "PG-MOD-37-OPTO-ELECTRO-COUPLING"
+  module_name: "Opto-Electro Transient Coupling & Mie-Plasma Radiative Kernel"
+  target_drawer: "04_Level2_Modules/MOD_OPTO_ELECTRO_COUPLING"
+  compliance:
+    - "PURE_ASCII_CODE_COMPLIANT"
+    - "ASIL-D_VRAM_MELTDOWN_GUARD"
+    - "2-PASS_ZDR_ZERO_RESIDUAL"
+
+tensor_contracts:
+  ray_angles_rad:
+    shape: "[B, H, W]"
+    dtype: "float32"
+    range: "[0.0, 1.5708]"
+  droplet_density_m3:
+    shape: "[B, H, W]"
+    dtype: "float32"
+    range: "[0.0, 1.0e5]"
+  plasma_dist:
+    shape: "[B, H, W]"
+    dtype: "float32"
+    range: "[0.0, 1.0e4]"
+  output_hdr_rgb:
+    shape: "[B, H, W, 3]"
+    dtype: "float32"
+    range: "[0.0, 1.0]"
+
+governance_gates:
+  max_vram_budget_mb: 51200.0
+  hard_peak_current_ka: 200.0
+  damping_trigger_current_ka: 100.0
+  damping_factor_on_surge: 1.35
+  zdr_overwrite_passes: ["0xAA", "0x00"]

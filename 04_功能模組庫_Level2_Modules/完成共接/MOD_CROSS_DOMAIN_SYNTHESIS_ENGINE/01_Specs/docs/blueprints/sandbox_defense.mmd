@@ -1,0 +1,21 @@
+graph LR
+    subgraph LAW_ENG_09["LAW-ENG-09 Mirror Sandbox Defense Boundary"]
+        subgraph IsolatedHost["Isolated Ephemeral Container"]
+            CursorSynthesizer["Cursor Deep Code Synthesis"]
+            LovableBridge["Lovable Component Binder"]
+            ASTScanner["AST Security & Injection Scanner"]
+            UnitRunner["Local Deterministic Test Runner"]
+        end
+        subgraph SecurityGates["Hardware & Memory Invariant Watchdogs"]
+            VRAMProbe["VRAM Ceiling Guard (< 50.0 GB)"]
+            CJKFilter["100% English Mandate Guard (0% CJK)"]
+            ZDRWiper["2-Pass Bitwise ZDR Sanitizer (0xAA -> 0x00)"]
+        end
+    end
+
+    RawInput["Unstructured Sources & Specs"] --> IsolatedHost
+    CursorSynthesizer --> ASTScanner
+    LovableBridge --> ASTScanner
+    ASTScanner --> UnitRunner
+    UnitRunner --> SecurityGates
+    SecurityGates --> SafeVault["Production Master Vault (G:\\我的雲端硬碟)"]

@@ -1,0 +1,23 @@
+graph LR
+    PhysData[Quad-Physical Telemetry Input] --> PUFCheck{Chassis Tamper Loop & PUF Intact?}
+    PUFCheck -->|Breached| ZeroizeChip[Trigger Hardware Zeroize]
+    PUFCheck -->|Valid| BattCheck{Voltage Sag <= 0.5V & SOC >= 10%?}
+    
+    ZeroizeChip --> HardBrake[ASIL-D Hardware E-STOP Power Cut]
+
+    BattCheck -->|Sag Overload| SagClamp[Bus Dynamic Clamp + 1.35x Power Damping]
+    BattCheck -->|Nominal| TempCheck{IGBT Junction Temp <= 105C?}
+    SagClamp --> TempCheck
+
+    TempCheck -->|Overheat| MaxCooling[Coolant Pump 100% + Torque Derating]
+    TempCheck -->|Controlled| VibeCheck{Vibration Accel <= 5.0G & Non-Resonant?}
+    MaxCooling --> VibeCheck
+
+    VibeCheck -->|Resonance| ApplyNotch[Engage Adaptive Harmonic Notch Filter]
+    VibeCheck -->|Safe| RelayOutput[Drive Real-Time Output Vector]
+    ApplyNotch --> RelayOutput
+
+    RelayOutput --> MeltdownCheck{Fatal Short-Circuit OR Loss-of-Signal?}
+    MeltdownCheck -->|Yes| HardBrake
+    HardBrake --> WIPE[2-Pass 0xAA -> 0x00 Physical Purge]
+    WIPE --> SignReceipt[Sign WORM-QUAD-TITAN Audit Receipt: 0.00MB Residual]

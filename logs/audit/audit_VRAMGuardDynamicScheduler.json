@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-10-07T17:36:18.288868Z",
+  "module": "VRAMGuardDynamicScheduler",
+  "zdr_verified": true,
+  "sha256_fingerprint": "db1ef23a580e7a9d57c1aadb19f5752970a5ab2eabf289588d805a44607568ea",
+  "output_shape": [
+    2,
+    6,
+    64,
+    3
+  ],
+  "output_dtype": "torch.float32",
+  "metrics": {
+    "step_loss": 0.005,
+    "vram_gb": 40.0,
+    "dispatch_mode": "CHUNKED",
+    "chunk_size": 2.0,
+    "rejections_count": 0.0
+  }
+}

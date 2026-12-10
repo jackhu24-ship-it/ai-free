@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> HARDWARE_BOOT: Initialize SocketCAN / IMU / Netlist
+    HARDWARE_BOOT --> STREAM_LOCKED: Clock Drift <= 50us, PTP Locked
+    
+    state STREAM_LOCKED {
+        [*] --> Ingest_Signal
+        Ingest_Signal --> Check_Safety: Monitor Temperature, V_drop & Torque
+        Check_Safety --> Ingest_Signal: Nominal (V_drop <= 0.5V, Torque <= 85Nm)
+        Check_Safety --> Damping_Trip: Physical Limit Exceeded, 1.35x Damping
+    }
+
+    STREAM_LOCKED --> EMERGENCY_HALT: Bus-Off Fault OR Electrical Short
+    EMERGENCY_HALT --> ZDR_SEALED: 2-Pass Memory Purge & ASIL-D Power Cut
+    ZDR_SEALED --> [*]

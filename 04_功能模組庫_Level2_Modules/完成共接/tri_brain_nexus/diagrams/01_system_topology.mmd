@@ -1,0 +1,16 @@
+graph TD
+    CloudBrain([Cloud Brain: Gemini x NotebookLM]) -->|SSOT Whitepaper & LoRA Training| LoRA_Vault[(LoRA Vault: models/)]
+    
+    subgraph TRI_BRAIN_NEXUS [PG-MOD-TRI-BRAIN-NEXUS Integrated Core]
+        PTP_Bus[IEEE 802.1AS Deterministic Clock Bus] -->|HW Timestamp Lock| OllamaCore[Ollama Vision/Chat Model]
+        PTP_Bus -->|Sub-50ns Phase Lock| RustCore[Rust Kinematics Microkernel]
+        
+        OllamaCore -->|Pydantic v2 Strong Contract| ZeroCopySHM[(Zero-Copy IPC /dev/shm)]
+        ZeroCopySHM -->|Direct Pointer Dereference <= 1.85us| RustCore
+        
+        RustCore -->|Real-Time Telemetry Stream| HUD_Studio[Live Web 3D HUD Dashboard]
+        RustCore -->|Silent State Capture| AutoHandoff[Silent Auto-Handoff Daemon]
+    end
+
+    AutoHandoff -->|Zero Manual Burden Auto-Sync| HandoffVault[Pawn Sync Register: handoff.md]
+    HandoffVault -->|SSOT Truth Alignment| CloudBrain

@@ -1,0 +1,74 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - "alert_rules.yml"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ['alertmanager:9093']
+
+groups:
+  - name: starchain-mainnet-observability
+    rules:
+      - alert: PlasmaNetworkStuck
+        expr: increase(plasma_block_delivered[5m]) == 0
+        for: 1m
+        labels:
+          severity: critical
+          team: sre-ops
+        annotations:
+          summary: "Plasma chain stuck on mainnet"
+          description: "No new blocks in the last 5 minutes. Node health auto-healing triggered."
+
+      - alert: XCMPLinkDegraded
+        expr: xcmp_latency_ms > 10.0
+        for: 30s
+        labels:
+          severity: warning
+          team: crosschain-core
+        annotations:
+          summary: "Polkadot Substrate XCMP link latency exceeds 10ms threshold"
+          description: "Routing fallback to IBC fastlane."
+
+      - alert: PqcVerificationAnomaly
+        expr: pqc_verification_failures_total > 0
+        for: 10s
+        labels:
+          severity: page
+          team: security-ops
+        annotations:
+          summary: "PQC constant-time cryptographic verification anomaly detected"
+          description: "Immediate isolation of validator node."
+
+      - alert: QuantumGatewayDegraded
+        expr: quantum_gateway_throughput_gbps < 65.0 or quantum_bit_error_rate > 0.015
+        for: 30s
+        labels:
+          severity: critical
+          team: quantum-ops
+        annotations:
+          summary: "Quantum Gateway 70 Gbps line rate degraded"
+          description: "Entanglement fidelity dropping. Triggering sub-Doppler laser realignment."
+
+      - alert: GreenStakingPowerExcess
+        expr: green_staking_kwh_per_1k_nodes > 1.0
+        for: 1m
+        labels:
+          severity: warning
+          team: sustainability-ops
+        annotations:
+          summary: "Green Staking energy consumption exceeded 1.0 kWh per 1k nodes"
+          description: "Dynamic frequency scaling applied to validator pods."
+
+      - alert: QStarkVerificationSlow
+        expr: qstark_verification_latency_ms > 0.50
+        for: 15s
+        labels:
+          severity: warning
+          team: zk-security-ops
+        annotations:
+          summary: "q-STARK smart contract proof verification exceeds 0.5ms"
+          description: "Auto-rebalancing SIMD FRI verification worker pool."

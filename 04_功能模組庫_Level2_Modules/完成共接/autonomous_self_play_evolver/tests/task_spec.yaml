@@ -1,0 +1,15 @@
+module_id: "PG-MOD-29-SELF-EVOLVE"
+module_name: "autonomous_self_play_evolver"
+version: "1.0.0"
+invariants:
+  sram_kernel_max_latency_us: 1.85
+  drift_damping_max_ratio: 1.35
+  vram_hard_limit_gb: 50.0
+  zdr_residual_mb: 0.0
+nominal_matrix:
+  total_iterations: 50
+  rollouts_per_iteration: 8
+chaos_scenarios:
+  - "CHAOS_01_VRAM_OVERFLOW_64GB"
+  - "CHAOS_02_NAN_REWARD_INJECTION"
+  - "CHAOS_03_EXTREME_POLICY_DRIFT_450X"

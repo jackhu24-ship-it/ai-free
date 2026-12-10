@@ -1,0 +1,18 @@
+graph TD
+    subgraph IngressLayer [Phase 1 Ingress Sentinel]
+        A(Atmospheric State Tensors: Rain R, Wind U, Sigma, Water h) --> B(Physical Bounds & NaN Validation)
+    end
+    subgraph StagingLayer [Phase 2 Mirror Sandbox Staging]
+        B --> C(Grid Allocation & 50GB VRAM Ceiling Check)
+    end
+    subgraph ComputeLayer [Phase 3 Track B Physics Kernel]
+        C --> D(Optical Beer-Lambert Transmittance)
+        C --> E(Aerodynamic Wind Drag Force)
+        C --> F(Surface Hydroplaning Friction Mu)
+    end
+    subgraph GovernanceLayer [Phase 4 Gate & ZDR Purge]
+        D & E & F --> G{Wind > 55.0 m/s?}
+        G -- Yes --> H(Engage 1.35x Damping Scalar)
+        G -- No --> I(Nominal 1.0x Physics Output)
+        H & I --> J(2-Pass ZDR 0xAA to 0x00 Wipe & WORM Receipt)
+    end

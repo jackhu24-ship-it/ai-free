@@ -1,0 +1,7 @@
+﻿sequenceDiagram
+  autonumber
+  User->>Ingress: Raw CAD/Docs
+  Ingress->>Extractor: Freeze Readonly
+  Extractor->>Vault: Blocks + SQLite WAL
+  Vault->>Synth: Generate DXF/BOM/HTML
+  Synth->>WORM: 2-Pass ZDR + SHA-256

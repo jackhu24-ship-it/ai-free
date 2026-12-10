@@ -1,0 +1,6 @@
+stateDiagram-v2
+    [*] --> Standby
+    Standby --> Monitoring: Thermal Sensor Initialized
+    Monitoring --> Throttle: Core Temp > 75C or Heat Flux Overload
+    Throttle --> Stabilized: Zero-Power Cooling Active
+    Stabilized --> [*]: WORM Sealed

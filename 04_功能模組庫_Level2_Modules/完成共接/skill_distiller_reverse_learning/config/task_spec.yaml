@@ -1,0 +1,25 @@
+module_identification:
+  module_id: "PG-MOD-65-SKILL-DISTILLER-REVERSE-LEARNING"
+  drawer_name: "skill_distiller_reverse_learning"
+  sovereign: "Jack Hu"
+  commander: "Xiaomi"
+  sandbox_path: "C:\\Users\\user\\mirror_sandbox\\skill_distiller_reverse_learning"
+  mother_repo_path: "G:\\My Drive\\260803_opencode\\04_Level2_Modules\\skill_distiller_reverse_learning"
+
+distiller_sla:
+  max_distillation_overhead_us: 1850.0
+  pii_leak_threshold: 0.00
+  secret_leak_threshold: 0.00
+  sanitization_passes: 2
+  zdr_atomic_handoff: true
+
+hitl_bridge:
+  preference_decay_rate: 0.95
+  damping_override_multiplier: 1.35
+  default_stream_port: 9090
+
+sovereign_gates:
+  max_sram_latency_us: 1.85
+  vram_estop_gb: 50.0
+  rigid_damping_ratio: 1.35
+  zdr_residual_mb: 0.00

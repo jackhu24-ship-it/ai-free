@@ -1,0 +1,21 @@
+graph TD
+    HardwareSensors[外部感測器硬體: IMU 6-DOF / SocketCAN / Camera] -->|Phase 1: 高頻遙測串流 1000Hz| RingIngress[PTP 時鐘鎖定無鎖環形緩衝區]
+    
+    subgraph SENSOR_DREAM_CORE [PG-MOD-SENSOR-COSMOS-DREAM Local Engine]
+        RingIngress --> JitterMonitor{時間抖動探針 <= 50us?}
+        JitterMonitor -->|Nominal| StateFilter[卡爾曼狀態外推與幾何殘差計算]
+        JitterMonitor -->|Jitter > 50us| TimeDamp[觸發 1.35x 時間窗阻尼]
+        TimeDamp --> StateFilter
+
+        StateFilter --> OperationalSwitch{主動任務輸入 or 系統怠速 >= 5000ms?}
+        OperationalSwitch -->|任務進行中| RealtimeControl[Rust 微秒級算子 <= 1.85us & 0.00MB 清毀]
+        OperationalSwitch -->|進入怠速狀態| CosmosSimulator[Phase 2: Cosmos 隱空間物理自對弈沙盒]
+
+        CosmosSimulator -->|模擬 10,000 種極限混沌自殘場景| ChaosEngine[突發暴雨 / 感測破片 / CAN 總線電磁干擾]
+        ChaosEngine -->|提取高熵殘差樣本 >= 3-Sigma| LoRAGenerator[Phase 3: 即時生成抗體 Micro-LoRA 矩陣]
+        LoRAGenerator -->|熱修補回填至本地適配層| AntibodyVault[(Immunity LoRA Cache: adapters/)]
+    end
+
+    RealtimeControl --> AutoHandoff[Phase 4: Silent Auto-Handoff 寫回 G 槽 SSOT]
+    AntibodyVault --> AutoHandoff
+    RealtimeControl --> ZDRPurge[2-Pass 實體抹除: 0.00MB 殘留]

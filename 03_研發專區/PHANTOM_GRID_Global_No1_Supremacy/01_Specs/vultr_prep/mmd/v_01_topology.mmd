@@ -1,0 +1,6 @@
+flowchart TD
+    AG["Agent 任務請求"] --> POL["SandboxPolicy: 白名單/逾時/輸出上限"]
+    POL -->|允許| RUN["run_sandboxed: 無 shell 子行程"]
+    POL -->|拒絕| DENY["DENIED 回報"]
+    RUN --> OUT["結果: exit/stdout(截斷)/耗時"]
+    DK["Dockerfile: 非 root + 隔離 (Vultr 部署時)"] -.外層隔離.-> RUN

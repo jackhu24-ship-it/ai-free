@@ -1,0 +1,5 @@
+module_id: PG-MOD-00-V2-OMEGA-BOOTLOADER
+priority: 0
+vram_limit_gb: 50.0
+damping: 1.35
+zdr_passes: 3

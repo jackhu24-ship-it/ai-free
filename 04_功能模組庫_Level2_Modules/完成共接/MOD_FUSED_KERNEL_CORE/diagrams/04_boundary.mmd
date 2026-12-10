@@ -1,0 +1,17 @@
+graph LR
+    subgraph LAW_ENG_09 ["LAW-ENG-09 Mirror Sandbox Boundary"]
+        subgraph P1 ["Phase 1: Ingress"]
+            VAL["Shape & Dtype Guard"]
+        end
+        subgraph P2 ["Phase 2: Staging"]
+            FUSE["50GB VRAM Fuse"]
+        end
+        subgraph P3 ["Phase 3: Compute"]
+            DAMP["1.35x Damping Kernel"]
+        end
+        subgraph P4 ["Phase 4: Governance"]
+            ZDR["2-Pass ZDR (0xAA -> 0x00)"]
+            WORM["WORM SHA-256 Seal"]
+        end
+        VAL --> FUSE --> DAMP --> ZDR --> WORM
+    end

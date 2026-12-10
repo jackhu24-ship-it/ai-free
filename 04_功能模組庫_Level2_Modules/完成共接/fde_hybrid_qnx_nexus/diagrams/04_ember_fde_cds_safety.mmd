@@ -1,0 +1,7 @@
+flowchart LR
+    SPLIT["Muse Ember Work-Splitter (1/3 Cost)"] --> EDGE{"On-Device Confidence >= 0.90?"}
+    EDGE -->|"Yes ($0 Edge)"| EVAL["FDE 3-Stage Evals (Found -> Diagnosed -> Changed)"]
+    EDGE -->|"No (Hybrid Fallback)"| FALLBACK["Firebase Hybrid Fallback + 1.35x Damping"]
+    FALLBACK --> EVAL
+    EVAL --> CDS["AWS CDS Two-Way Reply (RCS / WhatsApp / SMS / SES)"]
+    CDS --> ZDR["2-Pass ZDR Physical Wipe (0.00MB)"]

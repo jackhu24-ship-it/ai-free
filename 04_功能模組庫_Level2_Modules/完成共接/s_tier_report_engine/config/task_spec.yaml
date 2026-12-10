@@ -1,0 +1,48 @@
+module_id: "PG-MOD-32-S-REPORT-ENGINE"
+module_name: "S-Tier Dual-Track Report & Commercial Deck Autonomous Synthesis Engine"
+version: "1.0.0-SOVEREIGN"
+author: "Supreme Sovereign Jack Hu x Commander Xiaomi"
+
+default_resolution:
+  global_default_skin: "cyber_obsidian" # 賽博曜石藍（深黑底 #050811 + 賽博青 #00F0FF）
+  global_default_track: "commercial_12" # 商業提案組（嚴格 1～12 頁，1 頁 1 張）
+  track_rules:
+    - match: ["商業簡報", "商業報告", "投資提案", "簡報", "報告"]
+      resolved_track: "commercial_12"
+      resolved_pages: 12
+    - match: ["黑客賽事簡報", "比賽簡報", "黑客松簡報", "賽事簡報"]
+      resolved_track: "hackathon_10"
+      resolved_pages: 10
+
+tracks:
+  hackathon_10:
+    strict_pages: 10
+    aspect_ratio: "16:9"
+    max_nodes_per_slide: 5
+    min_font_pt: 18
+    pacing_target_seconds: 240
+  commercial_12:
+    strict_pages: 12
+    aspect_ratio: "16:9"
+    max_nodes_per_slide: 5
+    min_font_pt: 18
+    required_sections:
+      - pain_points_and_tam
+      - core_solution
+      - system_architecture
+      - technical_moats
+      - bom_and_cost
+      - business_model_and_roi
+      - competitive_moat
+      - milestones_and_cta
+
+design_constitution:
+  neutral_ratio: 0.85
+  structure_ratio: 0.10
+  accent_ratio: 0.05
+  safe_frame_ratio: 0.80
+
+security_limits:
+  max_vram_gb: 50.0
+  target_sram_latency_us: 1.85
+  max_zdr_residual_mb: 0.00

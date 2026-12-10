@@ -1,0 +1,10 @@
+stateDiagram-v2
+[*] --> IDLE
+IDLE --> HOOK_SYNTHESIS: Extract 3-Second Conclusion-First Hook
+HOOK_SYNTHESIS --> RESTRAINT_CHECK: Enforce 85/10/5 Color Ratio & 80% Title Safe Box
+RESTRAINT_CHECK --> MULTI_COMPILE: Synthesize 1440P Video, 10p Deck & 12p Proposal
+RESTRAINT_CHECK --> SELF_HEAL_LOOP: Contrast / Margin Drift -> Online Physics-LoRA Adjust
+SELF_HEAL_LOOP --> RESTRAINT_CHECK: Re-Verify Within 10 Steps
+MULTI_COMPILE --> VRAM_GUARD: Poll GPU Memory (<= 50.0 GB)
+VRAM_GUARD --> ZDR_PURGE: Execute 0xAA -> 0x00 Memory Wipe
+ZDR_PURGE --> [*]: Sign SS-Grade Sovereign Audit Receipt

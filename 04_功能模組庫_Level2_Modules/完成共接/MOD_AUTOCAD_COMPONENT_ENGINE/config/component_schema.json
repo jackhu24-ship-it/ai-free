@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AutoCADComponentSpec",
+  "type": "object",
+  "required": [
+    "file_name",
+    "is_readonly",
+    "blocks"
+  ],
+  "properties": {
+    "file_name": {
+      "type": "string"
+    },
+    "is_readonly": {
+      "type": "boolean"
+    },
+    "lisp_ops": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "overlap_detected": {
+      "type": "boolean"
+    },
+    "geometric_residual": {
+      "type": "number"
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "coords"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "layer": {
+            "type": "string"
+          },
+          "coords": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "attributes": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

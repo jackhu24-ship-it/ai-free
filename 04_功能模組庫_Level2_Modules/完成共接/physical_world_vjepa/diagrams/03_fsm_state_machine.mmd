@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> STATE_IDLE: System Boots & Hardware Pre-check
+    STATE_IDLE --> STATE_SRAM_KERNEL: Ingress Frame Verified (VRAM < 50GB)
+    STATE_SRAM_KERNEL --> STATE_SELF_PLAY: SRAM Latency <= 1.85us Verified
+    STATE_SELF_PLAY --> STATE_DAMPED_THROTTLE: Overload / Torque Spike (>85Nm) (Damping = 1.35x)
+    STATE_DAMPED_THROTTLE --> STATE_SELF_PLAY: Kinematic Energy Nominal (<45Nm)
+    STATE_SELF_PLAY --> STATE_HARD_ESTOP: VRAM >= 50.0GB or Hardware Rupture
+    STATE_SELF_PLAY --> STATE_ZDR_PURGE: Rollout Succeeded (Zero Drift)
+    STATE_HARD_ESTOP --> STATE_ZDR_PURGE: Emergency Brake & Zeroize
+    STATE_ZDR_PURGE --> [*]: Bitwise Clean (0x00) & WORM Sealed

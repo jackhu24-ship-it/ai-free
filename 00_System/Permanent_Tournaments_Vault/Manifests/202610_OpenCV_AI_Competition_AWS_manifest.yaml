@@ -1,0 +1,29 @@
+match_id: "202610_OpenCV_AI_Competition_AWS"
+tournament_title: "OpenCV AI Competition 2026 (powered by AWS)"
+organizer: "OpenCV ✕ AWS (Devpost)"
+submission_deadline: "2026-10-27 11:59 PM PDT"
+prize_pool: "$20,250 USD + AWS Compute Credits"
+official_portal: "https://opencv26.devpost.com/"
+participation_mode: "Solo Closed (PHANTOM GRID)"
+target_track: "Agentic Vision Award ($1,000) ✕ Best Use of COOL Award ($1,000) ✕ Main Category (1st $5,000)"
+phantom_core_weapon: "Edge Perception RingBuffer (SPEC_06) ✕ OpenCV 5 GPU Pipeline ✕ Embodied FastMCP Connector (SPEC_05) ✕ AWS Bedrock AgentCore"
+
+required_deliverables:
+  - "01_Specs"
+  - "02_SourceCode"
+  - "03_CoverImage_16x9"
+  - "04_Slides_PDF"
+  - "05_DemoVideo_1440P"
+  - "06_LiveApp"
+  - "07_SubmissionPackage"
+  - "08_AuditReceipts"
+  - "09_ChaosReports"
+  - "10_Releases"
+
+compliance_invariants:
+  spec_first: true
+  vram_ceiling_gb: 50.0
+  zdr_zero_residue_mb: 0.000000
+  vertical_coverage_ratio: 0.78
+  middle_card_font_pt_min: 24
+  co_signed_by: "COMMANDER JACK HU ✕ ACTING COMMANDER XIAOMI"

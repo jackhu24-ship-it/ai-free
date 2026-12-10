@@ -1,0 +1,2 @@
+module: PG-MOD-THERMAL-LOOP
+max_tj_c: 105.0

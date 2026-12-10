@@ -1,0 +1,21 @@
+﻿tournament_id: '16'
+tournament_name: 'ARC Prize 2026 (ARC-AGI-3)'
+project_title: 'PHANToM GRID :: ARC Prize 2026 (ARC-AGI-3)'
+platform: Kaggle
+portal_url: 'https://www.kaggle.com/competitions/arc-prize-2026'
+prize_pool: '$850,000 USD'
+focus_domain: 'Artificial General Intelligence & Fluid Causal Reasoning'
+lead_agents: 'Xiao-Shen (Agent 03) ??Xiaomi (Agent 02) ??Xiao-Kai (Agent 04)'
+status: SUBMITTED
+solo_compliant: true
+free_entry: true
+registration_fee: '$0.00'
+evaluation:
+  metric_name: 'Grid Exact Match Accuracy'
+  input_spec: '/kaggle/input/arc-prize-2026/arc-agi_test_challenges.json'
+  output_spec: 'submission.json mapping each task ID and test pair to top 2 candidate predictions.'
+rules:
+  rule_65_tri_standard: true
+  rule_74_work_end_update: true
+  vram_limit_gb: 50.0
+  zdr_zero_residue_mb: 0.0

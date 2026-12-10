@@ -1,0 +1,18 @@
+graph TD
+    subgraph StudioIngress [Phase 1 PG-COMM-03-EV Web 3D Studio]
+        A(60 FPS WebGL PBR Canvas) --> B(5.0mm Ground Clearance Guard)
+        B --> C(SRAM Render Budget Kernel <= 1.85us)
+    end
+    subgraph ExplodedEngine [Phase 2 3D Exploded View & BOM Engine]
+        C --> D(5-Layer Exploded Geometry Interpolation)
+        D --> E(1.35x Camera Orbit Damping)
+    end
+    subgraph AtomicGates [Phase 3 Four Atomic Gates]
+        E --> F{All 4 Gates Passed?}
+        F -- Yes --> G(60 FPS MediaRecorder Export)
+        F -- No --> H(ASIL-D Hard E-STOP Rollback)
+    end
+    subgraph ZDRVault [Phase 4 Zero Data Retention]
+        G --> I(2-Pass Physical Wipe 0xAA -> 0x00)
+        I --> J(Seal WORM-EV Receipt)
+    end

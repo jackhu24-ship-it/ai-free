@@ -1,0 +1,22 @@
+name: Campaign-X Global Social Media Automation
+
+on:
+  schedule:
+    - cron: '0 12 * * 1'  # Every Monday 12:00 UTC
+  workflow_dispatch:
+
+jobs:
+  launch-campaign-x:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Dispatch Social Media Campaign Payloads
+        run: |
+          python src/social_broadcast_distributor.py

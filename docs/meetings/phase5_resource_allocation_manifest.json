@@ -1,0 +1,58 @@
+{
+  "meeting_title": "StarChain Phase 5 Requirement Evaluation & Resource Allocation",
+  "scheduled_time": "2026-08-30 13:00 UTC+8",
+  "target_version": "v0.4.0-eco",
+  "resource_allocation": {
+    "helper_a03": {
+      "role": "👑 小米",
+      "allocated_hours": 150,
+      "deliverables": [
+        "DAO proposals template",
+        "Community voting mechanism tests"
+      ]
+    },
+    "architect_kai": {
+      "role": "🛠️ 小開",
+      "allocated_hours": 200,
+      "deliverables": [
+        "STRC-MATIC-ETH AMM contract",
+        "Developer SDK v0.4.0-eco",
+        "Gas optimization audit"
+      ]
+    },
+    "ai_shen": {
+      "role": "🌊 小深",
+      "allocated_gpu_hours": 600,
+      "deliverables": [
+        "v0.3.0-e2e ONNX/TensorRT export scripts",
+        "Embodied model versioning SOP"
+      ]
+    },
+    "astronomy_ma": {
+      "role": "🐎 小馬",
+      "allocated_storage_tb": 5.0,
+      "deliverables": [
+        "FITS header metadata standard",
+        "Scientific Sample-Index",
+        "NASA/ESA/NOAA MOU channel"
+      ]
+    },
+    "security_o": {
+      "role": "👁️ 小Ｏ",
+      "allocated_audit_hours": 100,
+      "deliverables": [
+        "DAO governance compliance review",
+        "Cross-chain AMM AML evaluation",
+        "Contract formal verification"
+      ]
+    }
+  },
+  "kpis": {
+    "dao_proposal_pass_rate_pct": 80.0,
+    "amm_transfer_fee_strc_max": 0.0005,
+    "amm_slippage_pct_max": 0.02,
+    "sdk_hello_world_minutes_max": 30.0,
+    "science_data_onchain_gb_min": 500.0
+  },
+  "status": "PHASE_5_MEETING_CHARTER_APPROVED"
+}

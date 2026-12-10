@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    participant Client as Web/Mobile Ingress Client
+    participant Router as Hybrid Edge Router (Rust)
+    participant Nano as On-Device Microkernel
+    participant FB as Firebase Genkit Cloud Logic
+    participant ZDR as 2-Pass ZDR Sanitizer
+    
+    Client->>Router: Send Query / Event Ingress (P99 <= 1.5ms)
+    Router->>Router: Inspect VRAM Budget (< 85%) & Task Graph
+    alt Fast-Path Local Execution
+        Router->>Nano: In-Memory Zero-Copy Inference Dispatch
+        Nano-->>Router: Sub-millisecond Candidate Output (0.30us)
+    else Elastic Cloud Fallback
+        Router->>FB: Invoke Firebase Genkit Extension via HTTPS
+        FB-->>Router: Deep Causal Multi-Step Reasoning Stream
+    end
+    Router->>ZDR: Trigger 2-Pass Bitmask Overwrite (0xAA -> 0x00)
+    ZDR-->>Client: Release Verified Sanitized Payload (0.00MB Residual)

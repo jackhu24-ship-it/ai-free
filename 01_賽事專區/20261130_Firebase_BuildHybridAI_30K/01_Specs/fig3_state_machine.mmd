@@ -1,0 +1,16 @@
+stateDiagram-v2
+    [*] --> Standby: System Init & VRAM Calibration
+    
+    Standby --> Ingress: Sensor Event / User Prompt Arrives
+    Ingress --> Evaluation: Inspect VRAM Pressure & Cognitive Load
+    
+    Evaluation --> FastPathEdge: VRAM < 85% AND Low Complexity
+    Evaluation --> CloudFallback: VRAM >= 85% OR Deep Reasoning
+    
+    FastPathEdge --> ZDR_Sanitization: Local Token Output Generated (0.30us)
+    CloudFallback --> ZDR_Sanitization: Firebase Cloud Stream Received
+    
+    ZDR_Sanitization --> Verification: 2-Pass Memory Cleansing (0xAA -> 0x00)
+    Verification --> Release: Residual Verified == 0.00 MB
+    
+    Release --> Standby: Safe State Re-armed

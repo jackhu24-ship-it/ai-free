@@ -1,0 +1,20 @@
+name: Quantum Router 200 Gbps Benchmark CI
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 4 * * 1'
+
+jobs:
+  benchmark-qrouter:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Benchmark Quantum Router
+        run: |
+          python src/quantum_router.py

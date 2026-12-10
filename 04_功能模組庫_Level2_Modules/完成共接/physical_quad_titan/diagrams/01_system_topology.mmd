@@ -1,0 +1,36 @@
+graph TD
+    subgraph PHASE1_INGRESS [Phase 1: Quad-Physical Telemetry Ingress]
+        CellVolts[BMS: 96S Cell Voltage / Dynamic Internal R] --> ECM_Filter[2nd-Order Thevenin ECM: SOC/SOH Estimation]
+        ThermalCouples[Thermocouples: IGBT Junction / Coolant Temp] --> Foster_RC[Foster/Cauer RC Thermal Network]
+        IMU_Vibe[3-Axis Accelerometer: 0~5000Hz Spectrum] --> Miner_Filter[Rainflow Cycle & Resonance Filter]
+        SRAM_PUF[SRAM PUF Fingerprint / Conductive Enclosure] --> PUF_Guard[Hardware Tamper Interruption & Zeroize Probe]
+    end
+
+    ECM_Filter --> BoundaryCheck{Quad Boundary Audit: Within ASIL-D Envelope?}
+    Foster_RC --> BoundaryCheck
+    Miner_Filter --> BoundaryCheck
+    PUF_Guard --> BoundaryCheck
+
+    subgraph PHASE2_STAGING [Phase 2: Zero-Alloc Anti-Tamper Memory Staging]
+        BoundaryCheck -->|PASS| RingBuffer[Lock-Free EDAC Ring Buffer /dev/shm 64-byte Aligned]
+        RingBuffer --> CoupledPredictor[Electro-Thermo-Mechanical-Cryptographic Coupled Prediction]
+    end
+
+    subgraph PHASE3_COMPUTE [Phase 3: Edge Hard Real-Time Multi-Physics Closed-Loop]
+        CoupledPredictor --> FOC_Limiter[Dynamic Discharge & Torque Envelope Clamping]
+        CoupledPredictor --> CoolantPump[Active Coolant Pump / Fan PWM Closed-Loop Control]
+        CoupledPredictor --> HarmonicNotch[Resonance Avoidance Adaptive Notch Filter]
+        CoupledPredictor --> CryptoEngine[PUF Signature & Hardware Root of Trust Attestation]
+    end
+
+    subgraph PHASE4_GOVERNANCE [Phase 4: Physical Zeroize & ASIL-D Governance]
+        FOC_Limiter --> GuardTrip{Physical Limit Breached OR Enclosure Tampered?}
+        CoolantPump --> GuardTrip
+        HarmonicNotch --> GuardTrip
+        CryptoEngine --> GuardTrip
+
+        GuardTrip -->|Tamper OR Meltdown| Physical_ESTOP[Relay Trip + Instant Key Zeroize]
+        Physical_ESTOP --> ZDRPurge[2-Pass Physical Purge: 0xAA -> 0x00 / 0.00MB Residual]
+        GuardTrip -->|Nominal| OutputSafe[Deliver Deterministic Actuation Vector]
+        ZDRPurge --> WORMAudit[Sign WORM-QUAD-TITAN Audit Receipt]
+        OutputSafe --> WORMAudit

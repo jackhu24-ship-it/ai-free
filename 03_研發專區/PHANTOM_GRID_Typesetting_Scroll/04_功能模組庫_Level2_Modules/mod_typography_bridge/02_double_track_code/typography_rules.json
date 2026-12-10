@@ -1,0 +1,84 @@
+{
+  "module": "MOD_TYPOGRAPHY_BRIDGE",
+  "version": "2.0.0",
+  "author": "Jack Hu (Solo HITL Sovereign) & Commander Xiaomi",
+  "global_standards": {
+    "font_weight_contrast": {
+      "H1": "700",
+      "H2": "600",
+      "H3": "500",
+      "Body": "400",
+      "TAM_Metric": "800"
+    },
+    "heading_rules": {
+      "text_align": "left",
+      "text_indent": "0px",
+      "no_first_line_indent": true
+    },
+    "audio_pacing": {
+      "standard": "-14 LUFS",
+      "reading_speed_wpm": 150
+    },
+    "internationalization": {
+      "cjk_allowed": false,
+      "unicode_range_blocked": "\\u4e00-\\u9fff"
+    }
+  },
+  "viewports": {
+    "compact_7inch": {
+      "target_screen": "7-inch (Mobile / Split-screen 13-inch)",
+      "viewport_width_max": 768,
+      "typography": {
+        "H1": { "font_size": "24px", "font_weight": "700", "line_height": 1.15, "margin_bottom": "12px" },
+        "H2": { "font_size": "18px", "font_weight": "600", "line_height": 1.2, "margin_bottom": "10px" },
+        "H3": { "font_size": "16px", "font_weight": "500", "line_height": 1.3, "margin_bottom": "8px" },
+        "Body": { "font_size": "16px", "font_weight": "400", "line_height": 1.45, "letter_spacing": "0.2px" },
+        "TAM_Metric": { "font_size": "28px", "font_weight": "800", "line_height": 1.0 }
+      },
+      "layout": {
+        "max_chars_per_line": 40,
+        "max_width_ch": "40ch",
+        "padding_horizontal": "16px",
+        "paragraph_spacing": "12px",
+        "title_safe_margin": "10%"
+      }
+    },
+    "balanced_9inch": {
+      "target_screen": "9-inch (Tablets / Professional Readers)",
+      "viewport_width_min": 769,
+      "viewport_width_max": 1024,
+      "typography": {
+        "H1": { "font_size": "30px", "font_weight": "700", "line_height": 1.15, "margin_bottom": "16px" },
+        "H2": { "font_size": "22px", "font_weight": "600", "line_height": 1.2, "margin_bottom": "12px" },
+        "H3": { "font_size": "18px", "font_weight": "500", "line_height": 1.3, "margin_bottom": "10px" },
+        "Body": { "font_size": "16.5px", "font_weight": "400", "line_height": 1.6, "letter_spacing": "0.3px" },
+        "TAM_Metric": { "font_size": "32px", "font_weight": "800", "line_height": 1.0 }
+      },
+      "layout": {
+        "max_chars_per_line": 58,
+        "max_width_ch": "58ch",
+        "padding_horizontal": "24px",
+        "paragraph_spacing": "16px",
+        "title_safe_margin": "10%"
+      }
+    },
+    "desktop_large": {
+      "target_screen": "12-inch+ (Desktop / Ultra-wide)",
+      "viewport_width_min": 1025,
+      "typography": {
+        "H1": { "font_size": "38px", "font_weight": "700", "line_height": 1.1, "margin_bottom": "20px" },
+        "H2": { "font_size": "26px", "font_weight": "600", "line_height": 1.15, "margin_bottom": "16px" },
+        "H3": { "font_size": "20px", "font_weight": "500", "line_height": 1.25, "margin_bottom": "12px" },
+        "Body": { "font_size": "18px", "font_weight": "400", "line_height": 1.7, "letter_spacing": "0.4px" },
+        "TAM_Metric": { "font_size": "36px", "font_weight": "800", "line_height": 1.0 }
+      },
+      "layout": {
+        "max_chars_per_line": 72,
+        "max_width_ch": "72ch",
+        "padding_horizontal": "32px",
+        "paragraph_spacing": "20px",
+        "title_safe_margin": "10%"
+      }
+    }
+  }
+}

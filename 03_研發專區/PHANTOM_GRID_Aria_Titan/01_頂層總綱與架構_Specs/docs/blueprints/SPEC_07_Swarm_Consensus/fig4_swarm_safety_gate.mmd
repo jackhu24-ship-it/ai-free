@@ -1,0 +1,30 @@
+﻿graph LR
+    subgraph Rigid_Hard_Ceilings["[剛性物理硬邊界 (Hard Ceilings)]"]
+        HC1["BFT Quorum 門檻紅線: 投票率 >= 67%"]
+        HC2["單輪共識最大延遲: Latency <= 5.0 ms"]
+        HC3["車規容錯時間間隔: FTTI <= 50.0 ms"]
+        HC4["拜占庭叛變節點容忍: f < n/3"]
+        HC5["記憶體物理殘留容忍: 嚴格 0.00 MB"]
+    end
+    subgraph Defense_Mechanisms["[自適應防禦處置機制 (Defenses)]"]
+        DM1["ECDSA 密碼學防偽簽名與重放過濾"]
+        DM2["1.35x 自適應時間窗動態擴展阻尼"]
+        DM3["DvP 雙向原子交易保證 (All-or-Nothing)"]
+        DM4["E-STOP 全域叢集抱閘與節點動態剔除"]
+        DM5["0xAA -> 0x00 雙重覆寫物理置零 (ZDR Purge)"]
+    end
+    subgraph Audit_Mastering["[權威存證與審計金庫 (Vault)]"]
+        AM1["WORM-SWARM-SHA256 不可篡改數位指紋"]
+        AM2["共識全鏈路節點決策審計日誌"]
+        AM3["PG-RECEIPT-SWARM 官方審計收執鋼印"]
+    end
+    HC1 --> DM3
+    HC2 --> DM2
+    HC3 --> DM4
+    HC4 --> DM1
+    HC5 --> DM5
+    DM1 --> AM2
+    DM2 --> AM2
+    DM3 --> AM1
+    DM4 --> AM1
+    DM5 --> AM3

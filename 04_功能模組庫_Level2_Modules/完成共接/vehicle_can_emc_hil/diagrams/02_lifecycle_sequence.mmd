@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    participant Host as Host Agent / Policy
+    participant SHM as IPC Ring Buffer (SHM)
+    participant Kernel as CAN/EMC Microkernel (Rust/Python)
+    participant Watchdog as 50ms Hardware Watchdog
+    participant Bus as Physical CAN-FD Bus / MCU
+
+    Host->>SHM: Write Telemetry / Control Frame (Zero-Copy)
+    SHM->>Kernel: Ingress Dispatch (Latency <= 1.85us)
+    Kernel->>Watchdog: Feed Heartbeat (Reset 50ms Timer)
+    Kernel->>Kernel: Differential Voltage Audit (2.5V Bias, 2.0V Dominant)
+    alt EMC Noise Injection Enabled (ISO 7637-2 / BCI)
+        Kernel->>Kernel: Inject Transient Surge & Common-Mode Noise
+        Kernel->>Bus: Transmit High-Stress CAN-FD 64B Frame
+        Bus-->>Kernel: ACK / Error Passive / Bus-Off Alert
+    else Normal Real-Time Dispatch
+        Kernel->>Bus: Transmit Standard CAN-FD 64B Frame
+        Bus-->>Kernel: Normal Transmission ACK
+    end
+    alt Watchdog Timeout (> 50ms)
+        Watchdog->>Bus: Trigger E-STOP Hardware Safe-State
+        Watchdog->>Host: Raise ASIL-D Safe-State Event
+    end
+    Kernel->>Host: Return Telemetry & Error Counters (TEC/REC)

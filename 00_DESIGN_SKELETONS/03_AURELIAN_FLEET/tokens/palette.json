@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json.schemastore.org/design-tokens.json",
+  "name": "PHANToM Grid Aurelian Fleet Heavy Flagship Color Palette",
+  "version": "1.0.0",
+  "description": "Design tokens for Aurelian Fleet Heavy Flagship (Sacred Ceramic White x Baroque Imperial Gold x Deep Navy x Ion Plasma Cyan)",
+  "ratio_rule": "60-20-15-5 Sovereign Flagship Architecture Distribution Rule",
+  "distribution": {
+    "background_ceramic_white": "60%",
+    "structure_deep_navy": "20%",
+    "accent_baroque_gold": "15%",
+    "highlight_antimatter_cyan": "5%"
+  },
+  "color": {
+    "ceramic_white": {
+      "base": {
+        "value": "#F8FAFC",
+        "type": "color",
+        "description": "60% Sacred cathedral ceramic hull plating & clean presentation canvas",
+        "rgb": "rgb(248, 250, 252)",
+        "rgba": "rgba(248, 250, 252, 1.0)",
+        "hex": "#F8FAFC"
+      },
+      "pure_pearl": {
+        "value": "#FFFFFF",
+        "type": "color",
+        "description": "Pure white specular reflection and subtitle text body",
+        "rgb": "rgb(255, 255, 255)",
+        "rgba": "rgba(255, 255, 255, 1.0)",
+        "hex": "#FFFFFF"
+      },
+      "dawn_cloud": {
+        "value": "#EDF2F7",
+        "type": "color",
+        "description": "Atmospheric rim light cloud reflection & card containers",
+        "rgb": "rgb(237, 242, 247)",
+        "rgba": "rgba(237, 242, 247, 1.0)",
+        "hex": "#EDF2F7"
+      }
+    },
+    "deep_navy": {
+      "base": {
+        "value": "#0F172A",
+        "type": "color",
+        "description": "20% Deep space navy backdrop, heavy broadside gun mounts & data cards",
+        "rgb": "rgb(15, 23, 42)",
+        "rgba": "rgba(15, 23, 42, 1.0)",
+        "hex": "#0F172A"
+      },
+      "slate_missile_bay": {
+        "value": "#1E293B",
+        "type": "color",
+        "description": "Hex-cluster missile silo housings and armor partitions",
+        "rgb": "rgb(30, 41, 59)",
+        "rgba": "rgba(30, 41, 59, 1.0)",
+        "hex": "#1E293B"
+      },
+      "orbital_shadow": {
+        "value": "#090D16",
+        "type": "color",
+        "description": "Deep orbital void shadows behind planetary rim",
+        "rgb": "rgb(9, 13, 22)",
+        "rgba": "rgba(9, 13, 22, 1.0)",
+        "hex": "#090D16"
+      }
+    },
+    "baroque_gold": {
+      "base": {
+        "value": "#D97706",
+        "type": "color",
+        "description": "15% Imperial double-headed eagle filigree, cathedral spires & sunburst ring",
+        "rgb": "rgb(217, 119, 6)",
+        "rgba": "rgba(217, 119, 6, 1.0)",
+        "hex": "#D97706"
+      },
+      "radiant_sun": {
+        "value": "#F59E0B",
+        "type": "color",
+        "description": "Direct solar dawn rim reflection on golden spires",
+        "rgb": "rgb(245, 158, 11)",
+        "rgba": "rgba(245, 158, 11, 1.0)",
+        "hex": "#F59E0B"
+      },
+      "ancient_relic": {
+        "value": "#B45309",
+        "type": "color",
+        "description": "Engraved filigree shadow, broadside gun port frames",
+        "rgb": "rgb(180, 83, 9)",
+        "rgba": "rgba(180, 83, 9, 1.0)",
+        "hex": "#B45309"
+      }
+    },
+    "antimatter_cyan": {
+      "core_glow": {
+        "value": "#38BDF8",
+        "type": "color",
+        "description": "5% Central sunburst antimatter reactor eye, high-energy plasma conduits",
+        "rgb": "rgb(56, 189, 248)",
+        "rgba": "rgba(56, 189, 248, 1.0)",
+        "hex": "#38BDF8"
+      },
+      "plasma_burst": {
+        "value": "#7DD3FC",
+        "type": "color",
+        "description": "Antimatter core high-frequency corona & critical metric accent",
+        "rgb": "rgb(125, 211, 252)",
+        "rgba": "rgba(125, 211, 252, 1.0)",
+        "hex": "#7DD3FC"
+      },
+      "deep_plasma": {
+        "value": "#0284C7",
+        "type": "color",
+        "description": "Heavy plasma broadside turret muzzle focus",
+        "rgb": "rgb(2, 132, 199)",
+        "rgba": "rgba(2, 132, 199, 1.0)",
+        "hex": "#0284C7"
+      }
+    },
+    "subtitle_stroke": {
+      "heavy_black": {
+        "value": "#000000",
+        "type": "color",
+        "description": "8px heavy black outline for Hype Hook short-video subtitles",
+        "rgb": "rgb(0, 0, 0)",
+        "rgba": "rgba(0, 0, 0, 0.95)",
+        "hex": "#000000"
+      }
+    }
+  },
+  "semantic": {
+    "canvas_light": "{color.ceramic_white.base.value}",
+    "canvas_dark": "{color.deep_navy.base.value}",
+    "primary_structure": "{color.ceramic_white.base.value}",
+    "spire_filigree": "{color.baroque_gold.base.value}",
+    "core_energy": "{color.antimatter_cyan.core_glow.value}",
+    "subtitle_fill": "{color.ceramic_white.pure_pearl.value}",
+    "subtitle_outline": "{color.subtitle_stroke.heavy_black.value}"
+  },
+  "css_variables": {
+    "--af-white-base": "#F8FAFC",
+    "--af-white-pearl": "#FFFFFF",
+    "--af-navy-base": "#0F172A",
+    "--af-navy-slate": "#1E293B",
+    "--af-gold-base": "#D97706",
+    "--af-gold-radiant": "#F59E0B",
+    "--af-cyan-core": "#38BDF8",
+    "--af-cyan-burst": "#7DD3FC"
+  }
+}

@@ -1,0 +1,29 @@
+module_identification:
+  module_id: "PG-MOD-59-INDUSTRIAL-AGENT-CAD-HAL-NEXUS"
+  code_name: "industrial_agent_cad_hal_nexus"
+  version: "1.0.0-SOVEREIGN"
+  tier: "LEVEL_4_SOVEREIGN_MASTER_CLI"
+  active_brain_policy: "FREE_CLOUD_AND_LOCAL_SANDBOX_ONLY_RULE_201"
+
+hard_invariants:
+  max_sram_latency_us: 1.85
+  vram_warning_gb: 48.0
+  vram_estop_gb: 50.0
+  rigid_damping_scalar: 1.35
+  max_torque_nm: 85.0
+  max_voltage_v: 48.0
+  zdr_passes: 2
+  zdr_target_residual_mb: 0.00
+  pre_zdr_cognitive_staging: true
+  pure_ascii_enforced: true
+
+autocad_9_orthogonal_layers:
+  L1_01_TABLE_FRAME: {aci_color: 3, role: "119-Row Circuit Table Frame & Text"}
+  L2_02_HARNESS_GEOM: {aci_color: 7, role: "Single-Line Connected Tree (CC=1) + Series Fuses JEF-709J (Rule 117)"}
+  L3_03_CONNECTORS: {aci_color: 4, role: "Connector Bodies + Active Pin Green (ACI 3) + Empty Pin Red Slash (ACI 1, Rule 119/120)"}
+  L4_04_WIRE_THUMBNAIL: {aci_color: 7, role: "Steiner Subtree Circuit Thumbnails (98 Active Circuits)"}
+  L5_05_SLEEVE_TUBE: {aci_color: 5, role: "Corrugated/PVC Tubes + Blue Wave (~) + 4-Side Closed Pink Boot (Rule 118)"}
+  L6_06_DIMENSION: {aci_color: 2, role: "Wire Length Dimension Numbers Exclusive Layer"}
+  L7_07_NOTES: {aci_color: 6, role: "3-Side Open Pink Tape ([) + (T) Tape Points + Technical Notes 1-26"}
+  L8_08_BORDER_TOLERANCE: {aci_color: 7, role: "A1 Drawing Border + Title Block + Tolerance Table + Revision Log"}
+  L9_09_CONNECTOR_MODEL: {aci_color: 30, role: "Connector Model Strings Exclusive Layer (Prevents Digit Collision w/ L3, Rule 120/121)"}

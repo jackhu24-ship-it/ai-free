@@ -1,0 +1,33 @@
+# MOD_SOLIDWORKS_EXPORT_ENGINE - System Configuration Matrix
+module_id: MOD_SOLIDWORKS_EXPORT_ENGINE
+module_code: PG-MOD-SW-EXPORT
+module_name: SolidWorks Sovereign Dual-Track Export & Conversion Engine (STEP & GLB)
+version: 1.0.0
+author: Jack Hu (霸丸哥) - Solo HITL Sovereign
+classification: Level 2 Common Module
+
+export_targets:
+  step:
+    format: ".step"
+    standard: "ISO 10303-21 (AP214 / AP242)"
+    purpose: "CNC milling, mold tooling, EDM wire cutting, and CMM dimensional inspection"
+    geometry_type: "Exact B-Rep Analytic / NURBS Surfaces"
+  glb:
+    format: ".glb"
+    standard: "glTF 2.0 Binary"
+    purpose: "Pure web 3D commercial showroom (Three.js / WebGL / web_studio)"
+    material_model: "PBR Metallic-Roughness (ACES 2.0 Calibrated)"
+
+target_paths:
+  commercial_assets_dir: "G:\\我的雲端硬碟\\260803_opencode\\05_商業展示專區\\01_AI_具身與賽博無人機\\assets"
+  vault_backup_dir: "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\MOD_SOLIDWORKS_EXPORT_ENGINE"
+
+four_charts_and_one_table_spec:
+  status: "Integrated"
+  four_charts:
+    chart_1_system_topology: "docs/charts/01_system_topology.mmd"      # 系統拓樸與雙軌轉換流程圖
+    chart_2_sequence_flow: "docs/charts/02_sequence_flow.mmd"          # 執行時序與遠端 COM 遙控圖
+    chart_3_state_machine: "docs/charts/03_state_machine.mmd"          # 轉換狀態機與防呆回退圖
+    chart_4_security_boundary: "docs/charts/04_security_boundary.mmd"  # 幾何公差與網格流形安全邊界圖
+  one_table:
+    defense_matrix: "docs/TABLE_01_DEFENSE_MATRIX.md"                  # 表一：系統資源調配、臨界邊界與防禦矩陣表

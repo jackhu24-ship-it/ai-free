@@ -1,0 +1,14 @@
+module_id: PG-MOD-VIDEO-AFTERMATH-STUDIO
+version: 1.0.0
+canvas:
+  width: 1920
+  height: 1080
+  fps: 60
+  title_safe_ratio: 0.80
+typography:
+  min_h1_pt: 40
+  min_body_pt: 18
+  damping_scale_factor: 1.35
+governance:
+  zdr_passes: 2
+  residual_mb_target: 0.00

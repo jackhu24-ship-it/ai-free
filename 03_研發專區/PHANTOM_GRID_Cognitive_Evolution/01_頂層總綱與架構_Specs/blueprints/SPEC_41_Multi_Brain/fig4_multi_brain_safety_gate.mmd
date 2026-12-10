@@ -1,0 +1,37 @@
+flowchart LR
+    subgraph Input["📥 任務輸入"]
+        UserCmd["統帥高階指令 / 賽事規範"]
+    end
+
+    subgraph Gate1["🛡️ 第一道防禦：Token 成本熔斷"]
+        OverageLock{"AI Credit Overages == OFF?"}
+        TierSelect["階梯分流：開源優先 (80%) -> Flash (15%) -> 商業旗艦 (5%)"]
+    end
+
+    subgraph Gate2["🛡️ 第二道防禦：神經符號形式化驗證"]
+        Z3Check{"Z3 求解器：排版坐標不破框?"}
+        Lean4Check{"Lean 4：狀態機 ASIL-D 零漏洞證明?"}
+    end
+
+    subgraph Gate3["🛡️ 第三道防禦：顯存與因果物理屏障"]
+        VJEPA{"V-JEPA 潛在空間因果穩定?"}
+        VRAMGuard{"顯存硬約束 小於 50GB?"}
+    end
+
+    subgraph Gate4["🛡️ 第四道防禦：極限邊緣物理清零"]
+        SNNReflex{"通訊中斷 > 50ms?"}
+        ZDRPurger["ZDR 物理清零：0xAA -> 0x00 (0.00 MB)"]
+    end
+
+    UserCmd --> OverageLock
+    OverageLock -->|YES| TierSelect
+    OverageLock -->|NO| HardBlock["🚨 物理阻斷：嚴禁突發扣款"]
+    TierSelect --> Z3Check
+    Z3Check -->|SAT 滿足| Lean4Check
+    Z3Check -->|UNSAT 衝突| RejectRewrite["❌ 駁回重算"]
+    Lean4Check -->|Proof Verified| VJEPA
+    Lean4Check -->|Proof Failed| RejectRewrite
+    VJEPA --> VRAMGuard
+    VRAMGuard -->|Pass| SNNReflex
+    SNNReflex -->|微秒級保險栓| ZDRPurger
+    ZDRPurger --> OutputAudit["✅ 海關雙簽 放行放行"]

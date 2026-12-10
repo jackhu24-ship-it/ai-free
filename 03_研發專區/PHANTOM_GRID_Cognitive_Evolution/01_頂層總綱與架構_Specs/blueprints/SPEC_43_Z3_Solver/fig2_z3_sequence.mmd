@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    actor Canvas as 🖥️ TUI 渲染畫布 (第三辦公室)
+    participant QwQ as 🧠 本地 QwQ-32B 腦 (第二辦公室)
+    participant FFI as ⚡ Rust `z3-sys` 微內核 (第一辦公室)
+    participant Z3 as 📐 Microsoft Z3 SMT 求解器
+    participant Gate as 👩‍💼 海關安檢署 (小米)
+
+    Canvas->>QwQ: 提交排版佈局意圖 (頂格 42pt 字級試探)
+    QwQ->>FFI: 將邊界約束轉化為一階不等式組 (SMT-LIB)
+    FFI->>Z3: 注入位元向量與坐標不交疊約束公式
+    Note over Z3: Z3 在 1.2ms 內完成約束求解
+    alt 發現文字邊界超出視窗 (破框 / 衝突)
+        Z3-->>FFI: 回傳 UNSAT 與精確反例 (坐標 X 超出邊界)
+        FFI-->>Gate: 觸發防破框攔截 (Reject)
+        Gate-->>QwQ: 駁回並指令：字級階梯遞減 (42pt -> 36pt -> 28pt)
+        QwQ->>FFI: 重新提交緊湊約束公式
+        FFI->>Z3: 二次微秒級求解
+        Z3-->>FFI: 回傳 SAT (滿足解，無任何交疊)
+    end
+    Z3-->>FFI: 回傳 SAT 與最優坐標矩陣
+    FFI-->>Gate: 提交零漏洞證明
+    Gate-->>Canvas: 核發放行憑證，啟動 ANSI 24-bit TrueColor 渲染

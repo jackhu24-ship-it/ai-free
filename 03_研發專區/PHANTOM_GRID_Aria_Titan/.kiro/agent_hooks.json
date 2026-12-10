@@ -1,0 +1,22 @@
+{
+  "$schema": "https://kiro.ai/schemas/agent-hooks-v1.json",
+  "name": "PHANToM GRID Agent Lifecycle Hooks",
+  "version": "1.0.0",
+  "hooks": {
+    "on_spec_update": {
+      "description": "規格更新鉤子：當 SPEC_*.md 修改時自動校驗四圖一表與防禦矩陣表",
+      "command": "python .kiro/hooks/on_spec_update.py ${filePath}",
+      "filters": ["**/SPEC_*.md", "**/*_spec.md"]
+    },
+    "pre_build": {
+      "description": "編譯前鉤子：自動執行 Rust 與 Python 依賴環境校驗",
+      "command": "python .kiro/hooks/pre_build.py",
+      "triggers": ["build", "run_task", "test"]
+    },
+    "post_save": {
+      "description": "儲存後鉤子：自動執行 AST 語法安全審查 (防投毒) 與代碼整潔度維護",
+      "command": "python .kiro/hooks/post_save.py ${filePath}",
+      "filters": ["**/*.py", "**/*.rs"]
+    }
+  }
+}

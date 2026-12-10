@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autonomous_self_play_evolver"
+version = "1.0.0"
+description = "PHANToM GRID PG-MOD-29-SELF-EVOLVE: Autonomous Self-Play Proposer/Solver & RLVR Sandbox Verifier Engine"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24.0",
+]
+
+[project.scripts]
+pg-self-evolve = "cli:main"

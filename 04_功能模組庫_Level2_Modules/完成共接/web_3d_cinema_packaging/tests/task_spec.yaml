@@ -1,0 +1,22 @@
+module_id: "PG-MOD-20-CINEMA2"
+module_name: "High-Fidelity Cinematic Studio & Optical Packaging Nexus"
+standard: "ASIL-D Functional Safety Guaranteed"
+boundaries:
+  max_sram_latency_us: 1.85
+  warning_vram_gb: 45.0
+  hard_meltdown_vram_gb: 50.0
+  max_shader_load_ratio: 0.85
+  damping_jump_scalar: 1.35
+  target_fps: 60
+  zdr_overwrite_passes: 2
+tasks:
+  scenario_a:
+    name: "Golden Path Nominal Optical PostFX Pipeline"
+    iterations: 50
+    nominal_vram_gb: 20.0
+  scenario_b:
+    name: "Extreme Chaos Shader Overload & VRAM Surge"
+    injections:
+      - "SHADER_OVERLOAD_BURST_0.95"
+      - "VRAM_SURGE_54.2GB"
+      - "NONCE_REPLAY_ATTACK"

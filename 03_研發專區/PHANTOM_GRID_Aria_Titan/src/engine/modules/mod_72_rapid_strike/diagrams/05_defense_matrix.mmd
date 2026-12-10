@@ -1,0 +1,18 @@
+graph LR
+    subgraph Phases [賽事生命週期]
+        P1[Phase 1: Ingress T+0h~6h] --> P2[Phase 2: Staging T+6h~24h]
+        P2 --> P3[Phase 3: Compute T+24h~48h]
+        P3 --> P4[Phase 4: Governance T+48h~72h]
+    end
+
+    subgraph Gates [硬防護門禁]
+        G1[門禁1: 抽屜拓撲與四圖一表落盤]
+        G2[門禁2: 24h 內完成真實資料點通]
+        G3[門禁3: 50次名義測試 0 Error]
+        G4[門禁4: T-6h 第三者外部瀏覽器驗收]
+    end
+
+    P1 -.-> G1
+    P2 -.-> G2
+    P3 -.-> G3
+    P4 -.-> G4

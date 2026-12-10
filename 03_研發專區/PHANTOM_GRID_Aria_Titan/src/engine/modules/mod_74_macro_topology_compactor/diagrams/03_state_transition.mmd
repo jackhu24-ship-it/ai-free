@@ -1,0 +1,18 @@
+stateDiagram-v2
+    [*] --> LEVEL_3_MICROSCOPIC : 輸入完整工廠級規格 (Full Spec)
+    
+    LEVEL_3_MICROSCOPIC --> LEVEL_2_SUBSYSTEM : 隱藏內部暫存器與 Triton Kernel
+    LEVEL_2_SUBSYSTEM --> LEVEL_1_MACRO_FLOW : 合併微服務為「三大黑盒」
+    
+    state LEVEL_1_MACRO_FLOW {
+        [*] --> BOX_INPUT : 痛點資料流 (Input Source)
+        BOX_INPUT --> BOX_SOVEREIGN : 核心發明引擎 (PHANToM Engine)
+        BOX_SOVEREIGN --> BOX_OUTPUT : 商業價值產出 (Actionable Result)
+    }
+
+    LEVEL_1_MACRO_FLOW --> BANDWIDTH_EVALUATION : 評估認知負荷
+    BANDWIDTH_EVALUATION --> TRIP_DAMPING : 節點數 > 5 或連線 > 6 條
+    TRIP_DAMPING --> LEVEL_1_MACRO_FLOW : 自動修剪非關鍵虛線
+    BANDWIDTH_EVALUATION --> MACRO_READY : 3 秒可讀性驗證通過
+    
+    MACRO_READY --> [*]

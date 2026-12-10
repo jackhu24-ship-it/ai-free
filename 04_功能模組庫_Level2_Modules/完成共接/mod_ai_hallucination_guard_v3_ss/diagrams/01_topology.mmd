@@ -1,0 +1,26 @@
+flowchart TD
+    IN[Prompt + Candidate Output] --> IG{INPUT GATE}
+    IG -->|leading prompt| NEUT[Neutralize / rewrite hint]
+    IG -->|high stakes| HITL[8% Sovereign HITL]
+    IG -->|clean| K[Deterministic Kernel]
+    K --> C1[C1 Plausibility 0.35]
+    K --> C2[C2 Guess Bias 0.30]
+    K --> C3[C3 Gray Familiarity 0.35]
+    K --> D1[D1 Open Source 0.15]
+    K --> D2[D2 Numeric Audit 0.20]
+    K --> D3[D3 Neutral Prompt 0.15]
+    C1 --> RISK[Risk Score -> 1.35x Damping]
+    C2 --> RISK
+    C3 --> RISK
+    D1 --> RISK
+    D2 --> RISK
+    D3 --> RISK
+    RISK --> TMR[TMR Triple Vote]
+    TMR --> OG{OUTPUT GATE}
+    OG -->|pass| PASS[PASS_GROUNDED]
+    OG -->|abstain| ABS[ABSTAIN_UNKNOWN_REQUIRED]
+    OG -->|escalate| HITL
+    HITL --> GOV[Pre-ZDR Distill + 3-Pass Wipe 0.00 MB + WORM]
+    PASS --> GOV
+    ABS --> GOV
+    GOV --> CERT[Three-Domain Certificate DAL-A / ASIL-D / RTM]

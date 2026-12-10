@@ -1,0 +1,13 @@
+graph LR
+    SensorIngress[感測器原始訊號] --> DriftGuard{PTP 802.1AS 漂移 <= 50us?}
+    DriftGuard -->|合格| VRAMGuard{VRAM 水位 < 85% & <= 50GB?}
+    DriftGuard -->|超標| ApplyDamping[啟動 1.35x 時間抖動阻尼]
+    ApplyDamping --> VRAMGuard
+
+    VRAMGuard -->|安全| RunLoop[執行正常監控 / 怠速夢境自對弈]
+    VRAMGuard -->|超標熔斷| Meltdown[觸發 50GB 全域顯存硬熔斷 E-STOP]
+    
+    RunLoop --> ZDRCheck{任務終止?}
+    ZDRCheck -->|是| WIPE[2-Pass 0xAA -> 0x00 實體清毀]
+    Meltdown --> WIPE
+    WIPE --> SignReceipt[簽署 WORM-DREAM 審計存證: 0.00MB 殘留]

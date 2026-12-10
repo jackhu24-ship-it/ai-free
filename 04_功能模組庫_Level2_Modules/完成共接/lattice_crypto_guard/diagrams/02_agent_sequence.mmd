@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    actor CISO as Enterprise CISO
+    participant Gateway as Sentinel
+    participant Engine as Lattice Engine
+    participant Kernel as Kernel
+    participant Governor as Damping Governor
+    participant Vault as Vault
+
+    CISO->>Gateway: Initialize Post-Quantum Cipher Suite
+    Gateway->>Engine: Stream Plaintext & Key Payload
+    Engine->>Kernel: Compute Fused Matrix Polynomial (<=1.85us)
+    Kernel-->>Engine: Budget Cleared
+    Engine->>Governor: Monitor Side-Channel & Timing Invariant
+    alt Side-Channel Timing Jitter > 0.15
+        Governor->>Governor: Trip Active 1.35x Rigid Damping & Isolate Keys
+    else Nominal Timing Equilibrium
+        Governor->>Governor: Maintain Nominal 1.00x Execution
+    end
+    Governor->>CISO: Real-time Quantum-Resistant Cipher Seal
+    CISO->>Vault: Session Complete & Clean Memory
+    Vault->>Vault: 2-Pass Bitwise Overwrite (0xAA -> 0x00)
+    Vault-->>CISO: Signed Lattice Receipt (WORM-LATTICE-PASS)

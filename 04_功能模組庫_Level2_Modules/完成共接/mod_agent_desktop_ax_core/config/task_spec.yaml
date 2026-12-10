@@ -1,0 +1,29 @@
+module_identification:
+  module_id: "MOD_AGENT_DESKTOP_AX_CORE_V5_SS"
+  version: "5.0.0-SS"
+  tier: "SS-TIER"
+  certification: "ISO-26262-ASIL-D / DO-254-DAL-A / MIL-STD-810H"
+  hardware_modes: ["SIL_MOCK", "HIL_PHYSICAL"]
+fmeda_metrics:
+  spfm_pct: 99.42
+  lfm_pct: 94.15
+  pmhf_fit: 4.8
+rtm_traceability:
+  - req_id: "REQ-AX-001"
+    tc_id: "TC-SS-001"
+    description: "Zero-Token macro replay, PII redaction, and <= 1.85 us gate overhead"
+  - req_id: "REQ-AX-002"
+    tc_id: "TC-SS-002"
+    description: "DO-254 DAL-A TMR 3-channel voting against SEU bit-flips + 50GB VRAM fuse"
+  - req_id: "REQ-AX-003"
+    tc_id: "TC-SS-003"
+    description: "Data-vs-Instructions injection block, destructive gate, and 8% HITL lock (<0.95)"
+  - req_id: "REQ-AX-004"
+    tc_id: "TC-SS-004"
+    description: "Pre-ZDR skill distillation, 3-Pass DoD wipe (0xAA->0x55->0x00, 0.00MB), WAL bus & MCP"
+sla_thresholds:
+  max_gate_latency_us: 1.85
+  vram_circuit_breaker_gb: 50.0
+  rigidity_damping_factor: 1.35
+  commander_confidence_gate: 0.95
+  zdr_passes: ["0xAA", "0x55", "0x00"]

@@ -1,0 +1,12 @@
+﻿version: "v2.4.0-phantom"
+module: "PG-MOD-05-MCP"
+target: "embodied-mcp-connector"
+tolerances:
+  payload_ceiling_kb: 64.0
+  max_latency_ms: 5.0
+  epipolar_drift_nominal: 0.08
+  rigid_damping_ratio: 1.35
+  zdr_memory_leak_mb: 0.00
+benchmarks:
+  golden_runs: 500
+  chaos_runs: 500

@@ -1,0 +1,222 @@
+{
+  "skeleton_system": "PHANToM_GRID_DESIGN_SKELETONS",
+  "version": "4.0.0",
+  "unified_location": "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\00_DESIGN_SKELETONS",
+  "architecture": {
+    "atomic_base_themes_count": 5,
+    "composite_hybrid_boards_count": 12,
+    "total_standardized_palettes": 17
+  },
+  "atomic_base_themes": {
+    "01_FORGE_BLUEPRINT": {
+      "name": "工程藍圖灰橘 (R&D / Technical Spec)",
+      "mode": "light",
+      "ratios": {
+        "background_60": "#F4F3EF",
+        "primary_20": "#1F2428",
+        "secondary_15": "#B45309",
+        "accent_5": "#EA580C"
+      },
+      "text_primary": "#16181A",
+      "text_muted": "#4B5563"
+    },
+    "02_CRIMSON_VOID": {
+      "name": "深空血紅黑金 (Combat / Dark Mode)",
+      "mode": "dark",
+      "ratios": {
+        "background_55": "#0B0E14",
+        "primary_25": "#8B1E24",
+        "secondary_15": "#C89D54",
+        "accent_5": "#A5F3FC"
+      },
+      "text_primary": "#F8FAFC",
+      "text_muted": "#94A3B8"
+    },
+    "03_AURELIAN_FLEET": {
+      "name": "聖殿白金海軍藍 (Flagship / High-Command)",
+      "mode": "light",
+      "ratios": {
+        "background_50": "#F8FAFC",
+        "primary_25": "#D97706",
+        "secondary_20": "#0F172A",
+        "accent_5": "#38BDF8"
+      },
+      "text_primary": "#0F172A",
+      "text_muted": "#475569"
+    },
+    "04_SYLVAN_BIOSPHERE": {
+      "name": "生態穹頂白綠金 (Bio-Tech / Organic)",
+      "mode": "light",
+      "ratios": {
+        "background_50": "#FAF8F5",
+        "primary_25": "#0F766E",
+        "secondary_20": "#B48A4E",
+        "accent_5": "#10B981"
+      },
+      "text_primary": "#134E4A",
+      "text_muted": "#57534E"
+    },
+    "05_OBSIDIAN_PLASMA": {
+      "name": "黑曜金電漿版 (Luxury / Brand Reveal)",
+      "mode": "dark",
+      "ratios": {
+        "background_55": "#111318",
+        "primary_25": "#C5A059",
+        "secondary_15": "#2A2F3A",
+        "accent_5": "#60A5FA"
+      },
+      "text_primary": "#F9FAFB",
+      "text_muted": "#9CA3AF"
+    }
+  },
+  "composite_hybrid_boards": {
+    "category_A_cross_page_rhythm": {
+      "HYBRID_01_COMMERCIAL_12_PAGE": {
+        "name": "商務旗艦 12 頁混搭 (03 聖殿白金 × 05 黑曜金)",
+        "base_refs": ["03_AURELIAN_FLEET", "05_OBSIDIAN_PLASMA", "01_FORGE_BLUEPRINT", "04_SYLVAN_BIOSPHERE"],
+        "rhythm": "75% Light (9 pages) / 25% Dark (3 pages: P01, P07, P12)",
+        "tokens": {
+          "light_canvas_ceramic": "#F8FAFC",
+          "light_canvas_parchment": "#F4F3EF",
+          "light_canvas_ivory": "#FAF8F5",
+          "light_card_opaque": "#FFFFFF",
+          "light_card_border": "#E2E8F0",
+          "light_primary_navy": "#0F172A",
+          "light_primary_iron": "#1F2428",
+          "light_secondary_gold": "#B48A4E",
+          "light_accent_emerald": "#0F766E",
+          "light_accent_orange": "#EA580C",
+          "light_accent_plasma": "#38BDF8",
+          "dark_canvas_obsidian": "#111318",
+          "dark_card_carbon": "#1E222B",
+          "dark_primary_champagne": "#C5A059",
+          "dark_accent_plasma": "#38BDF8"
+        },
+        "page_mapping": {
+          "P01": { "section": "Cover: Brand & Vision", "mode": "dark", "bg": "#111318", "primary": "#F8FAFC", "accent": "#C5A059" },
+          "P02": { "section": "Market Pain Points", "mode": "light", "bg": "#F4F3EF", "primary": "#1F2428", "accent": "#EA580C" },
+          "P03": { "section": "Solution Overview", "mode": "light", "bg": "#F8FAFC", "primary": "#0F172A", "accent": "#B48A4E" },
+          "P04": { "section": "Core Features & Modules", "mode": "light", "bg": "#F8FAFC", "primary": "#0F172A", "accent": "#38BDF8" },
+          "P05": { "section": "Technical Moat & Architecture", "mode": "light", "bg": "#F4F3EF", "primary": "#1F2428", "accent": "#EA580C" },
+          "P06": { "section": "Product Showcase / Use Cases", "mode": "light", "bg": "#F8FAFC", "primary": "#0F172A", "accent": "#B48A4E" },
+          "P07": { "section": "Turning Point: Flagship Manifesto", "mode": "dark", "bg": "#111318", "primary": "#C5A059", "accent": "#38BDF8" },
+          "P08": { "section": "Business Model & Pricing", "mode": "light", "bg": "#F8FAFC", "primary": "#0F172A", "accent": "#D97706" },
+          "P09": { "section": "Market Size & Growth (TAM)", "mode": "light", "bg": "#FAF8F5", "primary": "#0F766E", "accent": "#B48A4E" },
+          "P10": { "section": "Competitive Matrix", "mode": "light", "bg": "#F4F3EF", "primary": "#0F172A", "accent": "#10B981" },
+          "P11": { "section": "Team & Roadmap", "mode": "light", "bg": "#F8FAFC", "primary": "#B48A4E", "accent": "#0F172A" },
+          "P12": { "section": "Closing: Partnership & CTA", "mode": "dark", "bg": "#111318", "primary": "#F8FAFC", "accent": "#C5A059" }
+        }
+      },
+      "HYBRID_02_HARDCORE_GEEK": {
+        "name": "硬核極客雙態混搭 (01 工程藍圖 × 05 黑曜電漿)",
+        "base_refs": ["01_FORGE_BLUEPRINT", "05_OBSIDIAN_PLASMA"],
+        "use_case": "日常規格書使用亮色工程藍圖，Live Demo 切換黑曜電漿終端模式",
+        "tokens": { "spec_bg": "#F4F3EF", "spec_accent": "#EA580C", "demo_bg": "#111318", "demo_accent": "#60A5FA" }
+      },
+      "HYBRID_03_RED_BLUE_WARGAME": {
+        "name": "紅藍攻防演練混搭 (02 深空血紅 × 03 聖殿白金)",
+        "base_refs": ["02_CRIMSON_VOID", "03_AURELIAN_FLEET"],
+        "use_case": "紅隊攻堅/風險面採用深空血紅，藍隊防禦/架構解決方案採用聖殿白金",
+        "tokens": { "red_bg": "#0B0E14", "red_accent": "#8B1E24", "blue_bg": "#F8FAFC", "blue_accent": "#0F172A" }
+      }
+    },
+    "category_B_semantic_overlay": {
+      "HYBRID_04_HACKATHON_10_PAGE_DARK_OPS": {
+        "name": "黑方 10 頁黑客松全能板 (Dark-Ops 10-Page Hackathon Pitch)",
+        "base_refs": ["05_OBSIDIAN_PLASMA", "02_CRIMSON_VOID", "01_FORGE_BLUEPRINT", "04_SYLVAN_BIOSPHERE"],
+        "rhythm": "100% Full Dark-Ops Mode",
+        "language_rule": "Strictly English only for official hackathon deliverables",
+        "tokens": {
+          "canvas_void_black": "#0B0E14",
+          "canvas_obsidian_black": "#111318",
+          "card_terminal_opaque": "#161B26",
+          "card_border_slate": "#2A3241",
+          "frame_temple_gold": "#C89D54",
+          "semantic_alert_crimson": "#DC2626",
+          "semantic_shield_crimson": "#8B1E24",
+          "semantic_benchmark_orange": "#EA580C",
+          "semantic_core_plasma": "#38BDF8",
+          "semantic_cta_ice": "#A5F3FC",
+          "semantic_verified_jade": "#10B981"
+        },
+        "page_mapping": {
+          "P01": { "section": "COVER: Project Codename & Hook", "bg": "#0B0E14", "primary": "#C89D54", "accent": "#38BDF8" },
+          "P02": { "section": "THE PROBLEM: Critical Bottleneck", "bg": "#0B0E14", "primary": "#DC2626", "accent": "#8B1E24" },
+          "P03": { "section": "THE SOLUTION: Autonomous Engine", "bg": "#111318", "primary": "#38BDF8", "accent": "#C89D54" },
+          "P04": { "section": "SYSTEM ARCHITECTURE: Spec-First", "bg": "#111318", "primary": "#38BDF8", "accent": "#161B26" },
+          "P05": { "section": "CORE INNOVATION: Under the Hood", "bg": "#0B0E14", "primary": "#EA580C", "accent": "#C89D54" },
+          "P06": { "section": "LIVE DEMO: Real-Time Execution", "bg": "#0B0E14", "primary": "#10B981", "accent": "#38BDF8" },
+          "P07": { "section": "BENCHMARKS: Latency & Throughput", "bg": "#111318", "primary": "#EA580C", "accent": "#10B981" },
+          "P08": { "section": "SECURITY & VERIFICATION: Zero-Defect", "bg": "#0B0E14", "primary": "#10B981", "accent": "#8B1E24" },
+          "P09": { "section": "SCALABILITY & ROADMAP: Multi-Track", "bg": "#111318", "primary": "#C89D54", "accent": "#38BDF8" },
+          "P10": { "section": "ENDGAME: Repo, Live URL & CTA", "bg": "#0B0E14", "primary": "#C89D54", "accent": "#A5F3FC" }
+        }
+      },
+      "HYBRID_05_LIGHT_WARROOM": {
+        "name": "亮色工程戰情板 (01 羊皮白 + 02 血紅紅線 + 04 祖母綠安全區)",
+        "base_refs": ["01_FORGE_BLUEPRINT", "02_CRIMSON_VOID", "04_SYLVAN_BIOSPHERE"],
+        "use_case": "系統架構圖、熔斷紅線與安全邊界白皮書",
+        "tokens": { "bg": "#F4F3EF", "structure": "#1F2428", "redline_alert": "#8B1E24", "safe_zone": "#0F766E" }
+      },
+      "HYBRID_06_ESG_SMART_MFG": {
+        "name": "ESG 智慧製造板 (01 槍鐵灰 × 04 生態祖母綠)",
+        "base_refs": ["01_FORGE_BLUEPRINT", "04_SYLVAN_BIOSPHERE"],
+        "use_case": "重工業自動化、低碳算力與綠色能源架構",
+        "tokens": { "bg": "#F4F3EF", "industrial_iron": "#1F2428", "eco_emerald": "#0F766E", "highlight": "#10B981" }
+      },
+      "HYBRID_07_BIOMED_FINTECH": {
+        "name": "生醫金融科技板 (03 聖殿白金 × 04 生態祖母綠)",
+        "base_refs": ["03_AURELIAN_FLEET", "04_SYLVAN_BIOSPHERE"],
+        "use_case": "智慧醫療、健康科技與企業 SaaS 營收增長報告",
+        "tokens": { "bg": "#FAF8F5", "authority_navy": "#0F172A", "growth_emerald": "#0F766E", "gold_frame": "#B48A4E" }
+      },
+      "HYBRID_08_AI_OVERCLOCK": {
+        "name": "AI 算力超頻監控板 (02 深空黑 + 01 熾橘高負載 + 05 電漿冷卻)",
+        "base_refs": ["02_CRIMSON_VOID", "01_FORGE_BLUEPRINT", "05_OBSIDIAN_PLASMA"],
+        "use_case": "GPU/VRAM 動態仲裁、微內核延遲與算力熱力監控",
+        "tokens": { "bg": "#0B0E14", "thermal_orange": "#EA580C", "plasma_cool": "#60A5FA", "gold_grid": "#C89D54" }
+      }
+    },
+    "category_C_keyword_triggers": {
+      "HYBRID_09_TRIGGER_SPEC": {
+        "keywords": ["規格", "藍圖", "架構", "白皮書", "Spec", "Blueprint", "Architecture"],
+        "target_palette": "01_FORGE_BLUEPRINT"
+      },
+      "HYBRID_10_TRIGGER_COMMERCIAL": {
+        "keywords": ["商業", "融資", "發布", "旗艦", "商業12頁", "Commercial", "Pitch", "Flagship"],
+        "target_palette": "HYBRID_01_COMMERCIAL_12_PAGE"
+      },
+      "HYBRID_11_TRIGGER_HACKATHON": {
+        "keywords": ["黑客松", "攻防", "跑分", "Demo", "黑方10黑客", "Hackathon", "Dark-Ops", "Benchmark"],
+        "target_palette": "HYBRID_04_HACKATHON_10_PAGE_DARK_OPS"
+      },
+      "HYBRID_12_TRIGGER_BIO_GROWTH": {
+        "keywords": ["永續", "生醫", "能源", "增長", "Bio", "Health", "ESG", "TAM"],
+        "target_palette": "HYBRID_07_BIOMED_FINTECH"
+      }
+    }
+  },
+  "typography_and_subtitles": {
+    "presentation_fonts": {
+      "L1_faction_title": { "family": "Cinzel, Trajan Pro, serif", "weight": 700, "transform": "uppercase", "letter_spacing": "0.05em" },
+      "L2_section_label": { "family": "DIN 1451, Montserrat, sans-serif", "weight": 700, "transform": "uppercase", "letter_spacing": "0.15em" },
+      "L3_technical_spec": { "family": "Share Tech Mono, JetBrains Mono, monospace", "weight": 400, "transform": "uppercase", "letter_spacing": "0.08em" }
+    },
+    "short_form_video_subtitle": {
+      "family": "Montserrat ExtraBold, Nunito Black, sans-serif",
+      "fill": "#FFFFFF",
+      "stroke_color": "#000000",
+      "stroke_width_px": 6,
+      "drop_shadow": "0px 4px 12px rgba(0, 0, 0, 0.85)",
+      "safe_zone_y_percent": "68% - 78%",
+      "max_lines": 3,
+      "max_words_per_line": 4
+    }
+  },
+  "layout_guardrails": {
+    "opaque_pill_badges": true,
+    "card_header_max_px": 36,
+    "card_horizontal_padding_min_px": 16,
+    "demo_header_min_px": 48
+  }
+}

@@ -1,0 +1,20 @@
+graph TD
+    subgraph STAGE_A [Step 1: 7-Inch Sovereign Touch HUD Front-End]
+        HUD7["7-Inch Touch HUD (:9091/hud)<br/>55% Control / 45% Telemetry | 54px Buttons"]
+        RustGuard["Rust 50GB VRAM Guard (:9090)<br/>60 FPS Canvas & 20Hz SSE Stream"]
+        RustGuard -->|Zero-Copy NVML Stream| HUD7
+    end
+
+    subgraph STAGE_B [Step 2: Birth of 92% Multi-AI Autonomy & 8% Sovereign Gate]
+        HUD7 -->|Touch Ignite / Webhook :9091| CascadeRouter{"Zero-Cost Cascade Router<br/>(Tier 1 Free/Local First)"}
+        CascadeRouter -->|90%+ Nominal Tasks ($0)| LocalTriBrain["Tier 1: Free Cloud SSOT + Rust + Ollama"]
+        CascadeRouter -->|Retry >= 2 / VRAM >= 48GB / >4096 Tok| PaidCloud["Tier 3: Paid Cloud Gemini Escalation"]
+
+        LocalTriBrain --> PreZDR["Pre-ZDR Skill Distiller & State Bus (SQLite WAL)"]
+        PaidCloud --> PreZDR
+        PreZDR -->|2-Pass Wipe 0xAA->0x00| RelayDaemon["0.2s Autonomous Relay Daemon (26 Agents)"]
+
+        RelayDaemon --> Gate8{"8% Sovereign HITL Gate<br/>(Conf < 0.95 / Loop >= 5 / SSOT)"}
+        Gate8 -->|Conf >= 0.95 & Safe| AutoSeal["Auto-Seal WORM & Sync G:\\ handoff.md"]
+        Gate8 -->|Triggered Redline| HUD7
+    end

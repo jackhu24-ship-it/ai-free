@@ -1,0 +1,53 @@
+name: Telemetry 6G Enterprise CI/CD & SRE Automation Pipeline (v1.0.1)
+
+on:
+  push:
+    branches: [ main, release/* ]
+    tags: [ 'v*.*.*' ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  unit_and_regression_tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Full-Stack 54 Unit Tests
+        run: |
+          python -m unittest discover -s TEST -v
+
+  sre_automated_health_and_chaos_drill:
+    needs: unit_and_regression_tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Execute Production Health Inspection
+        run: |
+          python scripts/run_production_inspection.py
+
+      - name: Execute SRE Chaos & Flaky Docker Auto-Recovery Drill
+        run: |
+          python tools/sre_incident_drill.py --mode full-chaos-mesh
+
+  helm_staging_and_canary_deploy:
+    needs: sre_automated_health_and_chaos_drill
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: v3.14.0
+
+      - name: Helm Package & Deploy to Staging
+        run: |
+          helm package charts/telemetry-6g/ --app-version 1.0.1 --version 1.0.1
+          echo "helm upgrade --install telemetry-6g ./telemetry-6g-1.0.1.tgz --namespace telemetry-stg"

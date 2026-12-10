@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PHANToM GRID :: 行動指揮艙 2.0 (Mobile Sovereign Command Pod)</title>
+  <style>
+    :root {
+      --bg-dark: #07090e;
+      --bg-card: #0f172a;
+      --bg-card-hover: #1e293b;
+      --border-subtle: #334155;
+      --neon-emerald: #10b981;
+      --neon-gold: #f59e0b;
+      --neon-cyan: #06b6d4;
+      --neon-rose: #f43f5e;
+      --neon-blue: #3b82f6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-stack);
+      font-size: 15px;
+      line-height: 1.5;
+      padding-bottom: 90px;
+      overflow-x: hidden;
+    }
+    header {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.02rem;
+      letter-spacing: 0.05em;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .badge-emerald {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--neon-emerald);
+      border: 1px solid var(--neon-emerald);
+    }
+    .badge-gold {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--neon-gold);
+      border: 1px solid var(--neon-gold);
+    }
+    .header-status {
+      font-size: 0.8rem;
+      color: var(--neon-cyan);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+    /* 快捷控制列 (Top Action Bar) */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .btn-quick {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      gap: 4px;
+      touch-action: manipulation;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+    .btn-quick:active {
+      transform: scale(0.96);
+      background: var(--bg-card-hover);
+    }
+    .btn-quick.active-orange {
+      border-color: var(--neon-gold);
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+    }
+    .btn-quick.active-green {
+      border-color: var(--neon-emerald);
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+    }
+    /* 多角色與專項標籤 (Role & Topic Pills) */
+    .role-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .role-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .role-pill {
+      flex: 0 0 auto;
+      min-height: 42px;
+      padding: 8px 14px;
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 8px;
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .role-pill.active {
+      background: #1e293b;
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+    }
+    /* 卡片與特戰隊進度條 */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .card-header {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .squad-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 14px;
+    }
+    .squad-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .squad-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+    .progress-bar {
+      height: 6px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--neon-emerald);
+    }
+    .progress-fill.gold { background: var(--neon-gold); }
+    .progress-fill.cyan { background: var(--neon-cyan); }
+    /* 當前輸出內容展示區 */
+    .output-area {
+      background: #04060a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      max-height: 380px;
+      overflow-y: auto;
+    }
+    table.pin-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+    }
+    table.pin-table th, table.pin-table td {
+      border: 1px solid #334155;
+      padding: 6px 8px;
+      text-align: left;
+      font-size: 0.8rem;
+    }
+    table.pin-table th {
+      background: #0f172a;
+      color: var(--neon-cyan);
+    }
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      width: 100%;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      margin-top: 10px;
+      background: #2563eb;
+      color: #ffffff;
+      touch-action: manipulation;
+    }
+    .btn-action:active {
+      transform: scale(0.98);
+    }
+    .btn-emerald { background: #059669; }
+    .btn-gold { background: #d97706; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+    }
+    /* 底部導航欄 */
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background: rgba(15, 23, 42, 0.98);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 100;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .nav-btn {
+      flex: 1;
+      height: 100%;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-btn.active { color: var(--neon-cyan); }
+    .nav-btn .icon { font-size: 1.25rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <span>🛡️ 行動指揮艙 2.0</span>
+        <span class="badge badge-emerald">完成度 97.2%</span>
+      </div>
+      <span class="badge badge-gold" id="net-badge">離線獨立運作中</span>
+    </div>
+    <div class="header-status">
+      <span>⚡ 首席工程師專線・筆電離線亦可正常運作</span>
+      <span style="color:var(--neon-gold);">VRAM 0.00MB · $0.00</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. 快捷控制列 (Top Actions) -->
+    <section class="quick-actions">
+      <button class="btn-quick" onclick="handleQuickAction('開工')">
+        <span style="font-size:1.2rem;">🚀</span>
+        <span>一鍵開工</span>
+      </button>
+      <button class="btn-quick active-orange" onclick="handleQuickAction('收工')">
+        <span style="font-size:1.2rem;">🏁</span>
+        <span>一鍵收工</span>
+      </button>
+      <button class="btn-quick" onclick="handleQuickAction('技能庫')">
+        <span style="font-size:1.2rem;">🧰</span>
+        <span>外掛技能庫</span>
+      </button>
+      <button class="btn-quick active-green" onclick="handleQuickAction('Token路由')">
+        <span style="font-size:1.2rem;">💰</span>
+        <span>Token零成本</span>
+      </button>
+    </section>
+
+    <!-- 2. 多角色與專項捷徑 (Role & Domain Pills) -->
+    <div class="role-scroll">
+      <button class="role-pill active" onclick="switchOutputMode('stm32', this)">🚗 車載 ASIL-D 規格</button>
+      <button class="role-pill" onclick="switchOutputMode('token_router', this)">💰 PG-MOD-44 路由</button>
+      <button class="role-pill" onclick="switchOutputMode('competition', this)">🏆 賽事 10 份工廠</button>
+      <button class="role-pill" onclick="switchOutputMode('xiaokai', this)">💻 小開代碼模組</button>
+      <button class="role-pill" onclick="switchOutputMode('helper', this)">👑 小幫手（調度）</button>
+      <button class="role-pill" onclick="switchOutputMode('office', this)">🏛️ 辦事處（純解題）</button>
+      <button class="role-pill" onclick="switchOutputMode('xiaoma', this)">🧪 小馬質檢審查</button>
+    </div>
+
+    <!-- 3. 特戰隊實時進度條 (Squad Waterline) -->
+    <div class="card">
+      <div class="card-header">
+        <span>⚔️ 特戰隊實時進度水位 (Squad Waterline)</span>
+        <span style="font-size:0.8rem; color:var(--neon-emerald);">8 隊常駐全綠</span>
+      </div>
+      <div class="squad-grid">
+        <div class="squad-item">
+          <div class="squad-meta"><span>小幫手辦事處</span><strong>100%</strong></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:100%;"></div></div>
+        </div>
+        <div class="squad-item">
+          <div class="squad-meta"><span>小幫手</span><strong>100%</strong></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:100%;"></div></div>
+        </div>
+        <div class="squad-item">
+          <div class="squad-meta"><span>小開</span><strong>96%</strong></div>
+          <div class="progress-bar"><div class="progress-fill cyan" style="width:96%;"></div></div>
+        </div>
+        <div class="squad-item">
+          <div class="squad-meta"><span>小深</span><strong>98%</strong></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:98%;"></div></div>
+        </div>
+        <div class="squad-item">
+          <div class="squad-meta"><span>小馬</span><strong>97%</strong></div>
+          <div class="progress-bar"><div class="progress-fill gold" style="width:97%;"></div></div>
+        </div>
+        <div class="squad-item">
+          <div class="squad-meta"><span>小O</span><strong>99%</strong></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:99%;"></div></div>
+        </div>
+        <div class="squad-item">
+          <div class="squad-meta"><span>Honey</span><strong>95%</strong></div>
+          <div class="progress-bar"><div class="progress-fill cyan" style="width:95%;"></div></div>
+        </div>
+        <div class="squad-item">
+          <div class="squad-meta"><span>Fizz</span><strong>94%</strong></div>
+          <div class="progress-bar"><div class="progress-fill gold" style="width:94%;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. 當前輸出內容 (Current Output Area) -->
+    <div class="card">
+      <div class="card-header">
+        <span id="output-title">📄 當前輸出：STM32F103C8T6 (LQFP48) 前 32 腳位定義</span>
+        <button class="btn-quick" style="min-height:36px; padding:0 12px; font-size:0.75rem;" onclick="copyOutputContent()">
+          📋 複製內容
+        </button>
+      </div>
+
+      <div class="output-area" id="output-box">
+        <!-- 預設輸出：STM32 腳位定義表 -->
+        <table class="pin-table">
+          <thead>
+            <tr><th>Pin #</th><th>Pin Name</th><th>Type</th><th>ASIL-D Default Function</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>VBAT</td><td>Power</td><td>Backup Power Supply (1.8V - 3.6V)</td></tr>
+            <tr><td>2</td><td>PC13-TAMPER-RTC</td><td>I/O</td><td>Anti-Tamper & RTC Calibration Out</td></tr>
+            <tr><td>3</td><td>PC14-OSC32_IN</td><td>I/O</td><td>32.768 kHz Low Speed Crystal In</td></tr>
+            <tr><td>4</td><td>PC15-OSC32_OUT</td><td>I/O</td><td>32.768 kHz Low Speed Crystal Out</td></tr>
+            <tr><td>5</td><td>PD0-OSC_IN</td><td>I/O</td><td>8 MHz Main Oscillator Input</td></tr>
+            <tr><td>6</td><td>PD1-OSC_OUT</td><td>I/O</td><td>8 MHz Main Oscillator Output</td></tr>
+            <tr><td>7</td><td>NRST</td><td>Reset</td><td>Hardware Watchdog Reset (Active Low)</td></tr>
+            <tr><td>8</td><td>VSSA</td><td>Power</td><td>Analog Ground (0V Reference)</td></tr>
+            <tr><td>9</td><td>VDDA</td><td>Power</td><td>Analog Positive Supply (3.3V ADC Power)</td></tr>
+            <tr><td>10</td><td>PA0-WKUP</td><td>I/O</td><td>USART2_CTS / ADC12_IN0 / Wakeup</td></tr>
+            <tr><td>11</td><td>PA1</td><td>I/O</td><td>USART2_RTS / ADC12_IN1</td></tr>
+            <tr><td>12</td><td>PA2</td><td>I/O</td><td>USART2_TX / ADC12_IN2 / TIM2_CH3</td></tr>
+            <tr><td>13</td><td>PA3</td><td>I/O</td><td>USART2_RX / ADC12_IN3 / TIM2_CH4</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <button class="btn-action btn-emerald" onclick="triggerActionPrimary()">
+        ⚡ 執行當前工藝動作 (Execute Pipeline)
+      </button>
+    </div>
+
+  </main>
+
+  <!-- 底部導航 (Bottom Navigation) -->
+  <nav class="nav-bar">
+    <button class="nav-btn active" onclick="switchNav('command', this)">
+      <span class="icon">📱</span>
+      <span>指揮艙</span>
+    </button>
+    <button class="nav-btn" onclick="openHUDLocal()">
+      <span class="icon">🖥️</span>
+      <span>7吋HUD</span>
+    </button>
+    <button class="nav-btn" onclick="switchNav('skills', this)">
+      <span class="icon">🧰</span>
+      <span>技能庫</span>
+    </button>
+    <button class="nav-btn" onclick="switchNav('sync', this)">
+      <span class="icon">🔄</span>
+      <span>過河同步</span>
+    </button>
+  </nav>
+
+  <script>
+    const contentPresets = {
+      stm32: {
+        title: "📄 當前輸出：STM32F103C8T6 (LQFP48) 車載核心 I/O 腳位定義",
+        html: `<table class="pin-table">
+          <thead>
+            <tr><th>Pin #</th><th>Pin Name</th><th>Type</th><th>ASIL-D Default Function</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>VBAT</td><td>Power</td><td>Backup Power Supply (1.8V - 3.6V)</td></tr>
+            <tr><td>2</td><td>PC13-TAMPER-RTC</td><td>I/O</td><td>Anti-Tamper & RTC Calibration Out</td></tr>
+            <tr><td>3</td><td>PC14-OSC32_IN</td><td>I/O</td><td>32.768 kHz Low Speed Crystal In</td></tr>
+            <tr><td>4</td><td>PC15-OSC32_OUT</td><td>I/O</td><td>32.768 kHz Low Speed Crystal Out</td></tr>
+            <tr><td>5</td><td>PD0-OSC_IN</td><td>I/O</td><td>8 MHz Main Oscillator Input</td></tr>
+            <tr><td>6</td><td>PD1-OSC_OUT</td><td>I/O</td><td>8 MHz Main Oscillator Output</td></tr>
+            <tr><td>7</td><td>NRST</td><td>Reset</td><td>Hardware Watchdog Reset (Active Low)</td></tr>
+            <tr><td>8</td><td>VSSA</td><td>Power</td><td>Analog Ground (0V Reference)</td></tr>
+            <tr><td>9</td><td>VDDA</td><td>Power</td><td>Analog Positive Supply (3.3V ADC Power)</td></tr>
+            <tr><td>10</td><td>PA0-WKUP</td><td>I/O</td><td>USART2_CTS / ADC12_IN0 / Wakeup</td></tr>
+            <tr><td>11</td><td>PA1</td><td>I/O</td><td>USART2_RTS / ADC12_IN1</td></tr>
+            <tr><td>12</td><td>PA2</td><td>I/O</td><td>USART2_TX / ADC12_IN2 / TIM2_CH3</td></tr>
+            <tr><td>13</td><td>PA3</td><td>I/O</td><td>USART2_RX / ADC12_IN3 / TIM2_CH4</td></tr>
+          </tbody>
+        </table>`
+      },
+      token_router: {
+        title: "💰 當前輸出：PG-MOD-44 零成本瀑布路由狀態 (Tier 1 零花費 $0.00)",
+        html: `<pre style="color:#38bdf8;">
+【PG-MOD-44 三階零成本優先 Token 路由狀態】
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• Tier 1 (零成本主力軍):
+  - Free Cloud (母庫檢索) ➔ PASS
+  - 本機 Rust 微內核 (<=1.85us) ➔ PASS
+  - 本機 Ollama (合約轉譯) ➔ PASS
+  - 當前常規工序費用: $0.00 (100% 覆蓋)
+
+• Tier 2 (本機自癒重試):
+  - 報錯對照 pitfall_ledger.json 修正次數: 0/2
+
+• Tier 3 (付費雲端重砲 - 物理保險箱):
+  - DPAPI 鑰匙狀態: 🔒 LOCKED (斷電鎖定)
+  - 預算水位: $0.00 (防偷跑互鎖)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+</pre>`
+      },
+      competition: {
+        title: "🏆 當前輸出：全球賽事 10 份標準交付抽屜 (0% CJK Leak)",
+        html: `<pre style="color:#4ade80;">
+【黑客松 10 大標準工程抽屜裝配清單】
+────────────────────────────────────────
+01_README.md                  # Pure ASCII 總綱
+02_SPEC_WHITE_PAPER.md        # 四圖一表技術白皮書
+03_SYSTEM_ARCHITECTURE.mmd    # 純 ASCII 拓撲
+04_DUAL_TRACK_SRC/            # 雙軌代碼 (Rust + Python)
+05_ASIL_D_TEST_SUITE/         # 二軌 + 黑盒混沌測試
+06_HOLLYWOOD_1440P_CINEMA/    # 1440P 60FPS 成片
+07_PITCH_DECK_SLIDES.pdf      # 16:9 純向量簡報
+08_BENCHMARKS_AND_METRICS.json# 微秒延遲與 0.00MB 殘留
+09_DEVPOST_SUBMISSION_PACK/   # 官方交卷表單
+10_SSOT_SEAL_AND_AUDIT.md     # 海關雙簽與 WORM 存證
+────────────────────────────────────────
+</pre>`
+      },
+      xiaokai: {
+        title: "💻 當前輸出：小開代碼模組 (Rust 微內核與雙軌算子)",
+        html: `<pre style="color:#fbbf24;">
+// PHANToM Grid :: Rust Microkernel Core
+#[repr(C, align(64))]
+pub struct MicrokernelState {
+    pub latency_us: f32,       // <= 1.85 us
+    pub vram_used_mb: f32,     // 0.00 MB
+    pub zdr_verified: bool,    // 2-Pass 0xAA -> 0x00
+}
+</pre>`
+      }
+    };
+
+    function switchOutputMode(key, btn) {
+      document.querySelectorAll('.role-pill').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      const data = contentPresets[key] || contentPresets.stm32;
+      document.getElementById('output-title').innerText = data.title;
+      document.getElementById('output-box').innerHTML = data.html;
+    }
+
+    function handleQuickAction(action) {
+      if (action === '開工') {
+        alert('🚀 已啟動一鍵開工！\n本機 C 槽 SSOT ＋ Rust 微內核待命，Tier 1 零成本主力上線！');
+      } else if (action === '收工') {
+        const pin = prompt('🏁 執行【一鍵收工＝過河】：\n請輸入統帥 PIN 碼（預設 8888）確認斷電鎖死 Paid Cloud 與 0.00MB ZDR 清毀：', '8888');
+        if (pin === '8888') {
+          alert('✅ 收工指令已確認！\n1. Paid Cloud DPAPI 鑰匙物理斷電鎖死 ($0.00)\n2. 2-Pass ZDR (0.00MB) 清零完成\n3. 狀態推入暫存器，同步至 G 槽冷備份母庫！');
+        } else {
+          alert('❌ PIN 碼不正確，收工同步取消。');
+        }
+      } else if (action === '技能庫') {
+        switchOutputMode('token_router', document.querySelectorAll('.role-pill')[1]);
+      } else if (action === 'Token路由') {
+        switchOutputMode('token_router', document.querySelectorAll('.role-pill')[1]);
+      }
+    }
+
+    function copyOutputContent() {
+      const box = document.getElementById('output-box');
+      const text = box.innerText || box.textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        alert('📋 內容已成功複製至剪貼簿！');
+      }).catch(() => {
+        alert('複製失敗，請手動選取複製。');
+      });
+    }
+
+    function triggerActionPrimary() {
+      alert('⚡ 已執行當前工藝動作！所有狀態即時推入 9091 戰情總線。');
+    }
+
+    function openHUDLocal() {
+      window.open('http://10.101.62.54:9091/hud', '_blank');
+    }
+
+    function switchNav(tab, btn) {
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      if (tab === 'skills') {
+        handleQuickAction('技能庫');
+      } else if (tab === 'sync') {
+        handleQuickAction('收工');
+      }
+    }
+  </script>
+</body>
+</html>

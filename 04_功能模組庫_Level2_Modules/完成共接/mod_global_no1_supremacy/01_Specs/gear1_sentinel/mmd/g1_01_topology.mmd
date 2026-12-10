@@ -1,0 +1,9 @@
+flowchart TD
+    U["統帥 / 外部信件與賽事頁面"] --> MF["mail_firewall: 收件人檢查"]
+    U --> RW["radar_watcher: 賽事截止日追蹤"]
+    MF -->|no-reply 類地址| BLOCK["攔截並提示官方管道"]
+    MF -->|一般地址| PASS["放行"]
+    RW --> DB["tournaments.json 賽事清單"]
+    RW --> ALERT["分級警示 OK/WARN/URGENT/EXPIRED"]
+    BLOCK --> OUT["輸出: 建議管道 + 可貼上文本"]
+    ALERT --> OUT

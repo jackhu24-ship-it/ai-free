@@ -1,0 +1,49 @@
+module_id: "mod_agent_desktop_diorama_4d"
+level: "Level2"
+target_directory: "04_功能模組庫_Level2_Modules/mod_agent_desktop_diorama_4d"
+source_reference:
+  platform: "YouTube Shorts"
+  url: "http://www.youtube.com/watch?v=SUbZMytiOW4"
+  title: "讓 AI 操作電腦，不用再截圖了｜agent-desktop"
+  duration_sec: 45
+
+vram_governance:
+  hard_limit_gb: 50.0
+  enforce_zero_dynamic_allocation: true
+  non_default_stream: true
+
+kinematics_and_damping:
+  max_angular_velocity_rad_s: 2.8
+  damping_multiplier: 1.35
+  critic_checkpoints: [0.33, 0.66]
+
+pbr_materials:
+  cardboard_mascot:
+    roughness: 0.78
+    metallic: 0.05
+    albedo_rgb: [0.78, 0.62, 0.49]
+  accessibility_glass_ui:
+    roughness: 0.15
+    transmission: 0.72
+    edge_glow_rgb: [0.22, 0.74, 0.97]
+  trophy_and_stars:
+    roughness: 0.18
+    metallic: 0.95
+    albedo_rgb: [0.96, 0.78, 0.24]
+
+particle_systems:
+  - name: "github_star_burst"
+    gravity: -3.2
+    drag: 0.12
+  - name: "screenshot_collapse_dust"
+    gravity: -0.6
+    drag: 0.45
+  - name: "victory_confetti"
+    gravity: -1.8
+    drag: 0.35
+
+zdr_policy:
+  zero_fill_staging: true
+  verify_weakref_zero: true
+  audit_hash_algorithm: "sha256"
+  audit_log_path: "zdr_audit_log.jsonl"

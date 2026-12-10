@@ -1,0 +1,12 @@
+graph LR
+    subgraph Defenses["ASIL-D 四層防護矩陣"]
+        L1["L1: 物理邊界圍欄<br/>(mu >= 0.20, v_cross <= 55m/s)"]
+        L2["L2: 1.35x 剛性幾何阻尼<br/>(Damping <= 1.85us)"]
+        L3["L3: 50GB VRAM 硬熔斷<br/>(E-STOP Meltdown <= 10us)"]
+        L4["L4: 2-Pass ZDR 物理銷毀<br/>(0xAA -> 0x00 = 0.00MB)"]
+    end
+
+    L1 -->|異常| L2
+    L2 -->|極限突波| L3
+    L3 -->|銷毀冷卻| L4
+    L4 -->|WORM收執| SEAL["不可篡改防偽審計憑證"]

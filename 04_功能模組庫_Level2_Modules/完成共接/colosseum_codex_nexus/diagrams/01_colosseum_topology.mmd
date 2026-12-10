@@ -1,0 +1,6 @@
+flowchart TD
+    INGRESS["Phase 1: IngressPayload (Rust AST + Slot Tx + TEE Prompt + Mandate)"] --> ARISTOTLE["Pillar 1: Aristotle Rust-to-Lean Prover"]
+    ARISTOTLE -->|"Proved / Refuted"| ROTOR["Pillar 2: New Constellation 50ms MCP x Rotor Bus"]
+    ROTOR -->|"200ms 4-Slot Ordered Merge"| TEE["Pillar 3: Confidential Compute TEE Enclave (<=1500 CU)"]
+    TEE -->|"Hardware Witness Signed"| XARK["Pillar 4: xark 256-Byte Groth16 ZK x Mandates Cap"]
+    XARK -->|"Pre-ZDR Cognitive Staging"| VAULT["Cognitive Memory Vault + 2-Pass ZDR (0xAA->0x00 = 0.00MB)"]

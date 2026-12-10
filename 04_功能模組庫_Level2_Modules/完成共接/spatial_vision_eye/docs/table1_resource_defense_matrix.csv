@@ -1,0 +1,5 @@
+Metric,Target Boundary,Defense Invariant,Meltdown Threshold
+Gaussian Rasterization Step,< 2.00 us,Triton Fast Tile Gaussian Splatting,> 8.0 us (LOD Downscale)
+VRAM Peak Usage,< 32.0 GB,Octree Pruned Gaussian Covariance,> 50.0 GB (Hard Meltdown)
+Zero Dynamic Residue,0.00 MB,0xAA -> 0x00 Double Physical Purge,> 0.00 MB (ZDR Exception)
+Spatial Reconstruction PSNR,>= 34.5 dB,Multi-View Consistent Radiance Field,< 28.0 dB (Defect Found)

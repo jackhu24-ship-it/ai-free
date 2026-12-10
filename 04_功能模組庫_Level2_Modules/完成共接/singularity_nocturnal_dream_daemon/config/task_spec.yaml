@@ -1,0 +1,17 @@
+# Task Specification and Hard Gates for PG-MOD-51-SINGULARITY-DREAM-DAEMON
+module_id: "PG-MOD-51-SINGULARITY-DREAM-DAEMON"
+drawer_name: "singularity_nocturnal_dream_daemon"
+standards:
+  stage: "v5.0-SINGULARITY-STAGE2"
+  operation_mode: "Autonomous Nocturnal Low-Load Daemon"
+limits:
+  idle_vram_ceiling_gb: 15.0
+  user_idle_threshold_sec: 300.0
+  hard_vram_limit_gb: 50.0
+  damping_scalar: 1.35
+  zdr_passes: 3
+  zdr_patterns:
+    - 0xAA
+    - 0x55
+    - 0x00
+  target_residual_mb: 0.00

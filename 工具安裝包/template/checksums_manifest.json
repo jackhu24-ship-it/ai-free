@@ -1,0 +1,248 @@
+{
+  "project": "PHANTOM_GRID",
+  "timestamp": "2026-10-10T23:03:59.751266",
+  "vault_root": "G:\\我的雲端硬碟\\260803_opencode",
+  "total_assets": 48,
+  "assets": {
+    "AGENTS.md": {
+      "exists": true,
+      "size_bytes": 120971,
+      "sha256": "94c773ffe9f7108a532edb3d924167c31c218c4fcc2be38b35e429c5150a4438"
+    },
+    "handoff.md": {
+      "exists": true,
+      "size_bytes": 11386,
+      "sha256": "a82ff59e724d9c8f0b01177b19c4bb635ee08a7617fd0698208751c21e457469"
+    },
+    "PHANTOM_GRID_CHRONICLE.md": {
+      "exists": true,
+      "size_bytes": 8209,
+      "sha256": "b82438121bf956c43e4910c1065620fa9801f6cebc765036cc0765dd60f119ca"
+    },
+    "sync_info.json": {
+      "exists": true,
+      "size_bytes": 502,
+      "sha256": "8bc7453f21bdd9577e6c77ddb8cf43a8ffc8c50ab960ee8b743340c416a081f7"
+    },
+    "00_👑_霸丸總指揮官專用特區/PHANTOM_GRID_CHRONICLE.md": {
+      "exists": true,
+      "size_bytes": 8209,
+      "sha256": "b82438121bf956c43e4910c1065620fa9801f6cebc765036cc0765dd60f119ca"
+    },
+    "00_👑_霸丸總指揮官專用特區/PHANTOMGRID_全軍23員官方正式造冊檔案.pdf": {
+      "exists": true,
+      "size_bytes": 20460827,
+      "sha256": "6b7dc92e6b47e593557cf7dca594ba043391bd75a09c886a099cee87cd7ce3a3"
+    },
+    "00_👑_霸丸總指揮官專用特區/🏛️_全庫房大整理對照表與結構清單.html": {
+      "exists": true,
+      "size_bytes": 19805,
+      "sha256": "e8a6fb1ef63f4fd005964e24bbecc672ddf1bef21c8159e8be61573f3a868e3b"
+    },
+    "00_👑_霸丸總指揮官專用特區/🏛️_全庫房大整理對照表與結構清單.pdf": {
+      "exists": true,
+      "size_bytes": 1292726,
+      "sha256": "c91e07ee8d0b60f2ac8beb76bc6eb03a681c8a4a373c7cd39eab381be8d496a5"
+    },
+    "00_👑_霸丸總指揮官專用特區/👑_霸丸總指揮官_全網各平台帳號與密碼管理大表.md": {
+      "exists": true,
+      "size_bytes": 2624,
+      "sha256": "8401fdd3723a741d6da00a8cdbdb29a4f95c9bb5d56205e831183d177f0c3832"
+    },
+    "00_👑_霸丸總指揮官專用特區/AWS_Agentic_Football_Cup_2026_LeagueE_第51名戰報.png": {
+      "exists": true,
+      "size_bytes": 141242,
+      "sha256": "7ac66043e512e50bc4631171054d7e9b791bd814ab4cc876daa3cd572611b83d"
+    },
+    "00_👑_霸丸總指揮官專用特區/草創第一版藍圖(大坦).pdf": {
+      "exists": true,
+      "size_bytes": 1240029,
+      "sha256": "ffd8b1cfa24111faf407d271111847fcacc6c405c817841c1ddc50c918ea29e3"
+    },
+    "00_👑_霸丸總指揮官專用特區/啟動Aria_Titan向量大神.bat": {
+      "exists": true,
+      "size_bytes": 361,
+      "sha256": "a71d345890846203f791f0a4e8973b07628932ddc46d8ca6ab596163c8091548"
+    },
+    "00_👑_霸丸總指揮官專用特區/啟動Aria_Titan賽博指揮台.bat": {
+      "exists": true,
+      "size_bytes": 395,
+      "sha256": "dfa5059e0852f229a165e4b584db4cd95ace0fecef5d0f88f40a0e5091a26cb0"
+    },
+    "00_👑_霸丸總指揮官專用特區/啟動第二辦公室戰情中心.bat": {
+      "exists": true,
+      "size_bytes": 489,
+      "sha256": "470146bd3daf9c5ed55a7944e1efe2664bf0bb0ad8d8f1607d1e352806d8549a"
+    },
+    "00_👑_霸丸總指揮官專用特區/Aria_Titan_外匯匯差與曲線專區/啟動_Aria_Titan四合一旗艦戰情儀.bat": {
+      "exists": true,
+      "size_bytes": 256,
+      "sha256": "673c3262b3c860a32c346782a0738036d18805098b34b21397cbcef91b40f6fc"
+    },
+    "00_👑_霸丸總指揮官專用特區/Aria_Titan_外匯匯差與曲線專區/啟動_Aria_Titan賽博指揮台(影片水準級).bat": {
+      "exists": true,
+      "size_bytes": 319,
+      "sha256": "7eceedecef161ec4b34e4a77dbad44062476f09100096d970fe178fcce0b22d1"
+    },
+    "00_👑_霸丸總指揮官專用特區/Aria_Titan_外匯匯差與曲線專區/啟動_1美元兌台幣即時走勢圖.bat": {
+      "exists": true,
+      "size_bytes": 511,
+      "sha256": "599edc00df46049a7f7c886d4f72228930bb0204620f758204c8a5f53cf2f246"
+    },
+    "00_👑_霸丸總指揮官專用特區/Aria_Titan_外匯匯差與曲線專區/titan_quad_fleet_chart_v2.py": {
+      "exists": true,
+      "size_bytes": 36008,
+      "sha256": "7c437c8772a180e547f7cf303ac5aa216bfe5864cc8d6c5386dfffaf768e3f7a"
+    },
+    "00_👑_霸丸總指揮官專用特區/Aria_Titan_外匯匯差與曲線專區/usdtwd_live_chart.py": {
+      "exists": true,
+      "size_bytes": 14659,
+      "sha256": "a3e64bd0b550e9f76e7824661b56df0462573f1930a333f28752403d0af420ed"
+    },
+    "00_👑_霸丸總指揮官專用特區/Aria_Titan_外匯匯差與曲線專區/eurtwd_live_chart.py": {
+      "exists": true,
+      "size_bytes": 10909,
+      "sha256": "73637ca59e4274f0ad1be5bd20b89fd15cb8270edb8f84e93715186ca1b777a9"
+    },
+    "00_👑_霸丸總指揮官專用特區/Aria_Titan_外匯匯差與曲線專區/forex_arbitrage_chart.py": {
+      "exists": true,
+      "size_bytes": 15345,
+      "sha256": "406c2888e0cfb23a95fb5a6eef505015402c6e7031d0c7c6ba0200fb1879c312"
+    },
+    "00_👑_霸丸總指揮官專用特區/Aria_Titan_外匯匯差與曲線專區/ogive_distribution_chart.py": {
+      "exists": true,
+      "size_bytes": 12018,
+      "sha256": "465cadacefebda7e4c2c25617c94547f3e7152a1376b6fc52851d242a3f78bee"
+    },
+    "00_👑_霸丸總指揮官專用特區/Aria_Titan_外匯匯差與曲線專區/phantom_titan_rust_core.dll": {
+      "exists": true,
+      "size_bytes": 1190188,
+      "sha256": "17cb4c8c2c1489df3abbb4c522d694a48043c8e26228cdc53a64d264b81adbc2"
+    },
+    "00_👑_霸丸總指揮官專用特區/Aria_Titan_外匯匯差與曲線專區/usdtwd_live_strip_recorder.html": {
+      "exists": true,
+      "size_bytes": 12472,
+      "sha256": "c396151f654a951876905ca93d137e21273e83540599389b10518380206f6ea4"
+    },
+    "01_Memory/CORE_MEMORY_PITFALLS_LEDGER.md": {
+      "exists": true,
+      "size_bytes": 5100,
+      "sha256": "68f3be3a07ac5d1d5417d913b77d61000d9ca4a1f18c50c6e2a9d6fce77cfb31"
+    },
+    "01_Memory/CORE_MEMORY_DYNAMIC_GATING.md": {
+      "exists": true,
+      "size_bytes": 938,
+      "sha256": "7ce65193fdd145262ffaec665f5f2abf5b5baa5f665aa7910f5d6607fb2f2427"
+    },
+    "03_研發專區/PHANTOM_GRID_Aria_Titan/aria_titan_weights.bin": {
+      "exists": true,
+      "size_bytes": 1901068,
+      "sha256": "ccb69ae3d45207ae535ad32f9b723e97a7bc3f8eb0fac4cab9c2a64cd662c8a8"
+    },
+    "03_研發專區/PHANTOM_GRID_Aria_Titan/target/release/phantom_grid_aria_titan.dll": {
+      "exists": true,
+      "size_bytes": 1208665,
+      "sha256": "398b9eeb2b23f0327b7a69a7e296d844365c556cee8dee73ee7a5d2a45022597"
+    },
+    "03_研發專區/PHANTOM_GRID_Aria_Titan/rust_core/phantom_titan_rust_core.dll": {
+      "exists": true,
+      "size_bytes": 1190188,
+      "sha256": "17cb4c8c2c1489df3abbb4c522d694a48043c8e26228cdc53a64d264b81adbc2"
+    },
+    "03_研發專區/PHANTOM_GRID_Aria_Titan/src/lib.rs": {
+      "exists": true,
+      "size_bytes": 17633,
+      "sha256": "74fd165483636ed0ee2e3842163637b2988fa34db8d45df71794880072a71a22"
+    },
+    "03_研發專區/PHANTOM_GRID_Aria_Titan/rust_core/src/lib.rs": {
+      "exists": true,
+      "size_bytes": 10126,
+      "sha256": "aff3cca22b34cf3180afd896ddd2ab79cb79abf6daec7c22f811a34dbae91f7d"
+    },
+    "03_研發專區/PHANTOM_GRID_Aria_Titan/rust_core/src/main.rs": {
+      "exists": true,
+      "size_bytes": 3907,
+      "sha256": "5236639e2cc1283cb640d99a2577c494fdeb8e7a8247c7dc00aeb7b94247fd52"
+    },
+    "03_研發專區/PHANTOM_GRID_Aria_Titan/03_Brain_大腦協調器/aria_titan_scheduler.py": {
+      "exists": true,
+      "size_bytes": 32628,
+      "sha256": "84f06e9a3952e3b87fe5fc41c88776e055a35b80a45bce7a11936049aa87e910"
+    },
+    "03_研發專區/PHANTOM_GRID_Aria_Titan/03_Brain_大腦協調器/titan_orchestrator.py": {
+      "exists": true,
+      "size_bytes": 3507,
+      "sha256": "3187dc4810f7198195ed4e8760b311310a9565b66f76056f9b1c53c7eda8f6b3"
+    },
+    "03_研發專區/PHANTOM_GRID_Aria_Titan/03_Brain_大腦協調器/titan_project_driven_engine.py": {
+      "exists": true,
+      "size_bytes": 3995,
+      "sha256": "bd33740e364e8cad09eb45522873e1ac974b2b1a65f1a648e95108ff1bc51053"
+    },
+    "03_研發專區/PHANTOM_GRID_Aria_Titan/04_Experts_專家模組庫/expert_quant.py": {
+      "exists": true,
+      "size_bytes": 11238,
+      "sha256": "d5e462f0540a2d3e2e4eed8498c3fd4e49b0a5cd2abcadd1cd6c5d91d08231fd"
+    },
+    "03_研發專區/PHANTOM_GRID_Aria_Titan/04_Experts_專家模組庫/expert_coding.py": {
+      "exists": true,
+      "size_bytes": 3331,
+      "sha256": "23711602aa0c990008cfa69087b36088c096ffe4c77b6934fead06de28902b1a"
+    },
+    "03_研發專區/PHANTOM_GRID_Aria_Titan/04_Experts_專家模組庫/live_market_fetcher.py": {
+      "exists": true,
+      "size_bytes": 4329,
+      "sha256": "7b8ef772ec5680fb92b6a28daec10c192d558e3ff965d75b979644c1e39d2e94"
+    },
+    "03_研發專區/PHANTOM_GRID_Aria_Titan/05_Tools_武器箱/supabase_bridge.py": {
+      "exists": true,
+      "size_bytes": 1831,
+      "sha256": "e5aa640a43bbf2863bc9f0c2189fbebe48a31d7030099adb7529535d3e298271"
+    },
+    "03_研發專區/PHANTOM_GRID_Aria_Titan/06_終端控制台_Level4_CLI/terminal_ui_dashboard.py": {
+      "exists": true,
+      "size_bytes": 14401,
+      "sha256": "fedc3587102bc6cda4ea2592beb32a87ff702e55308f02e06579263a7f51f04f"
+    },
+    "03_研發專區/PHANTOM_GRID_Aria_Titan/07_Tests_混沌驗收/test_aria_titan_scheduler.py": {
+      "exists": true,
+      "size_bytes": 8917,
+      "sha256": "3240bd7d2e341ce96ab20b2572ddc665395dadc44fa7b8cbd5cb883fa0c478d5"
+    },
+    "03_研發專區/PHANTOM_GRID_Aria_Titan/07_Tests_混沌驗收/test_titan_chaos_e2e.py": {
+      "exists": true,
+      "size_bytes": 2643,
+      "sha256": "e9d73ee3b1ce846f0633915773e4f6b93a22b0b9a1c612e68ebb4a682c6ec26e"
+    },
+    "03_研發專區/PHANTOM_GRID_Aria_Titan/07_Tests_混沌驗收/test_compute_plane_lifecycle.py": {
+      "exists": true,
+      "size_bytes": 10542,
+      "sha256": "8e5eb05df8bfd2e128fd27d279dd16b0f8003cad757ea958bbfa182cb02142f1"
+    },
+    "03_研發專區/PHANTOM_GRID_Aria_Titan/08_商業化落地與路演專區/capcut_storyboard_aria_titan.json": {
+      "exists": true,
+      "size_bytes": 6990,
+      "sha256": "c4f9597125b329b0ba3bdb64e3d47c8c0c4d8f3f5a6ebd15c0fe6ec6851c823b"
+    },
+    "03_研發專區/PHANTOM_GRID_Aria_Titan/08_商業化落地與路演專區/aria_titan_pitch.srt": {
+      "exists": true,
+      "size_bytes": 1063,
+      "sha256": "0c21e9f0eb5be549dd7ec70516b136ee99ef72b62161f3a55a935dce720180f6"
+    },
+    "03_研發專區/PHANTOM_GRID_Aria_Titan/08_商業化落地與路演專區/PITCH_DECK_ARIA_TITAN.md": {
+      "exists": true,
+      "size_bytes": 11421,
+      "sha256": "97c019dbe8903f4782997deb60983a5f52aaf5da945b206f94c2040ccc22bbe9"
+    },
+    "03_研發專區/PHANTOM_GRID_Aria_Titan/啟動Aria_Titan賽博指揮台.bat": {
+      "exists": true,
+      "size_bytes": 319,
+      "sha256": "7eceedecef161ec4b34e4a77dbad44062476f09100096d970fe178fcce0b22d1"
+    },
+    "03_研發專區/PHANTOM_GRID_Aria_Titan/啟動_Aria_Titan四合一旗艦戰情儀.bat": {
+      "exists": true,
+      "size_bytes": 256,
+      "sha256": "673c3262b3c860a32c346782a0738036d18805098b34b21397cbcef91b40f6fc"
+    }
+  }
+}

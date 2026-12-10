@@ -1,0 +1,17 @@
+graph LR
+    subgraph LegacyLimitations [舊版單模組孤島侷限]
+        L1[同步執行阻塞 DiT / 32Hz VLA 主管線]
+        L2[僅有離散 2D 靜態角度缺少時間軸連續性]
+        L3[單一車規檢查缺乏航太 TMR 抗輻照與國防 200V/m]
+        L4[僅輸出軟體標記無法微秒級觸發 CAN-FD 硬體保護]
+    end
+    subgraph ApexSovereignZone [PG-MOD-37 v3.0.0-APEX 全域具身中樞]
+        A1[Non-Default CUDA Stream Critic 33% 窗口零阻塞握手]
+        A2[4D 連續 SE(3) 運動學軌跡 + In-SRAM Physics-LoRA r=4]
+        A3[車規 ASIL-D x 國防 MIL-STD-461G x 航太 DO-254 DAL-A]
+        A4[CAN-FD 硬體反射 <= 1.85us + 2-Pass ZDR 0.00MB 清零]
+    end
+    L1 -.-> A1
+    L2 -.-> A2
+    L3 -.-> A3
+    L4 -.-> A4

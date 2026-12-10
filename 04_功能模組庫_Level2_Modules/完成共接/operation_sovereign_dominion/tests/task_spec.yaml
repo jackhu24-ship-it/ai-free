@@ -1,0 +1,5 @@
+module_id: MOD_OPERATION_SOVEREIGN_DOMINION
+short_alias: operation_sovereign_dominion
+phases: [Alpha, Beta, Gamma]
+sram_limit_us: 1.85
+zdr_residual_mb: 0.0

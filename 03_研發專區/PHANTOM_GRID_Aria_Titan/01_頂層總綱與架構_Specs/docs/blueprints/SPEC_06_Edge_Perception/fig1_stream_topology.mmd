@@ -1,0 +1,32 @@
+﻿graph TD
+    subgraph L0_Sensor_Ingress["[L0: 邊緣傳感器多源輸入流]"]
+        LiDAR_Stream["3D 激光雷達點雲流<br/>(10Hz / 128線 零拷貝共享內存)"]
+        Camera_Stream["4K 雙目立體相機視覺流<br/>(60FPS NV12 硬件解碼)"]
+        IMU_PTP_Stream["高頻 IMU 慣導感知流<br/>(1kHz IEEE 1588v2 PTP 標記)"]
+    end
+    subgraph L1_Alignment_Engine["[L1: 時間戳硬同調與空間投影核]"]
+        PTP_Time_Gate["PTP 時鐘門禁哨兵<br/>(Skew <= 1.5ms 硬性對齊)"]
+        Spatial_Extrinsic["外參標定與動態去畸變<br/>(SE3 剛體變換矩陣)"]
+        Ring_Buffer_Pool["環形無鎖暫存池 (Ring-Buffer)<br/>(64 幀 O(1) 循環快取)"]
+    end
+    subgraph L2_Downstream_Routing["[L2: 特徵分發與中樞中繼]"]
+        Nexus_Dispatch["PG-NEXUS-CORE (MOD-13)<br/>中央編排大腦微秒分發"]
+        Critic_Observer["MOD-04 物理 Critic<br/>幾何連續性即時核驗"]
+        MCP_Sensor_Tool["MOD-05 具身 MCP<br/>tool_read_sensor 工具流"]
+    end
+    subgraph L3_Governance["[L3: 物理銷毀與防偽存證金庫]"]
+        ZDR_Purge["ZDR 雙重位元覆寫 (0xAA -> 0x00)"]
+        WeakRef_Gate["弱引用斷言 (assert weakref is None)"]
+        WORM_Vault["WORM-STREAM SHA-256 存證鋼印"]
+    end
+    LiDAR_Stream --> PTP_Time_Gate
+    Camera_Stream --> PTP_Time_Gate
+    IMU_PTP_Stream --> PTP_Time_Gate
+    PTP_Time_Gate --> Spatial_Extrinsic
+    Spatial_Extrinsic --> Ring_Buffer_Pool
+    Ring_Buffer_Pool --> Nexus_Dispatch
+    Ring_Buffer_Pool --> Critic_Observer
+    Ring_Buffer_Pool --> MCP_Sensor_Tool
+    Ring_Buffer_Pool --> ZDR_Purge
+    ZDR_Purge --> WeakRef_Gate
+    WeakRef_Gate --> WORM_Vault

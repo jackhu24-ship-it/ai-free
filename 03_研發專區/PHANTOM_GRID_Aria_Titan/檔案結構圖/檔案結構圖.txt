@@ -1,0 +1,64 @@
+"SPEC_03_Multi_GPU_Pipeline_Scheduler.md"
+
+
+各續構圖的部份詳細路徑(RUST)
+
+G:\我的雲端硬碟\260803_opencode\03_研發專區\PHANTOM_GRID_Aria_Titan\
+│
+├── handoff.md                                                     # 核心交接檔
+├── AGENTS.md                                                      # 指揮鏈編制法典
+├── phantom_global_config.yaml                                     # 全域主設定檔
+│
+├── 01_頂層總綱與架構_Specs/                                        # 【第二辦公室】規格藍圖與白皮書抽屜
+│   ├── SPEC_00_Master_Plan.md                                     # 泰坦天琴主工程白皮書
+│   ├── SPEC_01_Aria_Reverse_Engineering.md                         # Aria 逆向解剖報告
+│   ├── SPEC_02_Neural_Appearance_Renderer.md                      # 👑 神經外觀渲染器 (內含圖一至圖四、表一)
+│   └── SPEC_03_Multi_GPU_Pipeline_Scheduler.md                    # 👑 多卡管線調度器 (內含圖一至圖四、表一)
+│
+├── 02_基底元素庫_Level0_Elements/                                  # 【Level 0 原語】底層微元
+│   ├── crates/phantom_core/                                       # 🦀 Rust 核心微內核
+│   │   ├── Cargo.toml                                             # Cargo 設定檔
+│   │   ├── src/                                                   # Rust 源碼
+│   │   │   ├── lib.rs                                             # 模組入口
+│   │   │   ├── zdr_allocator.rs                                   # ZDR 物理記憶體管理器
+│   │   │   ├── ffi.rs                                             # Zero-Copy C ABI
+│   │   │   └── ring_buffer.rs                                     # Lock-Free 排程環
+│   │   └── tests/
+│   │       └── core_verification.rs                               # 核心單元測試
+│   ├── ansi_canvas.py                                             # 終端 ANSI 畫布原語
+│   └── atomic_buffers.py                                          # 零拷貝緩衝原語
+│
+├── 03_原子小配件_Level1_Parts/                                     # 【Level 1 配件】單一職能配件
+│   ├── mcp_tool_adapter.py                                        # MCP 轉接座
+│   └── state_wal_snapshot.py                                      # WAL 狀態快照
+│
+├── 04_功能模組庫_Level2_Modules/                                   # 【Level 2 模組】核心業務實體代碼區
+│   ├── neural_appearance/                                         # 🎨 SPEC_02 模組雙軌代碼落地區
+│   │   ├── runner.py                                              # 四階段生命週期外殼 (Phase 1-4)
+│   │   └── triton_kernel.py                                       # GPU SRAM 算子核心
+│   │
+│   └── multi_gpu_scheduler/                                       # ⚡ SPEC_03 模組雙軌代碼落地區
+│   │    ├── runner.py                                              # 四階段排程調度外殼 (Phase 1-4)
+│   │    └── gpu_pipeline_engine.py                                 # 雙流並行與 NCCL 調度核心
+     │    └── rust_bridge.py
+     │
+     └── dynamic_critic/    
+           └── critic_engine.py                                 # 雙流並行與 NCCL 調度核心
+           └── runner.py
+
+                             
+│
+├── 05_中樞大腦與路由_Level3_Orchestrator/                          # 【Level 3 大腦】中樞協調器
+│   ├── COMMAND_CENTER_BOOTSTRAP_PAYLOAD_v256.1.md                    # 開機大禮包實體
+│   ├── titan_orchestrator.py                                      # 任務規劃中樞
+│   ├── gate_before_ship_audit.py                                  # 海關安全硬門禁
+│   └── antigravity_bridge.py                                      # 遠端沙盒橋接器
+│
+├── 06_終端控制台_Level4_CLI/                                       # 【Level 4 門面】CLI 與 TUI 介面
+│   ├── titan_cli.py                                               # 單一入口指令
+│   └── terminal_ui_dashboard.py                                   # 機構級 TUI 儀表板
+│
+└── 07_混沌門禁驗收_Level5_Tests/                                   # 【Level 5 驗收】雙沙盒與 1,500 次混沌壓測
+    ├── sandbox_a_local_ast_test.py                                # 本地沙盒 AST 測試
+    ├── sandbox_b_antigravity_e2e.py                               # 雲端沙盒驗證
+    └── test_titan_chaos_e2e.py                                    # 端到端混沌極限壓測

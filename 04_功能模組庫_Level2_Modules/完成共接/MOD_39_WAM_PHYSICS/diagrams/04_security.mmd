@@ -1,0 +1,18 @@
+graph LR
+    subgraph BoundaryDefense ["Perimeter & Hardware Boundary Defense"]
+        D1["VRAM Governor: Hard Cap <= 50.0 GB (ASIL-D E-STOP)"]
+        D2["SRAM Latency Guard: SLA <= 1.85 us"]
+        D3["Rollout Collision Barrier: 100% Collision-Free Assertion"]
+    end
+
+    subgraph InternalDamping ["Internal Dynamics Protection"]
+        D4["1.35x Rigid Geometric Damping on Constraint Violation"]
+        D5["Energy Conservation Clamping (Symplectic Drift < 0.01)"]
+    end
+
+    subgraph MemorySecurity ["Terminal Governance & Audit"]
+        D6["2-Pass ZDR Memory Scramble: 0xAA -> 0x00 (0.00 MB Residual)"]
+        D7["Cryptographic WORM Receipt (SHA-256 Ledger Lock)"]
+    end
+
+    BoundaryDefense --> InternalDamping --> MemorySecurity

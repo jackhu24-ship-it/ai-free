@@ -1,0 +1,30 @@
+# ==============================================================================
+# PHANToM Grid :: Teleprompter Visualizer (PG-MOD-09-VIS)
+# Step 4: 黑盒任務級規格邊界合約 (task_spec.yaml)
+# ==============================================================================
+
+version: "v2.4.0-phantom"
+module_id: "PG-MOD-09-VIS"
+target_layer: "04_功能模組庫_Level2_Modules/teleprompter_streamer"
+
+display_envelope:
+  resolution: "1920x1080"
+  target_fps: 60.0
+  fps_critical_threshold: 50.0
+  text_safe_line_chars: 28
+  text_critical_line_chars: 32
+
+resource_envelope:
+  vram_soft_warning_gb: 45.0
+  vram_hard_ceiling_gb: 50.0
+
+numerical_contracts:
+  temporal_damping_factor: 1.35
+  zdr_bitwise_pass1: 0xAA
+  zdr_bitwise_pass2: 0x00
+
+governance:
+  zdr_in_place_purge: true
+  assert_weakref_destroyed: true
+  worm_audit_protocol: "WORM-VIS"
+  audit_hash_algorithm: "SHA-256"

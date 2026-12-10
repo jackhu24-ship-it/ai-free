@@ -1,0 +1,28 @@
+graph TD
+    %% Node Definitions
+    subgraph Cloud_SSOT [Zone 1: 雲端戰略與真理源]
+        Gemini[雲端戰略大腦]
+        NotebookLM[專案知識庫 NotebookLM]
+    end
+
+    subgraph Local_Core [Zone 2: 本機三腦自治核心]
+        Engine_PG[PG-MOD-31 動態架構引擎]
+        Ollama_Eye[Ollama 本機視覺 Ollama Vision]
+        PTP_Bus[PTP 微秒時鐘總線 IEEE 802.1AS]
+        Rust_Muscle[純 Rust 微內核 Rust Microkernel]
+    end
+
+    subgraph Governance [Zone 3: 資安治理與固化]
+        HUD_Vis[動態 SVG HUD 視覺化]
+        Handoff_Daemon[Silent Auto-Handoff Daemon]
+        ZDR_Vault[ZDR 物理清零 Vault & WORM 審計]
+    end
+
+    %% Relationships & Flow
+    Gemini & NotebookLM -->|1. Spec-First AST 藍圖| Engine_PG
+    Engine_PG -->|2. LAW-ENG-09 本機映射| Ollama_Eye & Rust_Muscle
+    Ollama_Eye & Rust_Muscle <==|3. 微秒級同步與互斥 /dev/shm| PTP_Bus
+    Rust_Muscle -->|4. 60 FPS 即時遙測流| HUD_Vis
+    Rust_Muscle -->|5. 自動化 SHA-256 差異同步| Handoff_Daemon
+    Rust_Muscle -->|6. 2-Pass 實體清零與密封| ZDR_Vault
+    Handoff_Daemon -->|7. 原子真理同步 handoff.md| Cloud_SSOT

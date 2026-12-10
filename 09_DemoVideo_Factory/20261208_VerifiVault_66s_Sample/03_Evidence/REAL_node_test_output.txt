@@ -1,0 +1,9 @@
+{
+  "status": "ALL_PASS",
+  "wasm_bytes": 26228,
+  "cases_verified": 4,
+  "stress_iterations": 1000,
+  "stress_elapsed_ms": 4.6,
+  "sample_receipt_hex": "0x6539ed2c719ef646",
+  "zdr_residual_mb": 0
+}

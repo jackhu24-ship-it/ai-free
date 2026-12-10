@@ -1,0 +1,10 @@
+{
+  "supported_embodiments": [
+    "BipedalHumanoid-32DoF",
+    "Quadruped-16DoF",
+    "DriveByWireChassis-8DoF"
+  ],
+  "manifold_dimension": 16,
+  "max_drift_threshold": 0.15,
+  "sampling_rate_hz": 60
+}

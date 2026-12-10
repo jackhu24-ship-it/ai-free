@@ -1,0 +1,7 @@
+type: quadratic
+title: "Allocate Treasury for Community Grants"
+description: "Distribute $1M from Treasury to audited proposals."
+options:
+  - category: 0.27  # 1/3 progress
+  - category: 0.13
+quorum: 66.7

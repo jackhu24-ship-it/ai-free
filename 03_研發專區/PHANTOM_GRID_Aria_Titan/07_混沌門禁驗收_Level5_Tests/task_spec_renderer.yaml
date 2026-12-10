@@ -1,0 +1,11 @@
+﻿schema_version: "2.4.0-phantom"
+task_name: "phantom_neural_appearance_renderer_acceptance"
+environment: "production-sealed-hpc"
+resource_limits:
+  max_vram_gb: 50.0
+geometric_tolerances:
+  epipolar_error_threshold: 0.08
+governance_policies:
+  drift_damping_factor: 1.35
+  zdr_policy:
+    enforce_in_place_zeroing: true

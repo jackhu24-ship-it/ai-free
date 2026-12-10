@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6"
+            refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#00d4ff"/>
+    </marker>
+  </defs>
+  <!-- Road background -->
+  <rect width="800" height="600" fill="#1a1a2e"/>
+  <!-- Lane lines -->
+  <line x1="330.0" y1="600.0" x2="330.0" y2="0.0" stroke="#ffffff" stroke-width="2" stroke-dasharray="none" opacity="0.85"/>
+    <line x1="400.0" y1="600.0" x2="400.0" y2="0.0" stroke="#ffff00" stroke-width="2" stroke-dasharray="4,6" opacity="0.85"/>
+    <line x1="470.0" y1="600.0" x2="470.0" y2="0.0" stroke="#ffffff" stroke-width="2" stroke-dasharray="none" opacity="0.85"/>
+  <!-- Safety buffer -->
+  <rect x="376.0" y="500.0" width="48.0" height="100.0" fill="none" stroke="#ffff00" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.6"/>
+    <text x="400.0" y="496.0" text-anchor="middle" fill="#ffff00" font-size="9" font-family="monospace">SAFETY BUFFER</text>
+  <!-- Spline escape trajectory -->
+  <polyline points="400.0,600.0 414.24,596.44 428.47,592.9 442.71,589.38 456.95,585.9 471.19,582.47 485.42,579.1 499.66,575.8 513.9,572.59 528.14,569.47 542.37,566.45 556.61,563.54 570.85,560.75 585.08,558.08 599.32,555.54 613.56,553.13 627.8,550.85 642.03,548.71 656.27,546.7 670.51,544.83 684.75,543.09 698.98,541.47 713.22,539.98 727.46,538.61 741.69,537.34 755.93,536.18 770.17,535.12 784.41,534.13 798.64,533.22 812.88,532.38 827.12,531.58 841.36,530.83 855.59,530.1 869.83,529.38 884.07,528.67 898.31,527.95 912.54,527.2 926.78,526.41 941.02,525.58 955.25,524.68 969.49,523.71 983.73,522.66 997.97,521.52 1012.2,520.28 1026.44,518.93 1040.68,517.46 1054.92,515.87 1069.15,514.15 1083.39,512.3 1097.63,510.32 1111.86,508.21 1126.1,505.97 1140.34,503.59 1154.58,501.08 1168.81,498.43 1183.05,495.64 1197.29,492.72 1211.53,489.69 1225.76,486.6 1240.0,483.47" fill="none" stroke="#00ff88" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <!-- Obstacle prediction ellipses -->
+  <ellipse cx="450.0" cy="380.0" rx="30.0" ry="25.0" fill="#ff4444" fill-opacity="0.25" stroke="#ff4444" stroke-width="2"/>
+    <line x1="450.0" y1="380.0" x2="450.0" y2="480.0" stroke="#ff9900" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrowhead)"/>
+    <text x="450.0" y="351.0" text-anchor="middle" fill="#ff4444" font-size="10" font-family="monospace">OBS0</text>
+    <ellipse cx="340.0" cy="220.0" rx="30.0" ry="25.0" fill="#ff4444" fill-opacity="0.25" stroke="#ff4444" stroke-width="2"/>
+    <line x1="340.0" y1="220.0" x2="380.0" y2="280.0" stroke="#ff9900" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrowhead)"/>
+    <text x="340.0" y="191.0" text-anchor="middle" fill="#ff4444" font-size="10" font-family="monospace">OBS1</text>
+  <!-- Ego vehicle envelope -->
+  <polygon points="380.0,605.0 420.0,605.0 420.0,565.0 380.0,565.0" fill="#00d4ff" fill-opacity="0.35" stroke="#00d4ff" stroke-width="2"/>
+    <line x1="400.0" y1="565.0" x2="400.0" y2="540.0" stroke="#00d4ff" stroke-width="3" marker-end="url(#arrowhead)"/>
+    <text x="400.0" y="579.0" text-anchor="middle" fill="#00d4ff" font-size="11" font-family="monospace">EGO</text>
+  <!-- HUD metadata -->
+  <rect x="0" y="0" width="800" height="28" fill="#0d0d1a" opacity="0.85"/>
+  <text x="10" y="18" fill="#00d4ff" font-size="12" font-family="monospace" font-weight="bold">
+    PHANTOM GRID™ BEV TRAJECTORY — 2026-10-02T11:12:43Z
+  </text>
+  <text x="790" y="18" text-anchor="end" fill="#57606a"
+        font-size="10" font-family="monospace">
+    800×600  |  ISO 26262 ASIL-D
+  </text>
+  <!-- Compass rose (top-right) -->
+  <text x="780" y="590" text-anchor="middle"
+        fill="#57606a" font-size="9" font-family="monospace">▲ FWD</text>
+</svg>

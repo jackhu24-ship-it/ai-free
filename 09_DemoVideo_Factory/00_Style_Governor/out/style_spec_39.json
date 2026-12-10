@@ -1,0 +1,332 @@
+{
+  "schema": "pg.style_spec/1.0",
+  "genome_version": "1.1.0",
+  "generated_at": "2026-12-09T08:41:25",
+  "input": {
+    "title": "Ultimate AI Game Hackathon",
+    "brief_chars": 217,
+    "brief_excerpt": "Build a playable game in a weekend. Any genre, any engine. Judged on fun, creativity, polish and whether the player wants another round. PS5 Pro prize. Retro, arcade and playful entries are welcome; memes encouraged.",
+    "platform": "lablab",
+    "platform_label": "lablab.build / Starfield（Maker 週末賽）",
+    "duration_s": 45.0,
+    "fps": 30
+  },
+  "detected": {
+    "domains": {
+      "gaming": [
+        "game",
+        "arcade",
+        "player"
+      ]
+    },
+    "top_evidence": {
+      "vhs_retro": [
+        "game",
+        "retro",
+        "arcade",
+        "fun",
+        "playful",
+        "player"
+      ]
+    }
+  },
+  "ranking": [
+    {
+      "pack": "vhs_retro",
+      "label": "復古 VHS / 80s",
+      "renderer": "s_vhs",
+      "renderer_ready": false,
+      "score": 0.7739,
+      "raw_score": 0.7739,
+      "parts": {
+        "fit": 1.0,
+        "judge": 0.35,
+        "tone": 0.827,
+        "formality": 0.75,
+        "legibility": 0.8
+      },
+      "evidence": [
+        {
+          "kw": "game",
+          "w": 2.414,
+          "in_title": true
+        },
+        {
+          "kw": "retro",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "arcade",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "fun",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "playful",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "player",
+          "w": 1.609,
+          "in_title": false
+        }
+      ],
+      "hit_count": 6,
+      "blocked_by": null,
+      "rank": 1
+    },
+    {
+      "pack": "terminal_native",
+      "label": "終端機原生",
+      "renderer": "s_terminal",
+      "renderer_ready": false,
+      "score": 0.6372,
+      "raw_score": 0.6372,
+      "parts": {
+        "fit": 0.154,
+        "judge": 0.85,
+        "tone": 0.9,
+        "formality": 0.95,
+        "legibility": 0.98
+      },
+      "evidence": [
+        {
+          "kw": "build",
+          "w": 1.609,
+          "in_title": false
+        }
+      ],
+      "hit_count": 1,
+      "blocked_by": null,
+      "rank": 2
+    },
+    {
+      "pack": "dark_hud",
+      "label": "Dark HUD 科技感",
+      "renderer": "s1_hud",
+      "renderer_ready": true,
+      "score": 0.6107,
+      "raw_score": 0.6107,
+      "parts": {
+        "fit": 0.0,
+        "judge": 1.0,
+        "tone": 0.917,
+        "formality": 0.9,
+        "legibility": 0.96
+      },
+      "evidence": [],
+      "hit_count": 0,
+      "blocked_by": null,
+      "rank": 3
+    },
+    {
+      "pack": "isometric_2p5d",
+      "label": "等角 2.5D 架構",
+      "renderer": "s_iso",
+      "renderer_ready": true,
+      "score": 0.5419,
+      "raw_score": 0.5419,
+      "parts": {
+        "fit": 0.0,
+        "judge": 0.7,
+        "tone": 0.933,
+        "formality": 0.83,
+        "legibility": 0.96
+      },
+      "evidence": [],
+      "hit_count": 0,
+      "blocked_by": null,
+      "rank": 4
+    },
+    {
+      "pack": "dashboard_live",
+      "label": "即時儀表板",
+      "renderer": "s_dashboard",
+      "renderer_ready": false,
+      "score": 0.4778,
+      "raw_score": 0.4778,
+      "parts": {
+        "fit": 0.0,
+        "judge": 0.35,
+        "tone": 0.96,
+        "formality": 0.85,
+        "legibility": 1.0
+      },
+      "evidence": [],
+      "hit_count": 0,
+      "blocked_by": null,
+      "rank": 5
+    },
+    {
+      "pack": "cyber_neon",
+      "label": "賽博霓虹 / 故障",
+      "renderer": "s3_cyber",
+      "renderer_ready": true,
+      "score": 0.442,
+      "raw_score": 0.442,
+      "parts": {
+        "fit": 0.0,
+        "judge": 0.35,
+        "tone": 0.85,
+        "formality": 0.85,
+        "legibility": 0.9
+      },
+      "evidence": [],
+      "hit_count": 0,
+      "blocked_by": null,
+      "rank": 6
+    },
+    {
+      "pack": "editorial_news",
+      "label": "新聞紀錄片",
+      "renderer": "s_editorial",
+      "renderer_ready": false,
+      "score": 0.4031,
+      "raw_score": 0.4031,
+      "parts": {
+        "fit": 0.0,
+        "judge": 0.35,
+        "tone": 0.723,
+        "formality": 0.67,
+        "legibility": 0.89
+      },
+      "evidence": [],
+      "hit_count": 0,
+      "blocked_by": null,
+      "rank": 7
+    },
+    {
+      "pack": "keynote_minimal",
+      "label": "Keynote 極簡",
+      "renderer": "s2_keynote",
+      "renderer_ready": true,
+      "score": 0.3643,
+      "raw_score": 0.3643,
+      "parts": {
+        "fit": 0.0,
+        "judge": 0.35,
+        "tone": 0.543,
+        "formality": 0.63,
+        "legibility": 0.87
+      },
+      "evidence": [],
+      "hit_count": 0,
+      "blocked_by": null,
+      "rank": 8
+    }
+  ],
+  "chosen": {
+    "pack": "vhs_retro",
+    "label": "復古 VHS / 80s",
+    "score": 0.7739,
+    "renderer": "s_vhs",
+    "renderer_ready": false,
+    "palette": {
+      "bg": "#120518",
+      "fg": "#FFE9FF",
+      "dim": "#9A79A8",
+      "accent": [
+        "#FF4FD8",
+        "#29E0B0"
+      ],
+      "warn": "#FFD166"
+    },
+    "type": {
+      "display": "Bahnschrift",
+      "body": "Segoe UI",
+      "mono": "Consolas",
+      "casing": "upper",
+      "title_pt": 104,
+      "body_pt": 34
+    },
+    "motion": {
+      "enter": "vhs_wobble",
+      "ease": "out_bounce",
+      "stagger_ms": 45,
+      "grid": false,
+      "scanline": true
+    },
+    "narration": {
+      "voice": "en-US-EmmaNeural",
+      "tone": "亢奮、短句、允許幽默但不失焦",
+      "number_first": false,
+      "sentences_max": 9,
+      "avoid": [
+        "悲觀語氣",
+        "長數字表"
+      ]
+    },
+    "bed": "synthwave arpeggio",
+    "best_for": "遊戲賽、趣味賽、社群推廣",
+    "risk": "與嚴肅技術內容衝突，禁用於安全 / 醫療",
+    "traits": {
+      "density": 0.4,
+      "energy": 0.72,
+      "trust": 0.42,
+      "formality": 0.3,
+      "brightness": 0.15,
+      "legibility": 0.62,
+      "motion_damping": 1.35
+    }
+  },
+  "storyboard": {
+    "mix": "default",
+    "slots": [
+      {
+        "slot": "intro",
+        "job": "一句話講清楚在做什麼",
+        "pack": "keynote_minimal",
+        "label": "Keynote 極簡",
+        "renderer": "s2_keynote",
+        "renderer_ready": true,
+        "share": 0.18,
+        "seconds": 8.1,
+        "frames": 243
+      },
+      {
+        "slot": "body",
+        "job": "硬證據主場：數字 + 實跑畫面",
+        "pack": "vhs_retro",
+        "label": "復古 VHS / 80s",
+        "renderer": "s_vhs",
+        "renderer_ready": false,
+        "share": 0.62,
+        "seconds": 27.9,
+        "frames": 837
+      },
+      {
+        "slot": "outro",
+        "job": "回收承諾 + 召喚動作",
+        "pack": "terminal_native",
+        "label": "終端機原生",
+        "renderer": "s_terminal",
+        "renderer_ready": false,
+        "share": 0.2,
+        "seconds": 9.0,
+        "frames": 270
+      }
+    ],
+    "total_seconds": 45.0,
+    "total_frames": 1350
+  },
+  "guards": {
+    "triggered": [],
+    "blocked_packs": {},
+    "rules": [
+      "正文對比 >= 4.5:1，字級 >= 18pt",
+      "所有文字距邊 >= 110px（1920x1080）",
+      "國際賽交付版 CJK 字元 = 0（含字幕）",
+      "cyber_neon 佔片長 <= 30%（保護觀看耐力）"
+    ]
+  },
+  "warnings": [
+    "renderer 's_vhs' 尚未實作；視覺契約仍完整產出，可先用 s1_hud/s2_keynote 近似，或依 spec 補實作（新增 pack 不必改路由）"
+  ],
+  "id": "39"
+}

@@ -1,0 +1,61 @@
+flowchart TD
+    classDef sovereign fill:#312e81,stroke:#a855f7,stroke-width:3px,color:#ffffff;
+    classDef command fill:#1e1e2e,stroke:#38bdf8,stroke-width:2px,color:#f8fafc;
+    classDef organ fill:#1f2937,stroke:#3b82f6,stroke-width:2px,color:#f8fafc;
+    classDef laws fill:#111827,stroke:#f59e0b,stroke-width:2px,color:#f59e0b;
+    classDef arsenal fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#f8fafc;
+    classDef gates fill:#450a0a,stroke:#ef4444,stroke-width:2px,color:#fca5a5;
+    classDef deliver fill:#1e293b,stroke:#06b6d4,stroke-width:2px,color:#f8fafc;
+
+    subgraph SOVEREIGN_LAYER ["👑 0. 最高統帥部 (Supreme Sovereign HITL)"]
+        CMD["👑 霸丸總指揮官 Jack Hu\n全域架構・時空幾何・排版美學・終端交件唯一終審權杖\n(統領全軍現役 39 員大軍)"]
+    end
+
+    subgraph COMMAND_POST ["🧠 1. 最高指揮所大腦 (Command Post & Chief of Staff)"]
+        XIAOMI["👩‍💼 全軍正任指揮官兼秘書長 小米\nASIL-D 零腦裂狀態機・三大辦工單派發唯一源・全軍帳號金庫・自學模組配發大印"]
+    end
+
+    subgraph OPERATIONAL_ORGANS ["🏛️ 2. 三大辦公室與特化戰情部 (Operational Organs)"]
+        O1["⚡ 第一辦公室 (首席先鋒小克)\nRust 微內核・Triton 暴力算子・CUDA 雙軌遮蔽・ZDR 物理銷毀"]
+        O2["🧠 第二辦公室 (戰略參謀小深 ✕ 小米)\nDeepSeek-R1 因果思維樹・JEPA 潛在因果世界模型・四圖一表規格書"]
+        O3["🐴 第三辦公室 (總裝指揮官小馬 ✕ 首席先鋒小開 ✕ 小流)\n10 大工程抽屜合規裝配・雙軌沙盒測試・賽事交件合規工廠"]
+        ASTRO["🌸 吉米世界天文平台 (外事總長小小米)\n深空雷達 24/7 監控全球頂級賽事・資格前置打點・一秒穿梭包"]
+        REGIMENT["🛡️ 賽事特化王牌兵團 (13 員神將 25~37)\n小衛・小韻・小空・小妍・小蜂群・小泰・小坦・小流・小拓・小銳・小核・小索・小契"]
+    end
+
+    subgraph THREE_TIER_LAWS ["📜 3. 金字塔三層分流法典體系 (3-Tier Sovereign Laws)"]
+        L1["🏆 L1 核心憲法 (AGENTS.md <= 80行)\n最高指揮鏈・10大情境路由指針・每日必守 6 大死天條"]
+        L2["🥈 L2 業務情境法典 (OPERATIONAL_LAWS_L2.md)\n三位一體賽事交付・萬能操控之手四大通道・自學五大功能・3D展廳SOP・收工UPDATE (Rule 74)"]
+        L3["🥉 L3 避坑大總表與底層合約庫 (REGISTRY & PITFALLS)\n39 員將士清冊・20 大神兵規格・73 條避坑血淚裝甲 (含 BOB 廠 Rule 73 物理隔離)"]
+    end
+
+    subgraph ARSENAL_AND_HAND ["⚡ 4. 二十大神兵與萬能操控之手 (PG-MOD-01 ~ PG-MOD-20)"]
+        MODS["20 大 Sovereign CLI 神兵矩陣\n量化回測・安全編譯・音影多模態・MuJoCo 具身物理・3DGS・提詞流形・3D導演(MOD-19)・3D封裝(MOD-20)"]
+        HAND["🖐️ 萬能操控之手 (PG-MOD-OMNI-HAND-01)\nL1 Native API ✕ L2 FastMCP ✕ L3 Headless CLI ✕ L4 Vision GUI"]
+    end
+
+    subgraph CUSTOMS_GATE ["🚨 5. 海關門禁與安全審計署 (Customs Safety Gate)"]
+        GATE["海關總署長小米唯一專屬鋼印\n50GB 顯存硬熔斷 ✕ ZDR 雙重物理銷毀 (0xAA->0x00 / 0.00MB) ✕ Gate-Before-Ship SOP 雙簽"]
+    end
+
+    subgraph TERMINAL_DELIVERABLES ["🏆 6. 國際賽事大滿貫與商業化旗艦展廳 (Terminal Deliverables)"]
+        TOUR["🏆 11 大國際賽事大滿貫全數上繳\nOpenCode・GitLab・OpenCV・AWS CDS・Nebius・Qloo・Alexa・PayPal・YouCam・Meta VR・UGREEN AI NAS"]
+        SHOW["🚗 四大好萊塢級 3D 商業展廳\n01 賽博無人機 ✕ 02 智慧純電超跑 ✕ 03 純電移動載具 ✕ 04 極客模組化戶外裝備"]
+    end
+
+    CMD --> XIAOMI
+    XIAOMI --> O1 & O2 & O3 & ASTRO
+    O3 --- REGIMENT
+    O1 & O2 & O3 & ASTRO --> L1
+    L1 --> L2 --> L3
+    L2 --> ARSENAL_AND_HAND
+    ARSENAL_AND_HAND --> CUSTOMS_GATE
+    CUSTOMS_GATE --> TERMINAL_DELIVERABLES
+
+    class CMD sovereign;
+    class XIAOMI command;
+    class O1,O2,O3,ASTRO,REGIMENT organ;
+    class L1,L2,L3 laws;
+    class MODS,HAND arsenal;
+    class GATE gates;
+    class TOUR,SHOW deliver;

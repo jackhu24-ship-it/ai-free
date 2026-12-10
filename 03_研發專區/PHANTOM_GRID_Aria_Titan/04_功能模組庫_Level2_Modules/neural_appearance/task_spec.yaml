@@ -1,0 +1,10 @@
+﻿task_name: "neural_appearance_task_acceptance"
+module_id: "PG-MOD-02-NAR"
+vram_hard_ceiling_gb: 50.0
+numerical_contracts:
+  quaternion_tolerance: 1.0e-3
+  photometric_error_nominal: 0.08
+  damping_factor_level_1: 1.35
+governance:
+  zdr_in_place_purge: true
+  audit_hash_algorithm: "SHA-256"

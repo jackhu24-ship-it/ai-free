@@ -1,0 +1,12 @@
+graph LR
+    Payload["Pitch Diagram AST Input"] --> NodeCheck{"Node Count <= 60 & Valid Edges?"}
+    NodeCheck -->|Valid| LayoutCalc["Execute Force-Directed / Isometric Solver"]
+    NodeCheck -->|Malformed / Excess| HardTrip["Trigger Hard Circuit Breaker E-STOP"]
+
+    LayoutCalc --> PerfCheck{"Estimated Render >= 60 FPS?"}
+    PerfCheck -->|Yes| BundleHTML["Generate Standalone Interactive HTML"]
+    PerfCheck -->|No| ApplyDamping["Inject 1.35x Damping & Strip Heavy Shaders"]
+    ApplyDamping --> BundleHTML
+
+    HardTrip --> WIPE["2-Pass ZDR Memory Wipe: 0xAA -> 0x00"]
+    BundleHTML --> AuditSign["Sign WORM-PITCH Cryptographic Receipt"]

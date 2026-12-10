@@ -1,0 +1,29 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "id": 606,
+  "title": "StarChain Cost Optimisation & Spot Fleet HUD",
+  "tags": ["starchain", "cost", "spot-fleet", "hpa-tuning", "milestone-170"],
+  "panels": [
+    {
+      "title": "Monthly Cloud Spend Reduction (%)",
+      "type": "stat",
+      "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0}
+    },
+    {
+      "title": "Projected Annual Savings (USD)",
+      "type": "stat",
+      "gridPos": {"h": 4, "w": 6, "x": 6, "y": 0}
+    },
+    {
+      "title": "Spot vs On-Demand Node Allocation",
+      "type": "piechart",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}
+    },
+    {
+      "title": "HPA Pod Count vs PQC TPS Load",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 4}
+    }
+  ]
+}

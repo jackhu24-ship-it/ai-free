@@ -1,0 +1,16 @@
+graph TD
+    TaskInput([External Unknown Task / Commercial Request]) -->|Capability Gap Scan| RegistryCheck{Query REGISTERED_CAPABILITIES}
+
+    RegistryCheck -->|Active Flagship Found| DirectDispatch[Direct Dispatch to Existing Level 2 Module]
+    RegistryCheck -->|Capability Gap Detected| SandboxGenesis[LAW-ENG-09 Mirror Sandbox Autonomous Genesis]
+
+    subgraph LEVEL6_GENESIS_FACTORY [PG-MOD-42 Autonomous Tool Genesis Factory]
+        SandboxGenesis --> GenSpec[Step 1: Auto-Synthesize Pure ASCII 4-Diagrams-1-Table Spec]
+        GenSpec --> GenCode[Step 2: Auto-Generate MCP Server & Rust/Python Dual-Track Operator]
+        GenCode --> CustomsGate{Step 3: Sec 3.5.01~03 Anti-Regression Customs & 4-Gate Stress}
+        CustomsGate -->|Defect or Violation Found| SelfFixLoop[Autonomous Fix & 1.35x Damping Retry < 5x]
+        SelfFixLoop --> CustomsGate
+    end
+
+    CustomsGate -->|100% Pass All Hard Gates| HotMount[Step 4: MCP server/discover Hot-Mount to Nexus Core]
+    HotMount --> ZDRSeal[2-Pass ZDR 0xAA->0x00 Purge 0.00MB & Seal handoff.md]

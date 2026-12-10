@@ -1,0 +1,30 @@
+# ==============================================================================
+# PHANToM Grid - Calibrated Cross-Module Integration Thresholds
+# Aligned with 100% Learning Module Specs & Gate Matrix
+# Pure ASCII Compliant
+# ==============================================================================
+
+sensor_and_residual:
+  geometric_residual_limit: 0.25
+  degradation_sigma_multiplier: 3.0
+  impedance_wear_threshold_ohm: 0.80
+  max_voltage_drop_v: 0.50
+
+actuation_and_safety:
+  max_torque_nm: 85.0
+  max_junction_temp_c: 105.0
+  warn_junction_temp_c: 85.0
+  rigid_damping_scalar: 1.35
+  nominal_damping_scalar: 1.00
+
+timing_and_latency:
+  max_reflex_latency_us: 1.85
+  max_jitter_us: 50.0
+  poll_interval_ms: 50
+  ring_buffer_capacity: 1200
+
+vram_and_zdr_governance:
+  vram_warning_limit_gb: 48.0
+  vram_meltdown_limit_gb: 50.0
+  zdr_passes: ["0xAA", "0x00"]
+  zdr_residual_target_mb: 0.00

@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> VLM_SlowBrain_Plan
+    VLM_SlowBrain_Plan --> VRAM_Mutex_Unload: Enforce keep_alive=0 before Rust P0
+    VRAM_Mutex_Unload --> Shadow_SIL_Checkpoint: Save LangGraph State Snapshot
+    Shadow_SIL_Checkpoint --> HIL_1000Hz_Actuation: Symbolic Boundary Verified
+    HIL_1000Hz_Actuation --> Physics_LoRA_50Hz_Heal: Residual <= 0.25 (Online Adapt)
+    HIL_1000Hz_Actuation --> TimeTravel_Rollback_95ms: Residual > 0.25 or Raw Register Attempt
+    TimeTravel_Rollback_95ms --> Safe_Degraded_1_35x: Restore Checkpoint + 1.35x Damping
+    Physics_LoRA_50Hz_Heal --> [*]
+    Safe_Degraded_1_35x --> [*]

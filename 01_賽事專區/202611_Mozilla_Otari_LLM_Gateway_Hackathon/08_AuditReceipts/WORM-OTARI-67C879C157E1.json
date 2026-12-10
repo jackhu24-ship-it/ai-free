@@ -1,0 +1,13 @@
+{
+  "receipt_id": "WORM-OTARI-67C879C157E1",
+  "tournament_id": "202611_Mozilla_Otari_LLM_Gateway_Hackathon",
+  "module_id": "PG_MOD_30_MOZILLA_OTARI",
+  "title": "PHANTOM GRID :: Otari Sovereign Open-Weight LLM Gateway & Geodesic Router",
+  "sram_latency_us": 0.88,
+  "damping_cap": 1.35,
+  "vram_limit_gb": 50.0,
+  "zdr_residual_mb": 0.0,
+  "blackbox_50_50": "PASS",
+  "chaos_10000x": "PASS",
+  "status": "OFFICIAL_COMPLIANCE_VERIFIED"
+}

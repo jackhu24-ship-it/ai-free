@@ -1,0 +1,32 @@
+flowchart TD
+    subgraph UI_Layer["🖥️ TUI / CLI 終端渲染層"]
+        Canvas["ANSI 24-bit TrueColor 畫布<br>(動態分面視窗 / 四象限儀表板)"]
+        LayoutReq["排版佈局請求<br>(標題字級 42pt~28pt / 視窗坐標)"]
+    end
+
+    subgraph Office2["🧠 第二辦公室 (戰略參謀小深)"]
+        QwQ["QwQ-32B 本地開源大腦 (單卡 24GB)<br>離線符號翻譯器 (將佈局轉換為一階邏輯公式)"]
+    end
+
+    subgraph Kernel_Gate["⚡ 第一辦公室底層微內核 (小克) ✕ 海關 (小米)"]
+        RustFFI["Rust 微內核 FFI 接口 (z3-sys)<br>零拷貝記憶體橋接"]
+        Z3Core["Microsoft Z3 SMT 核心求解器<br>(位元向量・線性算術・未解釋函數)"]
+        VerdictJudge{"Z3 求解裁決<br>(小於 2ms 延遲預算)"}
+    end
+
+    subgraph Decision["🛡️ 裁決分流與防禦"]
+        SAT["✅ SAT (滿足)<br>座標完全無交疊・字級貪婪最佳化"]
+        UNSAT["❌ UNSAT (衝突 / 破框)<br>輸出具體反例 (Counterexample)"]
+        CanvasOutput["🖥️ ANSI 終端無交疊佈局放行渲染"]
+        StepDownRetry["🔄 觸發字級自頂向下遞減試探 (42pt 降至 28pt)"]
+    end
+
+    Canvas --> LayoutReq
+    LayoutReq --> QwQ
+    QwQ -->|生成 SMT-LIB 形式化公式| RustFFI
+    RustFFI --> Z3Core
+    Z3Core --> VerdictJudge
+    VerdictJudge -->|無衝突| SAT
+    VerdictJudge -->|坐標破框或重疊| UNSAT
+    SAT --> CanvasOutput
+    UNSAT --> StepDownRetry

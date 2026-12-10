@@ -1,0 +1,19 @@
+# Lean 4 Interactive Theorem Prover Configuration
+# 嚴格落實 SPEC_44 形式化驗證門禁
+
+prover:
+  engine: "Lean 4 Interactive Theorem Prover"
+  trusted_kernel: true                # 核心信任微內核驗證
+  proof_timeout_s: 10.0               # 定理證明逾時上限
+  allow_sorry: false                  # 絕對嚴禁 sorry (零漏洞門禁)
+
+invariants:
+  - id: "INV_STATE_MACHINE_SAFE"
+    theorem_file: "proofs/state_machine_safe.lean"
+    description: "ASIL-D 零腦裂狀態機轉換封閉性與確定性守恆"
+  - id: "INV_ZDR_PURGED"
+    theorem_file: "proofs/zdr_purged_proof.lean"
+    description: "0xAA -> 0x00 物理清零記憶體殘留精確為 0.000000 MB"
+
+customs_gate:
+  require_sha256_double_sign: true   # 通過形式化證明後由指揮官加蓋 SHA-256 鋼印

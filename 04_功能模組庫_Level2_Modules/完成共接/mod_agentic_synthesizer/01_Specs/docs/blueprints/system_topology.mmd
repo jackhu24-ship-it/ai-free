@@ -1,0 +1,39 @@
+graph TD
+    subgraph Pillar1["Pillar 1: Knowledge Ingestion & Translation"]
+        MMP["Multi-Modal Parsing Engine"] --> AEM["Automated Extraction Matrix"]
+        AEM --> KF["Keyword Filtering"]
+        AEM --> DM["Dependency Mapping"]
+        KF --> SVI["Semantic Vector Indexing<br>(text-embedding-3-large)"]
+        DM --> SVI
+        SVI --> SMW["Structured Markdown Whitepaper"]
+        SVI --> MAT["Mermaid Architectural Topology"]
+        SVI --> APS["Audio Podcast Summary Script"]
+        ZHT["Zero-Hallucination Strict Threshold<br>(Confidence > 0.95)"] -.-> AEM
+    end
+
+    subgraph Pillar2["Pillar 2: Automated Visual Synthesis"]
+        HDG["Hierarchical Directed Graph Engine"] --> DDG["Dynamic Diagram & Layout Generation Operator"]
+        HCP["High-Contrast Cyberpunk Dark Palette"] --> DDG
+        TSC["Title Safe 80% / Action Safe 90% Check"] --> DDG
+        DDG --> STM["System Topology Map<br>(IBM Bob 2.0 7-Drawer Framework)"]
+    end
+
+    subgraph Pillar3["Pillar 3: Dual-Track Software Development"]
+        subgraph UpperPath["Upper Path (Lovable)"]
+            LRP["Lovable Rapid UI Prototyping"] --> CB["Component Binding"]
+            CB --> RFU["Responsive Frontend UI"]
+        end
+        subgraph LowerPath["Cursor Path (Cursor)"]
+            CDC["Cursor Deep Code Synthesis"] --> LSV["LAW-ENG-09 Sandbox Validation"]
+            LSV --> ASS["Automated Security Scan"]
+            ASS --> IBM["Integrated Backend Module"]
+        end
+        RFU --> MC["Merged Codebase"]
+        IBM --> MC
+        MC --> ETA["End-to-End Application & Test Report"]
+    end
+
+    MAT --> HDG
+    SMW --> HDG
+    STM --> LRP
+    STM --> CDC

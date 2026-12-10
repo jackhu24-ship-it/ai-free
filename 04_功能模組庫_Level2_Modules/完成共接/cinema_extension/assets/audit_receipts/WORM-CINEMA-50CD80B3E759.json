@@ -1,0 +1,10 @@
+{
+  "module_id": "MOD_CINEMA_HOLLYWOOD_EXT",
+  "status": "PASS",
+  "defense_status": "READY",
+  "latency_us": 0.2,
+  "damping": 1.075,
+  "zdr_residual_mb": 0.0,
+  "worm_receipt": "WORM-CINEMA-50CD80B3E759",
+  "tasks_passed": 4
+}

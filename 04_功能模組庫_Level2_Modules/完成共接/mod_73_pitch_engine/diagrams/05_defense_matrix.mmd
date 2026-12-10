@@ -1,0 +1,10 @@
+graph TD
+    JudgeQ[評審刁鑽提問] --> SemanticMatch{語義意圖匹配}
+    
+    SemanticMatch -->|技術架構: 為何非用 AI 不可| Ans1[動態狀態機微秒級降級防線]
+    SemanticMatch -->|可用性: 大模型 API 掛掉怎麼辦| Ans2[ASIL-D 熔斷器與本地快取 Mock 路由]
+    SemanticMatch -->|商業化: 第一批付費客戶在哪裡| Ans3[鎖定垂直領域前 20 家高頻剛需團隊]
+
+    Ans1 --> ConfidentDelivery[堅定清晰回答 & 指標數據佐證]
+    Ans2 --> ConfidentDelivery
+    Ans3 --> ConfidentDelivery

@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    actor Strategist as 🧠 戰略決策大腦 (二辦小深 / R1)
+    participant VJEPA as 🌍 Meta V-JEPA 潛在世界模型 (Room 2)
+    participant Lean4 as 📐 Lean 4 形式化證明引擎 (Tier 2)
+    participant Customs as 👩‍💼 海關安檢署 (指揮官小米)
+    participant Hardware as ⚡ Rust 底層微內核 (一辦小克)
+
+    Strategist->>VJEPA: 提交候選動作與當前特徵嵌入 z(t)
+    Note over VJEPA: 在抽象向量空間推演未來 15 秒因果狀態 (25ms)
+    VJEPA->>VJEPA: 顯存哨兵檢測：當前顯存 18.2GB 小於 50GB (Pass)
+    VJEPA-->>Strategist: 輸出 15 秒因果軌跡向量 z_pred
+    Strategist->>Lean4: 提交狀態機轉換契約與引理假說
+    Note over Lean4: 啟動互動式定理證明編譯器 (Trusted Kernel)
+    alt 發現存在未定義狀態或邏輯環路 (Bug/幻覺)
+        Lean4-->>Customs: 編譯失敗 (Proof Failed)，輸出反例引理
+        Customs-->>Strategist: 物理阻斷！勒令依反例重新反思剪枝
+    else 數學定理 100% 證明通過 (No Sorry)
+        Lean4-->>Customs: 產出形式化機器證明物件 (Proof Object)
+        Customs->>Customs: 核發 SHA-256 司法級安檢雙簽印章
+        Customs->>Hardware: 放行底層實體執行指令
+        Hardware->>Hardware: 執行底層微內核算子與物理驅動
+        Hardware->>Hardware: 執行 0xAA 至 0x00 物理清零銷毀
+        Hardware-->>Customs: 回執：執行完畢，ZDR 殘留 0.000000 MB
+        Customs-->>Strategist: 回報閉環全綠通過
+    end

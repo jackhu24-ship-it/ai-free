@@ -1,0 +1,28 @@
+flowchart TD
+    subgraph Perimeter_Defense["Zone 1: Physical Boundary & Bus Guard"]
+        P1["CAN Transceiver Physical Isolation (Galvanic 2.5kV)"]
+        P2["Transient Voltage Suppressor (TVS Diode Array)"]
+        P3["Fault Injection Unit (FIU) Interlock"]
+    end
+
+    subgraph Memory_Safety_Defense["Zone 2: Memory & Kernel Safety"]
+        M1["Lock-Free SHM Ring Buffer (Zero-Copy)"]
+        M2["ASIL-D 50GB VRAM Hard Clamp & E-STOP"]
+        M3["Deterministic Latency Watchdog (Threshold: <= 1.85 us)"]
+    end
+
+    subgraph Temporal_Safety_Defense["Zone 3: Temporal & Fault Safety"]
+        T1["IEEE 802.1AS gPTP Hardware Timestamping"]
+        T2["50ms Hardware Watchdog (Safe-State Fallback)"]
+        T3["Bus-Off Self-Healing State Machine"]
+    end
+
+    subgraph Destruction_Defense["Zone 4: Zero Data Retention (ZDR) Purge"]
+        D1["Session Exit Trigger"]
+        D2["2-Pass Hardware Overwrite (0xAA -> 0x00)"]
+        D3["Verification Assertion: Residual Memory == 0.000000 MB"]
+    end
+
+    Perimeter_Defense --> Memory_Safety_Defense
+    Memory_Safety_Defense --> Temporal_Safety_Defense
+    Temporal_Safety_Defense --> Destruction_Defense

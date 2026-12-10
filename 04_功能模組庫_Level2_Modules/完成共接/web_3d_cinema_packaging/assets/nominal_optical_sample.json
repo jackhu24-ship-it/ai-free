@@ -1,0 +1,19 @@
+{
+  "passes": [
+    {
+      "pass": "IBL_ENVIRONMENT",
+      "latency_us": 1.75,
+      "expected_damping": 1.0
+    },
+    {
+      "pass": "UNREAL_BLOOM",
+      "latency_us": 1.78,
+      "expected_damping": 1.0
+    },
+    {
+      "pass": "DOF_BLUR",
+      "latency_us": 1.76,
+      "expected_damping": 1.0
+    }
+  ]
+}

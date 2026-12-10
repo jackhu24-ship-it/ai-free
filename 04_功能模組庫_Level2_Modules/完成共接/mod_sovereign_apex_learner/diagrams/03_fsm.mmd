@@ -1,0 +1,21 @@
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> INGRESS_CHECK : Receive Payload and Axiom Contract
+    INGRESS_CHECK --> SOVEREIGN_8PCT_LOCK : Violation / Confidence < 0.95 / Loop Limit
+    INGRESS_CHECK --> STAGED_READY : Contract and Whitelist Passed
+
+    STAGED_READY --> CIRCUIT_BREAKER_TRIPPED : VRAM >= 50.0 GB
+    STAGED_READY --> NOMINAL_92PCT : Nominal Watermark and Low Fatigue
+
+    NOMINAL_92PCT --> DAMPED_1_35X : 33/66 Critic or Surge / Fatigue Threshold
+    DAMPED_1_35X --> PHASE_SHIFT_SAFE : Pre-Meltdown Hysteresis Downshift
+    DAMPED_1_35X --> NOMINAL_92PCT : Hysteresis Band Recovered
+
+    NOMINAL_92PCT --> PRE_ZDR_DISTILL : Compute Complete
+    DAMPED_1_35X --> PRE_ZDR_DISTILL : Damped Convergence Complete
+    PHASE_SHIFT_SAFE --> PRE_ZDR_DISTILL : Safe Downshift Complete
+    SOVEREIGN_8PCT_LOCK --> ZDR_PURGE : Lock Sealed, Mandatory Purge
+    CIRCUIT_BREAKER_TRIPPED --> ZDR_PURGE : E-STOP, Mandatory Purge
+    PRE_ZDR_DISTILL --> ZDR_PURGE : Zero-PII Skill Committed
+
+    ZDR_PURGE --> [*] : 0xAA->0x55->0x00 (0.00 MB Residual) and WORM SHA-256

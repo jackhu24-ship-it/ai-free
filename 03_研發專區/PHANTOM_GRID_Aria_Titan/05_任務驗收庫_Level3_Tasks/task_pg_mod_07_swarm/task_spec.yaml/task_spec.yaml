@@ -1,0 +1,16 @@
+version: "2.5.0-phantom-titan"
+task_name: "TASK_PG_MOD_07_SWARM_VERIFICATION"
+cluster_config:
+  node_count: 32
+  byzantine_fault_tolerance:
+    max_f: 10
+    consensus_rule: "n >= 3f + 1"
+  vram_guard_gb: 50.0
+target_metrics:
+  min_overlap_ratio: 0.85
+  max_step_latency_ms: 15.0
+  zero_split_brain_guaranteed: true
+  zdr_enforced: true
+chaos_scenarios:
+  - scenario_a: "Golden Benchmark (32 Nodes Normal Traffic)"
+  - scenario_b: "Chaos Split Stress (10 Byzantine Offline, 1.35x Damping Triggered)"

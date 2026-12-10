@@ -1,0 +1,27 @@
+{
+  "server_name": "phantom-sovereign-mcp",
+  "version": "1.4.0",
+  "protocol_version": "2026-07-28",
+  "author": "Supreme Commander Jack Hu x Commander Xiaomi",
+  "entrypoint": "src/mcp_servers/phantom_sovereign_mcp_server.py",
+  "capabilities": {
+    "tools": [
+      {
+        "name": "phantom_spec_first_generate",
+        "description": "Generates Spec-First 4-Charts and 1-Table Architecture."
+      },
+      {
+        "name": "phantom_vram_guard_status",
+        "description": "Queries VRAM telemetry and checks 50GB breaker limits."
+      },
+      {
+        "name": "phantom_cad_harness_bom",
+        "description": "Extracts harness geometry and generates 4-layer BOM."
+      },
+      {
+        "name": "phantom_zdr_vault_purge",
+        "description": "Executes 2-Pass ZDR 0.00MB purge and signs WORM receipt."
+      }
+    ]
+  }
+}

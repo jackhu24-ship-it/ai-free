@@ -1,0 +1,28 @@
+graph TD
+    subgraph IngressLayer [Phase 1 Ingress Sentinel]
+        A[Thermal Telemetry Request] --> B[Safety Pre-check]
+        B --> C[Memory Staging]
+    end
+    subgraph ThermalEngine [Level 1 Thermal Shield Engine]
+        C --> D[Nano Material Spectrum Arbiter]
+        D --> E[Zero-Power Heat Flux Solver]
+        E --> Watchdog[Triton Microsecond Watchdog]
+    end
+    subgraph SRAMKernel [Level 2 1.85us Kernel]
+        Watchdog --> F[Triton Fused Thermal Microkernel]
+        F --> G[Latency & Thermal Watchdog]
+    end
+    subgraph DampingGovernor [Phase 3 Damping Governor]
+        G --> H{Core Temp > 75C or Surge > 85%}
+        H -- Nominal --> I[Nominal Damping 1.00x]
+        H -- Violation --> J[Active Damping 1.35x & Thermal Throttling]
+        I --> K[Cooling State Handshake]
+        J --> K
+    end
+    subgraph PhysicalSafety [Phase 4 ASIL-D Vault]
+        K --> L{VRAM >= 50GB}
+        L -- Yes --> M[Hardware E-STOP & Power Interlock]
+        L -- No --> N[Audit Receipt Seal]
+        N --> O[2-Pass ZDR Purge]
+        O --> P[WORM Audit Vault]
+    end

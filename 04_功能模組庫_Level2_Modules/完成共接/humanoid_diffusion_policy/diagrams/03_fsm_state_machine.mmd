@@ -1,0 +1,7 @@
+stateDiagram-v2
+    [*] --> READY_IDLE
+    READY_IDLE --> DENOISING : 收到新特徵觀測
+    DENOISING --> BUFFER_DISPATCH : 去噪完成且 Jerk 檢驗合格
+    BUFFER_DISPATCH --> READY_IDLE : Chunk 消耗完畢準備下一幀
+    DENOISING --> FALLBACK_EXTRAPOLATE : 去噪逾時 (>20ms) 或方差超限
+    FALLBACK_EXTRAPOLATE --> READY_IDLE : 採用上一步軌跡平滑外推

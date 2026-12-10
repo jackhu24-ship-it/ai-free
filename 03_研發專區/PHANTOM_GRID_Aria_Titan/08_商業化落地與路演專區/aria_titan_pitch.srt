@@ -1,0 +1,39 @@
+1
+00:00:00,500 --> 00:00:05,200
+Welcome to ARIA TITAN,
+
+2
+00:00:05,200 --> 00:00:10,200
+the sovereign quant and currency nexus built by PHANTOM GRID for high-frequency decision making.
+
+3
+00:00:11,000 --> 00:00:15,800
+Traditional institutions burn millions on fragile cloud terminals that crash when connections fail,
+
+4
+00:00:15,800 --> 00:00:21,000
+exposing private strategies to cloud leaks.
+
+5
+00:00:22,000 --> 00:00:27,200
+ARIA TITAN shatters limits with a native Rust core.
+
+6
+00:00:27,200 --> 00:00:33,000
+It detects triangular arbitrage cycles in 0.28 microseconds and filters market noise with Shannon entropy.
+
+7
+00:00:34,000 --> 00:00:39,500
+Our continuous physical strip-chart streams real USD to TWD ticks seamlessly.
+
+8
+00:00:39,500 --> 00:00:45,500
+Zero data resets, seamless color transitions, and WAL crash recovery in under one second.
+
+9
+00:00:46,500 --> 00:00:51,200
+Deploy anywhere offline with zero cloud dependencies.
+
+10
+00:00:51,200 --> 00:00:56,200
+ARIA TITAN delivers institutional-grade quant supremacy straight to your private vault.

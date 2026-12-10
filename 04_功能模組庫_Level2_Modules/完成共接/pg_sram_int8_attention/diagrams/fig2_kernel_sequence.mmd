@@ -1,0 +1,17 @@
+sequenceDiagram
+    autonumber
+    participant Host as 主機端 64B 快取
+    participant SRAM as SRAM 鎖頁緩衝區
+    participant Kernel as INT8 累加算子
+    participant Defense as ASIL-D 安全網關
+    participant WORM as 7吋遙測中樞與金庫
+
+    Host->>SRAM: 零拷貝張量指針加載 (Zero-Copy)
+    SRAM->>Kernel: INT8 Q-K 純整數矩陣點積
+    Kernel->>Kernel: 位元移位縮放 (Bit-Shift Scaling)
+    alt 延遲超標或殘差 > 0.25
+        Kernel->>Defense: 觸發 1.35x 剛性幾何阻尼
+    else 延遲 <= 0.85us 正常
+        Kernel->>Defense: 輸出標準幾何注意力權重
+    end
+    Defense->>WORM: 通報狀態躍遷並執行 2-Pass ZDR 清零

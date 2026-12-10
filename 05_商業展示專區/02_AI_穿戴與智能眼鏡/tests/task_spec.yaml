@@ -1,0 +1,9 @@
+task_id: "TASK-WEARABLES-MACRO-E2E"
+target: "02_AI_穿戴與智能眼鏡"
+vram_hard_ceiling_gb: 50.0
+macro_latency_us_bound: 1.85
+target_fps: 60.0
+ppg_overload_threshold_hz: 500.0
+damping_rigid_scalar: 1.35
+runs_scenario_a: 50
+runs_scenario_b: 10

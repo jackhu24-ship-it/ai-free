@@ -1,0 +1,37 @@
+{
+  "presentation_fonts": {
+    "L1_faction_title": {
+      "family": "Cinzel, Trajan Pro, 思源宋體 Heavy, serif",
+      "weight": 700,
+      "transform": "uppercase",
+      "letter_spacing": "0.05em",
+      "usage": "陣營主標題、戰艦等級名稱 (Bastion-Class, Aurelian, etc.)"
+    },
+    "L2_section_label": {
+      "family": "DIN 1451, Montserrat, 台北黑體 Bold, sans-serif",
+      "weight": 700,
+      "transform": "uppercase",
+      "letter_spacing": "0.15em",
+      "usage": "章節標籤、數據面板欄位、次級導航"
+    },
+    "L3_technical_spec": {
+      "family": "Share Tech Mono, JetBrains Mono, Consolas, monospace",
+      "weight": 400,
+      "transform": "uppercase",
+      "letter_spacing": "0.08em",
+      "usage": "工程尺寸、CAD 坐標、功率數值與十六進位代碼"
+    }
+  },
+  "short_form_video_subtitle": {
+    "family": "Montserrat ExtraBold, Nunito Black, 台北黑體 ExtraBold, sans-serif",
+    "fill": "#FFFFFF",
+    "stroke_color": "#000000",
+    "stroke_width_px": 6,
+    "drop_shadow": "0px 4px 12px rgba(0, 0, 0, 0.85)",
+    "safe_zone_y_percent": "68% - 78%",
+    "max_lines": 3,
+    "max_words_per_line": 4,
+    "anti_mojibake": true,
+    "usage": "TikTok / Reels / YouTube Shorts 短影音高穿透動態字幕"
+  }
+}

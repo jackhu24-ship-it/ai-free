@@ -1,0 +1,92 @@
+{
+  "version": "2.0-SS-TIER",
+  "visual_restraint_law": {
+    "matte_black_ratio": 0.85,
+    "titanium_white_ratio": 0.10,
+    "tech_amber_accent_ratio": 0.05,
+    "title_safe_box_ratio": 0.80,
+    "hero_h1_pt": 56
+  },
+  "palettes": {
+    "SS_KIROWEEN_NOIR": {
+      "template": "TEMPLATE-01-TERMINAL-LOGS",
+      "canvas_bg": "#0D1117",
+      "card_surface": "#141923",
+      "primary_accent": "#FBBF24",
+      "secondary_accent": "#A855F7",
+      "telemetry_ok": "#10B981",
+      "alert_amber": "#FBBF24",
+      "text_primary": "#FFFFFF"
+    },
+    "SS_SPATIAL_SOVEREIGN": {
+      "template": "TEMPLATE-02-DYNAMIC-HUD",
+      "canvas_bg": "#0D1117",
+      "card_surface": "#131924",
+      "primary_accent": "#FBBF24",
+      "secondary_accent": "#10B981",
+      "telemetry_ok": "#10B981",
+      "alert_amber": "#FBBF24",
+      "text_primary": "#FFFFFF"
+    },
+    "SS_AWS_TELCO_SOVEREIGN": {
+      "template": "TEMPLATE-02-DYNAMIC-HUD",
+      "canvas_bg": "#0D1117",
+      "card_surface": "#131B2E",
+      "primary_accent": "#FBBF24",
+      "secondary_accent": "#00E5FF",
+      "telemetry_ok": "#10B981",
+      "alert_amber": "#FBBF24",
+      "text_primary": "#FFFFFF"
+    },
+    "SS_GITLAB_AIRLOCK": {
+      "template": "TEMPLATE-01-TERMINAL-LOGS",
+      "canvas_bg": "#0D1117",
+      "card_surface": "#102037",
+      "primary_accent": "#FBBF24",
+      "secondary_accent": "#00E5FF",
+      "telemetry_ok": "#10B981",
+      "alert_amber": "#FBBF24",
+      "text_primary": "#FFFFFF"
+    },
+    "SS_FINTECH_SOVEREIGN": {
+      "template": "TEMPLATE-04-STORY-CANVAS",
+      "canvas_bg": "#0D1117",
+      "card_surface": "#111C33",
+      "primary_accent": "#FBBF24",
+      "secondary_accent": "#3B82F6",
+      "telemetry_ok": "#10B981",
+      "alert_amber": "#FBBF24",
+      "text_primary": "#FFFFFF"
+    },
+    "SS_VISION_SOVEREIGN": {
+      "template": "TEMPLATE-02-DYNAMIC-HUD",
+      "canvas_bg": "#0D1117",
+      "card_surface": "#11222D",
+      "primary_accent": "#FBBF24",
+      "secondary_accent": "#14B8A6",
+      "telemetry_ok": "#10B981",
+      "alert_amber": "#FBBF24",
+      "text_primary": "#FFFFFF"
+    },
+    "SS_SILICON_SOVEREIGN": {
+      "template": "TEMPLATE-03-CHAOS-ARENA",
+      "canvas_bg": "#0D1117",
+      "card_surface": "#161B29",
+      "primary_accent": "#FBBF24",
+      "secondary_accent": "#EF4444",
+      "telemetry_ok": "#10B981",
+      "alert_amber": "#FBBF24",
+      "text_primary": "#FFFFFF"
+    },
+    "SS_KEYNOTE_SOVEREIGN": {
+      "template": "TEMPLATE-04-STORY-CANVAS",
+      "canvas_bg": "#0D1117",
+      "card_surface": "#141A24",
+      "primary_accent": "#FBBF24",
+      "secondary_accent": "#00E5FF",
+      "telemetry_ok": "#10B981",
+      "alert_amber": "#FBBF24",
+      "text_primary": "#FFFFFF"
+    }
+  }
+}

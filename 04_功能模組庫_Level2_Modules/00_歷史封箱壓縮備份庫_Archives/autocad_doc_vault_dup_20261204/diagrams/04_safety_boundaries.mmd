@@ -1,0 +1,4 @@
+﻿graph LR
+  Input[Raw Files]-->Guard{Readonly & Valid?}
+  Guard-->|Yes|Exec[Sandbox Extract & Synth]-->Audit[WORM Receipt]
+  Guard-->|No|EStop[IntegrityGateError + ZDR]

@@ -1,0 +1,18 @@
+stateDiagram-v2
+    [*] --> CLOUD_INIT : 初始化多模態解析與向量環境 (Zone 1)
+    CLOUD_INIT --> SPEC_LOCKED : 驗證 Spec-First 合約與參數合規
+    SPEC_LOCKED --> SANDBOX_READY : 載入 LAW-ENG-09 鏡像沙盒 (Zone 2)
+    
+    state SANDBOX_READY {
+        [*] --> RUST_KERNEL_ACTIVE : 執行純 Rust SIMD 推論 (Zero-Copy)
+        RUST_KERNEL_ACTIVE --> DAMPING_CHECK : 檢測延遲與記憶體波動 (1000Hz PTP)
+        DAMPING_CHECK --> RUST_KERNEL_ACTIVE : 延遲正常 (< 45ms)
+        DAMPING_CHECK --> DAMPING_TRIP : 負載過高或異常觸發 1.35x 剛性阻尼
+        DAMPING_TRIP --> RUST_KERNEL_ACTIVE : 阻尼調整後恢復
+    }
+
+    SANDBOX_READY --> HANDOFF_TRIGGER : 任務結束自動觸發背景交接
+    HANDOFF_TRIGGER --> SHA256_COMMIT : 執行 SHA-256 Auto-Diff 與收執提交
+    SHA256_COMMIT --> ZDR_PURGE_TRIGGER : 觸發 ZDR 物理清零與 WORM 審計
+    ZDR_PURGE_TRIGGER --> MEMORY_PURGED : 2-Pass 覆寫完成 (0.00 MB)
+    MEMORY_PURGED --> [*] : 全生命週期閉環封箱

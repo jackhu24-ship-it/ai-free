@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> INIT: Initialize Runner
+    INIT --> PHASE_1_INGRESS: Tensor Ingress
+    PHASE_1_INGRESS --> PHASE_2_STAGING: Contract Validated
+    PHASE_1_INGRESS --> E_STOP: Violation / Surge > 200kA
+    PHASE_2_STAGING --> PHASE_3_COMPUTE: VRAM < 50GB Verified
+    PHASE_2_STAGING --> VRAM_MELTDOWN: VRAM > 50GB
+    PHASE_3_COMPUTE --> PHASE_4_GOVERNANCE: HDR Computation Complete
+    PHASE_4_GOVERNANCE --> PRODUCTION_READY: 2-Pass ZDR Overwrite (0.00MB) & WORM Seal
+    PRODUCTION_READY --> [*]

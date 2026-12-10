@@ -1,0 +1,7 @@
+stateDiagram-v2
+    [*] --> StudioIdle
+    StudioIdle --> OrbitActive: 5.0mm Clearance & VRAM < 50GB Checked
+    OrbitActive --> ExplodedView: SRAM Render Kernel <= 1.85us
+    ExplodedView --> DampingApplied: Camera Jitter > 0.25 -> 1.35x Damping
+    DampingApplied --> ZDRPurged: 2-Pass Wipe (0xAA -> 0x00)
+    ZDRPurged --> [*]: WORM Receipt Sealed

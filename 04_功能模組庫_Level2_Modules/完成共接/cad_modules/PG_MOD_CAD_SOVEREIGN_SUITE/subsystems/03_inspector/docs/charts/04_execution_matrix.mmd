@@ -1,0 +1,16 @@
+graph TD
+    Start["圖面送審"] --> Gate1["門禁 1: 標題欄比例與單位鎖定 (Scale > 0)"]
+    Gate1 -->|PASS| Gate2["門禁 2: 圖層分離合規 (輪廓與標註獨立)"]
+    Gate1 -->|FAIL| Abort1["鎖死尺寸計算並警告"]
+
+    Gate2 -->|PASS| Gate3["門禁 3: 剖面線與詳圖索引吻合 (零孤兒剖面)"]
+    Gate2 -->|FAIL| Abort2["拒絕圖面審核，要求分層"]
+
+    Gate3 -->|PASS| Gate4["門禁 4: 材料與表面處理技術備註 100% 覆蓋"]
+    Gate3 -->|FAIL| Abort3["標註剖面索引缺失警報"]
+
+    Gate4 -->|PASS| Gate5["門禁 5: 球標與 BOM 表無縫對齊 (零未定義球標)"]
+    Gate4 -->|FAIL| Abort4["發起隱性規格缺失警告"]
+
+    Gate5 -->|PASS| Release["全綠核准放行 (RELEASE_SEAL)"]
+    Gate5 -->|FAIL| Lock["輸出差異比對表並拒絕放行"]

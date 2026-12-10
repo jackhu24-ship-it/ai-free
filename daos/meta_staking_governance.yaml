@@ -1,0 +1,11 @@
+version: "4.0.0"
+governance_module: "NFT Meta-Staking & Deep-Space Yield Farming"
+
+meta_staking_parameters:
+  base_apy_pct: 18.5
+  nft_observation_tier_multiplier:
+    tier_1_solar: 1.0
+    tier_2_deepspace: 1.5
+    tier_3_exoplanet: 2.2
+  lockup_duration_days: 30
+  auto_compounding: true

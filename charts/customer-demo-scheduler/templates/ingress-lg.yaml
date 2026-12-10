@@ -1,0 +1,43 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: customer-demo-scheduler-ingress
+  namespace: production
+  annotations:
+    kubernetes.io/ingress.class: "nginx"
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+spec:
+  rules:
+    - host: dash.devportal.starchain.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: customer-demo-scheduler-svc
+                port:
+                  number: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: customer-demo-scheduler-svc
+  namespace: production
+spec:
+  type: ClusterIP
+  selector:
+    app: customer-demo-scheduler
+  ports:
+    - port: 8080
+      targetPort: 8080
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: customer-demo-scheduler-secrets
+  namespace: production
+spec:
+  encryptedData:
+    PQC_PRIVATE_KEY_SEALED: "AgB+y4r...pseudoSealedSecretNISTLevel3"
+    SLACK_WEBHOOK_URL_SEALED: "AgC+x9q...pseudoSealedWebhook"

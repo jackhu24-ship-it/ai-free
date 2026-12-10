@@ -1,0 +1,18 @@
+stateDiagram-v2
+    [*] --> Ingress_State: Boot & Initialize CAN Transceiver
+
+    Ingress_State --> Normal_Operation: Diff Voltage Verified (CAN_H=3.5V, CAN_L=1.5V)
+    Ingress_State --> Fault_Safe_State: Diff Voltage Invalid or Bus Short
+
+    Normal_Operation --> EMC_Stress_Testing: Ingress EMC Noise Profile (ISO 7637-2 / BCI)
+    EMC_Stress_Testing --> Normal_Operation: Noise Absorbed (TEC <= 127)
+    
+    Normal_Operation --> Error_Passive: Transmission Error Count (TEC > 127)
+    EMC_Stress_Testing --> Error_Passive: Surge Induced Bit Error (TEC > 127)
+    
+    Error_Passive --> Bus_Off_Condition: Error Count Exceeded (TEC > 255)
+    Bus_Off_Condition --> Bus_Off_Recovery: Execute 128x 11-Bit Recessive Recovery Sequence
+    Bus_Off_Recovery --> Normal_Operation: Bus Reset Successful (TEC=0, REC=0)
+    
+    Normal_Operation --> Fault_Safe_State: Watchdog Heartbeat Timeout (> 50ms)
+    Fault_Safe_State --> [*]: Trigger 2-Pass ZDR (0.00MB) & Physical Relay Cutoff

@@ -1,7 +1,197 @@
-__pycache__/
-*.py[cod]
-*.class
-*.so
-.DS_Store
+# ─────────────────────────────────────────────
+# 🔴 重要資料：信用卡／金融／個資（一律不上傳）
+# ─────────────────────────────────────────────
+*信用卡*
+*卡號*
+*帳單*
+*刷卡*
+*金融卡*
+*credit-card*
+*credit_card*
+*card-number*
+*cvv*
+*帳戶*
+*存摺*
+*轉帳*
+*匯款*
+
+# ─────────────────────────────────────────────
+# 🔴 API 金鑰與密鑰檔案
+# ─────────────────────────────────────────────
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+id_rsa
+id_rsa*
+id_dsa
+id_dsa*
+*secret*
+*credential*
+*token*
+!*token_router*
+!*cake_pie*
+*.p8
+*.jks
+
+# ─────────────────────────────────────────────
+# 🔴 登入狀態／授權快取
+# ─────────────────────────────────────────────
+*login.json
+*.cookie
+cookies*.txt
+.cookies*
+.npmrc
+.netlify
+.firebase/
+firebase_deploy/
+
+# ─────────────────────────────────────────────
+# 🔴 檔案類型：PDF／簡報／試算表／影像／音樂（一律不上傳）
+# ─────────────────────────────────────────────
+*.ppt
+*.pptx
+*.pps
+*.ppsx
+*.odp
+*.xls
+*.xlsx
+*.xlsm
+*.xlsb
+*.ods
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp
+*.tiff
+*.webp
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.wmv
+*.flv
+*.m4v
+*.webm
+*.mp3
 *.wav
-scratch/
+*.flac
+*.aac
+*.m4a
+*.ogg
+*.wma
+
+# ─────────────────────────────────────────────
+# 工具與建置產物
+# ─────────────────────────────────────────────
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+dist/
+dist_diagrams/
+build/
+.next/
+*.log
+.DS_Store
+Thumbs.db
+.coverage*
+htmlcov/
+.pytest_cache/
+
+# 獨立 git repo（各自有自己的 GitHub repo，不混入根 repo）
+sheets-gas-demo/
+ai-agent-ep03/
+padlet-assets/
+安裝資料/
+簡報作品/
+
+# Playwright MCP 快照
+.playwright-mcp/
+OneDrive/
+**/OneDrive/**
+
+# Local DB and reports
+survey_responses.db
+*.db
+*.sqlite3
+trivy-report-high.yml
+stellaris_ai_report.json
+.coverage
+.pytest_cache/
+__pycache__/
+*.pyc
+*.gdoc
+*.gsheet
+*.gslides
+
+# ─────────────────────────────────────────────
+# 🟢 全域設計系統模板總庫白名單豁免 (Design Skeletons & Tokens)
+# ─────────────────────────────────────────────
+!00_DESIGN_SKELETONS/
+!00_DESIGN_SKELETONS/**
+*.gdoc
+*.gsheet
+*.gslides
+
+# ─────────────────────────────────────────────
+# 🟢 全域設計系統模板總庫白名單豁免 (Design Skeletons & Tokens)
+# ─────────────────────────────────────────────
+!00_DESIGN_SKELETONS/
+!00_DESIGN_SKELETONS/**
+
+# Cargo temp target
+target_tmp/
+target/
+**/target/
+**/scratch/
+
+# Hardware-encrypted local vault
+.vault/
+*.bin
+
+# ─────────────────────────────────────────────
+# 🛡️ 統帥真身生物計量隱私與本機冷備份物理防火牆 (SOVEREIGN BIOMETRIC & COLD SNAPSHOT FIREWALL)
+# ─────────────────────────────────────────────
+# 1. 統帥真身生物資料 (人臉、聲紋、五官網格、語音特徵) 永久物理隔離
+*sovereign_jack_face*
+*sovereign_voiceprint*
+*sovereign_facial_landmarks*
+*sovereign_visual_profile*
+*sovereign_five_senses*
+*.dpapi.bin
+*.dpapi.enc
+**/snapshots/
+snapshots/
+memory/sovereign_*
+
+# 2. 本機 SSOT 收工冷備份與歷史快照 (僅限本機與 G 槽私有，永久禁止入庫 Git)
+99_*/
+**/99_*/**
+99_本機SSOT收工冷備份_Local_Snapshot/
+**/99_本機SSOT收工冷備份_Local_Snapshot/**
+mirror_sandbox/
+**/mirror_sandbox/**
+claude-motion-explainer/
+**/claude-motion-explainer/**
+**/claude-motion-explainer/
+audit_ledger/
+**/audit_ledger/**
+video_studio_cache/
+**/video_studio_cache/**
+.crossing_tmp/
+**/.crossing_tmp/**
+
+# 🟢 PG-MOD-44 Zero-Cost Token Router 白名單豁免
+!04_功能模組庫_Level2_Modules/zero_cost_token_router/
+!04_功能模組庫_Level2_Modules/zero_cost_token_router/**
+!scripts/deploy_ss_token_router_100pct.py
+
+# 智慧備份檔（帶時間戳的就地備份，不入庫）
+*.bak_*

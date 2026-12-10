@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    participant MCU as Target MCU / CAN-FD Bus
+    participant HW as CAN Transceiver (PCAN / SocketCAN)
+    participant Kernel as Rust SHM Microkernel
+    participant Watchdog as 50ms Hardware Watchdog
+    participant Agent as Autonomous Agent Brain
+
+    Note over MCU,Agent: Phase 1: High-Speed CAN-FD Ingress & Time Sync
+    MCU->>HW: Transmit 64B CAN-FD Frame (5 Mbps)
+    HW->>Kernel: Hardware Ingress with SO_TIMESTAMPING (< 1.85 us)
+    Kernel->>Kernel: Verify CRC64 & Frame Validity
+    Kernel->>Agent: Zero-Copy Write into SHM Ring Buffer
+
+    Note over MCU,Agent: Phase 2: Autonomous Decision & Bidirectional Watchdog
+    Agent->>Agent: Process Trajectory & Control Packet
+    Agent->>Kernel: Write Control Command + Heartbeat Ping
+    Kernel->>Watchdog: Reset Watchdog Timer (Feed Dog within 50ms)
+    Kernel->>HW: Dispatch CAN-FD Control Frame to Bus
+    HW->>MCU: Actuate DBW Actuators (Torque / Steer)
+
+    Note over MCU,Agent: Phase 3: Hardware Fault & Bus-Off Recovery
+    HW-->>Kernel: Error Warning (TEC > 255 / Bus-Off Detected)
+    Kernel->>Watchdog: Signal Degraded Safe-State
+    Watchdog->>MCU: Engage Limp-Home Torque Clamping
+    Kernel->>HW: Execute 128x 11-Bit Recessive Recovery Pulse
+    HW-->>Kernel: Bus-Off Cleared (Normal State Restored)
+    Kernel->>Agent: Resume Full Autonomous Command Stream

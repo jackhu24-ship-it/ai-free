@@ -1,0 +1,11 @@
+task_name: PHANTOM_MCP_SRE_VERIFICATION
+spec_version: 1.0.0
+supported_mcp_spec: "2024-11-05"
+response_latency_threshold_ms: 100.0
+scenarios:
+  - id: Scenario_A_MCP_Lifecycle
+    actions: ["initialize", "tools/list", "get_grid_telemetry"]
+    expect_success: true
+  - id: Scenario_B_Alexa_SRE_Self_Healing
+    actions: ["inject_chaos", "trigger_zdr_meltdown"]
+    expect_recovery_latency_ms: 85.0

@@ -1,0 +1,28 @@
+graph TD
+    subgraph IngressLayer ["Phase 1: Commercial Ingress Sentinel"]
+        CLIENT("Enterprise Client / Showcase Ingress") --> AUTH_CHK("Nonce & Safety Pre-check Guard")
+        AUTH_CHK --> STAGING("Pinned Memory Asset Staging")
+    end
+    subgraph Drone_Engine ["Level 1: Cyber Drone Packaging Nexus"]
+        STAGING --> CARBON_GEN("Procedural Carbon-Fiber Normal Synthesizer")
+        CARBON_GEN --> ROTOR_SYS("Quad-Rotor Aerodynamics & Ion Trail Engine")
+        ROTOR_SYS --> AUDIO_SYNTH("Web Audio Turbine Drone Synthesizer")
+    end
+    subgraph SRAM_Microkernel ["Level 2: 1.85us Drone Render Budget Kernel"]
+        AUDIO_SYNTH --> TRITON_DRONE("Triton Fused Drone Geometry Microkernel")
+        TRITON_DRONE --> FRAME_GUARD("60 FPS Latency & VRAM Watchdog <=1.85us")
+    end
+    subgraph DampingGovernor ["Phase 3: 1.35x Kinematic Damping Governor"]
+        FRAME_GUARD --> OVERLOAD_CHK{"Interactive Jitter or Geometry Surge > 85%?"}
+        OVERLOAD_CHK -- "Nominal (Smooth)" --> DAMP_NOM("Nominal Damping 1.00x")
+        OVERLOAD_CHK -- "Violation (Jitter)" --> DAMP_ACT("Active Damping Jump 1.35x")
+        DAMP_NOM --> WEB_STUDIO("Single-File Web Studio Display")
+        DAMP_ACT --> WEB_STUDIO
+    end
+    subgraph PhysicalSafety ["Phase 4: ASIL-D Meltdown & ZDR Vault"]
+        WEB_STUDIO --> VRAM_MONITOR{"VRAM >= 50GB?"}
+        VRAM_MONITOR -- "Yes" --> HARD_ESTOP("ASIL-D Hardware E-STOP & Power Cut")
+        VRAM_MONITOR -- "No" --> RECORDER("Lossless MediaRecorder 60 FPS Export")
+        RECORDER --> PURGE("2-Pass ZDR Bitwise Purge 0xAA to 0x00")
+        PURGE --> WORM_VAULT("WORM Commercial Audit Receipt PG-RECEIPT-DRONE")
+    end

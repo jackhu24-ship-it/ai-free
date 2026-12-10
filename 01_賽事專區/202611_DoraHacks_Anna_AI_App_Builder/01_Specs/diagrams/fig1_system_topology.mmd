@@ -1,0 +1,29 @@
+flowchart TD
+    subgraph ANNA_PLATFORM ["Anna AI Platform (anna.partners)"]
+        UI["Anna Client / CLI (@anna-ai/cli)"]
+        GATEWAY["Anna Decentralized Task Gateway"]
+    end
+
+    subgraph REASONING_NODE ["PHANToM GRID :: Sovereign Node"]
+        ROUTER["Event & Protocol Adapter (AnnaProtocolAdapter)"]
+        ARBITER["Dual-Brain Priority Arbiter (PG-MOD-26)"]
+        
+        subgraph ENGINES ["Execution & Reasoning Matrix"]
+            L1["Local Low-Latency Micro-Kernel (Rust/SRAM <=1.85us)"]
+            L2["FastMCP Tool Bridge (Pydantic Schema Validation)"]
+            L3["Cloud Fallback Arbiter (Zero-Leak Boundary)"]
+        end
+
+        WATCHDOG["50ms Hardware Watchdog & ASIL-D Safe-State"]
+        ZDR_GATE["2-Pass ZDR Memory Eraser (0xAA -> 0x00)"]
+    end
+
+    UI -->|JSON-RPC / Webhook| GATEWAY
+    GATEWAY -->|Standard Contract| ROUTER
+    ROUTER --> ARBITER
+    ARBITER --> L1
+    ARBITER --> L2
+    ARBITER --> L3
+    ENGINES --> WATCHDOG
+    WATCHDOG --> ZDR_GATE
+    ZDR_GATE -->|Verified Output 0.00MB Leak| GATEWAY

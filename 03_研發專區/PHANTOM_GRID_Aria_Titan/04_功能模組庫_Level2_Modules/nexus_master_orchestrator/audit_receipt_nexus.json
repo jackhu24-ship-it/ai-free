@@ -1,0 +1,21 @@
+{
+  "module": "PG-NEXUS-CORE (SPEC-13)",
+  "station": "Station 11 (中央總裝編排大腦)",
+  "receipt_id": "PG-RECEIPT-NEXUS-0x1A149107AC4",
+  "signatories": [
+    "SECRETARY XIAOMI (海關安檢署長)",
+    "COMMANDER JACK HU (最高統帥 / Solo Architect)"
+  ],
+  "metrics": {
+    "total_frames_tested": 503,
+    "nominal_avg_latency_ms": 0.0075,
+    "nominal_p99_latency_ms": 0.0169,
+    "p99_budget_ms": 5.0,
+    "damping_factor_verified": 1.35,
+    "torque_clamp_limit_nm": 85.0,
+    "vram_ceiling_gib": 50.0,
+    "zdr_physical_residue_mb": 0.0,
+    "status": "100% PASSED"
+  },
+  "timestamp": "2026-10-17T16:52:59+0800"
+}

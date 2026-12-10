@@ -1,0 +1,70 @@
+{
+  "module_id": "PG-MOD-VIDEO-AFTERMATH-STUDIO",
+  "total_duration_sec": 179,
+  "pacing": "Hollywood High-Velocity Pacing (02:59)",
+  "acts": [
+    {
+      "act_num": 1,
+      "name": "Hook & Crisis",
+      "time_start": "00:00",
+      "time_end": "00:15",
+      "focus": "System crash / OOM failure in production"
+    },
+    {
+      "act_num": 2,
+      "name": "Root Cause Anatomy",
+      "time_start": "00:15",
+      "time_end": "00:35",
+      "focus": "Race conditions & unconstrained memory"
+    },
+    {
+      "act_num": 3,
+      "name": "Sovereign Architecture",
+      "time_start": "00:35",
+      "time_end": "01:05",
+      "focus": "Dual-brain arbitration & 7-drawer topology"
+    },
+    {
+      "act_num": 4,
+      "name": "Microkernel Defense",
+      "time_start": "01:05",
+      "time_end": "01:30",
+      "focus": "Sub-1.85us dispatch & 1.35x rigid damping"
+    },
+    {
+      "act_num": 5,
+      "name": "Chaos Fault Injection",
+      "time_start": "01:30",
+      "time_end": "01:55",
+      "focus": "54GB spike & shell injection thwarted"
+    },
+    {
+      "act_num": 6,
+      "name": "Zero-Residual Verification",
+      "time_start": "01:55",
+      "time_end": "02:15",
+      "focus": "2-Pass ZDR (0xAA -> 0x00) 0.00MB"
+    },
+    {
+      "act_num": 7,
+      "name": "Hardware In Loop Proof",
+      "time_start": "02:15",
+      "time_end": "02:35",
+      "focus": "Live GPU / CAN telemetry proof"
+    },
+    {
+      "act_num": 8,
+      "name": "Unit Economics & ROI",
+      "time_start": "02:35",
+      "time_end": "02:50",
+      "focus": "Zero commercial token cost & 100x efficiency"
+    },
+    {
+      "act_num": 9,
+      "name": "Sovereign Outro",
+      "time_start": "02:50",
+      "time_end": "02:59",
+      "focus": "WORM audit seal & release sign-off"
+    }
+  ]
+}

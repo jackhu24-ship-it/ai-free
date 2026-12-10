@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> Ingress: 接收多維幾何約束張量
+    Ingress --> Staging: 64B 快取對齊並鎖頁載入 SRAM
+    Staging --> Compute: 執行 INT8 純整數注意力矩陣乘法
+    Compute --> Governance: 驗證延遲 <= 0.85us 與殘差門禁
+    Governance --> Meltdown: 偵測到 VRAM >= 50GB 或時脈撕裂
+    Meltdown --> ZDR_Purge: E-STOP 硬熔斷，執行 2-Pass ZDR
+    Governance --> ZDR_Purge: 正常完工，執行 2-Pass ZDR (0.00MB)
+    ZDR_Purge --> [*]: 核發 WORM 審計收執

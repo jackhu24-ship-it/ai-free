@@ -1,0 +1,22 @@
+graph TD
+    subgraph Phase 1: Ingress & Netlist Boundary
+        A[Netlist Input / Tensor Descriptors] --> B{Boundary Guard: Topology & NaN/Inf Check}
+    end
+
+    subgraph Phase 2: Memory Staging & Sparse Setup
+        B -->|Verified| C[SRAM Zero-Alloc Scratchpad]
+        C --> D[MNA Conductance Matrix G & Vector I Build]
+    end
+
+    subgraph Phase 3: Fused Kernel Solver Engine
+        D --> E[DC Operating Point: Node-Voltage Solver]
+        E --> F[Transient ODE Engine: 1st/2nd Order Euler/RK4]
+        F --> G[AC Phasor & Frequency Domain Impedance Z]
+        G --> H[s-Domain Laplace Operator: sL, 1/sC]
+    end
+
+    subgraph Phase 4: Egress & Governance
+        H --> I[Egress Stream Handshake: CUDA Event]
+        I --> J[2-Pass ZDR Memory Purge: 0xAA -> 0x00]
+        J --> K[Deterministic Circuit State Output]
+    end

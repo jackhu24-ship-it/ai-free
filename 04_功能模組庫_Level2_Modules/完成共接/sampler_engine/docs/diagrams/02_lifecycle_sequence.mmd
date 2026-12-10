@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    participant LocalCore as 本機雙大腦 (Ollama ✕ Rust)
+    participant Sampler as 邊緣主動採樣引擎 (Sampler Engine)
+    participant ZDR as 2-Pass 實體清零守護
+    participant Handoff as 暫存器 (handoff.md)
+    participant Cloud as 雲端戰略腦 (Gemini)
+
+    LocalCore->>Sampler: 串流傳遞推論張量與即時信心分數
+    Sampler->>Sampler: 計算預測熵值（Shannon Entropy）與幾何偏離度
+    alt 信心分 >= 0.85 且無物理邊界違背（常態）
+        Sampler->>ZDR: 判定為無價值冗餘樣本，觸發實體抹除
+        ZDR-->>LocalCore: 記憶體 0.00MB 殘留，零延遲繼續推進
+    else 信心分 < 0.85 或觸發 1.35x 剛性阻尼（異常 Edge Case）
+        Sampler->>Sampler: 截取異常點前後 3000ms 原始張量
+        Sampler->>ZDR: 執行敏感隱私脫敏，擦除無關特徵
+        Sampler->>Handoff: 封裝為 5MB 內輕量膠囊寫入暫存器
+        Handoff->>Cloud: 同步回 G 槽母庫真身，簽署 WORM 收執
+        Cloud->>Cloud: 雲端算力自動將樣本加入微調資料集，編譯新 LoRA
+    end

@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    actor Commander as Supreme Commander / Robot Hardware
+    participant Sentinel as Ingress Sentinel (Phase 1)
+    participant SRAM as Triton SRAM Microkernel
+    participant VJEPA as V-JEPA Self-Play Engine
+    participant Governor as 1.35x Damping Governor (Phase 3)
+    participant Vault as 2-Pass ZDR & WORM Vault (Phase 4)
+
+    Commander->>Sentinel: Dispatch Telemetry & Kinematics Frame
+    Sentinel->>Sentinel: Assert Ingress Nonce & VRAM (<50GB)
+    Sentinel->>SRAM: Zero-Copy Load into L1 Shared SRAM Memory
+    SRAM->>SRAM: Run Fused Microkernel (Latency <= 1.85us)
+    SRAM->>VJEPA: Forward Pure Latent Tensor (D=1024)
+    VJEPA->>VJEPA: Self-Play Rollout (Energy Loss Minimization)
+    VJEPA->>Governor: Emit Predicted Next-State & Contact Torques
+    alt Contact Torque > 85Nm or Dynamic Jitter Detected
+        Governor->>Governor: Force Dynamic 1.35x Rigid Damping Jump
+    else Nominal Stable Trajectory
+        Governor->>Governor: Maintain Nominal 1.00x Damping
+    end
+    Governor->>Commander: Stream Real-World Actuation Signal
+    Commander->>Vault: Batch Closure & Execution Complete
+    Vault->>Vault: 2-Pass Bitwise Overwrite (0xAA -> 0x00)
+    Vault-->>Commander: Sign Monotonic Receipt (WORM-VJ2-PASS)

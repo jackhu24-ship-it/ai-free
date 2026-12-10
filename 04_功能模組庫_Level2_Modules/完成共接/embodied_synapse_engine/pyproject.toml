@@ -1,0 +1,53 @@
+# =====================================================================
+# PHANToM Grid - PG-MOD-EMBODIED-SYNAPSE Build & Dependency Manifest
+# Sovereign: Jack Hu
+# Pure ASCII Compliant per Section 3.4.24
+# =====================================================================
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "embodied-synapse-engine"
+version = "1.0.0"
+description = "PHANToM Grid Level 2 Dual-Brain VLA, Microsecond Spinal Reflex & Edge Physics-LoRA Self-Healing Module"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary - PHANToM Grid Sovereign Arsenal" }
+authors = [
+    { name = "Jack Hu", email = "sovereign@phantom-grid.local" }
+]
+keywords = [
+    "embodied-ai",
+    "physical-ai",
+    "vla",
+    "diffusion-policy",
+    "physics-lora",
+    "spinal-reflex",
+    "asil-d",
+    "zdr"
+]
+dependencies = [
+    "pydantic>=2.7.0",
+    "PyYAML>=6.0.1"
+]
+
+[project.optional-dependencies]
+gpu = [
+    "torch>=2.3.0",
+    "numpy>=1.26.0"
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "run_test_task.py"]
+addopts = "-v --tb=short"

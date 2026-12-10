@@ -1,0 +1,44 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: starchain-post-launch-dashboard
+  namespace: production
+  labels:
+    grafana_dashboard: "1"
+    app: customer-demo-scheduler
+data:
+  starchain-post-launch.json: |-
+    {
+      "annotations": {"list": []},
+      "editable": true,
+      "id": 505,
+      "title": "StarChain Post-Launch Stakeholder HUD (Production Live)",
+      "tags": ["starchain", "post-launch", "kpi", "milestone-167"],
+      "panels": [
+        {
+          "title": "Post-Launch SLA Availability",
+          "type": "stat",
+          "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0}
+        },
+        {
+          "title": "P99 E2E Latency (ms)",
+          "type": "gauge",
+          "gridPos": {"h": 4, "w": 6, "x": 6, "y": 0}
+        },
+        {
+          "title": "Customer NPS Score Average",
+          "type": "stat",
+          "gridPos": {"h": 4, "w": 6, "x": 12, "y": 0}
+        },
+        {
+          "title": "PQC FIPS 203/204 Realtime Throughput",
+          "type": "timeseries",
+          "gridPos": {"h": 8, "w": 12, "x": 0, "y": 4}
+        },
+        {
+          "title": "Deep-Space L2 Loss Rate (0.0000%)",
+          "type": "stat",
+          "gridPos": {"h": 4, "w": 6, "x": 18, "y": 0}
+        }
+      ]
+    }

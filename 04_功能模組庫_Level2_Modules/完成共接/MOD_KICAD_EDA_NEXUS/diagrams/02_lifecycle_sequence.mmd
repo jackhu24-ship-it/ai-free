@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    participant Sovereign as 最高統帥 (Brain)
+    participant Runner as 軌道 A: 外殼狀態機 (KiCadRunner)
+    participant Synthesizer as 軌道 B: 網表編譯核 (NetlistSynthesizer)
+    participant DRCGuard as DRC 門禁守衛 (DRCGuardKernel)
+    participant Mechanical as SolidWorks 機構端 (MOD_SOLIDWORKS)
+    participant WORM as WORM 審計保險庫
+
+    Sovereign->>Runner: 傳遞硬體引腳與電氣合約 (task_spec.yaml)
+    Runner->>Synthesizer: _phase1_ingress() 檢核腳位無懸空且純 ASCII
+    Synthesizer->>Synthesizer: _phase2_staging() 生成 .kicad_sch 原理圖網表
+    Synthesizer->>DRCGuard: _phase3_compute() 執行自動佈線與 DRC 電氣間隙分析
+    alt DRC 100% 通過且壓降 <= 0.5V
+        DRCGuard-->>Runner: PASS (DRC 0 Violations)
+        Runner->>Mechanical: 導出標準 3D STEP 檔案以驗證機構干涉
+        Runner->>WORM: _phase4_governance() 簽發 WORM-KICAD 憑證並 2-Pass 清理
+    else 電氣間距不足或短路
+        DRCGuard-->>Runner: 阻尼觸發！啟動 1.35x 線距加寬與絕緣補償
+    end

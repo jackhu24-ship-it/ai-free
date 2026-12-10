@@ -1,0 +1,14 @@
+graph TD
+    Sovereign([最高統帥 Jack Hu / Solo HITL]) -->|Target Torque & Speed Contract| IngressGate[Phase 1: Ingress Torque & ASIL-D Voltage Validation]
+    
+    subgraph MOTOR_FOC_ENGINE [PG-MOD-29-MOTOR Core Pipeline]
+        IngressGate --> ClarkParkTransform[Phase 2: Clark / Park Transform & d-q Decoupling <= 1.85us]
+        ClarkParkTransform --> SVPWMKernel[Phase 3: Space Vector PWM & Thermal Model Observer]
+        
+        SVPWMKernel --> GuardCheck{Over-Current & Thermal Meltdown Guard}
+        GuardCheck -->|Nominal (Torque <= 85Nm / Temp <= 105C)| OutputSink[Phase 4: PWM Gate Inverter Output & WORM Audit]
+        GuardCheck -->|Over-Torque > 85Nm / Over-Temp| ThermalDamp[Trigger 1.35x Torque Damping & ASIL-D E-STOP]
+    end
+
+    ThermalDamp --> ZeroMemory[2-Pass ZDR Memory Purge & 0.00MB Residual]
+    ZeroMemory --> WORM_Log[WORM Cryptographic Receipt]

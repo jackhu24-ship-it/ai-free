@@ -1,0 +1,5 @@
+Metric,Target Boundary,Defense Invariant,Meltdown Threshold
+Latent SRAM Latency,< 2.50 us,Pure Vector Cosine Causal Prediction,> 10.0 us (Fallback CPU)
+VRAM Peak Usage,< 32.0 GB,FP8 Quantized Latent Buffers,> 50.0 GB (Hard Meltdown)
+Zero Dynamic Residue,0.00 MB,0xAA -> 0x00 Double Physical Purge,> 0.00 MB (ZDR Exception)
+Causal Forward Steps,16 Steps,JEPA Energy Minimization Closed-Loop,< 4 Steps (De-correlated)

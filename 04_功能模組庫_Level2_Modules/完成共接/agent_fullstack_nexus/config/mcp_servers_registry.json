@@ -1,0 +1,19 @@
+{
+  "protocol_version": "2026-07-28",
+  "host_isolation_mode": "STRICT_1_TO_1_NO_HISTORY_SHARING",
+  "deprecated_primitives_blocked": ["sampling/createMessage", "roots/list"],
+  "registered_servers": {
+    "local-hardware-mcp": {
+      "transport": "stdio",
+      "allowed_resources": ["telemetry://motor/status"],
+      "allowed_tools": ["set_target_torque"],
+      "max_torque_nm": 85.0
+    },
+    "autocad-bom-mcp": {
+      "transport": "stdio",
+      "allowed_resources": ["cad://harness/9layers"],
+      "allowed_tools": ["verify_orthogonal_layers"],
+      "required_cc": 1
+    }
+  }
+}

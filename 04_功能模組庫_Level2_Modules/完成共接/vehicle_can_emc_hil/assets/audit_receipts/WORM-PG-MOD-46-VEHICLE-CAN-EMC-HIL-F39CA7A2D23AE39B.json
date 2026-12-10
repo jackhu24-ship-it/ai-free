@@ -1,0 +1,51 @@
+{
+  "module_id": "PG-MOD-46-VEHICLE-CAN-EMC-HIL",
+  "version": "3.0.0-SS-OMEGA",
+  "timestamp": 1796314978.6226597,
+  "iso_standards": [
+    "ISO 26262 ASIL-D",
+    "DO-254 DAL-A (TMR 2-out-of-3)",
+    "ECE R10-6th",
+    "ISO 11898-2 CAN-FD",
+    "ISO 7637-2",
+    "ISO 11452-4 BCI"
+  ],
+  "safety_envelope": {
+    "max_allowed_latency_us": 1.85,
+    "watchdog_timeout_ms": 50.0,
+    "vram_limit_gb": 50.0,
+    "damping_factor": 1.35,
+    "zdr_residual_mb": 0.0,
+    "zdr_passes": 3
+  },
+  "audit_log": [
+    {
+      "phase": "INGRESS",
+      "status": "PASS",
+      "v_diff": 0.0,
+      "tmr_voted": true
+    },
+    {
+      "phase": "STAGING",
+      "status": "PASS",
+      "buffer_bytes": 64
+    },
+    {
+      "phase": "COMPUTE",
+      "cycles": 200,
+      "passed": 190,
+      "avg_latency_us": 2.547,
+      "fatigue_eval": {
+        "hard_violations": 0,
+        "comb_peaks_subthreshold": 4,
+        "damage_integral_d": 0.2589,
+        "fatigue_boost_active": false,
+        "effective_damping": 1.35,
+        "requires_countermeasure_upgrade": false,
+        "hysteresis_status": "NOMINAL_SAFE"
+      },
+      "traps_intercepted": 12,
+      "distilled_law": "FREQ_BAND(90-135MHz)::V_POL_DELTA(+7.0dB)::TAIL_LOOP -> NiZn_43_2Turns"
+    }
+  ]
+}

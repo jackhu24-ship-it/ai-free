@@ -1,0 +1,67 @@
+# =====================================================================
+# 真實考題樣本（取自 MASTER_TOURNAMENT_LEDGER.md 現役賽事）
+# 用途：驗證 style_router.py 的判定是否符合賽事本質
+# brief 為官方描述之濃縮版，非逐字轉載
+# =====================================================================
+
+briefs:
+
+  - id: "28"
+    name: "QNX Global Hackathon"
+    platform: devpost
+    duration: 60
+    brief: |
+      Build with QNX real-time RTOS for automotive and safety-critical embedded systems.
+      Requirements: deterministic latency, ISO 26262 ASIL-D functional safety, embedded
+      firmware on a QNX target, hardware integration with sensors and ECU modules.
+      Judges evaluate system architecture, real-time performance measurements, and
+      whether the demo runs on actual hardware. Semiconductor and automotive partners sponsor.
+
+  - id: "34"
+    name: "AGENT STACK 48"
+    platform: lablab
+    duration: 60
+    brief: |
+      48-hour weekend hackathon. Build an AI agent stack: SDK integration, CLI toolchain,
+      tool calling, multi-agent orchestration, and a working repo that judges can run.
+      We care that it actually runs end to end, is reproducible, and ships a build that
+      anyone can install. Prizes from dev tooling sponsors.
+
+  - id: "36"
+    name: "Physical Engineering's Last Exam"
+    platform: kaggle
+    duration: 75
+    brief: |
+      Kaggle competition, $400,000 prize. Solve physical engineering problems: mechanics,
+      thermodynamics, materials, and system modelling. Submit predictions scored on a
+      hidden test set with a public and private leaderboard. Accuracy, RMSE and validation
+      strategy decide the ranking. Teams must document a reproducible pipeline.
+
+  - id: "18"
+    name: "Name That LLM Fingerprinting"
+    platform: kaggle
+    duration: 60
+    brief: |
+      Identify which large language model produced a given text sample. Classification task
+      with 46 classes, scored by accuracy on the leaderboard. Feature engineering on
+      tokenizer artefacts, perplexity signals and stylometric metrics. Public LB feedback,
+      private LB split. $50,000 prize pool.
+
+  - id: "39"
+    name: "Ultimate AI Game Hackathon"
+    platform: lablab
+    duration: 45
+    brief: |
+      Build a playable game in a weekend. Any genre, any engine. Judged on fun, creativity,
+      polish and whether the player wants another round. PS5 Pro prize. Retro, arcade and
+      playful entries are welcome; memes encouraged.
+
+  - id: "42-H"
+    name: "Abu Dhabi Health AI Challenge (護欄測試)"
+    platform: devpost
+    duration: 60
+    brief: |
+      Improve patient triage in hospital emergency departments and support elderly care at
+      home. Healthcare data governance, clinical validation and accessibility are mandatory.
+      Judges include clinicians; solutions must be safe for vulnerable patients and cannot
+      use fear-based or alarming messaging.

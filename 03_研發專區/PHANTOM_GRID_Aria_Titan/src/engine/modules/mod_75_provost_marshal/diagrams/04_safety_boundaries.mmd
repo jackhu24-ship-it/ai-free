@@ -1,0 +1,17 @@
+graph LR
+    subgraph Hollywood_Screen [好萊塢視訊畫面邊界: 1920x1080 / 4K UHD]
+        subgraph Action_Safe_Zone [90% Action Safe: 核心動作與實機畫面]
+            subgraph Title_Safe_Zone [80% Title Safe: 字幕與字模絕對保留區]
+                LowerThird[下三分字模: 兩行上限 / 48pt+ / 高對比描邊]
+            end
+        end
+    end
+
+    subgraph Scripture_Zone [文書天卷版面防衛區]
+        TableBorder[表格左右管道符 | 強制閉合]
+        MermaidGuard[圖表節點括號完整性]
+        CodeFenceGuard[三個反引號嚴格封閉]
+    end
+
+    Action_Safe_Zone --> Title_Safe_Zone
+    Title_Safe_Zone --> LowerThird

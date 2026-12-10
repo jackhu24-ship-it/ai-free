@@ -1,0 +1,71 @@
+<!-- PHANToM Grid :: tpl_split_portal_whatsapp.html v2.0-SS -->
+<!-- 分鏡視覺模板 B：左 65% Web 控制台實錄 / 右 35% WhatsApp QR 雙欄互動 -->
+<!-- Reference: Rule 65 / Rule 184 / VerifiSuit 03:05 Act 3 & Act 7 -->
+
+<div class="split-portal-template">
+  <!-- Left Panel: Web Console -->
+  <div class="left-panel" style="width: 65%; float: left; min-height: 1000px; background: #F8FAFC; padding: 64px;">
+    <h2 class="text-dark-accent" style="color: #0F172a; font-size: 36px; font-weight: 700; margin-bottom: 48px;">
+      {{BRAND_NAME}} Studio
+    </h2>
+    
+    <div class="qr-section" style="background: white; padding: 48px; border-radius: 8px; margin-bottom: 64px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+      <h3 class="text-dark-accent" style="color: #0F172a; font-size: 28px; font-weight: 700; margin-bottom: 32px;">
+        網頁驗證入口
+      </h3>
+      <div class="qr-code" style="width: 200px; height: 200px; background: #F1F5F9; border-radius: 8px; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+        <span class="qr-dot" style="width: 20px; height: 20px; background: #000; border-radius: 50%; display: inline-block; margin: 2px;"></span>
+      </div>
+      <p class="text-muted" style="color: #475569; text-align: center; margin-top: 24px; font-size: 18px;">
+        點擊掃碼啟動驗證流程
+      </p>
+    </div>
+
+    <div class="action-btn" style="background: #2563eb; color: white; padding: 20px 40px; border: none; border-radius: 8px; font-size: 24px; font-weight: 700; width: 100%; cursor: pointer; margin-top: 32px;">
+      Verify on WhatsApp
+    </div>
+  </div>
+
+  <!-- Right Panel: WhatsApp Simulation -->
+  <div class="right-panel" style="width: 35%; float: left; min-height: 1000px; background: #FFFFFF; padding: 64px; border-left: 1px solid #E2E8F0;">
+    <h2 class="text-dark-accent" style="color: #0F172a; font-size: 36px; font-weight: 700; margin-bottom: 48px;">
+      即時 WhatsApp 驗證
+    </h2>
+
+    <div class="chat-history" style="height: 500px; overflow-y: auto; background: #F8FAFC; padding: 32px; border-radius: 8px; margin-bottom: 48px;">
+      <!-- Chat messages would be rendered here -->
+      <div class="msg system" style="color: #64748b; font-size: 18px; margin-bottom: 24px;">
+        請輸入「Start verification」啟動驗證流程
+      </div>
+      <div class="msg user" style="color: #1e293b; font-size: 18px; margin-bottom: 24px; text-align: right;">
+        Start verification
+      </div>
+      <div class="msg assistant" style="color: #059669; font-size: 18px; margin-bottom: 24px; border-left: 3px solid #10B981; padding-left: 16px;">
+        憑證驗證已完成！狀態：驗證翡翠綠 #10B981
+      </div>
+    </div>
+
+    <div class="status-indicator" style="background: #F0F9FF; padding: 24px; border-radius: 8px; text-align: center; border: 1px solid #10B981;">
+      <div class="status-dot" style="width: 12px; height: 12px; background: #10B981; border-radius: 50%; margin: 0 auto 12px;"></div>
+      <div class="status-text" style="color: #0F172a; font-size: 20px; font-weight: 700;">驗證通過</div>
+    </div>
+  </div>
+
+  <style>
+  .split-portal-template { font-family: 'Inter', 'SF Pro Display', 'PingFang TC', sans-serif; position: relative; }
+  .text-muted { color: #64748b; }
+  .chat-history { font-size: 18px; }
+  .msg { margin-bottom: 16px; padding: 8px 12px; border-radius: 4px; }
+  .msg.system { background: #F1F5F9; }
+  .msg.user { background: #E2E8F0; text-align: right; color: #1e293b; }
+  .msg.assistant { background: #F0F9FF; }
+  .status-indicator { margin-top: 32px; }
+
+/* SCENES JSON PLACEHOLDER: 外部系統可在此處注入場景配置
+   範例：{{SCENES_JSON}} = {
+     "act3": {"template": "B", "qrEnabled": true},
+     "act7": {"template": "B", "verificationComplete": true}
+   }*/
+  .status-dot { float: left; margin-right: 16px; }
+  </style>
+</div>

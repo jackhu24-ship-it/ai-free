@@ -1,0 +1,21 @@
+{
+  "gemini_models": {
+    "weekly_limit_remaining_pct": 69,
+    "five_hour_limit_remaining_pct": 74,
+    "five_hour_used_pct": 26,
+    "weekly_used_pct": 31,
+    "refresh_in": "3 hours, 20 minutes",
+    "weekly_refresh_in": "6 days, 12 hours"
+  },
+  "claude_and_gpt_models": {
+    "weekly_limit_remaining_pct": 37,
+    "five_hour_limit_remaining_pct": 100
+  },
+  "active_executor_model": "Gemini 4 Hydrogen Extra High",
+  "active_brain_slot": 4,
+  "active_brain_name": "Groq 14.4K Free Commercial (Priority #1 • GPT-OSS 120B)",
+  "session_turn_count": 528,
+  "paid_cloud_actual_calls": 26,
+  "last_synced_timestamp": 1795315800.0,
+  "sync_source": "ANTIGRAVITY_IDE_SETTINGS_GROUND_TRUTH"
+}

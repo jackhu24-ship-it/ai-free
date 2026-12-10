@@ -1,0 +1,16 @@
+# QwQ-32B Local Edge Brain Configuration
+# 本地單卡 24GB 開源推理與代碼引擎配置
+
+brain:
+  name: "QwQ-32B-Preview"
+  provider: "Ollama / vLLM Local Engine"
+  model_id: "qwq:32b-preview-q4_K_M"
+  device: "cuda:0"
+  vram_footprint_gb: 19.5             # 佔用顯存 < 20GB，嚴格受限於單卡 24GB
+  context_length: 32768
+  temperature: 0.1
+
+offline_policy:
+  network_access: false               # 100% 離線運行，杜絕任何隱私外洩
+  token_cost_usd: 0.00                # 本地硬體自給，0 商業 Token 消耗
+  zdr_cleanup_enabled: true

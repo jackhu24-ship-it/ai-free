@@ -1,0 +1,9 @@
+{
+  "module": "global_macro_integration",
+  "module_id": "PG-MOD-27-MACRO-CLOSURE",
+  "status": "ALL_GREEN_SEALED",
+  "nominal_50_cycles_ms": 3.2876000041142106,
+  "synaptic_lora_final_loss": 0.004023943828396585,
+  "zdr_residual_mb": 0.0,
+  "worm_seal": "WORM-MACRO-141D550B"
+}

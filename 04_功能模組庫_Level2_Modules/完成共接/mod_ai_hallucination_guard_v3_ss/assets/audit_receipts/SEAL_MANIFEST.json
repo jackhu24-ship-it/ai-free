@@ -1,0 +1,107 @@
+{
+  "module_id": "PG-MOD-88-HALLUCINATION-GUARD",
+  "alias": "MOD_AI_HALLUCINATION_GUARD_V3_SS",
+  "version": "v3.0-SS",
+  "generated_utc": "20261206T021108Z",
+  "files": 24,
+  "total_bytes": 228172,
+  "entries": {
+    "assets/audit_receipts/CERTIFICATE_PG88V3.json": {
+      "sha256": "0c7586760b39331dbd9b938fc0955cc2a2d8a2028a1823269633556df4d3314b",
+      "bytes": 1946
+    },
+    "assets/audit_receipts/DISTILL_WORM_RECEIPT.json": {
+      "sha256": "2242e44ae3f2768ab2c084265cc9816838d58196b80a2e1385488306e911d695",
+      "bytes": 532
+    },
+    "assets/audit_receipts/distilled_skills_ss.jsonl": {
+      "sha256": "f865312413ab459b003c15426ce1416b63fdc60b5bfb4f6274b372f7bddaf170",
+      "bytes": 3026
+    },
+    "assets/cover_image.png": {
+      "sha256": "a0f05350d456a40a88d025b4f98acc991bb5d91ddb9f8dbc2b6419a86b363f4b",
+      "bytes": 109742
+    },
+    "config/task_spec.yaml": {
+      "sha256": "a0754aebfc78149877006302b1f4d5ef8a75a5e1f88a194c1acac64e2f99e9e3",
+      "bytes": 1676
+    },
+    "diagrams/01_topology.mmd": {
+      "sha256": "50b38843a46285f23d80533d01b89d19ba983cacf6816dbe4d27406cd748174c",
+      "bytes": 888
+    },
+    "diagrams/02_sequence.mmd": {
+      "sha256": "7624be5578dcf3b2a9c60256b39865a5aed6bcf4f14443a36b5671e31b17a1d8",
+      "bytes": 808
+    },
+    "diagrams/03_state_damping.mmd": {
+      "sha256": "6cd408fb95d445ae2d38231ecb70464ff38fd69704dcd0be6b3f071f04305541",
+      "bytes": 695
+    },
+    "diagrams/04_safety_boundaries.mmd": {
+      "sha256": "2a25eac88c185c4574d6cfb795c1e8f798432a759a675a2a1d40c88ff105d67a",
+      "bytes": 769
+    },
+    "docs/ARCHITECTURE_WHITEPAPER.md": {
+      "sha256": "de83c54449efa25228296999034290002fcf2180ee354993f3c6259fb22afd46",
+      "bytes": 6202
+    },
+    "docs/CHANGELOG_V3.md": {
+      "sha256": "ef48e84499b030eed7a80444b999c846df91e83e26652b2683ed63b91bf33c3b",
+      "bytes": 2859
+    },
+    "docs/CHECKLIST_AND_PROMPT_TEMPLATES.md": {
+      "sha256": "d332b813d10e0e9aa4d327355d40170ed389ff7d86f4461389c9c423a2e54f7d",
+      "bytes": 5373
+    },
+    "docs/SPEC_EN_PURE_ASCII.md": {
+      "sha256": "f13fdc5f7c16d000d31ce1d0dcc4c9f54053f6bc337058d9cebd71fb676a5e0b",
+      "bytes": 2631
+    },
+    "docs/TABLE_01_DEFENSE_MATRIX.md": {
+      "sha256": "3ee619b167eaa650bd5106db6986ae6dd1e1eb40f891c2e33299f0954a72c3e1",
+      "bytes": 2274
+    },
+    "README.md": {
+      "sha256": "eec441022ac57c57f863941c38238bb9eccf0d53823eb9d262c692aad1b66f24",
+      "bytes": 3242
+    },
+    "scripts/seal_v3_ss.py": {
+      "sha256": "296f944fc62ff683c47e327ccf1821c29957c567e91a1ff778809570467cf84a",
+      "bytes": 30065
+    },
+    "src/__init__.py": {
+      "sha256": "26dfcd5b9a4a29ac12ce86cc32fa87f0982d259b9175894f89725e31fcfda597",
+      "bytes": 34
+    },
+    "src/engine/__init__.py": {
+      "sha256": "89fb5433391e57bd1a61040361407ce964fee893cbe9bb92f9769a12aaaabee6",
+      "bytes": 38
+    },
+    "src/engine/runner.py": {
+      "sha256": "488b37bb880b047aac47565e66322f849ecdb7ee201e47a002f2a1850a00c373",
+      "bytes": 6728
+    },
+    "src/kernels/__init__.py": {
+      "sha256": "47fabb172fb069bbdedb16a0c4b74b20cf5f73f80554ac4a15e5f82372a239a4",
+      "bytes": 58
+    },
+    "src/kernels/hallucination_guard_kernel.py": {
+      "sha256": "7164a4ed58c8e4f45477ac53629632018e2b34f84cf616cf31789ca3216373b8",
+      "bytes": 27396
+    },
+    "src/kernels/three_domain_cert.py": {
+      "sha256": "b0dc0d5f149783dae0bb52a8f5426897b4d692ea9133a9dcd3bc5bd7d5650fcc",
+      "bytes": 4078
+    },
+    "tests/run_test_task.py": {
+      "sha256": "5d8c2b3f855033c9b045448df6ffedbff4f6fe18272b635fd77850535e6d6435",
+      "bytes": 5901
+    },
+    "tests/test_closure.py": {
+      "sha256": "3f9db52ae2e2490258baee6a01cb092c274adfed9526b8d2ae372c4d08128f61",
+      "bytes": 11211
+    }
+  },
+  "manifest_sha256": "6cf71eadeceb0d1e9f784053e13a8040963866ed0bc5de321429091d2cedd7e9"
+}

@@ -1,0 +1,7 @@
+flowchart LR
+    SYM["LLM Symbolic Tool Call"] --> RAW{"Attempts Raw Voltage/Register Write?"}
+    RAW -->|"Yes"| BLOCK["Hard Block by Symbolic Tool Boundary"]
+    RAW -->|"No"| WATCHDOG["Deterministic Hardware Watchdog (<=12m/s, <=85Nm)"]
+    WATCHDOG --> VAULT["Pre-ZDR Sanitized Hardware Wisdom Vault"]
+    BLOCK --> ZDR["2-Pass ZDR Physical Wipe (0xAA->0x00 = 0.00MB)"]
+    VAULT --> ZDR

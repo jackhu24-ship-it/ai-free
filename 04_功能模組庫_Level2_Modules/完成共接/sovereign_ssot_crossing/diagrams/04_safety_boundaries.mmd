@@ -1,0 +1,15 @@
+graph LR
+    subgraph Untrusted_Input [External & Cloud Sync Noise]
+        IN[Raw Payload / G-Drive File Lock]
+    end
+    subgraph Local_NVMe_Enclave [C:/phantom_ssot_local ASIL-D Enclave]
+        G1[Data-vs-Instructions Guard]
+        G2[8% Sovereign Gate >= 0.95]
+        G3[DO-254 DAL-A TMR Voter & 1.35x Damping]
+        G4[3-Pass DoD ZDR 0xAA->0x55->0x00]
+    end
+    subgraph Cold_Archive [G:/260803_opencode Read-Only Mirror]
+        ARC[Cross-River Snapshot & WORM Ledger]
+    end
+    IN --> G1 --> G2 --> G3 --> G4
+    G3 -.->|Only on CROSS_RIVER| ARC

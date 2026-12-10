@@ -1,0 +1,5 @@
+task_id: "MOD_74_MACRO_TOPOLOGY_VERIFICATION"
+max_macro_nodes: 4
+max_bandwidth_nodes: 5
+max_visible_arrows: 3
+nominal_full_modules: 11

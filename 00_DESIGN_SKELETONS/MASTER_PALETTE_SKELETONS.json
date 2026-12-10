@@ -1,0 +1,437 @@
+{
+  "skeleton_system": "PHANToM_GRID_DESIGN_SKELETONS",
+  "version": "4.0.0",
+  "unified_location": "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\00_DESIGN_SKELETONS",
+  "base_themes": {
+    "01_FORGE_BLUEPRINT": {
+      "name": "工程藍圖灰橘 (R&D / Technical Spec)",
+      "mode": "light",
+      "ratios": {
+        "background_60": "#F4F3EF",
+        "primary_20": "#1F2428",
+        "secondary_15": "#B45309",
+        "accent_5": "#EA580C"
+      },
+      "text_primary": "#16181A",
+      "text_muted": "#4B5563"
+    },
+    "02_CRIMSON_VOID": {
+      "name": "深空血紅黑金 (Combat / Dark Mode)",
+      "mode": "dark",
+      "ratios": {
+        "background_55": "#0B0E14",
+        "primary_25": "#8B1E24",
+        "secondary_15": "#C89D54",
+        "accent_5": "#A5F3FC"
+      },
+      "text_primary": "#F8FAFC",
+      "text_muted": "#94A3B8"
+    },
+    "03_AURELIAN_FLEET": {
+      "name": "聖殿白金海軍藍 (Flagship / High-Command)",
+      "mode": "light",
+      "ratios": {
+        "background_50": "#F8FAFC",
+        "primary_25": "#D97706",
+        "secondary_20": "#0F172A",
+        "accent_5": "#38BDF8"
+      },
+      "text_primary": "#0F172A",
+      "text_muted": "#475569"
+    },
+    "04_SYLVAN_BIOSPHERE": {
+      "name": "生態穹頂白綠金 (Bio-Tech / Organic)",
+      "mode": "light",
+      "ratios": {
+        "background_50": "#FAF8F5",
+        "primary_25": "#0F766E",
+        "secondary_20": "#B48A4E",
+        "accent_5": "#10B981"
+      },
+      "text_primary": "#134E4A",
+      "text_muted": "#57534E"
+    },
+    "05_OBSIDIAN_PLASMA": {
+      "name": "黑曜金電漿版 (Luxury / Brand Reveal)",
+      "mode": "dark",
+      "ratios": {
+        "background_55": "#111318",
+        "primary_25": "#C5A059",
+        "secondary_15": "#2A2F3A",
+        "accent_5": "#60A5FA"
+      },
+      "text_primary": "#F9FAFB",
+      "text_muted": "#9CA3AF"
+    }
+  },
+  "deck_profiles": {
+    "COMMERCIAL_12_PAGE": {
+      "name": "商業 12 頁簡報專用色板 (Commercial 12-Page Deck)",
+      "rhythm": "75% Light (9 pages) / 25% Dark (3 pages: P01, P07, P12)",
+      "tokens": {
+        "light_canvas_ceramic": "#F8FAFC",
+        "light_canvas_parchment": "#F4F3EF",
+        "light_canvas_ivory": "#FAF8F5",
+        "light_card_opaque": "#FFFFFF",
+        "light_card_border": "#E2E8F0",
+        "light_primary_navy": "#0F172A",
+        "light_primary_iron": "#1F2428",
+        "light_secondary_gold": "#B48A4E",
+        "light_accent_emerald": "#0F766E",
+        "light_accent_orange": "#EA580C",
+        "light_accent_plasma": "#38BDF8",
+        "dark_canvas_obsidian": "#111318",
+        "dark_card_carbon": "#1E222B",
+        "dark_primary_champagne": "#C5A059",
+        "dark_accent_plasma": "#38BDF8"
+      },
+      "page_mapping": {
+        "P01": {
+          "section": "Cover: Brand & Vision",
+          "mode": "dark",
+          "bg": "#111318",
+          "primary": "#F8FAFC",
+          "accent": "#C5A059"
+        },
+        "P02": {
+          "section": "Market Pain Points",
+          "mode": "light",
+          "bg": "#F4F3EF",
+          "primary": "#1F2428",
+          "accent": "#EA580C"
+        },
+        "P03": {
+          "section": "Solution Overview",
+          "mode": "light",
+          "bg": "#F8FAFC",
+          "primary": "#0F172A",
+          "accent": "#B48A4E"
+        },
+        "P04": {
+          "section": "Core Features & Modules",
+          "mode": "light",
+          "bg": "#F8FAFC",
+          "primary": "#0F172A",
+          "accent": "#38BDF8"
+        },
+        "P05": {
+          "section": "Technical Moat & Architecture",
+          "mode": "light",
+          "bg": "#F4F3EF",
+          "primary": "#1F2428",
+          "accent": "#EA580C"
+        },
+        "P06": {
+          "section": "Product Showcase / Use Cases",
+          "mode": "light",
+          "bg": "#F8FAFC",
+          "primary": "#0F172A",
+          "accent": "#B48A4E"
+        },
+        "P07": {
+          "section": "Turning Point: Flagship Manifesto",
+          "mode": "dark",
+          "bg": "#111318",
+          "primary": "#C5A059",
+          "accent": "#38BDF8"
+        },
+        "P08": {
+          "section": "Business Model & Pricing",
+          "mode": "light",
+          "bg": "#F8FAFC",
+          "primary": "#0F172A",
+          "accent": "#D97706"
+        },
+        "P09": {
+          "section": "Market Size & Growth (TAM)",
+          "mode": "light",
+          "bg": "#FAF8F5",
+          "primary": "#0F766E",
+          "accent": "#B48A4E"
+        },
+        "P10": {
+          "section": "Competitive Matrix",
+          "mode": "light",
+          "bg": "#F4F3EF",
+          "primary": "#0F172A",
+          "accent": "#10B981"
+        },
+        "P11": {
+          "section": "Team & Roadmap",
+          "mode": "light",
+          "bg": "#F8FAFC",
+          "primary": "#B48A4E",
+          "accent": "#0F172A"
+        },
+        "P12": {
+          "section": "Closing: Partnership & CTA",
+          "mode": "dark",
+          "bg": "#111318",
+          "primary": "#F8FAFC",
+          "accent": "#C5A059"
+        }
+      }
+    },
+    "HACKATHON_10_PAGE_DARK_OPS": {
+      "name": "黑方 10 頁黑客松專用色板 (Dark-Ops 10-Page Hackathon Pitch)",
+      "rhythm": "100% Full Dark-Ops Mode",
+      "language_rule": "Strictly English only for official hackathon deliverables",
+      "tokens": {
+        "canvas_void_black": "#0B0E14",
+        "canvas_obsidian_black": "#111318",
+        "card_terminal_opaque": "#161B26",
+        "card_border_slate": "#2A3241",
+        "frame_temple_gold": "#C89D54",
+        "semantic_alert_crimson": "#DC2626",
+        "semantic_shield_crimson": "#8B1E24",
+        "semantic_benchmark_orange": "#EA580C",
+        "semantic_core_plasma": "#38BDF8",
+        "semantic_cta_ice": "#A5F3FC",
+        "semantic_verified_jade": "#10B981"
+      },
+      "page_mapping": {
+        "P01": {
+          "section": "COVER: Project Codename & Hook",
+          "bg": "#0B0E14",
+          "primary": "#C89D54",
+          "accent": "#38BDF8"
+        },
+        "P02": {
+          "section": "THE PROBLEM: Critical Bottleneck",
+          "bg": "#0B0E14",
+          "primary": "#DC2626",
+          "accent": "#8B1E24"
+        },
+        "P03": {
+          "section": "THE SOLUTION: Autonomous Engine",
+          "bg": "#111318",
+          "primary": "#38BDF8",
+          "accent": "#C89D54"
+        },
+        "P04": {
+          "section": "SYSTEM ARCHITECTURE: Spec-First",
+          "bg": "#111318",
+          "primary": "#38BDF8",
+          "accent": "#161B26"
+        },
+        "P05": {
+          "section": "CORE INNOVATION: Under the Hood",
+          "bg": "#0B0E14",
+          "primary": "#EA580C",
+          "accent": "#C89D54"
+        },
+        "P06": {
+          "section": "LIVE DEMO: Real-Time Execution",
+          "bg": "#0B0E14",
+          "primary": "#10B981",
+          "accent": "#38BDF8"
+        },
+        "P07": {
+          "section": "BENCHMARKS: Latency & Throughput",
+          "bg": "#111318",
+          "primary": "#EA580C",
+          "accent": "#10B981"
+        },
+        "P08": {
+          "section": "SECURITY & VERIFICATION: Zero-Defect",
+          "bg": "#0B0E14",
+          "primary": "#10B981",
+          "accent": "#8B1E24"
+        },
+        "P09": {
+          "section": "SCALABILITY & ROADMAP: Multi-Track",
+          "bg": "#111318",
+          "primary": "#C89D54",
+          "accent": "#38BDF8"
+        },
+        "P10": {
+          "section": "ENDGAME: Repo, Live URL & CTA",
+          "bg": "#0B0E14",
+          "primary": "#C89D54",
+          "accent": "#A5F3FC"
+        }
+      }
+    }
+  },
+  "typography_and_subtitles": {
+    "presentation_fonts": {
+      "L1_faction_title": {
+        "family": "Cinzel, Trajan Pro, serif",
+        "weight": 700,
+        "transform": "uppercase",
+        "letter_spacing": "0.05em"
+      },
+      "L2_section_label": {
+        "family": "DIN 1451, Montserrat, sans-serif",
+        "weight": 700,
+        "transform": "uppercase",
+        "letter_spacing": "0.15em"
+      },
+      "L3_technical_spec": {
+        "family": "Share Tech Mono, JetBrains Mono, monospace",
+        "weight": 400,
+        "transform": "uppercase",
+        "letter_spacing": "0.08em"
+      }
+    },
+    "short_form_video_subtitle": {
+      "family": "Montserrat ExtraBold, Nunito Black, sans-serif",
+      "fill": "#FFFFFF",
+      "stroke_color": "#000000",
+      "stroke_width_px": 6,
+      "drop_shadow": "0px 4px 12px rgba(0, 0, 0, 0.85)",
+      "safe_zone_y_percent": "68% - 78%",
+      "max_lines": 3,
+      "max_words_per_line": 4
+    }
+  },
+  "layout_guardrails": {
+    "opaque_pill_badges": true,
+    "card_header_max_px": 36,
+    "card_horizontal_padding_min_px": 16,
+    "demo_header_min_px": 48
+  },
+  "total_palette_schemes": 17,
+  "atomic_base_tokens_count": 5,
+  "composite_combos_count": 12,
+  "composite_combos": {
+    "A_LIFECYCLE_RHYTHM_COMBOS": {
+      "COMMERCIAL_FLAGSHIP_COMBO": {
+        "name": "商務旗艦混搭 (03 聖殿白金 × 05 黑曜金)",
+        "formula": "75% Light (03 Aurelian) + 25% Dark (05 Obsidian)",
+        "canvas_base": "#F8FAFC",
+        "turning_point_canvas": "#111318",
+        "primary_accent": "#C5A059",
+        "sub_accent": "#38BDF8",
+        "use_case": "高階企業提案、商業 12 頁簡報、高信任感產品發布"
+      },
+      "HARDCORE_GEEK_COMBO": {
+        "name": "硬核極客混搭 (01 工程藍圖 × 05 黑曜電漿)",
+        "formula": "R&D Specs (01 Forge) + Live Demo (05 Obsidian Plasma)",
+        "canvas_base": "#F4F3EF",
+        "demo_canvas": "#111318",
+        "primary_accent": "#EA580C",
+        "plasma_accent": "#60A5FA",
+        "use_case": "技術白皮書平時研發 + 路演一鍵切換終端機 Demo 模式"
+      },
+      "RED_BLUE_DEFENSE_COMBO": {
+        "name": "紅藍攻防演練 (02 深空血紅 × 03 聖殿白金)",
+        "formula": "Red-Team Attack (02 Crimson) vs Blue-Team Defense (03 Aurelian)",
+        "attack_canvas": "#0B0E14",
+        "attack_primary": "#8B1E24",
+        "defense_canvas": "#F8FAFC",
+        "defense_primary": "#0F172A",
+        "gold_bridge": "#C89D54",
+        "use_case": "高張力紅隊滲透、資安防衛對決、競品致命弱點突破"
+      }
+    },
+    "B_SINGLE_PAGE_SEMANTIC_COMBOS": {
+      "HACKATHON_DARK_OPS_COMBO": {
+        "name": "黑方黑客松全能板 (05 黑曜基底 + 02 血紅 + 01 熾橘 + 04 翡翠)",
+        "formula": "Base 70% (#111318/#0B0E14) + Semantic 30% (#DC2626, #EA580C, #38BDF8, #10B981)",
+        "canvas": "#0B0E14",
+        "opaque_card": "#161B26",
+        "alert_red": "#DC2626",
+        "telemetry_orange": "#EA580C",
+        "core_plasma": "#38BDF8",
+        "verified_green": "#10B981",
+        "use_case": "黑客松路演、極客攻堅、實機跑分、零缺陷驗收頁"
+      },
+      "ENGINEERING_WAR_ROOM_COMBO": {
+        "name": "亮色工程戰情板 (01 羊皮白基底 + 02 血紅紅線 + 04 祖母綠安全區)",
+        "formula": "60% Parchment White + 30% Gunmetal Structure + 10% Status Line",
+        "canvas": "#F4F3EF",
+        "structure_iron": "#1F2428",
+        "red_line_meltdown": "#8B1E24",
+        "normal_green_zone": "#0F766E",
+        "use_case": "系統架構圖、VRAM 顯存熔斷邊界、硬體在環 (HIL) 監控"
+      },
+      "ESG_SMART_MANUFACTURING_COMBO": {
+        "name": "ESG 智慧製造板 (01 槍鐵灰 × 04 生態祖母綠)",
+        "formula": "50% Ivory Surface + 30% Industrial Gunmetal + 20% Emerald Energy",
+        "canvas": "#FAF8F5",
+        "industrial_iron": "#1F2428",
+        "green_energy": "#0F766E",
+        "brass_hardware": "#B48A4E",
+        "use_case": "重工業硬體製造、智慧工廠、零碳排微電網、工業4.0"
+      },
+      "BIOTECH_FINTECH_COMBO": {
+        "name": "生醫金融科技板 (03 聖殿白金 × 04 生態祖母綠)",
+        "formula": "60% Ceramic White + 25% Emerald Growth + 15% Baroque Gold",
+        "canvas": "#F8FAFC",
+        "header_navy": "#0F172A",
+        "growth_emerald": "#0F766E",
+        "prestige_gold": "#D97706",
+        "use_case": "健康醫療、合成生物、企業 SaaS 財報、永續基金路演"
+      },
+      "AI_COMPUTE_OVERCLOCK_COMBO": {
+        "name": "AI 算力超頻板 (02 深空黑基底 + 01 熾橘高負載 + 05 電漿冷卻)",
+        "formula": "70% Void Dark + 20% Furnace High-Load + 10% Cryo-Cooling",
+        "canvas": "#0B0E14",
+        "overclock_furnace": "#EA580C",
+        "cooling_plasma": "#60A5FA",
+        "gold_chassis": "#C89D54",
+        "use_case": "GPU/VRAM 顯存動態氣囊、CUDA 算子超頻、散熱遙測"
+      }
+    },
+    "C_KEYWORD_DISPATCH_RULES": {
+      "TRIGGER_SPEC_BLUEPRINT": {
+        "keywords": [
+          "規格",
+          "藍圖",
+          "架構",
+          "白皮書",
+          "Spec",
+          "Architecture",
+          "Engineering",
+          "CAD"
+        ],
+        "target_palette": "01_FORGE_BLUEPRINT",
+        "visual_style": "羊皮白底 (#F4F3EF) + 槍鐵灰架構 + 熾橘數據條 (#EA580C)"
+      },
+      "TRIGGER_COMMERCIAL_PITCH": {
+        "keywords": [
+          "商業",
+          "融資",
+          "發布",
+          "旗艦",
+          "Pitch",
+          "Commercial",
+          "Roadshow",
+          "Sovereign"
+        ],
+        "target_palette": "COMMERCIAL_12_PAGE",
+        "visual_style": "聖殿白金明亮基底 (#F8FAFC) + 黑曜金尊榮轉折與封底 (#111318)"
+      },
+      "TRIGGER_HACKATHON_DEMO": {
+        "keywords": [
+          "黑客松",
+          "攻防",
+          "跑分",
+          "Demo",
+          "Hackathon",
+          "RedTeam",
+          "Benchmark",
+          "Terminal"
+        ],
+        "target_palette": "HACKATHON_10_PAGE_DARK_OPS",
+        "visual_style": "全暗黑基底 (#0B0E14) + 紅/橘/藍/綠四態語義霓虹光"
+      },
+      "TRIGGER_BIO_SUSTAINABILITY": {
+        "keywords": [
+          "永續",
+          "生醫",
+          "能源",
+          "增長",
+          "Bio",
+          "ESG",
+          "Green",
+          "Health",
+          "Ecology"
+        ],
+        "target_palette": "BIOTECH_FINTECH_COMBO",
+        "visual_style": "象牙陶瓷白 (#FAF8F5) + 祖母綠圖表 (#0F766E) + 巴洛克金框 (#D97706)"
+      }
+    }
+  }
+}

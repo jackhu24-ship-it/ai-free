@@ -1,0 +1,4 @@
+graph TD
+    A["Phase 1: Ingress Tensor Boundary"] --> B["Phase 2: Memory Staging & Scratchpad"]
+    B --> C["Phase 3: Fused Kernel Compute Engine (1.35x Damping)"]
+    C --> D["Phase 4: Egress & Governance (2-Pass ZDR & WORM Seal)"]

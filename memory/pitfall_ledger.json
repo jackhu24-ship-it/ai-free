@@ -1,0 +1,153 @@
+[
+  {
+    "id": "TRAP-SEC-3.4.28",
+    "error_sig": "KeyError: damping / damping_scalar",
+    "pattern_check": "['damping']",
+    "lesson": "Use compatible dict lookup: res.get('damping_scalar', res.get('damping', 1.0))",
+    "hits_prevented": 1,
+    "recorded_at": "2026-11-25 02:59:45"
+  },
+  {
+    "id": "TRAP-SEC-3.4.29",
+    "error_sig": "Stale __pycache__ import after file overwrite",
+    "pattern_check": "import test_closure",
+    "lesson": "Never import freshly overwritten test files in-process; always invoke via subprocess.run([sys.executable, ...])",
+    "hits_prevented": 0,
+    "recorded_at": "2026-11-25 02:59:45"
+  },
+  {
+    "id": "TRAP-168AE992",
+    "source_task": "test_task",
+    "error_sig": "KeyError: 'damping' at <LOCAL_PATH>",
+    "pattern_check": "KeyError",
+    "lesson": "Auto-captured failure on test_task: verify inputs/imports before rerun (KeyError: 'damping' at <LOCAL_PATH>)",
+    "hits_prevented": 0,
+    "recorded_at": "2026-11-25 03:00:11"
+  },
+  {
+    "id": "TRAP-MOBILE-LAN-HUD-01",
+    "pitfall_id": "PITFALL-104",
+    "error_sig": "Mobile 5G / Search-bar mistyping / Full-width colon port access failure",
+    "pattern_check": "5G_LAN_CONFLICT | FULLWIDTH_COLON | SEARCH_INPUT_CONFUSION",
+    "lesson": "Mobile Wi-Fi Remote Invariant: 1) Handset MUST connect to SAME LAN Wi-Fi (Disable 5G cellular); 2) Enter URL into browser top Address Bar instead of Search box; 3) Use pure ASCII half-width colon and standard 4-digit port (http://<LAN_IP>:9091/hud).",
+    "hits_prevented": 0,
+    "recorded_at": "2026-11-25 09:21:57"
+  },
+  {
+    "id": "TRAP-AUDIO-ECHO-LOOP-01",
+    "pitfall_id": "PITFALL-105",
+    "error_sig": "Microphone captures speaker playback / Ambient voice misattributed as Sovereign command",
+    "pattern_check": "SPEECH_ECHO_MISATTRIBUTION | CLOSED_MOUTH_AMBIENT_NOISE",
+    "lesson": "Three-fold lock: 1) Physical MAR lip-sync (MAR > 0.15 required); 2) Cosine voiceprint verification (>= 82% against DPAPI vault); 3) STT software mute during TTS playback window + 300ms tail buffer.",
+    "hits_prevented": 1,
+    "recorded_at": "2026-11-26 03:15:30"
+  },
+  {
+    "id": "TRAP-VISION-WEB-DISCONNECT-02",
+    "pitfall_id": "PITFALL-106",
+    "error_sig": "Webcam stream rendered locally on canvas but never dispatched to backend; LLM lacked web search",
+    "pattern_check": "CANVAS_LOCAL_ONLY | ISOLATED_LLM_NO_WEB",
+    "lesson": "Dual-ingress pipeline: On user prompt, auto-capture 320x240 JPEG Base64 + Wikipedia OpenSearch / DuckDuckGo grounding before Groq 14.4K LPU synthesis.",
+    "hits_prevented": 1,
+    "recorded_at": "2026-11-26 03:15:30"
+  },
+  {
+    "id": "TRAP-POWERSHELL-VAR-EXPANSION-03",
+    "pitfall_id": "PITFALL-107",
+    "error_sig": "PowerShell -Command double-quoted string strips/expands $variables prematurely into empty strings",
+    "pattern_check": "POWERSHELL_INLINE_DOUBLE_QUOTE_VAR",
+    "lesson": "Never interpolate shell variables inside double-quoted powershell -Command; write dedicated Python runner scripts with subprocess/pathlib.",
+    "hits_prevented": 1,
+    "recorded_at": "2026-11-26 03:15:30"
+  },
+  {
+    "id": "TRAP-VIDEO-AUDIO-TIMELINE-DRIFT-04",
+    "pitfall_id": "PITFALL-108",
+    "error_sig": "Re-recording speech for mispronounced words changes duration, breaking animation and subtitle synchronization",
+    "pattern_check": "VOICE_RETAKE_TIMELINE_SHIFT",
+    "lesson": "Use ffmpeg atempo duration-ratio time-stretcher to lock retake audio to original duration within <= 10ms tolerance; use 4x2 contact sheet for instant visual audit (Rule 172).",
+    "hits_prevented": 1,
+    "recorded_at": "2026-11-26 03:15:30"
+  },
+  {
+    "id": "TRAP-MOTION-DETERMINISTIC-SEEK-05",
+    "pitfall_id": "PITFALL-109",
+    "error_sig": "Relying on setInterval / requestAnimationFrame / CSS keyframes causes frame-skipping and timeline desync during video seek/export",
+    "pattern_check": "ASYNC_TICKER_IN_RENDER_FRAME | NON_DETERMINISTIC_TIME",
+    "lesson": "Enforce seek-driven architecture: renderAt(t) where all camera transforms, wire geometries, and text opacities are strict pure functions of time t. GSAP timeline coordinates t with paused: true.",
+    "hits_prevented": 1,
+    "recorded_at": "2026-11-26 13:26:11"
+  },
+  {
+    "id": "TRAP-THREEJS-SPATIAL-PROJECTION-CLIP-06",
+    "pitfall_id": "PITFALL-110",
+    "error_sig": "Projecting 3D coordinates to 2D HTML tags without z-buffer check causes labels behind camera (z >= 1) to invert and cross-project onto screen",
+    "pattern_check": "THREEJS_PROJECT_WITHOUT_Z_CLIP | PHANTOM_SCREEN_LABELS",
+    "lesson": "Always verify PV.z < 1 after v3.project(camera); if PV.z >= 1, immediately force opacity: 0 to suppress inverted projection artifacts during close-up camera dives.",
+    "hits_prevented": 1,
+    "recorded_at": "2026-11-26 13:26:11"
+  },
+  {
+    "id": "TRAP-WORKTREE-OVERWRITE-MASTER-07",
+    "pitfall_id": "PITFALL-111",
+    "error_sig": "Worktree folder recursively copied over master SSOT wiping out latest codebase / DNS drop causes unhandled network failure",
+    "pattern_check": "WORKTREE_RECURSIVE_OVERWRITE | ENOTFOUND_OFFLINE_CRASH",
+    "lesson": "Worktree is subordinate staging sandbox only; master sync strictly restricted to execute_pawn_sync.py with timestamp checks and .crossing_tmp atomic swap. Offline network failures must safely yield to local SSOT (Rule 252).",
+    "hits_prevented": 1,
+    "recorded_at": "2026-11-26 15:16:42"
+  },
+  {
+    "id": "TRAP-BIOMETRIC-GIT-EXPOSURE-08",
+    "pitfall_id": "PITFALL-112",
+    "error_sig": "Git status/add exposes sovereign biometric files (jack face jpg, voiceprint, facial landmarks) or 99_ cold snapshot to public git repo",
+    "pattern_check": "sovereign_jack_face | voiceprint | facial_landmarks | 99_本機SSOT",
+    "lesson": "Enforce Rule 253 Sovereign Biometric Privacy and Cold Snapshot Physical Firewall in .gitignore. Git exposure count must strictly equal 0.",
+    "hits_prevented": 1,
+    "recorded_at": "2026-11-26 21:47:05"
+  },
+  {
+    "id": "TRAP-POWERSHELL-CHAIN-OPERATOR-09",
+    "pitfall_id": "PITFALL-113",
+    "error_sig": "ParserError: The token && is not a valid statement separator in PowerShell 5.1 inline command",
+    "pattern_check": "powershell.*&&",
+    "lesson": "In Windows PowerShell environments, strictly use semicolon ; as statement separator instead of bash-style &&, or wrap logic in Python scripts.",
+    "hits_prevented": 1,
+    "recorded_at": "2026-11-26 21:47:05"
+  },
+  {
+    "id": "TRAP-PDF-PAGE-IMBALANCE-10",
+    "pitfall_id": "PITFALL-114",
+    "error_sig": "ReportLab automatic flow creates unbalanced 2-page manual (Page 1 1838 chars, Page 2 357 chars with severed tables and orphan text)",
+    "pattern_check": "PDF_PAGE_IMBALANCE_ORPHAN",
+    "lesson": "Enforce Rule 172 craftsmanship audit: insert explicit PageBreak() at logical boundaries to maintain a 45%-55% balanced character ratio across pages.",
+    "hits_prevented": 1,
+    "recorded_at": "2026-11-26 21:47:05"
+  },
+  {
+    "id": "TRAP-FFI-DLL-PATH-01",
+    "pitfall_id": "PITFALL-125",
+    "error_sig": "FileNotFoundError: Could not find ffi_tensor_bridge.dll in candidate paths",
+    "root_cause": "Relative Path(__file__).resolve().parent.parent resolved to src rather than root",
+    "armor_rule": "Rule 276 / Multi-Level Candidate Matrix Dynamic Probe",
+    "zdr_certified": true,
+    "timestamp": "2026-11-28 04:51:00"
+  },
+  {
+    "id": "TRAP-HUD-OVERLAY-OCCLUSION-01",
+    "pitfall_id": "PITFALL-126",
+    "error_sig": "Floating HUD Card Viewport Occlusion of Nodes 03, 04, 06",
+    "root_cause": "Fixed position floating dock lacked folding and hiding state machine",
+    "armor_rule": "Rule 277 / Triple Evacuation Floating Panel Standard",
+    "zdr_certified": true,
+    "timestamp": "2026-11-28 04:51:00"
+  },
+  {
+    "id": "TRAP-POST-HOC-DOCKING-DEBT-01",
+    "pitfall_id": "PITFALL-127",
+    "error_sig": "Orphan module accumulation and technical debt from disconnected creation and docking",
+    "root_cause": "Decoupling module manufacturing from immediate system integration",
+    "armor_rule": "Rule 272 / Manufacture-is-Docking 5-Step Continuous Pipeline",
+    "zdr_certified": true,
+    "timestamp": "2026-11-28 04:51:00"
+  }
+]

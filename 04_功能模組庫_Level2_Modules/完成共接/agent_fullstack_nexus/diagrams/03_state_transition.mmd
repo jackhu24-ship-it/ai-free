@@ -1,0 +1,17 @@
+stateDiagram-v2
+    [*] --> AGENT_INIT : Initialize TypedDict Contract & Mirror Sandbox
+    AGENT_INIT --> MCP_NEGOTIATED : Complete MCP 2026-07-28 1-to-1 server/discover
+    MCP_NEGOTIATED --> DUAL_BRAIN_ACTIVE : System 2 (1-5Hz) + System 1 (10-50Hz) + Rust (1000Hz)
+
+    state DUAL_BRAIN_ACTIVE {
+        [*] --> Nominal_Execution
+        Nominal_Execution --> Residual_Drift : Thermal/Wear Drift 0.05 < e(t) <= 0.25
+        Residual_Drift --> Edge_Self_Healing : Static SRAM (<=2MB) Physics-LoRA (r=4, alpha=8)
+        Edge_Self_Healing --> Nominal_Execution : Loss < 0.05, Hot-Swap Feedforward Vector
+    }
+
+    DUAL_BRAIN_ACTIVE --> HARDWARE_TRIP : Loop >= 5 / VRAM >= 50GB / Torque > 85Nm
+    HARDWARE_TRIP --> DAMPING_BRAKE : <=1.85us Cut PWM + 1.35x Rigid Damping Lock
+    DAMPING_BRAKE --> ZDR_PURGED : Pre-ZDR Cognitive Staging + 2-Pass 0xAA->0x00 Wipe
+    DUAL_BRAIN_ACTIVE --> ZDR_PURGED : Nominal Mission Closure
+    ZDR_PURGED --> [*] : Residual = 0.00MB & SHA-256 WORM Sealed

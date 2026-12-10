@@ -1,0 +1,129 @@
+{
+  "version": "5.3.0",
+  "standard": "PHANToM_GRID_STD_VIDEO_1440P_QHD_WITH_SKELETON_PALETTES",
+  "master_resolution": {
+    "width": 2560,
+    "height": 1440
+  },
+  "skeleton_palettes": {
+    "SKIN_ALGO_CYAN": {
+      "track": "algorithm_cli_devtools",
+      "default_template": "TEMPLATE-01-TERMINAL-LOGS",
+      "canvas_background": "#0B0F19",
+      "card_surface": "#111827",
+      "terminal_active_block": "#102037",
+      "primary_accent": "#00E5FF",
+      "secondary_accent": "#38BDF8",
+      "left_wing_tag": "#F97316",
+      "success_telemetry": "#10B981",
+      "warning_gate": "#F59E0B",
+      "danger_meltdown": "#EF4444",
+      "primary_text": "#FFFFFF",
+      "secondary_text": "#E2E8F0",
+      "muted_text": "#94A3B8"
+    },
+    "SKIN_SPATIAL_EMERALD": {
+      "track": "spatial_robotics_telemetry",
+      "default_template": "TEMPLATE-02-DYNAMIC-HUD",
+      "canvas_background": "#0B0F19",
+      "card_surface": "#111827",
+      "terminal_active_block": "#102037",
+      "primary_accent": "#00E5FF",
+      "secondary_accent": "#38BDF8",
+      "subtitle_border": "#00F0FF",
+      "success_telemetry": "#10B981",
+      "warning_gate": "#F59E0B",
+      "danger_meltdown": "#EF4444",
+      "primary_text": "#FFFFFF",
+      "secondary_text": "#E2E8F0",
+      "muted_text": "#64748B"
+    },
+    "SKIN_SECURITY_CRIMSON": {
+      "track": "security_chaos_redblue",
+      "default_template": "TEMPLATE-03-CHAOS-ARENA",
+      "canvas_background": "#090D16",
+      "card_surface": "#131826",
+      "terminal_active_block": "#1E1B2E",
+      "primary_accent": "#EF4444",
+      "secondary_accent": "#00F0FF",
+      "subtitle_border": "#EF4444",
+      "success_telemetry": "#10B981",
+      "warning_gate": "#F59E0B",
+      "danger_meltdown": "#DC2626",
+      "primary_text": "#FFFFFF",
+      "secondary_text": "#E2E8F0",
+      "muted_text": "#94A3B8"
+    },
+    "SKIN_KEYNOTE_AMBER": {
+      "track": "governance_keynote_roi",
+      "default_template": "TEMPLATE-04-STORY-CANVAS",
+      "canvas_background": "#0B0F19",
+      "card_surface": "#111827",
+      "terminal_active_block": "#1C1917",
+      "primary_accent": "#F59E0B",
+      "secondary_accent": "#00E5FF",
+      "subtitle_border": "#F59E0B",
+      "success_telemetry": "#10B981",
+      "warning_gate": "#FBBF24",
+      "danger_meltdown": "#EF4444",
+      "primary_text": "#FFFFFF",
+      "secondary_text": "#F1F5F9",
+      "muted_text": "#94A3B8"
+    }
+  },
+  "templates": {
+    "TEMPLATE-01-TERMINAL-LOGS": {
+      "left_terminal": {
+        "title_pt": 30,
+        "log_font": "Consolas",
+        "log_pt": 25,
+        "vertical_step_px": 70,
+        "active_bg": "#102037"
+      },
+      "right_telemetry_cards": {
+        "card_count": 4,
+        "metric_pt": 36,
+        "vertical_gap_px": 20
+      },
+      "bottom_subtitle_zone": {
+        "left_orange_tag_pt": 25,
+        "right_audio_tag_pt": 20,
+        "center_transcript_pt": 42,
+        "single_line_only": true,
+        "commander_nameplate_pt": 28
+      }
+    },
+    "TEMPLATE-02-DYNAMIC-HUD": {
+      "left_column_ratio": 0.55,
+      "right_column_ratio": 0.45,
+      "left_focus_cards": {
+        "step_tag_px": 24,
+        "h1_px": 54,
+        "h2_px": 28,
+        "active_left_border_px": 10,
+        "active_title_px": 32,
+        "active_body_px": 26,
+        "active_line_height": 1.4,
+        "active_padding_px": 48,
+        "inactive_opacity": 0.55
+      },
+      "right_telemetry_hud": {
+        "header_px": 28,
+        "pulse_hz": 60,
+        "section_title_px": 24,
+        "hud_lbl_px": 26,
+        "hud_val_px": 32,
+        "oscilloscope_width_px": 800,
+        "oscilloscope_height_px": 48,
+        "vram_limit_gb": 50.0,
+        "zdr_target_mb": 0.0,
+        "verified_badge_px": 24
+      },
+      "bottom_streamer_bar": {
+        "border_css": "2px solid #00f0ff",
+        "narration_badge_px": 28,
+        "caption_px": 38
+      }
+    }
+  }
+}

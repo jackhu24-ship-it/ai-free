@@ -1,0 +1,22 @@
+module_id: "PG-MOD-28-KICAD"
+module_name: "MOD_KICAD_EDA_NEXUS"
+title_zh: "PHANToM Grid KiCad 開源 EDA 自動化網表轉譯與 PCB 雙軌合成模組"
+title_en: "KiCad Open-Source EDA Netlist Translation & PCB Fabrication Nexus"
+version: "1.0.0"
+authority: "COMMANDER JACK HU ✕ EXECUTIVE SECRETARY XIAOMI"
+
+electrical_specs:
+  max_voltage_v: 24.0
+  max_current_a: 15.0
+  max_voltage_drop_v: 0.50
+  min_trace_clearance_mm: 0.20
+  min_trace_width_mm: 0.25
+  impedance_tolerance_percent: 10.0
+
+compliance_invariants:
+  spec_first: true
+  vram_ceiling_gb: 50.0
+  zdr_zero_residue_mb: 0.000000
+  rigid_damping_scalar: 1.35
+  sub_us_latency_limit_us: 1.85
+  pure_ascii_only: true

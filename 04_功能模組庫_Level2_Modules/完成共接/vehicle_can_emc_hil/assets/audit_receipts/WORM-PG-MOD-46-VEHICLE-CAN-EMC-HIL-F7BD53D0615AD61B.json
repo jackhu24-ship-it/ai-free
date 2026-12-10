@@ -1,0 +1,36 @@
+{
+  "module_id": "PG-MOD-46-VEHICLE-CAN-EMC-HIL",
+  "version": "1.0.0-SOVEREIGN",
+  "timestamp": 1795899779.1945226,
+  "iso_standards": [
+    "ISO 26262 ASIL-D",
+    "ISO 11898-2 CAN-FD",
+    "ISO 7637-2",
+    "ISO 11452-4 BCI"
+  ],
+  "safety_envelope": {
+    "max_allowed_latency_us": 1.85,
+    "watchdog_timeout_ms": 50.0,
+    "vram_limit_gb": 50.0,
+    "damping_factor": 1.35,
+    "zdr_residual_mb": 0.0
+  },
+  "audit_log": [
+    {
+      "phase": "INGRESS",
+      "status": "PASS",
+      "bias_v_diff": 0.0
+    },
+    {
+      "phase": "STAGING",
+      "status": "PASS",
+      "buffer_bytes": 64
+    },
+    {
+      "phase": "COMPUTE",
+      "cycles": 200,
+      "passed": 190,
+      "avg_latency_us": 1.038
+    }
+  ]
+}

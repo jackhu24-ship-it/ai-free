@@ -1,0 +1,23 @@
+{
+  "module_id": "PG-MOD-43-REAL-HARDWARE-HIL",
+  "timestamp_utc": "2026-11-18T19:04:09Z",
+  "physical_gpu_telemetry": {
+    "hardware_detected": false,
+    "source": "PHYSICAL_NVML_SMI",
+    "error": "[WinError 2] \u7cfb\u7d71\u627e\u4e0d\u5230\u6307\u5b9a\u7684\u6a94\u6848\u3002",
+    "devices": []
+  },
+  "physical_can_telemetry": {
+    "can_connected": false,
+    "channel": "can0",
+    "reason": "[WinError 10047] \u4f7f\u7528\u4e86\u4e00\u500b\u8207\u8981\u6c42\u7684\u901a\u8a0a\u5354\u5b9a\u4e0d\u76f8\u5bb9\u7684\u4f4d\u5740\u3002"
+  },
+  "peak_temp_c": 0.0,
+  "peak_vram_gb": 0.0,
+  "damping_scalar": 1.0,
+  "estop_triggered": false,
+  "safety_eval_latency_us": 371543.3,
+  "zdr_verified": true,
+  "residual_mb": 0.0,
+  "worm_hardware_seal": "WORM-REAL-HW-F68B8B1DB268E461"
+}

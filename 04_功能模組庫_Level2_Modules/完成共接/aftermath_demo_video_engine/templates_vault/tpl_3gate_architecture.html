@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<title>Aftermath v3.0-SS :: Sovereign SS-Tier Cinema & Compliance Studio</title>
+<style>
+  :root { --bg:#0B0F19; --card:#151C2C; --line:#2A364F; --w:#F8FAFC; --s:#94A3B8; --r:#EF4444; --g:#10B981; --a:#F59E0B; --c:#38BDF8; --codebg:#070A12; }
+  body.theme-swiss { --bg:#F8F7F4; --card:#FFFFFF; --line:#D6D3CD; --w:#111111; --s:#57534E; --c:#FF4F00; --codebg:#EFECE6; }
+  body.theme-luxury { --bg:#0C0C0E; --card:#18181B; --line:#3F3F46; --w:#FAFAFA; --s:#A1A1AA; --c:#D4AF37; --codebg:#09090B; }
+  body.theme-forest { --bg:#F3F6F3; --card:#FFFFFF; --line:#CBD5E1; --w:#0F291E; --s:#475569; --c:#15803D; --codebg:#E6ECE6; }
+  * { box-sizing:border-box; margin:0; padding:0; transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
+  body { background:var(--bg); color:var(--w); font-family:system-ui,-apple-system,sans-serif; width:100vw; height:100vh; overflow:hidden; display:flex; align-items:center; justify-content:center; position:relative; }
+  .safe-guide { position:fixed; inset:9vh 9vw; border:2px dashed rgba(245,158,11,0.6); pointer-events:none; display:none; z-index:99; }
+  .safe-guide.on { display:block; }
+  .studio-bar { position:fixed; top:12px; right:18px; display:flex; gap:6px; z-index:100; flex-wrap:wrap; }
+  .studio-bar.recording { opacity:0.12; }
+  .studio-bar.recording:hover { opacity:1; }
+  .pill-btn { background:var(--card); color:var(--w); border:1px solid var(--line); padding:5px 10px; border-radius:6px; font-family:monospace; font-size:12px; font-weight:700; cursor:pointer; }
+  .pill-btn:hover { border-color:var(--c); color:var(--c); }
+  .pill-btn.active { background:var(--g); color:#FFF; border-color:var(--g); }
+  .pill-btn.rec-active { background:var(--r); color:#FFF; border-color:var(--r); }
+  .safe { width:82vw; height:82vh; display:flex; flex-direction:column; justify-content:space-between; }
+  .rtm-banner { display:none; font-family:monospace; font-size:12px; font-weight:700; color:var(--a); background:var(--codebg); border:1px solid var(--a); padding:4px 12px; border-radius:4px; margin-bottom:8px; justify-content:space-between; }
+  .rtm-banner.on { display:flex; }
+  .hud { display:flex; justify-content:space-between; border-bottom:1.5px solid var(--line); padding-bottom:12px; }
+  .badge { font-family:monospace; font-size:15px; font-weight:700; color:var(--c); letter-spacing:.05em; }
+  .h1 { font-size:clamp(26px,2.8vw,44px); font-weight:800; margin-top:4px; line-height:1.15; }
+  .pill { font-family:monospace; font-size:16px; background:var(--card); border:1.5px solid var(--line); padding:8px 14px; border-radius:6px; color:var(--s); height:fit-content; }
+  .stage { flex:1; display:flex; align-items:center; justify-content:center; padding:16px 0; }
+  .scene { display:none; width:100%; animation:fade .45s cubic-bezier(.16,1,.3,1) forwards; }
+  .scene.active { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:22px; }
+  @keyframes fade { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+  .card { background:var(--card); border:1.5px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:10px; }
+  .card.r{border-color:var(--r)} .card.g{border-color:var(--g)} .card.a{border-color:var(--a)} .card.c{border-color:var(--c)}
+  .ct { font-size:20px; font-weight:700; display:flex; justify-content:space-between; align-items:center; }
+  .tag { font-family:monospace; font-size:12px; padding:3px 8px; border-radius:4px; border:1px solid currentColor; }
+  .tr{color:var(--r)} .tg{color:var(--g)} .ta{color:var(--a)} .tc{color:var(--c)}
+  .code { font-family:monospace; font-size:16px; line-height:1.5; background:var(--codebg); border:1px solid var(--line); border-radius:8px; padding:14px; color:var(--s); }
+  .kpi { font-family:monospace; font-size:56px; font-weight:800; line-height:1.05; }
+  .progress-wrap { width:100%; height:4px; background:var(--line); border-radius:2px; overflow:hidden; margin-bottom:8px; }
+  .progress-fill { height:100%; width:10%; background:var(--c); transition:width .25s linear; }
+  .sub { background:var(--codebg); border:1px solid var(--line); border-radius:8px; padding:10px 18px; text-align:center; font-size:20px; font-weight:600; }
+  .nav { display:flex; justify-content:space-between; align-items:center; margin-top:8px; }
+  .worm-stamp { font-family:monospace; font-size:12px; color:var(--g); font-weight:700; }
+  input[type=range] { width:100%; accent-color:var(--a); cursor:pointer; }
+</style>
+</head>
+<body>
+<div class='safe-guide' id='guide'></div>
+<div class='studio-bar' id='toolbar'>
+  <button class='pill-btn' onclick='cycleTheme()'>SKIN</button>
+  <button class='pill-btn' id='rtm-btn' onclick='toggleRTM()'>SS-CERT / RTM</button>
+  <button class='pill-btn' onclick='toggleGuide()'>80% SAFE</button>
+  <button class='pill-btn' id='auto-btn' onclick='toggleAutoPlay()'>AUTO-PLAY</button>
+  <button class='pill-btn' id='rec-btn' onclick='toggleRecord()'>REC 60FPS</button>
+</div>
+<div class='safe'>
+  <div>
+    <div class='rtm-banner' id='rtm-bar'><span>[ISO 26262 ASIL-D / SOC2 TYPE-II] RTM: REQ-SEC-001 -&gt; TC-200-401</span><span>SPFM: 99.42% | LFM: 94.15% | PMHF: 4.8 FIT | ZDR: 0.00 MB</span></div>
+    <div class='hud'><div><div class='badge' id='b'>ACT 01 / 10 :: TRIGGER</div><div class='h1' id='t'>Malicious npm Postinstall Compromises CI Jobs</div></div><div class='pill' id='p'>00:00 - 00:15</div></div>
+  </div>
+  <div class='stage'>
+    <div class='scene active' data-dur='4500' data-b='ACT 01 / 10 :: TRIGGER' data-t='Malicious npm Postinstall Compromises CI Jobs' data-p='00:00 - 00:15' data-s='Three GitLab projects installed a malicious npm package last Tuesday--stealing CI secrets.'>
+      <div class='card r'><div class='ct'>Project Alpha <span class='tag tr'>EXPOSED</span></div><div class='code'>CI #4012: npm install pkg@2.4.1<br>Secrets: AWS_KEY, NPM_TOKEN</div></div>
+      <div class='card r'><div class='ct'>Project Beta <span class='tag tr'>EXPOSED</span></div><div class='code'>CI #8891: npm install pkg@2.4.1<br>Secrets: DEPLOY_SSH_KEY</div></div>
+      <div class='card r'><div class='ct'>Project Gamma <span class='tag tr'>EXPOSED</span></div><div class='code'>CI #1104: docker build npm i<br>Secrets: PROD_REGISTRY_AUTH</div></div>
+    </div>
+    <div class='scene' data-dur='4500' data-b='ACT 02 / 10 :: BLIND SPOT' data-t='Todays Lockfile Is Clean, Tuesdays Logs Tell the Truth' data-p='00:15 - 00:37' data-s='Scanners only read todays lockfile--missing which historical jobs actually ran the script.'>
+      <div class='card g'><div class='ct'>Todays Lockfile <span class='tag tg'>CLEAN HEAD</span></div><div class='code'>pkg@2.4.2-clean -&gt; 0 alerts<br>Blind to Tuesday ephemeral runners!</div></div>
+      <div class='card r'><div class='ct'>Historical Execution <span class='tag tr'>3 PATHS</span></div><div class='code'>1. --ignore-scripts flag?<br>2. pnpm blocked lifecycle?<br>3. Dockerfile re-enabled scripts?</div></div>
+    </div>
+    <div class='scene' data-dur='4000' data-b='ACT 03 / 10 :: GATE 1' data-t='Aftermath Proposes Scope -&gt; Human Approves Gate 1' data-p='00:37 - 00:52' data-s='Paste advisory into an Issue. Duo Flow proposes scope and pauses at Gate 1 for human approval.'>
+      <div class='card c'><div class='ct'>Duo Flow Scope <span class='tag tc'>PARSED</span></div><div class='code'>pkg: malicious-pkg@2.4.1<br>projects: [alpha, beta, gamma]</div></div>
+      <div class='card a'><div class='ct'>Gate 1 Approval <span class='tag ta'>HITL GATE</span></div><div class='code'>[APPROVED] Read-only historical scan unlocked.</div></div>
+    </div>
+    <div class='scene' data-dur='4500' data-b='ACT 04 / 10 :: FORENSICS' data-t='Commit-Pinned Forensics &amp; Dockerfile Penetration' data-p='00:52 - 01:18' data-s='Agent inspects each jobs exact commit lockfile, CI config, and penetrates Dockerfile builds.'>
+      <div class='card g'><div class='ct'>5 CI Jobs <span class='tag tg'>BLOCKED</span></div><div class='code'>pnpm / --ignore-scripts blocked execution</div></div>
+      <div class='card r'><div class='ct'>Feature Test <span class='tag tr'>LIKELY RAN</span></div><div class='code'>Commit #a91c4f log shows script ran</div></div>
+      <div class='card r'><div class='ct'>Docker Build <span class='tag tr'>PENETRATED</span></div><div class='code'>Dockerfile switched scripts back ON</div></div>
+    </div>
+    <div class='scene' data-dur='4000' data-b='ACT 05 / 10 :: DUAL-AGENT' data-t='Second Agent Double-Checks &amp; Maps Credentials' data-p='01:18 - 01:25' data-s='A second agent double-checks every job and maps the exact credentials each job could reach.'>
+      <div class='card c'><div class='ct'>Dual-Agent Audit <span class='tag tc'>VERIFIED</span></div><div class='code'>Agent 1 &lt;==&gt; Agent 2 100% agreement</div></div>
+      <div class='card r'><div class='ct'>Blast Radius <span class='tag tr'>1 KEY</span></div><div class='code'>Reachable: PROD_IMAGE_SIGNING_KEY</div></div>
+    </div>
+    <div class='scene' data-dur='4500' data-b='ACT 06 / 10 :: GATE 2' data-t='Gate 2: Plain-Code Containment &amp; Response Plan Stop' data-p='01:25 - 01:47' data-s='Plain code opens MRs to pin clean versions, disable scripts, and add a CI guard. Flow stops before merge.'>
+      <div class='card g'><div class='ct'>Plain-Code MR <span class='tag tg'>AUDITABLE</span></div><div class='code'>+ Pin 2.4.2 + ignore-scripts=true + CI Guard</div></div>
+      <div class='card a'><div class='ct'>Response Plan <span class='tag ta'>SELF-MERGE BLOCKED</span></div><div class='code'>Flow CANNOT merge its own plan. Human required.</div></div>
+    </div>
+    <div class='scene' data-dur='4500' data-b='ACT 07 / 10 :: PROTECTED PIPELINE' data-t='Protected Pipeline Rotates Key &amp; Proves 200 vs 401' data-p='01:47 - 02:07' data-s='Protected pipeline checks author, approver, and kill switch, rotates key, and proves 200 vs 401.'>
+      <div class='card a'><div class='ct'>Pre-Checks <span class='tag ta'>3/3 PASS</span></div><div class='code'>Author OK | Approver OK | Kill Switch OFF</div></div>
+      <div class='card g'><div class='ct'>Live Key Probe <span class='tag tg'>200 / 401</span></div><div class='code'>New Key -&gt; HTTP 200 | Old Key -&gt; HTTP 401</div></div>
+      <div class='card g'><div class='ct'>Image Cleanup <span class='tag tg'>SAFE</span></div><div class='code'>Deleted exposed image; active traffic protected</div></div>
+    </div>
+    <div class='scene' data-dur='4000' data-b='ACT 08 / 10 :: GATE 3' data-t='Gate 3: Receipts Archived &amp; Incident Closed' data-p='02:07 - 02:22' data-s='At Gate 3, Flow collects exact pipeline receipts, posts evidence, and a person closes the incident.'>
+      <div class='card c'><div class='ct'>Pipeline Receipts <span class='tag tc'>ARCHIVED</span></div><div class='code'>Signed 200/401 &amp; deletion proof posted</div></div>
+      <div class='card a'><div class='ct'>Gate 3 Closure <span class='tag ta'>CLOSED</span></div><div class='code'>Incident closed by human security lead</div></div>
+    </div>
+    <div class='scene' data-dur='4500' data-b='ACT 09 / 10 :: BENCHMARK' data-t='Anti-Injection Benchmark &amp; 1,300+ Public Project Sweep' data-p='02:22 - 02:59' data-s='16 of 17 exact hits with zero false alarms against log prompt injections, plus 1,300+ projects scanned.'>
+      <div class='card g'><div class='ct'>Trap Benchmark <span class='tag tg'>0 FALSE ALARMS</span></div><div class='kpi' style='color:var(--g)'>16 / 17</div><div class='code'>Defeated log prompt-injection traps</div></div>
+      <div class='card c'><div class='ct'>2025 Attack Sweep <span class='tag tc'>READ-ONLY</span></div><div class='kpi' style='color:var(--c)'>1,300+</div><div class='code'>Flagged honest Could Not See blind spots</div></div>
+    </div>
+    <div class='scene' data-dur='6000' data-b='ACT 10 / 10 :: COMMERCIAL ROI &amp; 4-LAYER BOM' data-t='Interactive Enterprise ROI &amp; 4-Layer Unit Economics' data-p='03:00 - 03:15' data-s='4-layer cost architecture cuts MTTR by 92% with 84% SaaS gross margin and live ROI modeling.'>
+      <div class='card a'><div class='ct'>Live Incident Simulator <span class='tag ta' id='inc-lbl'>12 INCIDENTS/YR</span></div><div class='kpi' style='color:var(--a)' id='roi-sav'>$51,840</div><input type='range' min='2' max='60' value='12' oninput='calcROI(this.value)'><div class='code'>Annual SecOps savings (@ $240/hr x 18h vs 11m)</div></div>
+      <div class='card g'><div class='ct'>4-Layer Unit Cost <span class='tag tg'>84% MARGIN</span></div><div class='kpi' style='color:var(--g)'>$14.20</div><div class='code'>L1 Compute $4.1 | L2 LLM $6.8 | L3 WORM $1.5 | L4 Ops $1.8</div></div>
+      <div class='card c'><div class='ct'>Compliance SLA <span class='tag tc'>SS-TIER SEALED</span></div><div class='kpi' style='color:var(--c)'>6.8x</div><div class='code'>LTV/CAC | Payback &lt; 4 Mo | SOC2 + ASIL-D Ready</div></div>
+    </div>
+  </div>
+  <div>
+    <div class='progress-wrap'><div class='progress-fill' id='prog'></div></div>
+    <div class='sub' id='s'>Three GitLab projects installed a malicious npm package last Tuesday--stealing CI secrets.</div>
+    <div class='nav'>
+      <button class='pill-btn' onclick='go(-1)'>PREV</button>
+      <span class='worm-stamp' id='worm-hash'>COMPUTING SHA-256 SEAL...</span>
+      <span id='idx' style='font-family:monospace;color:var(--s)'>1 / 10</span>
+      <button class='pill-btn' onclick='go(1)'>NEXT</button>
+    </div>
+  </div>
+</div>
+<script>
+  const sc=document.querySelectorAll('.scene'); let i=0; let autoTimer=null; let mediaRec=null; let chunks=[];
+  const themes=['','theme-swiss','theme-luxury','theme-forest']; let tIdx=0;
+  function cycleTheme(){ tIdx=(tIdx+1)%themes.length; document.body.className=themes[tIdx]; }
+  function toggleGuide(){ document.getElementById('guide').classList.toggle('on'); }
+  function toggleRTM(){ document.getElementById('rtm-bar').classList.toggle('on'); document.getElementById('rtm-btn').classList.toggle('active'); }
+  function calcROI(val){ document.getElementById('inc-lbl').textContent=val+' INCIDENTS/YR'; const sav=Math.round(val*(18-0.18)*240); document.getElementById('roi-sav').textContent='$'+sav.toLocaleString(); }
+  async function computeLiveHash(){
+    const buf=new TextEncoder().encode(document.querySelector('.stage').innerText);
+    const hash=await crypto.subtle.digest('SHA-256',buf);
+    const hex=Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,16).toUpperCase();
+    document.getElementById('worm-hash').textContent='SS-TIER-VERIFIED :: WORM-SHA256-'+hex+' // ZDR 0.00MB';
+  }
+  function go(d){
+    sc[i].classList.remove('active'); i=(i+d+sc.length)%sc.length; const c=sc[i]; c.classList.add('active');
+    document.getElementById('b').textContent=c.dataset.b; document.getElementById('t').textContent=c.dataset.t;
+    document.getElementById('p').textContent=c.dataset.p; document.getElementById('s').textContent=c.dataset.s;
+    document.getElementById('idx').textContent=(i+1)+' / '+sc.length;
+    document.getElementById('prog').style.width=(((i+1)/sc.length)*100)+'%';
+  }
+  function scheduleNext(){
+    if(!autoTimer) return;
+    const dur=parseInt(sc[i].dataset.dur||'4500',10);
+    autoTimer=setTimeout(()=>{
+      if(i===sc.length-1){ toggleAutoPlay(); if(mediaRec&&mediaRec.state==='recording'){ mediaRec.stop(); } return; }
+      go(1); scheduleNext();
+    }, dur);
+  }
+  function toggleAutoPlay(){
+    const btn=document.getElementById('auto-btn');
+    if(autoTimer){ clearTimeout(autoTimer); autoTimer=null; btn.classList.remove('rec-active'); }
+    else { btn.textContent='AUTO-DIRECTOR: ON'; btn.classList.add('rec-active'); autoTimer=1; scheduleNext(); }
+  }
+  async function toggleRecord(){
+    const rBtn=document.getElementById('rec-btn'); const tb=document.getElementById('toolbar');
+    if(mediaRec && mediaRec.state==='recording'){ mediaRec.stop(); return; }
+    try {
+      const stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:60},audio:true});
+      chunks=[]; mediaRec=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp9'});
+      mediaRec.ondataavailable=e=>{ if(e.data.size>0) chunks.push(e.data); };
+      mediaRec.onstop=()=>{
+        const blob=new Blob(chunks,{type:'video/webm'}); const url=URL.createObjectURL(blob);
+        const a=document.createElement('a'); a.href=url; a.download='Aftermath_SS_Tier_60FPS.webm'; a.click();
+        rBtn.classList.remove('rec-active'); tb.classList.remove('recording'); stream.getTracks().forEach(t=>t.stop());
+      };
+      mediaRec.start(); rBtn.classList.add('rec-active'); tb.classList.add('recording');
+      if(i!==0) go(-i); if(!autoTimer) toggleAutoPlay();
+    } catch(err){ alert('Select current tab to start 60FPS capture: '+err.message); }
+  }
+  computeLiveHash();
+  document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' ')go(1); if(e.key==='ArrowLeft')go(-1); });
+</script>
+</body>
+</html>

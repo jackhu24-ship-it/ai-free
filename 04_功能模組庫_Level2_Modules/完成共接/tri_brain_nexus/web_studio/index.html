@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PHANToM Grid :: Sovereign Tri-Brain HUD Dashboard</title>
+  <style>
+    body { background-color: #0b0f19; color: #e2e8f0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 24px; }
+    .header { display: flex; justify-content: space-between; border-bottom: 2px solid #1e293b; padding-bottom: 16px; margin-bottom: 24px; }
+    .title { font-size: 24px; font-weight: bold; color: #38bdf8; }
+    .badge { padding: 4px 12px; border-radius: 9999px; background: #0284c7; color: white; font-size: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { background: #131b2e; border: 1px solid #1e293b; border-radius: 12px; padding: 20px; }
+    .card-title { font-size: 16px; color: #94a3b8; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .metric { font-size: 32px; font-weight: bold; color: #f8fafc; margin-bottom: 8px; }
+    .status-ok { color: #10b981; font-size: 14px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">⚡ PHANToM Grid :: Tri-Brain Sovereign HUD</div>
+    <div><span class="badge">IEEE 802.1AS LOCKED</span> <span class="badge" style="background:#059669;">ZDR: 0.00MB</span></div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-title">🧠 Cloud Brain (Gemini SSOT)</div>
+      <div class="metric">SPEC-2026.11</div>
+      <div class="status-ok">● SSOT Real-Time Bi-Directional Lock</div>
+    </div>
+    <div class="card">
+      <div class="card-title">👁️ Local Vision (Ollama Core)</div>
+      <div class="metric">99.5% Conf</div>
+      <div class="status-ok">● Card: card_auto_wire_v1 | Active</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🦀 Real-Time Muscle (Rust Core)</div>
+      <div class="metric">1.45 μs</div>
+      <div class="status-ok">● Sub-1.85μs Hard RT | VRAM: 0.05GB</div>
+    </div>
+  </div>
+</body>
+</html>

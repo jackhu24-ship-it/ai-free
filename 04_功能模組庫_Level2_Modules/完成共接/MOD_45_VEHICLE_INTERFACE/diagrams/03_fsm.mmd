@@ -1,0 +1,30 @@
+stateDiagram-v2
+    [*] --> INIT: Power On & Hardware Reset
+
+    INIT --> CALIBRATING: Initialize SHM Ring Buffer & SocketCAN
+    CALIBRATING --> OPERATIONAL: PTP Clock Locked & Watchdog Primed
+
+    state OPERATIONAL {
+        [*] --> NOMINAL_INGRESS
+        NOMINAL_INGRESS --> DISPATCHING: Parse 64B Frame (< 1.85us)
+        DISPATCHING --> FEED_WATCHDOG: Heartbeat Verified (< 50ms)
+        FEED_WATCHDOG --> NOMINAL_INGRESS: Queue Empty
+    }
+
+    OPERATIONAL --> ALERT_JITTER: Frame Jitter > 50us
+    ALERT_JITTER --> OPERATIONAL: 1.35x Damping Applied & Settled
+
+    OPERATIONAL --> SAFE_STATE_LIMP: Watchdog Timeout (Delta > 50ms)
+    SAFE_STATE_LIMP --> OPERATIONAL: Autonomous Agent Restored & Heartbeat Verified
+
+    OPERATIONAL --> BUS_OFF_RECOVERY: TEC > 255 / Line Shorted
+    state BUS_OFF_RECOVERY {
+        [*] --> ISOLATE_CONTROLLER
+        ISOLATE_CONTROLLER --> PULSE_RECESSIVE: Transmit 128x 11-Bit
+        PULSE_RECESSIVE --> VERIFY_ACTIVE: Error Counter Reset
+    }
+    BUS_OFF_RECOVERY --> OPERATIONAL: Bus-Off Cleared
+    BUS_OFF_RECOVERY --> EMERGENCY_ESTOP: Recovery Failed After 3 Retries
+
+    EMERGENCY_ESTOP --> TERMINATED: 2-Pass ZDR (0.00MB) Hardware Purge
+    TERMINATED --> [*]

@@ -1,0 +1,27 @@
+graph TD
+    subgraph HostInput [Host Memory Layer]
+        Q[Query INT8 Vectors]
+        K[Key INT8 Vectors]
+        V[Value INT8 Vectors]
+    end
+
+    subgraph SRAMCore [SRAM L1 Cache Layer]
+        PIN[SRAM 64KB Pinning Buffer]
+        ACC[INT32 Integer Accumulator]
+        SHIFT[Bit-Shift Normalizer]
+    end
+
+    subgraph DefenseGate [ASIL-D Defense Layer]
+        DAMP[1.35x Damping Valve]
+        MELT[50GB VRAM Meltdown Watchdog]
+        ZDR[2-Pass ZDR Zero Residual]
+    end
+
+    Q --> PIN
+    K --> PIN
+    V --> PIN
+    PIN --> ACC
+    ACC --> SHIFT
+    SHIFT --> DAMP
+    DAMP --> MELT
+    MELT --> ZDR

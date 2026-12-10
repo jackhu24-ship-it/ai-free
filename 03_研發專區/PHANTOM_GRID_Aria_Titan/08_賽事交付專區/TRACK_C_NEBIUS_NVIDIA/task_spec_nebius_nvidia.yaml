@@ -1,0 +1,19 @@
+task_id: "PG-TASK-NEBIUS-NVIDIA-2026"
+task_name: "Physical AI & Robotics ASIL-D Edge Orchestration Verification"
+target_environment: "NVIDIA Jetson / Nebius Token Factory Cloud"
+
+thresholds:
+  max_e2e_latency_ms: 16.66             # 60 FPS Automotive Real-time Budget
+  nominal_dispatch_latency_ms: 0.05
+  vram_hard_ceiling_gb: 50.0            # 50GB Hard Fuse
+  vram_warning_level_gb: 45.0
+  rigid_damping_factor: 1.35            # 1.35x Dynamic Damping Pullback
+  quaternion_norm_tolerance: 1.0e-5
+  max_allowable_zdr_residual_mb: 0.000000
+
+test_scenarios:
+  - scenario: "Scenario A: 1,000 Nominal Physical AI Robotic Actuation Cycles"
+    expected_status: "DISPATCHED"
+    expected_damping: 1.0
+  - scenario: "Scenario B: 500 Chaos Injections (Spatial Drift, 50GB VRAM Surge, Actuator Overload)"
+    expected_containment_rate: 100.0

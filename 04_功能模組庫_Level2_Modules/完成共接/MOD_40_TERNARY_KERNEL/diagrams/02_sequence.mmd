@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    participant Client as Application / MCU Core
+    participant Ingress as Ingress & Quantizer
+    participant Kernel as Ternary Addition Kernel
+    participant Guard as Dynamic Range Guard
+    participant Gov as Governance & ZDR
+
+    Client->>Ingress: Provide Activations X & Layer Metadata
+    Ingress->>Kernel: Stream INT8 Activations & Packed Ternary Weights {-1, 0, +1}
+    loop Row-Wise Integer Addition
+        Kernel->>Kernel: Add when W=+1, Subtract when W=-1, Skip when W=0
+    end
+    Kernel->>Guard: Submit Raw Integer Accumulations
+    alt Overflow or Extreme Drift
+        Guard-->>Kernel: Apply 1.35x Quantization Damping
+    else Clean Range
+        Guard-->>Kernel: Approve Output Vector
+    end
+    Kernel->>Client: Return Result (Latency <= 0.85us SLA)
+    Kernel->>Gov: Send Execution Telemetry
+    Gov->>Gov: Execute 2-Pass ZDR (0xAA -> 0x00) Memory Reset (0.00 MB)
+    Gov-->>Client: Issue WORM Audit Receipt

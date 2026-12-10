@@ -1,0 +1,6 @@
+graph TD
+    IN[PG-MOD-43-REAL-HARDWARE-HIL ingress] --> P1[Phase 1 validate]
+    P1 --> P2[Phase 2 consensus]
+    P2 --> P3[Phase 3 compute 1.35x]
+    P3 --> P4[Phase 4 3-Pass ZDR]
+    P4 --> OUT[WORM receipt 0.00 MB]

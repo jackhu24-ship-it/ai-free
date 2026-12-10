@@ -1,0 +1,18 @@
+stateDiagram-v2
+    [*] --> STANDBY: 系統開機初始化
+
+    STANDBY --> INGRESS: 接收統帥高階任務工單
+    INGRESS --> MCTS_SEARCH: 派發至 Tier 1 雙軌樹搜索 (Room 1)
+    MCTS_SEARCH --> GRPO_CHECK: 純規則自省反思驗證 (Room 3)
+    GRPO_CHECK --> Z3_GEOMETRY: 送交 Tier 2 微秒級幾何防破框求解
+    
+    Z3_GEOMETRY --> MCTS_SEARCH: 存在衝突 UNSAT (反例回滾重算)
+    Z3_GEOMETRY --> LEAN4_THEOREM: 幾何滿足 SAT (轉送 Lean 4 數學證明)
+    
+    LEAN4_THEOREM --> MCTS_SEARCH: 形式化失敗 (反例引理回滾重思)
+    LEAN4_THEOREM --> AUDIT_PASS: ASIL-D 零腦裂數學證明 100% 通過
+    
+    AUDIT_PASS --> LATENT_SIMULATION: Tier 3 V-JEPA 特徵空間因果推演 (小於 50GB)
+    LATENT_SIMULATION --> HARDWARE_EXECUTION: Tier 4 Rust/Triton 底層微內核執行
+    HARDWARE_EXECUTION --> ZDR_PURGE: 0xAA -> 0x00 物理清零粉碎
+    ZDR_PURGE --> STANDBY: 回執完成，零殘留待命 (0.00 MB)

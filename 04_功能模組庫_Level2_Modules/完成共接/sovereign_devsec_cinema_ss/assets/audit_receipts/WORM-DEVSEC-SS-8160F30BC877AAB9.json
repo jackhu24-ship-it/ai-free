@@ -1,0 +1,26 @@
+{
+  "ingress_latency_us": 0.3,
+  "passed": false,
+  "verdict": "ERR_INJECTION_OR_BUDGET_REJECT",
+  "hardware_mode": "SIL_MOCK",
+  "damping_scalar": 1.0,
+  "damping": 1.0,
+  "vram_breaker_tripped": false,
+  "tmr_seu_corrected": false,
+  "commander_gate_locked": false,
+  "effective_h1_pt": 48.0,
+  "fmeda": {
+    "spfm_pct": 99.42,
+    "lfm_pct": 94.15,
+    "pmhf_fit": 4.8
+  },
+  "rtm_trace_id": "REQ-DEVSEC-001->TC-SS-001",
+  "distilled_skill_key": "DEVSEC_CINEMA::VISUAL_NODE_BUDGET_EXCEEDED(>5)",
+  "violations": [
+    "VISUAL_NODE_BUDGET_EXCEEDED(>5)"
+  ],
+  "zdr_passes": "0xAA -> 0x55 -> 0x00",
+  "zdr_verified": true,
+  "zdr_residual_mb": 0.0,
+  "worm_receipt_id": "WORM-DEVSEC-SS-8160F30BC877AAB9"
+}

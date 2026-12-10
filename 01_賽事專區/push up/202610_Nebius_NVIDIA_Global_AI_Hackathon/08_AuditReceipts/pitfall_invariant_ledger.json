@@ -1,0 +1,48 @@
+{
+  "version": "2.4.0",
+  "milestone": "Milestone 294",
+  "ratification": {
+    "commander": "COMMANDER JACK HU (SOLO ARCHITECT)",
+    "customs": "EXECUTIVE SECRETARY XIAOMI (CUSTOMS & AUDIT)"
+  },
+  "tournament_id": "202610_Nebius_NVIDIA_Global_AI_Hackathon",
+  "pitfalls": [
+    {
+      "id": "PITFALL-01",
+      "name": "TTS Pronunciation Splitting (Hackathon Glitch)",
+      "rule": "Mandate SAPI XML tag <pron sym='h ae k ax th aa n'>Hackathon</pron>."
+    },
+    {
+      "id": "PITFALL-02",
+      "name": "Header Text Collision",
+      "rule": "Title font <= 40pt, reserve >= 145px breathing space."
+    },
+    {
+      "id": "PITFALL-03",
+      "name": "Static Video Slideshow Trap",
+      "rule": "Mandate dynamic typing stream, live chaos counter, and Nebius/NVIDIA API logs."
+    },
+    {
+      "id": "PITFALL-04",
+      "name": "YouTube Video Privacy Lockout",
+      "rule": "Enforce 'Unlisted' or 'Public'; verify via clean incognito browser window."
+    },
+    {
+      "id": "PITFALL-05",
+      "name": "GitHub Repository Shell & Secret Leaks",
+      "rule": "Root MUST contain LICENSE, README, .env.example, and .gitignore."
+    },
+    {
+      "id": "PITFALL-06",
+      "name": "Devpost Official Submission Form Omission",
+      "rule": "Include mandatory Feedback on Nebius & NVIDIA and select Physical AI Track."
+    },
+    {
+      "id": "PITFALL-07",
+      "name": "Windows Console Encoding & Stale Overwrite",
+      "rule": "sys.stdout.reconfigure(encoding='utf-8') on every script; verify artifact SHA-256."
+    }
+  ],
+  "receipt_id": "PG-RECEIPT-PITFALLS-0x88426377525FC407",
+  "sha256": "88426377525fc407c4ec258327089968bd3dcb5319bb98540df8c6d77e05eaff"
+}

@@ -1,0 +1,24 @@
+graph LR
+    subgraph Zone_Public [非受信任外部區域]
+        WebJudge[評審操作 / 外部請求]
+        ChaosPayload[異常非黃金路徑輸入]
+    end
+
+    subgraph Zone_Isolation [防護與限流隔離牆]
+        RateLimiter[請求頻率與大小限流閥]
+        GoldenRouter[黃金路徑導引濾網]
+    end
+
+    subgraph Zone_Sovereign [PHANToM 核心主權受信任區]
+        CoreRunner[Runner 狀態機]
+        VRAM_Meltdown[50GB 顯存熔斷器]
+        ZDR_Wipe[2-Pass 記憶體物理抹除]
+    end
+
+    WebJudge --> RateLimiter
+    ChaosPayload --> GoldenRouter
+    RateLimiter --> CoreRunner
+    GoldenRouter -->|未註冊路徑| FallbackDegrade[靜態優雅降級回顯]
+    GoldenRouter -->|黃金路徑| CoreRunner
+    CoreRunner --> VRAM_Meltdown
+    VRAM_Meltdown -->|越界異常| ZDR_Wipe

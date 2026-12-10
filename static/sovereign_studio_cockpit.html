@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHANToM GRID :: 統帥實務工程作業工作室 (Sovereign Engineering Studio)</title>
+  <style>
+    :root {
+      --bg: #070B14;
+      --panel: #0E1726;
+      --card: #141F33;
+      --border: #1E2D4A;
+      --gold: #FBBF24;
+      --emerald: #10B981;
+      --cyan: #38BDF8;
+      --rose: #F43F5E;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: rgba(14, 23, 38, 0.95);
+      border-bottom: 2px solid var(--border);
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-icon {
+      font-size: 28px;
+      filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.5));
+    }
+    .brand-text h1 {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-text p {
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .header-badges {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: rgba(30, 45, 74, 0.6);
+      font-weight: 700;
+    }
+    .badge-gold { border-color: var(--gold); color: var(--gold); background: rgba(251, 191, 36, 0.1); }
+    .badge-green { border-color: var(--emerald); color: var(--emerald); background: rgba(16, 185, 129, 0.1); }
+
+    main {
+      flex: 1;
+      padding: 24px 28px;
+      max-width: 1440px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .stat-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+    .stat-title {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .stat-num {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--cyan);
+    }
+    .stat-tag { font-size: 12px; color: var(--emerald); font-weight: 600; }
+
+    .category-section {
+      margin-bottom: 32px;
+      background: var(--panel);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .category-header {
+      padding: 14px 20px;
+      background: rgba(20, 31, 51, 0.85);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .category-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .category-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 3px;
+      background: #1E2D4A;
+      color: var(--cyan);
+    }
+
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+      padding: 18px;
+    }
+    .doc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+    .doc-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    .doc-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.4;
+    }
+    .doc-meta {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    .doc-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 8px;
+    }
+    .doc-status {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--emerald);
+      font-weight: 700;
+    }
+    .doc-btn {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.1s ease;
+    }
+    .doc-btn:hover {
+      background: var(--cyan);
+      color: #070B14;
+    }
+
+    footer {
+      background: rgba(14, 23, 38, 0.95);
+      border-top: 1px solid var(--border);
+      padding: 16px 28px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">👑</div>
+      <div class="brand-text">
+        <h1>統帥上班實務工程作業工作室 (Sovereign Engineering Studio)</h1>
+        <p>最高統帥 Jack Hu (霸丸哥) 親裁立憲 ✕ 全軍掌舵者兼指揮官秘書長小米 海關雙簽</p>
+      </div>
+    </div>
+    <div class="header-badges">
+      <div class="badge badge-gold">IATF 16949 / IPC-620 Class 3</div>
+      <div class="badge badge-green">TGB-911745 ✕ 911976 SSOT</div>
+      <a href="/hud" class="badge" style="color:#FFF;text-decoration:none;background:#1E2D4A;">⬅ 返回 7 吋戰情台</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="stat-cards">
+      <div class="stat-card">
+        <div class="stat-title">工程簡報 (Master Decks)</div>
+        <div class="stat-num">3 份</div>
+        <div class="stat-tag">Kickoff / 8D / SOP 培訓</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">標準工作表單 (Forms)</div>
+        <div class="stat-num">8 份</div>
+        <div class="stat-tag">FORM 01 ~ 08 (IQC~OQC)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">製造工藝標準書 (SOPs)</div>
+        <div class="stat-num">3 份</div>
+        <div class="stat-tag">8大管線 / SMT / 電測</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">CAD 解析拆解 (AutoCAD)</div>
+        <div class="stat-num">4 份</div>
+        <div class="stat-tag">五階智審 / 截斷 / BOM</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">硬體拆解報告 (Hardware)</div>
+        <div class="stat-num">4 份</div>
+        <div class="stat-tag">電路 / 料號庫 / CAN卡 / H橋</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">軟體韌體拆解 (Software)</div>
+        <div class="stat-num">4 份</div>
+        <div class="stat-tag">PIC18F / ECAN / Python</div>
+      </div>
+    </div>
+
+    <!-- Category 1: Presentations -->
+    <div class="category-section">
+      <div class="category-header">
+        <div class="category-title">📽️ 01. 工作簡報套件 (Presentations & Master Decks)</div>
+        <div class="category-badge">Rule 65 / Rule 90 / 1440P 向量對齊</div>
+      </div>
+      <div class="doc-grid">
+        <div class="doc-card">
+          <div class="doc-name">01_新機種線束與控制器開發專案簡報_Master_Deck</div>
+          <div class="doc-meta">新機種專案啟動大會 (Kickoff)、APQP 階段審查、拓撲架構與四層 BOM 全要素。</div>
+          <div class="doc-actions">
+            <span class="doc-status">● VERIFIED PASS</span>
+            <span class="badge badge-gold">8 SLIDES</span>
+          </div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-name">02_工程變更ECN與品質問題對策簡報_8D_Deck</div>
+          <div class="doc-meta">8D 改善報告、CAN 差分訊號高溫震動間歇故障、壓接模具刀具防呆、ECN 變更。</div>
+          <div class="doc-actions">
+            <span class="doc-status">● VERIFIED PASS</span>
+            <span class="badge badge-gold">8 SLIDES</span>
+          </div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-name">03_線束廠量產組裝工藝培訓簡報_SOP_Deck</div>
+          <div class="doc-meta">IPC/WHMA-A-620 Class 3 車載標準、端子壓接三大要素、一插二聽三回拉黃金三動。</div>
+          <div class="doc-actions">
+            <span class="doc-status">● VERIFIED PASS</span>
+            <span class="badge badge-gold">8 SLIDES</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category 2: Production Forms -->
+    <div class="category-section">
+      <div class="category-header">
+        <div class="category-title">📋 02. 標準生產檢驗工作表單 (Production Quality Forms)</div>
+        <div class="category-badge">IATF 16949 / MIL-STD-105E AQL 0.40</div>
+      </div>
+      <div class="doc-grid">
+        <div class="doc-card">
+          <div class="doc-name">FORM_01_線束開線裁線與剝皮打端檢驗表</div>
+          <div class="doc-meta">裁線公差、剝皮無傷銅絲檢驗、導體芯線撚度管制。</div>
+          <div class="doc-actions"><span class="doc-status">● FORM PASS</span><span class="badge">PG-QA-001</span></div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-name">FORM_02_端子壓著拉力與截面分析記錄表</div>
+          <div class="doc-meta">壓著高度 CH/CW 測微計量測、拉力破壞測試、金相顯微切片記錄。</div>
+          <div class="doc-actions"><span class="doc-status">● FORM PASS</span><span class="badge">PG-QA-002</span></div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-name">FORM_03_線束治具板組裝與拉線檢驗表</div>
+          <div class="doc-meta">1:1 圖板比對、波紋管開口朝向、包紮間距、卡扣固定查核。</div>
+          <div class="doc-actions"><span class="doc-status">● FORM PASS</span><span class="badge">PG-QA-003</span></div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-name">FORM_04_線束100%導通與絕緣耐壓電測表</div>
+          <div class="doc-meta">導通電阻 &le;0.5&Omega;、DC 500V 絕緣阻抗、AC 1000V 耐壓漏電流檢驗。</div>
+          <div class="doc-actions"><span class="doc-status">● FORM PASS</span><span class="badge">PG-QA-004</span></div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-name">FORM_05_控制器PCBA_BOM核對與空焊確認單</div>
+          <div class="doc-meta">25 行核心物料核對、86 實裝件、3 DNP、0.05&Omega; 取樣電阻焊錫檢驗。</div>
+          <div class="doc-actions"><span class="doc-status">● FORM PASS</span><span class="badge">PG-QA-005</span></div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-name">FORM_06_MCU韌體燒錄與CAN功能測試記錄表</div>
+          <div class="doc-meta">PIC18F25K80 熔絲校驗、周立功 500kbps 封包測試、過流 8A 熔斷。</div>
+          <div class="doc-actions"><span class="doc-status">● FORM PASS</span><span class="badge">PG-QA-006</span></div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-name">FORM_07_工程變更通知單_ECN</div>
+          <div class="doc-meta">壓接刀具更換升級、CH 縮緊至 &plusmn;0.02mm、50,000 次沖壓硬看門狗。</div>
+          <div class="doc-actions"><span class="doc-status">● FORM PASS</span><span class="badge">PG-QA-007</span></div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-name">FORM_08_成品出貨檢驗報告單_OQC</div>
+          <div class="doc-meta">80 PCS 抽樣全綠合格、防靜電防潮包裝、海關雙簽合格出廠放行。</div>
+          <div class="doc-actions"><span class="doc-status">● FORM PASS</span><span class="badge">PG-QA-008</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category 3: Workflows & SOP -->
+    <div class="category-section">
+      <div class="category-header">
+        <div class="category-title">⚙️ 03. 實體生產製程標準書 (Manufacturing SOP Pipeline)</div>
+        <div class="category-badge">Rule 122 自舉製造工藝</div>
+      </div>
+      <div class="doc-grid">
+        <div class="doc-card">
+          <div class="doc-name">SOP_01_汽車線束全製程八大管線生產作業標準書</div>
+          <div class="doc-meta">開線、剝皮、打端、超音波熔接、穿裝防水栓、治具板組裝、電測、OQC 封箱。</div>
+          <div class="doc-actions"><span class="doc-status">● SOP PASS</span><span class="badge">PG-SOP-001</span></div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-name">SOP_02_車載控制器PCBA組裝燒錄與測試標準書</div>
+          <div class="doc-meta">SMT 鋼網階梯印刷、十溫區回焊曲線、三防漆 UV 螢光遮蔽、HiL 閉環測試。</div>
+          <div class="doc-actions"><span class="doc-status">● SOP PASS</span><span class="badge">PG-SOP-002</span></div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-name">SOP_03_線束電測與常見短路斷路排查SOP</div>
+          <div class="doc-meta">四線制阻抗測量、暗斷定位法、退針防退專用工具、動態搖擺測試法。</div>
+          <div class="doc-actions"><span class="doc-status">● SOP PASS</span><span class="badge">PG-SOP-003</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category 4: CAD Deconstruction -->
+    <div class="category-section">
+      <div class="category-header">
+        <div class="category-title">📐 04. AutoCAD 圖面解析與解構規範 (CAD Deconstruction)</div>
+        <div class="category-badge">Rule 98 / Rule 100 / Rule 102 Invariants</div>
+      </div>
+      <div class="doc-grid">
+        <div class="doc-card">
+          <div class="doc-name">CAD_01_AutoCAD五階工程圖面識讀智審手冊</div>
+          <div class="doc-meta">標題欄、圖層隔離、1:1 模型空間、技術要求、球標與 BOM 表雙向閉環。</div>
+          <div class="doc-actions"><span class="doc-status">● MANUAL PASS</span><span class="badge">AGENTS1.md</span></div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-name">CAD_02_主幹雙向截斷與尺寸隔離實務SOP</div>
+          <div class="doc-meta">主幹強制縮回截斷防止懸空多餘水平線、尺寸圖層隔離防止 30mm 誤判為端子。</div>
+          <div class="doc-actions"><span class="doc-status">● MANUAL PASS</span><span class="badge">Early Cutoff</span></div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-name">CAD_03_線束接插件端子與BOM表逆向對位指南</div>
+          <div class="doc-meta">三層逆向識別法、舌片寬度測量、定位卡舌距、BOM 屬性圖塊 ATTDEF 提取。</div>
+          <div class="doc-actions"><span class="doc-status">● MANUAL PASS</span><span class="badge">BOM Reverse</span></div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-name">CAD_04_TGB_911745圖面幾何特徵拆解報告</div>
+          <div class="doc-meta">外形尺寸 85x62x28.5mm、12-Pin 密封插座、4-MOSFET 熱散熱過孔陣列解構。</div>
+          <div class="doc-actions"><span class="doc-status">● REPORT PASS</span><span class="badge">TGB-911745</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category 5: Hardware Teardown -->
+    <div class="category-section">
+      <div class="category-header">
+        <div class="category-title">⚡ 05. 硬體電路與關鍵零組件拆解 (Hardware Teardown)</div>
+        <div class="category-badge">車規 AEC-Q100 Grade 1 防禦</div>
+      </div>
+      <div class="doc-grid">
+        <div class="doc-card">
+          <div class="doc-name">HW_01_TGB_911745差速控制器硬體電路完整拆解手冊</div>
+          <div class="doc-meta">電源防反接、SMCJ24CA TVS、LM2940 車規 LDO、PIC18F25K80 64MHz 核心電路。</div>
+          <div class="doc-actions"><span class="doc-status">● HARDWARE PASS</span><span class="badge">PG-HW-001</span></div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-name">HW_02_車載線束接插件與端子選型料號庫</div>
+          <div class="doc-meta">TE Superseal 1.5、Yazaki 090II、住友 TS025、矽膠防水塞、O 型接地端子料號對照。</div>
+          <div class="doc-actions"><span class="doc-status">● HARDWARE PASS</span><span class="badge">PG-HW-002</span></div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-name">HW_03_周立功CAN卡與手持示波器量測硬體實務</div>
+          <div class="doc-meta">差分電壓 Vdiff 量測、上升下降時間、振鈴反射排查、ZLG 500kbps 暫存器配置。</div>
+          <div class="doc-actions"><span class="doc-status">● HARDWARE PASS</span><span class="badge">PG-HW-003</span></div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-name">HW_04_H橋馬達驅動與MOSFET散熱防護解析</div>
+          <div class="doc-meta">全橋拓撲、死區時間 1.5&mu;s 防直通、導通與開關功耗計算、8A 堵轉 150ms 熔斷。</div>
+          <div class="doc-actions"><span class="doc-status">● HARDWARE PASS</span><span class="badge">PG-HW-004</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category 6: Software Teardown -->
+    <div class="category-section">
+      <div class="category-header">
+        <div class="category-title">💻 06. 軟體韌體與上位機監控 (Software & Firmware)</div>
+        <div class="category-badge">MPLAB X / PIC18F Assembly / Python-CAN</div>
+      </div>
+      <div class="doc-grid">
+        <div class="doc-card">
+          <div class="doc-name">SW_01_MPLAB_X_組合語言韌體架構全剖析手冊</div>
+          <div class="doc-meta">ConfigBits 熔絲位元、10ms 主狀態機、高優先權 CAN_RX ISR 中斷排程。</div>
+          <div class="doc-actions"><span class="doc-status">● FIRMWARE PASS</span><span class="badge">MPASM 64MHz</span></div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-name">SW_02_PIC18F25K80_CAN控制器暫存器配置拆解</div>
+          <div class="doc-meta">500kbps 波特率精確計算 (BRP=3, 16Tq)、75% 採樣點、RXF0 0x180 濾波器硬體置位。</div>
+          <div class="doc-actions"><span class="doc-status">● FIRMWARE PASS</span><span class="badge">ECAN Regs</span></div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-name">SW_03_車載CAN通訊協議封包矩陣與周立功Echo實裝指南</div>
+          <div class="doc-meta">0x180 控制指令 (8 Bytes) ✕ 0x280 狀態回傳、馬達電流回傳、Alive Counter 鎖相。</div>
+          <div class="doc-actions"><span class="doc-status">● FIRMWARE PASS</span><span class="badge">CAN Matrix</span></div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-name">SW_04_Python上位機CAN通訊與監控腳本模板.py</div>
+          <div class="doc-meta">實機運行通過！解碼 0x280 回傳即時遙測、馬達電流 3.2A、溫度 38&deg;C、電壓 13.8V 驗證。</div>
+          <div class="doc-actions"><span class="doc-status">● SCRIPT PASS</span><span class="badge">Python 3.10+</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>PHANToM GRID :: Sovereign Engineering Studio Dossier Suite</div>
+    <div>最高統帥 Jack Hu (霸丸哥) 親裁 ✕ 掌舵者兼指揮官秘書長小米 海關雙簽印證</div>
+  </footer>
+
+</body>
+</html>

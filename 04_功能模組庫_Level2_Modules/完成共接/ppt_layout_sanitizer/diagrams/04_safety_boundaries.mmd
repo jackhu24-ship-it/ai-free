@@ -1,0 +1,17 @@
+graph LR
+    subgraph Forbidden ["Forbidden Anti-Patterns"]
+        F1["Default Title/Body Placeholders (<p:ph>)"]
+        F2["Ghost Empty Placeholder Shells"]
+        F3["AutoFit Font Shrink Traps (normAutofit)"]
+        F4["Title < 40pt / Body < 18pt / Outside 80% Safe Zone"]
+    end
+    subgraph Enforced ["PG-MOD-53 Enforced Invariants"]
+        S1["True Blank Slide Layout (0 Placeholders)"]
+        S2["Independent TextBoxes (MSO_AUTO_SIZE.NONE)"]
+        S3["1.35x Rigid Vertical Overlap Damping"]
+        S4["Title >= 40pt, Body >= 18pt, 80% Title Safe"]
+    end
+    F1 -.->|Purged & Rebuilt| S1
+    F2 -.->|Dropped| S2
+    F3 -.->|Disabled| S2
+    F4 -.->|Clamped & Damped| S4

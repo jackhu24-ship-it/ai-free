@@ -1,0 +1,337 @@
+{
+  "summary": {
+    "TITLE_BLOCK": 97,
+    "DIMENSION_OR_PIN": 1589,
+    "OTHER_ANNOTATION": 738,
+    "COLOR_OR_TAG": 68,
+    "WIRE_SPEC": 176,
+    "COMPONENT_OR_SIGNAL": 71
+  },
+  "wire_specs": [
+    [
+      "AVSS0.3F",
+      74
+    ],
+    [
+      "AVSS0.5F",
+      20
+    ],
+    [
+      "0.3F",
+      18
+    ],
+    [
+      "0.75F",
+      12
+    ],
+    [
+      "AVSS1.25F",
+      9
+    ],
+    [
+      "AVSS0.75F",
+      8
+    ],
+    [
+      "1.25F",
+      8
+    ],
+    [
+      "0.5F",
+      7
+    ],
+    [
+      "2.0F",
+      7
+    ],
+    [
+      "AVSS2.0F",
+      5
+    ],
+    [
+      "AVS5.0F",
+      3
+    ],
+    [
+      "AVS2.0",
+      1
+    ],
+    [
+      "7.絕緣防水膠套:紅色VCP020021(%%C2X21);此線共二處膠帶固定線部分須剝皮扭線銲錫再使用絕緣防水膠套VCP020021(%%C2X21)套住;另外線之AVSS線徑規定依據對手件HMA06MW(N)內對應線號之規範(但顏色依據HMA06FW(N)內文字規定)",
+      1
+    ],
+    [
+      "16.標示處HMA02FW(B)與HMA-2ASL(B)相連接,HMA-2ASL(B)功能為兩線(#4與#73)短路導通作用,使用適當長度電線(棕/白;AVS1.25)連接A.B點導通,電線需要反折到塑膠件後,再以黑色絕緣膠帶固定",
+      1
+    ],
+    [
+      "(電線:棕/白;AVS1.25)",
+      1
+    ],
+    [
+      "AVSS3.0F",
+      1
+    ]
+  ],
+  "top_components": [
+    [
+      "ECU",
+      19
+    ],
+    [
+      "DGND",
+      6
+    ],
+    [
+      "MAP",
+      4
+    ],
+    [
+      "FAN",
+      3
+    ],
+    [
+      "GND",
+      3
+    ],
+    [
+      "PINK/PURPLE",
+      3
+    ],
+    [
+      "FUEL PUMP",
+      2
+    ],
+    [
+      "HEAD HI",
+      2
+    ],
+    [
+      "HEAD LO",
+      2
+    ],
+    [
+      "IGNITION",
+      2
+    ],
+    [
+      "SPACE FUSE",
+      2
+    ],
+    [
+      "1.TPS :",
+      1
+    ],
+    [
+      "1和4:2WDLOCK",
+      1
+    ],
+    [
+      "20A fuse",
+      1
+    ],
+    [
+      "2\\Fsimplex,chineset|c136;3\\Fsimplex,chineset|c0;.\\Fsimplex,chineset|c136;車輛通訊CAN_bus電線對(線#64與線#65),皆採用 隔離線,其外部屏蔽地線必須與線#61(ECU地線)相接通",
+      1
+    ],
+    [
+      "30A fuse",
+      1
+    ],
+    [
+      "4WDLOCK",
+      1
+    ],
+    [
+      "911976",
+      1
+    ],
+    [
+      "CAN HI",
+      1
+    ],
+    [
+      "CAN L",
+      1
+    ],
+    [
+      "CAN OK",
+      1
+    ],
+    [
+      "LIGHT GREEN",
+      1
+    ],
+    [
+      "O2",
+      1
+    ],
+    [
+      "O2AHI",
+      1
+    ],
+    [
+      "O2BHI",
+      1
+    ],
+    [
+      "PINK",
+      1
+    ],
+    [
+      "PURPLE/PINK",
+      1
+    ],
+    [
+      "TAIL L",
+      1
+    ],
+    [
+      "TAIL R",
+      1
+    ],
+    [
+      "TPS+5 (REF)",
+      1
+    ],
+    [
+      "TPS1 OUT",
+      1
+    ],
+    [
+      "TPS2 OUT",
+      1
+    ],
+    [
+      "一缸(後)O2 OK",
+      1
+    ],
+    [
+      "二缸(前)O2 OK",
+      1
+    ]
+  ],
+  "top_colors_tags": [
+    [
+      "(B)",
+      29
+    ],
+    [
+      "(N)",
+      25
+    ],
+    [
+      "B",
+      4
+    ],
+    [
+      "(R)",
+      4
+    ],
+    [
+      "(W)",
+      3
+    ],
+    [
+      "(GR)",
+      3
+    ]
+  ],
+  "blocks_audit": [
+    {
+      "block_name": "A$C73656525",
+      "count": 34,
+      "is_anonymous_paste": true,
+      "entity_breakdown": {
+        "CIRCLE": 1
+      },
+      "recommendation": "STANDARDIZED_IN_SCHEMA_MAPPING",
+      "standardized_block_name": "HARNESS_CALLOUT_BUBBLE_L9"
+    },
+    {
+      "block_name": "A$C3A286CC8",
+      "count": 16,
+      "is_anonymous_paste": true,
+      "entity_breakdown": {},
+      "recommendation": "STANDARDIZED_IN_SCHEMA_MAPPING",
+      "standardized_block_name": "TAPE_BAND_CALLOUT_L9"
+    },
+    {
+      "block_name": "A$C11E92845",
+      "count": 6,
+      "is_anonymous_paste": true,
+      "entity_breakdown": {},
+      "recommendation": "STANDARDIZED_IN_SCHEMA_MAPPING",
+      "standardized_block_name": "FUSE_TERMINAL_SYMBOL_L7"
+    },
+    {
+      "block_name": "Q",
+      "count": 2,
+      "is_anonymous_paste": false,
+      "entity_breakdown": {
+        "LWPOLYLINE": 1
+      },
+      "recommendation": "STANDARDIZED_IN_SCHEMA_MAPPING",
+      "standardized_block_name": "TITLE_BLOCK_SYMBOL_Q"
+    },
+    {
+      "block_name": "A$C6A3366CF",
+      "count": 1,
+      "is_anonymous_paste": true,
+      "entity_breakdown": {
+        "LWPOLYLINE": 5
+      },
+      "recommendation": "STANDARDIZED_IN_SCHEMA_MAPPING",
+      "standardized_block_name": "CONN_ML3BL_HOUSING_L6"
+    },
+    {
+      "block_name": "A$C263A07DC",
+      "count": 1,
+      "is_anonymous_paste": true,
+      "entity_breakdown": {
+        "LINE": 14,
+        "CIRCLE": 4
+      },
+      "recommendation": "STANDARDIZED_IN_SCHEMA_MAPPING",
+      "standardized_block_name": "SPLICE_CLAMP_NOTE11_L0"
+    }
+  ],
+  "schema_version": "2.0.0-911976-STANDARDIZED",
+  "connector_part_catalog": {
+    "HMA06MW": {
+      "part_no": "HMA06MW",
+      "category": "WATERPROOF_CONNECTOR_MALE_6P",
+      "color_code": "(N) Natural",
+      "mate_part": "HMA06FW",
+      "spec_note": "AVSS wire gauge follows counterpart HMA06MW(N) wire number specification"
+    },
+    "HMA06FW": {
+      "part_no": "HMA06FW",
+      "category": "WATERPROOF_CONNECTOR_FEMALE_6P",
+      "color_code": "(N) Natural",
+      "mate_part": "HMA06MW",
+      "spec_note": "Wire color follows HMA06FW(N) internal callout specification"
+    },
+    "HMA02FW": {
+      "part_no": "HMA02FW",
+      "category": "WATERPROOF_CONNECTOR_FEMALE_2P",
+      "color_code": "(B) Black / (N) Natural",
+      "mate_part": "HMA-2ASL",
+      "spec_note": "Connects with HMA-2ASL(B) shorting loopback plug on #4 and #73"
+    },
+    "HMA-2ASL": {
+      "part_no": "HMA-2ASL",
+      "category": "SHORTING_CAP_2P",
+      "color_code": "(B) Black",
+      "mate_part": "HMA02FW",
+      "spec_note": "Shorts #4 and #73 via Brown/White AVS1.25 jumper folded back with black tape"
+    },
+    "VCP020021": {
+      "part_no": "VCP020021",
+      "category": "WATERPROOF_INSULATION_SLEEVE",
+      "color_code": "(R) Red",
+      "dimension": "OD 2x21mm (%%C2X21)",
+      "spec_note": "Strip, twist, solder, and insulate with red VCP020021 waterproof sleeve at 2 tape-fixed joints"
+    }
+  }
+}

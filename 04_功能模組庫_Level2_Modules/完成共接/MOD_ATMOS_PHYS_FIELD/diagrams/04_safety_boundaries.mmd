@@ -1,0 +1,15 @@
+graph LR
+    subgraph Zone0 [Zone 0 Nominal Envelope]
+        N1(Wind <= 55.0 m/s)
+        N2(VRAM < 48.0 GB)
+    end
+    subgraph Zone1 [Zone 1 Damping Guard]
+        D1(Wind > 55.0 m/s -> 1.35x Damping)
+        D2(Hydroplaning Floor Mu >= 0.18)
+    end
+    subgraph Zone2 [Zone 2 Hard E-STOP & ZDR]
+        E1(VRAM >= 50.0 GB -> RuntimeError)
+        E2(2-Pass ZDR 0xAA -> 0x00 = 0.00 MB)
+    end
+    Zone0 --> Zone1
+    Zone1 --> Zone2

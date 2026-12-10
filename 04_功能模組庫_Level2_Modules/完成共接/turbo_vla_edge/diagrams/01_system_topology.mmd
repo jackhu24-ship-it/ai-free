@@ -1,0 +1,27 @@
+graph TD
+    subgraph Phase1 [Phase 1: Ingress and Nonce Guard]
+        CAM(Vehicle Cameras and Multimodal Ingress) --> NONCE(Nonce and Sub-1GB VRAM Guard)
+        NONCE --> STAGING(Pinned Host-to-Device INT4 Quantized Staging)
+    end
+    subgraph Level1 [Level 1: 1.85us Speculative Triton Kernel]
+        STAGING --> TRITON_SPEC(Triton INT4 Speculative Action Kernel)
+        TRITON_SPEC --> SRAM_GUARD(Zero Bank Conflict SRAM Guard)
+    end
+    subgraph Level2 [Level 2: 32Hz Speculative VLA Engine]
+        SRAM_GUARD --> SPEC_DRAFT(Speculative Drafter Fast Rollout)
+        SPEC_DRAFT --> VERIFIER(Target Model Parallel Verifier)
+        VERIFIER --> ARBITER(Speculation Acceptance Arbiter)
+    end
+    subgraph Phase3 [Phase 3: 1.35x Kinematic Damping Governor]
+        ARBITER --> CONF_CHK{Speculation Drift or Confidence Low?}
+        CONF_CHK -- Nominal --> DAMP_NOM(Nominal Damping 1.00x)
+        CONF_CHK -- Violation --> DAMP_ACT(Active Damping Jump 1.35x)
+        DAMP_NOM --> ACT_STREAM(32Hz Real-world Actuation Stream)
+        DAMP_ACT --> ACT_STREAM
+    end
+    subgraph Phase4 [Phase 4: ASIL-D Meltdown and ZDR Vault]
+        ACT_STREAM --> VRAM_CHK{VRAM Over 2.0GB?}
+        VRAM_CHK -- Yes --> HARD_ESTOP(ASIL-D Edge Meltdown E-STOP)
+        VRAM_CHK -- No --> PURGE(2-Pass ZDR Bitwise Purge 0xAA to 0x00)
+        PURGE --> WORM_VAULT(WORM Audit Receipt Engine PG-RECEIPT-TURBO)
+    end

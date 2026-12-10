@@ -1,0 +1,18 @@
+graph TD
+    subgraph Ingress ["Phase 1: Activation & Weight Quantization"]
+        InputAct["8-bit Activation Vector x"] --> Quantizer["Dynamic ABSMAX Quantizer"]
+        TernaryWeights["Ternary Weights W in {-1, 0, +1}"] --> Packer["Bit-Packed Ternary Matrix"]
+    end
+
+    subgraph TernaryCore ["Phase 2 & 3: Addition-Only Accumulator"]
+        Quantizer --> Accumulator["Pure Integer Accumulator (Zero FP Multipliers)"]
+        Packer --> Accumulator
+        Accumulator --> Clamping["Activation Rescaling & 1.35x Damping Guard"]
+        Clamping --> OutBuffer["SRAM L1 Cache Output (Latency <= 0.85us)"]
+    end
+
+    subgraph Governance ["Phase 4: Hardware ASIL-D & ZDR Purge"]
+        OutBuffer --> VRAMWatchdog["50GB VRAM Hard Meltdown Governor"]
+        VRAMWatchdog --> ZDRPurge["2-Pass ZDR (0xAA -> 0x00) 0.00MB Purge"]
+        ZDRPurge --> WORM["WORM Cryptographic Seal"]
+    end

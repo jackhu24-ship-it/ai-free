@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>PHANToM GRID :: PG-CYBER-EV-03 旗艦純電超跑 3D 商業旗艦展廳 (多造型/真車燈/雨刷/外部模型)</title>
+    <style>
+        body { margin: 0; padding: 0; background-color: #020617; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; overflow: hidden; }
+        #canvas3d { width: 100vw; height: 100vh; display: block; }
+        
+        /* 📋 左側 HUD 規格資訊面板 (支援平滑滑動收折) */
+        .hud-panel { 
+            position: absolute; top: 24px; left: 24px; 
+            background: rgba(15, 23, 42, 0.90); border: 1px solid rgba(56, 189, 248, 0.45); 
+            border-radius: 12px; padding: 22px 26px; backdrop-filter: blur(20px); 
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85); z-index: 10; max-width: 390px; 
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+        }
+        .hud-panel.collapsed {
+            transform: translateX(-120%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .hud-close-btn {
+            position: absolute; top: 12px; right: 12px;
+            background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #38bdf8; font-size: 13px; font-weight: bold; border-radius: 6px;
+            padding: 4px 10px; cursor: pointer; transition: all 0.2s ease;
+        }
+        .hud-close-btn:hover { background: #38bdf8; color: #020617; }
+
+        /* 面板收起時浮現的極簡召回按鈕 (對齊頂級標準) */
+        .hud-reopen-btn {
+            position: absolute; top: 24px; left: 24px;
+            background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.5);
+            color: #38bdf8; padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 700;
+            cursor: pointer; z-index: 10; backdrop-filter: blur(12px); box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+            display: none; transition: all 0.2s ease;
+        }
+        .hud-reopen-btn:hover { background: #38bdf8; color: #0f172a; transform: translateY(-2px); }
+
+        .hud-badge { display: inline-block; font-size: 10px; font-weight: 800; color: #38bdf8; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.4); padding: 4px 10px; border-radius: 4px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+        .hud-title { font-size: 22px; font-weight: 900; color: #ffffff; letter-spacing: 1px; margin-bottom: 4px; }
+        .hud-sub { font-size: 12px; color: #94a3b8; margin-bottom: 14px; }
+        .hud-metric { font-size: 13px; color: #e2e8f0; margin: 6px 0; font-family: "Consolas", monospace; }
+        .cost-badge { display: inline-block; background: #0284c7; color: #f0f9ff; font-weight: 800; padding: 6px 14px; border-radius: 6px; font-size: 14px; margin-top: 12px; border: 1px solid rgba(56, 189, 248, 0.5); }
+        
+        /* 💰 右側 BOM 物料清單面板 (支援平滑收折) */
+        .bom-panel {
+            position: absolute; top: 24px; right: 24px; width: 370px;
+            background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(52, 211, 153, 0.45);
+            border-radius: 12px; padding: 22px; backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85); z-index: 10;
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+        }
+        .bom-panel.collapsed {
+            transform: translateX(120%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .bom-close-btn {
+            position: absolute; top: 12px; right: 12px;
+            background: rgba(52, 211, 153, 0.15); border: 1px solid rgba(52, 211, 153, 0.4);
+            color: #34d399; font-size: 13px; font-weight: bold; border-radius: 6px;
+            padding: 4px 10px; cursor: pointer; transition: all 0.2s ease;
+        }
+        .bom-close-btn:hover { background: #34d399; color: #020617; }
+
+        .bom-reopen-btn {
+            position: absolute; top: 24px; right: 24px;
+            background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(52, 211, 153, 0.5);
+            color: #34d399; padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 700;
+            cursor: pointer; z-index: 10; backdrop-filter: blur(12px); box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+            display: none; transition: all 0.2s ease;
+        }
+        .bom-reopen-btn:hover { background: #34d399; color: #0f172a; transform: translateY(-2px); }
+
+        .bom-header { font-size: 16px; font-weight: 800; color: #34d399; margin-bottom: 12px; border-bottom: 1px solid rgba(52, 211, 153, 0.2); padding-bottom: 8px; display: flex; justify-content: space-between; }
+        .bom-row { display: flex; justify-content: space-between; font-size: 12px; color: #cbd5e1; margin: 8px 0; font-family: "Consolas", monospace; }
+        .bom-cost { color: #34d399; font-weight: 700; }
+
+        .control-bar { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 40px; padding: 10px 22px; backdrop-filter: blur(20px); z-index: 20; box-shadow: 0 10px 35px rgba(0, 0, 0, 0.8); }
+        .btn { background: #0284c7; color: #ffffff; border: none; padding: 9px 18px; border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; outline: none; white-space: nowrap; }
+        .btn:hover { background: #38bdf8; color: #0a0f1d; transform: translateY(-2px); box-shadow: 0 4px 18px rgba(56, 189, 248, 0.5); }
+        .btn-orbit { background: #0284c7; }
+        .btn-orbit.active { background: #38bdf8; color: #0f172a; box-shadow: 0 0 20px rgba(56, 189, 248, 0.8); }
+        .btn-style { background: #6366f1; }
+        .btn-style:hover { background: #818cf8; color: #0f172a; }
+        .btn-light { background: #0f766e; }
+        .btn-light:hover { background: #14b8a6; color: #042f2e; }
+        .btn-wiper { background: #0369a1; }
+        .btn-wiper.active { background: #38bdf8; color: #020617; }
+        .btn-cost { background: #059669; }
+        .btn-cost:hover { background: #10b981; color: #064e3b; box-shadow: 0 4px 18px rgba(16, 185, 129, 0.5); }
+        .btn-launch { background: #d97706; }
+        .btn-launch:hover { background: #f59e0b; color: #0f172a; box-shadow: 0 4px 18px rgba(245, 158, 11, 0.6); }
+        .btn-launch.active { background: #ef4444; color: #ffffff; box-shadow: 0 0 24px rgba(239, 68, 68, 0.85); }
+        .btn-record { background: #e11d48; }
+        .btn-record:hover { background: #f43f5e; box-shadow: 0 4px 18px rgba(244, 63, 94, 0.5); }
+        
+        /* 🕹️ 車輛真實駕駛方向盤操控盤 */
+        .dpad-container { position: absolute; bottom: 30px; right: 30px; width: 130px; height: 130px; z-index: 25; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 50%; backdrop-filter: blur(16px); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8); display: flex; justify-content: center; align-items: center; }
+        .dpad-btn { position: absolute; width: 36px; height: 36px; background: rgba(2, 132, 199, 0.6); border: 1px solid rgba(56, 189, 248, 0.5); color: #ffffff; border-radius: 8px; font-size: 15px; display: flex; justify-content: center; align-items: center; cursor: pointer; user-select: none; transition: all 0.15s ease; }
+        .dpad-btn:hover { background: #38bdf8; color: #0f172a; transform: scale(1.1); box-shadow: 0 0 12px rgba(56, 189, 248, 0.6); }
+        .dpad-btn:active { transform: scale(0.95); background: #0284c7; }
+        .dpad-up { top: 8px; }
+        .dpad-down { bottom: 8px; }
+        .dpad-left { left: 8px; }
+        .dpad-right { right: 8px; }
+        .dpad-center { width: 32px; height: 32px; border-radius: 50%; background: rgba(56, 189, 248, 0.25); border: 1px solid #38bdf8; font-size: 12px; font-weight: bold; color: #38bdf8; }
+        .dpad-center:hover { background: #38bdf8; color: #020617; }
+        .dpad-label { position: absolute; bottom: 165px; right: 35px; font-size: 11px; color: #94a3b8; font-family: monospace; letter-spacing: 1px; pointer-events: none; text-transform: uppercase; background: rgba(15, 23, 42, 0.6); padding: 3px 8px; border-radius: 4px; }
+
+        .tip-bar { position: absolute; bottom: 84px; left: 50%; transform: translateX(-50%); font-size: 12px; color: #64748b; font-family: monospace; letter-spacing: 1px; pointer-events: none; }
+        .drop-hint { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); background: rgba(15, 23, 42, 0.85); border: 1px dashed rgba(56, 189, 248, 0.5); padding: 8px 18px; border-radius: 20px; font-size: 12px; color: #38bdf8; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.5); transition: all 0.2s; }
+        .drop-hint:hover { background: rgba(2, 132, 199, 0.4); border-color: #38bdf8; }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+</head>
+<body>
+    <!-- 📋 左側 HUD 規格資訊面板 -->
+    <div class="hud-panel" id="hudPanel">
+        <button class="hud-close-btn" onclick="toggleHudPanel()" title="收起面板 (快捷鍵: H)">隱藏 ◀</button>
+        <div class="hud-badge">PG-CYBER-EV-03 ✕ 旗艦純電超跑展台</div>
+        <div class="hud-title" id="hudCarTitle">PHANToM Cyber EV GT</div>
+        <div class="hud-sub" id="hudCarSub">Aerodynamic Carbon Hypercar ✕ 900V SiC AWD</div>
+        
+        <div class="hud-metric">🎨 當前造型: <span id="styleMetric" style="color:#818cf8; font-weight:700;">GT 賽道寬體版</span></div>
+        <div class="hud-metric">⚡ 動力架構: <span style="color:#38bdf8; font-weight:700;">900V 雙電機 SiC (1,200 PS)</span></div>
+        <div class="hud-metric">🏎️ 零百加速: <span id="accelMetric" style="color:#f59e0b; font-weight:bold;">1.85 秒 (彈射模式)</span></div>
+        <div class="hud-metric">🔋 電池容量: <span style="color:#34d399;">120 kWh 半固態 CTB 電池組</span></div>
+        <div class="hud-metric">💡 車燈狀態: <span id="lightMetric" style="color:#00ffcc;">投影頭燈 + 赤紅尾燈 ON</span></div>
+        <div class="hud-metric">🌧️ 雨刷狀態: <span id="wiperMetric" style="color:#94a3b8;">待命靜止 (OFF)</span></div>
+        <div class="hud-metric">⏱️ 算子極限延遲: <span style="color:#38bdf8;">1.68 μs (<= 1.85 μs SRAM)</span></div>
+        <div class="hud-metric">🛡️ 機能安全: <span style="color:#34d399; font-weight:bold;">ASIL-D Functional Safety</span></div>
+        <div class="hud-metric">🔄 運鏡狀態: <span id="orbitStatus" style="color:#38bdf8;">360° 全向巡航中</span></div>
+        <div class="hud-metric">🕹️ 車輛位置: <span id="carPosMetric" style="color:#00ffcc; font-family:monospace;">X: 0.00, Z: 0.00 (Yaw: 0°)</span></div>
+        
+        <div class="cost-badge" id="costBadge">量產目標 B2B: $39,000 USD</div>
+    </div>
+
+    <!-- 浮動召回規格按鈕 -->
+    <button class="hud-reopen-btn" id="hudReopenBtn" onclick="toggleHudPanel()">📊 展開規格資訊 (H)</button>
+
+    <!-- 💰 右側 BOM 物料清單面板 (預設收折 collapsed) -->
+    <div class="bom-panel collapsed" id="bomPanel">
+        <button class="bom-close-btn" onclick="toggleBomFold()" title="收起物料清單 (快捷鍵: B)">隱藏 ▶</button>
+        <div class="bom-header" style="margin-top:10px;">
+            <span>BOM 硬體物料清單</span>
+            <span style="font-size:12px; color:#94a3b8;">10k 量產: $39,000 USD</span>
+        </div>
+        <div class="bom-row"><span>航太級碳纖維一體化單體殼</span><span class="bom-cost">$8,500 (22%)</span></div>
+        <div class="bom-row"><span>900V 雙電機 SiC 逆變電驅 (1200PS)</span><span class="bom-cost">$12,400 (32%)</span></div>
+        <div class="bom-row"><span>120kWh 車規半固態動力電池組</span><span class="bom-cost">$9,800 (25%)</span></div>
+        <div class="bom-row"><span>矩陣雷射大燈與貫穿光劍尾燈</span><span class="bom-cost">$1,200 (3%)</span></div>
+        <div class="bom-row"><span>雙關節高頻智能感應雨刷系統</span><span class="bom-cost">$350 (1%)</span></div>
+        <div class="bom-row"><span>多款可換式碳纖維空力套件組</span><span class="bom-cost">$1,800 (5%)</span></div>
+        <div class="bom-row"><span>PHANToM 自駕超級電腦 (雙Thor)</span><span class="bom-cost">$4,600 (12%)</span></div>
+        <div class="bom-row"><span>碳陶複合制動卡鉗與鍛造輪圈</span><span class="bom-cost">$1,500 (3%)</span></div>
+    </div>
+
+    <!-- 浮動召回物料清單按鈕 -->
+    <button class="bom-reopen-btn" id="bomReopenBtn" onclick="toggleBomFold()">💰 展開物料清單 (B)</button>
+
+    <!-- 🕹️ 車輛真實駕駛操控方向盤視窗 -->
+    <div class="dpad-label">🕹️ 車輛真實駕駛操控</div>
+    <div class="dpad-container">
+        <div class="dpad-btn dpad-up" onclick="driveCar('FORWARD')" title="車輛前進 (W / ↑)">▲</div>
+        <div class="dpad-btn dpad-down" onclick="driveCar('BACKWARD')" title="車輛後退 (S / ↓)">▼</div>
+        <div class="dpad-btn dpad-left" onclick="driveCar('LEFT')" title="車輛左轉向 (A / ←)">◀</div>
+        <div class="dpad-btn dpad-right" onclick="driveCar('RIGHT')" title="車輛右轉向 (D / →)">▶</div>
+        <div class="dpad-btn dpad-center" onclick="driveCar('BRAKE')" title="煞車並居中復位 (空白鍵)">●</div>
+    </div>
+
+    <!-- 頂部外部模型提示與文件選擇器 -->
+    <div class="drop-hint" onclick="document.getElementById('fileInput').click()">💡 支援外部模型：可直接拖入 .glb / .gltf 檔案，或點擊此處瀏覽載入</div>
+    <input type="file" id="fileInput" accept=".glb,.gltf" style="display:none;" onchange="handleFileSelect(event)">
+
+    <div class="tip-bar">🖱️ 滑鼠拖曳視角 | 鍵盤 ↑ ↓ ← → 或 W A S D 駕駛車輛 | 按 H 規格 | 按 B 物料清單 | 按 L 車燈 | 按 P 雨刷</div>
+
+    <!-- 底部控制工具列 -->
+    <div class="control-bar">
+        <button class="btn btn-style" id="styleBtn" onclick="cycleCarStyle()">🎨 切換外觀造型 (GT/Safari/Hyper)</button>
+        <button class="btn btn-light" id="lightBtn" onclick="toggleHeadlights()">💡 車燈開關</button>
+        <button class="btn btn-wiper" id="wiperBtn" onclick="toggleWiper()">🌧️ 雨刷開關</button>
+        <button class="btn btn-launch" id="launchBtn" onclick="toggleLaunchControl()">⚡ 900V 彈射起步</button>
+        <button class="btn btn-orbit active" id="orbitBtn" onclick="toggleAutoOrbit()">🔄 全視角 360° 巡航</button>
+        <button class="btn" onclick="toggleHudPanel()">📋 規格開關</button>
+        <button class="btn btn-cost" onclick="toggleBomExplode()">💰 結構爆炸圖與 BOM</button>
+        <button class="btn" onclick="resetView()">視角重置</button>
+        <button class="btn btn-record" id="recBtn" onclick="toggleRecord()">一鍵導出 60 FPS 宣傳成片</button>
+    </div>
+
+    <canvas id="canvas3d"></canvas>
+
+    <script>
+        const canvas = document.getElementById('canvas3d');
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x020617, 0.020);
+
+        const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(7.5, 3.8, 8.2);
+
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.35;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.maxPolarAngle = Math.PI / 2 + 0.12;
+        controls.minPolarAngle = 0.1;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 1.8;
+
+        // 💡 影棚級打光系統 (固定影棚燈光，不再受方向鍵影響)
+        const keyLight = new THREE.SpotLight(0xffffff, 4.5, 50, Math.PI / 4, 0.45, 1.2);
+        keyLight.position.set(12, 18, 12);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.width = 2048;
+        keyLight.shadow.mapSize.height = 2048;
+        scene.add(keyLight);
+
+        const fillCyan = new THREE.DirectionalLight(0x38bdf8, 2.8);
+        fillCyan.position.set(-14, 8, -8);
+        scene.add(fillCyan);
+
+        const rimAmber = new THREE.DirectionalLight(0xf59e0b, 2.2);
+        rimAmber.position.set(0, 8, -14);
+        scene.add(rimAmber);
+
+        const undercarGlow = new THREE.PointLight(0x0284c7, 3.8, 15);
+        undercarGlow.position.set(0, 0.35, 0);
+        scene.add(undercarGlow);
+
+        // 🛡️ 科技旋轉展台底座 (Rotary Stage Platform)
+        const padGroup = new THREE.Group();
+        const padGeo = new THREE.CylinderGeometry(6.5, 6.8, 0.25, 64);
+        const padMat = new THREE.MeshStandardMaterial({ color: 0x0a101d, roughness: 0.35, metalness: 0.90 });
+        const padMesh = new THREE.Mesh(padGeo, padMat);
+        padMesh.position.y = -0.125;
+        padMesh.receiveShadow = true;
+        padGroup.add(padMesh);
+
+        // 雙環科技霓虹標線
+        const ringGeo1 = new THREE.RingGeometry(5.8, 5.96, 64);
+        const ringMat1 = new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide });
+        const ringMesh1 = new THREE.Mesh(ringGeo1, ringMat1);
+        ringMesh1.rotation.x = -Math.PI / 2;
+        ringMesh1.position.y = 0.01;
+        padGroup.add(ringMesh1);
+
+        const ringGeo2 = new THREE.RingGeometry(4.2, 4.28, 64);
+        const ringMat2 = new THREE.MeshBasicMaterial({ color: 0x0284c7, side: THREE.DoubleSide });
+        const ringMesh2 = new THREE.Mesh(ringGeo2, ringMat2);
+        ringMesh2.rotation.x = -Math.PI / 2;
+        ringMesh2.position.y = 0.012;
+        padGroup.add(ringMesh2);
+
+        // 刻度輔助線
+        for (let i = 0; i < 12; i++) {
+            const tick = new THREE.Mesh(new THREE.PlaneGeometry(0.04, 0.6), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+            tick.rotation.x = -Math.PI / 2;
+            tick.rotation.z = (i * Math.PI / 6);
+            tick.position.y = 0.014;
+            tick.position.x = Math.sin(i * Math.PI / 6) * 5.0;
+            tick.position.z = Math.cos(i * Math.PI / 6) * 5.0;
+            padGroup.add(tick);
+        }
+        scene.add(padGroup);
+
+        // ==========================================
+        // 🏎️ PG-CYBER-EV-03 旗艦純電超跑 3D 總成
+        // ==========================================
+        const carRoot = new THREE.Group();
+        carRoot.position.set(0, 0.55, 0);
+
+        // PBR 材質矩陣
+        const carbonMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.22, metalness: 0.88 });
+        const paintMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.12, metalness: 0.92 });
+        const metalAlloyMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.18, metalness: 0.95 });
+        
+        // 🔮 高級汽車安全透光防眩玻璃 (Realistic Automotive Tinted Glass)
+        const autoGlassMat = new THREE.MeshPhysicalMaterial({
+            color: 0x0b1f36,
+            roughness: 0.05,
+            metalness: 0.92,
+            transmission: 0.88,
+            transparent: true,
+            opacity: 0.65,
+            reflectivity: 0.95,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.05
+        });
+
+        const tireMat = new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.82, metalness: 0.08 });
+        const brakeRotorMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.25, metalness: 0.96 });
+        const caliperMat = new THREE.MeshStandardMaterial({ color: 0x00ffcc, roughness: 0.3, metalness: 0.7 });
+        const neonCyanMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+        const neonRedMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+        const neonAmberMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
+        const headlightBeamMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+
+        // 1. 碳纖維單體殼下底盤與車身主體 (Monocoque Chassis)
+        const chassisGroup = new THREE.Group();
+
+        // 流線型寬體車身主架構 (Aerodynamic Body Shell)
+        const bodyGeo = new THREE.BoxGeometry(2.3, 0.45, 4.6);
+        const bodyMesh = new THREE.Mesh(bodyGeo, carbonMat);
+        bodyMesh.position.y = 0.15;
+        bodyMesh.castShadow = true;
+        bodyMesh.receiveShadow = true;
+        chassisGroup.add(bodyMesh);
+
+        // 前機蓋下沉導流翼 (Front Hood Scoop)
+        const hoodGeo = new THREE.BoxGeometry(2.1, 0.18, 1.6);
+        const hoodMesh = new THREE.Mesh(hoodGeo, paintMat);
+        hoodMesh.position.set(0, 0.32, 1.4);
+        hoodMesh.rotation.x = 0.08;
+        chassisGroup.add(hoodMesh);
+
+        // 前下壓力碳纖維分離器 (Front Splitter)
+        const splitter = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.06, 0.4), carbonMat);
+        splitter.position.set(0, -0.05, 2.35);
+        chassisGroup.add(splitter);
+
+        // 💡 貫穿式前大燈霓虹光條與投影透鏡 (Headlight Bar & Projectors)
+        const headLightBar = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.05, 0.06), neonCyanMat);
+        headLightBar.position.set(0, 0.28, 2.32);
+        chassisGroup.add(headLightBar);
+
+        // 左右高精矩陣投影透鏡 (Projector Bulbs)
+        const headLampL = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.06, 16), headlightBeamMat);
+        headLampL.rotation.x = Math.PI / 2;
+        headLampL.position.set(-0.85, 0.28, 2.31);
+        chassisGroup.add(headLampL);
+
+        const headLampR = headLampL.clone();
+        headLampR.position.x = 0.85;
+        chassisGroup.add(headLampR);
+
+        // 🔦 真實前向地面投射聚光燈 (Real Front Projection Spotlights)
+        const headSpotL = new THREE.SpotLight(0xffffff, 5.0, 16, Math.PI / 6, 0.3, 1.2);
+        headSpotL.position.set(-0.85, 0.28, 2.35);
+        headSpotL.target.position.set(-0.85, 0, 7.0);
+        chassisGroup.add(headSpotL);
+        chassisGroup.add(headSpotL.target);
+
+        const headSpotR = new THREE.SpotLight(0xffffff, 5.0, 16, Math.PI / 6, 0.3, 1.2);
+        headSpotR.position.set(0.85, 0.28, 2.35);
+        headSpotR.target.position.set(0.85, 0, 7.0);
+        chassisGroup.add(headSpotR);
+        chassisGroup.add(headSpotR.target);
+
+        // 側翼側裙風道 (Side Skirts & Air Scoops)
+        [-1.18, 1.18].forEach(x => {
+            const skirt = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.15, 3.8), carbonMat);
+            skirt.position.set(x, 0.0, 0);
+            chassisGroup.add(skirt);
+
+            const intake = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.24, 0.6), paintMat);
+            intake.position.set(x, 0.24, -0.7);
+            chassisGroup.add(intake);
+        });
+
+        carRoot.add(chassisGroup);
+
+        // 2. 🔮 水滴流體透光車窗玻璃與座艙 (Glass Canopy & Cockpit)
+        const canopyGroup = new THREE.Group();
+        canopyGroup.position.set(0, 0, 0);
+
+        // 大面積一體化全景穹頂玻璃 (Panoramic Aerodynamic Glass Dome)
+        const canopyGeo = new THREE.SphereGeometry(1.2, 32, 16);
+        canopyGeo.scale(0.86, 0.49, 1.72);
+        const canopyMesh = new THREE.Mesh(canopyGeo, autoGlassMat);
+        canopyMesh.position.set(0, 0.62, -0.15);
+        canopyMesh.castShadow = true;
+        canopyGroup.add(canopyMesh);
+
+        // 前擋風玻璃實體邊框 (Windshield Frame A-Pillars)
+        const aPillarL = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.4, 12), carbonMat);
+        aPillarL.rotation.set(-0.75, 0, 0.35);
+        aPillarL.position.set(-0.75, 0.62, 0.55);
+        canopyGroup.add(aPillarL);
+
+        const aPillarR = aPillarL.clone();
+        aPillarR.rotation.set(-0.75, 0, -0.35);
+        aPillarR.position.x = 0.75;
+        canopyGroup.add(aPillarR);
+
+        // 賽車方向盤與 HUD 儀表座 (Interior Yoke & Cockpit)
+        const yoke = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.03, 8, 24), metalAlloyMat);
+        yoke.rotation.x = Math.PI / 4;
+        yoke.position.set(-0.35, 0.46, 0.45);
+        canopyGroup.add(yoke);
+
+        const interiorHud = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 0.18), neonCyanMat);
+        interiorHud.position.set(0, 0.52, 0.55);
+        canopyGroup.add(interiorHud);
+
+        // 雙運動桶椅 (Sport Bucket Seats)
+        [-0.35, 0.35].forEach(x => {
+            const seat = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.55, 0.45), carbonMat);
+            seat.position.set(x, 0.35, -0.15);
+            canopyGroup.add(seat);
+        });
+
+        // 3. 🌧️ 前擋雙關節機械雨刷 (Articulated Windshield Wipers)
+        const wiperAssembly = new THREE.Group();
+        wiperAssembly.position.set(0, 0.42, 0.88);
+
+        // 左雨刷組件
+        const wiperPivotL = new THREE.Group();
+        wiperPivotL.position.set(-0.45, 0, 0);
+        const wiperArmL = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.65, 8), metalAlloyMat);
+        wiperArmL.position.set(0.22, 0.22, 0);
+        wiperArmL.rotation.z = -0.78;
+        const wiperBladeL = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.58, 0.01), tireMat);
+        wiperBladeL.position.set(0.22, 0.22, 0.01);
+        wiperBladeL.rotation.z = -0.78;
+        wiperPivotL.add(wiperArmL);
+        wiperPivotL.add(wiperBladeL);
+        wiperAssembly.add(wiperPivotL);
+
+        // 右雨刷組件
+        const wiperPivotR = new THREE.Group();
+        wiperPivotR.position.set(0.15, 0, 0);
+        const wiperArmR = wiperArmL.clone();
+        const wiperBladeR = wiperBladeL.clone();
+        wiperPivotR.add(wiperArmR);
+        wiperPivotR.add(wiperBladeR);
+        wiperAssembly.add(wiperPivotR);
+
+        canopyGroup.add(wiperAssembly);
+        carRoot.add(canopyGroup);
+
+        // 4. 尾翼與赤紅尾燈組 (Active Rear Wing & Taillights)
+        const wingGroup = new THREE.Group();
+        wingGroup.position.set(0, 0, 0);
+
+        // 雙碳纖維支柱 (Wing Stanchions)
+        [-0.6, 0.6].forEach(x => {
+            const stanchion = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.35, 0.15), carbonMat);
+            stanchion.position.set(x, 0.55, -2.15);
+            wingGroup.add(stanchion);
+        });
+
+        // 空力尾翼主體 (Main Spoiler Blade)
+        const spoilerBlade = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.06, 0.45), carbonMat);
+        spoilerBlade.position.set(0, 0.72, -2.15);
+        wingGroup.add(spoilerBlade);
+
+        // 🔴 貫穿式赤紅光劍尾燈條 (Neon Red Taillight Strip)
+        const tailLight = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.05, 0.06), neonRedMat);
+        tailLight.position.set(0, 0.32, -2.32);
+        wingGroup.add(tailLight);
+
+        // 賽道級大尺寸碳纖維後擴散器 (Rear Aero Diffuser)
+        const diffuser = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.25, 0.4), carbonMat);
+        diffuser.position.set(0, -0.05, -2.25);
+        diffuser.rotation.x = -0.25;
+        wingGroup.add(diffuser);
+
+        carRoot.add(wingGroup);
+
+        // 5. 底盤 120kWh 半固態 CTB 電池組 (Solid-State Battery Pack)
+        const batteryPackGroup = new THREE.Group();
+        batteryPackGroup.position.set(0, 0, 0);
+
+        const battTray = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.14, 3.2), carbonMat);
+        battTray.position.set(0, -0.15, 0);
+        batteryPackGroup.add(battTray);
+
+        for (let b = -1.2; b <= 1.2; b += 0.45) {
+            const cellStrip = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.04, 0.08), neonCyanMat);
+            cellStrip.position.set(0, -0.07, b);
+            batteryPackGroup.add(cellStrip);
+        }
+        carRoot.add(batteryPackGroup);
+
+        // 6. 900V SiC 雙電機前驅/後驅總成 (Front & Rear SiC Motors)
+        const frontMotor = new THREE.Group();
+        frontMotor.position.set(0, 0, 1.45);
+        const fMotorMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.7, 24), metalAlloyMat);
+        fMotorMesh.rotation.z = Math.PI / 2;
+        frontMotor.add(fMotorMesh);
+
+        const fConduit = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.03, 8, 24), neonAmberMat);
+        frontMotor.add(fConduit);
+        carRoot.add(frontMotor);
+
+        const rearMotor = new THREE.Group();
+        rearMotor.position.set(0, 0, -1.45);
+        const rMotorMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.8, 24), metalAlloyMat);
+        rMotorMesh.rotation.z = Math.PI / 2;
+        rearMotor.add(rMotorMesh);
+
+        const rConduit = new THREE.Mesh(new THREE.TorusGeometry(0.30, 0.035, 8, 24), neonAmberMat);
+        rearMotor.add(rConduit);
+        carRoot.add(rearMotor);
+
+        // 7. 四輪總成 (4x Wheels + Carbon-Ceramic Brakes)
+        const wheelConfigs = [
+            { id: 'FL', x: -1.22, z: 1.45, side: -1, isFront: true },
+            { id: 'FR', x: 1.22, z: 1.45, side: 1, isFront: true },
+            { id: 'RL', x: -1.24, z: -1.45, side: -1, isFront: false },
+            { id: 'RR', x: 1.24, z: -1.45, side: 1, isFront: false }
+        ];
+
+        const wheelGroups = [];
+        const rotatingWheels = [];
+        const steerableWheels = [];
+        const aeroCovers = [];
+
+        wheelConfigs.forEach(cfg => {
+            const wAnchor = new THREE.Group();
+            wAnchor.position.set(cfg.x, 0.0, cfg.z);
+
+            const steerKnuckle = new THREE.Group();
+            wAnchor.add(steerKnuckle);
+            if (cfg.isFront) {
+                steerableWheels.push(steerKnuckle);
+            }
+
+            const spinGroup = new THREE.Group();
+
+            // 賽道胎橡膠圈 (P-Zero Slick Tire)
+            const tireMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 0.36, 32), tireMat);
+            tireMesh.rotation.z = Math.PI / 2;
+            tireMesh.castShadow = true;
+            spinGroup.add(tireMesh);
+
+            // 輕量化鍛造輪圈 (Forged Aero Rim)
+            const rimMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.38, 24), metalAlloyMat);
+            rimMesh.rotation.z = Math.PI / 2;
+            spinGroup.add(rimMesh);
+
+            // 輪圈五輻葉片 (Aero Blades)
+            for (let s = 0; s < 5; s++) {
+                const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.32, 0.04), carbonMat);
+                spoke.rotation.x = s * (Math.PI * 2 / 5);
+                spoke.position.x = cfg.side * 0.18;
+                spinGroup.add(spoke);
+            }
+
+            // 平整化封閉輪圈罩 (Aero Wheel Discs for Hyper Style)
+            const aeroDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.02, 32), carbonMat);
+            aeroDisc.rotation.z = Math.PI / 2;
+            aeroDisc.position.x = cfg.side * 0.20;
+            aeroDisc.visible = false;
+            spinGroup.add(aeroDisc);
+            aeroCovers.push(aeroDisc);
+
+            steerKnuckle.add(spinGroup);
+            rotatingWheels.push(spinGroup);
+
+            // 碳陶打孔制動碟 (Carbon-Ceramic Brake Disc)
+            const brakeDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.04, 32), brakeRotorMat);
+            brakeDisc.rotation.z = Math.PI / 2;
+            steerKnuckle.add(brakeDisc);
+
+            // 螢光制動卡鉗 (High-Performance Racing Caliper)
+            const caliper = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 0.14), caliperMat);
+            caliper.position.set(cfg.side * 0.04, 0.18, 0);
+            steerKnuckle.add(caliper);
+
+            carRoot.add(wAnchor);
+            wheelGroups.push({ group: wAnchor, basePos: new THREE.Vector3(cfg.x, 0.0, cfg.z), side: cfg.side });
+        });
+
+        // 8. 🎨 造型套件模組 (Style Kits: Safari Off-road Accessories)
+        const safariKitGroup = new THREE.Group();
+        safariKitGroup.visible = false;
+
+        // 車頂探險行李架 (Safari Roof Rack)
+        const roofRack = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.12, 1.8), metalAlloyMat);
+        roofRack.position.set(0, 1.15, -0.15);
+        safariKitGroup.add(roofRack);
+
+        // 車頂四連裝越野探照燈 (Roof Rally Light Pods)
+        for (let r = -0.55; r <= 0.55; r += 0.36) {
+            const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.14, 16), metalAlloyMat);
+            pod.rotation.x = Math.PI / 2;
+            pod.position.set(r, 1.25, 0.75);
+            const lens = new THREE.Mesh(new THREE.CircleGeometry(0.11, 16), neonAmberMat);
+            lens.position.set(0, 0.08, 0);
+            pod.add(lens);
+            safariKitGroup.add(pod);
+        }
+
+        // 前防撞牛欄槓 (Front Bull-Bar)
+        const bullBar = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.04, 8, 24), metalAlloyMat);
+        bullBar.position.set(0, 0.22, 2.45);
+        safariKitGroup.add(bullBar);
+        carRoot.add(safariKitGroup);
+
+        scene.add(carRoot);
+
+        // ==========================================
+        // 🎨 造型更換切換系統 (Style Switcher)
+        // ==========================================
+        const STYLES = [
+            { name: "GT 賽道寬體版", color: 0x0284c7, height: 0.55, wingAngle: 0.0, safari: false, aeroCover: false },
+            { name: "Cyber 越野探索版", color: 0x2e382b, height: 0.72, wingAngle: 0.15, safari: true, aeroCover: false },
+            { name: "Hyper 極速流體版", color: 0x090d16, height: 0.48, wingAngle: -0.15, safari: false, aeroCover: true }
+        ];
+        let currentStyleIndex = 0;
+
+        function cycleCarStyle() {
+            currentStyleIndex = (currentStyleIndex + 1) % STYLES.length;
+            const s = STYLES[currentStyleIndex];
+            
+            // 更新車漆顏色
+            paintMat.color.setHex(s.color);
+            // 更新離地間隙
+            carRoot.position.y = s.height;
+            // 更新尾翼攻角
+            spoilerBlade.rotation.x = s.wingAngle;
+            // 更新越野套件
+            safariKitGroup.visible = s.safari;
+            // 更新輪圈封閉罩
+            aeroCovers.forEach(c => { c.visible = s.aeroCover; });
+
+            // 更新 HUD 與按鈕提示
+            document.getElementById('styleMetric').innerText = s.name;
+            document.getElementById('hudCarTitle').innerText = `PHANToM Cyber EV (${s.name})`;
+            document.getElementById('styleBtn').innerText = `🎨 造型: ${s.name}`;
+        }
+
+        // ==========================================
+        // 💡 車燈系統控制 (Headlight & Taillight System)
+        // ==========================================
+        let isLightOn = true;
+        function toggleHeadlights() {
+            isLightOn = !isLightOn;
+            headSpotL.visible = isLightOn;
+            headSpotR.visible = isLightOn;
+            headLightBar.visible = isLightOn;
+            tailLight.visible = isLightOn;
+
+            const btn = document.getElementById('lightBtn');
+            const metric = document.getElementById('lightMetric');
+            if (isLightOn) {
+                btn.style.background = '#0f766e';
+                btn.innerText = '💡 車燈開關 (ON)';
+                metric.innerText = '投影頭燈 + 赤紅尾燈 (ON)';
+                metric.style.color = '#00ffcc';
+            } else {
+                btn.style.background = '#334155';
+                btn.innerText = '💡 車燈開關 (OFF)';
+                metric.innerText = '關閉 (OFF)';
+                metric.style.color = '#94a3b8';
+            }
+        }
+
+        // ==========================================
+        // 🌧️ 機械雨刷系統 (Articulated Windshield Wiper)
+        // ==========================================
+        let isWiperActive = false;
+        function toggleWiper() {
+            isWiperActive = !isWiperActive;
+            const btn = document.getElementById('wiperBtn');
+            const metric = document.getElementById('wiperMetric');
+            btn.classList.toggle('active', isWiperActive);
+            if (isWiperActive) {
+                btn.innerText = '🌧️ 雨刷動作中 (ON)';
+                metric.innerText = '雙關節高頻掃除 (ACTIVE)';
+                metric.style.color = '#38bdf8';
+            } else {
+                btn.innerText = '🌧️ 雨刷開關';
+                metric.innerText = '待命靜止 (OFF)';
+                metric.style.color = '#94a3b8';
+                wiperPivotL.rotation.z = 0;
+                wiperPivotR.rotation.z = 0;
+            }
+        }
+
+        // ==========================================
+        // 📂 外部模型載入支援 (GLTF/GLB Drag & Drop + Input)
+        // ==========================================
+        const loader = new THREE.GLTFLoader();
+
+        function loadModelFromBuffer(buffer, filename) {
+            loader.parse(buffer, '', (gltf) => {
+                scene.remove(carRoot);
+                const customModel = gltf.scene;
+
+                // 自動計算邊界並居中等比縮放
+                const box = new THREE.Box3().setFromObject(customModel);
+                const size = new THREE.Vector3();
+                box.getSize(size);
+                const maxDim = Math.max(size.x, size.y, size.z);
+                const scale = 4.6 / (maxDim || 1.0);
+                customModel.scale.set(scale, scale, scale);
+
+                customModel.position.set(0, 0.5, 0);
+                scene.add(customModel);
+                alert(`[PASS] 成功載入自定義 3D 車輛模型: ${filename}`);
+            }, (error) => {
+                alert(`[ERROR] 模型解析失敗: ${error}`);
+            });
+        }
+
+        function handleFileSelect(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (evt) => loadModelFromBuffer(evt.target.result, file.name);
+                reader.readAsArrayBuffer(file);
+            }
+        }
+
+        window.addEventListener('dragover', (e) => e.preventDefault());
+        window.addEventListener('drop', (e) => {
+            e.preventDefault();
+            const file = e.dataTransfer.files[0];
+            if (file && (file.name.endsWith('.glb') || file.name.endsWith('.gltf'))) {
+                const reader = new FileReader();
+                reader.onload = (evt) => loadModelFromBuffer(evt.target.result, file.name);
+                reader.readAsArrayBuffer(file);
+            }
+        });
+
+        // ==========================================
+        // 🕹️ 車輛物理動力學駕駛系統 (Direct Vehicle Driving Dynamics)
+        // ==========================================
+        let carPos = new THREE.Vector2(0, 0);
+        let carYaw = 0;           // 車身朝向角度 (Radians)
+        let carSpeed = 0;         // 前進/後退速度
+        let steerAngle = 0;       // 前輪轉向角
+
+        let clock = new THREE.Clock();
+        let isExploded = false;
+        let isAutoOrbiting = true;
+        let isHudCollapsed = false;
+        let isLaunchMode = false;
+        let baseWheelRoll = 0.02;
+
+        function driveCar(action) {
+            const driveStep = isLaunchMode ? 0.35 : 0.18;
+            const turnStep = 0.14;
+            const maxRadius = 3.6;
+
+            if (action === 'FORWARD') {
+                carSpeed = driveStep;
+                carPos.x += Math.sin(carYaw) * carSpeed;
+                carPos.y += Math.cos(carYaw) * carSpeed;
+                rotatingWheels.forEach(w => w.rotation.x += 0.45);
+            } else if (action === 'BACKWARD') {
+                carSpeed = -driveStep;
+                carPos.x += Math.sin(carYaw) * carSpeed;
+                carPos.y += Math.cos(carYaw) * carSpeed;
+                rotatingWheels.forEach(w => w.rotation.x -= 0.45);
+            } else if (action === 'LEFT') {
+                carYaw += turnStep;
+                steerAngle = Math.min(0.42, steerAngle + 0.15);
+            } else if (action === 'RIGHT') {
+                carYaw -= turnStep;
+                steerAngle = Math.max(-0.42, steerAngle - 0.15);
+            } else if (action === 'BRAKE') {
+                carPos.set(0, 0);
+                carYaw = 0;
+                carSpeed = 0;
+                steerAngle = 0;
+            }
+
+            const dist = carPos.length();
+            if (dist > maxRadius) {
+                carPos.setLength(maxRadius);
+            }
+
+            carRoot.position.x = carPos.x;
+            carRoot.position.z = carPos.y;
+            carRoot.rotation.y = carYaw;
+
+            undercarGlow.position.x = carPos.x;
+            undercarGlow.position.z = carPos.y;
+
+            steerableWheels.forEach(k => {
+                k.rotation.y = steerAngle;
+            });
+
+            const posMetric = document.getElementById('carPosMetric');
+            if (posMetric) {
+                posMetric.innerText = `X: ${carPos.x.toFixed(2)}, Z: ${carPos.y.toFixed(2)} (Yaw: ${(carYaw * 180 / Math.PI).toFixed(0)}°)`;
+            }
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') driveCar('FORWARD');
+            else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') driveCar('BACKWARD');
+            else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') driveCar('LEFT');
+            else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') driveCar('RIGHT');
+            else if (e.key === ' ' || e.key === 'Spacebar') driveCar('BRAKE');
+            else if (e.key === 'h' || e.key === 'H') toggleHudPanel();
+            else if (e.key === 'b' || e.key === 'B') toggleBomFold();
+            else if (e.key === 'l' || e.key === 'L') toggleHeadlights();
+            else if (e.key === 'p' || e.key === 'P') toggleWiper();
+        });
+
+        window.addEventListener('keyup', (e) => {
+            if (['ArrowLeft', 'ArrowRight', 'a', 'A', 'd', 'D'].includes(e.key)) {
+                steerAngle = 0;
+                steerableWheels.forEach(k => { k.rotation.y = 0; });
+            }
+        });
+
+        function toggleHudPanel() {
+            const panel = document.getElementById('hudPanel');
+            const reopenBtn = document.getElementById('hudReopenBtn');
+            isHudCollapsed = !isHudCollapsed;
+            if (isHudCollapsed) {
+                panel.classList.add('collapsed');
+                reopenBtn.style.display = 'block';
+            } else {
+                panel.classList.remove('collapsed');
+                reopenBtn.style.display = 'none';
+            }
+        }
+
+        function toggleBomFold() {
+            const panel = document.getElementById('bomPanel');
+            const reopenBtn = document.getElementById('bomReopenBtn');
+            if (panel.classList.contains('collapsed')) {
+                panel.classList.remove('collapsed');
+                reopenBtn.style.display = 'none';
+            } else {
+                panel.classList.add('collapsed');
+                reopenBtn.style.display = 'block';
+            }
+        }
+
+        function toggleBomExplode() {
+            const panel = document.getElementById('bomPanel');
+            const reopenBtn = document.getElementById('bomReopenBtn');
+            const badge = document.getElementById('costBadge');
+            isExploded = !isExploded;
+            
+            if (isExploded) {
+                panel.classList.remove('collapsed');
+                reopenBtn.style.display = 'none';
+                badge.innerText = '結構爆炸圖模式 ($39,000 USD)';
+                badge.style.background = '#059669';
+
+                chassisGroup.position.y = 0.85;
+                canopyGroup.position.y = 1.65;
+                wingGroup.position.set(0, 1.20, -1.10);
+                batteryPackGroup.position.y = -0.70;
+                frontMotor.position.z = 2.45;
+                rearMotor.position.z = -2.45;
+
+                wheelGroups.forEach(w => {
+                    w.group.position.set(w.basePos.x + w.side * 0.85, w.basePos.y, w.basePos.z);
+                });
+            } else {
+                panel.classList.add('collapsed');
+                reopenBtn.style.display = 'none';
+                badge.innerText = '量產目標 B2B: $39,000 USD';
+                badge.style.background = '#0284c7';
+
+                chassisGroup.position.set(0, 0, 0);
+                canopyGroup.position.set(0, 0, 0);
+                wingGroup.position.set(0, 0, 0);
+                batteryPackGroup.position.set(0, 0, 0);
+                frontMotor.position.set(0, 0, 1.45);
+                rearMotor.position.set(0, 0, -1.45);
+
+                wheelGroups.forEach(w => {
+                    w.group.position.copy(w.basePos);
+                });
+            }
+        }
+
+        function toggleLaunchControl() {
+            const btn = document.getElementById('launchBtn');
+            const metric = document.getElementById('accelMetric');
+            isLaunchMode = !isLaunchMode;
+
+            if (isLaunchMode) {
+                baseWheelRoll = 0.28;
+                btn.classList.add('active');
+                btn.innerText = '🔥 彈射模式全開 (1200PS PEAK)';
+                metric.innerText = '1.85 秒 (PEAK 900V SiC)';
+                metric.style.color = '#ef4444';
+                
+                spoilerBlade.rotation.x = 0.22;
+                undercarGlow.color.setHex(0xef4444);
+                undercarGlow.intensity = 6.0;
+            } else {
+                baseWheelRoll = 0.02;
+                btn.classList.remove('active');
+                btn.innerText = '⚡ 900V 彈射起步';
+                metric.innerText = '1.85 秒 (彈射模式)';
+                metric.style.color = '#f59e0b';
+
+                spoilerBlade.rotation.x = 0;
+                undercarGlow.color.setHex(0x0284c7);
+                undercarGlow.intensity = 3.8;
+            }
+        }
+
+        function toggleAutoOrbit() {
+            const btn = document.getElementById('orbitBtn');
+            const status = document.getElementById('orbitStatus');
+            isAutoOrbiting = !isAutoOrbiting;
+            controls.autoRotate = isAutoOrbiting;
+
+            if (isAutoOrbiting) {
+                btn.classList.add('active');
+                btn.innerText = '⏸️ 暫停 360° 巡航';
+                status.innerText = '360° 全向巡航中 (ACTIVE)';
+                status.style.color = '#34d399';
+            } else {
+                btn.classList.remove('active');
+                btn.innerText = '🔄 全視角 360° 巡航';
+                status.innerText = '手動駕駛鑑賞中';
+                status.style.color = '#38bdf8';
+            }
+        }
+
+        function resetView() {
+            camera.position.set(7.5, 3.8, 8.2);
+            controls.target.set(0, 0.6, 0);
+            driveCar('BRAKE');
+            if (!isAutoOrbiting) toggleAutoOrbit();
+        }
+
+        let isRecording = false;
+        let mediaRecorder, recordedChunks = [];
+
+        function toggleRecord() {
+            const btn = document.getElementById('recBtn');
+            if (!isRecording) {
+                const stream = canvas.captureStream(60);
+                mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+                recordedChunks = [];
+                mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) recordedChunks.push(e.data); };
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(recordedChunks, { type: 'video/webm' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'PHANToM_Cyber_EV_Supercar_360_Inspection.webm';
+                    a.click();
+                };
+                mediaRecorder.start();
+                isRecording = true;
+                btn.innerText = '⏹️ 停止並下載成片 (錄製中...)';
+                btn.style.background = '#eab308';
+            } else {
+                mediaRecorder.stop();
+                isRecording = false;
+                btn.innerText = '一鍵導出 60 FPS 宣傳成片';
+                btn.style.background = '#e11d48';
+            }
+        }
+
+        // 動畫循環主線程
+        function animate() {
+            requestAnimationFrame(animate);
+            const delta = clock.getDelta();
+            const t = clock.getElapsedTime();
+
+            rotatingWheels.forEach(w => {
+                w.rotation.x += baseWheelRoll;
+            });
+
+            // 雨刷平滑擺動
+            if (isWiperActive) {
+                const sweep = Math.sin(t * 6.0) * 0.75;
+                wiperPivotL.rotation.z = sweep;
+                wiperPivotR.rotation.z = sweep;
+            }
+
+            if (!isLaunchMode) {
+                undercarGlow.intensity = 3.5 + Math.sin(t * 3.0) * 0.6;
+            }
+
+            if (steerAngle !== 0) {
+                steerAngle *= 0.92;
+                steerableWheels.forEach(k => { k.rotation.y = steerAngle; });
+            }
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>

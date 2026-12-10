@@ -1,0 +1,8 @@
+sequenceDiagram
+    participant O as Orchestrator
+    participant M as PG-MOD-65-SKILL-DISTILLER-REVERSE-LEARNING
+    participant G as Guard
+    O->>M: dispatch payload
+    M->>G: gate check (VRAM 50GB, latency)
+    G-->>M: pass
+    M-->>O: result + WORM receipt

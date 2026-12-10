@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> STATE_IDLE: System Boots & Stereo Intrinsics Checked
+    STATE_IDLE --> STATE_INGRESS: RGB-D Point Cloud Verified (VRAM < 50GB)
+    STATE_INGRESS --> STATE_3DGS_KERNEL: SRAM Latency <= 1.85us Verified
+    STATE_3DGS_KERNEL --> STATE_DAMPED_THROTTLE: Depth Drift (>0.12m) or Occlusion (Damping = 1.35x)
+    STATE_DAMPED_THROTTLE --> STATE_3DGS_KERNEL: Spatial Clearance Restored (<=0.04m)
+    STATE_3DGS_KERNEL --> STATE_HARD_ESTOP: VRAM >= 50.0GB or Visual Rupture
+    STATE_3DGS_KERNEL --> STATE_ZDR_PURGE: 3DGS Rendering Succeeded (Zero Occlusion)
+    STATE_HARD_ESTOP --> STATE_ZDR_PURGE: ASIL-D Emergency Lock & Zeroize
+    STATE_ZDR_PURGE --> [*]: Bitwise Clean (0x00) & WORM Sealed

@@ -1,0 +1,46 @@
+module_id: "mod_agent_desktop_ax_core"
+version: "3.0.0-SOVEREIGN-ULTIMATE"
+level: "Level2"
+target_directory: "04_功能模組庫_Level2_Modules/mod_agent_desktop_ax_core"
+gdrive_ssot_directory: "G:/我的雲端硬碟/260803_opencode/04_功能模組庫_Level2_Modules/mod_agent_desktop_ax_core"
+
+evolutionary_pillars:
+  pillar_1: "Self-Healing Zero-Token Macro (首次學習 -> 固化 0-Token 命中 -> 改版自癒)"
+  pillar_2: "Multi-Window Parallelism (背景 HWND 綁定多工併發，前景 0 干擾)"
+  pillar_3: "Event-Driven Watchdog (<=3% CPU 監聽彈窗/進度100%/檔案產出主動閉環)"
+
+macro_governance:
+  zero_token_cache_enabled: true
+  signature_format: "ax_path_hash_v3"
+  auto_heal_on_diff_failure: true
+  max_heal_retries: 2
+
+parallel_governance:
+  max_concurrent_windows: 8
+  max_nodes_per_window: 4096
+  non_preemptive_strict: true
+  borrow_mouse_fallback_code: "BORROW_MOUSE_0_2S_REQUIRED"
+
+watchdog_governance:
+  polling_interval_ms: 50
+  max_cpu_percent: 3.0
+  active_trigger_events:
+    - "POPUP_ERROR"
+    - "PROGRESS_100"
+    - "FILE_GENERATED"
+
+safety_guards:
+  destructive_keywords:
+    - "刪除"
+    - "格式化"
+    - "確認付款"
+    - "傳送"
+    - "delete"
+    - "format"
+    - "confirm payment"
+    - "transfer"
+    - "purge"
+  destructive_error: "DestructiveActionBlockedError"
+  resource_limit_gb: 50.0
+  resource_error: "ResourceFuseTrippedError"
+  pii_redaction_token: "[REDACTED]"

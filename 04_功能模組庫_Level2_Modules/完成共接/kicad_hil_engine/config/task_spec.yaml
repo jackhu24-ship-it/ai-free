@@ -1,0 +1,28 @@
+# =====================================================================
+# PHANToM Grid - PG-MOD-28-KICAD: Task Specification
+# Specification YAML Schema v1.0 (Automotive-Grade ASIL-D Ready)
+# =====================================================================
+
+module_identification:
+  module_id: "PG-MOD-28-KICAD"
+  module_name: "Automated KiCad PCB Routing & HIL Integration Engine"
+  sovereign: "Jack Hu (Solo Architect)"
+  target_environment: "KiCad 8.0/9.0 pcbnew Python API / SocketCAN"
+
+sovereign_parameters:
+  runtime_specs:
+    pcb_layer_count: 4
+    min_trace_clearance_mm: 0.15
+    differential_pair_impedance_ohm: 120
+    max_can_loopback_latency_us: 50.0
+
+  governance_policy:
+    algorithm: "2-Pass Physical Memory Overwrite (0xAA -> 0x00)"
+    sensitive_data_residual_target_mb: 0.00
+    automatic_purge_on_drop: true
+
+  verification_gates:
+    gate_1_drc: "100% DRC Connectivity & Zero Short-Circuits"
+    gate_2_hil_timing: "Nominal CAN Loopback Latency <= 50.0us"
+    gate_3_damping_threshold: "1.35x Spacing Damping on Routing Congestion"
+    gate_4_zdr_seal: "WORM-KICAD Cryptographic Audit Receipt Signed"

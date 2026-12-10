@@ -1,0 +1,23 @@
+graph TD
+    ExternalInput([外部任務 / CAD圖資 / Edge點雲 / 商業簡報請求]) --> Pillar2_KYC[板塊二: KYC鑑識海關 & Seccomp沙盒]
+
+    subgraph UNIFIED_SOVEREIGN_GRID [PG-MOD-SOVEREIGN-UNIFIED-GRID 六大架構統一閉環]
+        Pillar2_KYC -->|純數據隔離封裝| Pillar1_Nexus[板塊一: PG-NEXUS-CORE & 零成本多腦路由器]
+        
+        Pillar1_Nexus -->|任務派發| Pillar3_Edge[板塊三: Edge邊緣感知 & SRAM物理自癒]
+        Pillar1_Nexus -->|工程轉譯| Pillar5_CAD[板塊五: AutoCAD/Maya 數位孿生 & BOM引擎]
+        Pillar1_Nexus -->|知識與自舉| Pillar4_Factory[板塊四: 知識蒸餾 & PG-MOD-FACTORY三動工廠]
+        
+        Pillar3_Edge --> Pillar6_HUD[板塊六: 7吋觸控戰情看板 /hud & 憲兵合規稽核]
+        Pillar5_CAD --> Pillar6_HUD
+        Pillar4_Factory --> Pillar6_HUD
+        
+        Pillar6_HUD -->|8% 統帥硬門禁 & 人機共學回饋| Pillar1_Nexus
+        
+        GuardMonitor{板塊二: 50GB VRAM熔斷 & Vigil防失控守衛}
+        Pillar1_Nexus -.-> GuardMonitor
+        GuardMonitor -->|異常/過載| VaultRollback[PPM 95ms原地回滾 & 1.35x剛性阻尼]
+        VaultRollback --> Pillar1_Nexus
+    end
+
+    Pillar6_HUD -->|通過憲兵與全軍門禁| ZDR_Purge[Pre-ZDR 經驗蒸餾 -> 3-Pass ZDR 0.00MB清零 & WORM存證]

@@ -1,0 +1,19 @@
+graph TD
+    subgraph SENSORY_INGRESS [Phase 1: Ingress]
+        Sensors[Sensors: Current / Angle / Torque / IMU / Temp] --> ReflexGate{Spinal Reflex & Limit Check<br/>Overcurrent / Torque > 85Nm / Tilt > 35 deg?}
+    end
+
+    ReflexGate -->|Exceeded <= 1.85us Trip| SpinalTrip[Spinal Nociceptive Reflex: PWM Cut & 1.35x Damping]
+    SpinalTrip --> ZDRPurge[Phase 4: 2-Pass ZDR Wipe 0xAA -> 0x00 / 0.00MB Residual]
+
+    subgraph DUAL_BRAIN_LOOP [Phase 2 & 3: Dual-Brain & Edge Physics-LoRA]
+        ReflexGate -->|Safe Envelope| BrainPredict[System 2 / World Model y_hat_t & System 1 Trajectory]
+        BrainPredict --> ResidualCalc[Prediction Residual e_t = Actual - Predicted]
+        ResidualCalc -->|Residual >= 3-Sigma or Loss Exceeded| PhysicsLoRA[Edge Physics-LoRA r=4, alpha=8 In-SRAM Fine-Tune]
+        PhysicsLoRA -->|Hot-Swap Feedforward| EdgeActuator[Microsecond Actuator: Self-Healing Compensation]
+        ResidualCalc -->|Nominal Error| EdgeActuator
+    end
+
+    EdgeActuator --> Sensors
+    EdgeActuator --> ZDRPurge
+    ZDRPurge --> WORMAudit[Sign WORM Audit Receipt]

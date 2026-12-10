@@ -1,0 +1,31 @@
+﻿stateDiagram-v2
+    [*] --> VAULT_STANDBY: 系統初始化 / 三通道內存池預分配 / WAL 游標校準
+    VAULT_STANDBY --> STATE_INGRESS: 接收狀態事務包
+    state STATE_INGRESS {
+        [*] --> VerifyDigest
+        VerifyDigest --> DispatchTMR: 事務簽章合法
+        VerifyDigest --> RejectMalformed: 格式畸形或非法寫入
+        DispatchTMR --> CollectVotes: 並行收集 A/B/C 三通道哈希
+    }
+    STATE_INGRESS --> VAULT_COMMITTED: 3/3 完美一致且耗時 <= 1.0ms
+    STATE_INGRESS --> DAMPED_DEGRADED: 2/3 通道通過 (單通道漂移阻尼)
+    STATE_INGRESS --> EMERGENCY_TRIPPED: < 2/3 通道通過 (多通道分裂熔斷)
+    state DAMPED_DEGRADED {
+        [*] --> ResyncFaultyBank: 隔離異常通道並執行熱重同步
+        ResyncFaultyBank --> MonitorDivergence: 連續追蹤 3 幀偏差
+    }
+    DAMPED_DEGRADED --> VAULT_COMMITTED: 故障通道重同步成功，重返標稱
+    DAMPED_DEGRADED --> EMERGENCY_TRIPPED: 連續 3 幀未收斂，升級熔斷抱閘
+    state EMERGENCY_TRIPPED {
+        [*] --> FreezeStatePool: 凍結全域狀態金庫寫入 (E-STOP=True)
+        FreezeStatePool --> RollbackWAL: 執行 WAL 事務二階段安全回滾
+    }
+    VAULT_COMMITTED --> ZDR_GOVERNANCE: 增量快照交付結算完畢
+    DAMPED_DEGRADED --> ZDR_GOVERNANCE: 降級輪次結算完畢
+    EMERGENCY_TRIPPED --> ZDR_GOVERNANCE: 回滾與故障處置完畢
+    state ZDR_GOVERNANCE {
+        [*] --> BitwiseScrub: 雙程物理覆寫 (0xAA -> 0x00)
+        BitwiseScrub --> AssertZeroResidual: assert weakref is None (0.00MB)
+        AssertZeroResidual --> SealSHA256: 簽署 WORM-VAULT 數位鋼印
+    }
+    ZDR_GOVERNANCE --> VAULT_STANDBY: 推進至下一狀態快照週期

@@ -1,0 +1,32 @@
+graph TD
+    subgraph Inputs["五大車載物理場輸入 (Multi-Physics Inputs)"]
+        STGCA["MOD-01 STGCA (0x4D0)<br/>4D 時空幾何殘差"]
+        ATMOS["MOD-38 ATMOS (0x4E0)<br/>大氣風切與消光係數"]
+        TERRAIN["MOD-39 TERRAIN (0x4F0)<br/>地形抓地摩擦係數"]
+        CHASSIS["MOD-40 CHASSIS (0x4C0)<br/>底盤中央仲裁權重"]
+        OPTO["MOD-37 OPTO (0x4B0)<br/>光電失真與 EMP 指數"]
+    end
+
+    subgraph DynoCore["虛擬底盤動力台核心 (Virtual Dyno Core)"]
+        FUSION["多物理場加權張量融合器"]
+        MATH["4輪輪速/轉向滑移率求解微內核"]
+        DAMPING["1.35x 剛性幾何阻尼防禦閘道"]
+    end
+
+    subgraph Actuation["實體反射與安全決策 (Actuation & Safety Reflex)"]
+        ESCAPE["逃逸錐制動中斷 (0x120)"]
+        PG_PILOT["pg-pilot 車載控制策略"]
+        TELEMETRY["Port 9090 7吋遙測中樞"]
+    end
+
+    STGCA --> FUSION
+    ATMOS --> FUSION
+    TERRAIN --> FUSION
+    CHASSIS --> FUSION
+    OPTO --> FUSION
+
+    FUSION --> MATH
+    MATH --> DAMPING
+    DAMPING --> ESCAPE
+    DAMPING --> PG_PILOT
+    DAMPING --> TELEMETRY

@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-10-08T00:06:29.031250Z",
+  "module": "SRAMFusedSpatiotemporalKernel",
+  "zdr_verified": true,
+  "sha256_fingerprint": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+  "output_shape": [
+    2,
+    6,
+    64,
+    3
+  ],
+  "output_dtype": "torch.float32",
+  "metrics": {
+    "mean_curvature": 10.422440528869629,
+    "is_damped": 1.0,
+    "zero_alloc_enforced": 1.0
+  }
+}

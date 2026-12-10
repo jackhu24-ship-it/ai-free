@@ -1,0 +1,29 @@
+module_id: "PG-MOD-47-AUTO-SUBMISSION-MATRIX"
+version: "1.0.0-SOVEREIGN"
+
+customs_gates:
+  enforce_zero_cjk: true
+  enforce_zero_prize: true
+  enforce_zero_secrets: true
+
+cjk_unicode_ranges:
+  - [0x4E00, 0x9FFF]   # CJK Unified Ideographs
+  - [0x3400, 0x4DBF]   # CJK Unified Ideographs Extension A
+  - [0xFF00, 0xFFEF]   # Halfwidth and Fullwidth Forms
+
+prize_leak_patterns:
+  - "(?i)\\$\\s*\\d{1,3}(,\\d{3})*"
+  - "(?i)\\b\\d+\\s*K\\s*(USD|DOLLARS?)"
+  - "(?i)\\bPRIZE\\s*(MONEY|POOL|AMOUNT)"
+
+secret_patterns:
+  - "(?i)AIza[0-9A-Za-z-_]{35}"
+  - "(?i)ghp_[0-9A-Za-z]{36}"
+  - "(?i)sk-[0-9A-Za-z]{32,}"
+  - "(?i)AKIA[0-9A-Z]{16}"
+
+runtime_boundaries:
+  max_kernel_latency_us: 1.85
+  max_vram_limit_gb: 50.0
+  damping_factor: 1.35
+  zdr_residual_limit_mb: 0.00

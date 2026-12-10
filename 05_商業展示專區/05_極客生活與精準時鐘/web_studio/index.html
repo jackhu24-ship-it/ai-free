@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>PHANToM GRID :: 包浩斯極客精準鐘 3D 商業旗艦展廳 (1:1工藝/結構爆炸圖/BOM清單/外部模型)</title>
+    <!-- Three.js + OrbitControls + GLTFLoader -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <style>
+        body { margin: 0; padding: 0; background-color: #020617; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; overflow: hidden; }
+        #canvas3d { width: 100vw; height: 100vh; display: block; }
+        
+        /* 📋 左側 HUD 規格資訊面板 (支援平滑滑動收折) */
+        .hud-panel { 
+            position: absolute; top: 24px; left: 24px; 
+            background: rgba(15, 23, 42, 0.90); border: 1px solid rgba(245, 158, 11, 0.45); 
+            border-radius: 12px; padding: 22px 26px; backdrop-filter: blur(20px); 
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85); z-index: 10; max-width: 390px; 
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+        }
+        .hud-panel.collapsed {
+            transform: translateX(-120%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .hud-close-btn {
+            position: absolute; top: 12px; right: 12px;
+            background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4);
+            color: #f59e0b; font-size: 13px; font-weight: bold; border-radius: 6px;
+            padding: 4px 10px; cursor: pointer; transition: all 0.2s ease;
+        }
+        .hud-close-btn:hover { background: #f59e0b; color: #020617; }
+
+        /* 面板收起時浮現的極簡召回按鈕 */
+        .hud-reopen-btn {
+            position: absolute; top: 24px; left: 24px;
+            background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(245, 158, 11, 0.5);
+            color: #f59e0b; padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 700;
+            cursor: pointer; z-index: 10; backdrop-filter: blur(12px); box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+            display: none; transition: all 0.2s ease;
+        }
+        .hud-reopen-btn:hover { background: #f59e0b; color: #0f172a; transform: translateY(-2px); }
+
+        .hud-badge { display: inline-block; font-size: 10px; font-weight: 800; color: #f59e0b; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4); padding: 4px 10px; border-radius: 4px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+        .hud-title { font-size: 22px; font-weight: 900; color: #ffffff; letter-spacing: 1px; margin-bottom: 4px; }
+        .hud-sub { font-size: 12px; color: #94a3b8; margin-bottom: 14px; }
+        .hud-metric { font-size: 13px; color: #e2e8f0; margin: 6px 0; font-family: "Consolas", monospace; }
+        .cost-badge { display: inline-block; background: #b45309; color: #fef3c7; font-weight: 800; padding: 6px 14px; border-radius: 6px; font-size: 14px; margin-top: 12px; border: 1px solid rgba(245, 158, 11, 0.5); }
+        
+        /* 💰 右側 BOM 物料清單面板 (支援平滑收折) */
+        .bom-panel {
+            position: absolute; top: 24px; right: 24px; width: 370px;
+            background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(52, 211, 153, 0.45);
+            border-radius: 12px; padding: 22px; backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85); z-index: 10;
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+        }
+        .bom-panel.collapsed {
+            transform: translateX(120%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .bom-close-btn {
+            position: absolute; top: 12px; right: 12px;
+            background: rgba(52, 211, 153, 0.15); border: 1px solid rgba(52, 211, 153, 0.4);
+            color: #34d399; font-size: 13px; font-weight: bold; border-radius: 6px;
+            padding: 4px 10px; cursor: pointer; transition: all 0.2s ease;
+        }
+        .bom-close-btn:hover { background: #34d399; color: #020617; }
+
+        .bom-reopen-btn {
+            position: absolute; top: 24px; right: 24px;
+            background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(52, 211, 153, 0.5);
+            color: #34d399; padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 700;
+            cursor: pointer; z-index: 10; backdrop-filter: blur(12px); box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+            display: none; transition: all 0.2s ease;
+        }
+        .bom-reopen-btn:hover { background: #34d399; color: #0f172a; transform: translateY(-2px); }
+
+        .bom-header { font-size: 16px; font-weight: 800; color: #34d399; margin-bottom: 12px; border-bottom: 1px solid rgba(52, 211, 153, 0.2); padding-bottom: 8px; display: flex; justify-content: space-between; }
+        .bom-row { display: flex; justify-content: space-between; font-size: 12px; color: #cbd5e1; margin: 8px 0; font-family: "Consolas", monospace; }
+        .bom-cost { color: #34d399; font-weight: 700; }
+
+        /* 🕹️ 視角方向鍵控制視窗 */
+        .dpad-container {
+            position: absolute; bottom: 85px; right: 28px; width: 125px; height: 125px;
+            background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(245, 158, 11, 0.45);
+            border-radius: 50%; backdrop-filter: blur(16px); z-index: 20;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center;
+        }
+        .dpad-label {
+            position: absolute; bottom: 218px; right: 28px; background: rgba(15, 23, 42, 0.90);
+            border: 1px solid rgba(245, 158, 11, 0.45); color: #f59e0b; font-size: 11px; font-weight: 800;
+            padding: 4px 10px; border-radius: 6px; z-index: 20; backdrop-filter: blur(12px);
+        }
+        .dpad-btn {
+            position: absolute; background: rgba(245, 158, 11, 0.20); border: 1px solid rgba(245, 158, 11, 0.6);
+            color: #f59e0b; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s; user-select: none;
+        }
+        .dpad-btn:hover { background: #f59e0b; color: #020617; box-shadow: 0 0 12px #f59e0b; }
+        .dpad-up { top: 8px; left: 45px; width: 35px; height: 26px; border-radius: 6px 6px 2px 2px; }
+        .dpad-down { bottom: 8px; left: 45px; width: 35px; height: 26px; border-radius: 2px 2px 6px 6px; }
+        .dpad-left { top: 45px; left: 8px; width: 26px; height: 35px; border-radius: 6px 2px 2px 6px; }
+        .dpad-right { top: 45px; right: 8px; width: 26px; height: 35px; border-radius: 2px 6px 6px 2px; }
+        .dpad-center { top: 45px; left: 45px; width: 35px; height: 35px; border-radius: 50%; background: rgba(245, 158, 11, 0.4); }
+
+        /* 頂部外部模型拖曳提示 */
+        .drop-hint {
+            position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.85); border: 1px dashed rgba(56, 189, 248, 0.5);
+            border-radius: 30px; padding: 8px 24px; font-size: 12px; color: #94a3b8;
+            backdrop-filter: blur(12px); z-index: 20; pointer-events: auto; cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .drop-hint:hover { border-color: #38bdf8; color: #f8fafc; background: rgba(15, 23, 42, 0.95); }
+
+        .tip-bar { 
+            position: absolute; bottom: 84px; left: 50%; transform: translateX(-50%); 
+            font-size: 11px; color: #64748b; letter-spacing: 1px; pointer-events: none; 
+            font-family: monospace; white-space: nowrap; z-index: 10;
+        }
+
+        /* 底部控制工具列 */
+        .control-bar { 
+            position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); 
+            display: flex; gap: 10px; background: rgba(15, 23, 42, 0.92); 
+            border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 40px; 
+            padding: 10px 22px; backdrop-filter: blur(20px); z-index: 20; 
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.85); 
+        }
+        .btn { 
+            background: #d97706; color: #ffffff; border: none; padding: 9px 18px; 
+            border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer; 
+            transition: all 0.2s ease; outline: none; white-space: nowrap; 
+        }
+        .btn:hover { background: #f59e0b; color: #0a0f1d; transform: translateY(-2px); box-shadow: 0 4px 18px rgba(245, 158, 11, 0.6); }
+        .btn-orbit.active { background: #f59e0b; color: #0f172a; box-shadow: 0 0 20px rgba(245, 158, 11, 0.8); }
+        .btn-style { background: #6366f1; }
+        .btn-style:hover { background: #818cf8; color: #0f172a; }
+        .btn-light { background: #0f766e; }
+        .btn-light:hover { background: #14b8a6; color: #042f2e; }
+        .btn-explode { background: #059669; }
+        .btn-explode:hover { background: #10b981; color: #064e3b; box-shadow: 0 4px 18px rgba(16, 185, 129, 0.6); }
+        .btn-explode.active { background: #10b981; color: #020617; box-shadow: 0 0 24px rgba(16, 185, 129, 0.9); }
+        .btn-record { background: #e11d48; }
+        .btn-record:hover { background: #f43f5e; box-shadow: 0 4px 18px rgba(244, 63, 94, 0.6); }
+    </style>
+</head>
+<body>
+
+    <!-- 📋 左側 HUD 規格資訊面板 -->
+    <div class="hud-panel" id="hudPanel">
+        <button class="hud-close-btn" onclick="toggleHudPanel()">隱藏◀</button>
+        <span class="hud-badge">PG-PRODUCT-CLOCK-05 ✕ 3D 精密時鐘展台</span>
+        <div class="hud-title">包浩斯極客精準鐘</div>
+        <div class="hud-sub">Bauhaus Minimalist Clock ✕ CNC Precision Alloy</div>
+        <div class="hud-metric">📐 外型規格: 直徑 200 mm ✕ 厚度 50 mm</div>
+        <div class="hud-metric">🔩 錶殼工藝: 6063 鋁合金深灰拉絲陽極氧化</div>
+        <div class="hud-metric">🎨 錶面設計: 2.5mm 微凹消光黑 ✕ 亮黃立體刻度</div>
+        <div class="hud-metric">⚡ 驅動機芯: 靜音神經超細掃秒機芯 (實時走時中)</div>
+        <div class="hud-metric">🛡️ 防護玻璃: 2.0 mm 雙面抗眩微弧鋼化玻璃</div>
+        <div class="hud-metric">🧲 背蓋艙室: 預留 30mm 空間 ✕ 磁吸式精密底座</div>
+        <div class="hud-metric">🔄 展台狀態: <span id="clockStatusText" style="color:#f59e0b;">完整組配 (360° 巡航中)</span></div>
+        <div class="cost-badge" id="costBadge">量產預估單價: $24.50 USD (MOQ 1000)</div>
+    </div>
+
+    <!-- 浮動召回規格面板按鈕 -->
+    <button class="hud-reopen-btn" id="hudReopenBtn" onclick="toggleHudPanel()">📊 展開規格資訊 (H)</button>
+
+    <!-- 💰 右側 BOM 物料清單面板 -->
+    <div class="bom-panel collapsed" id="bomPanel">
+        <button class="bom-close-btn" onclick="toggleBomFold()">隱藏▶</button>
+        <div class="bom-header">
+            <span>BOM 硬體物料清單</span>
+            <span style="font-size:12px; color:#94a3b8;">10k 量產: $24.50 USD</span>
+        </div>
+        <div class="bom-row"><span>6063 鋁外殼 CNC 精雕車削與拉絲</span><span class="bom-cost">$8.20 (33.5%)</span></div>
+        <div class="bom-row"><span>2.0mm 抗眩微弧鋼化光學玻璃鏡面</span><span class="bom-cost">$2.40 (9.8%)</span></div>
+        <div class="bom-row"><span>超靜音高扭力掃秒石英機芯主板</span><span class="bom-cost">$3.80 (15.5%)</span></div>
+        <div class="bom-row"><span>陽極氧化亮黃立體指針與消光錶盤</span><span class="bom-cost">$4.10 (16.7%)</span></div>
+        <div class="bom-row"><span>釹鐵硼磁吸底座與沉頭快拆背蓋</span><span class="bom-cost">$2.00 (8.2%)</span></div>
+        <div class="bom-row"><span>無塵室組裝、雷雕打標與精密包裝</span><span class="bom-cost">$4.00 (16.3%)</span></div>
+    </div>
+
+    <!-- 浮動召回物料清單按鈕 -->
+    <button class="bom-reopen-btn" id="bomReopenBtn" onclick="toggleBomFold()">💰 展開物料清單 (B)</button>
+
+    <!-- 🕹️ 視角方向鍵控制組 -->
+    <div class="dpad-label">🕹️ 視角方向鍵控制</div>
+    <div class="dpad-container">
+        <div class="dpad-btn dpad-up" onclick="panCamera('UP')" title="視角上移">▲</div>
+        <div class="dpad-btn dpad-down" onclick="panCamera('DOWN')" title="視角下移">▼</div>
+        <div class="dpad-btn dpad-left" onclick="panCamera('LEFT')" title="視角左旋">◀</div>
+        <div class="dpad-btn dpad-right" onclick="panCamera('RIGHT')" title="視角右旋">▶</div>
+        <div class="dpad-btn dpad-center" onclick="resetView()" title="正面居中復位">●</div>
+    </div>
+
+    <!-- 頂部外部模型拖曳提示 -->
+    <div class="drop-hint" onclick="document.getElementById('fileInput').click()">💡 支援外部模型：可直接拖入 .glb / .gltf 檔案，或點擊此處瀏覽載入</div>
+    <input type="file" id="fileInput" accept=".glb,.gltf" style="display:none;" onchange="handleFileSelect(event)">
+
+    <div class="tip-bar">🖱️ 滑鼠拖曳旋轉 / 滾輪縮放 | 按 H 規格 | 按 B 結構爆炸圖與 BOM | 空白鍵 360° 巡航 | R 正面復位</div>
+
+    <!-- 底部控制工具列 -->
+    <div class="control-bar">
+        <button class="btn btn-style" id="materialBtn" onclick="cycleBezelMaterial()">🎨 切換外殼材質 (深灰/消光銀/曜石黑)</button>
+        <button class="btn btn-light" id="lightBtn" onclick="toggleStudioLighting()">💡 影棚照明開關</button>
+        <button class="btn btn-orbit active" id="orbitBtn" onclick="toggleAutoOrbit()">🔄 全視角 360° 巡航</button>
+        <button class="btn" onclick="toggleHudPanel()">📋 規格開關</button>
+        <button class="btn btn-explode" id="explodeBtn" onclick="toggleBomExplode()">💰 結構爆炸圖與 BOM</button>
+        <button class="btn" onclick="alignFrontView()">🎯 正面垂直對齊 (90°)</button>
+        <button class="btn btn-record" id="recBtn" onclick="toggleRecord()">🎥 一鍵導出 60 FPS 宣傳成片</button>
+    </div>
+
+    <canvas id="canvas3d"></canvas>
+
+    <script>
+        const canvas = document.getElementById('canvas3d');
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x020617, 0.020);
+
+        const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 2.35, 5.8);
+
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.35;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.maxPolarAngle = Math.PI / 2 + 0.15;
+        controls.minPolarAngle = 0.1;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 1.6;
+        controls.target.set(0, 2.05, 0);
+        controls.update();
+
+        // 💡 影棚級打光系統 (Studio 3-Point Lighting)
+        const keyLight = new THREE.SpotLight(0xffffff, 4.5, 50, Math.PI / 4, 0.45, 1.2);
+        keyLight.position.set(10, 15, 12);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.width = 2048;
+        keyLight.shadow.mapSize.height = 2048;
+        scene.add(keyLight);
+
+        const fillCyan = new THREE.DirectionalLight(0x38bdf8, 2.6);
+        fillCyan.position.set(-14, 8, -6);
+        scene.add(fillCyan);
+
+        const rimAmber = new THREE.DirectionalLight(0xf59e0b, 2.4);
+        rimAmber.position.set(0, 10, -12);
+        scene.add(rimAmber);
+
+        const stageGlow = new THREE.PointLight(0xf59e0b, 3.2, 12);
+        stageGlow.position.set(0, 0.4, 0);
+        scene.add(stageGlow);
+
+        // 🛡️ 科技旋轉展台底座 (Rotary Stage Platform)
+        const padGroup = new THREE.Group();
+        const padGeo = new THREE.CylinderGeometry(5.8, 6.2, 0.25, 64);
+        const padMat = new THREE.MeshStandardMaterial({ color: 0x0a101d, roughness: 0.35, metalness: 0.90 });
+        const padMesh = new THREE.Mesh(padGeo, padMat);
+        padMesh.position.y = -0.125;
+        padMesh.receiveShadow = true;
+        padGroup.add(padMesh);
+
+        // 展台發光刻度環 (Glowing Rings & Marks)
+        const ringGeo = new THREE.TorusGeometry(5.2, 0.035, 16, 100);
+        const ringMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
+        const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+        ringMesh.rotation.x = Math.PI / 2;
+        ringMesh.position.y = 0.01;
+        padGroup.add(ringMesh);
+
+        const innerRingGeo = new THREE.TorusGeometry(3.6, 0.02, 16, 80);
+        const innerRingMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+        const innerRingMesh = new THREE.Mesh(innerRingGeo, innerRingMat);
+        innerRingMesh.rotation.x = Math.PI / 2;
+        innerRingMesh.position.y = 0.01;
+        padGroup.add(innerRingMesh);
+
+        // 圓周刻度短線
+        for (let i = 0; i < 36; i++) {
+            const angle = (i / 36) * Math.PI * 2;
+            const tickGeo = new THREE.BoxGeometry(0.06, 0.01, 0.4);
+            const tickMat = new THREE.MeshBasicMaterial({ color: (i % 3 === 0) ? 0xf59e0b : 0x1e293b });
+            const tick = new THREE.Mesh(tickGeo, tickMat);
+            tick.position.set(Math.cos(angle) * 4.6, 0.01, Math.sin(angle) * 4.6);
+            tick.rotation.y = -angle;
+            padGroup.add(tick);
+        }
+
+        const gridHelper = new THREE.GridHelper(30, 40, 0x1e293b, 0x090d16);
+        gridHelper.position.y = -0.26;
+        scene.add(gridHelper);
+        scene.add(padGroup);
+
+        // =========================================================================
+        // ⏱️ 1:1 精密包浩斯時鐘模型構建 (5-Layer Modular Assembly for Exploded View)
+        // 外徑: 200mm, 厚度: 50mm (比例尺: 1 unit = 100mm, 直徑 2.0, 厚度 0.5)
+        // =========================================================================
+        const clockMasterGroup = new THREE.Group();
+        clockMasterGroup.position.set(0, 2.05, 0); // 抬高至 2.05 (外徑 2.0，距離展台表面正好懸浮 5mm 精確間隙)
+
+        // 材質定義
+        let bezelColorIndex = 0;
+        const bezelColors = [0x475569, 0xd1d5db, 0x0f172a]; // 深灰陽極 / 消光銀 / 曜石黑
+        const bezelNames = ["6063 鋁合金深灰拉絲", "6063 陽極氧化消光銀", "6063 曜石黑微弧硬質氧化"];
+        
+        const bezelMat = new THREE.MeshStandardMaterial({
+            color: bezelColors[0],
+            roughness: 0.32,
+            metalness: 0.88
+        });
+
+        const dialMat = new THREE.MeshStandardMaterial({
+            color: 0x0b0f19, // 極致消光黑
+            roughness: 0.95,
+            metalness: 0.08
+        });
+
+        const yellowAccentMat = new THREE.MeshStandardMaterial({
+            color: 0xfacc15, // 亮黃高對比
+            roughness: 0.25,
+            metalness: 0.20
+        });
+
+        const glassMat = new THREE.MeshPhysicalMaterial({
+            color: 0xffffff,
+            transparent: true,
+            opacity: 0.38,
+            roughness: 0.06,
+            transmission: 0.92,
+            ior: 1.52,
+            reflectivity: 0.9
+        });
+
+        const internalMat = new THREE.MeshStandardMaterial({
+            color: 0x1e293b,
+            roughness: 0.65,
+            metalness: 0.40
+        });
+
+        // -------------------------------------------------------------
+        // Layer 1: 前置雙面抗眩微弧鋼化玻璃 (Front Glass Lens, 2mm)
+        // -------------------------------------------------------------
+        const layer1_Glass = new THREE.Group();
+        const glassGeo = new THREE.CylinderGeometry(1.92, 1.92, 0.02, 64);
+        const glassMesh = new THREE.Mesh(glassGeo, glassMat);
+        glassMesh.rotation.x = Math.PI / 2;
+        layer1_Glass.add(glassMesh);
+
+        // 玻璃金屬壓圈
+        const glassRetainerGeo = new THREE.TorusGeometry(1.92, 0.015, 16, 64);
+        const glassRetainerMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.8 });
+        const glassRetainer = new THREE.Mesh(glassRetainerGeo, glassRetainerMat);
+        layer1_Glass.add(glassRetainer);
+
+        // -------------------------------------------------------------
+        // Layer 2: 6063 鋁合金外圈 CNC 精雕錶圈 (Bezel Casing, 外徑200mm/厚度50mm)
+        // -------------------------------------------------------------
+        const layer2_Bezel = new THREE.Group();
+        
+        // 圓柱主殼抽殼 (外徑 2.0, 內徑 1.88, 深度 0.45)
+        const outerCasingGeo = new THREE.CylinderGeometry(2.0, 2.0, 0.48, 64, 1, true);
+        const outerCasing = new THREE.Mesh(outerCasingGeo, bezelMat);
+        outerCasing.rotation.x = Math.PI / 2;
+        outerCasing.castShadow = true;
+        layer2_Bezel.add(outerCasing);
+
+        // 前端 R1.5 倒角環
+        const frontBevelGeo = new THREE.TorusGeometry(1.96, 0.04, 16, 64);
+        const frontBevel = new THREE.Mesh(frontBevelGeo, bezelMat);
+        frontBevel.position.z = 0.23;
+        layer2_Bezel.add(frontBevel);
+
+        // 後端密閉外唇
+        const backBevelGeo = new THREE.TorusGeometry(1.96, 0.04, 16, 64);
+        const backBevel = new THREE.Mesh(backBevelGeo, bezelMat);
+        backBevel.position.z = -0.23;
+        layer2_Bezel.add(backBevel);
+
+        // -------------------------------------------------------------
+        // Layer 3: 亮黃指針組與 12 條立體長方刻度微凹錶盤 (Dial & Hands)
+        // -------------------------------------------------------------
+        const layer3_Dial = new THREE.Group();
+        
+        // 微凹錶盤本體
+        const dialBaseGeo = new THREE.CylinderGeometry(1.88, 1.88, 0.05, 64);
+        const dialBase = new THREE.Mesh(dialBaseGeo, dialMat);
+        dialBase.rotation.x = Math.PI / 2;
+        dialBase.receiveShadow = true;
+        layer3_Dial.add(dialBase);
+
+        // 12 顆立體長方體亮黃條釘 (3D Rectangular Indices)
+        for (let i = 0; i < 12; i++) {
+            const angle = (i / 12) * Math.PI * 2;
+            const isMainQuarter = (i % 3 === 0);
+            const markerWidth = isMainQuarter ? 0.08 : 0.05;
+            const markerLength = isMainQuarter ? 0.28 : 0.20;
+            const markerHeight = 0.035;
+
+            const markerGeo = new THREE.BoxGeometry(markerWidth, markerLength, markerHeight);
+            const marker = new THREE.Mesh(markerGeo, yellowAccentMat);
+            const radius = 1.55;
+            marker.position.set(Math.sin(angle) * radius, Math.cos(angle) * radius, 0.035);
+            marker.rotation.z = -angle;
+            marker.castShadow = true;
+            layer3_Dial.add(marker);
+        }
+
+        // 核心指針組 (Hands Group)
+        const handsGroup = new THREE.Group();
+        handsGroup.position.z = 0.05;
+
+        // 中心黃金鉚釘軸心
+        const centerPinGeo = new THREE.CylinderGeometry(0.065, 0.065, 0.06, 32);
+        const centerPin = new THREE.Mesh(centerPinGeo, yellowAccentMat);
+        centerPin.rotation.x = Math.PI / 2;
+        handsGroup.add(centerPin);
+
+        // 時針 (長度 0.65)
+        const hourHandGeo = new THREE.BoxGeometry(0.065, 0.65, 0.02);
+        const hourHand = new THREE.Mesh(hourHandGeo, yellowAccentMat);
+        hourHand.geometry.translate(0, 0.28, 0.015);
+        hourHand.castShadow = true;
+        handsGroup.add(hourHand);
+
+        // 分針 (長度 0.95)
+        const minuteHandGeo = new THREE.BoxGeometry(0.045, 0.95, 0.02);
+        const minuteHand = new THREE.Mesh(minuteHandGeo, yellowAccentMat);
+        minuteHand.geometry.translate(0, 0.42, 0.025);
+        minuteHand.castShadow = true;
+        handsGroup.add(minuteHand);
+
+        // 秒針 (超細 1.15 亮黃掃秒針 + 尾部配重圓盤)
+        const secondHandGroup = new THREE.Group();
+        const secondNeedleGeo = new THREE.BoxGeometry(0.018, 1.25, 0.015);
+        const secondNeedle = new THREE.Mesh(secondNeedleGeo, yellowAccentMat);
+        secondNeedle.geometry.translate(0, 0.48, 0.035);
+        secondNeedle.castShadow = true;
+        secondHandGroup.add(secondNeedle);
+
+        // 秒針尾部圓盤
+        const secondCounterGeo = new THREE.CylinderGeometry(0.05, 0.05, 0.015, 24);
+        const secondCounter = new THREE.Mesh(secondCounterGeo, yellowAccentMat);
+        secondCounter.rotation.x = Math.PI / 2;
+        secondCounter.position.set(0, -0.22, 0.035);
+        secondHandGroup.add(secondCounter);
+        handsGroup.add(secondHandGroup);
+
+        layer3_Dial.add(handsGroup);
+
+        // -------------------------------------------------------------
+        // Layer 4: 石英微核心靜音驅動機芯與主板艙 (Movement & PCB Chamber)
+        // -------------------------------------------------------------
+        const layer4_Movement = new THREE.Group();
+        
+        // 機芯方形黑盒 (Quartz Box, 嚴格置於錶盤背後腔室內)
+        const moveBoxGeo = new THREE.BoxGeometry(0.85, 0.85, 0.20);
+        const moveBox = new THREE.Mesh(moveBoxGeo, internalMat);
+        moveBox.position.z = -0.16;
+        moveBox.castShadow = true;
+        layer4_Movement.add(moveBox);
+
+        // 鋰電池/電池艙圓柱 (Battery Chamber, 位於機芯背部槽位)
+        const batGeo = new THREE.CylinderGeometry(0.12, 0.12, 0.60, 32);
+        const batMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, metalness: 0.7, roughness: 0.3 });
+        const batMesh = new THREE.Mesh(batGeo, batMat);
+        batMesh.rotation.z = Math.PI / 2;
+        batMesh.position.set(0, -0.18, -0.22);
+        layer4_Movement.add(batMesh);
+
+        // 石英諧振晶體金屬管
+        const quartzGeo = new THREE.CylinderGeometry(0.035, 0.035, 0.18, 16);
+        const quartzMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.95, roughness: 0.1 });
+        const quartzMesh = new THREE.Mesh(quartzGeo, quartzMat);
+        quartzMesh.position.set(0.24, 0.20, -0.20);
+        layer4_Movement.add(quartzMesh);
+
+        // -------------------------------------------------------------
+        // Layer 5: 磁吸底座與沉頭陽極氧化背蓋 (Rear Cover & Magnetic Base)
+        // -------------------------------------------------------------
+        const layer5_RearCover = new THREE.Group();
+
+        // 背蓋主圓盤 (Rear Casing Disc, 厚度 6.5mm)
+        const rearDiscGeo = new THREE.CylinderGeometry(1.92, 1.92, 0.06, 64);
+        const rearDisc = new THREE.Mesh(rearDiscGeo, bezelMat);
+        rearDisc.rotation.x = Math.PI / 2;
+        rearDisc.position.z = -0.24;
+        rearDisc.castShadow = true;
+        layer5_RearCover.add(rearDisc);
+
+        // 強力釹鐵硼磁吸底座圓環
+        const magRingGeo = new THREE.TorusGeometry(0.70, 0.05, 16, 48);
+        const magMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.95, roughness: 0.2 });
+        const magRing = new THREE.Mesh(magRingGeo, magMat);
+        magRing.position.z = -0.27;
+        layer5_RearCover.add(magRing);
+
+        // 雷雕 PHANToM GRID 品牌銘牌 (Center Logo Plate)
+        const logoPlateGeo = new THREE.CylinderGeometry(0.35, 0.35, 0.015, 32);
+        const logoPlateMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.7, roughness: 0.3 });
+        const logoPlate = new THREE.Mesh(logoPlateGeo, logoPlateMat);
+        logoPlate.rotation.x = Math.PI / 2;
+        logoPlate.position.z = -0.275;
+        layer5_RearCover.add(logoPlate);
+
+        // 爆炸導引軸線 (Connecting Explode Guide Rails)
+        const railMat = new THREE.LineDashedMaterial({ color: 0x38bdf8, dashSize: 0.1, gapSize: 0.05, transparent: true, opacity: 0.6 });
+        const railPoints = [
+            new THREE.Vector3(0, 0, 2.5),
+            new THREE.Vector3(0, 0, -2.5)
+        ];
+        const railGeo = new THREE.BufferGeometry().setFromPoints(railPoints);
+        const railLine = new THREE.Line(railGeo, railMat);
+        railLine.computeLineDistances();
+        railLine.visible = false;
+        clockMasterGroup.add(railLine);
+
+        // 將五大模組層級掛入主裝配群組
+        clockMasterGroup.add(layer1_Glass);
+        clockMasterGroup.add(layer2_Bezel);
+        clockMasterGroup.add(layer3_Dial);
+        clockMasterGroup.add(layer4_Movement);
+        clockMasterGroup.add(layer5_RearCover);
+        scene.add(clockMasterGroup);
+
+        // =========================================================================
+        // 互動狀態控制變數
+        // =========================================================================
+        let isExploded = false;
+        let isAutoOrbiting = true;
+        let isStudioLit = true;
+        let isHudCollapsed = false;
+        let isBomCollapsed = true;
+
+        // 爆炸圖目標位移 (Z-axis offset)
+        const explodeOffsets = {
+            layer1: { targetZ: 0, currentZ: 0, explodedZ: 2.2 },  // 玻璃向前炸出
+            layer2: { targetZ: 0, currentZ: 0, explodedZ: 1.1 },  // 鋁錶圈向前展開
+            layer3: { targetZ: 0, currentZ: 0, explodedZ: 0.0 },  // 錶盤居中
+            layer4: { targetZ: 0, currentZ: 0, explodedZ: -1.2 }, // 機芯向後分離
+            layer5: { targetZ: 0, currentZ: 0, explodedZ: -2.4 }  // 背蓋與磁吸座向後退
+        };
+
+        // 💰 結構爆炸圖與 BOM 面板聯動切換
+        function toggleBomExplode() {
+            isExploded = !isExploded;
+            const btn = document.getElementById('explodeBtn');
+            const bomPanel = document.getElementById('bomPanel');
+            const bomReopen = document.getElementById('bomReopenBtn');
+            const statusText = document.getElementById('clockStatusText');
+            const costBadge = document.getElementById('costBadge');
+
+            if (isExploded) {
+                btn.classList.add('active');
+                btn.innerText = '🔧 收攏裝配模式';
+                explodeOffsets.layer1.targetZ = explodeOffsets.layer1.explodedZ;
+                explodeOffsets.layer2.targetZ = explodeOffsets.layer2.explodedZ;
+                explodeOffsets.layer4.targetZ = explodeOffsets.layer4.explodedZ;
+                explodeOffsets.layer5.targetZ = explodeOffsets.layer5.explodedZ;
+                railLine.visible = true;
+                
+                // 展開 BOM 面板
+                isBomCollapsed = false;
+                bomPanel.classList.remove('collapsed');
+                bomReopen.style.display = 'none';
+
+                statusText.innerText = '💥 5層結構爆炸解構 (BOM 剖析中)';
+                statusText.style.color = '#34d399';
+                costBadge.innerText = '💥 結構爆炸分解模式 ($24.50 USD)';
+                costBadge.style.background = '#059669';
+
+                // 稍微拉開鏡頭以完整檢視爆炸全景
+                controls.autoRotate = false;
+                document.getElementById('orbitBtn').classList.remove('active');
+            } else {
+                btn.classList.remove('active');
+                btn.innerText = '💰 結構爆炸圖與 BOM';
+                explodeOffsets.layer1.targetZ = 0;
+                explodeOffsets.layer2.targetZ = 0;
+                explodeOffsets.layer4.targetZ = 0;
+                explodeOffsets.layer5.targetZ = 0;
+                railLine.visible = false;
+
+                // 收折 BOM 面板
+                isBomCollapsed = true;
+                bomPanel.classList.add('collapsed');
+                bomReopen.style.display = 'none';
+
+                statusText.innerText = '完整組配 (360° 巡航中)';
+                statusText.style.color = '#f59e0b';
+                costBadge.innerText = '量產預估單價: $24.50 USD (MOQ 1000)';
+                costBadge.style.background = '#b45309';
+            }
+        }
+
+        // BOM 面板手動收折
+        function toggleBomFold() {
+            const bomPanel = document.getElementById('bomPanel');
+            const bomReopen = document.getElementById('bomReopenBtn');
+            isBomCollapsed = !isBomCollapsed;
+            if (isBomCollapsed) {
+                bomPanel.classList.add('collapsed');
+                bomReopen.style.display = 'block';
+            } else {
+                bomPanel.classList.remove('collapsed');
+                bomReopen.style.display = 'none';
+            }
+        }
+
+        // 📋 規格面板手動收折
+        function toggleHudPanel() {
+            const hud = document.getElementById('hudPanel');
+            const reopenBtn = document.getElementById('hudReopenBtn');
+            isHudCollapsed = !isHudCollapsed;
+            if (isHudCollapsed) {
+                hud.classList.add('collapsed');
+                reopenBtn.style.display = 'block';
+            } else {
+                hud.classList.remove('collapsed');
+                reopenBtn.style.display = 'none';
+            }
+        }
+
+        // 🎨 切換外殼材質工藝
+        function cycleBezelMaterial() {
+            bezelColorIndex = (bezelColorIndex + 1) % bezelColors.length;
+            bezelMat.color.setHex(bezelColors[bezelColorIndex]);
+            document.getElementById('materialBtn').innerText = `🎨 外殼: ${bezelNames[bezelColorIndex]}`;
+        }
+
+        // 💡 影棚照明切換
+        function toggleStudioLighting() {
+            isStudioLit = !isStudioLit;
+            keyLight.intensity = isStudioLit ? 4.5 : 0.8;
+            fillCyan.intensity = isStudioLit ? 2.6 : 0.4;
+            rimAmber.intensity = isStudioLit ? 2.4 : 0.3;
+            document.getElementById('lightBtn').style.background = isStudioLit ? '#0f766e' : '#334155';
+        }
+
+        // 🔄 360° 全視角自動巡航
+        function toggleAutoOrbit() {
+            isAutoOrbiting = !isAutoOrbiting;
+            controls.autoRotate = isAutoOrbiting;
+            const btn = document.getElementById('orbitBtn');
+            if (isAutoOrbiting) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        }
+
+        // 🎯 正面垂直對齊 (90°)
+        function alignFrontView() {
+            controls.autoRotate = false;
+            document.getElementById('orbitBtn').classList.remove('active');
+            camera.position.set(0, 2.05, 4.6);
+            controls.target.set(0, 2.05, 0);
+            controls.update();
+        }
+
+        // 重置視角
+        function resetView() {
+            camera.position.set(0, 2.35, 5.8);
+            controls.target.set(0, 2.05, 0);
+            controls.update();
+        }
+
+        // 🕹️ 方向鍵微調視角
+        function panCamera(dir) {
+            controls.autoRotate = false;
+            document.getElementById('orbitBtn').classList.remove('active');
+            const step = 0.4;
+            if (dir === 'UP') camera.position.y += step;
+            if (dir === 'DOWN') camera.position.y -= step;
+            if (dir === 'LEFT') {
+                const x = camera.position.x;
+                const z = camera.position.z;
+                camera.position.x = x * Math.cos(0.15) - z * Math.sin(0.15);
+                camera.position.z = x * Math.sin(0.15) + z * Math.cos(0.15);
+            }
+            if (dir === 'RIGHT') {
+                const x = camera.position.x;
+                const z = camera.position.z;
+                camera.position.x = x * Math.cos(-0.15) - z * Math.sin(-0.15);
+                camera.position.z = x * Math.sin(-0.15) + z * Math.cos(-0.15);
+            }
+            controls.update();
+        }
+
+        // 📂 外部 GLB / GLTF 模型載入支援
+        function handleFileSelect(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            loadExternalModel(file);
+        }
+
+        window.addEventListener('dragover', (e) => { e.preventDefault(); });
+        window.addEventListener('drop', (e) => {
+            e.preventDefault();
+            if (e.dataTransfer.files.length > 0) {
+                loadExternalModel(e.dataTransfer.files[0]);
+            }
+        });
+
+        function loadExternalModel(file) {
+            const reader = new FileReader();
+            reader.readAsArrayBuffer(file);
+            reader.onload = function(evt) {
+                const loader = new THREE.GLTFLoader();
+                loader.parse(evt.target.result, '', function(gltf) {
+                    clockMasterGroup.visible = false; // 隱藏預設時鐘
+                    const model = gltf.scene;
+                    
+                    // 自動計算外接球並等比縮放居中
+                    const box = new THREE.Box3().setFromObject(model);
+                    const size = box.getSize(new THREE.Vector3());
+                    const maxDim = Math.max(size.x, size.y, size.z);
+                    const scale = 3.5 / maxDim;
+                    model.scale.set(scale, scale, scale);
+                    model.position.set(0, 1.8, 0);
+                    scene.add(model);
+
+                    document.querySelector('.drop-hint').innerText = `✅ 已成功載入外部模型: ${file.name}`;
+                    document.querySelector('.drop-hint').style.borderColor = '#10b981';
+                }, function(err) {
+                    alert('GLTF 解析錯誤: ' + err);
+                });
+            };
+        }
+
+        // 🎥 一鍵導出 60 FPS 宣傳成片 (MediaRecorder API)
+        let mediaRecorder = null;
+        let recordedChunks = [];
+        let isRecording = false;
+
+        function toggleRecord() {
+            const recBtn = document.getElementById('recBtn');
+            if (!isRecording) {
+                const stream = canvas.captureStream(60);
+                recordedChunks = [];
+                try {
+                    mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
+                } catch(e) {
+                    mediaRecorder = new MediaRecorder(stream);
+                }
+
+                mediaRecorder.ondataavailable = function(e) {
+                    if (e.data.size > 0) recordedChunks.push(e.data);
+                };
+
+                mediaRecorder.onstop = function() {
+                    const blob = new Blob(recordedChunks, { type: 'video/webm' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `PHANToM_Bauhaus_Clock_3D_Demo_${Date.now()}.webm`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    recBtn.innerText = '🎥 一鍵導出 60 FPS 宣傳成片';
+                    recBtn.style.background = '#e11d48';
+                };
+
+                mediaRecorder.start();
+                isRecording = true;
+                recBtn.innerText = '⏹️ 錄製中 (點擊停止下載)';
+                recBtn.style.background = '#ef4444';
+            } else {
+                mediaRecorder.stop();
+                isRecording = false;
+            }
+        }
+
+        // 鍵盤快速鍵支援
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'h' || e.key === 'H') toggleHudPanel();
+            if (e.key === 'b' || e.key === 'B') toggleBomExplode();
+            if (e.key === ' ') { e.preventDefault(); toggleAutoOrbit(); }
+            if (e.key === 'r' || e.key === 'R') alignFrontView();
+        });
+
+        // 視窗自適應
+        window.addEventListener('resize', onWindowResize, false);
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        // =========================================================================
+        // 渲染主迴圈 (Render Animation Loop & Real-Time Hands Tracking)
+        // =========================================================================
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // 1. 實時時鐘指針物理旋轉 (走時中)
+            const now = new Date();
+            const milli = now.getMilliseconds();
+            const sec = now.getSeconds() + milli / 1000.0;
+            const min = now.getMinutes() + sec / 60.0;
+            const hr = (now.getHours() % 12) + min / 60.0;
+
+            secondHandGroup.rotation.z = - (sec / 60.0) * Math.PI * 2;
+            minuteHand.rotation.z = - (min / 60.0) * Math.PI * 2;
+            hourHand.rotation.z = - (hr / 12.0) * Math.PI * 2;
+
+            // 2. 結構爆炸平滑插值動畫 (Smooth Explode Lerp)
+            const lerpSpeed = 0.08;
+            explodeOffsets.layer1.currentZ += (explodeOffsets.layer1.targetZ - explodeOffsets.layer1.currentZ) * lerpSpeed;
+            explodeOffsets.layer2.currentZ += (explodeOffsets.layer2.targetZ - explodeOffsets.layer2.currentZ) * lerpSpeed;
+            explodeOffsets.layer4.currentZ += (explodeOffsets.layer4.targetZ - explodeOffsets.layer4.currentZ) * lerpSpeed;
+            explodeOffsets.layer5.currentZ += (explodeOffsets.layer5.targetZ - explodeOffsets.layer5.currentZ) * lerpSpeed;
+
+            layer1_Glass.position.z = explodeOffsets.layer1.currentZ;
+            layer2_Bezel.position.z = explodeOffsets.layer2.currentZ;
+            layer4_Movement.position.z = explodeOffsets.layer4.currentZ;
+            layer5_RearCover.position.z = explodeOffsets.layer5.currentZ;
+
+            // 3. 展台緩慢呼吸發光
+            const time = performance.now() * 0.0015;
+            stageGlow.intensity = 2.8 + Math.sin(time * 2) * 0.8;
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        animate();
+    </script>
+</body>
+</html>

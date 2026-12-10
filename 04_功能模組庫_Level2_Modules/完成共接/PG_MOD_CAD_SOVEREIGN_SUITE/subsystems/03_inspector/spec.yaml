@@ -1,0 +1,65 @@
+module_id: MOD_AUTOCAD_DRAWING_INSPECTOR
+module_name: AutoCAD Drawing Inspection & Structural Deconstruction Engine
+code: PG-MOD-37-INSPECTOR
+version: 1.0.0
+author: Solo HITL Sovereign (Jack Hu)
+target_path: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\MOD_AUTOCAD_DRAWING_INSPECTOR\
+
+specifications:
+  supported_autocad_versions: ["2024", "2025", "2026", "2027"]
+  exchange_formats: [".dwg", ".dxf", ".json", ".csv", ".txt"]
+  inspection_steps:
+    - step: 1
+      name: "Title Block & Metadata"
+      targets: ["Drawing Name", "Project ID", "Scale", "Revision", "Units (mm/inch)", "Designer/Auditor"]
+    - step: 2
+      name: "Layer Hierarchy & Object Isolation"
+      targets: ["Contour", "Centerlines", "Dimensions", "Hatch", "Piping/Wiring Layers"]
+    - step: 3
+      name: "Model vs Layout Verification"
+      targets: ["1:1 Geometric Canvas", "Paper Space Layouts", "Section Lines", "Detail Callouts"]
+    - step: 4
+      name: "General Notes & Technical Specs"
+      targets: ["Surface Finish", "Material Specs", "Welding Codes", "Tolerances", "Safety Standards"]
+    - step: 5
+      name: "Dimensions & BOM Balloon Matching"
+      targets: ["Datum Planes", "GD&T Tolerances", "Part Balloons", "BOM Correlation"]
+
+execution_matrix:
+  inspector_script: scripts/drawing_inspector.py
+  test_suite: tests/test_inspector.py
+  config_matrix: config/comprehensive_module_matrix.yaml
+
+# ==========================================
+# 表一：系統資源調配、臨界邊界與防禦矩陣表
+# ==========================================
+table_1_defense_matrix:
+  - stage: "Step 1: Title Block Ingress"
+    metrics_indicators: "Scale != 0, Revision String, Units (mm/inch)"
+    critical_boundary: "Valid engineering scale, Non-empty author"
+    trigger_condition: "Scale missing or unknown unit"
+    fallback_action: "Flag TitleBlockWarning & Lock dimensional calculation"
+
+  - stage: "Step 2: Layer Deconstruction"
+    metrics_indicators: "Layer Count >= 1, Standard Linetype Compliance"
+    critical_boundary: "Zero objects on layer 'Defpoints' for printing"
+    trigger_condition: "All entities collapsed to Layer 0"
+    fallback_action: "Raise LayerAnomalyAlert & Recommend layer separation"
+
+  - stage: "Step 3: Space Alignment (Model vs Layout)"
+    metrics_indicators: "Viewport Scale (1:N), Section Cut Parity"
+    critical_boundary: "Section cut letters match detail view IDs"
+    trigger_condition: "Orphan section line or mismatched callout"
+    fallback_action: "Mark SectionMismatch & Block drawing release"
+
+  - stage: "Step 4: General Notes Auditing"
+    metrics_indicators: "Material, Surface Treatment, Tolerance Standard"
+    critical_boundary: "Mandatory notes coverage 100%"
+    trigger_condition: "Missing surface finish or material spec"
+    fallback_action: "Flag SpecOmission & Require HITL sign-off"
+
+  - stage: "Step 5: Balloon & BOM Cross-Check"
+    metrics_indicators: "Balloon Numbers == BOM Item Numbers"
+    critical_boundary: "Zero unreferenced balloons, Zero phantom BOM rows"
+    trigger_condition: "Balloon ID not in BOM or Qty mismatch"
+    fallback_action: "Raise AssemblyMismatch & Output discrepancy list"

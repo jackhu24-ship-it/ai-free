@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant S as Sovereign (1-Person Company)
+    participant H as Mode 1: Hierarchical Supervisor
+    participant P as Mode 2: Sequential Pipeline
+    participant B as Mode 3: Bot-to-Bot Negotiation
+    S->>H: Issue High-Level Mission Goal
+    H->>P: Dispatch Stage 1 -> Stage 2 -> Stage 3 -> Stage 4
+    P->>B: Trigger Background Bot-to-Bot Price & SLA Negotiation
+    B-->>H: Return Consensus Settlement & TAO Trace
+    H-->>S: Report Verified Receipt (Zero Burden)

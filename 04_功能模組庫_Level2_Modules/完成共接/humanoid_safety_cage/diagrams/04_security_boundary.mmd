@@ -1,0 +1,12 @@
+graph LR
+    subgraph CageBoundary [1000Hz 物理安全圍欄階層]
+        B1[L1: 摩擦錐邊界約束<br/>F_tan / F_norm <= 0.35]
+        B2[L2: 1.35x 剛性幾何阻尼<br/>延遲 <= 1.0ms]
+        B3[L3: 質心防摔姿態接管<br/>Tilt > 35 deg E-STOP]
+        B4[L4: 2-Pass ZDR 清零<br/>0xAA -> 0x00 0.00MB]
+    end
+
+    B1 -->|打滑危險| B2
+    B2 -->|極限失穩| B3
+    B3 -->|安全降級| B4
+    B4 -->|WORM封頂| RECEIPT[WORM-HUMANOID-CAGE 收執]

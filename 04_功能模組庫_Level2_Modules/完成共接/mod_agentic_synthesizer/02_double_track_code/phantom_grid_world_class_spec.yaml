@@ -1,0 +1,52 @@
+# =====================================================================
+# PHANToM Grid - World-Class Sovereign Execution Matrix
+# Specification YAML Schema v3.5 (World-Class / Hackathon Winning Grade)
+# =====================================================================
+
+global_specification:
+  system_architecture: "PHANToM Grid Enterprise & Global Hackathon Engine"
+  sovereign_controller: "Jack Hu (霸丸哥) - Solo HITL Sovereign"
+  storage_repository: "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules"
+  compliance_mandate:
+    language: "100% English mandatory for all official technical deliverables and whitepapers"
+    isolation_protocol: "LAW-ENG-09 Mirror Sandbox Isolation Workflow"
+    construction_methodology: "Standardized Three-Step Construction Methodology"
+
+world_class_parameters:
+  state_machine_engine:
+    architecture_pattern: "IBM Bob 2.0 7-Drawer State Machine Framework"
+    state_persistence: "Distributed Atomic State Sync with Local NVMe Redundancy"
+    resilience_matrix:
+      circuit_breaker_threshold: 3
+      automatic_fallback_routing: true
+      self_healing_agent_swarm: true
+      max_retry_attempts: 5
+
+  knowledge_ingestion_tier:
+    vector_database: "Hybrid Dense-Sparse Enterprise Indexing"
+    embedding_model: "text-embedding-3-large (Dimensions: 3072)"
+    chunking_strategy: "Semantic Recursive Chunking (Token Size: 512, Overlap: 128)"
+    noise_reduction_filter: "Zero-Hallucination Strict Threshold (Confidence Score > 0.95)"
+
+  pipeline_execution_stages:
+    stage_1_knowledge_ingestion_and_translation:
+      engine: "Multi-Modal Parsing & Automated Extraction Matrix"
+      sla_latency_target_ms: 1200
+      outputs:
+        - artifact_type: "Structured Markdown Whitepaper (Strict English)"
+        - artifact_type: "Mermaid Architectural Topology Nodes"
+        - artifact_type: "Audio Podcast Summary Script"
+
+    stage_2_automated_visual_synthesis:
+      engine: "Dynamic Diagram & Layout Generation Operator"
+      visual_standards:
+        color_palette: "High-Contrast Enterprise Cyberpunk Dark"
+        layout_engine: "Hierarchical Directed Graph"
+        compliance_check: "Title Safe 80% / Action Safe 90% Framing Rules"
+
+    stage_3_dual_track_software_development:
+      frontend_engine: "Lovable Rapid UI Prototyping & Component Binding"
+      backend_engine: "Cursor Deep Code Synthesis & LAW-ENG-09 Sandbox Validation"
+      quality_assurance:
+        unit_test_coverage_minimum: 0.98
+        automated_security_scan: "Mandatory prior to merge into Level2 Modules"

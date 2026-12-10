@@ -1,0 +1,33 @@
+module_identification:
+  module_id: "PG-MOD-38-ATMOS-PHYS-FIELD"
+  module_name: "4D Atmospheric & Weather Multi-Physics Field Engine"
+  version: "1.0.0"
+  compliance:
+    - "LAW-ENG-09_MIRROR_SANDBOX"
+    - "STATUTE_3_4_40_THREE_ACT"
+    - "SECTION_3_4_24_PURE_ASCII"
+    - "2-PASS_ZDR_ZERO_RESIDUAL"
+
+state_variables:
+  rainfall_rate_mmh:
+    shape: "[B, 1, H, W]"
+    dtype: "float32"
+    range: "[0.0, 200.0]"
+  wind_vector_field_ms:
+    shape: "[B, 3, H, W]"
+    dtype: "float32"
+    range: "[-60.0, 60.0]"
+  extinction_coeff_sigma:
+    shape: "[B, 1, H, W]"
+    dtype: "float32"
+    range: "[0.0001, 0.5]"
+  surface_water_depth_m:
+    shape: "[B, 1, H, W]"
+    dtype: "float32"
+    range: "[0.0, 0.30]"
+
+governance_gates:
+  max_vram_budget_mb: 51200.0
+  hard_wind_shear_limit_ms: 55.0
+  damping_factor_on_divergence: 1.35
+  zdr_overwrite_passes: [0xAA, 0x00]

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5372.639999999999 563.6" width="5372.639999999999" height="563.6" style="--bg:#FFFFFF;--fg:#3B3B3B;--line:#3B3B3B;--accent:#005FB8;--muted:#3B3B3BCC;--surface:#F8F8F8;--border:#3B3B3B;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<g class="subgraph" data-id="Sovereign" data-label="🎖️ 最高指揮所 (Supreme Command &amp; Sovereign)">
+  <rect x="2722.760249999999" y="58" width="480.68549999999993" height="181.8" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="2722.760249999999" y="58" width="480.68549999999993" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="2734.760249999999" y="72" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">🎖️ 最高指揮所 (Supreme Command &amp; Sovereign)</text>
+</g>
+<g class="subgraph" data-id="Tier1" data-label="🧠 Tier 1: 戰略推演與長鏈因果決策 (Strategic &amp; Causal Reasoning)">
+  <rect x="96.5" y="281.8" width="2465.5999999999995" height="96.9" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="96.5" y="281.8" width="2465.5999999999995" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="108.5" y="295.8" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">🧠 Tier 1: 戰略推演與長鏈因果決策 (Strategic &amp; Causal Reasoning)</text>
+</g>
+<g class="subgraph" data-id="Tier2" data-label="📐 Tier 2: 符號形式化驗證與海關防禦 (Formal Gate &amp; Neuro-Symbolic)">
+  <rect x="779.4049999999995" y="426.70000000000005" width="1099.7899999999997" height="96.9" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="779.4049999999995" y="426.70000000000005" width="1099.7899999999997" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="791.4049999999995" y="440.70000000000005" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">📐 Tier 2: 符號形式化驗證與海關防禦 (Formal Gate &amp; Neuro-Symbolic)</text>
+</g>
+<g class="subgraph" data-id="Tier3" data-label="🌍 Tier 3: 潛在因果世界模型與沙盒演繹 (Latent Causal World Models)">
+  <rect x="2583.0999999999995" y="305.80000000000007" width="1120.538" height="96.9" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="2583.0999999999995" y="305.80000000000007" width="1120.538" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="2595.0999999999995" y="319.80000000000007" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">🌍 Tier 3: 潛在因果世界模型與沙盒演繹 (Latent Causal World Models)</text>
+</g>
+<g class="subgraph" data-id="Tier4" data-label="⚡ Tier 4: 極限邊緣與微秒級神經形態微內核 (Edge &amp; Neuromorphic Reflex)">
+  <rect x="3731.6379999999995" y="269.8" width="1601.0019999999997" height="96.9" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="3731.6379999999995" y="269.8" width="1601.0019999999997" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="3743.6379999999995" y="283.8" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">⚡ Tier 4: 極限邊緣與微秒級神經形態微內核 (Edge &amp; Neuromorphic Reflex)</text>
+</g>
+<polyline class="edge" data-from="Tier1" data-to="Tier2" data-style="dotted" data-arrow-start="false" data-arrow-end="true" points="1329.2999999999997,378.70000000000005 1329.2999999999993,426.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Xiaomi" data-to="Tier1" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="2842.6657499999988,223.8 2842.6657499999988,257.8 1329.2999999999997,257.8 1329.2999999999997,281.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Xiaomi" data-to="Tier2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="2928.860749999999,223.8 2928.860749999999,269.8 2572.0999999999995,269.8 2572.0999999999995,414.70000000000005 1604.2474999999993,414.70000000000005 1604.2474999999993,426.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Tier2" data-to="Xiaomi" data-style="thick" data-arrow-start="false" data-arrow-end="true" data-label="雙簽形式化門禁" points="1054.3524999999995,426.70000000000005 1054.3524999999995,414.70000000000005 86.5,414.70000000000005 86.5,40 3053.024249999999,40 3053.024249999999,150.9 3043.7874166666656,150.9 3043.7874166666656,186.9" fill="none" stroke="var(--_line)" stroke-width="2" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Xiaomi" data-to="Tier3" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="3015.0557499999986,223.8 3015.055749999999,293.80000000000007 3143.3689999999992,293.80000000000007 3143.3689999999992,305.80000000000007" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Xiaomi" data-to="Tier4" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="3101.250749999999,223.8 3101.250749999999,257.8 4532.138999999999,257.8 4532.138999999999,269.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="HITL" data-to="Xiaomi" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="2890.892249999999,138.9 2890.892249999999,150.9 2900.1290833333323,150.9 2900.1290833333323,186.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Tier2" data-to="Xiaomi" data-label="雙簽形式化門禁">
+  <rect x="35.99999999999999" y="208.5" width="100.81000000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="86.405" y="223.65" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">雙簽形式化門禁</text>
+</g>
+<g class="node" data-id="HITL" data-label="最高統帥 Jack Hu (霸丸哥) - 唯一終審大印" data-shape="rectangle">
+  <rect x="2738.760249999999" y="102" width="304.264" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2890.892249999999" y="120.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">最高統帥 Jack Hu (霸丸哥) - 唯一終審大印</text>
+</g>
+<g class="node" data-id="Xiaomi" data-label="全軍指揮官兼秘書長 小米 - ASIL-D 零腦裂狀態機 / 海關安檢署" data-shape="rectangle">
+  <rect x="2756.470749999999" y="186.9" width="430.9749999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2971.9582499999988" y="205.35000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">全軍指揮官兼秘書長 小米 - ASIL-D 零腦裂狀態機 / 海關安檢署</text>
+</g>
+<g class="node" data-id="T1_A" data-label="【私有化主力】DeepSeek-R1 (純RL規則獎勵・開源可控・671B MoE)" data-shape="rectangle">
+  <rect x="563.3239999999998" y="331.80000000000007" width="470.24799999999993" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="798.4479999999999" y="350.25000000000006" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">【私有化主力】DeepSeek-R1 (純RL規則獎勵・開源可控・671B MoE)</text>
+</g>
+<g class="node" data-id="T1_B" data-label="【高精代碼裝配】Claude 3.7 Sonnet (混合推理・動態思考預算)" data-shape="rectangle">
+  <rect x="1061.5719999999997" y="331.80000000000007" width="438.38499999999993" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1280.7644999999995" y="350.25000000000006" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">【高精代碼裝配】Claude 3.7 Sonnet (混合推理・動態思考預算)</text>
+</g>
+<g class="node" data-id="T1_C" data-label="【極限破壁特遣】OpenAI o3 (測試期計算天花板・死鎖終審)" data-shape="rectangle">
+  <rect x="112.5" y="331.80000000000007" width="422.8239999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="323.9119999999999" y="350.25000000000006" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">【極限破壁特遣】OpenAI o3 (測試期計算天花板・死鎖終審)</text>
+</g>
+<g class="node" data-id="T1_D" data-label="【深空多模態雷達】Google Gemini 2.0 / Flash Thinking (2M上下文・空間感知)" data-shape="rectangle">
+  <rect x="1527.9569999999999" y="331.80000000000007" width="520.636" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1788.2749999999999" y="350.25000000000006" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">【深空多模態雷達】Google Gemini 2.0 / Flash Thinking (2M上下文・空間感知)</text>
+</g>
+<g class="node" data-id="T1_E" data-label="【本地輕量突擊】QwQ-32B / Qwen 2.5-Coder (單卡24GB・0成本自給)" data-shape="rectangle">
+  <rect x="2076.593" y="331.80000000000007" width="469.5069999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2311.3464999999997" y="350.25000000000006" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">【本地輕量突擊】QwQ-32B / Qwen 2.5-Coder (單卡24GB・0成本自給)</text>
+</g>
+<g class="node" data-id="T2_A" data-label="【數學級零漏洞】Lean 4 + DeepSeek-Prover-V2 (互動式定理證明・杜絕幻覺)" data-shape="rectangle">
+  <rect x="795.4049999999995" y="470.70000000000005" width="529.5279999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1060.1689999999994" y="489.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">【數學級零漏洞】Lean 4 + DeepSeek-Prover-V2 (互動式定理證明・杜絕幻覺)</text>
+</g>
+<g class="node" data-id="T2_B" data-label="【微秒級約束求解】Microsoft Z3 SMT Solver (幾何防破框・狀態機防死鎖)" data-shape="rectangle">
+  <rect x="1352.9329999999993" y="470.70000000000005" width="510.2619999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1608.0639999999992" y="489.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">【微秒級約束求解】Microsoft Z3 SMT Solver (幾何防破框・狀態機防死鎖)</text>
+</g>
+<g class="node" data-id="T3_A" data-label="【非生成式世界模型】Meta V-JEPA / I-JEPA (抽象特徵因果轉移・顯存&lt;50GB)" data-shape="rectangle">
+  <rect x="2599.0999999999995" y="331.80000000000007" width="532.492" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2865.3459999999995" y="350.25000000000006" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">【非生成式世界模型】Meta V-JEPA / I-JEPA (抽象特徵因果轉移・顯存&lt;50GB)</text>
+</g>
+<g class="node" data-id="T3_B" data-label="【雲端極限混沌壓測】Google DeepMind Genie 2 / DreamerV3 (1,500次沙盒演繹)" data-shape="rectangle">
+  <rect x="3159.5919999999996" y="331.80000000000007" width="528.0459999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="3423.615" y="350.25000000000006" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">【雲端極限混沌壓測】Google DeepMind Genie 2 / DreamerV3 (1,500次沙盒演繹)</text>
+</g>
+<g class="node" data-id="T4_A" data-label="【非Transformer液態大腦】Liquid AI LFM2 (無KV-Cache膨脹・極低功耗)" data-shape="rectangle">
+  <rect x="4275.526" y="331.80000000000007" width="499.14700000000005" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="4525.0995" y="350.25000000000006" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">【非Transformer液態大腦】Liquid AI LFM2 (無KV-Cache膨脹・極低功耗)</text>
+</g>
+<g class="node" data-id="T4_B" data-label="【微秒級生物防禦弧】脈衝神經網路 SNN (Intel Loihi 2 / Akida・硬即時熔斷)" data-shape="rectangle">
+  <rect x="4802.672999999999" y="331.80000000000007" width="513.9669999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="5059.656499999999" y="350.25000000000006" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">【微秒級生物防禦弧】脈衝神經網路 SNN (Intel Loihi 2 / Akida・硬即時熔斷)</text>
+</g>
+<g class="node" data-id="T4_C" data-label="【底層微內核算子】Rust 微內核 ✕ Triton 算子 ✕ ZDR 物理銷毀 (0.00 MB)" data-shape="rectangle">
+  <rect x="3747.6379999999995" y="331.80000000000007" width="499.88799999999986" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="3997.5819999999994" y="350.25000000000006" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">【底層微內核算子】Rust 微內核 ✕ Triton 算子 ✕ ZDR 物理銷毀 (0.00 MB)</text>
+</g>
+</svg>

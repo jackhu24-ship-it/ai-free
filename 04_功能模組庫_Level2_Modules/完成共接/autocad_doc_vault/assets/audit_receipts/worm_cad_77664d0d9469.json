@@ -1,0 +1,8 @@
+{
+  "module_id": "PG-MOD-36-AUTOCAD-DOC-VAULT",
+  "status": "ZDR_VERIFIED",
+  "passes": "0xAA->0x00",
+  "files_wiped": 1,
+  "residual_bytes": 0,
+  "worm_sha256": "77664d0d94694c966c3c008b4ed937c34dd5a1f80c877dea662c6e95c4b15179"
+}

@@ -1,0 +1,42 @@
+sequenceDiagram
+    autonumber
+    actor Brain as 泰坦中樞大腦 (Nexus Orchestrator)
+    participant MCP as MCP 連接器網關 (mcp_runner)
+    participant Gate as Schema 語法沙盒哨兵
+    participant Tool as 具身執行工具箱 (HAL Driver)
+    participant Critic as 物理 Critic 仲裁器 (MOD-04)
+    participant ZDR as ZDR 物理銷毀引擎
+    participant WORM as WORM 存證金庫
+
+    Brain->>MCP: 1. 發送 JSON-RPC tools/call (method: set_joint_positions)
+    MCP->>Gate: 2. 審查傳入參數 Schema 與安全範圍
+    Gate-->>MCP: 3. Schema 驗證通過 (Params Safe)
+
+    MCP->>Critic: 4. 動力學邊界預先核驗 (Torque <= 85Nm)
+    Critic-->>MCP: 5. 幾何收斂許可 (e <= 0.08)
+
+    MCP->>Tool: 6. 派發關節控制微秒級 IPC 指令
+    Tool-->>MCP: 7. 返回伺服執行狀態回執 (Execution Done)
+
+    activate MCP
+    alt 響應耗時正常 (Latency <= 5.0ms)
+        MCP-->>Brain: 8A. 返回 JSON-RPC Success 響應
+    else 執行逾時或指令阻塞 (Latency > 5.0ms)
+        MCP-->>Brain: 8B. 觸發降級回退，返回 Timeout 警告
+    else 碰撞或動力學越界 (E-STOP=True)
+        MCP->>Tool: 8C. 觸發 ASIL-D 硬熔斷抱閘，鎖死伺服
+        MCP-->>Brain: 8D. 返回 EMERGENCY_TRIPPED 致命錯誤
+    end
+    deactivate MCP
+
+    Brain->>ZDR: 9. 呼叫週期結束，請求銷毀 RPC 呼叫暫存區
+    activate ZDR
+    ZDR->>ZDR: 10. 雙重位元覆寫 (0xAA -> 0x00)，驗證 weakref is None
+    ZDR-->>Brain: 11. 簽發 0.00 MB 零殘留銷毀回執
+    deactivate ZDR
+
+    Brain->>WORM: 12. 提交工具調用審計序列
+    activate WORM
+    WORM->>WORM: 13. 簽署 SHA-256 數位鋼印
+    WORM-->>Brain: 14. 返回 PG-RECEIPT-MCP 權威收執碼
+    deactivate WORM

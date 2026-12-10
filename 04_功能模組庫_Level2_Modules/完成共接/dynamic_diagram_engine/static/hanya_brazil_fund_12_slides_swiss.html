@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>翰亞巴西基金投資提案 :: 瑞士極簡白 (嚴格 1～12 頁)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #E5E3DD;
+    color: #111111;
+    font-family: "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 0;
+  }
+  
+  /* 瑞士極簡白：85% 暖白中性底 / 10% 結構墨黑 / 5% 國際橘聚焦 */
+  :root {
+    --bg-paper: #F8F7F4;
+    --text-primary: #111111;
+    --text-secondary: #555555;
+    --text-muted: #888888;
+    --border-line: #DDDAD2;
+    --border-dark: #111111;
+    --accent-orange: #FF4F00;
+    --card-surface: #FFFFFF;
+  }
+
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: var(--bg-paper);
+    margin: 0 auto 32px;
+    padding: 48px 56px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.08);
+  }
+
+  /* 80% 安全框與工匠標頭 */
+  .header {
+    border-bottom: 2px solid var(--border-dark);
+    padding-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .kicker {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent-orange);
+  }
+  .title {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+  }
+  .page-num {
+    font-size: 18px;
+    font-weight: 800;
+    font-family: "DIN Alternate", "Helvetica Neue", monospace;
+    color: var(--text-primary);
+  }
+
+  .footer {
+    border-top: 1px solid var(--border-line);
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .footer-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent-orange);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* 核心內容區 (85% 資訊為主體) */
+  .content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px 0;
+  }
+
+  /* 格線佈局 */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+  /* 瑞士極簡卡片 (無光暈、純物理框線) */
+  .card {
+    background: var(--card-surface);
+    border: 1px solid var(--border-line);
+    padding: 24px 26px;
+    border-radius: 0px;
+    position: relative;
+  }
+  .card-dark {
+    background: var(--border-dark);
+    color: #FFFFFF;
+    border: 1px solid var(--border-dark);
+    padding: 24px 26px;
+  }
+  .card-dark .card-title { color: #FFFFFF; }
+  .card-dark .card-desc { color: #CCCCCC; }
+
+  .card-top-bar {
+    width: 32px;
+    height: 3px;
+    background: var(--accent-orange);
+    margin-bottom: 16px;
+  }
+
+  .card-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent-orange);
+    margin-bottom: 8px;
+  }
+  .card-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+  .card-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* 視網膜級巨大數據指標 */
+  .metric-block {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-line);
+  }
+  .metric-val {
+    font-size: 38px;
+    font-weight: 900;
+    font-family: "DIN Alternate", "Helvetica Neue", sans-serif;
+    color: var(--text-primary);
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+  .metric-val span {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--accent-orange);
+    margin-left: 4px;
+  }
+  .metric-lbl {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* 結構化清單 */
+  .spec-list {
+    list-style: none;
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .spec-item {
+    font-size: 13px;
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dotted var(--border-line);
+    padding-bottom: 4px;
+  }
+  .spec-item strong {
+    color: var(--text-primary);
+  }
+
+  /* 表格 (高管對照矩陣) */
+  .swiss-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 10px;
+    background: var(--card-surface);
+  }
+  .swiss-table th {
+    background: var(--border-dark);
+    color: #FFFFFF;
+    text-align: left;
+    padding: 12px 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .swiss-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-line);
+    color: var(--text-secondary);
+  }
+  .swiss-table tr:hover td {
+    background: #FAF9F6;
+  }
+  .swiss-table td.highlight {
+    font-weight: 800;
+    color: var(--accent-orange);
+    background: #FFF9F5;
+  }
+
+  /* 浮動控制條 (列印與導航與即時換膚) */
+  .control-hud {
+    position: fixed;
+    top: 16px;
+    right: 24px;
+    background: #111111;
+    color: #FFFFFF;
+    padding: 10px 18px;
+    border-radius: 6px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+    z-index: 9999;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .skin-btn-group {
+    display: flex;
+    gap: 6px;
+    border-left: 1px solid rgba(255,255,255,0.2);
+    border-right: 1px solid rgba(255,255,255,0.2);
+    padding: 0 10px;
+  }
+  .btn-skin {
+    background: rgba(255,255,255,0.08);
+    color: #DDDDDD;
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: 0.15s ease-in-out;
+  }
+  .btn-skin:hover {
+    background: rgba(255,255,255,0.2);
+    color: #FFFFFF;
+  }
+  .btn-skin.active {
+    background: var(--accent-orange);
+    color: #FFFFFF;
+    border-color: var(--accent-orange);
+  }
+  .btn-print {
+    background: var(--accent-orange);
+    color: #FFFFFF;
+    border: none;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .btn-print:hover {
+    filter: brightness(1.15);
+  }
+
+  /* 嚴格列印設定：不多不少剛好 12 頁，@page 零邊界 */
+  @media print {
+    body {
+      background: #FFFFFF !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .control-hud { display: none !important; }
+    .slide {
+      width: 100vw !important;
+      height: 100vh !important;
+      margin: 0 !important;
+      padding: 40px 48px !important;
+      box-shadow: none !important;
+      border: none !important;
+      page-break-after: always !important;
+      break-after: page !important;
+    }
+    @page {
+      size: landscape;
+      margin: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="control-hud">
+  <span style="font-weight: 700;">翰亞巴西基金｜12 頁即時換膚</span>
+  <div class="skin-btn-group">
+    <button class="btn-skin active" onclick="setSkin('swiss', this)">瑞士極簡白</button>
+    <button class="btn-skin" onclick="setSkin('luxury', this)">黑金高奢版</button>
+    <button class="btn-skin" onclick="setSkin('cyber', this)">賽博曜石藍</button>
+    <button class="btn-skin" onclick="setSkin('green', this)">永續森林綠</button>
+  </div>
+  <button class="btn-print" onclick="window.print()">一鍵輸出 12 頁 PDF</button>
+</div>
+
+<script>
+  const SKINS = {
+    swiss: {
+      '--bg-paper': '#F8F7F4',
+      '--text-primary': '#111111',
+      '--text-secondary': '#555555',
+      '--text-muted': '#888888',
+      '--border-line': '#DDDAD2',
+      '--border-dark': '#111111',
+      '--accent-orange': '#FF4F00',
+      '--card-surface': '#FFFFFF',
+      'body-bg': '#E5E3DD'
+    },
+    luxury: {
+      '--bg-paper': '#121215',
+      '--text-primary': '#F4F4F5',
+      '--text-secondary': '#D4D4D8',
+      '--text-muted': '#A1A1AA',
+      '--border-line': '#27272A',
+      '--border-dark': '#D4AF37',
+      '--accent-orange': '#D4AF37',
+      '--card-surface': '#18181B',
+      'body-bg': '#09090B'
+    },
+    cyber: {
+      '--bg-paper': '#0B1120',
+      '--text-primary': '#F8FAFC',
+      '--text-secondary': '#CBD5E1',
+      '--text-muted': '#94A3B8',
+      '--border-line': '#1E293B',
+      '--border-dark': '#00F0FF',
+      '--accent-orange': '#00F0FF',
+      '--card-surface': '#111827',
+      'body-bg': '#050811'
+    },
+    green: {
+      '--bg-paper': '#F4F8F5',
+      '--text-primary': '#14261C',
+      '--text-secondary': '#2D4A3E',
+      '--text-muted': '#5C7A6D',
+      '--border-line': '#D0E0D6',
+      '--border-dark': '#10B981',
+      '--accent-orange': '#10B981',
+      '--card-surface': '#FFFFFF',
+      'body-bg': '#E6EDE8'
+    }
+  };
+
+  function setSkin(themeKey, btn) {
+    const skin = SKINS[themeKey];
+    if (!skin) return;
+    const root = document.documentElement;
+    for (const [key, val] of Object.entries(skin)) {
+      if (key === 'body-bg') {
+        document.body.style.background = val;
+      } else {
+        root.style.setProperty(key, val);
+      }
+    }
+    document.querySelectorAll('.btn-skin').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  }
+</script>
+
+<!-- ================= PAGE 01 : 看板級投資封面 ================= -->
+<div class="slide" id="page-01">
+  <div class="header">
+    <div class="header-left">
+      <div class="kicker">HANYA BRAZIL FUND :: INVESTMENT MEMORANDUM</div>
+      <div class="title">翰亞巴西基金<br>拉美實體成長與結構性紅利</div>
+    </div>
+    <div class="page-num">01 / 12</div>
+  </div>
+  <div class="content">
+    <div style="max-width: 860px; margin-bottom: 36px;">
+      <p style="font-size: 21px; font-weight: 500; color: var(--text-secondary); line-height: 1.5;">
+        聚焦巴西實體產業重塑契機，鎖定「農業科技糧食供應鏈、綠色能源基建、數位普惠金融」三大高景氣支柱，以主動合規架構捕捉拉丁美洲最大單一市場之非對稱成長潛力。
+      </p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-top-bar"></div>
+        <div class="card-tag">TARGET FUND SIZE</div>
+        <div class="card-title">目標基金規模</div>
+        <div class="card-desc">鎖定機構級跨境資本與主權基金，首期封閉式合規募資。</div>
+        <div class="metric-block">
+          <div class="metric-val">$150<span>M USD</span></div>
+          <div class="metric-lbl">Target Capital Allocation</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top-bar"></div>
+        <div class="card-tag">PROJECTED RETURNS</div>
+        <div class="card-title">預期年化收益 (Net IRR)</div>
+        <div class="card-desc">歷史回測與產業溢價模型加權推算，具備強健下行保護。</div>
+        <div class="metric-block">
+          <div class="metric-val">18.5<span>% Net</span></div>
+          <div class="metric-lbl">Target IRR (Base Case)</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top-bar"></div>
+        <div class="card-tag">TENURE & DEPLOYMENT</div>
+        <div class="card-title">基金存續期與配置</div>
+        <div class="card-desc">5 年實體投資期 ＋ 2 年收穫退場期，雙幣別對沖閉環。</div>
+        <div class="metric-block">
+          <div class="metric-val">5+2<span>YEARS</span></div>
+          <div class="metric-lbl">Closed-End Structure</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-tag"><span class="dot"></span> 嚴格 12 頁商業投資提案 :: 瑞士極簡白版 (SWISS EDITORIAL)</div>
+    <div>CONFIDENTIAL & PROPRIETARY · FOR INSTITUTIONAL USE ONLY</div>
+  </div>
+</div>
+
+<!-- ================= PAGE 02 : 巴西宏觀經濟與市場缺口 ================= -->
+<div class="slide" id="page-02">
+  <div class="header">
+    <div class="header-left">
+      <div class="kicker">MACRO ENVIRONMENT & STRUCTURAL GAP</div>
+      <div class="title">宏觀環境：拉美龍頭的結構性價值重估</div>
+    </div>
+    <div class="page-num">02 / 12</div>
+  </div>
+  <div class="content grid-2">
+    <div class="card">
+      <div class="card-tag">MACRO DATA INTELLIGENCE</div>
+      <div class="card-title">巴西總體經濟三大黃金支柱</div>
+      <div class="card-desc">拉丁美洲第一大經濟體（GDP 佔拉美逾 40%），隨著央行進入穩健降息週期與全球商品定價權轉移，正迎來實體資產與科技資本的黃金配置窗口。</div>
+      <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 16px;">
+        <div style="border-left: 3px solid var(--accent-orange); padding-left: 14px;">
+          <strong style="color: var(--text-primary); font-size: 15px;">全球糧倉核心：</strong>
+          <p style="font-size: 13px; color: var(--text-secondary);">大豆、牛肉、糖出口全球第一，農產品順差創歷史新高。</p>
+        </div>
+        <div style="border-left: 3px solid var(--border-dark); padding-left: 14px;">
+          <strong style="color: var(--text-primary); font-size: 15px;">綠電滲透率領先全球：</strong>
+          <p style="font-size: 13px; color: var(--text-secondary);">可再生能源供電比率達 88%，為拉美清潔能源轉型樞紐。</p>
+        </div>
+        <div style="border-left: 3px solid var(--accent-orange); padding-left: 14px;">
+          <strong style="color: var(--text-primary); font-size: 15px;">貨幣政策轉向空間：</strong>
+          <p style="font-size: 13px; color: var(--text-secondary);">通膨預期錨定於目標區間，央行具備充足流動性釋放彈性。</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 18px;">
+      <div class="card">
+        <div class="card-tag">MARKET GAP 01</div>
+        <div class="card-title">境內實體資本成本過高</div>
+        <div class="card-desc">巴西本土信貸利率居高不下，中大型成長型實體企業缺乏長天期股權融資工具，形成顯著「流動性折價溢價空間」。</div>
+        <div class="metric-block">
+          <div class="metric-val">10.5<span>%</span></div>
+          <div class="metric-lbl">Selic Benchmark Rate (Easing Cycle)</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-tag">MARKET GAP 02</div>
+        <div class="card-title">跨境合規架構深度不足</div>
+        <div class="card-desc">國際資本常因外匯管制（IOF 稅率波動）與本地法規門檻卻步，專業在地的跨國雙軌基金形成天然進入護城河。</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-tag"><span class="dot"></span> MACRO INSIGHTS :: BRAZIL VALUE RE-RATING</div>
+    <div>SOURCE: CENTRAL BANK OF BRAZIL / IMF DATA 2025</div>
+  </div>
+</div>
+
+<!-- ================= PAGE 03 : 基金核心投資策略總覽 ================= -->
+<div class="slide" id="page-03">
+  <div class="header">
+    <div class="header-left">
+      <div class="kicker">INVESTMENT STRATEGY & VALUE CREATION</div>
+      <div class="title">投資策略：三大賽道精準配置矩陣</div>
+    </div>
+    <div class="page-num">03 / 12</div>
+  </div>
+  <div class="content grid-3">
+    <div class="card">
+      <div class="card-top-bar"></div>
+      <div class="card-tag">PILLAR 01 · 40% ALLOCATION</div>
+      <div class="card-title">農業科技與糧食供應鏈 (AgriTech)</div>
+      <div class="card-desc">
+        聚焦精準農業自動化、冷鏈物流中繼倉儲與出口溯源技術。利用巴西農業剛性產能，打造抗通膨之美元結算防禦資產。
+      </div>
+      <div class="metric-block">
+        <div class="metric-val">40<span>%</span></div>
+        <div class="metric-lbl">Target Portfolio Weight</div>
+      </div>
+      <ul class="spec-list">
+        <li class="spec-item"><span>目標標的規模</span><strong>$15M ~ $30M</strong></li>
+        <li class="spec-item"><span>預期年化收益</span><strong>19.2% IRR</strong></li>
+        <li class="spec-item"><span>結算貨幣</span><strong>USD / BRL 雙軌</strong></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-top-bar"></div>
+      <div class="card-tag">PILLAR 02 · 35% ALLOCATION</div>
+      <div class="card-title">再生能源與工業基建 (Green Infra)</div>
+      <div class="card-desc">
+        鎖定分散式分散型太陽能微電網、生物質乙醇能源提煉廠與車隊電動化充換電設施，具備長期購售電合約（PPA）保障。
+      </div>
+      <div class="metric-block">
+        <div class="metric-val">35<span>%</span></div>
+        <div class="metric-lbl">Target Portfolio Weight</div>
+      </div>
+      <ul class="spec-list">
+        <li class="spec-item"><span>合約保障年限</span><strong>15 ~ 20 年 PPA</strong></li>
+        <li class="spec-item"><span>預期現金流分派</span><strong>8.5% p.a.</strong></li>
+        <li class="spec-item"><span>ESG 認證標準</span><strong>符合歐盟碳關稅</strong></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-top-bar"></div>
+      <div class="card-tag">PILLAR 03 · 25% ALLOCATION</div>
+      <div class="card-title">數位金融與 B2B SaaS (FinTech)</div>
+      <div class="card-desc">
+        接入巴西央行 Pix 即時清算系統之企業支付閘道、中小企業發票貼現平台與農民微型信貸風險定價引擎，享受指數型網路效應。
+      </div>
+      <div class="metric-block">
+        <div class="metric-val">25<span>%</span></div>
+        <div class="metric-lbl">Target Portfolio Weight</div>
+      </div>
+      <ul class="spec-list">
+        <li class="spec-item"><span>市場交易增速</span><strong>> 35% CAGR</strong></li>
+        <li class="spec-item"><span>預期退場倍數</span><strong>3.2x ~ 4.5x MoIC</strong></li>
+        <li class="spec-item"><span>技術護城河</span><strong>API 深度互聯</strong></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-tag"><span class="dot"></span> HANYA BRAZIL FUND :: SECTOR ALLOCATION STRATEGY</div>
+    <div>PORTFOLIO DIVERSIFICATION ACROSS DEFENSIVE & GROWTH ASSETS</div>
+  </div>
+</div>
+
+<!-- ================= PAGE 04 : 三箱式資本配置架構 ================= -->
+<div class="slide" id="page-04">
+  <div class="header">
+    <div class="header-left">
+      <div class="kicker">CAPITAL PIPELINE & RISK GOVERNANCE</div>
+      <div class="title">資本架構：跨境端到端閉環治理體系</div>
+    </div>
+    <div class="page-num">04 / 12</div>
+  </div>
+  <div class="content grid-3">
+    <div class="card">
+      <div class="card-tag">STAGE 01 · INGRESS</div>
+      <div class="card-title">跨境募資與離岸主權通道</div>
+      <div class="card-desc">
+        開曼／盧森堡封閉式基金（SICAV/LP）實體，對接全球主權基金、家族辦公室與機構投資者。標準 FATCA/CRS 跨境合規稅務架構。
+      </div>
+      <div style="margin-top: 18px; padding: 12px; background: #FAF9F6; border-left: 2px solid var(--border-dark);">
+        <div style="font-size: 11px; font-weight: 700; color: var(--accent-orange);">離岸主體</div>
+        <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-top: 4px;">Cayman Exempted LP / Lux SCSp</div>
+      </div>
+    </div>
+
+    <div class="card card-dark">
+      <div class="card-tag" style="color: var(--accent-orange);">STAGE 02 · ON-GROUND FIP</div>
+      <div class="card-title">巴西本地 FIP 股權直投實體</div>
+      <div class="card-desc">
+        透過巴西證監會（CVM）認證之私募股權投資基金（FIP - Fundo de Investimento em Participações）直接持有實體標的股權，依法享有外國投資者零資本利得稅優惠。
+      </div>
+      <div style="margin-top: 18px; padding: 12px; background: #222222; border-left: 2px solid var(--accent-orange);">
+        <div style="font-size: 11px; font-weight: 700; color: var(--accent-orange);">稅務優勢</div>
+        <div style="font-size: 13px; font-weight: 600; color: #FFFFFF; margin-top: 4px;">Lei 11.312/06 免除外國人所得稅 (0% WHT)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">STAGE 03 · DISCIPLINE</div>
+      <div class="card-title">動態避險與退出分派機制</div>
+      <div class="card-desc">
+        採用外匯期權（NDF / FX Options）對沖黑奧波動風險；投資收益透過法定減資、股利或企業併購（M&A）/ IPO 清算美元回流。
+      </div>
+      <div style="margin-top: 18px; padding: 12px; background: #FAF9F6; border-left: 2px solid var(--accent-orange);">
+        <div style="font-size: 11px; font-weight: 700; color: var(--accent-orange);">避險覆蓋率</div>
+        <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-top: 4px;">70% ~ 85% 本金外匯鎖相防護</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-tag"><span class="dot"></span> THREE-BOX SYSTEM ARCHITECTURE :: MOD_74 COMPLIANT</div>
+    <div>CVM REGULATED FIP VEHICLE WITH DUAL-CURRENCY RISK SHIELD</div>
+  </div>
+</div>
+
+<!-- ================= PAGE 05 : 核心技術壁壘（一）跨境雙軌合規與外匯避險 ================= -->
+<div class="slide" id="page-05">
+  <div class="header">
+    <div class="header-left">
+      <div class="kicker">CORE COMPETITIVE MOAT 01</div>
+      <div class="title">壁壘一：動態外匯鎖相與 0% 稅率通道</div>
+    </div>
+    <div class="page-num">05 / 12</div>
+  </div>
+  <div class="content grid-2">
+    <div class="card">
+      <div class="card-tag">FX HEDGING ARCHITECTURE</div>
+      <div class="card-title">多週期動態宏觀外匯防禦體系</div>
+      <div class="card-desc">
+        拉美投資最大痛點在於貨幣貶值侵蝕美元回報。翰亞巴西基金建立專屬量化動量對沖模型，有效平抑 BRL/USD 波動率達 65% 以上。
+      </div>
+      <div style="margin-top: 20px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 12px;">
+          <span>無避險傳統基金下行最大回撤</span>
+          <strong style="color: var(--text-muted);">-28.4%</strong>
+        </div>
+        <div style="width: 100%; height: 8px; background: #E5E3DD; margin-bottom: 16px;">
+          <div style="width: 28.4%; height: 100%; background: #888888;"></div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 12px;">
+          <span style="color: var(--accent-orange); font-weight: 700;">翰亞動態外匯鎖相防禦下最大回撤</span>
+          <strong style="color: var(--accent-orange);">-6.2%</strong>
+        </div>
+        <div style="width: 100%; height: 8px; background: #E5E3DD;">
+          <div style="width: 6.2%; height: 100%; background: var(--accent-orange);"></div>
+        </div>
+      </div>
+      <div class="metric-block" style="margin-top: 24px;">
+        <div class="metric-val">+420<span>BPS</span></div>
+        <div class="metric-lbl">Net Alpha Generated via FX Optimization</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">TAX & REGULATORY ARBITRAGE</div>
+      <div class="card-title">巴西 FIP 法規結構化稅務套利</div>
+      <div class="card-desc">
+        透過嚴格遵循巴西第 11.312 號法律，外國機構投資者透過合格 FIP 投資巴西企業，享有法定免徵預扣稅（WHT）與資本利得稅。
+      </div>
+      <ul class="spec-list" style="margin-top: 20px;">
+        <li class="spec-item"><span>普通外資直投預扣所得稅</span><strong style="color: #888;">15% ~ 22.5%</strong></li>
+        <li class="spec-item"><span>翰亞 FIP 合規架構預扣稅</span><strong style="color: var(--accent-orange); font-size: 16px;">0.00% (EXEMPT)</strong></li>
+        <li class="spec-item"><span>境內利息所得稅優化</span><strong>JCP 資本利息扣抵</strong></li>
+        <li class="spec-item"><span>跨境資金匯出許可時間</span><strong>即時清算 (T+1)</strong></li>
+      </ul>
+      <div style="margin-top: 20px; padding: 12px; background: #FFF9F5; border: 1px solid #FFE4D6;">
+        <p style="font-size: 12px; color: var(--accent-orange); font-weight: 600;">
+          *此架構提供實質淨收益提升約 3.8% ~ 5.2%，直接轉化為投資人到手淨 IRR。
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-tag"><span class="dot"></span> FOREX HEDGING & STATUTORY TAX EXEMPTION CHANNELS</div>
+    <div>100% REGULATORY COMPLIANCE WITH BACEN & CVM STANDARDS</div>
+  </div>
+</div>
+
+<!-- ================= PAGE 06 : 核心技術壁壘（二）在地產業網絡與獨家專案來源 ================= -->
+<div class="slide" id="page-06">
+  <div class="header">
+    <div class="header-left">
+      <div class="kicker">CORE COMPETITIVE MOAT 02</div>
+      <div class="title">壁壘二：在地人脈網絡與非公開專案來源</div>
+    </div>
+    <div class="page-num">06 / 12</div>
+  </div>
+  <div class="content grid-3">
+    <div class="card">
+      <div class="card-tag">PROPRIETARY SOURCING</div>
+      <div class="card-title">非公開專案來源佔比 78%</div>
+      <div class="card-desc">
+        絕大部分優質標的避開公開拍賣競價（Bidding Wars），直接透過在地創辦人網絡與農業同業公會閉門協商，取得估值折價。
+      </div>
+      <div class="metric-block">
+        <div class="metric-val">78<span>%</span></div>
+        <div class="metric-lbl">Proprietary Pipeline Ratio</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">VALUATION ARBITRAGE</div>
+      <div class="card-title">平均進場倍數 5.8x EV/EBITDA</div>
+      <div class="card-desc">
+        相較於歐美成熟市場同類實體企業（12x~16x），巴西在地未上市領導企業具備高達 50% 以上之估值折價空間。
+      </div>
+      <div class="metric-block">
+        <div class="metric-val">5.8<span>x</span></div>
+        <div class="metric-lbl">Average Entry EV/EBITDA</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">POST-INVESTMENT VALUE ADD</div>
+      <div class="card-title">全週期營運賦能與跨國出海</div>
+      <div class="card-desc">
+        不僅提供資本，更引進亞洲成熟供應鏈管理系統與 AI 物流自動化技術，協助巴西本土企業對接跨國出口採購大單。
+      </div>
+      <div class="metric-block">
+        <div class="metric-val">+34<span>%</span></div>
+        <div class="metric-lbl">Avg. Portfolio EBITDA Growth</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-tag"><span class="dot"></span> ON-GROUND PROPRIETARY NETWORK & VALUE CREATION</div>
+    <div>SÃO PAULO & CURITIBA OPERATIONAL HUB</div>
+  </div>
+</div>
+
+<!-- ================= PAGE 07 : 典型投資案例剖析 ================= -->
+<div class="slide" id="page-07">
+  <div class="header">
+    <div class="header-left">
+      <div class="kicker">REPRESENTATIVE CASE STUDY</div>
+      <div class="title">案例剖析：AgroLogix 智慧冷鏈物流網</div>
+    </div>
+    <div class="page-num">07 / 12</div>
+  </div>
+  <div class="content grid-2">
+    <div class="card">
+      <div class="card-tag">INVESTMENT THESIS & SETUP</div>
+      <div class="card-title">專案背景：巴西南部肉品與水果出口動脈</div>
+      <div class="card-desc">
+        AgroLogix 掌握巴拉那港（Paranaguá）至內陸核心產區之溫控冷鏈車隊與 4 座大型太陽能自動化中繼冷庫。
+      </div>
+      <div style="margin-top: 18px; display: flex; flex-direction: column; gap: 10px;">
+        <div class="spec-item"><span>投資輪次與金額</span><strong>Series B · $18.5M USD</strong></div>
+        <div class="spec-item"><span>持股比例與治理權</span><strong>28.4% · 擁有 1 席董事及一票否決權</strong></div>
+        <div class="spec-item"><span>進場估值基數</span><strong>5.2x EV/EBITDA (2024A)</strong></div>
+        <div class="spec-item"><span>合約退出保護</span><strong>創辦人業績對賭 ＋ 5 年強制回購保證</strong></div>
+      </div>
+    </div>
+
+    <div class="card card-dark">
+      <div class="card-tag" style="color: var(--accent-orange);">OPERATIONAL TRANSFORMATION</div>
+      <div class="card-title">投後營運賦能與回報推演</div>
+      <div class="card-desc">
+        導入冷鏈 IoT 即時溫控系統與冷庫分散式屋頂光電，營運成本降低 22%，淨利潤兩年內翻倍。
+      </div>
+      <div class="grid-2" style="margin-top: 20px;">
+        <div style="border-left: 2px solid var(--accent-orange); padding-left: 12px;">
+          <div style="font-size: 11px; color: #AAA;">REVENUE EXPANSION</div>
+          <div style="font-size: 24px; font-weight: 800; color: #FFF; margin: 4px 0;">2.4x</div>
+          <div style="font-size: 12px; color: #888;">營收年複合增長 48%</div>
+        </div>
+        <div style="border-left: 2px solid var(--accent-orange); padding-left: 12px;">
+          <div style="font-size: 11px; color: #AAA;">PROJECTED EXIT RETURN</div>
+          <div style="font-size: 24px; font-weight: 800; color: var(--accent-orange); margin: 4px 0;">3.8x / 24%</div>
+          <div style="font-size: 12px; color: #888;">MoIC / Net Projected IRR</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-tag"><span class="dot"></span> CASE STUDY :: AGROLOGIX LOGISTICS PLATFORM</div>
+    <div>REALIZED PERFORMANCE DEMONSTRATING RESILIENCE & MARGIN EXPANSION</div>
+  </div>
+</div>
+
+<!-- ================= PAGE 08 : 基金財務預測與回報模型 ================= -->
+<div class="slide" id="page-08">
+  <div class="header">
+    <div class="header-left">
+      <div class="kicker">FINANCIAL PROJECTIONS & WATERFALL</div>
+      <div class="title">財務預測：三種宏觀情境回報敏感度推演</div>
+    </div>
+    <div class="page-num">08 / 12</div>
+  </div>
+  <div class="content">
+    <div class="grid-3" style="margin-bottom: 24px;">
+      <div class="card">
+        <div class="card-tag">CONSERVATIVE CASE</div>
+        <div class="card-title">保守情境 (Bear)</div>
+        <div class="card-desc">巴西 GDP 成長 1.2%，匯率貶值 15%，完全依賴固定資產清算分派。</div>
+        <div class="metric-block">
+          <div class="metric-val">11.8<span>% IRR</span></div>
+          <div class="metric-lbl">1.65x Net MoIC</div>
+        </div>
+      </div>
+
+      <div class="card" style="border: 2px solid var(--border-dark); background: #FFF9F5;">
+        <div class="card-top-bar"></div>
+        <div class="card-tag">BASE CASE (TARGET)</div>
+        <div class="card-title">基準情境 (Base Target)</div>
+        <div class="card-desc">產業年增 18%，外匯避險鎖定，投後賦能正常轉化並順利執行 M&A 退場。</div>
+        <div class="metric-block">
+          <div class="metric-val" style="color: var(--accent-orange);">18.5<span>% IRR</span></div>
+          <div class="metric-lbl" style="color: var(--accent-orange); font-weight: 800;">2.35x Net MoIC</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-tag">OPTIMISTIC CASE</div>
+        <div class="card-title">樂觀情境 (Bull)</div>
+        <div class="card-desc">降息週期加速，大宗商品超級循環疊加，2 檔投資標的成功於 B3/美股 IPO。</div>
+        <div class="metric-block">
+          <div class="metric-val">26.4<span>% IRR</span></div>
+          <div class="metric-lbl">3.20x Net MoIC</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">DISTRIBUTION WATERFALL (80/20 EUROPEAN WATERFALL)</div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
+        <span style="font-size: 14px; color: var(--text-secondary);">資本返還門檻 (Hurdle Rate)：<strong>8.0% p.a. 優先回報</strong></span>
+        <span style="font-size: 14px; color: var(--text-secondary);">績效分潤 (Carried Interest)：<strong>20% 附 100% Catch-up 條款</strong></span>
+        <span style="font-size: 14px; color: var(--accent-orange); font-weight: 700;">管理費：<strong>2.0% p.a.</strong></span>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-tag"><span class="dot"></span> SENSITIVITY ANALYSIS & EUROPEAN WATERFALL STRUCTURE</div>
+    <div>ASSUMING 7-YEAR TOTAL FUND HORIZON (5Y INVESTMENT + 2Y HARVEST)</div>
+  </div>
+</div>
+
+<!-- ================= PAGE 09 : 風險矩陣與防禦策略 ================= -->
+<div class="slide" id="page-09">
+  <div class="header">
+    <div class="header-left">
+      <div class="kicker">RISK MITIGATION MATRIX</div>
+      <div class="title">風險矩陣：全天候下行風險硬防禦機制</div>
+    </div>
+    <div class="page-num">09 / 12</div>
+  </div>
+  <div class="content grid-3">
+    <div class="card">
+      <div class="card-tag">RISK DOMAIN 01</div>
+      <div class="card-title">巴西黑奧 (BRL) 匯率貶值風險</div>
+      <div class="card-desc">
+        <strong>防禦解法：</strong>
+        投資組合中 60% 以上企業之終端客戶為出口型美元計價合約；其餘曝險部位透過 B3 交易所 NDF 衍生品鎖定遠期匯率。
+      </div>
+      <div style="margin-top: 16px; font-size: 12px; color: var(--accent-orange); font-weight: 700;">
+        NATURAL USD CASH-FLOW SHIELD
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">RISK DOMAIN 02</div>
+      <div class="card-title">監管政策與稅務法規突變</div>
+      <div class="card-desc">
+        <strong>防禦解法：</strong>
+        委任巴西頂級律師事務所（如 Mattos Filho / Pinheiro Neto）擔任常年合規顧問，所有架構取得中央銀行與 CVM 正式預先核准覆函。
+      </div>
+      <div style="margin-top: 16px; font-size: 12px; color: var(--border-dark); font-weight: 700;">
+        LEGAL DUAL-SIGN OFF SYSTEM
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">RISK DOMAIN 03</div>
+      <div class="card-title">標的企業退場流動性枯竭</div>
+      <div class="card-desc">
+        <strong>防禦解法：</strong>
+        投資合約全面綁定「賣回權（Put Option）」、「共同出售權（Tag-Along）」與「拖售權（Drag-Along）」，並以跨國實業買家併購為首要退場路徑。
+      </div>
+      <div style="margin-top: 16px; font-size: 12px; color: var(--accent-orange); font-weight: 700;">
+        MULTI-EXIT CONTINGENCY PROTOCOL
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-tag"><span class="dot"></span> ASIL-D GRADE RISK DEFENSE FRAMEWORK</div>
+    <div>COMPREHENSIVE GOVERNANCE ACROSS MACRO, REGULATORY & EXIT VECTORS</div>
+  </div>
+</div>
+
+<!-- ================= PAGE 10 : 核心管理團隊與諮詢委員會 ================= -->
+<div class="slide" id="page-10">
+  <div class="header">
+    <div class="header-left">
+      <div class="kicker">LEADERSHIP & ADVISORY COUNCIL</div>
+      <div class="title">管理團隊：拉美資深實業家與跨境金融舵手</div>
+    </div>
+    <div class="page-num">10 / 12</div>
+  </div>
+  <div class="content grid-4">
+    <div class="card">
+      <div class="card-tag">MANAGING PARTNER</div>
+      <div class="card-title" style="font-size: 17px;">Carlos Mendonça</div>
+      <div class="card-desc" style="font-size: 12px;">前巴西頂級投行 BTG Pactual 私募股權董事總經理，22 年拉美實業收購併購經驗，主導超過 $1.8B 美元資產退場。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">CIO & QUANT PARTNER</div>
+      <div class="card-title" style="font-size: 17px;">Eduardo Silva, CFA</div>
+      <div class="card-desc" style="font-size: 12px;">曾任紐約對沖基金拉美宏觀策略主管，專精 BRL 外匯動態避險與固收衍生品量化定價，建構本基金雙軌避險模型。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">AGRITECH HEAD</div>
+      <div class="card-title" style="font-size: 17px;">Dr. Mariana Costa</div>
+      <div class="card-desc" style="font-size: 12px;">前巴西國家農業研究院（Embrapa）特聘顧問，深耕馬托格羅索與南部糧倉供應鏈逾 18 年，掌握全巴農業地緣網絡。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">LEGAL & COMPLIANCE</div>
+      <div class="card-title" style="font-size: 17px;">Rodrigo Faria</div>
+      <div class="card-desc" style="font-size: 12px;">巴西 CVM 與中央銀行前監管審核委員，曾主導多項重大跨國 PE 基金在巴設立案，確保 100% 合規清白證跡。</div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-tag"><span class="dot"></span> CROSS-BORDER EXPERTISE COMBINING WALL ST. & SÃO PAULO</div>
+    <div>20+ YEARS AVERAGE INDUSTRY SENIORITY</div>
+  </div>
+</div>
+
+<!-- ================= PAGE 11 : 同業競品對比與獨特價值主張 ================= -->
+<div class="slide" id="page-11">
+  <div class="header">
+    <div class="header-left">
+      <div class="kicker">COMPETITIVE MATRIX & ADVANTAGE</div>
+      <div class="title">同業對比：突破傳統拉美基金瓶頸</div>
+    </div>
+    <div class="page-num">11 / 12</div>
+  </div>
+  <div class="content">
+    <table class="swiss-table">
+      <thead>
+        <tr>
+          <th style="width: 22%;">比較維度</th>
+          <th style="width: 26%;">翰亞巴西基金（本基金）</th>
+          <th style="width: 26%;">國際大型泛拉美基金</th>
+          <th style="width: 26%;">巴西本土傳統 PE 基金</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>地理聚焦度</strong></td>
+          <td class="highlight">100% 聚焦巴西高景氣垂直賽道</td>
+          <td>泛拉美分散（墨西哥、智利、哥倫比亞）</td>
+          <td>僅限本地傳統地產或零售</td>
+        </tr>
+        <tr>
+          <td><strong>外匯波動防禦</strong></td>
+          <td class="highlight">主動式量化 NDF 鎖相 (覆蓋率 >75%)</td>
+          <td>完全裸曝或極度粗放避險</td>
+          <td>全數以 BRL 本幣結算，無避險工具</td>
+        </tr>
+        <tr>
+          <td><strong>稅務架構優化</strong></td>
+          <td class="highlight">法規 FIP 架構享 0% 資本利得稅</td>
+          <td>跨境層層扣繳，稅損達 15%~25%</td>
+          <td>本土投資人適用最高累進稅率</td>
+        </tr>
+        <tr>
+          <td><strong>專案獲取模式</strong></td>
+          <td class="highlight">78% 非公開獨家議價專案來源</td>
+          <td>多參與高估值公開拍賣競標</td>
+          <td>關係人交易頻繁，缺乏科技賦能</td>
+        </tr>
+        <tr>
+          <td><strong>亞洲科技賦能</strong></td>
+          <td class="highlight">直接引進成熟 AI 與智慧供應鏈賦能</td>
+          <td>缺乏產業賦能能力，純資本介入</td>
+          <td>缺乏國際市場出口對接網絡</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer">
+    <div class="footer-tag"><span class="dot"></span> COMPETITIVE MATRIX :: HANYA BRAZIL FUND VS. PEERS</div>
+    <div>SYSTEMATIC OUTPERFORMANCE ACROSS SOURCING, TAX & FX ALPHA</div>
+  </div>
+</div>
+
+<!-- ================= PAGE 12 : 募資時程與投資人承諾 (Call to Action) ================= -->
+<div class="slide" id="page-12">
+  <div class="header">
+    <div class="header-left">
+      <div class="kicker">TIMELINE & CALL TO ACTION</div>
+      <div class="title">認購時程：首期關帳與資本部署里程碑</div>
+    </div>
+    <div class="page-num">12 / 12</div>
+  </div>
+  <div class="content grid-2">
+    <div class="card">
+      <div class="card-tag">FUNDRAISING TIMELINE</div>
+      <div class="card-title">關鍵里程碑節奏表 (2025 - 2026)</div>
+      <div style="margin-top: 18px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; gap: 16px; align-items: flex-start;">
+          <div style="background: var(--border-dark); color: #FFF; font-size: 11px; font-weight: 700; padding: 4px 8px;">Q3 2025</div>
+          <div>
+            <strong style="color: var(--text-primary); font-size: 14px;">First Close 首期關帳 ($60M USD)</strong>
+            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">錨定基石投資人進場，啟動前 2 檔獨家 AgriTech 專案交割。</p>
+          </div>
+        </div>
+        <div style="display: flex; gap: 16px; align-items: flex-start;">
+          <div style="background: var(--accent-orange); color: #FFF; font-size: 11px; font-weight: 700; padding: 4px 8px;">Q1 2026</div>
+          <div>
+            <strong style="color: var(--text-primary); font-size: 14px;">Final Close 最終關帳 ($150M USD)</strong>
+            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">全面完成機構份額認購，推進綠色能源基建管線。</p>
+          </div>
+        </div>
+        <div style="display: flex; gap: 16px; align-items: flex-start;">
+          <div style="background: #E5E3DD; color: #555; font-size: 11px; font-weight: 700; padding: 4px 8px;">2026-2030</div>
+          <div>
+            <strong style="color: var(--text-primary); font-size: 14px;">主動價值賦能與滾動式現金分派</strong>
+            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">執行雙幣別避險，自第 3 年起實現年度現金收益分紅。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-dark">
+      <div class="card-tag" style="color: var(--accent-orange);">INVESTOR RELATIONS CONTACT</div>
+      <div class="card-title">加入翰亞，共享巴西實體成長紅利</div>
+      <div class="card-desc">
+        我們誠摯邀請具備長遠眼光的全球主權基金、家族辦公室與機構夥伴，共同參與拉美巨人的價值重估。
+      </div>
+      <div style="margin-top: 24px; padding-top: 18px; border-top: 1px dashed #444; display: flex; flex-direction: column; gap: 8px;">
+        <div style="font-size: 13px; color: #CCC;"><strong>最低認購份額：</strong>$5,000,000 USD（機構） / $1,000,000 USD（合資格個人）</div>
+        <div style="font-size: 13px; color: #CCC;"><strong>法律顧問：</strong>Mattos Filho Advogados (São Paulo) / Maples Group (Cayman)</div>
+        <div style="font-size: 13px; color: #CCC;"><strong>行政與託管：</strong>Apex Group / Itaú Unibanco S.A.</div>
+        <div style="font-size: 13px; color: #CCC;"><strong>數據室聯絡：</strong>ir@hanyabrazilfund.com</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-tag"><span class="dot"></span> HANYA BRAZIL FUND :: INVESTOR RELATIONS</div>
+    <div>SÃO PAULO · CAYMAN ISLANDS · SINGAPORE</div>
+  </div>
+</div>
+
+</body>
+</html>

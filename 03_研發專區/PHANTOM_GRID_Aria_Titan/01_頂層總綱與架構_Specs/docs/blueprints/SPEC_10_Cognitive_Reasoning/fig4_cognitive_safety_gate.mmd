@@ -1,0 +1,30 @@
+﻿graph LR
+    subgraph Rigid_Hard_Ceilings["[剛性物理硬邊界 (Hard Ceilings)]"]
+        HC1["認知推理最大延遲: Latency <= 2.5 ms"]
+        HC2["車規容錯時間間隔: FTTI <= 50.0 ms"]
+        HC3["模型最低信心紅線: Score >= 0.65"]
+        HC4["決策路徑分支覆蓋率: 嚴格 100%"]
+        HC5["記憶體物理殘留容忍: 嚴格 0.00 MB"]
+    end
+    subgraph Defense_Mechanisms["[自適應防禦處置機制 (Defenses)]"]
+        DM1["貝葉斯不確定性量化與熵值過濾哨兵"]
+        DM2["1.35x 保守決策偏置與運動學阻尼平滑"]
+        DM3["ASIL-D 倫理安全閘道與幾何合規核驗"]
+        DM4["E-STOP 全車安全抱閘與備用停車機制"]
+        DM5["0xAA -> 0x00 雙重覆寫物理置零 (ZDR Purge)"]
+    end
+    subgraph Audit_Mastering["[權威存證與審計金庫 (Vault)]"]
+        AM1["WORM-COGNITIVE-SHA256 不可篡改數位指紋"]
+        AM2["認知推理全鏈路決策審計日誌"]
+        AM3["PG-RECEIPT-COGNITIVE 官方審計收執鋼印"]
+    end
+    HC1 --> DM1
+    HC2 --> DM4
+    HC3 --> DM2
+    HC4 --> DM3
+    HC5 --> DM5
+    DM1 --> AM2
+    DM2 --> AM2
+    DM3 --> AM1
+    DM4 --> AM1
+    DM5 --> AM3

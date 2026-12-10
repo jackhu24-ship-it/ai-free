@@ -1,0 +1,20 @@
+graph TD
+    subgraph Ingress [Phase 1: Ingress and PBR Config]
+        UI[Web Studio Client] --> NONCE[Nonce and VRAM Pre-check]
+        NONCE --> PBR_CFG[TC4 Titanium and Optical Staging]
+    end
+    subgraph Compute [Phase 2 and 3: Microsecond Kernel and Geometry]
+        PBR_CFG --> MACRO_KERN[Triton Macro Optical Kernel]
+        MACRO_KERN --> WEAR_ENG[Wearable Model Geometry Engine]
+        WEAR_ENG --> DOF_ENG[DoF Bokeh and microLED Shader]
+    end
+    subgraph Control [Interactive Inspection and Film Export]
+        DOF_ENG --> ORBIT[360 Auto-Orbit and D-Pad Inspection]
+        ORBIT --> BOM_INSP[Live BOM Cost and Exploded View]
+        BOM_INSP --> RECORDER[60 FPS Lossless MediaRecorder]
+    end
+    subgraph Safety [Phase 4: ASIL-D Meltdown and ZDR]
+        RECORDER --> VRAM_WATCH[50GB VRAM Meltdown Watchdog]
+        VRAM_WATCH --> PURGE[2-Pass ZDR Memory Purge]
+        PURGE --> WORM_VAULT[WORM Audit Receipt Engine]
+    end

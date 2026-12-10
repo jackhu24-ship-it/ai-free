@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    participant Ingress as 板塊二: KYC與資料隔離閘門
+    participant Nexus as 板塊一: NEXUS中樞與零成本路由
+    participant Domain as 板塊三/四/五: Edge / Factory / CAD算子
+    participant Guard as 板塊二: VRAM熔斷與Vigil看門狗
+    participant HUD as 板塊六: 7吋戰情看板與憲兵稽核
+
+    Ingress->>Nexus: 驗證通過（無注入/無NaN），轉為純數據載荷
+    Nexus->>Domain: 依零成本瀑布優先指派 Local Rust / Ollama
+    Domain->>Guard: 20Hz 即時回報顯存水位與計算延遲
+    alt 顯存 > 50.0 GB 或 偵測死循環
+        Guard-->>Nexus: 觸發硬熔斷與 1.35x 剛性阻尼，啟動 95ms PPM 回滾
+    else 運算正常收斂
+        Domain->>HUD: 輸出結構化 BOM / 點雲 / 簡報產物與信心分數
+    end
+    HUD->>HUD: 執行 Pure ASCII 與 80% 安全框憲兵檢查
+    alt 信心分數 < 0.95 或 涉及核心法典變更
+        HUD-->>Nexus: 鎖定為 8% 統帥硬門禁，等待 /hud 手指點擊放行
+    end
+    Nexus->>Nexus: 執行 Pre-ZDR 經驗蒸餾 -> 3-Pass ZDR (0.00 MB) 並簽發 WORM 收執

@@ -1,0 +1,18 @@
+{
+  "kiro.agent.rulesPath": ".kiro/rules/phantom_rules.md",
+  "kiro.agent.steeringPath": ".kiro/steering/",
+  "kiro.agent.hooksPath": ".kiro/agent_hooks.json",
+  "kiro.agent.enforceSpecFirst": true,
+  "kiro.agent.enforceZDR": true,
+  "kiro.agent.scriptEncoding": "ASCII_BASE64",
+  "kiro.agent.mcpServers": {
+    "phantom-titan-bridge": {
+      "command": "python",
+      "args": ["03_研發專區/PHANTOM_GRID_Aria_Titan/05_中樞大腦與路由_Level3_Orchestrator/antigravity_bridge.py"],
+      "env": {
+        "PYTHONIOENCODING": "utf-8",
+        "ASIL_D_STRICT": "1"
+      }
+    }
+  }
+}

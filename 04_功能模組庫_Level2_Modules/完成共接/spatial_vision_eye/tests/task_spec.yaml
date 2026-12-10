@@ -1,0 +1,21 @@
+module_id: "PG-MOD-18-EYE"
+module_name: "Spatial Vision Brain Eye"
+standard: "ASIL-D Functional Safety Guaranteed"
+boundaries:
+  max_sram_latency_us: 1.85
+  warning_vram_gb: 45.0
+  hard_meltdown_vram_gb: 50.0
+  max_depth_drift_tolerance_m: 0.12
+  damping_jump_scalar: 1.35
+  zdr_overwrite_passes: 2
+tasks:
+  scenario_a:
+    name: "Golden Path Nominal 3DGS Spatial Projection"
+    iterations: 50
+    nominal_vram_gb: 25.0
+  scenario_b:
+    name: "Extreme Chaos Visual Rupture & Occlusion Injection"
+    injections:
+      - "DEPTH_MUTATION_DRIFT_0.65M"
+      - "VISION_VRAM_SPIKE_53GB"
+      - "NONCE_REPLAY_ATTACK"

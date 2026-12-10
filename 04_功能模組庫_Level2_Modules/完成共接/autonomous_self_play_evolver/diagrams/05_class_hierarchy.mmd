@@ -1,0 +1,6 @@
+graph TB
+    R(Track A AutonomousSelfPlayRunner) --> E(Track B2 SelfPlayEvolverEngine)
+    E --> K(Track B1 RLVRVerifierSRAMKernel)
+    E --> P(Submodule LeftBrainProposer)
+    E --> S(Submodule RightBrainSolver)
+    E --> V(Submodule DeterministicSandboxVerifier)

@@ -1,0 +1,26 @@
+﻿項次,物料類別,位號 (Designator),規格型號 (Value),封裝 (Footprint),數量 (Qty),建議廠牌/備註,電路功能描述
+1,積體電路 (IC),U1,HT7550-1,SOT-89,1,Holtek,5V 100mA 超低功耗線性穩壓器 (LDO)
+2,積體電路 (IC),U2,PIC18F25K80,SSOP-28,1,Microchip,8位元高效能微控制器 (內建 ECAN / CAN 控制器)
+3,積體電路 (IC),U3,MCP2561,SOP-8,1,Microchip,車用高速 CAN 匯流排實體層收發器 (High-Speed CAN Transceiver)
+4,功率電晶體 (MOSFET),"U4, U6, U8, U10, U12, U14",PDC3903Z,PPAK3x3,6,Prisemi,P-Channel 30V 功率 MOSFET (馬達高側驅動開關)
+5,功率電晶體 (MOSFET),"U5, U7, U9, U11, U13, U15",PDC3908Z,PPAK3x3,6,Prisemi,N-Channel 30V 功率 MOSFET (馬達低側驅動開關)
+6,電晶體 (BJT),"Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9",MMBT2222A,SOT-23,9,ON Semi / JCST,NPN 通用小訊號開關電晶體 (MOSFET 閘極前級驅動推挽)
+7,二極體 (Diode),D1,1N4007,SMA (DO-214AC),1,Vishay / Diodes,1A 1000V 通用整流二極體 (電源 +BAT 輸入防反接防護)
+8,二極體 (Diode),D2,16V,SOD-123,1,ON Semi,16V 齊納/鉗位二極體 (LDO 輸入端過電壓鉗位防護)
+9,二極體 (Diode),"D3, D4, D5, D6, D7, D8, D9, D10, D11",1N4148,D0805 (SOD-323),9,NXP / Diodes,高速開關二極體 (MCU GPIO 與電晶體基極隔離保護)
+10,過電壓保護元件,ESD1,DNR7N330K,DIP,1,Thinking,金屬氧化物突波吸收器/壓敏電阻 33V (車用電源突波防護)
+11,電容器 (Capacitor),C1,47uF/50V,DIP (Radial),1,Rubycon / Jamicon,鋁電解電容 47uF 50V (主電源輸入濾波與儲能大電容)
+12,電容器 (Capacitor),"C2, C3, C6",2.2uF,C0805,3,Murata / Yageo,"貼片積層陶瓷電容 (C2:LDO入, C3:5V出, C6:PIC18 VCAP)"
+13,電容器 (Capacitor),"C4, C7, C8, C9",0.1uF,C0805,4,Murata / Yageo,"貼片陶瓷去耦電容 (5V邏輯電源高頻去耦, C9:CAN Split濾波)"
+14,電容器 (Capacitor),"C10, C11",22pF,C0603,2,Murata / Yageo,貼片陶瓷電容 (16MHz 石英晶振匹配負載電容)
+15,電容器 (Capacitor),"C12, C13, C14",15nF,C0805,3,Murata / Yageo,貼片陶瓷電容 (差速馬達三相驅動輸出吸收/緩衝濾波)
+16,電阻器 (Resistor),R1,100,R1206,1,Yageo / Walsin,貼片功率厚膜電阻 100Ω (LDO 降壓限流緩衝)
+17,電阻器 (Resistor),R2,4.7K,R0805,1,Yageo / Walsin,貼片厚膜電阻 4.7KΩ (MCU MCLR 復位腳位上拉電阻)
+18,電阻器 (Resistor),"R3, R4, R5",NC (未銲),R0805,3,預留空焊,"硬體功能選擇/跳線預留位 (R3/R4: RB0設定, R5: CAN終端選擇)"
+19,電阻器 (Resistor),R6,300,R0805,1,Yageo / Walsin,貼片厚膜電阻 300Ω (CAN 匯流排共模分離電阻)
+20,電阻器 (Resistor),"R7, R8",60,R0805,2,Yageo / Walsin,貼片精密電阻 60Ω 1% (CAN 匯流排 120Ω 分裂終端電阻)
+21,電阻器 (Resistor),R9,1M,R0805,1,Yageo / Walsin,貼片厚膜電阻 1MΩ (16MHz 晶體振盪器並聯回授偏置)
+22,電阻器 (Resistor),"R10, R11",10K,R0805,2,Yageo / Walsin,貼片厚膜電阻 10KΩ (S1 / S2 按鍵訊號 +5V 上拉電阻)
+23,電阻器 (Resistor),R12 ~ R38,2.4K,R0805,27,Yageo / Walsin,貼片厚膜電阻 2.4KΩ (9組電晶體基極驅動、偏置與下拉，共27顆)
+24,頻率元件 (Crystal),Y1,16M (16.000MHz),DIP (HC-49S),1,TXC,石英晶體諧振器 16.000MHz (系統主時鐘源)
+25,連接器 (Connector),J1,Writer Pin (1x5P),SIP-5 (2.54mm),1,Molex / JST,"ICSP 燒錄/除錯介面 (MCLR, +5V, GND, PGD, PGC)"

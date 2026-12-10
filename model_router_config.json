@@ -1,0 +1,227 @@
+{
+  "$schema": "https://phantom-grid.local/schemas/model_router_config.schema.json",
+  "version": "2.1.0-4D-DYNAMIC-TRIGGER",
+  "description": "PHANToM Grid 4-Tier Zero-Cost Commercial Free-Tier AI Gateway with 4-Dimensional Dynamic Trigger Protocol",
+  "endpoints": {
+    "groq": {
+      "provider": "groq",
+      "base_url": "https://api.groq.com/openai/v1",
+      "api_key_env": "GROQ_API_KEY",
+      "tier": "Tier-1 Ultra-Fast Free LPU",
+      "daily_free_limit": "14,400 RPD"
+    },
+    "google_ai_studio": {
+      "provider": "google_ai_studio",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta",
+      "api_key_env": "GEMINI_API_KEY",
+      "alt_api_key_env": "GOOGLE_API_KEY",
+      "tier": "Tier-2 Massive Context & Reasoning Free Cloud",
+      "daily_free_limit": "1,500 RPD"
+    },
+    "ollama": {
+      "provider": "ollama",
+      "base_url": "http://127.0.0.1:11434/api/generate",
+      "chat_url": "http://127.0.0.1:11434/api/chat",
+      "tags_url": "http://127.0.0.1:11434/api/tags",
+      "tier": "Tier-4 100% Offline Zero-Egress Muscle",
+      "daily_free_limit": "Unlimited"
+    }
+  },
+  "four_dimensional_trigger_protocol": {
+    "dimension_1_privacy": {
+      "enabled": true,
+      "enforce_provider": "ollama",
+      "sensitive_keywords": [
+        "機敏",
+        "密碼",
+        "私鑰",
+        "憑證私鑰",
+        "patent",
+        "專利未公開",
+        "接頭圖紙",
+        "原廠",
+        "911976",
+        "dwg",
+        "dxf_secret",
+        "token_key",
+        "private_key",
+        "password",
+        "confidential",
+        "secret"
+      ]
+    },
+    "dimension_2_vram_guard": {
+      "enabled": true,
+      "heavy_load_process_keywords": [
+        "rust",
+        "cargo",
+        "autocad",
+        "accoreconsole",
+        "mujoco",
+        "cann",
+        "sniffer"
+      ],
+      "offload_primary": "groq",
+      "offload_fallback": "google_ai_studio"
+    },
+    "dimension_3_task_profiles": {
+      "rapid_code": {
+        "keywords": [
+          "代碼",
+          "code",
+          "函式",
+          "function",
+          "語法",
+          "bug",
+          "重構",
+          "單元測試",
+          "pytest"
+        ],
+        "max_length_chars": 2000,
+        "target_agent": "Agent_Coder",
+        "target_provider": "groq",
+        "target_model": "openai/gpt-oss-120b"
+      },
+      "rapid_review": {
+        "keywords": [
+          "審查",
+          "review",
+          "lint",
+          "check",
+          "audit",
+          "檢查"
+        ],
+        "max_length_chars": 2000,
+        "target_agent": "Agent_Reviewer",
+        "target_provider": "groq",
+        "target_model": "qwen/qwen3.8-27b"
+      },
+      "deep_architecture": {
+        "keywords": [
+          "白皮書",
+          "四圖一表",
+          "spec",
+          "architecture",
+          "因果",
+          "推演",
+          "whitepaper",
+          "賽事",
+          "manifest"
+        ],
+        "min_length_chars": 1500,
+        "target_agent": "Agent_DeepSeek",
+        "target_provider": "google_ai_studio",
+        "target_model": "gemini-3-flash-preview"
+      },
+      "vision_inspection": {
+        "keywords": [
+          "看圖",
+          "截圖",
+          "圖片",
+          "vision",
+          "image",
+          "圖紙",
+          "ocr",
+          "端子孔"
+        ],
+        "target_agent": "Agent_LocalVision",
+        "target_provider": "ollama",
+        "target_model": "qwen3-vl:2b"
+      }
+    },
+    "dimension_4_waterfall": {
+      "chain": [
+        "groq",
+        "google_ai_studio",
+        "ollama"
+      ]
+    }
+  },
+  "agents": {
+    "Agent_Coder": {
+      "agent_role": "Office 3 Chief Engineering Pioneer (小開)",
+      "provider": "groq",
+      "default_model": "openai/gpt-oss-120b",
+      "fallbacks": [
+        {
+          "provider": "google_ai_studio",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "provider": "ollama",
+          "model": "qwen3:8b"
+        }
+      ],
+      "fallback_provider": "google_ai_studio",
+      "fallback_model": "gemini-3-flash-preview"
+    },
+    "Agent_Reviewer": {
+      "agent_role": "Office 3 General of Staff (小馬 / 審查官)",
+      "provider": "groq",
+      "default_model": "qwen/qwen3.8-27b",
+      "fallbacks": [
+        {
+          "provider": "google_ai_studio",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "provider": "ollama",
+          "model": "qwen2.5:14b"
+        }
+      ],
+      "fallback_provider": "google_ai_studio",
+      "fallback_model": "gemini-3-flash-preview"
+    },
+    "Agent_DeepSeek": {
+      "agent_role": "Office 2 Strategic Simulation & Causal Reasoning (小深)",
+      "provider": "google_ai_studio",
+      "default_model": "gemini-3-flash-preview",
+      "fallbacks": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b"
+        },
+        {
+          "provider": "ollama",
+          "model": "qwen2.5:14b"
+        }
+      ],
+      "fallback_provider": "groq",
+      "fallback_model": "openai/gpt-oss-120b"
+    },
+    "Agent_Deep": {
+      "agent_role": "Office 2 Deep Reasoning (小深別名)",
+      "provider": "google_ai_studio",
+      "default_model": "gemini-3-flash-preview",
+      "fallbacks": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b"
+        },
+        {
+          "provider": "ollama",
+          "model": "qwen2.5:14b"
+        }
+      ],
+      "fallback_provider": "groq",
+      "fallback_model": "openai/gpt-oss-120b"
+    },
+    "Agent_LocalVision": {
+      "agent_role": "Multimodal Vision & Diagram Inspector (小O / 視覺眼)",
+      "provider": "ollama",
+      "default_model": "qwen3-vl:2b",
+      "fallbacks": [
+        {
+          "provider": "google_ai_studio",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "provider": "ollama",
+          "model": "llama3.2-vision:latest"
+        }
+      ],
+      "fallback_provider": "google_ai_studio",
+      "fallback_model": "gemini-3-flash-preview"
+    }
+  }
+}

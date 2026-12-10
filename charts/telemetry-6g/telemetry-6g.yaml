@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: telemetry-6g-core
+  namespace: production
+  labels:
+    app.kubernetes.io/name: telemetry-6g
+    app.kubernetes.io/version: "1.0.7"
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: telemetry-6g
+  template:
+    metadata:
+      labels:
+        app: telemetry-6g
+    spec:
+      containers:
+        - name: telemetry-6g
+          image: registry.company.com/telemetry-6g:1.0.7
+          imagePullPolicy: IfNotPresent
+          resources:
+            limits:
+              cpu: "1000m"
+              memory: "1024Mi"
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+          ports:
+            - containerPort: 9200
+              name: http-telemetry
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: telemetry-6g-svc
+  namespace: production
+spec:
+  type: ClusterIP
+  selector:
+    app: telemetry-6g
+  ports:
+    - port: 9200
+      targetPort: 9200
+      name: http

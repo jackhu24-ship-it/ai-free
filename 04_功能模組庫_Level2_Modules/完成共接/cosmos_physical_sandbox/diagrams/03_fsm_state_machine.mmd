@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> STATE_IDLE: System Boots & OSCAR Topologies Check
+    STATE_IDLE --> STATE_INGRESS: Cross-Embodiment Telemetry Verified (VRAM < 50GB)
+    STATE_INGRESS --> STATE_PHYSICS_KERNEL: SRAM Latency <= 1.85us Verified
+    STATE_PHYSICS_KERNEL --> STATE_DAMPED_THROTTLE: Physical Drift Spike (>0.15) (Damping = 1.35x)
+    STATE_DAMPED_THROTTLE --> STATE_PHYSICS_KERNEL: Conservation Law Re-established (<=0.05)
+    STATE_PHYSICS_KERNEL --> STATE_HARD_ESTOP: VRAM >= 50.0GB or Energy Explosion
+    STATE_PHYSICS_KERNEL --> STATE_ZDR_PURGE: Self-Play Succeeded (Zero Drift)
+    STATE_HARD_ESTOP --> STATE_ZDR_PURGE: ASIL-D Emergency Lock & Zeroize
+    STATE_ZDR_PURGE --> [*]: Bitwise Clean (0x00) & WORM Sealed

@@ -1,0 +1,14 @@
+graph TD
+    FullSpec([滿血規格白皮書: 30+ 節點 / 微內核 / 記憶體鏈]) --> IngressGate[Phase 1: Ingress 語義圖提取]
+
+    subgraph MOD_74_COMPACTOR_KERNEL [MOD_74 拓撲壓縮核心引擎]
+        IngressGate --> SemanticCluster[語義聚合器: 分類為 Ingress/Core/Egress/Defense]
+        SemanticCluster --> ProjectionEngine[黑盒幾何投影: 隱藏內部 FFI 與排程細節]
+        
+        ProjectionEngine --> BandwidthGuard{視覺認知帶寬硬門禁: 核心節點數 <= 5}
+        BandwidthGuard -->|節點數 <= 5| MermaidGen[簡短 Mermaid 語法產生器]
+        BandwidthGuard -->|節點數 > 5| HardDamping[1.35x 剛性折疊: 強制合併邊緣模組為單一子系統]
+        HardDamping --> MermaidGen
+    end
+
+    MermaidGen --> DeliverySink[Phase 4: Pitch 專用 3 秒秒懂微架構圖資]

@@ -1,0 +1,21 @@
+tournament_id: '17'
+tournament_name: 'Google Quantum AI - Verifiable Quantum Circuit Compilation'
+project_title: 'PHANToM GRID :: Google Quantum AI - Verifiable Quantum Circuit Compilation'
+platform: Kaggle
+portal_url: 'https://www.kaggle.com/competitions/google-quantum-ai-circuit-compilation'
+prize_pool: '$150,000 USD'
+focus_domain: 'Fault-Tolerant Quantum Circuit Compilation & Equivalence Verification'
+lead_agents: 'Xiao-Ke (Agent 24) ✕ Xiao-Liu (Agent 32) ✕ Xiao-Yan (Agent 28)'
+status: REGISTERED_IN_PREPARATION
+solo_compliant: true
+free_entry: true
+registration_fee: '$0.00'
+evaluation:
+  metric_name: 'Total T-Gate & Qubit Reduction Ratio with 100% Equivalence Proof'
+  input_spec: '/kaggle/input/google-quantum-ai-circuit-compilation/circuits/ (OpenQASM 3.0 / Qualtran circuit definitions).'
+  output_spec: 'Directory of compiled circuits compiled_circuits/ and verification certificate log.'
+rules:
+  rule_65_tri_standard: true
+  rule_74_work_end_update: true
+  vram_limit_gb: 50.0
+  zdr_zero_residue_mb: 0.0

@@ -1,0 +1,12 @@
+sequenceDiagram
+    autonumber
+    participant S2 as System 2 (VLM)
+    participant Engine as Diffusion Policy Engine
+    participant Kernel as UNet Denoise Kernel
+    participant RTOS as 底層 RTOS / WBC
+
+    S2->>Engine: 注入條件特徵向量 [B, D]
+    Engine->>Kernel: 啟動 CUDA Graph 靜態去噪 (K=16)
+    Kernel->>Kernel: DDIM 快速採樣 (4-step, <=18.5ms)
+    Kernel->>Engine: 返回連續動作張量 [B, 16, N_dof]
+    Engine->>RTOS: 推入 Action Chunk 佇列

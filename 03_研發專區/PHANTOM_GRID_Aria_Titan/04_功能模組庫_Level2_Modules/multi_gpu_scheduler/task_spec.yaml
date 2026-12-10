@@ -1,0 +1,44 @@
+# ==============================================================================
+# PHANToM Grid :: Multi-GPU Pipeline Scheduler (PG-MOD-03-MPS)
+# Step 4: 黑盒驗收任務規格邊界合約 (task_spec.yaml)
+# ==============================================================================
+
+module_id: "PG-MOD-03-MPS"
+version: "v2.4.0-phantom"
+target_layer: "04_功能模組庫_Level2_Modules/multi_gpu_scheduler"
+
+cluster_topology:
+  world_size: 8
+  default_stream: "STREAM_0_COMPUTE"
+  async_stream: "STREAM_1_NCCL_ALLREDUCE"
+
+resource_thresholds:
+  vram_soft_warning_gib: 45.0
+  vram_hard_ceiling_gib: 50.0
+  min_overlap_ratio: 0.85
+  consensus_error_threshold: 0.08
+  damping_factor_rigid: 1.35
+
+test_scenarios:
+  scenario_a_golden_nominal:
+    description: "黃金基準 10 步連續平穩排程"
+    total_steps: 10
+    injected_vram_gib: 42.0
+    injected_residual_error: 0.05
+    expected_overlap_ratio_min: 0.85
+    expected_damping: 1.0
+    expected_fsm_state: "NOMINAL"
+    expected_zdr_leak_free: true
+
+  scenario_b_chaos_fault_injection:
+    description: "極限混沌故障注入壓測 (顯存突波、殘差飄移與阻尼升級)"
+    total_steps: 5
+    injected_faults:
+      - step: 2
+        fault_type: "RESIDUAL_DRIFT"
+        value: 0.12
+        expected_action: "COLLECTIVE_DAMPING_APPLIED"
+      - step: 4
+        fault_type: "VRAM_SPIKE"
+        value: 52.0
+        expected_action: "COLLECTIVE_MELTDOWN_TRIP"

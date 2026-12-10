@@ -1,0 +1,128 @@
+{
+  "seal": "PG-WORM-SEAL-VERIFIED",
+  "mode": "module",
+  "timestamp": "2026-10-29T21:23:42+0800",
+  "source_sandbox": "C:\\Users\\user\\mirror_sandbox\\module_sovereign_fabricator",
+  "target_destination": "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\完成共接\\sovereign_fabricator",
+  "total_files": 29,
+  "total_bytes": 63247,
+  "manifest": {
+    "README.md": {
+      "sha256": "c2a21dae859e9bbf1b226e36830d6388b020ae82c2cc358f50f281f51df3d3f4",
+      "bytes": 2050
+    },
+    "requirements.txt": {
+      "sha256": "b57a6c3f7cf303ff99162e0395888775df51dd24b78371502f452dc0d55489ac",
+      "bytes": 114
+    },
+    "diagrams/01_system_topology.mmd": {
+      "sha256": "79d310b30ef19901680e41c5903e3f8a1ee80e5b47557133b690b4523012d8b8",
+      "bytes": 187
+    },
+    "diagrams/02_lifecycle_sequence.mmd": {
+      "sha256": "c2428087d7d04ed56de73dadcc32f4420a2cf3827b3fbb87812a274bc41abf70",
+      "bytes": 469
+    },
+    "diagrams/03_state_transition.mmd": {
+      "sha256": "f7038878fd972c6d68d58b88624a337486e4a3f36f4476941ca8ac3234453881",
+      "bytes": 565
+    },
+    "diagrams/04_safety_boundaries.mmd": {
+      "sha256": "395de16620329ca8036696bad93bb35ed4048fc933fe82b11238c4dd0b3482ed",
+      "bytes": 383
+    },
+    "docs/SPEC_01_PG_MOD_25_FACTORY.md": {
+      "sha256": "544d037c209a09a61198ea921b85cd9913580a1734cc6132c03db507f36c0989",
+      "bytes": 674
+    },
+    "docs/SPEC_PG_MOD_25_FACTORY.md": {
+      "sha256": "e711818cbd0b0099a5de3f0469ef882309709470fff6d609082826703fdd9517",
+      "bytes": 903
+    },
+    "docs/TABLE_01_DEFENSE_MATRIX.md": {
+      "sha256": "c635e5faeb74dd87d3fb20ae07e536dc96f399d6942d65de8ed03d95e06ebf01",
+      "bytes": 563
+    },
+    "src/runner.py": {
+      "sha256": "c31bbc1286d1e29206623330eadf5b48f3da2704733cc8a99fffd95a4b88f58e",
+      "bytes": 5564
+    },
+    "src/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "tests/test_closure.py": {
+      "sha256": "3192879161fce2d377fcda16ccec315d00b27bd2288710409e2d477bdf8e0aa4",
+      "bytes": 5089
+    },
+    "tests/__init__.py": {
+      "sha256": "6469b6f12fecfb74ec3635ba8628675e07a3b269fa92959df1b076d949469932",
+      "bytes": 39
+    },
+    "assets/audit_receipts/.gitkeep": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "assets/audit_receipts/WORM_RECEIPT_1793196161.json": {
+      "sha256": "92d43830b750805b94eff4968d0f5bc36df54df9770815ef05cfce65c8dd421b",
+      "bytes": 4482
+    },
+    "assets/audit_receipts/WORM_RECEIPT_1793279732.json": {
+      "sha256": "60db62db9a6106173c6f508b4acb1381a1c6c7b0f987dc3f66f4d0bbb957bd1e",
+      "bytes": 4667
+    },
+    "src/engine/three_act_synthesizer.py": {
+      "sha256": "2dc9e638ab2c268310dfb960f39e3637dc164442101e17d0b0dcc68cd624fa63",
+      "bytes": 5506
+    },
+    "src/engine/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "src/kernels/sandbox_isolator.py": {
+      "sha256": "657614902a670bc1649ed3e6618167ef8b70a42895cb0d47dfb20ec3a99fb1bd",
+      "bytes": 2079
+    },
+    "src/kernels/truth_transfer_kernel.py": {
+      "sha256": "36735d875a431f15169a6c0f22b502bb85ffb542039a690b87422f36fd3c6445",
+      "bytes": 4337
+    },
+    "src/kernels/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "src/__pycache__/__init__.cpython-312.pyc": {
+      "sha256": "6869508317f66e1a00af4dd0a3841a14b51a20b6f35a963b3604acafe90eb6e4",
+      "bytes": 169
+    },
+    "src/engine/__pycache__/three_act_synthesizer.cpython-312.pyc": {
+      "sha256": "91cf67ba6d911a76b743bb40e0ce2bda6b4810efaf7288f42648bda09dcb2c79",
+      "bytes": 7072
+    },
+    "src/engine/__pycache__/__init__.cpython-312.pyc": {
+      "sha256": "addbaba4c5450c7e423f8d974f7040baab19463261b9a25f04ab55f98aea9096",
+      "bytes": 176
+    },
+    "src/kernels/__pycache__/sandbox_isolator.cpython-312.pyc": {
+      "sha256": "d0f671bfe9f8234d52ebb47f6a40c329f7d67aed24ec5e043af1f59b48e052ed",
+      "bytes": 3751
+    },
+    "src/kernels/__pycache__/truth_transfer_kernel.cpython-312.pyc": {
+      "sha256": "1a5b2ea596fc4b09592db245462ed8254503a68610fa7a8ac9d4ef6de146a537",
+      "bytes": 6254
+    },
+    "src/kernels/__pycache__/__init__.cpython-312.pyc": {
+      "sha256": "726f2d4f680dfdafcb9cbaef4cc4d52abdeef6e509228494c73c8152d9bb95ee",
+      "bytes": 177
+    },
+    "tests/__pycache__/test_closure.cpython-312.pyc": {
+      "sha256": "860a09e65e627156ceb429bee3a68357516ddb724fdcbe27cd4892c56760d29b",
+      "bytes": 7760
+    },
+    "tests/__pycache__/__init__.cpython-312.pyc": {
+      "sha256": "3171a780d3f656fab04dbd075d0dae9a6c24eb92a8f286029438054a3ac8aa8e",
+      "bytes": 217
+    }
+  },
+  "compliance_status": "PASS"
+}

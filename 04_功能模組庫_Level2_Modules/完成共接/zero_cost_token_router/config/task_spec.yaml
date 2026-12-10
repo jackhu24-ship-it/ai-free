@@ -1,0 +1,9 @@
+module_id: PG-MOD-44-ZERO-COST-TOKEN-ROUTER
+tier: SS-TIER-ASIL-D
+gates:
+  tier1_max_tokens: 4096
+  vram_warn_gb: 48.0
+  vram_breaker_gb: 50.0
+  rigid_damping_factor: 1.35
+  paid_auto_relock_sec: 1800
+  zdr_residual_mb: 0.00

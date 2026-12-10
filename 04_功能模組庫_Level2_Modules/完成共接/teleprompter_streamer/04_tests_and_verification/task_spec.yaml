@@ -1,0 +1,22 @@
+# PHANToM GRID // PG-MOD-09-VIS :: Step 4 Black-Box Task Specification
+module: PG-MOD-09-VIS
+target: teleprompter_streamer
+author: COMMANDER JACK HU x SEC XIAOMI
+
+scenarios:
+  scenario_a:
+    name: "Nominal Hollywood 1440P Teleprompter Flow"
+    rounds: 5
+    canvas_resolution: [2560, 1440]
+    expected_status: "ALL_GREEN"
+    expected_residue_mb: 0.000000
+
+  scenario_b:
+    name: "Extreme Chaos Ingress & Memory Meltdown Guard"
+    chaos_injections:
+      - fault: "Unsanitized Punctuations & Dashes"
+        expected_action: "Sanitized to natural speech pauses"
+      - fault: "Extreme Sentence Overflow (>30 words)"
+        expected_action: "Graceful double-line wrap at x=75"
+      - fault: "VRAM Spike Simulation (55.0GB)"
+        expected_action: "ASIL-D Circuit Breaker tripped, zero crash"

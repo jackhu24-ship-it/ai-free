@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> ErrorActive : System Boot & Init
+    ErrorActive --> ErrorPassive : TEC/REC >= 127
+    ErrorPassive --> BusOff : TEC/REC >= 256
+    BusOff --> RecoveryActive : Trigger _phase4_governance Reset
+    RecoveryActive --> ErrorActive : 128 Success Recv Frames
+    ErrorActive --> SafeState : Heartbeat Loss > 50ms
+    ErrorPassive --> SafeState : Heartbeat Loss > 50ms
+    BusOff --> SafeState : Recovery Timeout > 100ms

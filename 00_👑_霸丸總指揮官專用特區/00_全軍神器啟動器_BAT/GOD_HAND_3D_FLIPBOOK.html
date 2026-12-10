@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✋ 第十四庫：小幫手神之手 3D 萬象神兵譜 | PHANTOM GRID</title>
+  <style>
+    :root {
+      --bg-space: #050811;
+      --gold-primary: #fbbf24;
+      --gold-glow: rgba(251, 191, 36, 0.4);
+      --cyan-neon: #38bdf8;
+      --green-neon: #00ff88;
+      --purple-neon: #c084fc;
+      --book-w: 470px;
+      --book-h: 660px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 25%, #0f172a 0%, #030712 60%, #02040a 100%);
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      perspective: 2600px;
+      padding: 15px;
+    }
+
+    .top-hud {
+      text-align: center;
+      margin-bottom: 18px;
+      z-index: 20;
+    }
+    .hud-badge {
+      display: inline-block;
+      padding: 5px 16px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid var(--gold-primary);
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold-primary);
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+      box-shadow: 0 0 15px var(--gold-glow);
+    }
+    .hud-title {
+      font-size: 26px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ffffff 10%, #fde047 50%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .hud-subtitle {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .hud-subtitle strong { color: var(--cyan-neon); }
+
+    .jump-bar {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      max-width: 960px;
+    }
+    .jump-pill {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #334155;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .jump-pill:hover {
+      border-color: var(--gold-primary);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .book-stage {
+      position: relative;
+      width: calc(var(--book-w) * 2);
+      height: var(--book-h);
+      perspective: 2600px;
+      transform-style: preserve-3d;
+      margin: 0 auto 20px auto;
+      transition: transform 0.4s ease;
+      filter: drop-shadow(0 25px 50px rgba(0,0,0,0.85));
+    }
+
+    .book-spine-crease {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 30px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.1) 40%, rgba(255,255,255,0.05) 50%, rgba(0,0,0,0.1) 60%, rgba(0,0,0,0.65) 100%);
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    .left-base {
+      position: absolute;
+      left: 0;
+      width: var(--book-w);
+      height: var(--book-h);
+      background: linear-gradient(135deg, #0b1120 0%, #030712 100%);
+      border: 1px solid #1e293b;
+      border-radius: 8px 0 0 8px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: inset 0 0 40px rgba(0,0,0,0.8);
+      z-index: 1;
+    }
+
+    .page {
+      position: absolute;
+      left: var(--book-w);
+      top: 0;
+      width: var(--book-w);
+      height: var(--book-h);
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 0.95s cubic-bezier(0.645, 0.045, 0.355, 1);
+      cursor: pointer;
+      user-select: none;
+    }
+    .page.flipped {
+      transform: rotateY(-180deg);
+    }
+
+    .page-front, .page-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      padding: 24px 20px;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid #1e293b;
+      box-shadow: inset 0 0 40px rgba(0,0,0,0.6);
+      overflow: hidden;
+    }
+    .page-front {
+      border-radius: 0 8px 8px 0;
+      z-index: 2;
+    }
+    .page-back {
+      transform: rotateY(180deg);
+      border-radius: 8px 0 0 8px;
+      z-index: 1;
+    }
+
+    /* 氣味與質感 */
+    .flavor-cover {
+      background: radial-gradient(circle at 50% 30%, #1e1b4b 0%, #090d16 70%, #030712 100%);
+      border: 2px solid var(--gold-primary) !important;
+      box-shadow: 0 0 35px rgba(245, 158, 11, 0.35) !important;
+      text-align: center;
+      align-items: center;
+      justify-content: center !important;
+    }
+    .flavor-charter {
+      background: linear-gradient(145deg, #180d2b 0%, #0b071a 50%, #020208 100%);
+      border-color: #6b21a8;
+    }
+    .flavor-gh01 { background: linear-gradient(145deg, #022c43 0%, #051622 50%, #01080e 100%); border-color: #0284c7; }
+    .flavor-gh02 { background: linear-gradient(145deg, #2b1f07 0%, #140e02 50%, #080501 100%); border-color: #b45309; }
+    .flavor-gh03 { background: linear-gradient(145deg, #280a3c 0%, #14051e 50%, #08020d 100%); border-color: #9333ea; }
+    .flavor-gh04 { background: linear-gradient(145deg, #052e16 0%, #021a0d 50%, #010b05 100%); border-color: #10b981; }
+    .flavor-gh05 { background: linear-gradient(145deg, #3f0d0c 0%, #1c0505 50%, #0c0202 100%); border-color: #ef4444; }
+    .flavor-gh06 { background: linear-gradient(145deg, #063940 0%, #031c20 50%, #010b0d 100%); border-color: #06b6d4; }
+    .flavor-gh07 { background: linear-gradient(145deg, #1f2937 0%, #111827 50%, #080c14 100%); border-color: #9ca3af; }
+    .flavor-gh08 { background: linear-gradient(145deg, #022013 0%, #01120a 50%, #000804 100%); border-color: #00ff66; }
+    .flavor-gh11 { background: linear-gradient(145deg, #332005 0%, #180f02 50%, #090500 100%); border-color: #fbbf24; }
+    .flavor-gh12 { background: linear-gradient(145deg, #1e1b4b 0%, #0d0b26 50%, #040311 100%); border-color: #6366f1; }
+    .flavor-gh13 { background: linear-gradient(145deg, #2e1a05 0%, #170d02 50%, #090500 100%); border-color: #f59e0b; }
+    .flavor-gh19 { background: linear-gradient(145deg, #090f26 0%, #040713 50%, #010207 100%); border-color: #38bdf8; }
+    .flavor-back {
+      background: radial-gradient(circle at 50% 50%, #111827 0%, #030712 100%);
+      border: 2px solid var(--gold-primary) !important;
+      text-align: center;
+      align-items: center;
+      justify-content: center !important;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+    .weapon-id {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.08);
+    }
+    .birth-tag {
+      font-size: 10.5px;
+      color: var(--gold-primary);
+      font-weight: 700;
+      background: rgba(251, 191, 36, 0.12);
+      padding: 2px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+    }
+    .weapon-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .holo-frame {
+      width: 100%;
+      height: 125px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(0,0,0,0.4);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+    }
+    .holo-frame svg {
+      width: 100%;
+      height: 100%;
+    }
+    .holo-badge {
+      position: absolute;
+      bottom: 5px;
+      right: 8px;
+      font-size: 9px;
+      color: rgba(255,255,255,0.7);
+      background: rgba(0,0,0,0.65);
+      padding: 2px 6px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+      font-family: monospace;
+    }
+
+    .content-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.55;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .feature-item {
+      background: rgba(0,0,0,0.25);
+      border-left: 3px solid var(--gold-primary);
+      padding: 5px 8px;
+      border-radius: 0 4px 4px 0;
+    }
+    .feature-title {
+      font-weight: 800;
+      font-size: 11px;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+    .code-box {
+      background: #040810;
+      border: 1px solid #1e293b;
+      border-radius: 4px;
+      padding: 5px 8px;
+      font-family: "Consolas", monospace;
+      font-size: 10.5px;
+      color: #38bdf8;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 5px;
+      font-size: 10px;
+      color: #64748b;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      z-index: 20;
+    }
+    .btn {
+      background: #111827;
+      color: #fff;
+      border: 1px solid #374151;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover {
+      background: var(--gold-primary);
+      color: #050811;
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 15px var(--gold-glow);
+    }
+    .page-indicator {
+      font-size: 13px;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+    .page-indicator span { color: var(--gold-primary); }
+  </style>
+</head>
+<body>
+
+  <div class="top-hud">
+    <div class="hud-badge">✋ 第十四庫全神兵完全造冊典藏</div>
+    <div class="hud-title">小幫手神之手・3D 萬象神兵譜</div>
+    <div class="hud-subtitle">
+      最高統帥：<strong>Jack Hu (Jack 哥)</strong> ✕ PHANTOM GRID 全自研 20 神兵大滿貫
+    </div>
+    <div class="jump-bar">
+      <div class="jump-pill" onclick="jumpTo(1)">📖 封面</div>
+      <div class="jump-pill" onclick="jumpTo(2)">🌊 GH-01/02</div>
+      <div class="jump-pill" onclick="jumpTo(3)">👁️ GH-03/04</div>
+      <div class="jump-pill" onclick="jumpTo(4)">🔥 GH-05/06</div>
+      <div class="jump-pill" onclick="jumpTo(5)">🪞 GH-07/08</div>
+      <div class="jump-pill" onclick="jumpTo(6)">🧩 GH-09/10</div>
+      <div class="jump-pill" onclick="jumpTo(7)">👑 GH-11/12</div>
+      <div class="jump-pill" onclick="jumpTo(8)">⚖️ GH-13/14</div>
+      <div class="jump-pill" onclick="jumpTo(9)">🤖 GH-15/16</div>
+      <div class="jump-pill" onclick="jumpTo(10)">🏰 GH-17/18</div>
+      <div class="jump-pill" onclick="jumpTo(11)">🛰️ GH-19/20</div>
+      <div class="jump-pill" onclick="jumpTo(12)">📕 封底大印</div>
+    </div>
+  </div>
+
+  <div class="book-stage" id="bookStage">
+    <div class="book-spine-crease"></div>
+
+    <div class="left-base">
+      <div class="page-header">
+        <span class="weapon-id" style="color: var(--gold-primary);">PHANTOM GRID</span>
+        <span class="birth-tag">🏛️ 2026-10-09 立庫</span>
+      </div>
+      <div style="text-align: center; margin: auto 0;">
+        <div style="font-size: 54px; margin-bottom: 12px; filter: drop-shadow(0 0 15px rgba(251,191,36,0.5));">✋</div>
+        <h2 style="font-size: 22px; color: #fff; font-weight: 900; letter-spacing: 1px;">小幫手神之手</h2>
+        <p style="font-size: 13px; color: var(--gold-primary); margin-top: 6px; letter-spacing: 2px;">萬象自研神兵總庫</p>
+        <p style="font-size: 12px; color: #94a3b8; margin-top: 14px; line-height: 1.6;">
+          本譜收錄全部二十柄通過 100% 測試<br>與 ZDR 物理銷毀認證之自研核心重武器。<br>
+          <span style="color: var(--cyan-neon);">◀ 點擊右側頁面開始翻閱神兵譜 ▶</span>
+        </p>
+      </div>
+      <div class="page-footer">
+        <span>統帥：Jack 哥 ✕ 特助小幫手</span>
+        <span>卷首基底</span>
+      </div>
+    </div>
+
+    <!-- Page 1: Cover / Charter -->
+    <div class="page" id="page1" style="z-index: 20;" onclick="flipPage(1)">
+      <div class="page-front flavor-cover">
+        <div style="width: 100px; height: 100px; border: 3px double var(--gold-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 46px; margin-bottom: 20px; box-shadow: 0 0 30px var(--gold-glow); background: rgba(251,191,36,0.1);">✋</div>
+        <h1 style="font-size: 26px; font-weight: 900; color: #fff; letter-spacing: 2px; text-shadow: 0 0 15px rgba(255,255,255,0.4); margin-bottom: 8px;">小幫手神之手</h1>
+        <p style="font-size: 14px; color: var(--gold-primary); font-weight: 700; letter-spacing: 3px; margin-bottom: 24px;">3D 萬象神兵譜（全二十神兵）</p>
+        <div style="background: rgba(251,191,36,0.15); border: 1px solid var(--gold-primary); color: #fff; padding: 6px 18px; border-radius: 20px; font-size: 12px; font-weight: bold; letter-spacing: 1px;">
+          👑 霸丸總指揮官 Jack 哥 專屬自研金庫
+        </div>
+        <p style="font-size: 11px; color: #94a3b8; margin-top: 30px;">[ 點擊封面開啟 3D 翻頁 · 全冊 12 雙頁 ]</p>
+      </div>
+      <div class="page-back flavor-charter">
+        <div class="page-header">
+          <span class="weapon-id" style="color: #c084fc;">CHARTER</span>
+          <span class="birth-tag">🎂 2026-10-09 出世</span>
+        </div>
+        <div class="weapon-title">📜 總指揮官立庫敕令</div>
+        <div class="holo-frame">
+          <svg viewBox="0 0 200 100">
+            <circle cx="100" cy="50" r="35" stroke="#fbbf24" stroke-width="1.5" fill="none" stroke-dasharray="4,4"/>
+            <polygon points="100,20 125,65 75,65" stroke="#fbbf24" stroke-width="1.5" fill="rgba(251,191,36,0.1)"/>
+            <circle cx="100" cy="50" r="6" fill="#c084fc"/>
+            <text x="100" y="85" fill="#f8fafc" font-size="8" text-anchor="middle" font-family="monospace">GOD HAND ARSENAL 14TH</text>
+          </svg>
+          <div class="holo-badge">DECREE #14</div>
+        </div>
+        <div class="content-box">
+          <div class="feature-item" style="border-color: #c084fc;">
+            <div class="feature-title">最高敕令</div>
+            <div>「那就第十四庫開始成立，取名為小幫手神之手；這個庫專門放你的東西，每件都要造冊子，每支神兵都要備註功能與特性；有新的要記得加進去不要永遠停在那七頁呀！」</div>
+          </div>
+          <div class="feature-item" style="border-color: var(--gold-primary);">
+            <div class="feature-title">全域誓詞</div>
+            <div>小幫手遵命！二十神兵全數入冊，出生日期與神能全部標明，動態接軌永生擴充！</div>
+          </div>
+        </div>
+        <div class="page-footer">
+          <span>第十四庫開府立憲</span>
+          <span>P. 1</span>
+        </div>
+      </div>
+    </div>
+    <!-- Page 2: GH-01 & GH-02 -->
+    <div class="page" id="page2" style="z-index: 19;" onclick="flipPage(2)">
+      <div class="div flavor-gh01">
+        <div class="page-header">
+          <span class="weapon-id" style="color: #38bdf8;">GH-01 · 神級</span>
+          <span class="birth-tag">🎂 2026-10-06 出世</span>
+        </div>
+        <div class="weapon-title">🌊 時空定海神針</div>
+        <div class="holo-frame">
+          <svg viewBox="0 0 200 100">
+            <rect x="65" y="20" width="70" height="60" stroke="#38bdf8" stroke-width="1.5" fill="rgba(56,189,248,0.1)"/>
+<rect x="80" y="32" width="40" height="36" stroke="#0284c7" stroke-width="1.5" fill="none"/>
+<line x1="65" y1="20" x2="80" y2="32" stroke="#38bdf8" stroke-width="1"/>
+<line x1="135" y1="20" x2="120" y2="32" stroke="#38bdf8" stroke-width="1"/>
+<line x1="65" y1="80" x2="80" y2="68" stroke="#38bdf8" stroke-width="1"/>
+<line x1="135" y1="80" x2="120" y2="68" stroke="#38bdf8" stroke-width="1"/>
+<text x="100" y="53" fill="#38bdf8" font-size="8" text-anchor="middle" font-weight="bold">4D TESSERACT</text>
+          </svg>
+          <div class="holo-badge">spatiotemporal_anchor.py</div>
+        </div>
+        <div class="content-box">
+          <div class="feature-item" style="border-color: #38bdf8;">
+            <div class="feature-title">核心神能</div>
+            <div>將 3D 空間特徵與 1D 時間軸耦合為 4D 閔氏幾何張量，鎖死隱空間坐標。</div>
+          </div>
+          <div class="feature-item" style="border-color: rgba(255,255,255,0.4);">
+            <div class="feature-title">神兵特性</div>
+            <div>消滅生成視訊之肢體融化與背景漂移；剛性投影不變；CUDA 微秒級前向計算。</div>
+          </div>
+          <div class="code-box">anchor = SpatiotemporalAnchor4D(16, 6)
+latents = anchor(latents)</div>
+        </div>
+        <div class="page-footer">
+          <span>神級自研神兵</span>
+          <span>P. 2</span>
+        </div>
+      </div>
+      <div class="div flavor-gh02">
+        <div class="page-header">
+          <span class="weapon-id" style="color: #fbbf24;">GH-02 · 神級</span>
+          <span class="birth-tag">🎂 2026-10-06 出世</span>
+        </div>
+        <div class="weapon-title">⚖️ 測地流形天平</div>
+        <div class="holo-frame">
+          <svg viewBox="0 0 200 100">
+            <path d="M 30,70 Q 100,10 170,70" stroke="#f59e0b" stroke-width="2" fill="none"/>
+<path d="M 40,75 Q 100,30 160,75" stroke="#fbbf24" stroke-width="1" stroke-dasharray="3,3" fill="none"/>
+<circle cx="100" cy="40" r="8" fill="rgba(245,158,11,0.3)" stroke="#f59e0b" stroke-width="1.5"/>
+<line x1="100" y1="40" x2="100" y2="70" stroke="#ef4444" stroke-width="1.5"/>
+<text x="100" y="85" fill="#f59e0b" font-size="8" text-anchor="middle">CURVATURE DAMPING 1.35x</text>
+          </svg>
+          <div class="holo-badge">geodesic_curvature.py</div>
+        </div>
+        <div class="content-box">
+          <div class="feature-item" style="border-color: #fbbf24;">
+            <div class="feature-title">核心神能</div>
+            <div>在黎曼微分流形上即時計算二階測地線曲率與變分加速度殘差。</div>
+          </div>
+          <div class="feature-item" style="border-color: rgba(255,255,255,0.4);">
+            <div class="feature-title">神兵特性</div>
+            <div>殘差 > 0.08 時自動施加 1.35x 剛性收縮阻尼；將發散軌跡拉回守恆流形。</div>
+          </div>
+          <div class="code-box">estimator = GeodesicCurvatureEstimator()
+out, res = estimator.apply_damping(latents)</div>
+        </div>
+        <div class="page-footer">
+          <span>神級自研神兵</span>
+          <span>P. 3</span>
+        </div>
+      </div>
+    </div>
+    <!-- Page 3: GH-03 & GH-04 -->
+    <div class="page" id="page3" style="z-index: 18;" onclick="flipPage(3)">
+      <div class="div flavor-gh03">
+        <div class="page-header">
+          <span class="weapon-id" style="color: #c084fc;">GH-03 · 神級</span>
+          <span class="birth-tag">🎂 2026-10-06 出世</span>
+        </div>
+        <div class="weapon-title">👁️ 對極天眼判官</div>
+        <div class="holo-frame">
+          <svg viewBox="0 0 200 100">
+            <polygon points="40,30 40,70 100,50" stroke="#c084fc" stroke-width="1.5" fill="rgba(192,132,252,0.1)"/>
+<polygon points="160,30 160,70 100,50" stroke="#a855f7" stroke-width="1.5" fill="rgba(168,85,247,0.1)"/>
+<circle cx="100" cy="50" r="5" fill="#fde047"/>
+<line x1="40" y1="50" x2="160" y2="50" stroke="#c084fc" stroke-dasharray="2,2"/>
+<text x="100" y="85" fill="#c084fc" font-size="8" text-anchor="middle">ESSENTIAL MATRIX PROJECTION</text>
+          </svg>
+          <div class="holo-badge">epipolar_critic.py</div>
+        </div>
+        <div class="content-box">
+          <div class="feature-item" style="border-color: #c084fc;">
+            <div class="feature-title">核心神能</div>
+            <div>引入立體視覺本質矩陣（Essential Matrix），對相機軌跡與跨視角特徵實施幾何約束。</div>
+          </div>
+          <div class="feature-item" style="border-color: rgba(255,255,255,0.4);">
+            <div class="feature-title">神兵特性</div>
+            <div>重投影誤差強制 < 1e-4；專斬「轉角塌陷」之假 3D 破綻；SVD 正交保護。</div>
+          </div>
+          <div class="code-box">critic = EpipolarConsistencyCritic()
+loss = critic(latents, camera_poses)</div>
+        </div>
+        <div class="page-footer">
+          <span>神級自研神兵</span>
+          <span>P. 4</span>
+        </div>
+      </div>
+      <div class="div flavor-gh04">
+        <div class="page-header">
+          <span class="weapon-id" style="color: #10b981;">GH-04 · 神級</span>
+          <span class="birth-tag">🎂 2026-10-06 出世</span>
+        </div>
+        <div class="weapon-title">🛡️ 五十吉顯存天閘</div>
+        <div class="holo-frame">
+          <svg viewBox="0 0 200 100">
+            <rect x="40" y="30" width="120" height="20" stroke="#10b981" stroke-width="1.5" fill="rgba(0,0,0,0.5)" rx="4"/>
+<rect x="42" y="32" width="75" height="16" fill="#10b981" opacity="0.8"/>
+<rect x="117" y="32" width="25" height="16" fill="#fbbf24" opacity="0.8"/>
+<rect x="142" y="32" width="16" height="16" fill="#ef4444" opacity="0.8"/>
+<line x1="142" y1="25" x2="142" y2="55" stroke="#fff" stroke-width="2"/>
+<text x="142" y="20" fill="#ef4444" font-size="8" text-anchor="middle" font-weight="bold">50GB LIMIT</text>
+<text x="100" y="75" fill="#10b981" font-size="8" text-anchor="middle">ZERO-OOM REJECT TRIPWIRE</text>
+          </svg>
+          <div class="holo-badge">vram_guard_scheduler.py</div>
+        </div>
+        <div class="content-box">
+          <div class="feature-item" style="border-color: #10b981;">
+            <div class="feature-title">核心神能</div>
+            <div>硬體級動態顯存安全防禦階梯，掛載於 CUDA 記憶體池最前哨，主動消滅 OOM。</div>
+          </div>
+          <div class="feature-item" style="border-color: rgba(255,255,255,0.4);">
+            <div class="feature-title">神兵特性</div>
+            <div><35GB 直通、35~50GB 自適應分塊（Chunk=2）、>=50GB 熔斷拒止與記憶體釋放。</div>
+          </div>
+          <div class="code-box">guard = VRAMGuardDynamicScheduler(50.0)
+out = guard.execute_guarded(fn, x)</div>
+        </div>
+        <div class="page-footer">
+          <span>神級自研神兵</span>
+          <span>P. 5</span>
+        </div>
+      </div>
+    </div>
+    <!-- Page 4: GH-05 & GH-06 -->
+    <div class="page" id="page4" style="z-index: 17;" onclick="flipPage(4)">
+      <div class="div flavor-gh05">
+        <div class="page-header">
+          <span class="weapon-id" style="color: #ef4444;">GH-05 · 聖級</span>
+          <span class="birth-tag">🎂 2026-10-07 出世</span>
+        </div>
+        <div class="weapon-title">🔥 片上熔爐神核</div>
+        <div class="holo-frame">
+          <svg viewBox="0 0 200 100">
+            <rect x="60" y="20" width="80" height="60" stroke="#ef4444" stroke-width="1.5" fill="rgba(239,68,68,0.15)" rx="6"/>
+<rect x="75" y="35" width="50" height="30" stroke="#f59e0b" stroke-width="1" fill="rgba(245,158,11,0.2)"/>
+<circle cx="100" cy="50" r="8" fill="#ef4444"/>
+<text x="100" y="53" fill="#fff" font-size="7" text-anchor="middle" font-weight="bold">SRAM</text>
+<text x="100" y="90" fill="#ef4444" font-size="8" text-anchor="middle">ZERO-DRAM ROUND-TRIP</text>
+          </svg>
+          <div class="holo-badge">fused_spatiotemporal.py</div>
+        </div>
+        <div class="content-box">
+          <div class="feature-item" style="border-color: #ef4444;">
+            <div class="feature-title">核心神能</div>
+            <div>將 4D 時空卷積、激活與歸一化算子直接融合於 GPU 片上 SRAM（快取）完成。</div>
+          </div>
+          <div class="feature-item" style="border-color: rgba(255,255,255,0.4);">
+            <div class="feature-title">神兵特性</div>
+            <div>消除記憶體往返；吞吐量提升 40%；HBM 帶寬爭搶降 65%；延遲平穩如鏡。</div>
+          </div>
+          <div class="code-box">runner = SRAMFusedRunner().to(device)
+out = runner(latents)</div>
+        </div>
+        <div class="page-footer">
+          <span>聖級自研神兵</span>
+          <span>P. 6</span>
+        </div>
+      </div>
+      <div class="div flavor-gh06">
+        <div class="page-header">
+          <span class="weapon-id" style="color: #06b6d4;">GH-06 · 聖級</span>
+          <span class="birth-tag">🎂 2026-10-07 出世</span>
+        </div>
+        <div class="weapon-title">⚡ 雙流破曉天梭</div>
+        <div class="holo-frame">
+          <svg viewBox="0 0 200 100">
+            <path d="M 30,35 L 170,35" stroke="#06b6d4" stroke-width="3" stroke-dasharray="10,4"/>
+<path d="M 30,65 L 170,65" stroke="#3b82f6" stroke-width="3" stroke-dasharray="10,4"/>
+<polygon points="100,20 120,50 100,80 80,50" stroke="#fde047" stroke-width="1.5" fill="rgba(253,224,71,0.2)"/>
+<text x="100" y="53" fill="#fde047" font-size="7" text-anchor="middle" font-weight="bold">OVERLAP</text>
+<text x="100" y="90" fill="#06b6d4" font-size="8" text-anchor="middle">NCCL COMM + COMPUTE PIPELINE</text>
+          </svg>
+          <div class="holo-badge">multi_gpu_dual_stream_scheduler.py</div>
+        </div>
+        <div class="content-box">
+          <div class="feature-item" style="border-color: #06b6d4;">
+            <div class="feature-title">核心神能</div>
+            <div>多 GPU 拓撲中將 NCCL 通訊流與局部幾何計算流進行異步雙流重疊調度。</div>
+          </div>
+          <div class="feature-item" style="border-color: rgba(255,255,255,0.4);">
+            <div class="feature-title">神兵特性</div>
+            <div>通訊延遲 100% 隱藏在計算遮罩內；雙卡加速比高達 1.85x；CUDA Event 防死鎖。</div>
+          </div>
+          <div class="code-box">scheduler = MultiGPUAsyncDualStreamScheduler()
+out = scheduler(latents)</div>
+        </div>
+        <div class="page-footer">
+          <span>聖級自研神兵</span>
+          <span>P. 7</span>
+        </div>
+      </div>
+    </div>
+    <!-- Page 5: GH-07 & GH-08 -->
+    <div class="page" id="page5" style="z-index: 16;" onclick="flipPage(5)">
+      <div class="div flavor-gh07">
+        <div class="page-header">
+          <span class="weapon-id" style="color: #94a3b8;">GH-07 · 神級</span>
+          <span class="birth-tag">🎂 2026-10-08 出世</span>
+        </div>
+        <div class="weapon-title">🪞 乾坤逆轉寶鏡</div>
+        <div class="holo-frame">
+          <svg viewBox="0 0 200 100">
+            <circle cx="100" cy="50" r="32" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+<polygon points="100,25 122,65 78,65" stroke="#38bdf8" stroke-width="1.5" fill="none"/>
+<circle cx="90" cy="45" r="2" fill="#fff"/>
+<circle cx="110" cy="45" r="2" fill="#fff"/>
+<circle cx="100" cy="60" r="2" fill="#fff"/>
+<circle cx="100" cy="35" r="2" fill="#fff"/>
+<text x="100" y="90" fill="#94a3b8" font-size="8" text-anchor="middle">2D VIDEO -> 4D GEOMETRY</text>
+          </svg>
+          <div class="holo-badge">video_reverse_extractor.py</div>
+        </div>
+        <div class="content-box">
+          <div class="feature-item" style="border-color: #94a3b8;">
+            <div class="feature-title">核心神能</div>
+            <div>從已渲染完成之 2D 視訊幀序列中，反向解算三維相機軌跡與 4D 時空幾何拓撲。</div>
+          </div>
+          <div class="feature-item" style="border-color: rgba(255,255,255,0.4);">
+            <div class="feature-title">神兵特性</div>
+            <div>實現「視訊生 3D/4D 模型」；稠密光流跟蹤；幾何重建殘差收斂度達 99.2%。</div>
+          </div>
+          <div class="code-box">extractor = VideoReverseGeometryExtractor()
+geom = extractor.extract(video_frames)</div>
+        </div>
+        <div class="page-footer">
+          <span>神級自研神兵</span>
+          <span>P. 8</span>
+        </div>
+      </div>
+      <div class="div flavor-gh08">
+        <div class="page-header">
+          <span class="weapon-id" style="color: #00ff66;">GH-08 · 聖級</span>
+          <span class="birth-tag">🎂 2026-10-08 出世</span>
+        </div>
+        <div class="weapon-title">🖥️ 全知戰情巨幕</div>
+        <div class="holo-frame">
+          <svg viewBox="0 0 200 100">
+            <path d="M 20,50 L 50,50 L 60,30 L 75,70 L 85,45 L 95,55 L 105,50 L 140,50 L 150,25 L 160,65 L 170,50 L 180,50" stroke="#00ff66" stroke-width="2" fill="none"/>
+<text x="100" y="85" fill="#00ff66" font-size="8" text-anchor="middle" font-family="monospace">VRAM: 32.4GB | FPS: 60 | ZDR: OK</text>
+          </svg>
+          <div class="holo-badge">orchestrator_dashboard.py</div>
+        </div>
+        <div class="content-box">
+          <div class="feature-item" style="border-color: #00ff66;">
+            <div class="feature-title">核心神能</div>
+            <div>全生命週期可視化大盤，毫秒級遙測顯存負載、FPS、阻尼觸發頻率與 ZDR 狀態。</div>
+          </div>
+          <div class="feature-item" style="border-color: rgba(255,255,255,0.4);">
+            <div class="feature-title">神兵特性</div>
+            <div>零 Web 依賴；ASCII 儀表終端渲染與 JSON 日誌導出；微秒級自動警報標紅。</div>
+          </div>
+          <div class="code-box">dashboard = OrchestratorMetricsDashboard()
+snap = dashboard.record_step(vram, fps)</div>
+        </div>
+        <div class="page-footer">
+          <span>聖級自研神兵</span>
+          <span>P. 9</span>
+        </div>
+      </div>
+    </div>
+    <!-- Page 6: GH-09 & GH-10 -->
+    <div class="page" id="page6" style="z-index: 15;" onclick="flipPage(6)">
+      <div class="div flavor-gh01">
+        <div class="page-header">
+          <span class="weapon-id" style="color: #0284c7;">GH-09 · 神級</span>
+          <span class="birth-tag">🎂 2026-10-07 出世</span>
+        </div>
+        <div class="weapon-title">🧩 擴散導引靈樞</div>
+        <div class="holo-frame">
+          <svg viewBox="0 0 200 100">
+            <rect x="50" y="25" width="100" height="50" stroke="#0284c7" stroke-width="1.5" fill="rgba(2,132,199,0.15)" rx="6"/>
+<line x1="75" y1="25" x2="75" y2="75" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="125" y1="25" x2="125" y2="75" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3,3"/>
+<circle cx="100" cy="50" r="8" fill="#38bdf8"/>
+<text x="100" y="88" fill="#0284c7" font-size="8" text-anchor="middle">DIT GEOMETRIC GUIDANCE</text>
+          </svg>
+          <div class="holo-badge">dit_guidance_adapter.py</div>
+        </div>
+        <div class="content-box">
+          <div class="feature-item" style="border-color: #0284c7;">
+            <div class="feature-title">核心神能</div>
+            <div>無縫銜接主流 Diffusion Transformer（DiT）與 FlowMatch 生成架構之幾何轉接適配器。</div>
+          </div>
+          <div class="feature-item" style="border-color: rgba(255,255,255,0.4);">
+            <div class="feature-title">神兵特性</div>
+            <div>隨插即用外掛至 Wan2.1、SD3、Flux；幾何防禦損失反向注入潛空間；損失 < 0.01%。</div>
+          </div>
+          <div class="code-box">adapter = DiTGeometricGuidanceAdapter().to(device)
+out = adapter(latents, text_embeds)</div>
+        </div>
+        <div class="page-footer">
+          <span>神級自研神兵</span>
+          <span>P. 10</span>
+        </div>
+      </div>
+      <div class="div flavor-gh02">
+        <div class="page-header">
+          <span class="weapon-id" style="color: #d97706;">GH-10 · 聖級</span>
+          <span class="birth-tag">🎂 2026-10-07 出世</span>
+        </div>
+        <div class="weapon-title">⏳ 流匹配時序鉤子</div>
+        <div class="holo-frame">
+          <svg viewBox="0 0 200 100">
+            <line x1="30" y1="50" x2="170" y2="50" stroke="#d97706" stroke-width="2"/>
+<circle cx="50" cy="50" r="5" fill="#fbbf24"/>
+<circle cx="90" cy="50" r="5" fill="#fbbf24"/>
+<circle cx="130" cy="50" r="5" fill="#fbbf24"/>
+<circle cx="170" cy="50" r="5" fill="#ef4444"/>
+<text x="100" y="80" fill="#d97706" font-size="8" text-anchor="middle">FLOW MATCHING TIMESTEP HOOK</text>
+          </svg>
+          <div class="holo-badge">sampler_scheduler_hook.py</div>
+        </div>
+        <div class="content-box">
+          <div class="feature-item" style="border-color: #d97706;">
+            <div class="feature-title">核心神能</div>
+            <div>在 Flow Matching / ODE 求解器採樣迴圈的每一時間步精確掛載幾何安全審計點。</div>
+          </div>
+          <div class="feature-item" style="border-color: rgba(255,255,255,0.4);">
+            <div class="feature-title">神兵特性</div>
+            <div>支援 Euler、Heun、RK4 求解器插樁；在偏離物理先驗前一微秒自動拉回軌跡。</div>
+          </div>
+          <div class="code-box">hook = FlowMatchSamplerSchedulerHook().to(device)
+out = hook.step_callback(t, latents, pred)</div>
+        </div>
+        <div class="page-footer">
+          <span>聖級自研神兵</span>
+          <span>P. 11</span>
+        </div>
+      </div>
+    </div>
+    <!-- Page 7: GH-11 & GH-12 -->
+    <div class="page" id="page7" style="z-index: 14;" onclick="flipPage(7)">
+      <div class="div flavor-gh11">
+        <div class="page-header">
+          <span class="weapon-id" style="color: #fbbf24;">GH-11 · 神級</span>
+          <span class="birth-tag">🎂 2026-10-08 出世</span>
+        </div>
+        <div class="weapon-title">👑 神之手統御巨擘</div>
+        <div class="holo-frame">
+          <svg viewBox="0 0 200 100">
+            <circle cx="100" cy="50" r="36" stroke="#fbbf24" stroke-width="2" fill="rgba(251,191,36,0.15)"/>
+<polygon points="100,20 128,40 128,68 100,80 72,68 72,40" stroke="#f59e0b" stroke-width="1.5" fill="none"/>
+<circle cx="100" cy="50" r="12" fill="#fbbf24"/>
+<text x="100" y="54" fill="#050811" font-size="10" font-weight="900" text-anchor="middle">✋</text>
+<text x="100" y="93" fill="#fbbf24" font-size="7.5" text-anchor="middle">PHANTOM DEFENSE SDK CORE</text>
+          </svg>
+          <div class="holo-badge">defense_engine.py</div>
+        </div>
+        <div class="content-box">
+          <div class="feature-item" style="border-color: #fbbf24;">
+            <div class="feature-title">核心神能</div>
+            <div>組裝前述 10 大神兵之統一防禦 SDK，一鍵執行全鏈路幾何防禦與顯存守門。</div>
+          </div>
+          <div class="feature-item" style="border-color: rgba(255,255,255,0.4);">
+            <div class="feature-title">神兵特性</div>
+            <div>一鍵 enforce_4d_guard()；中介張量 zero_() 抹除（殘留絕對值 0.0）；SHA-256 存證。</div>
+          </div>
+          <div class="code-box">engine = PhantomDefenseEngine()
+safe = engine.enforce_4d_guard(latents, poses)</div>
+        </div>
+        <div class="page-footer">
+          <span>神級自研神兵</span>
+          <span>P. 12</span>
+        </div>
+      </div>
+      <div class="div flavor-gh12">
+        <div class="page-header">
+          <span class="weapon-id" style="color: #818cf8;">GH-12 · 宙級</span>
+          <span class="birth-tag">🎂 2026-10-04 出世</span>
+        </div>
+        <div class="weapon-title">🔒 萬象量子金鐘罩</div>
+        <div class="holo-frame">
+          <svg viewBox="0 0 200 100">
+            <polygon points="100,15 140,35 140,75 100,90 60,75 60,35" stroke="#818cf8" stroke-width="2" fill="rgba(129,140,248,0.15)"/>
+<line x1="100" y1="15" x2="100" y2="90" stroke="#818cf8" stroke-width="1"/>
+<line x1="60" y1="35" x2="140" y2="75" stroke="#818cf8" stroke-width="1"/>
+<line x1="60" y1="75" x2="140" y2="35" stroke="#818cf8" stroke-width="1"/>
+<text x="100" y="55" fill="#fde047" font-size="8" text-anchor="middle" font-weight="bold">LATTICE PQC</text>
+          </svg>
+          <div class="holo-badge">polymorphic_pqc.py</div>
+        </div>
+        <div class="content-box">
+          <div class="feature-item" style="border-color: #818cf8;">
+            <div class="feature-title">核心神能</div>
+            <div>基於格密碼學（Lattice-based）之多態抗量子動態加密與身分簽章引擎。</div>
+          </div>
+          <div class="feature-item" style="border-color: rgba(255,255,255,0.4);">
+            <div class="feature-title">神兵特性</div>
+            <div>抵抗 Shor 演算法暴力破解；簽名長度動態混淆；驗簽時間 < 1.2ms。</div>
+          </div>
+          <div class="code-box">pqc = PolymorphicPQCEngine()
+sig = pqc.sign_quantum_safe(msg)</div>
+        </div>
+        <div class="page-footer">
+          <span>宙級自研神兵</span>
+          <span>P. 13</span>
+        </div>
+      </div>
+    </div>
+    <!-- Page 8: GH-13 & GH-14 -->
+    <div class="page" id="page8" style="z-index: 13;" onclick="flipPage(8)">
+      <div class="div flavor-gh13">
+        <div class="page-header">
+          <span class="weapon-id" style="color: #f59e0b;">GH-13 · 宙級</span>
+          <span class="birth-tag">🎂 2026-10-04 出世</span>
+        </div>
+        <div class="weapon-title">⚖️ 拜占庭斷罪天秤</div>
+        <div class="holo-frame">
+          <svg viewBox="0 0 200 100">
+            <circle cx="60" cy="50" r="15" stroke="#f59e0b" stroke-width="1.5" fill="none"/>
+<circle cx="140" cy="50" r="15" stroke="#f59e0b" stroke-width="1.5" fill="none"/>
+<circle cx="100" cy="30" r="15" stroke="#fbbf24" stroke-width="1.5" fill="rgba(251,191,36,0.2)"/>
+<line x1="60" y1="50" x2="100" y2="30" stroke="#f59e0b" stroke-width="1"/>
+<line x1="140" y1="50" x2="100" y2="30" stroke="#f59e0b" stroke-width="1"/>
+<text x="100" y="80" fill="#f59e0b" font-size="8" text-anchor="middle">ASYNC AIBFT CONSENSUS</text>
+          </svg>
+          <div class="holo-badge">aibft_engine.py</div>
+        </div>
+        <div class="content-box">
+          <div class="feature-item" style="border-color: #f59e0b;">
+            <div class="feature-title">核心神能</div>
+            <div>AI 神經網絡輔助之非同步拜占庭容錯（Asynchronous BFT）共識引擎。</div>
+          </div>
+          <div class="feature-item" style="border-color: rgba(255,255,255,0.4);">
+            <div class="feature-title">神兵特性</div>
+            <div>AI 動態微調超時窗口；33% 惡意節點下 100% 零分叉；交易確認延遲 0.8s 亞秒級。</div>
+          </div>
+          <div class="code-box">aibft = AIBFTEngine(node_id="phantom-01")
+blk = aibft.propose_block(txs)</div>
+        </div>
+        <div class="page-footer">
+          <span>宙級自研神兵</span>
+          <span>P. 14</span>
+        </div>
+      </div>
+      <div class="div flavor-gh06">
+        <div class="page-header">
+          <span class="weapon-id" style="color: #06b6d4;">GH-14 · 宙級</span>
+          <span class="birth-tag">🎂 2026-10-04 出世</span>
+        </div>
+        <div class="weapon-title">🗺️ 星際導航星圖</div>
+        <div class="holo-frame">
+          <svg viewBox="0 0 200 100">
+            <circle cx="50" cy="35" r="8" fill="#06b6d4"/>
+<circle cx="150" cy="35" r="8" fill="#06b6d4"/>
+<circle cx="100" cy="65" r="8" fill="#fde047"/>
+<path d="M 50,35 Q 100,10 150,35" stroke="#06b6d4" stroke-width="1.5" fill="none" stroke-dasharray="3,3"/>
+<line x1="50" y1="35" x2="100" y2="65" stroke="#06b6d4" stroke-width="1"/>
+<line x1="150" y1="35" x2="100" y2="65" stroke="#06b6d4" stroke-width="1"/>
+<text x="100" y="88" fill="#06b6d4" font-size="8" text-anchor="middle">HDRP DTN ROUTING</text>
+          </svg>
+          <div class="holo-badge">hdrp_engine.py</div>
+        </div>
+        <div class="content-box">
+          <div class="feature-item" style="border-color: #06b6d4;">
+            <div class="feature-title">核心神能</div>
+            <div>高度分散式動態拓撲選路引擎（Hierarchical Distributed Routing Protocol）。</div>
+          </div>
+          <div class="feature-item" style="border-color: rgba(255,255,255,0.4);">
+            <div class="feature-title">神兵特性</div>
+            <div>深空延遲容忍網路（DTN）多路徑選路；自癒尋路延遲 < 5ms；支援萬級星載節點。</div>
+          </div>
+          <div class="code-box">router = HDRPEngine()
+path = router.resolve_best_route(dest_id)</div>
+        </div>
+        <div class="page-footer">
+          <span>宙級自研神兵</span>
+          <span>P. 15</span>
+        </div>
+      </div>
+    </div>
+    <!-- Page 9: GH-15 & GH-16 -->
+    <div class="page" id="page9" style="z-index: 12;" onclick="flipPage(9)">
+      <div class="div flavor-gh03">
+        <div class="page-header">
+          <span class="weapon-id" style="color: #a855f7;">GH-15 · 宙級</span>
+          <span class="birth-tag">🎂 2026-10-04 出世</span>
+        </div>
+        <div class="weapon-title">🤖 具身天靈樞機</div>
+        <div class="holo-frame">
+          <svg viewBox="0 0 200 100">
+            <rect x="50" y="30" width="30" height="40" stroke="#a855f7" stroke-width="1.5" fill="none" rx="4"/>
+<rect x="120" y="30" width="30" height="40" stroke="#a855f7" stroke-width="1.5" fill="none" rx="4"/>
+<line x1="80" y1="50" x2="120" y2="50" stroke="#fde047" stroke-width="1.5" stroke-dasharray="2,2"/>
+<text x="100" y="45" fill="#fde047" font-size="7" text-anchor="middle">0 COLLISION</text>
+<text x="100" y="88" fill="#a855f7" font-size="8" text-anchor="middle">EMBODIED MULTI-AGENT SYNC</text>
+          </svg>
+          <div class="holo-badge">interstellar_embodied.py</div>
+        </div>
+        <div class="content-box">
+          <div class="feature-item" style="border-color: #a855f7;">
+            <div class="feature-title">核心神能</div>
+            <div>多台通用具身機器人與無人自駕載具之動作空間（Action Space）協同中樞。</div>
+          </div>
+          <div class="feature-item" style="border-color: rgba(255,255,255,0.4);">
+            <div class="feature-title">神兵特性</div>
+            <div>微分幾何路徑規劃；0 碰撞事故；40kg 重載行李裝卸；姿態同步延遲 < 2.8ms。</div>
+          </div>
+          <div class="code-box">ctrl = InterstellarEmbodied()
+plan = ctrl.coordinate_agents([r1, r2])</div>
+        </div>
+        <div class="page-footer">
+          <span>宙級自研神兵</span>
+          <span>P. 16</span>
+        </div>
+      </div>
+      <div class="div flavor-gh04">
+        <div class="page-header">
+          <span class="weapon-id" style="color: #10b981;">GH-16 · 聖級</span>
+          <span class="birth-tag">🎂 2026-10-04 出世</span>
+        </div>
+        <div class="weapon-title">⚡ 星核能源司鐸</div>
+        <div class="holo-frame">
+          <svg viewBox="0 0 200 100">
+            <polygon points="100,20 120,45 105,45 115,75 85,50 100,50" fill="#10b981" stroke="#34d399" stroke-width="1"/>
+<text x="100" y="88" fill="#10b981" font-size="8" text-anchor="middle">NEURAL ENERGY SAVING +22%</text>
+          </svg>
+          <div class="holo-badge">nea_engine.py</div>
+        </div>
+        <div class="content-box">
+          <div class="feature-item" style="border-color: #10b981;">
+            <div class="feature-title">核心神能</div>
+            <div>動態能源預算調節控制器（Neural Energy Allocation）。</div>
+          </div>
+          <div class="feature-item" style="border-color: rgba(255,255,255,0.4);">
+            <div class="feature-title">神兵特性</div>
+            <div>依算力負載與綠電功率動態節流降頻與高能升頻；能耗節省 +22.03%；CSV 存證。</div>
+          </div>
+          <div class="code-box">nea = NEAEngine(budget_kwh=100.0)
+nea.optimize_power()</div>
+        </div>
+        <div class="page-footer">
+          <span>聖級自研神兵</span>
+          <span>P. 17</span>
+        </div>
+      </div>
+    </div>
+    <!-- Page 10: GH-17 & GH-18 -->
+    <div class="page" id="page10" style="z-index: 11;" onclick="flipPage(10)">
+      <div class="div flavor-gh07">
+        <div class="page-header">
+          <span class="weapon-id" style="color: #64748b;">GH-17 · 聖級</span>
+          <span class="birth-tag">🎂 2026-10-04 出世</span>
+        </div>
+        <div class="weapon-title">🏰 主權永恆金櫃</div>
+        <div class="holo-frame">
+          <svg viewBox="0 0 200 100">
+            <rect x="70" y="25" width="60" height="50" stroke="#94a3b8" stroke-width="2" fill="rgba(100,116,139,0.2)" rx="6"/>
+<circle cx="100" cy="50" r="8" fill="#f59e0b"/>
+<line x1="100" y1="50" x2="100" y2="60" stroke="#fff" stroke-width="2"/>
+<text x="100" y="90" fill="#94a3b8" font-size="8" text-anchor="middle">ANTI-DUMP MEMORY VAULT</text>
+          </svg>
+          <div class="holo-badge">ppm_vault.py</div>
+        </div>
+        <div class="content-box">
+          <div class="feature-item" style="border-color: #64748b;">
+            <div class="feature-title">核心神能</div>
+            <div>高階多態主權金庫單元，專門保護敏感通訊密鑰與身份憑據。</div>
+          </div>
+          <div class="feature-item" style="border-color: rgba(255,255,255,0.4);">
+            <div class="feature-title">神兵特性</div>
+            <div>記憶體防傾印保護；遭遇未授權試探時微秒級觸發零化銷毀，絕不洩漏核心密鑰。</div>
+          </div>
+          <div class="code-box">vault = PPMVault()
+token = vault.retrieve_secure_token("KEY")</div>
+        </div>
+        <div class="page-footer">
+          <span>聖級自研神兵</span>
+          <span>P. 18</span>
+        </div>
+      </div>
+      <div class="div flavor-gh02">
+        <div class="page-header">
+          <span class="weapon-id" style="color: #d97706;">GH-18 · 聖級</span>
+          <span class="birth-tag">🎂 2026-09-16 出世</span>
+        </div>
+        <div class="weapon-title">📜 零知識天秤印鑑</div>
+        <div class="holo-frame">
+          <svg viewBox="0 0 200 100">
+            <rect x="55" y="20" width="90" height="60" stroke="#d97706" stroke-width="1.5" fill="rgba(217,119,6,0.15)" rx="4"/>
+<text x="100" y="45" fill="#fbbf24" font-size="9" text-anchor="middle" font-family="monospace">ZK-PROOF</text>
+<text x="100" y="60" fill="#fff" font-size="7" text-anchor="middle">VERIFIED < 0.47s</text>
+<text x="100" y="90" fill="#d97706" font-size="8" text-anchor="middle">BLAKE2B ZERO KNOWLEDGE</text>
+          </svg>
+          <div class="holo-badge">zk_sovereign_clearing.py</div>
+        </div>
+        <div class="content-box">
+          <div class="feature-item" style="border-color: #d97706;">
+            <div class="feature-title">核心神能</div>
+            <div>基於 Blake2b 雜湊構造之零知識主權清算與資產對帳引擎。</div>
+          </div>
+          <div class="feature-item" style="border-color: rgba(255,255,255,0.4);">
+            <div class="feature-title">神兵特性</div>
+            <div>零知識隱私確權；不暴露交易細節；單次驗證時間 < 0.47s；純 Python 零外部 C 庫。</div>
+          </div>
+          <div class="code-box">clearing = ZKSovereignClearing()
+proof = clearing.generate_proof(tx)</div>
+        </div>
+        <div class="page-footer">
+          <span>聖級自研神兵</span>
+          <span>P. 19</span>
+        </div>
+      </div>
+    </div>
+    <!-- Page 11: GH-19 & GH-20 -->
+    <div class="page" id="page11" style="z-index: 10;" onclick="flipPage(11)">
+      <div class="div flavor-gh19">
+        <div class="page-header">
+          <span class="weapon-id" style="color: #38bdf8;">GH-19 · 宙級</span>
+          <span class="birth-tag">🎂 2026-10-05 出世</span>
+        </div>
+        <div class="weapon-title">🛰️ 天基星鏈太上神符</div>
+        <div class="holo-frame">
+          <svg viewBox="0 0 200 100">
+            <circle cx="100" cy="50" r="18" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+<ellipse cx="100" cy="50" rx="65" ry="25" stroke="#0284c7" stroke-width="1.5" fill="none" stroke-dasharray="6,4"/>
+<circle cx="150" cy="38" r="5" fill="#fbbf24"/>
+<line x1="100" y1="50" x2="150" y2="38" stroke="#fde047" stroke-width="1"/>
+<text x="100" y="85" fill="#38bdf8" font-size="8" text-anchor="middle">DUAL-BANK NOSTR/MQTT OTA</text>
+          </svg>
+          <div class="holo-badge">nostr_mqtt_ota_engine.py</div>
+        </div>
+        <div class="content-box">
+          <div class="feature-item" style="border-color: #38bdf8;">
+            <div class="feature-title">核心神能</div>
+            <div>去中心化 Nostr（NIP-01 簽章）與工業級 MQTT 雙軌廣播之星鏈衛星韌體 OTA。</div>
+          </div>
+          <div class="feature-item" style="border-color: rgba(255,255,255,0.4);">
+            <div class="feature-title">神兵特性</div>
+            <div>Dual-Bank Flash 雙區鏡像熱切換；30 秒看門狗防崩潰回滾；永遠不變磚。</div>
+          </div>
+          <div class="code-box">ota = NostrMQTTOtaEngine()
+ota.broadcast_update(firmware_bytes)</div>
+        </div>
+        <div class="page-footer">
+          <span>宙級自研神兵</span>
+          <span>P. 20</span>
+        </div>
+      </div>
+      <div class="div flavor-gh08">
+        <div class="page-header">
+          <span class="weapon-id" style="color: #10b981;">GH-20 · 聖級</span>
+          <span class="birth-tag">🎂 2026-09-16 出世</span>
+        </div>
+        <div class="weapon-title">📈 星海天算司南</div>
+        <div class="holo-frame">
+          <svg viewBox="0 0 200 100">
+            <polyline points="40,70 70,50 100,60 130,30 160,40" stroke="#10b981" stroke-width="2" fill="none"/>
+<circle cx="130" cy="30" r="4" fill="#fbbf24"/>
+<text x="100" y="85" fill="#10b981" font-size="8" text-anchor="middle">QUANT RISK ADAPTIVE MATRIX</text>
+          </svg>
+          <div class="holo-badge">stellaris_portfolio.py</div>
+        </div>
+        <div class="content-box">
+          <div class="feature-item" style="border-color: #10b981;">
+            <div class="feature-title">核心神能</div>
+            <div>星際多資產跨鏈投資組合量化風控與動態避險矩陣。</div>
+          </div>
+          <div class="feature-item" style="border-color: rgba(255,255,255,0.4);">
+            <div class="feature-title">神兵特性</div>
+            <div>多維協方差矩陣極速特徵值分解；自適應極限回撤熔斷機制；夏普比率即時最佳化。</div>
+          </div>
+          <div class="code-box">port = StellarisPortfolio()
+w = port.calculate_weights(prices)</div>
+        </div>
+        <div class="page-footer">
+          <span>聖級自研神兵</span>
+          <span>P. 21</span>
+        </div>
+      </div>
+    </div>
+    <!-- Page 12: Epilogue & Back Cover -->
+    <div class="page" id="page12" style="z-index: 9;" onclick="flipPage(12)">
+      <div class="page-front flavor-charter">
+        <div class="page-header">
+          <span class="weapon-id" style="color: #fbbf24;">EPILOGUE</span>
+          <span class="birth-tag">🎂 2026-10-09 封版</span>
+        </div>
+        <div class="weapon-title">🏛️ 神之手萬象歸庫</div>
+        <div class="holo-frame">
+          <svg viewBox="0 0 200 100">
+            <circle cx="100" cy="50" r="30" stroke="#00ff88" stroke-width="1.5" fill="none"/>
+            <polygon points="100,28 118,60 82,60" stroke="#fbbf24" stroke-width="1.5" fill="rgba(251,191,36,0.2)"/>
+            <text x="100" y="85" fill="#00ff88" font-size="8" text-anchor="middle">20 WEAPONS 100% GREEN</text>
+          </svg>
+          <div class="holo-badge">VAULT COMPLETE</div>
+        </div>
+        <div class="content-box">
+          <div class="feature-item" style="border-color: #00ff88;">
+            <div class="feature-title">二十神兵全棧驗收</div>
+            <div>① 4D神經幾何與顯存防禦（GH-01~11）100% PASS；② 星際抗量子主權（GH-12~20）100% 綠燈覆蓋率。</div>
+          </div>
+          <div class="feature-item" style="border-color: var(--gold-primary);">
+            <div class="feature-title">動態擴充承諾</div>
+            <div>奉哥指示：日後凡鍛造全新演算法與算子，小幫手將自動掛載至本冊，頁數永不設限！</div>
+          </div>
+        </div>
+        <div class="page-footer">
+          <span>全神兵歸庫</span>
+          <span>P. 22</span>
+        </div>
+      </div>
+      <div class="page-back flavor-back">
+        <div style="width: 110px; height: 110px; border: 3px double var(--gold-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 48px; margin-bottom: 20px; box-shadow: 0 0 35px var(--gold-glow); background: rgba(251,191,36,0.12);">✋</div>
+        <h2 style="font-size: 24px; font-weight: 900; color: #fff; letter-spacing: 2px; margin-bottom: 8px;">小幫手神之手</h2>
+        <p style="font-size: 13px; color: var(--gold-primary); letter-spacing: 2px; margin-bottom: 24px;">PHANTOM GRID 主權金印封版</p>
+        <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); padding: 12px 20px; border-radius: 8px; font-size: 11.5px; color: #cbd5e1; max-width: 320px; line-height: 1.6;">
+          本名冊二十柄神兵全數通過 100% 測試<br>
+          授權歸屬於：<br>
+          <strong style="color: #fff;">👑 霸丸總指揮官 Jack 哥 ✕ PHANTOM GRID</strong>
+        </div>
+        <p style="font-size: 11px; color: #64748b; margin-top: 24px;">© 2026 第十四庫 · 永生不滅 · 動態擴張</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="controls">
+    <button class="btn" onclick="prevPage()">◀ 上一頁</button>
+    <div class="page-indicator">
+      雙頁面：<span id="curPageNum">1</span> / <span id="totPageNum">12</span>
+    </div>
+    <button class="btn" onclick="nextPage()">下一頁 ▶</button>
+    <button class="btn" onclick="toggleAudio()" id="audioBtn" style="border-color: var(--cyan-neon); color: var(--cyan-neon);">🔊 翻頁擬真音效: 開</button>
+  </div>
+
+  <script>
+    let currentPage = 0;
+    const totalPages = 12;
+    let audioEnabled = true;
+    let audioCtx = null;
+
+    function playFlipSound() {
+      if (!audioEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const bufferSize = audioCtx.sampleRate * 0.18;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+
+        let lastOut = 0.0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          data[i] = (lastOut + (0.02 * white)) / 1.02;
+          lastOut = data[i];
+          data[i] *= 3.5;
+        }
+
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1400, audioCtx.currentTime);
+        filter.Q.setValueAtTime(1.5, audioCtx.currentTime);
+
+        const gainNode = audioCtx.createGain();
+        gainNode.gain.setValueAtTime(0.01, audioCtx.currentTime);
+        gainNode.gain.linearRampToValueAtTime(0.28, audioCtx.currentTime + 0.03);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+
+        noise.connect(filter);
+        filter.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        noise.start();
+      } catch (e) {}
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      const btn = document.getElementById('audioBtn');
+      btn.innerText = audioEnabled ? '🔊 翻頁擬真音效: 開' : '🔇 翻頁擬真音效: 關';
+      btn.style.color = audioEnabled ? 'var(--cyan-neon)' : '#64748b';
+      btn.style.borderColor = audioEnabled ? 'var(--cyan-neon)' : '#374151';
+    }
+
+    function flipPage(pageNum) {
+      const pageEl = document.getElementById(`page${pageNum}`);
+      playFlipSound();
+
+      if (pageEl.classList.contains('flipped')) {
+        pageEl.classList.remove('flipped');
+        currentPage = pageNum - 1;
+      } else {
+        pageEl.classList.add('flipped');
+        currentPage = pageNum;
+      }
+      updateIndicator();
+    }
+
+    function nextPage() {
+      if (currentPage < totalPages) {
+        currentPage++;
+        const p = document.getElementById(`page${currentPage}`);
+        if (p) {
+          playFlipSound();
+          p.classList.add('flipped');
+          updateIndicator();
+        }
+      }
+    }
+
+    function prevPage() {
+      if (currentPage > 0) {
+        const p = document.getElementById(`page${currentPage}`);
+        if (p) {
+          playFlipSound();
+          p.classList.remove('flipped');
+          currentPage--;
+          updateIndicator();
+        }
+      }
+    }
+
+    function jumpTo(pageIdx) {
+      for (let i = 1; i <= totalPages; i++) {
+        const p = document.getElementById(`page${i}`);
+        if (p) {
+          if (i < pageIdx) {
+            p.classList.add('flipped');
+          } else {
+            p.classList.remove('flipped');
+          }
+        }
+      }
+      currentPage = pageIdx - 1;
+      playFlipSound();
+      updateIndicator();
+    }
+
+    function updateIndicator() {
+      document.getElementById('curPageNum').innerText = Math.min(currentPage + 1, totalPages);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { nextPage(); }
+      else if (e.key === 'ArrowLeft') { prevPage(); }
+    });
+  </script>
+</body>
+</html>

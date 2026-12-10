@@ -1,0 +1,5 @@
+flowchart LR
+    A["import 白名單 re/json/math/datetime"] --> B["禁 exec/eval/open/compile/__import__"]
+    B --> C["禁 dunder 屬性"]
+    C --> D["子行程+逾時5s+環境清洗"]
+    D --> E["必須附測試案例"]

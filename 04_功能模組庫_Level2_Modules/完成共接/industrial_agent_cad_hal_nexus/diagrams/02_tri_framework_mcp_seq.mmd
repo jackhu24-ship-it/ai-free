@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant LG as LangGraph State Orchestrator
+    participant AG as AutoGen Actor-Critic (<=3 Turns)
+    participant MCP as MCP 2026 Industrial HAL
+    participant CAD as AutoCAD 9-Layer Engine
+    LG->>AG: Propose Industrial Control & CAD Plan
+    AG->>AG: Critic Verifies Physical & Layer Constraints
+    AG-->>LG: Return Contract-Compliant Plan
+    LG->>MCP: JSON-RPC tools/call (_meta stateless, torque <= 85Nm)
+    MCP->>CAD: Assimilate External Entities into L1-L9 & Canonical ACI Colors
+    CAD-->>LG: Return 9-Layer Verified Receipt (CC=1)

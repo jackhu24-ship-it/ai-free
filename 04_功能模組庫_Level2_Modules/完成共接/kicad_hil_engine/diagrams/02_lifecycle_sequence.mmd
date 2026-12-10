@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant Harness as Wire Harness Spec
+    participant Runner as KiCad HIL Runner
+    participant Operator as KiCad HIL Operator
+    participant CAN as SocketCAN HIL Loopback
+    participant Governance as ZDR Governance
+
+    Harness->>Runner: Ingest PCB & Netlist Spec
+    Runner->>Operator: Execute Autorouting & DRC Check
+    Operator-->>Runner: DRC 100% Pass (0 Errors)
+    Runner->>CAN: Measure Loopback Latency
+    CAN-->>Runner: Latency <= 50.0us
+    Runner->>Governance: Execute 2-Pass ZDR (0xAA -> 0x00)
+    Governance-->>Runner: Residual 0.00MB & WORM Seal

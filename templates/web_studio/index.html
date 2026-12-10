@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHANToM GRID :: Single-File Offline 60FPS Web Studio</title>
+    <style>
+        :root {
+            --bg-base: #080c14;
+            --bg-panel: #0f172a;
+            --bg-panel-hover: #1e293b;
+            --border-line: #334155;
+            --accent-gold: #fbbf24;
+            --accent-cyan: #00f0ff;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --font-mono: 'Consolas', 'Courier New', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Top HUD Control Bar */
+        #hud-control-bar {
+            position: fixed;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid var(--border-line);
+            border-radius: 8px;
+            padding: 8px 16px;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .hud-btn {
+            background: #1e293b;
+            color: var(--text-primary);
+            border: 1px solid var(--border-line);
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hud-btn:hover {
+            border-color: var(--accent-cyan);
+            background: #334155;
+        }
+
+        .hud-btn.active {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .hud-btn.record-btn {
+            background: #991b1b;
+            border-color: var(--accent-red);
+        }
+
+        .hud-btn.record-btn:hover {
+            background: #b91c1c;
+        }
+
+        .hud-btn.recording {
+            background: var(--accent-red);
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { opacity: 0.8; }
+            to { opacity: 1; }
+        }
+
+        /* 16:9 Cinema Viewport Container */
+        #cinema-viewport {
+            position: relative;
+            width: 1920px;
+            height: 1080px;
+            background: var(--bg-base);
+            box-shadow: 0 0 50px rgba(0, 240, 255, 0.15);
+            border: 1px solid var(--border-line);
+            overflow: hidden;
+            transform-origin: center center;
+        }
+
+        /* 80% Title Safe Area (Rule 65 Compliance) */
+        #title-safe-overlay {
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            width: 80%;
+            height: 80%;
+            border: 1px dashed rgba(251, 191, 36, 0.35);
+            pointer-events: none;
+            z-index: 900;
+            display: none;
+        }
+
+        #title-safe-overlay::before {
+            content: "TITLE SAFE AREA (80% / 110px ESCAPE ZONE)";
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            font-size: 11px;
+            font-family: var(--font-mono);
+            color: var(--accent-gold);
+            opacity: 0.6;
+        }
+
+        /* Cinema Canvas */
+        #studio-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1920px;
+            height: 1080px;
+            z-index: 10;
+        }
+
+        /* HTML Overlay Slides for Presentation */
+        #slides-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 20;
+            pointer-events: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 80px 120px;
+        }
+
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-line);
+            padding-bottom: 16px;
+        }
+
+        .brand-title {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .badge-live {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--accent-green);
+            border: 1px solid var(--accent-green);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: var(--font-mono);
+        }
+
+        .slide-body {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+            margin: auto 0;
+        }
+
+        .slide-card {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid var(--border-line);
+            border-radius: 12px;
+            padding: 32px;
+            backdrop-filter: blur(8px);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+        }
+
+        /* 1.35x Spotlight Zoom Rule */
+        .slide-card.spotlight {
+            transform: scale(1.35);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.35);
+            z-index: 50;
+        }
+
+        .slide-title {
+            font-size: 44px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            line-height: 1.2;
+            color: #ffffff;
+        }
+
+        .slide-desc {
+            font-size: 20px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .metric-item {
+            background: #0b1120;
+            border: 1px solid var(--border-line);
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+        .metric-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            font-family: var(--font-mono);
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .teleprompter-box {
+            position: absolute;
+            bottom: 40px;
+            left: 120px;
+            right: 120px;
+            background: rgba(8, 12, 20, 0.85);
+            border: 1px solid var(--border-line);
+            border-left: 4px solid var(--accent-gold);
+            padding: 14px 24px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .teleprompter-text {
+            font-size: 18px;
+            color: var(--text-primary);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        /* Bottom Status Footer */
+        .slide-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            border-top: 1px solid var(--border-line);
+            padding-top: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HUD Control Bar -->
+    <div id="hud-control-bar">
+        <button class="hud-btn" id="btn-toggle-safe" title="Toggle 80% Title Safe (F9)">🛡️ Title Safe [F9]</button>
+        <button class="hud-btn" id="btn-spotlight" title="Toggle 1.35x Zoom (Z)">🔍 Spotlight 1.35x [Z]</button>
+        <button class="hud-btn" id="btn-fullscreen" title="Toggle Fullscreen (F11)">⛶ Fullscreen [F11]</button>
+        <button class="hud-btn" id="btn-snapshot" title="Capture 1920x1080 Cover Image">📸 Snapshot Cover PNG</button>
+        <button class="hud-btn record-btn" id="btn-record" title="Record 60 FPS Video (.webm/.mp4)">⏺️ Record 60 FPS Video</button>
+        <span id="record-timer" style="display:none; align-self:center; font-family:var(--font-mono); color:var(--accent-red); font-weight:700;">REC 00:00</span>
+    </div>
+
+    <!-- 16:9 Viewport Container -->
+    <div id="cinema-viewport">
+        <!-- 80% Title Safe Overlay -->
+        <div id="title-safe-overlay"></div>
+
+        <!-- Cinema Canvas for 60FPS Visuals -->
+        <canvas id="studio-canvas" width="1920" height="1080"></canvas>
+
+        <!-- Presentation Slides Overlay -->
+        <div id="slides-container">
+            <div class="slide-header">
+                <div class="brand-title">
+                    <span>⚡ PHANToM GRID</span>
+                    <span style="font-size:16px; color:var(--text-secondary); font-weight:400;">:: SOVEREIGN CINEMA 1440P STUDIO</span>
+                </div>
+                <div class="badge-live">● 60 FPS LIVE HARNESS</div>
+            </div>
+
+            <div class="slide-body">
+                <div class="slide-card" id="primary-card">
+                    <div style="font-size:14px; color:var(--accent-gold); font-family:var(--font-mono); margin-bottom:8px;">STAGE 03 / LIVE PRODUCTION HARNESS</div>
+                    <h1 class="slide-title">Quantum-Fast Local Delivery & Zero Residual Governance</h1>
+                    <p class="slide-desc">Architected under Rule 235 with browser-native MediaRecorder, 80% Title Safe Area, 85/10/5 cinematic palette and 1.35x dynamic optical spotlighting.</p>
+                    <div style="display:flex; gap:16px;">
+                        <button class="hud-btn" style="border-color:var(--accent-gold); color:var(--accent-gold);" onclick="nextSlide()">Next Scene ➔</button>
+                        <button class="hud-btn" onclick="toggleSpotlight()">Toggle 1.35x Spotlight</button>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <div class="metric-value" id="val-latency">1.76 µs</div>
+                        <div class="metric-label">SRAM INFERENCE KERNEL</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-value" id="val-vram">0.00 MB</div>
+                        <div class="metric-label">2-PASS ZDR RESIDUAL</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-value">50.0 GB</div>
+                        <div class="metric-label">ASIL-D HARD E-STOP</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-value">60.0 FPS</div>
+                        <div class="metric-label">LANCZOS CINEMA REFRESH</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="teleprompter-box">
+                <span style="font-size:13px; font-weight:700; color:var(--accent-gold); font-family:var(--font-mono);">PROMPTER:</span>
+                <span class="teleprompter-text" id="prompter-text">"Welcome to the formal demonstration. All models execute deterministically on local NVMe storage with zero cloud leaks."</span>
+            </div>
+
+            <div class="slide-footer">
+                <div>WORM RECEIPT: WORM-CINEMA-60FPS-0091B87F</div>
+                <div>PHANToM GRID SUPREME ARCHITECTURE :: SOLO SOVEREIGN JACK HU</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Viewport Auto-scaling for any screen resolution
+        const viewport = document.getElementById('cinema-viewport');
+        function resizeViewport() {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            const scale = Math.min(w / 1920, h / 1080);
+            viewport.style.transform = `scale(${scale})`;
+        }
+        window.addEventListener('resize', resizeViewport);
+        resizeViewport();
+
+        // 60 FPS Animated Background Canvas
+        const canvas = document.getElementById('studio-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        for(let i=0; i<60; i++){
+            particles.push({
+                x: Math.random() * 1920,
+                y: Math.random() * 1080,
+                vx: (Math.random() - 0.5) * 1.5,
+                vy: (Math.random() - 0.5) * 1.5,
+                r: Math.random() * 2 + 1,
+                color: i % 3 === 0 ? '#fbbf24' : (i % 3 === 1 ? '#00f0ff' : '#334155')
+            });
+        }
+
+        function drawCanvas() {
+            ctx.fillStyle = '#080c14';
+            ctx.fillRect(0, 0, 1920, 1080);
+
+            // Subtle Cyber Grid
+            ctx.strokeStyle = 'rgba(51, 65, 85, 0.25)';
+            ctx.lineWidth = 1;
+            const gridSize = 60;
+            for(let x=0; x<1920; x+=gridSize){
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, 1080);
+                ctx.stroke();
+            }
+            for(let y=0; y<1080; y+=gridSize){
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(1920, y);
+                ctx.stroke();
+            }
+
+            // Draw Particles & Interconnections
+            for(let i=0; i<particles.length; i++){
+                let p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                if(p.x < 0) p.x = 1920;
+                if(p.x > 1920) p.x = 0;
+                if(p.y < 0) p.y = 1080;
+                if(p.y > 1080) p.y = 0;
+
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+
+                for(let j=i+1; j<particles.length; j++){
+                    let p2 = particles[j];
+                    let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if(dist < 120){
+                        ctx.strokeStyle = `rgba(0, 240, 255, ${0.15 * (1 - dist / 120)})`;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            requestAnimationFrame(drawCanvas);
+        }
+        requestAnimationFrame(drawCanvas);
+
+        // Title Safe Toggle
+        const titleSafe = document.getElementById('title-safe-overlay');
+        const btnSafe = document.getElementById('btn-toggle-safe');
+        function toggleTitleSafe() {
+            const isVisible = titleSafe.style.display === 'block';
+            titleSafe.style.display = isVisible ? 'none' : 'block';
+            btnSafe.classList.toggle('active', !isVisible);
+        }
+        btnSafe.addEventListener('click', toggleTitleSafe);
+
+        // 1.35x Spotlight Zoom Toggle
+        const primaryCard = document.getElementById('primary-card');
+        const btnSpotlight = document.getElementById('btn-spotlight');
+        function toggleSpotlight() {
+            const isSpotlight = primaryCard.classList.toggle('spotlight');
+            btnSpotlight.classList.toggle('active', isSpotlight);
+        }
+        btnSpotlight.addEventListener('click', toggleSpotlight);
+
+        // Fullscreen Toggle
+        const btnFullscreen = document.getElementById('btn-fullscreen');
+        btnFullscreen.addEventListener('click', () => {
+            if(!document.fullscreenElement){
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        });
+
+        // Keybindings (F9: Safe, Z: Spotlight, F11: Fullscreen)
+        window.addEventListener('keydown', (e) => {
+            if(e.key === 'F9') { e.preventDefault(); toggleTitleSafe(); }
+            if(e.key === 'z' || e.key === 'Z') { toggleSpotlight(); }
+        });
+
+        // Cover Snapshot Button (1920x1080 PNG)
+        const btnSnapshot = document.getElementById('btn-snapshot');
+        btnSnapshot.addEventListener('click', () => {
+            // Render composite snapshot
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = 1920;
+            tempCanvas.height = 1080;
+            const tCtx = tempCanvas.getContext('2d');
+            tCtx.drawImage(canvas, 0, 0);
+
+            // Draw current title & metrics directly on image
+            tCtx.fillStyle = "rgba(15, 23, 42, 0.85)";
+            tCtx.fillRect(100, 200, 1000, 500);
+            tCtx.strokeStyle = "#fbbf24";
+            tCtx.lineWidth = 2;
+            tCtx.strokeRect(100, 200, 1000, 500);
+
+            tCtx.fillStyle = "#ffffff";
+            tCtx.font = "bold 52px sans-serif";
+            tCtx.fillText("PHANToM GRID CINEMA", 140, 300);
+
+            tCtx.fillStyle = "#fbbf24";
+            tCtx.font = "28px monospace";
+            tCtx.fillText("OFFICIAL COVER IMAGE (16:9 / 1920x1080)", 140, 360);
+
+            tCtx.fillStyle = "#94a3b8";
+            tCtx.font = "22px sans-serif";
+            tCtx.fillText("ZDR: 0.00 MB | LATENCY: 1.76 µs | ASIL-D COMPLIANT", 140, 420);
+
+            // Download as cover_image.png
+            const link = document.createElement('a');
+            link.download = "cover_image.png";
+            link.href = tempCanvas.toDataURL("image/png");
+            link.click();
+        });
+
+        // Native MediaRecorder 60 FPS Recording
+        const btnRecord = document.getElementById('btn-record');
+        const recordTimer = document.getElementById('record-timer');
+        let mediaRecorder = null;
+        let recordedChunks = [];
+        let recInterval = null;
+        let recSeconds = 0;
+
+        btnRecord.addEventListener('click', () => {
+            if(!mediaRecorder || mediaRecorder.state === 'inactive'){
+                // Start Recording
+                const stream = canvas.captureStream(60); // 60 FPS stream
+                let options = { mimeType: 'video/webm;codecs=vp9' };
+                if(!MediaRecorder.isTypeSupported(options.mimeType)){
+                    options = { mimeType: 'video/webm' };
+                }
+
+                recordedChunks = [];
+                mediaRecorder = new MediaRecorder(stream, options);
+
+                mediaRecorder.ondataavailable = (e) => {
+                    if(e.data.size > 0) recordedChunks.push(e.data);
+                };
+
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(recordedChunks, { type: 'video/webm' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `PHANTOM_GRID_DEMO_${Date.now()}.webm`;
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                };
+
+                mediaRecorder.start();
+                btnRecord.textContent = "⏹️ Stop Recording";
+                btnRecord.classList.add('recording');
+                recordTimer.style.display = "inline";
+                recSeconds = 0;
+                recInterval = setInterval(() => {
+                    recSeconds++;
+                    const m = String(Math.floor(recSeconds / 60)).padStart(2, '0');
+                    const s = String(recSeconds % 60).padStart(2, '0');
+                    recordTimer.textContent = `REC ${m}:${s}`;
+                }, 1000);
+            } else {
+                // Stop Recording
+                mediaRecorder.stop();
+                btnRecord.textContent = "⏺️ Record 60 FPS Video";
+                btnRecord.classList.remove('recording');
+                clearInterval(recInterval);
+                recordTimer.style.display = "none";
+            }
+        });
+
+        // Presentation Slide Progression
+        const scenes = [
+            {
+                title: "Quantum-Fast Local Delivery & Zero Residual Governance",
+                desc: "Architected under Rule 235 with browser-native MediaRecorder, 80% Title Safe Area, 85/10/5 cinematic palette and 1.35x dynamic optical spotlighting.",
+                prompter: "\"Welcome to the formal demonstration. All models execute deterministically on local NVMe storage with zero cloud leaks.\""
+            },
+            {
+                title: "Physical Dual-Brain Arbitrated Compute Pipeline",
+                desc: "High-frequency Rust SIMD operators interleaved with Ollama Vision models. Hard mutex boundaries prevent VRAM overcommitment.",
+                prompter: "\"Local Rust compute and vision models coordinate with microsecond-level synchronization, guaranteeing peak 50GB memory safety.\""
+            },
+            {
+                title: "WORM Physical Audit & One-Click GitHub Release",
+                desc: "Every artifact verified with SHA-256 hash proofs and 2-Pass ZDR memory zeroing before Solo Sovereign release.",
+                prompter: "\"This concludes our formal demonstration. The project is fully packaged in standard 7-drawer compliance for global submission.\""
+            }
+        ];
+        let currentScene = 0;
+        function nextSlide() {
+            currentScene = (currentScene + 1) % scenes.length;
+            const sc = scenes[currentScene];
+            document.querySelector('.slide-title').textContent = sc.title;
+            document.querySelector('.slide-desc').textContent = sc.desc;
+            document.getElementById('prompter-text').textContent = sc.prompter;
+        }
+    </script>
+</body>
+</html>

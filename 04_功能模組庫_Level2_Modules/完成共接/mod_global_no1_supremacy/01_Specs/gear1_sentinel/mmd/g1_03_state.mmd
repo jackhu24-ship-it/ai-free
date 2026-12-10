@@ -1,0 +1,7 @@
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> CHECKING: 收到地址/日期
+    CHECKING --> BLOCKED: no-reply 命中
+    CHECKING --> ALLOWED: 未命中
+    BLOCKED --> IDLE
+    ALLOWED --> IDLE

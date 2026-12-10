@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    actor Arbiter as Cosmos Physical Simulator / Hardware
+    participant Sentinel as Ingress Sentinel (Phase 1)
+    participant SRAM as Triton Physics Microkernel
+    participant Engine as OSCAR Cross-Embodiment Engine
+    participant Governor as 1.35x Damping Governor (Phase 3)
+    participant Vault as 2-Pass ZDR & WORM Vault (Phase 4)
+
+    Arbiter->>Sentinel: Dispatch Cross-Embodiment Telemetry Frame
+    Sentinel->>Sentinel: Assert Ingress Nonce & VRAM (<50GB)
+    Sentinel->>SRAM: Zero-Copy Load into Pinned L1 SRAM
+    SRAM->>SRAM: Run Manifold Projection (Latency <= 1.85us)
+    SRAM->>Engine: Forward Aligned State Tensors
+    Engine->>Engine: Run Cosmos 3 Physical Self-Play Rollout
+    Engine->>Governor: Emit Physics Drift Rate & Energy Residual
+    alt Physics Drift > 0.15 or Momentum Jitter Detected
+        Governor->>Governor: Force Dynamic 1.35x Rigid Damping Jump
+    else Strict Conservation Nominal Trajectory
+        Governor->>Governor: Maintain Nominal 1.00x Damping
+    end
+    Governor->>Arbiter: Stream Validated Trajectory Vector
+    Arbiter->>Vault: Physical Step Closure Complete
+    Vault->>Vault: 2-Pass Bitwise Overwrite (0xAA -> 0x00)
+    Vault-->>Arbiter: Sign Monotonic Receipt (WORM-COSMOS-PASS)

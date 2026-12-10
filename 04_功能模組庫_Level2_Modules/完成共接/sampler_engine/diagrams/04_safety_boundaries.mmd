@@ -1,0 +1,12 @@
+graph LR
+    TensorStream[Real-Time Inference Stream] --> EntropyGuard{Shannon Entropy & Boundary Check}
+    EntropyGuard -->|Low Entropy / Nominal| PurgeDirect[Direct Purge (Zero Disk IO)]
+    
+    EntropyGuard -->|High Entropy / Edge Case| SampleQuotaCheck{Daily Sample Quota < 100?}
+    SampleQuotaCheck -->|Quota Exceeded| Throttling[1.35x Damping Throttling (Drop Frame)]
+    SampleQuotaCheck -->|Quota Normal| CaptureSlice[Capture +/- 3000ms Context Window]
+    
+    CaptureSlice --> PrivacyScrubber[Automotive Privacy Scrubber (Remove PII)]
+    PrivacyScrubber --> SecureWrite[Write .capsule File (<= 5MB)]
+    SecureWrite --> ZDRPurge[2-Pass Physical Memory Overwrite (0xAA -> 0x00)]
+    ZDRPurge --> SealAudit[Sign WORM-SAMPLE Cryptographic Audit Seal]

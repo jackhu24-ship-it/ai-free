@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    participant CICD as CI/CD 流程 / 本機 Git Hook
+    participant Runner as 軌道 A: 憲兵狀態機 (ProvostRunner)
+    participant Linter as 軌道 B: 文書天卷稽核核 (ScriptureLinter)
+    participant Cine as 軌道 B: 好萊塢導演核 (CineDirector)
+    participant Gate as 零容忍硬門禁 (ProvostHardGate)
+
+    CICD->>Runner: execute_audit_pipeline(target_dir)
+    Runner->>Runner: _phase1_ingress() 盤點所有 .md, .py, .mp4, .srt 檔案清單
+    Runner->>Linter: _phase2_staging() 啟動《文書天卷》語法樹解析
+    Linter->>Gate: 回傳文檔字數、表格排版與路徑指針狀態
+    Runner->>Cine: _phase3_compute() 啟動好萊塢分鏡、音軌與字模分析
+    Cine->>Gate: 回傳三幕式節奏、字幕安全框與 -14 LUFS 響度指標
+    alt 全數門禁 100% 達標
+        Gate-->>Runner: PROVOST_ALL_CLEAR
+        Runner->>CICD: _phase4_governance() 簽發最高審計收執，放行提交
+    else 任一排版破損 / 影音越界 / 檔案缺失
+        Gate-->>Runner: HARD_INTERRUPT (違規詳情)
+        Runner->>CICD: 拋出例外，物理阻斷 Commit / Deploy！
+    end

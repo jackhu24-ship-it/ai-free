@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    participant Env as PG-MOD-38 & PG-MOD-39
+    participant Bus as PG-MOD-40 Bus Arbiter
+    participant Target as Chassis ECU & Sensor Defense
+    participant ZDR as 2-Pass ZDR Governance
+
+    Env->>Bus: Submit Physics Field Telemetry (T, mu, Wind, Bend)
+    Bus->>Bus: Validate Schema & Evaluate Deterministic Hard Gates
+    alt Optical T < 0.35
+        Bus->>Target: Dispatch MIE_DECOUPLED_RADAR_PRIORITY
+    end
+    alt Effective Mu < 0.25
+        Bus->>Target: Dispatch 1.35x Steering Damping + 85Nm FOC Limit
+    end
+    alt Extreme Wind > 55m/s or Canopy Bend > 0.7854 rad
+        Bus->>Target: Lock PPM Vault Checkpoint & Engage Yaw Compensation
+    end
+    Bus->>ZDR: Wipe Scratchpad (0xAA -> 0x00) & Issue WORM Receipt

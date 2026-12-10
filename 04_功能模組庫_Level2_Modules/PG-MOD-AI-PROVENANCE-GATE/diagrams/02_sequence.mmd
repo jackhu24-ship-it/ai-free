@@ -1,0 +1,17 @@
+sequenceDiagram
+    autonumber
+    participant Caller as PHANToM Pipeline
+    participant Runner as ProvenanceRunner
+    participant Kernel as TritonBurstinessKernel
+    participant ZDR as ZDRAuditGuard
+
+    Caller->>Runner: execute(token_ids, attn_mask)
+    Runner->>Runner: _phase1_ingress (Validate shape & VRAM <= 50GB)
+    Runner->>Runner: _phase2_staging (Allocate pinned staging buffer)
+    Runner->>Kernel: launch_fused_provenance_kernel(tokens, logits)
+    Note over Kernel: Target Latency <= 1.85 us / block
+    Kernel-->>Runner: raw_burstiness, seq_logits
+    Runner->>Runner: _phase3_compute (Apply 1.35x short-text damping)
+    Runner->>ZDR: wipe_staging_buffers(buffer_ptr)
+    ZDR-->>Runner: sha256_audit_receipt (0xAA -> 0x00 verified)
+    Runner-->>Caller: ProvenanceResult(label, calibrated_score, receipt)

@@ -1,0 +1,41 @@
+# -*- coding: utf-8 -*-
+# PHANToM Grid :: 第十一站 中央總裝編排大腦 任務級驗收規格契約
+task_id: "PG-TASK-SPEC-13-NEXUS"
+module_id: "PG-MOD-13-NEXUS"
+description: "中央總裝編排大腦 (PG-NEXUS-CORE) 雙場景黑盒壓測與門禁驗收規格"
+author: "Jack Hu (Solo Architect) ✕ Secretary Xiaomi"
+
+test_matrix:
+  scenario_1_nominal:
+    description: "500 幀全模組標稱拓撲高頻壓測"
+    frame_count: 500
+    assertions:
+      max_cycle_time_ms: 16.66
+      p99_latency_ceiling_ms: 5.0
+      expected_state: "DISPATCHED"
+      estop_triggered: false
+      zdr_residue_mb: 0.000000
+
+  scenario_2_chaos:
+    description: "極限碰撞突波與顯存過載混沌注入壓測"
+    injections:
+      - frame: 50
+        type: "TORQUE_OVERLOAD"
+        value_nm: 95.0
+        expected_state: "ESTOP_TRIP"
+      - frame: 100
+        type: "VRAM_OVERFLOW"
+        value_gib: 58.0
+        expected_state: "ESTOP_TRIP"
+      - frame: 150
+        type: "MICRO_JITTER"
+        value_nm: 52.0
+        expected_damping: 1.35
+    assertions:
+      estop_recovery_verified: true
+      damping_injection_verified: true
+      zdr_residue_mb: 0.000000
+
+audit_receipt:
+  issuer: "SECRETARY XIAOMI ✕ COMMANDER JACK HU"
+  receipt_pattern: "^PG-RECEIPT-NEXUS-0x[0-9A-F]+$"

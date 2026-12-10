@@ -1,0 +1,11 @@
+graph TD
+    A[Space-Time Environment Tensor: Sun Angle / Droplet N_d / Arc Dist] --> B{Phase 1: Ingress & Physical Bounds}
+    B -->|Passed| C[Phase 2: FP32 Contiguous Staging]
+    B -->|Current > 200kA| ERR1[ASIL-D E-STOP Meltdown]
+    C --> D[Phase 3: Fused Triton SRAM Kernel]
+    D -->|Current > 100kA| DAMP[1.35x Surge Damping Active]
+    DAMP --> E[Reinhard-Log HDR Mapping]
+    D -->|Current <= 100kA| E
+    E --> F{Phase 4: Governance & Audit}
+    F --> G[2-Pass ZDR Overwrite 0xAA -> 0x00]
+    G --> H[WORM Cryptographic Receipt]

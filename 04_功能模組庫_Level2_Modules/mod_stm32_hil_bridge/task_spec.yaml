@@ -1,0 +1,112 @@
+# PHANToM Grid :: mod_stm32_hil_bridge 任务说明书
+> **版本**：2026.12.01-0931-SOVEREIGN-TASK-SPEC  
+> **立憲依據**：Rule 122 / Rule 272 / Rule 119 / Rule 174  
+> **模组名稱**：mod_stm32_hil_bridge (STM32H743 实体 HIL 闭环)
+
+---
+## 🎯 一、任务概述
+
+| 项目 | 内容 |
+|------|------|
+| **任务 ID** | mod_stm32_hil_bridge |
+| **模组等级** | Level 2 |
+| **核心目标** | 将 Rust 微内核无缝迁移至实体开发板（STM32H743），实现在真实物理世界中：感測溫漂与振动，即时自癒机制，ZDR 物理销毁 (0.00MB) 合规验收 |
+| **依据规则** | Rule 29 / Rule 43 (KICAD/HIL)<br>Rule 119 (双脑分流)<br>Rule 174 (Token 双门禁)<br>Rule 122 (边界收敛律) |
+
+---
+## 🔧 二、硬件平台规格
+
+| 参数 | 值 | 说明 | 门禁等级 |
+|------|-----|------|----------|
+| **芯片型号** | STM32H743VI6 | Cortex-M7 (M7+M4) | Rule 29 |
+| **主频** | 480 MHz | Cortex-M7 主频 | Rule 119 |
+| **SRAM** | 320 KB | 系统靠脑 | Rule 43 |
+| **Flash** | 2 MB | 韌体储存 | Rule 122 |
+| **CAN-FD 接口** | 2 × CAN-FD | SocketCAN 介面，5V 电平转换 | Rule 29 |
+| **ADC 通道** | 多通道 | 溫度感測器 (PT100/MAX6675)、加速度/陀螺儀 (MPU6050/MPU9250) | Rule 174 |
+| **VRAM 门檻** | 50.0 GB | 硬紅线熔斷 (E-STOP) | Rule 174 |
+| **ZDR 清零** | 2-Pass (0xAA→0x00) | 物理清零保證 0.00MB 殘留 | Rule 174 |
+| **運行延遲** | <=1.85 μs | SRAM 确定性延遲 | Rule 29 |
+| **作業溫度** | -40 ~ +85 °C | 車規環境温度范围 | Rule 29 |
+
+---
+## 🛡️ 三、硬门禁参数 (Hard Gate Parameters)
+
+| 门禁类型 | 参数 | 阈值 | 动作 | 规则引用 |
+|----------|------|------|------|----------|
+| **Gate 1: 闭环測试** | 延迟 | <=1.85 μs | 通过 → 进入 Phase 2；失败 → 中止并回溯 | Rule 29 |
+| | VRAM 占用 | <=50.0 GB | 超标 → 硬熔斷 (TRIPPED) | Rule 174 |
+| | ZDR 残留 | 0.00 MB | 检测残留 → 重覆清零 | Rule 174 |
+| **Gate 2: 黑盒混沌測试** | 连續幀数 | 10,000 幀 | 記憶體增量 < 512 KB (紅線) | Rule 119 |
+| | VRAM 增量 | +151.27 KB (示例) | 超标 → 立即卸载 | Rule 119 |
+| | ZDR 3-Pass DoD | 0.00 MB | 检测到残留 → 触发物理销毁 | Rule 174 |
+| **Gate 3: 安全门禁** | 高危动作 | 无 manual_confirm | 直接触发 DestructiveActionGateError | Rule 174 |
+| | PII 敏感数据 | 自动置换 [REDACTED] | 强制去識別化 | Rule 174 |
+
+---
+## 📅 四、四階段闭环流程 (Four-Phase Lifecycle)
+
+```text
+╔═══════════════════════════════════════════════════════════════════════╗
+║                       PHANToM Grid 四階段闭环流水线                       ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║ ██████████ ████████  ████████  ████████  ████████  ████████  ████████ ║
+║ ██░░░░░░░░ ██░░░░░░ ██░░░░░░ ██░░░░░░ ██░░░░░░ ██░░░░░░ ██░░░░░░ ║
+║ ██░░░░░░░░ ██░░░░░░ ██░░░░░░ ██░░░░░░ ██░░░░░░ ██░░░░░░ ██░░░░░░ ║
+║ ██░░░░░░░░ ██░░░░░░ ██░░░░░░ ██░░░░░░ ██░░░░░░ ██░░░░░░ ██░░░░░░ ║
+║ ██████████ ████████  ████████  ████████  ████████  ████████  ████████ ║
+╠════════════════════════════════════════════════════════════════════════╣
+║  Phase 1: Ingress (Schema验收)                                    ║
+║   ─► 请求进阶 → Schema 验收 → 通过 Gate 1 (白盒门禁)                   ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║  Phase 2: Staging (双轨管道搭建)                                   ║
+║   ─► Runner.py (外层状态机) ➔ cad_extractor.py (Track B)                ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║  Phase 3: Compute (微秒级运算与ZDR守护)                              ║
+║   ─► Rust 微内核算子 (<=1.85us) ➔ Triton 算子 ➔ 实时感測数据处理      ║
+╠════════════════════════════════════════════════════════════════════════╣
+║  Phase 4: Governance (熔斜与清零)                                   ║
+║   ─► 2-Pass ZDR (0xAA→0x00) ➔ VRAM 置零 ➔ 歸位待命 IDLE                   ║
+╚════════════════════════════════════════════════════════════════════════╝
+```
+
+---
+## 📊 五、预期成果与验收标准 (Deliverables & Acceptance Criteria)
+
+| 成果项目 | 验收标准 | 合格线 |
+|----------|----------|--------|
+| **实体感測能力** | 溫度漂移 ±0.5°C 以内、振動阻尼 1.35x 即时生效 | 硬體實測數據 vs 理論值誤差 < 5% |
+| **自癒機制** | 溫漂/振動逾时时，軟體自動应用修正系数 | 单次重启内完成，无人工介入 |
+| **ZDR 合规** | 运算结束后 2-Pass 物理清零 (0.00 MB残留) | `run_test_task.py` Task 4 全绿 PASS |
+| **PG-MOD-27 合併** | 线束压降模型从虚拟搬迁至实体硬件验证 | `pg-kicad-hil-engine` 介面即时同步 |
+| **VRAM 守护** | 始终保持 < 50.0 GB (硬红线) | 50GB 硬熔斷在线 |
+
+---
+## 🔧 六、模组元件清单 (Skeleton Checklist)
+
+- [ ] `module_kernel.py` - Phase 1~4 闭环微内核
+- [ ] `zdr_audit.py` - In-place Zero-Fill 与 SHA-256 日志
+- [ ] `run_test_task.py` - 4 大强制黑盒验收套件
+- [ ] `pipeline_integration.py` - Dual-Stream 非标准流 CUDA Event 握手适配器
+- [ ] `deploy_module.py` - 一键部署与自动化验收脚本
+- [ ] `assets/` - 资产与审计收据
+- [ ] `docs/` - 技术文档
+
+---
+## 📌 五、登錄与同步指令 (Post-Creation)
+
+依据 Rule 272 与 Rule 170：
+
+```text
+1. 登錄至綜合模組矩陣：
+   $ yq write config/comprehensive_module_matrix.yaml 'modules[] | select(.name == "mod_stm32_hil_bridge")' '{}' --append
+
+2. 註冊白話路由：
+   $ yq write config/intent_alias_router.yaml 'register: ["STM32H743 HIL Bridge", "mod_stm32_hil_bridge"]'
+
+3. 原子過河同步至母库：
+   $ scripts/handoff_guard.py --merge --check-constitution --check-git
+
+4. 7吋看板动态歸位：
+   $ POST http://127.0.0.1:9090/telemetry/event (lifecycle_phase: 4, vram_used_mb: 0, zdr_audit_hash: ...)
+```

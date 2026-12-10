@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    participant AI as Planner (JSON only)
+    participant Gate as Phase 1 Gate
+    participant Cap as Phase 3 Capture
+    participant FF as ffmpeg
+    participant Aud as Phase 4 Audit
+
+    AI->>Gate: scenes.json
+    Gate->>Gate: sha256(frozen template) + CSS scan
+    Gate->>Gate: validate time / safe zone / LUFS / HITL confidence
+    Gate->>Cap: approved scene list
+    loop frame index 0 .. N-1
+        Cap->>Cap: chrome --headless --screenshot frame_XXXX.png
+        Cap->>Cap: parse PNG IHDR, assert 1080x1920
+    end
+    Cap->>FF: PNG sequence + fps
+    FF-->>Aud: render.mp4 (verified by ffprobe nb_read_frames)
+    Aud->>Aud: PIL luma scan of top/bottom 10 percent bands
+    Aud->>Aud: distill zero-PII skill record
+    Aud->>Aud: 3-pass overwrite of frame buffers and scratch files
+    Aud-->>AI: receipt with measured frame count and 0.00 MB residual

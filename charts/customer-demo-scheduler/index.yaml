@@ -1,0 +1,13 @@
+apiVersion: v1
+entries:
+  customer-demo-scheduler:
+    - apiVersion: v2
+      appVersion: "0.3.0-e2e"
+      created: "2026-09-01T14:00:00Z"
+      description: StarChain Customer Demo Scheduler & Telemetry Engine
+      digest: "3ade001c2a4de7fea06a2ff89d71c42f768b4491c14be1f8876cbb3036988899"
+      name: customer-demo-scheduler
+      urls:
+        - "https://charts.starchain.io/customer-demo-scheduler-0.3.0.tgz"
+      version: 0.3.0
+generated: "2026-09-01T14:00:00Z"

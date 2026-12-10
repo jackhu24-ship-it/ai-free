@@ -1,0 +1,6 @@
+# 全域排版邊界與字型池配置參數
+engine:
+  line_width_pt: 520.0
+  min_vertical_coverage: 0.780
+  tolerance_ratio: 2.0
+  damping_factor: 1.35

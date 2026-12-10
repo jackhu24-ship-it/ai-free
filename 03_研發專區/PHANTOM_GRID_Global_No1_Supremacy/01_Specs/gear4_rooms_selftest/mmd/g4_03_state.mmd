@@ -1,0 +1,7 @@
+stateDiagram-v2
+    [*] --> RUN
+    RUN --> PASS: exit 0
+    RUN --> RETRY: 失敗且僅計時類
+    RETRY --> PASS: exit 0
+    RETRY --> FAIL: 仍失敗
+    RUN --> FAIL: 非計時失敗

@@ -1,0 +1,27 @@
+graph TD
+    subgraph Host_Compute["Host Autonomous Compute Layer (Orin / Thor)"]
+        Agent_Brain["Autonomous Agent Brain / Policy Engine"]
+        IPC_SHM["Lock-Free CAN Ring Buffer (POSIX / Win32 SHM)"]
+    end
+
+    subgraph CAN_EMC_Kernel["Hard Real-Time CAN / EMC Testing Kernel Layer"]
+        Microkernel["<=1.85us SRAM EMC Filter & CAN Ingress Worker"]
+        Diff_Validator["ISO 11898-2 CAN_H/CAN_L Differential Voltage Checker"]
+        EMC_Injector["ISO 7637-2 / ISO 11452-4 Transient & BCI Noise Injector"]
+        Watchdog_Guard["ASIL-D 50ms Bidirectional Watchdog Supervisor"]
+    end
+
+    subgraph Hardware_PHY["Physical Automotive ECU / CAN-FD Bus Interface"]
+        PHY_Tranceiver["CAN-FD Transceiver (ISO 11898-2 w/ Split 120 Ohm Termination)"]
+        MCU_Target["Target Automotive MCU (Infineon TriCore / STM32 / NXP S32)"]
+        ESTOP_Relay["Physical Safety Relay & Limp-Home Circuit"]
+    end
+
+    Agent_Brain <-->|Zero-Copy Struct Pointers| IPC_SHM
+    IPC_SHM <-->|<= 1.85us Deterministic IPC| Microkernel
+    Microkernel <-->|Differential Integrity Verification| Diff_Validator
+    Microkernel <-->|Transient Surge & BCI Stress Injection| EMC_Injector
+    Microkernel <-->|50ms Bidirectional Heartbeat| Watchdog_Guard
+    Microkernel <-->|64B CAN-FD Frames (5000+ fps)| PHY_Tranceiver
+    PHY_Tranceiver <-->|Physical Differential CAN Bus| MCU_Target
+    Watchdog_Guard -->|Trip Safe-State on 50ms Timeout| ESTOP_Relay

@@ -1,0 +1,12 @@
+module_id: PG-MOD-PHYS-BMS
+name: Phys Bms Engine
+domain: ORCHESTRATOR
+tier: LEVEL-2-OPERATOR
+drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\phys_bms_engine
+hard_gates:
+  latency_us: 1.85
+  vram_gb: 50.0
+  damping: 1.35
+  zdr_passes: 2
+global_setting: true
+global_skill: phys-bms-engine

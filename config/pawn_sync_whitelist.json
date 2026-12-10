@@ -1,0 +1,45 @@
+{
+  "_comment": "PHANToM Grid :: Pawn-Sync whitelist (Rule 252). Only declared paths may return from a worktree to the mother repo.",
+  "mother_repo": "G:\\我的雲端硬碟\\260803_opencode",
+  "allow": [
+    "scripts/",
+    "tests/",
+    "config/",
+    "AGENTS.md",
+    "AGENTS1.md",
+    "AGENTS2.md",
+    "AGENTS3.md",
+    "AGENTS4.md",
+    "AGENTS5.md",
+    "AGENTS6.md",
+    "AGENTS7.md",
+    "AGENTS8.md",
+    "pitfalls.md",
+    "handoff.md",
+    "04_功能模組庫_Level2_Modules/",
+    "09_DemoVideo_Factory/"
+  ],
+  "deny_dirs": [
+    ".git",
+    ".venv",
+    "node_modules",
+    "__pycache__",
+    ".mypy_cache",
+    ".pytest_cache",
+    "target",
+    "build",
+    "dist",
+    "99_本機SSOT收工冷備份_Local_Snapshot",
+    "99_歷史歸檔與暫存庫"
+  ],
+  "deny_suffixes": [
+    ".pyc",
+    ".tmp",
+    ".bak",
+    ".log",
+    ".crossing_tmp",
+    ".guard_tmp",
+    ".db-wal",
+    ".db-shm"
+  ]
+}

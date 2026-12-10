@@ -1,0 +1,19 @@
+graph TD
+    subgraph EDGE_RUNTIME [本機雙大腦運行沙盒]
+        OllamaVision[Ollama 視覺/對話大腦] -->|推論張量與信心分| EntropyProbe[Phase 1: 預測熵值與脫靶探針]
+        RustCore[Rust 硬實時微內核] -->|物理幾何抖動量/延遲| EntropyProbe
+        
+        EntropyProbe --> GateCheck{觸發邊界條件? 信心分 < 0.85 或 抖動 > 1.35x}
+        GateCheck -->|否 (常態通過)| DropPass[直接放行並覆寫清零 (0.00MB 殘留)]
+        GateCheck -->|是 (捕捉異常)| Slicer[Phase 2: 前後 3 秒多模態切片封裝器]
+    end
+
+    subgraph SAMPLER_ENGINE [PG-MOD-SAMPLER-ENGINE 獨立引擎]
+        Slicer --> Anonymizer[Phase 3: 車規隱私脫敏與 2-Pass ZDR 清洗]
+        Anonymizer --> EncryptedCapsule[(加密採樣膠囊: .capsule)]
+    end
+
+    EncryptedCapsule -->|非同步安全上鏈| RegisterBridge[過河卒子暫存器: handoff.md]
+    RegisterBridge --> CloudTrainer([雲端總指揮: Gemini ✕ 背景增量微調])
+    CloudTrainer -->|增量訓練生成| NewLoRA[生成特定專精 LoRA 權重]
+    NewLoRA -->|熱修補回傳| OllamaVision

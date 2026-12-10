@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta charset="UTF-8"><title>Test Hackathon Deck</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #050811; color: #F8FAFC; font-family: "Helvetica Neue", Arial, "PingFang TC", sans-serif; }
+  .slide { width: 1280px; height: 720px; margin: 20px auto; background: #0B1120; border: 2px solid #F8FAFC;
+            padding: 48px 64px; display: flex; flex-direction: column; justify-content: space-between;
+            page-break-after: always; break-after: page; }
+  .slide:last-of-type { page-break-after: auto; break-after: auto; }
+  @page { size: 1280px 720px; margin: 0; }
+  @media print { body { background: #0B1120; -webkit-print-color-adjust: exact; } .slide { margin: 0; border: none; } }
+  .header { display: flex; justify-content: space-between; border-bottom: 2px solid #F8FAFC; padding-bottom: 14px; }
+  .kicker { font-size: 12px; font-weight: 800; letter-spacing: 2px; color: #00F0FF; }
+  .title { font-size: 32px; font-weight: 900; margin-top: 6px; }
+  .pnum { font-size: 14px; font-weight: 900; border: 1.5px solid #F8FAFC; padding: 4px 10px; }
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 18px 0; }
+  .grid-1 { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { background: #111827; border: 1.5px solid #F8FAFC; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+  .card.accent-top { border-top: 6px solid #00F0FF; }
+  .num { font-size: 40px; font-weight: 900; color: #00F0FF; margin-bottom: 8px; }
+  .num-dark { font-size: 40px; font-weight: 900; color: #F8FAFC; margin-bottom: 8px; }
+  .card h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+  .card p { font-size: 15px; color: #94A3B8; line-height: 1.6; }
+  .footer { display: flex; justify-content: space-between; font-size: 11px; color: #94A3B8; border-top: 1px solid #F8FAFC; padding-top: 10px; }
+</style></head>
+<body>
+            <section class="slide">
+              <div class="header">
+                <div><span class="kicker">STEP 01</span><h2 class="title">Hackathon Slide Title 1</h2></div>
+                <span class="pnum">01 / 10</span>
+              </div>
+              <div class="body"><div class="grid-2"><div class="card accent-top"><div><div class="num">1x</div><h3>Point A 1</h3></div><p>Fast execution</p></div><div class="card "><div><div class="num-dark">< 1.85us</div><h3>Point B 1</h3></div><p>Microsecond latency</p></div></div></div>
+              <div class="footer"><span>Ground Truth Sourcing 2026</span><span>PAGE 01 OF 10</span></div>
+            </section>
+            
+            <section class="slide">
+              <div class="header">
+                <div><span class="kicker">STEP 02</span><h2 class="title">Hackathon Slide Title 2</h2></div>
+                <span class="pnum">02 / 10</span>
+              </div>
+              <div class="body"><div class="grid-2"><div class="card accent-top"><div><div class="num">2x</div><h3>Point A 2</h3></div><p>Fast execution</p></div><div class="card "><div><div class="num-dark">< 1.85us</div><h3>Point B 2</h3></div><p>Microsecond latency</p></div></div></div>
+              <div class="footer"><span>Ground Truth Sourcing 2026</span><span>PAGE 02 OF 10</span></div>
+            </section>
+            
+            <section class="slide">
+              <div class="header">
+                <div><span class="kicker">STEP 03</span><h2 class="title">Hackathon Slide Title 3</h2></div>
+                <span class="pnum">03 / 10</span>
+              </div>
+              <div class="body"><div class="grid-2"><div class="card accent-top"><div><div class="num">3x</div><h3>Point A 3</h3></div><p>Fast execution</p></div><div class="card "><div><div class="num-dark">< 1.85us</div><h3>Point B 3</h3></div><p>Microsecond latency</p></div></div></div>
+              <div class="footer"><span>Ground Truth Sourcing 2026</span><span>PAGE 03 OF 10</span></div>
+            </section>
+            
+            <section class="slide">
+              <div class="header">
+                <div><span class="kicker">STEP 04</span><h2 class="title">Hackathon Slide Title 4</h2></div>
+                <span class="pnum">04 / 10</span>
+              </div>
+              <div class="body"><div class="grid-2"><div class="card accent-top"><div><div class="num">4x</div><h3>Point A 4</h3></div><p>Fast execution</p></div><div class="card "><div><div class="num-dark">< 1.85us</div><h3>Point B 4</h3></div><p>Microsecond latency</p></div></div></div>
+              <div class="footer"><span>Ground Truth Sourcing 2026</span><span>PAGE 04 OF 10</span></div>
+            </section>
+            
+            <section class="slide">
+              <div class="header">
+                <div><span class="kicker">STEP 05</span><h2 class="title">Hackathon Slide Title 5</h2></div>
+                <span class="pnum">05 / 10</span>
+              </div>
+              <div class="body"><div class="grid-2"><div class="card accent-top"><div><div class="num">5x</div><h3>Point A 5</h3></div><p>Fast execution</p></div><div class="card "><div><div class="num-dark">< 1.85us</div><h3>Point B 5</h3></div><p>Microsecond latency</p></div></div></div>
+              <div class="footer"><span>Ground Truth Sourcing 2026</span><span>PAGE 05 OF 10</span></div>
+            </section>
+            
+            <section class="slide">
+              <div class="header">
+                <div><span class="kicker">STEP 06</span><h2 class="title">Hackathon Slide Title 6</h2></div>
+                <span class="pnum">06 / 10</span>
+              </div>
+              <div class="body"><div class="grid-2"><div class="card accent-top"><div><div class="num">6x</div><h3>Point A 6</h3></div><p>Fast execution</p></div><div class="card "><div><div class="num-dark">< 1.85us</div><h3>Point B 6</h3></div><p>Microsecond latency</p></div></div></div>
+              <div class="footer"><span>Ground Truth Sourcing 2026</span><span>PAGE 06 OF 10</span></div>
+            </section>
+            
+            <section class="slide">
+              <div class="header">
+                <div><span class="kicker">STEP 07</span><h2 class="title">Hackathon Slide Title 7</h2></div>
+                <span class="pnum">07 / 10</span>
+              </div>
+              <div class="body"><div class="grid-2"><div class="card accent-top"><div><div class="num">7x</div><h3>Point A 7</h3></div><p>Fast execution</p></div><div class="card "><div><div class="num-dark">< 1.85us</div><h3>Point B 7</h3></div><p>Microsecond latency</p></div></div></div>
+              <div class="footer"><span>Ground Truth Sourcing 2026</span><span>PAGE 07 OF 10</span></div>
+            </section>
+            
+            <section class="slide">
+              <div class="header">
+                <div><span class="kicker">STEP 08</span><h2 class="title">Hackathon Slide Title 8</h2></div>
+                <span class="pnum">08 / 10</span>
+              </div>
+              <div class="body"><div class="grid-2"><div class="card accent-top"><div><div class="num">8x</div><h3>Point A 8</h3></div><p>Fast execution</p></div><div class="card "><div><div class="num-dark">< 1.85us</div><h3>Point B 8</h3></div><p>Microsecond latency</p></div></div></div>
+              <div class="footer"><span>Ground Truth Sourcing 2026</span><span>PAGE 08 OF 10</span></div>
+            </section>
+            
+            <section class="slide">
+              <div class="header">
+                <div><span class="kicker">STEP 09</span><h2 class="title">Hackathon Slide Title 9</h2></div>
+                <span class="pnum">09 / 10</span>
+              </div>
+              <div class="body"><div class="grid-2"><div class="card accent-top"><div><div class="num">9x</div><h3>Point A 9</h3></div><p>Fast execution</p></div><div class="card "><div><div class="num-dark">< 1.85us</div><h3>Point B 9</h3></div><p>Microsecond latency</p></div></div></div>
+              <div class="footer"><span>Ground Truth Sourcing 2026</span><span>PAGE 09 OF 10</span></div>
+            </section>
+            
+            <section class="slide">
+              <div class="header">
+                <div><span class="kicker">STEP 10</span><h2 class="title">Hackathon Slide Title 10</h2></div>
+                <span class="pnum">10 / 10</span>
+              </div>
+              <div class="body"><div class="grid-2"><div class="card accent-top"><div><div class="num">10x</div><h3>Point A 10</h3></div><p>Fast execution</p></div><div class="card "><div><div class="num-dark">< 1.85us</div><h3>Point B 10</h3></div><p>Microsecond latency</p></div></div></div>
+              <div class="footer"><span>Ground Truth Sourcing 2026</span><span>PAGE 10 OF 10</span></div>
+            </section>
+            </body></html>

@@ -1,0 +1,15 @@
+sequenceDiagram
+participant Brief as ThemeDirector
+participant Script as StoryboardEngine
+participant TTS as AcousticTimelineAnalyzer
+participant Render as DualTemplateRenderer
+participant Gate as VisualGateVerifier
+
+Brief->>Script: Inject Track Skeleton Palette & Template ID
+Script->>TTS: Submit scene narration scripts
+TTS-->>Script: Return VAD millisecond timestamps
+Script->>Render: Bind Hex Palette Tokens & 55/45 Split
+Render->>Render: Draw inner cards (inset >= 6px, 48px padding)
+Render->>Render: Final Render Pass: Top-cap outer border (PITFALL-29)
+Render->>Gate: Submit rendered frames for redline & contrast scan
+Gate-->>Script: Pass (0 overflow, valid contrast) -> Export 1440P Master

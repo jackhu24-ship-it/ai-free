@@ -1,0 +1,15 @@
+graph LR
+    TaskRequest[Task Request: Mount LoRA / Inference] --> VRAMGuard{Local Available VRAM >= 1.5GB?}
+    VRAMGuard -->|Pass| IPCGuard{/dev/shm Buffer 64-byte Aligned?}
+    VRAMGuard -->|Insufficient| Ballooning[Trigger KV-Cache Ballooning, Free 70% VRAM]
+    Ballooning --> IPCGuard
+    
+    IPCGuard -->|Pass| RunEngine[Execute Zero-Copy Memory Inference]
+    IPCGuard -->|Unaligned| Realign[Auto Reallocate Aligned Buffer]
+    Realign --> RunEngine
+    
+    RunEngine --> OutputCheck{Contract Validation 100% Schema Compliant?}
+    OutputCheck -->|Pass| DispatchToRust[Direct Stream into Rust Microkernel]
+    OutputCheck -->|Anomaly / Drift| CircuitBreaker[Trigger ASIL-D E-STOP Meltdown]
+    CircuitBreaker --> WIPE[2-Pass ZDR Physical Overwrite (0.00MB Residue)]
+    DispatchToRust --> SignReceipt[Sign WORM Encrypted Audit Receipt]

@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-10-08T00:06:29.014237Z",
+  "module": "PhantomDefenseEngine",
+  "zdr_verified": true,
+  "sha256_fingerprint": "167dde3eeaa7b64c2a7c48ecabc7916f80c5a4c89a10991107d894baf5848933",
+  "output_shape": [
+    2,
+    6,
+    64,
+    3
+  ],
+  "output_dtype": "torch.float32",
+  "metrics": {
+    "anchor_ema": 0.3144218921661377,
+    "geodesic_curv": 28.89978790283203,
+    "anchor_damped": 0.0,
+    "geodesic_damped": 1.0,
+    "vram_gb": 0.0,
+    "dispatch_mode": "DIRECT",
+    "chunk_size": 6.0,
+    "rejections_count": 0.0,
+    "epipolar_loss": 3.905027199380129e-07,
+    "critic_damped": 0.0
+  }
+}

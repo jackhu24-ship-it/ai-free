@@ -1,0 +1,32 @@
+{
+  "rule": "Rule 274 + Global Paid Cloud Micro-Quota (<200 Token Halt-All Latch) + Brain 5 Exclusive Unlock",
+  "scope": "GLOBAL",
+  "status": "TRIPPED",
+  "paid_cloud_api_allowed": false,
+  "paid_cloud_api_fuse": "TRIPPED",
+  "micro_quota_mode": true,
+  "max_tokens_per_call": 199,
+  "token_hard_breakpoint": 200,
+  "daily_paid_token_cap": 2000,
+  "halt_all_workflows_on_breach": true,
+  "breakpoint_tripped": false,
+  "manual_recovery_required": true,
+  "recovery_authority": "SUPREME_SOVEREIGN_JACK_HU_ONLY",
+  "breakpoint_action": "HALT_ALL_WORKFLOWS_AND_WAIT_FOR_COMMANDER_RECOVERY",
+  "unrestricted_token_only_on_brain": 5,
+  "unrestricted_brain_name": "Paid Cloud Commercial (Brain 5)",
+  "auto_relock_when_leaving_brain_5": true,
+  "unlock_conditions": [
+    "COMMANDER_SWITCH_TO_BRAIN_5_PAID_CLOUD",
+    "COMMANDER_REST"
+  ],
+  "unlock_keywords": [
+    "切到PAID CLOUD大腦",
+    "切到雲端大腦",
+    "休息"
+  ],
+  "auto_relock_on_sandbox": true,
+  "updated_at": "2026-12-04T14:52:30+08:00",
+  "updated_by": "Commander Xiaomi (Jack Hu: 全域鎖住 Paid Cloud + 單次 < 200 Token 超標即停一切工序 + 唯 Brain 5 可完全解除限制)",
+  "reason": "GLOBAL_HARD_LOCK_UNDER_200_HALT_ALL_BRAIN5_ONLY_UNRESTRICTED"
+}

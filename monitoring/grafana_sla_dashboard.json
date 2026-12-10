@@ -1,0 +1,68 @@
+{
+  "title": "Five-Agent 99.999% SLA & Production Reliability HUD (M122)",
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "System SLA Availability (%)",
+      "type": "gauge",
+      "targets": [
+        {
+          "expr": "telemetry_sla_availability_ratio * 100"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 99.9,
+          "max": 100.0,
+          "unit": "percent",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": 99.99,
+                "color": "green"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Doppler Jitter Residual (ps)",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "quantum_clock_skew_ps"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ps",
+          "color": {
+            "mode": "thresholds"
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "62.5kHz EventBus Dead-Letter-Queue Drops",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "eventbus_dlq_drops_total"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "green",
+            "mode": "fixed"
+          }
+        }
+      }
+    }
+  ]
+}

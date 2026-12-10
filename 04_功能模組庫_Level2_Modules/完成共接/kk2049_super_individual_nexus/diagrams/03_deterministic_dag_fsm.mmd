@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> DAG_Ingress
+    DAG_Ingress --> Local_SLM_Route: High-Freq / Private Data ($0)
+    DAG_Ingress --> Cloud_LLM_Route: Global Strategy (When Authorized)
+    Local_SLM_Route --> TAO_Step: Thought -> Action -> Observation
+    Cloud_LLM_Route --> TAO_Step: Thought -> Action -> Observation
+    TAO_Step --> Reflexion_Replan: Tool Error (Loop < 5)
+    Reflexion_Replan --> TAO_Step: Self-Corrected Path
+    TAO_Step --> ESTOP_CircuitBreaker: Loop >= 5 or VRAM >= 50GB
+    TAO_Step --> HITL_Guardrail: High-Risk Action (Payment/DB/Contract)
+    TAO_Step --> Sealed_Success: Eval >= 0.95 & ZDR 0.00MB
+    ESTOP_CircuitBreaker --> [*]
+    HITL_Guardrail --> [*]
+    Sealed_Success --> [*]

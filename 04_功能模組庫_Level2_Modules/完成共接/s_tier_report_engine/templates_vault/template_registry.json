@@ -1,0 +1,26 @@
+{
+  "vault_name": "PG-MOD-32-TEMPLATES-VAULT",
+  "version": "1.0.0",
+  "supported_skins": [
+    "swiss_editorial",
+    "titanium_luxury",
+    "cyber_obsidian",
+    "bauhaus_studio"
+  ],
+  "templates": [
+    {
+      "id": "tpl_swiss_editorial_12p",
+      "track": "commercial_12",
+      "strict_pages": 12,
+      "theme": "swiss_editorial",
+      "file": "tpl_swiss_editorial_12p.html"
+    },
+    {
+      "id": "tpl_hackathon_10p",
+      "track": "hackathon_10",
+      "strict_pages": 10,
+      "theme": "cyber_obsidian",
+      "file": "tpl_hackathon_10p.html"
+    }
+  ]
+}

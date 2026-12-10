@@ -1,0 +1,5 @@
+[project]
+name = "zero_day_cloak"
+version = "2.0.0"
+description = "國防級加密隱形與 Git Audit 數位浮水印證跡夾層"
+requires-python = ">=3.10"

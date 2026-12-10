@@ -1,0 +1,16 @@
+sequenceDiagram
+    autonumber
+    participant AnnaCLI as Anna CLI (@anna-ai/cli)
+    participant Adapter as AnnaProtocolAdapter
+    participant Arbiter as Dual-Brain Arbiter
+    participant FastMCP as FastMCP Tool Bridge
+    participant ZDR as 2-Pass ZDR Cleaner
+
+    AnnaCLI->>Adapter: Execute Task Request (anna.config.json)
+    Adapter->>Arbiter: Dispatch Structured Contract (Pydantic v2)
+    Arbiter->>FastMCP: Dispatch High-Frequency Sub-Task (<1.85us)
+    FastMCP-->>Arbiter: Return Structured Telemetry Payload
+    Arbiter->>ZDR: Trigger Memory Sanitization & State Wipe
+    ZDR-->>Arbiter: Confirm Residual Memory = 0.00MB
+    Arbiter-->>Adapter: Final Cryptographic Execution Receipt
+    Adapter-->>AnnaCLI: Return Verified Result to Anna Platform

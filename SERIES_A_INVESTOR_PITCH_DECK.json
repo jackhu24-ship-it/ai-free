@@ -1,0 +1,18 @@
+{
+  "deck_title": "Five-Agent AI OS: Next-Gen Quantum Mobility, 6G OWC & ReFi Infrastructure",
+  "funding_round": "Series A Strategic ($35,000,000 USD)",
+  "valuation_post_money": "$175,000,000 USD",
+  "use_of_funds": {
+    "r_and_d_quantum_6g": "45% ($15.75M)",
+    "global_corridor_expansion": "30% ($10.50M)",
+    "refi_carbon_market_making": "15% ($5.25M)",
+    "regulatory_and_operations": "10% ($3.50M)"
+  },
+  "traction_metrics": {
+    "enterprise_fleets_connected": 100000,
+    "co2_carbon_offset_tons_ytd": 5840.2,
+    "qaoa_latency_reduction_pct": "48.70%",
+    "apac_6g_corridor_throughput_gbps": "104.9 Gbps"
+  },
+  "status": "ROADSHOW_MATERIALS_LOCKED"
+}

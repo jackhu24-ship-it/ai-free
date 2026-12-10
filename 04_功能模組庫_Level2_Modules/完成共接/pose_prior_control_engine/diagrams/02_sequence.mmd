@@ -1,0 +1,16 @@
+sequenceDiagram
+    autonumber
+    participant MainDiT as Main Pipeline (DiT / PG-MOD-16 VLA)
+    participant Stream1 as Non-Default CUDA Stream (PG-MOD-37)
+    participant LoRA as In-SRAM Physics-LoRA (r=4)
+    participant CAN as SocketCAN / Hardware Relay
+    participant Vault as ZDR_WORM_Vault
+    MainDiT->>Stream1: 1. Fork async event at Critic 33% window
+    Stream1->>LoRA: 2. Run TMR 3-of-2 + Missing-View Self-Heal + 4D SE(3)
+    alt Hazardous Occupant Posture or FMEDA Fault
+        LoRA-->>CAN: 3a. Fire CAN-FD Safe-State Frame <= 1.85 us
+    else Nominal / 1.35x Damped
+        LoRA-->>MainDiT: 3b. wait_stream() zero-blocking 4D prior injection
+    end
+    Stream1->>Vault: 4. 2-Pass ZDR Wipe (0xAA -> 0x00, 0.00 MB)
+    Vault-->>MainDiT: 5. Seal WORM-MOD37-APEX Receipt

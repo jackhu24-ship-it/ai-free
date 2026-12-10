@@ -1,0 +1,20 @@
+{
+  "tournament_id": "202611_Vultr_Agent_Rush_Hackathon",
+  "tournament_name": "Vultr: Agent Rush Hackathon",
+  "platform": "Lablab.ai ✕ Vultr",
+  "team_name": "phantom-grid",
+  "team_dashboard_url": "https://lablab.ai/ai-hackathons/vultr-hackathon/phantom-grid",
+  "public_submission_url": "https://lablab.build/ai-hackathons/vultr-hackathon/phantom-grid/phantom-grid-vultr-sandboxed-agent-gateway",
+  "membership_policy": "Closed (No new members allowed)",
+  "enrollment_status": "OFFICIALLY_SUBMITTED_AND_COMPLETED",
+  "submission_status": "JUDGING_IN_PROGRESS",
+  "submitted_at": "2026-11-07T03:20:53+08:00",
+  "verified_by_commander": true,
+  "start_window_timestamp": "2026-11-03T23:00:00+08:00",
+  "prize_pool": "$15,000 USD",
+  "submission_ready": true,
+  "github_repository": "https://github.com/jackhu24-ship-it/phantom-grid-vultr-agent-rush",
+  "live_demo_url": "https://jackhu24-ship-it.github.io/phantom-grid-vultr-agent-rush/06_LiveApp/",
+  "demo_video_resolution": "2560x1440 True 1440P QHD",
+  "details": "Officially submitted by Supreme Commander Jack Hu on 2026-11-07. Screenshot verified: Judging is in progress on Lablab.build."
+}

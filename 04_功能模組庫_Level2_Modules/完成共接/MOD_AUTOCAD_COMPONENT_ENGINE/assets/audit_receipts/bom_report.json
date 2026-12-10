@@ -1,0 +1,39 @@
+{
+  "module": "MOD_AUTOCAD_COMPONENT_ENGINE",
+  "total_blocks": 2,
+  "blocks": {
+    "HARNESS_CONNECTOR_A": {
+      "entities": [
+        {
+          "type": "CIRCLE",
+          "center": "0,0",
+          "radius": "5.0"
+        },
+        {
+          "type": "LINE",
+          "start": "-5,0",
+          "end": "5,0"
+        }
+      ],
+      "status": "staged",
+      "damping_factor": 1.35
+    },
+    "TERMINAL_BLOCK_B": {
+      "entities": [
+        {
+          "type": "LINE",
+          "start": "0,0",
+          "end": "10,0"
+        },
+        {
+          "type": "LINE",
+          "start": "10,0",
+          "end": "10,5"
+        }
+      ],
+      "status": "staged",
+      "damping_factor": 1.35
+    }
+  },
+  "governance": "WORM-Verified & 2-Pass ZDR Ready"
+}

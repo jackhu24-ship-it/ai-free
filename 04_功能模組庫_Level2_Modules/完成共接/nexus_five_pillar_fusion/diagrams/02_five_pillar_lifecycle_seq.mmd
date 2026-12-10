@@ -1,0 +1,13 @@
+sequenceDiagram
+    autonumber
+    participant G as Pillar 3: Sticky StateGraph
+    participant M as Pillar 2: MCP 1-to-1 Host
+    participant L as Pillar 4: SRAM Physics-LoRA
+    participant B as Pillar 5: Bot-to-Bot Mandates & ZDR
+    participant V as Pillar 1: 4S Value-Saved Ledger
+    G->>M: 1. Route on Sticky Local Brain & verify 1-to-1 _meta isolation
+    M->>L: 2. Execute validated symbolic tool (torque <= 85.0 Nm)
+    L->>L: 3. Detect drift e(t) > 0.05 & heal online in <=2MB SRAM (Loss < 0.05)
+    L->>V: 4. Record 4.0h downtime avoided ($4,800 customer loss prevented)
+    V->>B: 5. Settle Bot-to-Bot spare-part order within Mandate Cap
+    B-->>G: 6. Distill skill cartridge, wipe client IP 0xAA->0x00 (0.00MB) & sign WORM

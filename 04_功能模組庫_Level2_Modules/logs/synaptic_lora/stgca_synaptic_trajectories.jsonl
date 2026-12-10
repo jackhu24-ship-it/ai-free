@@ -1,0 +1,2 @@
+{"prompt": "[PG-4D-INTUITION]", "input_state": {"ema_residual": 0.000146484375, "raw_curvature": 0.00048828125, "vram_gb": 14.5, "det_error": 0.0}, "target_reflex": {"damping_scalar": 1.0, "irq_flag": 0.0}}
+{"prompt": "[PG-4D-INTUITION]", "input_state": {"ema_residual": 0.9424338769912719, "raw_curvature": 3.1411044597625732, "vram_gb": 18.0, "det_error": 0.0}, "target_reflex": {"damping_scalar": 1.35, "irq_flag": 1.0}}

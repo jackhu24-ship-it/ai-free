@@ -1,0 +1,195 @@
+<form theme="dark" version="1.1">
+  <label>PHANToM Grid :: PG-MOD-38/39/40 環境物理場與車載防禦總線戰情室</label>
+  <description>Real-time telemetry &amp; ASIL-D audit dashboard for PG-MOD-38 (Weather Physics), PG-MOD-39 (Terrain &amp; Flora), PG-MOD-40 (Chassis Defense Bus), and MOD_TELEMETRY_VRAM_GUARD (50GB Hard Breaker).</description>
+
+  <!-- 全域時間窗、節點與追蹤 ID 篩選器 -->
+  <fieldset submitButton="false" autoRun="true">
+    <input type="time" token="time_tok" searchWhenChanged="true">
+      <label>監控時間窗 (Time Window)</label>
+      <default>
+        <earliest>-60m@m</earliest>
+        <latest>now</latest>
+      </default>
+    </input>
+    <input type="dropdown" token="host_tok" searchWhenChanged="true">
+      <label>運算節點 (Node Host)</label>
+      <choice value="*">All Nodes (*)</choice>
+      <default>*</default>
+      <fieldForLabel>host</fieldForLabel>
+      <fieldForValue>host</fieldForValue>
+      <search>
+        <query>index IN ("phantom_metrics", "phantom_audit") source="MOD_TELEMETRY_VRAM_GUARD_BRIDGE" | stats count by host</query>
+        <earliest>-24h@h</earliest>
+        <latest>now</latest>
+      </search>
+    </input>
+    <input type="text" token="trace_tok" searchWhenChanged="true">
+      <label>追蹤流水號篩選 (Trace ID)</label>
+      <default>*</default>
+    </input>
+  </fieldset>
+
+  <!-- 第一列：環境物理邊界、50GB 顯存紅線與總線延遲 KPI -->
+  <row>
+    <panel>
+      <title>最低光學透射率 T (PG-MOD-38 | Gate &lt; 0.35 切換雷達優先)</title>
+      <single>
+        <search>
+          <query>index="phantom_audit" host="$host_tok$" event.module_id="PG-MOD-40-ENV-CHASSIS-BUS" event.trace_id="$trace_tok$" | stats latest(event.details.telemetry_summary.min_transmittance) as min_t | eval min_t=round(min_t, 4)</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+          <refresh>5s</refresh>
+          <refreshType>delay</refreshType>
+        </search>
+        <option name="colorBy">value</option>
+        <option name="colorMode">block</option>
+        <option name="drilldown">none</option>
+        <option name="numberPrecision">0.0000</option>
+        <option name="rangeColors">["0xDC2626","0xD97706","0x15803D"]</option>
+        <option name="rangeValues">[0.35,0.55]</option>
+        <option name="useColors">1</option>
+      </single>
+    </panel>
+
+    <panel>
+      <title>等效抓地摩擦係數 μ (MOD-38/39 | Gate &lt; 0.25 限幅 85Nm)</title>
+      <single>
+        <search>
+          <query>index="phantom_audit" host="$host_tok$" event.module_id="PG-MOD-40-ENV-CHASSIS-BUS" event.trace_id="$trace_tok$" | stats latest(event.details.telemetry_summary.effective_mu) as eff_mu | eval eff_mu=round(eff_mu, 4)</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+          <refresh>5s</refresh>
+          <refreshType>delay</refreshType>
+        </search>
+        <option name="colorBy">value</option>
+        <option name="colorMode">block</option>
+        <option name="drilldown">none</option>
+        <option name="numberPrecision">0.0000</option>
+        <option name="rangeColors">["0xDC2626","0xD97706","0x15803D"]</option>
+        <option name="rangeValues">[0.25,0.45]</option>
+        <option name="useColors">1</option>
+      </single>
+    </panel>
+
+    <panel>
+      <title>最熱單卡 VRAM 峰值 (50.0 GB 硬熔斷守護紅線)</title>
+      <single>
+        <search>
+          <query>index IN ("phantom_metrics", "phantom_audit") host="$host_tok$" event.trace_id="$trace_tok$" | stats max(event.hottest_single_gpu_gb) as peak_single_gb | eval peak_single_gb=round(peak_single_gb, 2)</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+          <refresh>5s</refresh>
+          <refreshType>delay</refreshType>
+        </search>
+        <option name="colorBy">value</option>
+        <option name="colorMode">block</option>
+        <option name="drilldown">none</option>
+        <option name="numberPrecision">0.00</option>
+        <option name="rangeColors">["0x15803D","0xD97706","0xDC2626"]</option>
+        <option name="rangeValues">[42,48]</option>
+        <option name="unit">GB</option>
+        <option name="useColors">1</option>
+      </single>
+    </panel>
+
+    <panel>
+      <title>PG-MOD-40 總線仲裁延遲 (Deterministic Bus Arbitration)</title>
+      <single>
+        <search>
+          <query>index="phantom_audit" host="$host_tok$" event.module_id="PG-MOD-40-ENV-CHASSIS-BUS" event.trace_id="$trace_tok$" | stats perc95(event.details.arbitration_latency_us) as p95_bus_us | eval p95_bus_us=round(p95_bus_us, 2)</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+          <refresh>5s</refresh>
+          <refreshType>delay</refreshType>
+        </search>
+        <option name="colorBy">value</option>
+        <option name="colorMode">block</option>
+        <option name="drilldown">none</option>
+        <option name="numberPrecision">0.00</option>
+        <option name="rangeColors">["0x15803D","0xD97706","0xDC2626"]</option>
+        <option name="rangeValues">[100,500]</option>
+        <option name="unit">us</option>
+        <option name="useColors">1</option>
+      </single>
+    </panel>
+  </row>
+
+  <!-- 第二列：50GB 顯存防護曲線 vs 環境物理極值與阻尼狀態 -->
+  <row>
+    <panel>
+      <title>50.0 GB 單卡傾斜與集群顯存保護曲線 (MOD_TELEMETRY_VRAM_GUARD)</title>
+      <chart>
+        <search>
+          <query>index IN ("phantom_metrics", "phantom_audit") host="$host_tok$" event.trace_id="$trace_tok$" | timechart span=30s max(event.hottest_single_gpu_gb) as "Hottest Single-GPU (GB)" max(event.cluster_vram_gb) as "Cluster Total VRAM (GB)" | eval "50.0 GB Hard Meltdown Limit"=50.0 | eval "48.0 GB Warning Threshold"=48.0</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+          <refresh>5s</refresh>
+          <refreshType>delay</refreshType>
+        </search>
+        <option name="charting.chart">line</option>
+        <option name="charting.chart.nullValueMode">connect</option>
+        <option name="charting.axisTitleY.text">VRAM Allocation (GB)</option>
+        <option name="charting.axisY.minimumNumber">0</option>
+        <option name="charting.axisY.maximumNumber">60</option>
+        <option name="charting.legend.placement">bottom</option>
+        <option name="charting.seriesColors">[0xA855F7, 0x38BDF8, 0xEF4444, 0xF59E0B]</option>
+      </chart>
+    </panel>
+
+    <panel>
+      <title>物理極值（風速 m/s / 樹冠偏轉 rad）與 1.35x 阻尼啟動時序</title>
+      <chart>
+        <search>
+          <query>index IN ("phantom_metrics", "phantom_audit") host="$host_tok$" event.trace_id="$trace_tok$" | timechart span=30s max(event.details.max_wind_ms) as "Max Wind (m/s)" max(event.damping_scalar) as "Damping Scalar (x)" by event.module_id</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+          <refresh>5s</refresh>
+          <refreshType>delay</refreshType>
+        </search>
+        <option name="charting.chart">column</option>
+        <option name="charting.chart.stackMode">default</option>
+        <option name="charting.axisTitleY.text">Wind (m/s) / Damping (x)</option>
+        <option name="charting.legend.placement">bottom</option>
+      </chart>
+    </panel>
+  </row>
+
+  <!-- 第三列：PG-MOD-40 防禦總線路由觸發分佈 vs WORM 審計流水帳 -->
+  <row>
+    <panel>
+      <title>PG-MOD-40 車載底盤與感測器防禦總線路由觸發分佈</title>
+      <chart>
+        <search>
+          <query>index="phantom_audit" host="$host_tok$" event.module_id="PG-MOD-40-ENV-CHASSIS-BUS" event.trace_id="$trace_tok$" | mvexpand event.details.active_routes{} | stats count by event.details.active_routes{} | rename event.details.active_routes{} as "Active Defense Route"</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+          <refresh>10s</refresh>
+          <refreshType>delay</refreshType>
+        </search>
+        <option name="charting.chart">pie</option>
+        <option name="charting.drilldown">none</option>
+        <option name="charting.seriesColors">[0x38BDF8, 0xF59E0B, 0xEF4444]</option>
+      </chart>
+    </panel>
+
+    <panel>
+      <title>Governance 階段 :: 總線仲裁指令與 2-Pass ZDR WORM 審計總帳</title>
+      <table>
+        <search>
+          <query>index="phantom_audit" host="$host_tok$" event.trace_id="$trace_tok$" | table _time, event.module_id, event.trace_id, event.status, event.hottest_single_gpu_gb, event.damping_scalar, event.details.bus_commands.sensor_fusion_mode, event.details.bus_commands.foc_torque_limit_nm, event.worm_receipt | rename _time as "Timestamp", event.module_id as "Module ID", event.trace_id as "Trace ID", event.status as "Governance Status", event.hottest_single_gpu_gb as "Peak GPU (GB)", event.damping_scalar as "Damping", event.details.bus_commands.sensor_fusion_mode as "Sensor Mode", event.details.bus_commands.foc_torque_limit_nm as "FOC Limit (Nm)", event.worm_receipt as "WORM Audit Receipt" | sort - Timestamp | head 20</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+          <refresh>5s</refresh>
+          <refreshType>delay</refreshType>
+        </search>
+        <option name="count">10</option>
+        <option name="drilldown">row</option>
+        <option name="rowNumbers">true</option>
+        <option name="wrap">false</option>
+        <format type="color" field="Governance Status">
+          <colorPalette type="map">{"BUS_ARBITRATION_SEALED":#15803D,"MELTDOWN_50GB_BREAKER_TRIPPED":#DC2626}</colorPalette>
+        </format>
+      </table>
+    </panel>
+  </row>
+</form>

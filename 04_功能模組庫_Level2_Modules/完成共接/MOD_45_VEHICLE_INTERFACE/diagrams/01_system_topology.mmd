@@ -1,0 +1,28 @@
+graph TD
+    subgraph Host_Compute["Host Autonomous Compute Layer (Orin / Thor)"]
+        Agent_Brain["Autonomous Agent Brain / Policy Engine"]
+        IPC_SHM["Lock-Free Shared Memory Ring Buffer (POSIX / Win32)"]
+    end
+
+    subgraph RealTime_Microkernel["Hard Real-Time Microkernel Layer (Rust Sidecar)"]
+        Rust_Ingress["Zero-Copy CAN-FD Ingress Worker (SCHED_FIFO Pri 63)"]
+        PTP_Sync["IEEE 802.1AS gPTP Hardware Timestamp Engine"]
+        Watchdog_Guard["ASIL-D 50ms Hardware Watchdog Feed & Monitor"]
+        BusOff_FSM["Automatic Bus-Off Recovery State Machine"]
+    end
+
+    subgraph Hardware_PHY["Physical Vehicle & MCU Hardware Interface"]
+        CAN_Driver["CAN Controller (PCAN / SocketCAN / USB-CAN)"]
+        MCU_Target["Target Automotive MCU (Infineon TriCore / STM32 / NXP)"]
+        ESTOP_Relay["Physical Safety Relay & Limp-Home Circuit"]
+    end
+
+    Agent_Brain <-->|Zero-Copy Struct Pointers| IPC_SHM
+    IPC_SHM <-->|<= 1.85us Deterministic IPC| Rust_Ingress
+    Rust_Ingress <-->|SO_TIMESTAMPING Nanosecond Clock| PTP_Sync
+    Rust_Ingress <-->|50ms Bidirectional Heartbeat| Watchdog_Guard
+    Rust_Ingress <-->|SocketCAN RAW_CAN 5000+ fps| CAN_Driver
+    CAN_Driver <-->|ISO 11898-2 CAN-FD 64B Bus| MCU_Target
+    Watchdog_Guard -->|Trip E-STOP on 50ms Timeout| ESTOP_Relay
+    CAN_Driver -->|TEC > 255 Error Notification| BusOff_FSM
+    BusOff_FSM -->|128x 11-Bit Recessive Reset| CAN_Driver

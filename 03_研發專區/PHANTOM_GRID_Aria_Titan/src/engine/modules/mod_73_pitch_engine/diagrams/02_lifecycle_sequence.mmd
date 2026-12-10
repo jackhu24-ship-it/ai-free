@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    participant Commander as 指揮中心 (Commander)
+    participant Runner as 軌道 A: 外殼狀態機 (PitchRunner)
+    participant Engine as 軌道 B: 提案合成引擎 (PitchSynthesizer)
+    participant Guard as 提詞時鐘監控核 (TeleprompterGuard)
+    participant Sink as 資產收執匯總 (AssetSink)
+
+    Commander->>Runner: generate_pitch_package(meta_spec)
+    Runner->>Runner: _phase1_ingress() 檢核核心痛點、Demo 鏈路與 TAM 數字
+    Runner->>Engine: _phase2_staging() 載入 8 頁 Slide 骨架與 4 分鐘分鏡模組
+    Engine->>Guard: _phase3_compute() 計算腳本總詞數與演說秒數預算
+    alt 演說預估時間 <= 240.0s (4 分鐘)
+        Guard-->>Engine: PASS (Cadence Nominal & Budget Clear)
+    else 演說預估時間 > 240.0s
+        Guard->>Engine: 超標警告！觸發 1.35x 句式阻尼壓縮與末段自動剪裁
+    end
+    Engine->>Sink: 導出 slide_deck.md, teleprompter.txt, qna_matrix.md
+    Sink-->>Runner: 資產就緒
+    Runner->>Commander: _phase4_governance() 簽發 PG-RECEIPT-PITCH 收執

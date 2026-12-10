@@ -1,0 +1,19 @@
+name: Auto Tag Deploy Trigger
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  auto_deploy_on_tag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code on Tag
+        uses: actions/checkout@v4
+
+      - name: Trigger Blue-Green Multi-Cloud Rollout
+        run: |
+          echo "New Tag Detected: ${{ github.ref_name }}"
+          python scripts/push_artifacts_to_registry.py
+          python tools/enterprise_health_and_failover.py

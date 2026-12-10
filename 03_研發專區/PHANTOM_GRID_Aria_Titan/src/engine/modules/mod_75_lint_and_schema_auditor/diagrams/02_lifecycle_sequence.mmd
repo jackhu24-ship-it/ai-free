@@ -1,0 +1,17 @@
+sequenceDiagram
+    autonumber
+    participant CLI as Pre-commit / CI
+    participant Runner as SchemaAuditorRunner
+    participant Engine as DocIntegrityEngine
+    participant Guard as ASTSyntaxGuard
+    participant WORM as Governance WORM
+
+    CLI->>Runner: 觸發巡檢 (_phase1_ingress)
+    Runner->>Engine: 載入規格檔與指針 (_phase2_staging)
+    Engine->>Guard: 執行 Gate 1 & 2 (長度與 Markdown/Mermaid 語法)
+    Guard-->>Engine: 語法通過 / 違規攔截
+    Engine->>Engine: 執行 Gate 3 (硬碟實體指針交叉檢驗)
+    Engine->>Guard: 執行 Gate 4 (Python AST 與 Phase 對齊)
+    Guard-->>Runner: 四大門禁 100% PASS
+    Runner->>WORM: 簽發收執與 2-Pass ZDR 置零 (_phase4_governance)
+    WORM-->>CLI: 放行 Git Commit / 交付打包

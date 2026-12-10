@@ -1,0 +1,26 @@
+graph TD
+    subgraph Layer1_Sensory_Actuator ["Layer 1: Physical Sensory & Actuator Ingress (HIL)"]
+        CAM["Optical Camera (1080P/60FPS UVC Stream)"] -->|"Raw Video Ingress"| VIS_PIPE["Visual Servoing Ingress Pipeline"]
+        SERVO["Physical Servo Motor (Pin 9 PWM)"] <-->|"PWM 50Hz & Potentiometer ADC"| ARDUINO["Arduino HIL Controller Node (DO-254 DAL-A TMR)"]
+    end
+
+    subgraph Layer2_Brain_Arbiter ["Layer 2: Local Dual-Brain & Damped Motion Microkernel"]
+        VIS_PIPE -->|"Feature Extraction (Bounding Box & Delta-Angle)"| ARBITER["Local Dual-Brain Arbiter (Rule 125)"]
+        ARBITER -->|"Ollama Vision (450MB VRAM, keep_alive=0)"| COG_CARD["Cognitive Node & Semantic Memory"]
+        ARBITER -->|"Angular Error Setpoint"| RUST_KERNEL["Rust Damped Motion Microkernel (<= 1.85us)"]
+        RUST_KERNEL -->|"1.35x Geometric Damping PID"| CMD_GEN["PWM Target Generator (0-180 Deg)"]
+        CMD_GEN -->|"Serial 115200 Baud"| ARDUINO
+    end
+
+    subgraph Layer3_Safety_Governance ["Layer 3: ASIL-D Safety & 7-Inch HUD Voice Telemetry"]
+        VRAM_GUARD["50GB VRAM Hard Breaker (0.055us STO)"] -->|"Emergency Fuse Event"| STO_LOCK["Actuator Safe-State Lock (PWM Neutral)"]
+        ARDUINO -->|"Heartbeat & Single-Channel TMR Fault"| TMR_VOTER["TMR Bit-Flip Auto-Healing"]
+        TMR_VOTER -->|":9091 Amber Alert"| HUD_VOICE["7-Inch HUD Voice Bridge (:9091 Edge-TTS)"]
+        STO_LOCK -->|":9091 Coral Red E-STOP Alert"| HUD_VOICE
+    end
+
+    subgraph Layer4_ZDR_Vault ["Layer 4: Pre-ZDR Distillation & 3-Pass DoD Purge"]
+        STO_LOCK -->|"Pre-ZDR Trigger"| DISTILLER["Pre-ZDR Skill Distiller (0% PII Strip)"]
+        DISTILLER -->|"WORM Audit Receipt SHA-256"| AUDIT_VAULT["WORM Audit Vault (assets/audit_receipts/)"]
+        AUDIT_VAULT -->|"3-Pass DoD Overwrite (0xAA->0x55->0x00)"| ZDR_PURGE["ZDR Physical Memory Cleared (0.00 MB)"]
+    end

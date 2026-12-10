@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> STEP_INGRESS
+    STEP_INGRESS --> TMR_VOTING: finite and schema OK
+    STEP_INGRESS --> REJECTED: NaN / corrupt STEP
+    TMR_VOTING --> COMMANDER_GATE: confidence < 0.95
+    TMR_VOTING --> MESH_SYNTHESIS: consensus >= 0.95
+    MESH_SYNTHESIS --> DAMPED_SYNTHESIS: checkpoint or spike > 0.45 rad
+    DAMPED_SYNTHESIS --> MESH_SYNTHESIS: converged
+    MESH_SYNTHESIS --> VRAM_TRIPPED: VRAM >= 50.0 GB
+    MESH_SYNTHESIS --> ZDR_PURGE: STL + STEP + BOM ready
+    ZDR_PURGE --> [*]: 3-Pass wipe verified (0.00 MB)
+    COMMANDER_GATE --> [*]
+    VRAM_TRIPPED --> [*]
+    REJECTED --> [*]

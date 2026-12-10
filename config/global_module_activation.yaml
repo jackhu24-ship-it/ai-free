@@ -1,0 +1,3025 @@
+version: 2.0.0
+generated_at: '2026-12-03 20:47:47'
+policy: Every canonical module has a unique module_id (0 duplicates) and zero-collision dedicated trigger phrases; broad category
+  terms live in the quick domain index.
+totals:
+  modules: 192
+  unique_module_ids: 192
+  duplicate_ids_removed: 0
+  trigger_collisions: 0
+  global_setting: 192
+  global_skill: 192
+  both: 192
+  implemented: 192
+  init_stub_only: 0
+  spec_only: 0
+modules:
+- module_id: MOD_AUTOCAD_COMPONENT_ENGINE
+  name: Mod Autocad Component Engine
+  domain: CAD_DIGITAL_TWIN
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_AUTOCAD_COMPONENT_ENGINE
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-autocad-component-engine
+  trigger_phrases:
+  - MOD_AUTOCAD_COMPONENT_ENGINE
+  - Autocad Component
+  usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
+- module_id: MOD_AUTOCAD_DRAWING_INSPECTOR
+  name: Mod Autocad Drawing Inspector
+  domain: CAD_DIGITAL_TWIN
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_AUTOCAD_DRAWING_INSPECTOR
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-autocad-drawing-inspector
+  trigger_phrases:
+  - MOD_AUTOCAD_DRAWING_INSPECTOR
+  - Autocad Drawing Inspector
+  usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
+- module_id: MOD_AUTOCAD_ROUTING
+  name: Mod Autocad Routing
+  domain: CAD_DIGITAL_TWIN
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_AUTOCAD_ROUTING
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-autocad-routing
+  trigger_phrases:
+  - MOD_AUTOCAD_ROUTING
+  - Autocad Routing
+  usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 12
+- module_id: MOD_CAD_HARNESS_ENGINE
+  name: Cad Modules
+  domain: CAD_DIGITAL_TWIN
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\cad_modules
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: cad_modules
+  trigger_phrases:
+  - MOD_CAD_HARNESS_ENGINE
+  - Cad Modules
+  - cad_modules
+  usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 56
+- module_id: MOD_CAD_SOVEREIGN_SUITE
+  name: Pg Mod Cad Sovereign Suite
+  domain: CAD_DIGITAL_TWIN
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\PG_MOD_CAD_SOVEREIGN_SUITE
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-mod-cad-sovereign-suite
+  trigger_phrases:
+  - MOD_CAD_SOVEREIGN_SUITE
+  - Cad Sovereign Suite
+  - PG_MOD_CAD_SOVEREIGN_SUITE
+  usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 27
+- module_id: MOD_HARNESS_ENGINE
+  name: Mod Harness Engine
+  domain: CAD_DIGITAL_TWIN
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_HARNESS_ENGINE
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-harness-engine
+  trigger_phrases:
+  - MOD_HARNESS_ENGINE
+  - MOD HARNESS ENGINE
+  usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: MOD_KICAD_EDA_NEXUS
+  name: Mod Kicad Eda Nexus
+  domain: CAD_DIGITAL_TWIN
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_KICAD_EDA_NEXUS
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-kicad-eda-nexus
+  trigger_phrases:
+  - MOD_KICAD_EDA_NEXUS
+  - Kicad Eda Nexus
+  usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: MOD_SOLIDWORKS_EXPORT_ENGINE
+  name: Mod Solidworks Export Engine
+  domain: CAD_DIGITAL_TWIN
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_SOLIDWORKS_EXPORT_ENGINE
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-solidworks-export-engine
+  trigger_phrases:
+  - MOD_SOLIDWORKS_EXPORT_ENGINE
+  - Solidworks Export
+  usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
+- module_id: MOD_SOLIDWORKS_PARAMETRIC_ENGINE
+  name: Mod Solidworks Parametric Engine
+  domain: CAD_DIGITAL_TWIN
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_SOLIDWORKS_PARAMETRIC_ENGINE
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-solidworks-parametric-engine
+  trigger_phrases:
+  - MOD_SOLIDWORKS_PARAMETRIC_ENGINE
+  - Solidworks Parametric
+  usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 2
+- module_id: PG-MOD-36-AUTOCAD-DOC-VAULT
+  name: Autocad Doc Vault
+  domain: CAD_DIGITAL_TWIN
+  tier: LEVEL-2-SIL-VERIFIED
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\autocad_doc_vault
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: autocad-doc-vault
+  trigger_phrases:
+  - PG-MOD-36-AUTOCAD-DOC-VAULT
+  - Autocad Doc Vault
+  - autocad_doc_vault
+  usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
+- module_id: PG-MOD-50-PCB-ENCLOSURE-V3-SS
+  name: PCB Enclosure STEP/STL Dual-Track Generator (V3-SS)
+  domain: CAD_DIGITAL_TWIN
+  tier: V3-SS-TIER
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\mod_pcb_enclosure_generator
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-pcb-enclosure-generator
+  trigger_phrases:
+  - PG-MOD-50-PCB-ENCLOSURE-V3-SS
+  - Pcb Enclosure Step
+  - PCB 外殼
+  - mod_pcb_enclosure_generator
+  usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: PG-MOD-59-INDUSTRIAL-AGENT-CAD-HAL-NEXUS
+  name: Industrial Agent Cad Hal Nexus
+  domain: CAD_DIGITAL_TWIN
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\industrial_agent_cad_hal_nexus
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: industrial-agent-cad-hal-nexus
+  trigger_phrases:
+  - PG-MOD-59-INDUSTRIAL-AGENT-CAD-HAL-NEXUS
+  - Industrial Agent Cad
+  - Industrial
+  - industrial_agent_cad_hal_nexus
+  usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-CAD-LAYOUT-PRODUCTION-ENGINE
+  name: Cad Layout Production Engine
+  domain: CAD_DIGITAL_TWIN
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\cad_layout_production_engine
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: cad-layout-production-engine
+  trigger_phrases:
+  - PG-MOD-CAD-LAYOUT-PRODUCTION-ENGINE
+  - Cad Layout Production
+  - cad_layout_production_engine
+  usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
+- module_id: PG-MOD-ECAD-MCAD-HIL-ENGINE
+  name: Ecad Mcad Hil Engine
+  domain: CAD_DIGITAL_TWIN
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\ecad_mcad_hil_engine
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: ecad-mcad-hil-engine
+  trigger_phrases:
+  - PG-MOD-ECAD-MCAD-HIL-ENGINE
+  - Ecad Mcad Hil
+  - ecad_mcad_hil_engine
+  usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
+- module_id: PG-MOD-KICAD-HIL-ENGINE
+  name: Kicad Hil Engine
+  domain: CAD_DIGITAL_TWIN
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\kicad_hil_engine
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: kicad-hil-engine
+  trigger_phrases:
+  - PG-MOD-KICAD-HIL-ENGINE
+  - Kicad Hil
+  usage_when: 需要 AutoCAD / KiCad、線束、外殼、機構或 BOM 作業時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: PG-MOD-81-COGNITIVE-LINGUA-EVOLVER
+  name: mod_cognitive_lingua_evolver
+  domain: COGNITIVE_AUTONOMOUS_LEARNING
+  tier: SS-TIER
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_cognitive_lingua_evolver
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-cognitive-lingua-evolver
+  trigger_phrases:
+  - PG-MOD-81-COGNITIVE-LINGUA-EVOLVER
+  - Mod Cognitive Lingua
+  - mod_cognitive_lingua_evolver
+  usage_when: 當任務需要此模組的專屬能力時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: M116_AUTONOMOUS_VISUAL_SERVO_GIMBAL_HIL_V1_SS
+  name: M116 Autonomous Visual Servo Gimbal Hil
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\M116_Autonomous_Visual_Servo_Gimbal_HIL
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: m116-autonomous-visual-servo-gimbal-hil
+  trigger_phrases:
+  - M116_AUTONOMOUS_VISUAL_SERVO_GIMBAL_HIL_V1_SS
+  - M116 Autonomous Visual
+  - M116_Autonomous_Visual_Servo_Gimbal_HIL
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: MOD_EMBODIED_WORLD_MODEL_ANCHOR
+  name: Mod Embodied World Model Anchor
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_embodied_world_model_anchor
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg_ultimate_blacktech
+  trigger_phrases:
+  - MOD_EMBODIED_WORLD_MODEL_ANCHOR
+  - mod embodied world model anchor
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 2
+- module_id: MOD_STM32_HIL_BRIDGE
+  name: Mod Stm32 Hil Bridge
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\mod_stm32_hil_bridge
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-stm32-hil-bridge
+  trigger_phrases:
+  - MOD_STM32_HIL_BRIDGE
+  - Stm32 Hil Bridge
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
+- module_id: MOD_VEHICLE_INTERFACE
+  name: Mod Vehicle Interface
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_vehicle_interface
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod_vehicle_interface
+  trigger_phrases:
+  - MOD_VEHICLE_INTERFACE
+  - mod vehicle interface
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 45
+- module_id: PG-MOD-14-PHYS2
+  name: Physical World Vjepa
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\physical_world_vjepa
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-physical-world-vjepa
+  trigger_phrases:
+  - PG-MOD-14-PHYS2
+  - Physical World Vjepa
+  - physical_world_vjepa
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-16-TURBO
+  name: Turbo Vla Edge
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\turbo_vla_edge
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-turbo-vla-edge
+  trigger_phrases:
+  - PG-MOD-16-TURBO
+  - Turbo Vla Edge
+  - turbo_vla_edge
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-17-COSMOS
+  name: Cosmos Physical Sandbox
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\cosmos_physical_sandbox
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: cosmos-physical-sandbox
+  trigger_phrases:
+  - PG-MOD-17-COSMOS
+  - Cosmos Physical Sandbox
+  - cosmos_physical_sandbox
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-21-THERMAL-SHIELD
+  name: Thermal Radiation Shield
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\thermal_radiation_shield
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-thermal-radiation-shield
+  trigger_phrases:
+  - PG-MOD-21-THERMAL-SHIELD
+  - Thermal Radiation Shield
+  - thermal_radiation_shield
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-23-EMBODIED-WORLD
+  name: Embodied World Model
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\embodied_world_model
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-embodied-world-model
+  trigger_phrases:
+  - PG-MOD-23-EMBODIED-WORLD
+  - embodied_world_model
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-39-WAM-PHYSICS
+  name: Mod 39 Wam Physics
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_39_WAM_PHYSICS
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-39-wam-physics
+  trigger_phrases:
+  - PG-MOD-39-WAM-PHYSICS
+  - Wam Physics
+  - MOD_39_WAM_PHYSICS
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: PG-MOD-43-REAL-HARDWARE-HIL
+  name: Real Hardware Hil
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\real_hardware_hil
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: real-hardware-hil
+  trigger_phrases:
+  - PG-MOD-43-REAL-HARDWARE-HIL
+  - Real Hardware Hil
+  - real_hardware_hil
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: PG-MOD-45-VEHICLE-INTERFACE
+  name: Mod 45 Vehicle Interface
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_45_VEHICLE_INTERFACE
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-mod-45-vehicle-interface
+  trigger_phrases:
+  - PG-MOD-45-VEHICLE-INTERFACE
+  - MOD_45_VEHICLE_INTERFACE
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 12
+- module_id: PG-MOD-46-VEHICLE-CAN-EMC-HIL
+  name: Vehicle Can Emc Hil
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\vehicle_can_emc_hil
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: vehicle-can-emc-hil
+  trigger_phrases:
+  - PG-MOD-46-VEHICLE-CAN-EMC-HIL
+  - Vehicle Can Emc
+  - vehicle_can_emc_hil
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
+- module_id: PG-MOD-60-HIL-TRIBRAIN-MCP-V2
+  name: Hil Tribrain Mcp V2
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\hil_tribrain_mcp_v2
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: hil-tribrain-mcp-v2
+  trigger_phrases:
+  - PG-MOD-60-HIL-TRIBRAIN-MCP-V2
+  - Hil Tribrain Mcp
+  - hil_tribrain_mcp_v2
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-62-ROBOTICS-ECOSYSTEM-2049
+  name: Robotics Ecosystem 2049
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\robotics_ecosystem_2049
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: robotics-ecosystem-2049
+  trigger_phrases:
+  - PG-MOD-62-ROBOTICS-ECOSYSTEM-2049
+  - Robotics Ecosystem 2049
+  - robotics_ecosystem_2049
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 7
+- module_id: PG-MOD-84-VNA-PHY-ORACLE
+  name: VNA Physical-Layer Impedance, Dual-Topology Routing & SRF Defense Engine
+  domain: EDGE_PHYSICS
+  tier: SS-TIER
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\mod_vna_phy_impedance
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-vna-phy-impedance
+  trigger_phrases:
+  - PG-MOD-84-VNA-PHY-ORACLE
+  - Vna Physical Layer
+  - mod_vna_phy_impedance
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
+- module_id: PG-MOD-85-MASYAF-EXECUTION-COUNTER
+  name: Masyaf Execution Counter & XPBD Shockwave Kernel
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_masyaf_execution_counter
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-masyaf-execution-counter
+  trigger_phrases:
+  - PG-MOD-85-MASYAF-EXECUTION-COUNTER
+  - MOD_MASYAF_EXECUTION_COUNTER
+  - Masyaf Execution Counter
+  - 馬西亞夫反擊處決
+  - XPBD 繩索衝擊波
+  usage_when: 需要 4D 反擊處決運動學、Root/關節解耦阻尼、XPBD 繩索張力與雪塵衝擊波時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: PG-MOD-ARDUINO-CAN-BRIDGE
+  name: Arduino Can Bridge
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\arduino_can_bridge
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: arduino-can-bridge
+  trigger_phrases:
+  - PG-MOD-ARDUINO-CAN-BRIDGE
+  - Arduino Can Bridge
+  - arduino_can_bridge
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: PG-MOD-EMBODIED-SYNAPSE-ENGINE
+  name: Embodied Synapse Engine
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\embodied_synapse_engine
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: embodied-synapse-engine
+  trigger_phrases:
+  - PG-MOD-EMBODIED-SYNAPSE-ENGINE
+  - Embodied Synapse
+  - embodied_synapse_engine
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 27
+- module_id: PG-MOD-PHYS-ACTUATED-AUTONOMY
+  name: Physical Actuated Autonomy
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2-NEURO-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\physical_actuated_autonomy
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: physical-actuated-autonomy
+  trigger_phrases:
+  - PG-MOD-PHYS-ACTUATED-AUTONOMY
+  - Physical Actuated Autonomy
+  - physical_actuated_autonomy
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
+- module_id: PG-MOD-PHYSICS-LORA-HEALING
+  name: Physics Lora Healing
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\physics_lora_healing
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: physics-lora-healing
+  trigger_phrases:
+  - PG-MOD-PHYSICS-LORA-HEALING
+  - Physics Lora Healing
+  - physics_lora_healing
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: PG-MOD-PMSM-MOTOR-FOC-ENGINE
+  name: Pmsm Motor Foc Engine
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\pmsm_motor_foc_engine
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pmsm-motor-foc-engine
+  trigger_phrases:
+  - PG-MOD-PMSM-MOTOR-FOC-ENGINE
+  - Pmsm Motor Foc
+  - pmsm_motor_foc_engine
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
+- module_id: PG-MOD-SENSOR-COSMOS-DREAM
+  name: Sensor Cosmos Dream
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\sensor_cosmos_dream
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-sensor-cosmos-dream
+  trigger_phrases:
+  - PG-MOD-SENSOR-COSMOS-DREAM
+  - Sensor Cosmos Dream
+  - sensor_cosmos_dream
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
+- module_id: PG-MOD-THERMAL-LOOP
+  name: Thermal Loop Engine
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\thermal_loop_engine
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: thermal-loop-engine
+  trigger_phrases:
+  - PG-MOD-THERMAL-LOOP
+  - Thermal Loop
+  - thermal_loop_engine
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
+- module_id: KNOWLEDGE_INGESTION_PIPELINE
+  name: Knowledge Ingestion Pipeline
+  domain: FACTORY_KNOWLEDGE
+  tier: LEVEL-2
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\knowledge_ingestion_pipeline
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: knowledge-ingestion-pipeline
+  trigger_phrases:
+  - KNOWLEDGE_INGESTION_PIPELINE
+  - Knowledge Ingestion Pipeline
+  - Knowledge
+  usage_when: 需要建置新模組、撰寫規格白皮書、賽事合規或文書排版時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
+- module_id: MOD_74_MACRO_TOPOLOGY_COMPACTOR
+  name: Mod 74 Macro Topology Compactor
+  domain: FACTORY_KNOWLEDGE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_74_macro_topology_compactor
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod_74_macro_topology_compactor
+  trigger_phrases:
+  - MOD_74_MACRO_TOPOLOGY_COMPACTOR
+  - Macro Topology Compactor
+  usage_when: 需要建置新模組、撰寫規格白皮書、賽事合規或文書排版時
+  implementation_status: IMPLEMENTED
+  code_file_count: 16
+- module_id: MOD_SPEC_FIRST_GENERATOR
+  name: Mod Spec First Generator
+  domain: FACTORY_KNOWLEDGE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_spec_first_generator
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-spec-first-generator
+  trigger_phrases:
+  - MOD_SPEC_FIRST_GENERATOR
+  - Spec First Generator
+  usage_when: 需要建置新模組、撰寫規格白皮書、賽事合規或文書排版時
+  implementation_status: IMPLEMENTED
+  code_file_count: 13
+- module_id: PG-MOD-65-SKILL-DISTILLER-REVERSE-LEARNING
+  name: Skill Distiller Reverse Learning
+  domain: FACTORY_KNOWLEDGE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\skill_distiller_reverse_learning
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: skill-distiller-reverse-learning
+  trigger_phrases:
+  - PG-MOD-65-SKILL-DISTILLER-REVERSE-LEARNING
+  - Skill Distiller Reverse
+  - skill_distiller_reverse_learning
+  usage_when: 需要建置新模組、撰寫規格白皮書、賽事合規或文書排版時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
+- module_id: PG-MOD-FACTORY
+  name: Module Sovereign Fabricator
+  domain: FACTORY_KNOWLEDGE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\module_sovereign_fabricator
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-module-sovereign-fabricator
+  trigger_phrases:
+  - PG-MOD-FACTORY
+  - Sovereign Fabricator
+  - module_sovereign_fabricator
+  usage_when: 需要建置新模組、撰寫規格白皮書、賽事合規或文書排版時
+  implementation_status: IMPLEMENTED
+  code_file_count: 13
+- module_id: PG-MOD-S-TIER-REPORT-ENGINE
+  name: S Tier Report Engine
+  domain: FACTORY_KNOWLEDGE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\s_tier_report_engine
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: s-tier-report-engine
+  trigger_phrases:
+  - PG-MOD-S-TIER-REPORT-ENGINE
+  - s_tier_report_engine
+  usage_when: 需要建置新模組、撰寫規格白皮書、賽事合規或文書排版時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
+- module_id: MOD_73_PITCH_ENGINE
+  name: Mod 73 Pitch Engine
+  domain: HUD_PITCH_PROVOST
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_73_pitch_engine
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod_73_pitch_engine
+  trigger_phrases:
+  - MOD_73_PITCH_ENGINE
+  - mod 73 pitch engine
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 13
+- module_id: MOD_AI_MUSIC_VIDEO_PIPELINE
+  name: Mod Ai Music Video Pipeline
+  domain: HUD_PITCH_PROVOST
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_ai_music_video_pipeline
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-ai-music-video-pipeline
+  trigger_phrases:
+  - MOD_AI_MUSIC_VIDEO_PIPELINE
+  - Music Video Pipeline
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
+- module_id: MOD_CINEMA_HOLLYWOOD_EXT
+  name: Cinema Extension
+  domain: HUD_PITCH_PROVOST
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\cinema_extension
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: cinema_extension
+  trigger_phrases:
+  - MOD_CINEMA_HOLLYWOOD_EXT
+  - Cinema Extension
+  - cinema_extension
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 16
+- module_id: MOD_TELEPROMPTER_3D
+  name: Mod Teleprompter 3D
+  domain: HUD_PITCH_PROVOST
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_teleprompter_3d
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-teleprompter-3d
+  trigger_phrases:
+  - MOD_TELEPROMPTER_3D
+  - mod teleprompter 3d
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
+- module_id: MOD_TYPOGRAPHY_BRIDGE
+  name: Mod Typography Bridge
+  domain: HUD_PITCH_PROVOST
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_typography_bridge
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-typography-bridge
+  trigger_phrases:
+  - MOD_TYPOGRAPHY_BRIDGE
+  - Typography Bridge
+  - Typography
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
+- module_id: MOD_VIDEO_RENDER_ENGINE
+  name: Mod Video Render Engine
+  domain: HUD_PITCH_PROVOST
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_VIDEO_RENDER_ENGINE
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-video-render-engine
+  trigger_phrases:
+  - MOD_VIDEO_RENDER_ENGINE
+  - Video Render
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 2
+- module_id: M_Cinematic_Blossom_Pruning_Wisdom
+  name: m_cinematic_blossom_pruning_wisdom
+  domain: HUD_PITCH_PROVOST
+  tier: SS-TIER
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\M_Cinematic_Blossom_Pruning_Wisdom
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: m-cinematic-blossom-pruning-wisdom
+  trigger_phrases:
+  - M_Cinematic_Blossom_Pruning_Wisdom
+  - Cinematic Blossom Pruning
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
+- module_id: M_Cinematic_Custom_Scene
+  name: m_cinematic_custom_scene
+  domain: HUD_PITCH_PROVOST
+  tier: SS-TIER
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\M_Cinematic_Custom_Scene
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: m-cinematic-custom-scene
+  trigger_phrases:
+  - M_Cinematic_Custom_Scene
+  - Cinematic Custom Scene
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-19-CINEMA
+  name: Web 3D Cinema Director
+  domain: HUD_PITCH_PROVOST
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\web_3d_cinema_director
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-web-3d-cinema-director
+  trigger_phrases:
+  - PG-MOD-19-CINEMA
+  - Web Cinema Director
+  - web_3d_cinema_director
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 11
+- module_id: PG-MOD-20-CINEMA2
+  name: Web 3D Cinema Packaging
+  domain: HUD_PITCH_PROVOST
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\web_3d_cinema_packaging
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-web-3d-cinema-packaging
+  trigger_phrases:
+  - PG-MOD-20-CINEMA2
+  - Web Cinema Packaging
+  - web_3d_cinema_packaging
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 11
+- module_id: PG-MOD-42-SOVEREIGN-DEVSEC-CINEMA
+  name: Sovereign Devsec Cinema Ss
+  domain: HUD_PITCH_PROVOST
+  tier: SS-TIER
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\sovereign_devsec_cinema_ss
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: sovereign-devsec-cinema-ss
+  trigger_phrases:
+  - PG-MOD-42-SOVEREIGN-DEVSEC-CINEMA
+  - Sovereign Devsec Cinema
+  - sovereign_devsec_cinema_ss
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: PG-MOD-47-TELEMETRY-DASHBOARD
+  name: Mod 47 Telemetry Dashboard
+  domain: HUD_PITCH_PROVOST
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_47_TELEMETRY_DASHBOARD
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-telemetry-dashboard
+  trigger_phrases:
+  - PG-MOD-47-TELEMETRY-DASHBOARD
+  - Telemetry Dashboard
+  - MOD_47_TELEMETRY_DASHBOARD
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
+- module_id: PG-MOD-53-PPT-LAYOUT-SANITIZER
+  name: ppt_layout_sanitizer
+  domain: HUD_PITCH_PROVOST
+  tier: S-TIER-ASIL-D-ZDR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\ppt_layout_sanitizer
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: ppt-layout-sanitizer
+  trigger_phrases:
+  - PG-MOD-53-PPT-LAYOUT-SANITIZER
+  - Ppt Layout Sanitizer
+  - ppt_layout_sanitizer
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 10
+- module_id: PG-MOD-MISSION-DASHBOARD
+  name: Mission Dashboard
+  domain: HUD_PITCH_PROVOST
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mission_dashboard
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mission_dashboard
+  trigger_phrases:
+  - PG-MOD-MISSION-DASHBOARD
+  - Mission Dashboard
+  - mission_dashboard
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-PITCH-ENGINE
+  name: Pitch Engine
+  domain: HUD_PITCH_PROVOST
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\pitch_engine
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod_73_pitch_engine
+  trigger_phrases:
+  - PG-MOD-PITCH-ENGINE
+  - pitch_engine
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
+- module_id: PG-MOD-TELEPROMPTER-STREAMER
+  name: Teleprompter Streamer
+  domain: HUD_PITCH_PROVOST
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\teleprompter_streamer
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-teleprompter-streamer
+  trigger_phrases:
+  - PG-MOD-TELEPROMPTER-STREAMER
+  - Teleprompter Streamer
+  - teleprompter_streamer
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-UNIFIED-MISSION-COMMAND-DASHBOARD
+  name: Unified Mission Command Dashboard
+  domain: HUD_PITCH_PROVOST
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\unified_mission_command_dashboard
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: unified-mission-command-dashboard
+  trigger_phrases:
+  - PG-MOD-UNIFIED-MISSION-COMMAND-DASHBOARD
+  - Unified Mission Command
+  - unified_mission_command_dashboard
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-VIDEO-AFTERMATH-STUDIO
+  name: Sovereign 60FPS Video Storyboard, Vector Forensics Renderer, and 80% Title-Safe Typography Gate
+  domain: HUD_PITCH_PROVOST
+  tier: SS-TIER
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\aftermath_demo_video_engine
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: aftermath-demo-video-engine
+  trigger_phrases:
+  - PG-MOD-VIDEO-AFTERMATH-STUDIO
+  - Sovereign 60Fps Video
+  - aftermath_demo_video_engine
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: VERIFISUIT_DEMO_VIDEO_ENGINE
+  name: Verifisuit Demo Video Engine
+  domain: HUD_PITCH_PROVOST
+  tier: LEVEL-2
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\verifisuit_demo_video_engine
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: verifisuit-demo-video-engine
+  trigger_phrases:
+  - VERIFISUIT_DEMO_VIDEO_ENGINE
+  - Verifisuit Demo Video
+  - Verifisuit
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
+- module_id: mod_blossom_pruning_wisdom
+  name: mod_blossom_pruning_wisdom
+  domain: HUD_PITCH_PROVOST
+  tier: SS-TIER
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_blossom_pruning_wisdom
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-blossom-pruning-wisdom
+  trigger_phrases:
+  - mod_blossom_pruning_wisdom
+  - Mod Blossom Pruning
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-82-SPACE-AI-INFOMOTION-LEARNER
+  name: mod_space_ai_infomotion_learner
+  domain: INFOMOTION_SPACE_THERMAL_ENGINE
+  tier: SS-TIER-ULTIMATE
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_space_ai_infomotion_learner
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-space-ai-infomotion-learner
+  trigger_phrases:
+  - PG-MOD-82-SPACE-AI-INFOMOTION-LEARNER
+  - Mod Space Infomotion
+  - mod_space_ai_infomotion_learner
+  usage_when: 當任務需要此模組的專屬能力時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
+- module_id: M112_Bilateral_Force_Safety_Fuse
+  name: M112 Bilateral Force Safety Fuse
+  domain: ORCHESTRATOR
+  tier: LEVEL2-ASIL-D
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\M112_Bilateral_Force_Safety_Fuse
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: m112-bilateral-force-safety-fuse
+  trigger_phrases:
+  - M112_Bilateral_Force_Safety_Fuse
+  - M112 Bilateral Force
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: M115_SOVEREIGN_OMNI_AEGIS_V3_SS
+  name: M115 Sovereign Omni Aegis
+  domain: ORCHESTRATOR
+  tier: SS-TIER
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\M115_Sovereign_Omni_Aegis
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: m115-sovereign-omni-aegis
+  trigger_phrases:
+  - M115_SOVEREIGN_OMNI_AEGIS_V3_SS
+  - M115 Sovereign Omni
+  - M115_Sovereign_Omni_Aegis
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: MOD_4D_SPATIAL_ANCHOR
+  name: Mod 4D Spatial Anchor
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_4d_spatial_anchor
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-4d-spatial-anchor
+  trigger_phrases:
+  - MOD_4D_SPATIAL_ANCHOR
+  - Spatial Anchor
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
+- module_id: MOD_72_RAPID_STRIKE
+  name: Mod 72 Rapid Strike
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_72_rapid_strike
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-72-rapid-strike
+  trigger_phrases:
+  - MOD_72_RAPID_STRIKE
+  - Rapid Strike
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 27
+- module_id: MOD_75_PROVOST_MARSHAL
+  name: Mod 75 Provost Marshal
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_75_provost_marshal
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-75-provost-marshal
+  trigger_phrases:
+  - MOD_75_PROVOST_MARSHAL
+  - Provost Marshal
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 7
+- module_id: MOD_77_ROLE_GATE_SENTINEL
+  name: Mod 77 Role Gate Sentinel
+  domain: ORCHESTRATOR
+  tier: LEVEL-2
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\MOD_77_ROLE_GATE_SENTINEL
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-mod-77-role-gate-sentinel
+  trigger_phrases:
+  - MOD_77_ROLE_GATE_SENTINEL
+  - MOD 77 ROLE GATE SENTINEL
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
+- module_id: MOD_ADVERSARIAL_SWARM_INJECTION
+  name: Mod Adversarial Swarm Injection
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_adversarial_swarm_injection
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: adversarial_swarm
+  trigger_phrases:
+  - MOD_ADVERSARIAL_SWARM_INJECTION
+  - Adversarial Swarm Injection
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: MOD_AGENTIC_KYC_FORENSICS
+  name: Mod Agentic Kyc Forensics
+  domain: ORCHESTRATOR
+  tier: LEVEL-2
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\MOD_AGENTIC_KYC_FORENSICS
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-agentic-kyc-forensics
+  trigger_phrases:
+  - MOD_AGENTIC_KYC_FORENSICS
+  - Agentic Kyc Forensics
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 2
+- module_id: MOD_AGENTIC_SWARM_SRE
+  name: Mod Agentic Swarm Sre
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_agentic_swarm_sre
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-agentic-swarm-sre
+  trigger_phrases:
+  - MOD_AGENTIC_SWARM_SRE
+  - Agentic Swarm Sre
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
+- module_id: MOD_AGENTIC_SYNTHESIZER
+  name: Mod Agentic Synthesizer
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_agentic_synthesizer
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-agentic-synthesizer
+  trigger_phrases:
+  - MOD_AGENTIC_SYNTHESIZER
+  - Agentic Synthesizer
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: MOD_AGENT_DESKTOP_AX_CORE_V5_SS
+  name: Mod Agent Desktop Ax Core
+  domain: ORCHESTRATOR
+  tier: SS-TIER
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_agent_desktop_ax_core
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-agent-desktop-ax-core
+  trigger_phrases:
+  - MOD_AGENT_DESKTOP_AX_CORE_V5_SS
+  - Agent Desktop
+  - mod_agent_desktop_ax_core
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 13
+- module_id: MOD_AGENT_DESKTOP_DIORAMA_4D
+  name: Mod Agent Desktop Diorama 4D
+  domain: ORCHESTRATOR
+  tier: LEVEL-2
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\mod_agent_desktop_diorama_4d
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-agent-desktop-diorama-4d
+  trigger_phrases:
+  - MOD_AGENT_DESKTOP_DIORAMA_4D
+  - Agent Desktop Diorama
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
+- module_id: MOD_ALEXA_MCP_SERVER
+  name: Mod Alexa Mcp Server
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_alexa_mcp_server
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-alexa-mcp-server
+  trigger_phrases:
+  - MOD_ALEXA_MCP_SERVER
+  - Alexa Mcp Server
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
+- module_id: MOD_AMD_RAG_NEXUS_CORE
+  name: Mod Amd Rag Nexus Core
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_amd_rag_nexus_core
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-amd-rag-nexus-core
+  trigger_phrases:
+  - MOD_AMD_RAG_NEXUS_CORE
+  - Amd Rag Nexus
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
+- module_id: MOD_ARC_PRIZE_AGI3_ENGINE
+  name: Mod Arc Prize Agi3 Engine
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_arc_prize_agi3_engine
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-arc-prize-agi3-engine
+  trigger_phrases:
+  - MOD_ARC_PRIZE_AGI3_ENGINE
+  - Arc Prize Agi3
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
+- module_id: MOD_AUTONOMOUS_HACKATHON_DIRECTOR
+  name: Mod Autonomous Hackathon Director
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_autonomous_hackathon_director
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: hackathon_director
+  trigger_phrases:
+  - MOD_AUTONOMOUS_HACKATHON_DIRECTOR
+  - Autonomous Hackathon Director
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: MOD_C1_UI_TELEMETRY_BRIDGE
+  name: Mod C1 Ui Telemetry Bridge
+  domain: ORCHESTRATOR
+  tier: LEVEL-2
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\MOD_C1_UI_TELEMETRY_BRIDGE
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-c1-ui-telemetry-bridge
+  trigger_phrases:
+  - MOD_C1_UI_TELEMETRY_BRIDGE
+  - Telemetry Bridge
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: MOD_CHI_BENCH_HEALTHCARE_AGENT
+  name: Mod Chi Bench Healthcare Agent
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_chi_bench_healthcare_agent
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-chi-bench-healthcare-agent
+  trigger_phrases:
+  - MOD_CHI_BENCH_HEALTHCARE_AGENT
+  - Chi Bench Healthcare
+  - 醫療生醫
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
+- module_id: MOD_CHRONO_PREDICTIVE_SHIELD
+  name: Mod Chrono Predictive Shield
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_chrono_predictive_shield
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: chrono_predictive_shield
+  trigger_phrases:
+  - MOD_CHRONO_PREDICTIVE_SHIELD
+  - Chrono Predictive Shield
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: MOD_COGNITIVE_EVOLUTION_40
+  name: Mod Cognitive Evolution 40
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_cognitive_evolution_40
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod_cognitive_evolution_40
+  trigger_phrases:
+  - MOD_COGNITIVE_EVOLUTION_40
+  - Cognitive Evolution
+  - Cognitive
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 47
+- module_id: MOD_CORTENSOR_AGENTIC_SDK
+  name: Mod Cortensor Agentic Sdk
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_cortensor_agentic_sdk
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod_cortensor_agentic_sdk
+  trigger_phrases:
+  - MOD_CORTENSOR_AGENTIC_SDK
+  - Cortensor Agentic Sdk
+  - Cortensor
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: MOD_CROSS_DOMAIN_SYNTHESIS_ENGINE
+  name: Mod Cross Domain Synthesis Engine
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_CROSS_DOMAIN_SYNTHESIS_ENGINE
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-cross-domain-synthesis-engine
+  trigger_phrases:
+  - MOD_CROSS_DOMAIN_SYNTHESIS_ENGINE
+  - Cross Domain Synthesis
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: MOD_ENV_CHASSIS_BUS
+  name: Mod Env Chassis Bus
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_ENV_CHASSIS_BUS
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-env-chassis-bus
+  trigger_phrases:
+  - MOD_ENV_CHASSIS_BUS
+  - Env Chassis Bus
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: MOD_FUSED_KERNEL_CORE
+  name: Mod Fused Kernel Core
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_FUSED_KERNEL_CORE
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-fused-kernel-core
+  trigger_phrases:
+  - MOD_FUSED_KERNEL_CORE
+  - Fused Kernel
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
+- module_id: MOD_GEMMA4_CODING_AGENT
+  name: Mod Gemma4 Coding Agent
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_gemma4_coding_agent
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-gemma4-coding-agent
+  trigger_phrases:
+  - MOD_GEMMA4_CODING_AGENT
+  - Gemma4 Coding Agent
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
+- module_id: MOD_GLOBAL_NO1_SUPREMACY
+  name: Mod Global No1 Supremacy
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_global_no1_supremacy
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod_global_no1_supremacy
+  trigger_phrases:
+  - MOD_GLOBAL_NO1_SUPREMACY
+  - Global No1 Supremacy
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 34
+- module_id: MOD_JARVIS_DESK_VISION_MODE
+  name: Mod Jarvis Desk Vision Mode
+  domain: ORCHESTRATOR
+  tier: LEVEL-2
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\mod_jarvis_desk_vision_mode
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-jarvis-desk-vision-mode
+  trigger_phrases:
+  - MOD_JARVIS_DESK_VISION_MODE
+  - Jarvis Desk Vision
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
+- module_id: MOD_LLM_FINGERPRINT_CLASSIFIER
+  name: Mod Llm Fingerprint Classifier
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_llm_fingerprint_classifier
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-llm-fingerprint-classifier
+  trigger_phrases:
+  - MOD_LLM_FINGERPRINT_CLASSIFIER
+  - Llm Fingerprint Classifier
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
+- module_id: MOD_MOZILLA_OTARI_GATEWAY
+  name: Mod Mozilla Otari Gateway
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_mozilla_otari_gateway
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod_mozilla_otari_gateway
+  trigger_phrases:
+  - MOD_MOZILLA_OTARI_GATEWAY
+  - Mozilla Otari Gateway
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: MOD_NEURAL_GRAVITY_MANIFOLD
+  name: Mod Neural Gravity Manifold
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_neural_gravity_manifold
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: neural_gravity_manifold
+  trigger_phrases:
+  - MOD_NEURAL_GRAVITY_MANIFOLD
+  - Neural Gravity Manifold
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: MOD_OMNI_CONTEST_CREATIVE_ENGINE
+  name: Mod Omni Contest Creative Engine
+  domain: ORCHESTRATOR
+  tier: SS-TIER
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_OMNI_CONTEST_CREATIVE_ENGINE
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-omni-contest-creative-engine
+  trigger_phrases:
+  - MOD_OMNI_CONTEST_CREATIVE_ENGINE
+  - Omni Contest Creative
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
+- module_id: MOD_OMNI_HAND_BRIDGE
+  name: Phantom Omni Hand
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\phantom_omni_hand
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: phantom_omni_hand
+  trigger_phrases:
+  - MOD_OMNI_HAND_BRIDGE
+  - Phantom Omni Hand
+  - phantom_omni_hand
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 11
+- module_id: MOD_OPERATION_SOVEREIGN_DOMINION
+  name: Mod Operation Sovereign Dominion
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_operation_sovereign_dominion
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: operation_sovereign_dominion
+  trigger_phrases:
+  - MOD_OPERATION_SOVEREIGN_DOMINION
+  - Operation Sovereign Dominion
+  - Operation
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: MOD_PHANTOM_SOVEREIGN_APEX_SS
+  name: Mod Phantom Sovereign Apex Ss
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_PHANTOM_SOVEREIGN_APEX_SS
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-phantom-sovereign-apex-ss
+  trigger_phrases:
+  - MOD_PHANTOM_SOVEREIGN_APEX_SS
+  - Phantom Sovereign Apex
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: MOD_PIPELINE_DUAL_STREAM
+  name: Mod Pipeline Dual Stream
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_pipeline_dual_stream
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-pipeline-dual-stream
+  trigger_phrases:
+  - MOD_PIPELINE_DUAL_STREAM
+  - Pipeline Dual Stream
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
+- module_id: MOD_PURE_RL_ADVERSARIAL_SWARM
+  name: Mod Pure Rl Adversarial Swarm
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_pure_rl_adversarial_swarm
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-pure-rl-adversarial-swarm
+  trigger_phrases:
+  - MOD_PURE_RL_ADVERSARIAL_SWARM
+  - Pure Adversarial Swarm
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 2
+- module_id: MOD_QUANTUM_CIRCUIT_COMPILER
+  name: Mod Quantum Circuit Compiler
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_quantum_circuit_compiler
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-quantum-circuit-compiler
+  trigger_phrases:
+  - MOD_QUANTUM_CIRCUIT_COMPILER
+  - Quantum Circuit Compiler
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
+- module_id: MOD_QUANTUM_SWARM_ROUTER
+  name: Mod Quantum Swarm Router
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_quantum_swarm_router
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-quantum-swarm-router
+  trigger_phrases:
+  - MOD_QUANTUM_SWARM_ROUTER
+  - Quantum Swarm Router
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: MOD_SOLANA_DVP_FSM
+  name: Mod Solana Dvp Fsm
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_solana_dvp_fsm
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-solana-dvp-fsm
+  trigger_phrases:
+  - MOD_SOLANA_DVP_FSM
+  - Solana Dvp Fsm
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
+- module_id: MOD_SPLUNK_TELEMETRY_BRIDGE
+  name: Mod Splunk Telemetry Bridge
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_SPLUNK_TELEMETRY_BRIDGE
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-splunk-telemetry-bridge
+  trigger_phrases:
+  - MOD_SPLUNK_TELEMETRY_BRIDGE
+  - Splunk Telemetry Bridge
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
+- module_id: MOD_SYNAPSE_QUANTUM_ENTANGLEMENT
+  name: Mod Synapse Quantum Entanglement
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_synapse_quantum_entanglement
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: synapse_quantum_entanglement
+  trigger_phrases:
+  - MOD_SYNAPSE_QUANTUM_ENTANGLEMENT
+  - Synapse Quantum Entanglement
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: MOD_TELEMETRY_VRAM_GUARD
+  name: Mod Telemetry Vram Guard
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_TELEMETRY_VRAM_GUARD
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-telemetry-vram-guard
+  trigger_phrases:
+  - MOD_TELEMETRY_VRAM_GUARD
+  - Telemetry Vram Guard
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 15
+- module_id: MOD_TENSOR_FUSION_VORTEX
+  name: Mod Tensor Fusion Vortex
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_tensor_fusion_vortex
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: tensor_vortex
+  trigger_phrases:
+  - MOD_TENSOR_FUSION_VORTEX
+  - Tensor Fusion Vortex
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: MOD_TERRAIN_FLORA_DYN
+  name: Mod Terrain Flora Dyn
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_TERRAIN_FLORA_DYN
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-terrain-flora-dyn
+  trigger_phrases:
+  - MOD_TERRAIN_FLORA_DYN
+  - Terrain Flora Dynamics
+  - 地形植物動力
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
+- module_id: MOD_TEST_TIME_COMPUTE_ROUTER
+  name: Mod Test Time Compute Router
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_test_time_compute_router
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg_ultimate_blacktech
+  trigger_phrases:
+  - MOD_TEST_TIME_COMPUTE_ROUTER
+  - Test Time Compute
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 2
+- module_id: MOD_TITANPAY_CORE
+  name: Mod Titanpay Core
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_titanpay_core
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-titanpay-core
+  trigger_phrases:
+  - MOD_TITANPAY_CORE
+  - mod titanpay core
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
+- module_id: MOD_TYPESETTING_SCROLL
+  name: Mod Typesetting Scroll
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_typesetting_scroll
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod_typesetting_scroll
+  trigger_phrases:
+  - MOD_TYPESETTING_SCROLL
+  - Typesetting Scroll
+  - Typesetting
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 47
+- module_id: PG-MOD-00-SOVEREIGN-CNS-CHARTER
+  name: Sovereign Cns Charter Bootloader
+  domain: ORCHESTRATOR
+  tier: P0-SOVEREIGN-CONSTITUTION
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\sovereign_cns_charter_bootloader
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: sovereign-cns-charter-bootloader
+  trigger_phrases:
+  - PG-MOD-00-SOVEREIGN-CNS-CHARTER
+  - Sovereign Cns Charter
+  - sovereign_cns_charter_bootloader
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
+- module_id: PG-MOD-15-FORCE
+  name: Force Tactile Sandbox
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\force_tactile_sandbox
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-force-tactile-sandbox
+  trigger_phrases:
+  - PG-MOD-15-FORCE
+  - Force Tactile Sandbox
+  - force_tactile_sandbox
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-18-EYE
+  name: Spatial Vision Eye
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\spatial_vision_eye
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-spatial-eye
+  trigger_phrases:
+  - PG-MOD-18-EYE
+  - Spatial Vision Eye
+  - spatial_vision_eye
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-26-TOKEN-SWARM
+  name: Hybrid Token Swarm
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\hybrid_token_swarm
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: hybrid-token-swarm
+  trigger_phrases:
+  - PG-MOD-26-TOKEN-SWARM
+  - Hybrid Token Swarm
+  - hybrid_token_swarm
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 21
+- module_id: PG-MOD-27-MACRO-CLOSURE
+  name: Global Macro Integration
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\global_macro_integration
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-global-macro-integration
+  trigger_phrases:
+  - PG-MOD-27-MACRO-CLOSURE
+  - Global Macro Integration
+  - global_macro_integration
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 12
+- module_id: PG-MOD-28
+  name: Abudhabi Health Edge Guard
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\abudhabi_health_edge_guard
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: abudhabi-health-edge-guard
+  trigger_phrases:
+  - PG-MOD-28
+  - Abudhabi Health Edge Guard
+  - 阿布達比醫療邊緣
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-29-MOLD
+  name: Mod Mold Engine
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_MOLD_ENGINE
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-mold-engine
+  trigger_phrases:
+  - PG-MOD-29-MOLD
+  - MOD_MOLD_ENGINE
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
+- module_id: PG-MOD-29-SELF-EVOLVE
+  name: Autonomous Self Play Evolver
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\autonomous_self_play_evolver
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: autonomous_self_play_evolver
+  trigger_phrases:
+  - PG-MOD-29-SELF-EVOLVE
+  - Autonomous Self Play
+  - autonomous_self_play_evolver
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-31-DYNAMIC-DIAGRAM
+  name: Dynamic Interactive Diagram & 4K Billboard Pro Studio Engine
+  domain: ORCHESTRATOR
+  tier: SS-TIER
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\dynamic_diagram_engine
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: dynamic-diagram-engine
+  trigger_phrases:
+  - PG-MOD-31-DYNAMIC-DIAGRAM
+  - Dynamic Interactive Diagram Engine
+  - 動態互動圖表引擎
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 11
+- module_id: PG-MOD-37-OPTO-ELECTRO-COUPLING
+  name: Mod Opto Electro Coupling
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_OPTO_ELECTRO_COUPLING
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-opto-electro-coupling
+  trigger_phrases:
+  - PG-MOD-37-OPTO-ELECTRO-COUPLING
+  - Opto Electro Coupling
+  - MOD_OPTO_ELECTRO_COUPLING
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-37-POSE-PRIOR-ENGINE
+  name: Pose Prior Control Engine
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\pose_prior_control_engine
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pose-prior-control-engine
+  trigger_phrases:
+  - PG-MOD-37-POSE-PRIOR-ENGINE
+  - Pose Prior Control
+  - pose_prior_control_engine
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 7
+- module_id: PG-MOD-38-ATMOS-PHYS-FIELD
+  name: Mod Atmos Phys Field
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_ATMOS_PHYS_FIELD
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-atmos-phys-field
+  trigger_phrases:
+  - PG-MOD-38-ATMOS-PHYS-FIELD
+  - Atmos Phys Field
+  - MOD_ATMOS_PHYS_FIELD
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 16
+- module_id: PG-MOD-40-SOVEREIGN-AI-AUTONOMY
+  name: Sovereign Ai Autonomy
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\sovereign_ai_autonomy
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: sovereign-ai-autonomy
+  trigger_phrases:
+  - PG-MOD-40-SOVEREIGN-AI-AUTONOMY
+  - Sovereign Autonomy
+  - sovereign_ai_autonomy
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 7
+- module_id: PG-MOD-40-TERNARY-KERNEL
+  name: Mod 40 Ternary Kernel
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_40_TERNARY_KERNEL
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-mod-40-ternary-kernel
+  trigger_phrases:
+  - PG-MOD-40-TERNARY-KERNEL
+  - Ternary Kernel
+  - MOD_40_TERNARY_KERNEL
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: PG-MOD-41-RLVR-REASONER
+  name: Mod 41 Rlvr Reasoner
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_41_RLVR_REASONER
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-41-rlvr-reasoner
+  trigger_phrases:
+  - PG-MOD-41-RLVR-REASONER
+  - Rlvr Reasoner
+  - MOD_41_RLVR_REASONER
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: PG-MOD-43-SOVEREIGN-SSOT-CROSSING-V2-SS
+  name: Sovereign Ssot Crossing
+  domain: ORCHESTRATOR
+  tier: SS-TIER
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\sovereign_ssot_crossing
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: sovereign-ssot-crossing
+  trigger_phrases:
+  - PG-MOD-43-SOVEREIGN-SSOT-CROSSING-V2-SS
+  - Sovereign Ssot Crossing
+  - sovereign_ssot_crossing
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: PG-MOD-47-AUTO-SUBMISSION-MATRIX
+  name: Global Hackathon Auto Submission Matrix
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\global_hackathon_auto_submission_matrix
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: auto_submit
+  trigger_phrases:
+  - PG-MOD-47-AUTO-SUBMISSION-MATRIX
+  - Global Hackathon Auto
+  - global_hackathon_auto_submission_matrix
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 11
+- module_id: PG-MOD-48-CHLOE-CONTEXT-DUB
+  name: M320 Chloe Context Dub
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SIL-VERIFIED
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\M320_CHLOE_CONTEXT_DUB
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: phantom-m320-chloe-context-dub
+  trigger_phrases:
+  - PG-MOD-48-CHLOE-CONTEXT-DUB
+  - M320 Chloe Context
+  - M320_CHLOE_CONTEXT_DUB
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 17
+- module_id: PG-MOD-49-STATELESS-ANTI-OVERLOAD
+  name: Stateless Anti Overload Guard
+  domain: ORCHESTRATOR
+  tier: V3-SS-ASIL-D-TMR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\stateless_anti_overload_guard
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: stateless-anti-overload-guard
+  trigger_phrases:
+  - PG-MOD-49-STATELESS-ANTI-OVERLOAD
+  - Stateless Anti Overload
+  - Stateless
+  - stateless_anti_overload_guard
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
+- module_id: PG-MOD-4D-SPATIOTEMPORAL-ANCHOR
+  name: 4D Spatiotemporal Anchor
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\4d_spatiotemporal_anchor
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: 4d-spatiotemporal-anchor
+  trigger_phrases:
+  - PG-MOD-4D-SPATIOTEMPORAL-ANCHOR
+  - Spatiotemporal Anchor
+  - Spatiotemporal
+  - 4d_spatiotemporal_anchor
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 16
+- module_id: PG-MOD-50-SINGULARITY-AX-BRIDGE
+  name: Singularity Ax Nerve Bridge
+  domain: ORCHESTRATOR
+  tier: v5.0-SINGULARITY-STAGE1
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\singularity_ax_nerve_bridge
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: singularity-ax-nerve-bridge
+  trigger_phrases:
+  - PG-MOD-50-SINGULARITY-AX-BRIDGE
+  - Singularity Nerve Bridge
+  - singularity_ax_nerve_bridge
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: PG-MOD-51-SINGULARITY-DREAM-DAEMON
+  name: Singularity Nocturnal Dream Daemon
+  domain: ORCHESTRATOR
+  tier: v5.0-SINGULARITY-STAGE2
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\singularity_nocturnal_dream_daemon
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: singularity-nocturnal-dream-daemon
+  trigger_phrases:
+  - PG-MOD-51-SINGULARITY-DREAM-DAEMON
+  - Singularity Nocturnal Dream
+  - singularity_nocturnal_dream_daemon
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: PG-MOD-56-COLOSSEUM-CODEX
+  name: Colosseum Codex Nexus
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\colosseum_codex_nexus
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: colosseum-codex-nexus
+  trigger_phrases:
+  - PG-MOD-56-COLOSSEUM-CODEX
+  - Colosseum Codex Nexus
+  - Colosseum
+  - colosseum_codex_nexus
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
+- module_id: PG-MOD-57-FDE-HYBRID-QNX-NEXUS
+  name: Fde Hybrid Qnx Nexus
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\fde_hybrid_qnx_nexus
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: fde-hybrid-qnx-nexus
+  trigger_phrases:
+  - PG-MOD-57-FDE-HYBRID-QNX-NEXUS
+  - Fde Hybrid Qnx
+  - fde_hybrid_qnx_nexus
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
+- module_id: PG-MOD-58-KK2049-SUPER-INDIVIDUAL
+  name: Kk2049 Super Individual Nexus
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\kk2049_super_individual_nexus
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: kk2049-super-individual-nexus
+  trigger_phrases:
+  - PG-MOD-58-KK2049-SUPER-INDIVIDUAL
+  - Kk2049 Super Individual
+  - kk2049_super_individual_nexus
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-61-AGENT-FULLSTACK-NEXUS
+  name: Agent Fullstack Nexus
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\agent_fullstack_nexus
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: agent-fullstack-nexus
+  trigger_phrases:
+  - PG-MOD-61-AGENT-FULLSTACK-NEXUS
+  - Agent Fullstack Nexus
+  - agent_fullstack_nexus
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 26
+- module_id: PG-MOD-63-NEXUS-FIVE-PILLAR-FUSION
+  name: Nexus Five Pillar Fusion
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\nexus_five_pillar_fusion
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: nexus-five-pillar-fusion
+  trigger_phrases:
+  - PG-MOD-63-NEXUS-FIVE-PILLAR-FUSION
+  - Nexus Five Pillar
+  - nexus_five_pillar_fusion
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-66-AUTONOMOUS-TOOL-GENESIS
+  name: Autonomous Tool Genesis
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\autonomous_tool_genesis
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: autonomous-tool-genesis
+  trigger_phrases:
+  - PG-MOD-66-AUTONOMOUS-TOOL-GENESIS
+  - Autonomous Tool Genesis
+  - autonomous_tool_genesis
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 10
+- module_id: PG-MOD-ADVERSARIAL-DREAMING-ENGINE
+  name: Adversarial Dreaming Engine
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\adversarial_dreaming_engine
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: adversarial-dreaming-engine
+  trigger_phrases:
+  - PG-MOD-ADVERSARIAL-DREAMING-ENGINE
+  - Adversarial Dreaming
+  - adversarial_dreaming_engine
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
+- module_id: PG-MOD-AI-PROVENANCE-GATE
+  name: Pg-Mod-Ai-Provenance-Gate
+  domain: ORCHESTRATOR
+  tier: LEVEL-2
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\PG-MOD-AI-PROVENANCE-GATE
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-mod-ai-provenance-gate
+  trigger_phrases:
+  - PG-MOD-AI-PROVENANCE-GATE
+  - Provenance Gate
+  - Provenance
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
+- module_id: PG-MOD-AUTO-SUBMIT
+  name: Auto Submit
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\auto_submit
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: auto_submit
+  trigger_phrases:
+  - PG-MOD-AUTO-SUBMIT
+  - Auto Submit
+  - auto_submit
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-AUTONOMOUS-AGENT-SWARM-WAR-ROOM
+  name: Autonomous Agent Swarm War Room
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\autonomous_agent_swarm_war_room
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: autonomous-agent-swarm-war-room
+  trigger_phrases:
+  - PG-MOD-AUTONOMOUS-AGENT-SWARM-WAR-ROOM
+  - Autonomous Agent Swarm
+  - autonomous_agent_swarm_war_room
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-AUTONOMOUS-COMMERCE-NODE
+  name: Autonomous Commerce Node
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\autonomous_commerce_node
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: autonomous-commerce-node
+  trigger_phrases:
+  - PG-MOD-AUTONOMOUS-COMMERCE-NODE
+  - Autonomous Commerce Node
+  - autonomous_commerce_node
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
+- module_id: PG-MOD-AUTONOMOUS-ORGANISM
+  name: Autonomous Organism
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\autonomous_organism
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-autonomous-organism
+  trigger_phrases:
+  - PG-MOD-AUTONOMOUS-ORGANISM
+  - Autonomous Organism
+  - autonomous_organism
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 10
+- module_id: PG-MOD-CERTIFICATION-ARTIFACT-GENERATOR
+  name: Certification Artifact Generator
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\certification_artifact_generator
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: certification-artifact-generator
+  trigger_phrases:
+  - PG-MOD-CERTIFICATION-ARTIFACT-GENERATOR
+  - Certification Artifact Generator
+  - Certification
+  - certification_artifact_generator
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
+- module_id: PG-MOD-CERTIFIED-CHASSIS-ECU
+  name: Certified Chassis Ecu
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\certified_chassis_ecu
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: certified-chassis-ecu
+  trigger_phrases:
+  - PG-MOD-CERTIFIED-CHASSIS-ECU
+  - Certified Chassis Ecu
+  - Certified
+  - certified_chassis_ecu
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
+- module_id: PG-MOD-CIRCUIT-ANALYST
+  name: Pg-Mod-Circuit-Analyst
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\PG-MOD-CIRCUIT-ANALYST
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-mod-circuit-analyst
+  trigger_phrases:
+  - PG-MOD-CIRCUIT-ANALYST
+  - Circuit Analyst Engine
+  - 電路分析師
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 7
+- module_id: PG-MOD-EVOLUTION-SUITE
+  name: Phantom Evolution Suite
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\phantom_evolution_suite
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: phantom-evolution-suite
+  trigger_phrases:
+  - PG-MOD-EVOLUTION-SUITE
+  - Phantom Evolution Suite
+  - phantom_evolution_suite
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
+- module_id: PG-MOD-FLAGSHIP-DRIVE-BY-WIRE-CCU
+  name: Flagship Drive By Wire Ccu
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\flagship_drive_by_wire_ccu
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: flagship-drive-by-wire-ccu
+  trigger_phrases:
+  - PG-MOD-FLAGSHIP-DRIVE-BY-WIRE-CCU
+  - Flagship Drive Wire
+  - flagship_drive_by_wire_ccu
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 2
+- module_id: PG-MOD-HUMANOID-DIFFUSION-POLICY
+  name: Humanoid Diffusion Policy
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\humanoid_diffusion_policy
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: humanoid-diffusion-policy
+  trigger_phrases:
+  - PG-MOD-HUMANOID-DIFFUSION-POLICY
+  - Humanoid Diffusion Policy
+  - humanoid_diffusion_policy
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: PG-MOD-HUMANOID-SAFETY-CAGE
+  name: Humanoid Safety Cage
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\humanoid_safety_cage
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: humanoid-safety-cage
+  trigger_phrases:
+  - PG-MOD-HUMANOID-SAFETY-CAGE
+  - Humanoid Safety Cage
+  - humanoid_safety_cage
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: PG-MOD-HW-INTERCEPTOR
+  name: Mod Hw Interceptor
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_HW_INTERCEPTOR
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-hw-interceptor
+  trigger_phrases:
+  - PG-MOD-HW-INTERCEPTOR
+  - Interceptor
+  - MOD_HW_INTERCEPTOR
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
+- module_id: PG-MOD-LORA-ENGINE
+  name: Lora Hot Swap Engine
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\lora_hot_swap_engine
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: lora-hot-swap-engine
+  trigger_phrases:
+  - PG-MOD-LORA-ENGINE
+  - Lora Hot Swap
+  - lora_hot_swap_engine
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 13
+- module_id: PG-MOD-MASTER
+  name: Master Sovereign Project
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\master_sovereign_project
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-master-sovereign-project
+  trigger_phrases:
+  - PG-MOD-MASTER
+  - Master Sovereign Project
+  - master_sovereign_project
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 12
+- module_id: PG-MOD-NEURAL-FEEDBACK
+  name: Neural Feedback Synapse
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-AFFERENT-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\neural_feedback_synapse
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: neural-feedback-synapse
+  trigger_phrases:
+  - PG-MOD-NEURAL-FEEDBACK
+  - Neural Feedback Synapse
+  - neural_feedback_synapse
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
+- module_id: PG-MOD-PHYS-BMS
+  name: Phys Bms Engine
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\phys_bms_engine
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: phys-bms-engine
+  trigger_phrases:
+  - PG-MOD-PHYS-BMS
+  - Phys Bms
+  - phys_bms_engine
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
+- module_id: PG-MOD-PHYS-QUAD-TITAN
+  name: Physical Quad Titan
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-TITAN-SUBSYSTEM
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\physical_quad_titan
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: physical-quad-titan
+  trigger_phrases:
+  - PG-MOD-PHYS-QUAD-TITAN
+  - Physical Quad Titan
+  - physical_quad_titan
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
+- module_id: PG-MOD-PHYSICAL-FOUNDATION
+  name: Pg-Mod-Physical-Foundation
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SUBSYSTEM
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\PG-MOD-PHYSICAL-FOUNDATION
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-mod-physical-foundation
+  trigger_phrases:
+  - PG-MOD-PHYSICAL-FOUNDATION
+  - Physical Foundation
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-PRODUCT-MODULAR-EDC
+  name: Product Modular Edc
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\product_modular_edc
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: product_modular_edc
+  trigger_phrases:
+  - PG-MOD-PRODUCT-MODULAR-EDC
+  - Product Modular Edc
+  - product_modular_edc
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 11
+- module_id: PG-MOD-RUST-SPINAL-FOC-FIRMWARE
+  name: Rust Spinal Foc Firmware
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\rust_spinal_foc_firmware
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: rust-spinal-foc-firmware
+  trigger_phrases:
+  - PG-MOD-RUST-SPINAL-FOC-FIRMWARE
+  - Rust Spinal Foc
+  - rust_spinal_foc_firmware
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-SAMPLER-ENGINE
+  name: Sampler Engine
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\sampler_engine
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-sampler-engine
+  trigger_phrases:
+  - PG-MOD-SAMPLER-ENGINE
+  - sampler_engine
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
+- module_id: PG-MOD-SOVEREIGN-FORGE-NEXUS
+  name: Sovereign Forge Nexus
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\sovereign_forge_nexus
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: sovereign-forge-nexus
+  trigger_phrases:
+  - PG-MOD-SOVEREIGN-FORGE-NEXUS
+  - Sovereign Forge Nexus
+  - sovereign_forge_nexus
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 2
+- module_id: PG-MOD-SOVEREIGN-UNIFIED-GRID
+  name: Phantom Unified Grid Core
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\phantom_unified_grid_core
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: phantom-unified-grid-core
+  trigger_phrases:
+  - PG-MOD-SOVEREIGN-UNIFIED-GRID
+  - Phantom Unified Grid
+  - phantom_unified_grid_core
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
+- module_id: PG-MOD-SS-NEXUS-GENESIS
+  name: Phantom Ss Nexus Genesis
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\phantom_ss_nexus_genesis
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: phantom-ss-nexus-genesis
+  trigger_phrases:
+  - PG-MOD-SS-NEXUS-GENESIS
+  - Phantom Nexus Genesis
+  - phantom_ss_nexus_genesis
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: PG-MOD-STATE-QUEUE-DAEMON
+  name: State Queue Daemon
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\state_queue_daemon
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: state-queue-daemon
+  trigger_phrases:
+  - PG-MOD-STATE-QUEUE-DAEMON
+  - State Queue Daemon
+  - state_queue_daemon
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 21
+- module_id: PG-MOD-SUPER-AUTONOMOUS-AGENT
+  name: Super Autonomous Agent
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\super_autonomous_agent
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-super-autonomous-agent
+  trigger_phrases:
+  - PG-MOD-SUPER-AUTONOMOUS-AGENT
+  - Super Autonomous Agent
+  - super_autonomous_agent
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
+- module_id: PG-MOD-SWARM-WAR-ROOM
+  name: Swarm War Room
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\swarm_war_room
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: autonomous-agent-swarm-war-room
+  trigger_phrases:
+  - PG-MOD-SWARM-WAR-ROOM
+  - Swarm War Room
+  - swarm_war_room
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-TRI-BRAIN-NEXUS
+  name: Tri Brain Nexus
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\tri_brain_nexus
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: tri-brain-nexus
+  trigger_phrases:
+  - PG-MOD-TRI-BRAIN-NEXUS
+  - Tri Brain Nexus
+  - tri_brain_nexus
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 14
+- module_id: PG-MOD-VIBRA-FATIGUE
+  name: Vibra Fatigue Engine
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\vibra_fatigue_engine
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: vibra-fatigue-engine
+  trigger_phrases:
+  - PG-MOD-VIBRA-FATIGUE
+  - Vibra Fatigue Engine
+  - 多軸振動疲勞
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
+- module_id: PG_SRAM_INT8_ATTENTION
+  name: Pg Sram Int8 Attention
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\pg_sram_int8_attention
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-sram-int8-attention
+  trigger_phrases:
+  - PG_SRAM_INT8_ATTENTION
+  - Sram Int8 Attention
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: PG_TWIN_VIRTUAL_DYNO
+  name: Pg Twin Virtual Dyno
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\pg_twin_virtual_dyno
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-twin-virtual-dyno
+  trigger_phrases:
+  - PG_TWIN_VIRTUAL_DYNO
+  - Twin Virtual Dyno
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 5
+- module_id: QUANTUM_ROUTER
+  name: Quantum Router
+  domain: ORCHESTRATOR
+  tier: LEVEL-2
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\quantum_router
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: quantum_router
+  trigger_phrases:
+  - QUANTUM_ROUTER
+  - Quantum Router
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: ROLE_GATE_SENTINEL
+  name: Role Gate Sentinel
+  domain: ORCHESTRATOR
+  tier: LEVEL-2
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\role_gate_sentinel
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-mod-77-role-gate-sentinel
+  trigger_phrases:
+  - ROLE_GATE_SENTINEL
+  - role gate sentinel
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
+- module_id: TENSOR_VORTEX
+  name: Tensor Vortex
+  domain: ORCHESTRATOR
+  tier: LEVEL-2
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\tensor_vortex
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: tensor_vortex
+  trigger_phrases:
+  - TENSOR_VORTEX
+  - Tensor Vortex
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: MOD_75_LINT_AND_SCHEMA_AUDITOR
+  name: Mod 75 Lint And Schema Auditor
+  domain: ZDR_GOVERNANCE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_75_lint_and_schema_auditor
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod_75_lint_and_schema_auditor
+  trigger_phrases:
+  - MOD_75_LINT_AND_SCHEMA_AUDITOR
+  - Lint And Schema
+  usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 16
+- module_id: MOD_78_ZERO_TOUCH_AUTO_HEALER
+  name: Mod 78 Zero Touch Auto Healer
+  domain: ZDR_GOVERNANCE
+  tier: LEVEL-2
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\MOD_78_ZERO_TOUCH_AUTO_HEALER
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-mod-78-zero-touch-auto-healer
+  trigger_phrases:
+  - MOD_78_ZERO_TOUCH_AUTO_HEALER
+  - Zero Touch Auto
+  usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: MOD_GOVERNANCE_ZDR
+  name: Mod Governance Zdr
+  domain: ZDR_GOVERNANCE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_governance_zdr
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-governance-zdr
+  trigger_phrases:
+  - MOD_GOVERNANCE_ZDR
+  - Governance Zdr
+  - Governance
+  usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
+- module_id: MOD_ZDR_HARD_ISOLATION_2
+  name: Mod Zdr Hard Isolation 2.0
+  domain: ZDR_GOVERNANCE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_zdr_hard_isolation_2.0
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-zdr-hard-isolation-2.0
+  trigger_phrases:
+  - MOD_ZDR_HARD_ISOLATION_2
+  - Zdr Hard Isolation
+  - mod_zdr_hard_isolation_2.0
+  usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: MOD_ZERO_DAY_ZERO_RESIDUAL_CLOAK
+  name: Mod Zero Day Zero Residual Cloak
+  domain: ZDR_GOVERNANCE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_zero_day_zero_residual_cloak
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-zero-day-zero-residual-cloak
+  trigger_phrases:
+  - MOD_ZERO_DAY_ZERO_RESIDUAL_CLOAK
+  - Zero Day Zero
+  usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-20-AGENT-VIGIL
+  name: Agent Vigil Guard
+  domain: ZDR_GOVERNANCE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\agent_vigil_guard
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: agent-vigil-guard
+  trigger_phrases:
+  - PG-MOD-20-AGENT-VIGIL
+  - Agent Vigil Guard
+  - agent_vigil_guard
+  usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-22-LATTICE-GUARD
+  name: Lattice Crypto Guard
+  domain: ZDR_GOVERNANCE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\lattice_crypto_guard
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: lattice-crypto-guard
+  trigger_phrases:
+  - PG-MOD-22-LATTICE-GUARD
+  - Lattice Crypto Guard
+  - lattice_crypto_guard
+  usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
+- module_id: PG-MOD-44-ZERO-COST-TOKEN-ROUTER
+  name: Zero Cost Token Router
+  domain: ZDR_GOVERNANCE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\zero_cost_token_router
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-mod-44-zero-cost-token-router
+  trigger_phrases:
+  - PG-MOD-44-ZERO-COST-TOKEN-ROUTER
+  - Zero Cost Token Router
+  - 零成本 Token 路由
+  - Token 瀑布路由
+  usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
+- module_id: PG-MOD-52-SINGULARITY-PYO3-CORE
+  name: Singularity Pyo3 Zerocopy Core
+  domain: ZDR_GOVERNANCE
+  tier: v5.0-SINGULARITY-COMPLETE
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\singularity_pyo3_zerocopy_core
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: singularity-pyo3-zerocopy-core
+  trigger_phrases:
+  - PG-MOD-52-SINGULARITY-PYO3-CORE
+  - Singularity Pyo3 Zerocopy
+  - singularity_pyo3_zerocopy_core
+  usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
+- module_id: PG-MOD-BYZANTINE-LATTICE-MESH
+  name: Byzantine Lattice Mesh
+  domain: ZDR_GOVERNANCE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\byzantine_lattice_mesh
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: byzantine-lattice-mesh
+  trigger_phrases:
+  - PG-MOD-BYZANTINE-LATTICE-MESH
+  - Byzantine Lattice Mesh
+  - Byzantine
+  - byzantine_lattice_mesh
+  usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
+- module_id: PG-MOD-PUF-TRUST
+  name: Puf Trust Engine
+  domain: ZDR_GOVERNANCE
+  tier: LEVEL-2-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\puf_trust_engine
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: puf-trust-engine
+  trigger_phrases:
+  - PG-MOD-PUF-TRUST
+  - Puf Trust
+  - puf_trust_engine
+  usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
+- module_id: PG-MOD-RUST-ZERO-COPY-LLM
+  name: Rust Zero Copy Llm
+  domain: ZDR_GOVERNANCE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\rust_zero_copy_llm
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: rust-zero-copy-llm
+  trigger_phrases:
+  - PG-MOD-RUST-ZERO-COPY-LLM
+  - Rust Zero Copy
+  - rust_zero_copy_llm
+  usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
+- module_id: ZDR_V2
+  name: Zdr V2
+  domain: ZDR_GOVERNANCE
+  tier: LEVEL-2
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\zdr_v2
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: zdr_v2
+  trigger_phrases:
+  - ZDR_V2
+  - zdr v2
+  usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: ZERO_DAY_CLOAK
+  name: Zero Day Cloak
+  domain: ZDR_GOVERNANCE
+  tier: LEVEL-2
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\zero_day_cloak
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: zero_day_cloak
+  trigger_phrases:
+  - ZERO_DAY_CLOAK
+  - Zero Day Cloak
+  usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+deduplicated_legacy_drawers: []

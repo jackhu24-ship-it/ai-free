@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    participant U as Commander
+    participant R as LocalStudioSuiteRunner
+    participant G as License_OS_VRAM_Guard
+    participant K as TriEngineDispatcher
+    participant C as Critic 33/66
+    participant Z as 3-Pass ZDR Auditor
+    U->>R: dispatch(engine, payload)
+    R->>G: _phase1_ingress()
+    G-->>R: policy APPROVE / BYPASS / BLOCK
+    R->>G: _phase2_staging(vram_gb)
+    R->>K: _phase3_compute()
+    K->>C: checkpoint 33% / 66%
+    alt load >= 0.66
+        C-->>K: inject 1.35x damping
+    end
+    K-->>R: engine result
+    R->>Z: _phase4_governance()
+    Z-->>U: result + 0.00 MB residual + WORM receipt

@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> Ingress
+    Ingress --> RoutingNominal: Congestion <= 0.8 (Damping 1.0x)
+    Ingress --> RoutingCongested: Congestion > 0.8 (Damping 1.35x)
+    RoutingNominal --> HILBenchmarking
+    RoutingCongested --> HILBenchmarking
+    HILBenchmarking --> PurgeZDR: Latency <= 50.0us
+    PurgeZDR --> IssuedWORM: Residual == 0.00MB
+    IssuedWORM --> [*]

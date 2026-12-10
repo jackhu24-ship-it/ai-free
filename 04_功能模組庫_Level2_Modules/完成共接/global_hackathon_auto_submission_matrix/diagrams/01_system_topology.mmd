@@ -1,0 +1,34 @@
+graph TD
+    subgraph Submission_Ingress["Tournament Asset Ingress Layer"]
+        Deck_PDF["Official Presentation PDF (Rule 204)"]
+        Video_MP4["Hollywood 1440P 60FPS Video (Rule 65)"]
+        Code_Repo["GitHub 10 Standard Drawers (Rule 91)"]
+        Live_URL["Vultr / Cloudflare Live Demo Endpoint"]
+    end
+
+    subgraph Security_Customs["Zero-Leakage Sovereign Customs (Rule 203 & 206)"]
+        CJK_Linter["0% CJK Leak Pure English Scanner (Unicode Regex)"]
+        Prize_Linter["0% Prize Money Leak Scanner (Rule 203)"]
+        Secret_Scanner["API Key & Credentials Sanitizer (Zero Secret Leak)"]
+        Customs_Seal["Commander Xiaomi Release Seal (Gate-Before-Ship)"]
+    end
+
+    subgraph Multi_Dispatch["Automated Multi-Target Submission Matrix"]
+        Devpost_Dispatcher["Devpost API / Playwright Headless Pipeline"]
+        GitHub_Dispatcher["GitHub Release & Tag Publisher"]
+        Vultr_Prober["Cloud Live App Healthcheck Prober (HTTP 200)"]
+        ZDR_Purge["2-Pass ZDR Memory Zeroize (0.00MB Residual)"]
+    end
+
+    Submission_Ingress --> CJK_Linter
+    Submission_Ingress --> Prize_Linter
+    Submission_Ingress --> Secret_Scanner
+    CJK_Linter --> Customs_Seal
+    Prize_Linter --> Customs_Seal
+    Secret_Scanner --> Customs_Seal
+    Customs_Seal --> Devpost_Dispatcher
+    Customs_Seal --> GitHub_Dispatcher
+    Customs_Seal --> Vultr_Prober
+    Devpost_Dispatcher --> ZDR_Purge
+    GitHub_Dispatcher --> ZDR_Purge
+    Vultr_Prober --> ZDR_Purge

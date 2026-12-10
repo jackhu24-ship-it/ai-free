@@ -1,0 +1,28 @@
+# =====================================================================
+# PHANToM Grid - PG-MOD-SAMPLER-ENGINE: Task Specification
+# Specification YAML Schema v1.0 (Automotive-Grade ASIL-D Ready)
+# =====================================================================
+
+module_identification:
+  module_id: "PG-MOD-SAMPLER-ENGINE"
+  module_name: "Autonomous Edge Active Sampling & Neural Entropy Meltdown Engine"
+  sovereign: "Jack Hu (Solo Architect)"
+  target_environment: "Ollama Vision / Rust Microkernel / Win32 IPC"
+
+sovereign_parameters:
+  runtime_specs:
+    confidence_threshold: 0.85
+    max_capsule_size_mb: 5.0
+    context_window_ms: 3000
+    daily_quota_limit: 100
+
+  governance_policy:
+    algorithm: "2-Pass Physical Memory Overwrite (0xAA -> 0x00)"
+    sensitive_data_residual_target_mb: 0.00
+    automatic_purge_on_drop: true
+
+  verification_gates:
+    gate_1_entropy_probe: "Confidence < 0.85 triggers edge capture, >= 0.85 drops"
+    gate_2_capsule_budget: "Encrypted capsule size <= 5.0MB and <= 20ms packaging"
+    gate_3_privacy_scrubbing: "100% PII stripping with 0% sensitive leak"
+    gate_4_zdr_seal: "WORM-SAMPLE Cryptographic Audit Receipt Signed with 0.00MB Residual"

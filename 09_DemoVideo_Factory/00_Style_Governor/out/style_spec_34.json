@@ -1,0 +1,352 @@
+{
+  "schema": "pg.style_spec/1.0",
+  "genome_version": "1.1.0",
+  "generated_at": "2026-12-09T08:41:25",
+  "input": {
+    "title": "AGENT STACK 48",
+    "brief_chars": 301,
+    "brief_excerpt": "48-hour weekend hackathon. Build an AI agent stack: SDK integration, CLI toolchain, tool calling, multi-agent orchestration, and a working repo that judges can run. We care that it actually runs end to end, is reproducib",
+    "platform": "lablab",
+    "platform_label": "lablab.build / Starfield（Maker 週末賽）",
+    "duration_s": 60.0,
+    "fps": 30
+  },
+  "detected": {
+    "domains": {},
+    "top_evidence": {
+      "terminal_native": [
+        "toolchain",
+        "install",
+        "build",
+        "reproducible",
+        "cli"
+      ]
+    }
+  },
+  "ranking": [
+    {
+      "pack": "terminal_native",
+      "label": "終端機原生",
+      "renderer": "s_terminal",
+      "renderer_ready": false,
+      "score": 0.9418,
+      "raw_score": 0.9418,
+      "parts": {
+        "fit": 1.0,
+        "judge": 0.85,
+        "tone": 0.9,
+        "formality": 0.95,
+        "legibility": 0.98
+      },
+      "evidence": [
+        {
+          "kw": "toolchain",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "install",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "build",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "reproducible",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "cli",
+          "w": 1.299,
+          "in_title": false
+        }
+      ],
+      "hit_count": 5,
+      "blocked_by": null,
+      "rank": 1
+    },
+    {
+      "pack": "dark_hud",
+      "label": "Dark HUD 科技感",
+      "renderer": "s1_hud",
+      "renderer_ready": true,
+      "score": 0.9332,
+      "raw_score": 0.9332,
+      "parts": {
+        "fit": 0.896,
+        "judge": 1.0,
+        "tone": 0.917,
+        "formality": 0.9,
+        "legibility": 0.96
+      },
+      "evidence": [
+        {
+          "kw": "agent",
+          "w": 2.414,
+          "in_title": true
+        },
+        {
+          "kw": "sdk",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "repo",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "cli",
+          "w": 1.299,
+          "in_title": false
+        }
+      ],
+      "hit_count": 4,
+      "blocked_by": null,
+      "rank": 2
+    },
+    {
+      "pack": "isometric_2p5d",
+      "label": "等角 2.5D 架構",
+      "renderer": "s_iso",
+      "renderer_ready": true,
+      "score": 0.6917,
+      "raw_score": 0.6917,
+      "parts": {
+        "fit": 0.416,
+        "judge": 0.7,
+        "tone": 0.933,
+        "formality": 0.83,
+        "legibility": 0.96
+      },
+      "evidence": [
+        {
+          "kw": "can",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "integration",
+          "w": 1.609,
+          "in_title": false
+        }
+      ],
+      "hit_count": 2,
+      "blocked_by": null,
+      "rank": 3
+    },
+    {
+      "pack": "editorial_news",
+      "label": "新聞紀錄片",
+      "renderer": "s_editorial",
+      "renderer_ready": false,
+      "score": 0.478,
+      "raw_score": 0.478,
+      "parts": {
+        "fit": 0.208,
+        "judge": 0.35,
+        "tone": 0.723,
+        "formality": 0.67,
+        "legibility": 0.89
+      },
+      "evidence": [
+        {
+          "kw": "care",
+          "w": 1.609,
+          "in_title": false
+        }
+      ],
+      "hit_count": 1,
+      "blocked_by": null,
+      "rank": 4
+    },
+    {
+      "pack": "dashboard_live",
+      "label": "即時儀表板",
+      "renderer": "s_dashboard",
+      "renderer_ready": false,
+      "score": 0.4778,
+      "raw_score": 0.4778,
+      "parts": {
+        "fit": 0.0,
+        "judge": 0.35,
+        "tone": 0.96,
+        "formality": 0.85,
+        "legibility": 1.0
+      },
+      "evidence": [],
+      "hit_count": 0,
+      "blocked_by": null,
+      "rank": 5
+    },
+    {
+      "pack": "cyber_neon",
+      "label": "賽博霓虹 / 故障",
+      "renderer": "s3_cyber",
+      "renderer_ready": true,
+      "score": 0.442,
+      "raw_score": 0.442,
+      "parts": {
+        "fit": 0.0,
+        "judge": 0.35,
+        "tone": 0.85,
+        "formality": 0.85,
+        "legibility": 0.9
+      },
+      "evidence": [],
+      "hit_count": 0,
+      "blocked_by": null,
+      "rank": 6
+    },
+    {
+      "pack": "vhs_retro",
+      "label": "復古 VHS / 80s",
+      "renderer": "s_vhs",
+      "renderer_ready": false,
+      "score": 0.4139,
+      "raw_score": 0.4139,
+      "parts": {
+        "fit": 0.0,
+        "judge": 0.35,
+        "tone": 0.827,
+        "formality": 0.75,
+        "legibility": 0.8
+      },
+      "evidence": [],
+      "hit_count": 0,
+      "blocked_by": null,
+      "rank": 7
+    },
+    {
+      "pack": "keynote_minimal",
+      "label": "Keynote 極簡",
+      "renderer": "s2_keynote",
+      "renderer_ready": true,
+      "score": 0.3643,
+      "raw_score": 0.3643,
+      "parts": {
+        "fit": 0.0,
+        "judge": 0.35,
+        "tone": 0.543,
+        "formality": 0.63,
+        "legibility": 0.87
+      },
+      "evidence": [],
+      "hit_count": 0,
+      "blocked_by": null,
+      "rank": 8
+    }
+  ],
+  "chosen": {
+    "pack": "terminal_native",
+    "label": "終端機原生",
+    "score": 0.9418,
+    "renderer": "s_terminal",
+    "renderer_ready": false,
+    "palette": {
+      "bg": "#05070A",
+      "fg": "#C6D6F0",
+      "dim": "#5C6B85",
+      "accent": [
+        "#22E3A0",
+        "#C6D6F0"
+      ],
+      "warn": "#FFC457"
+    },
+    "type": {
+      "display": "Consolas",
+      "body": "Consolas",
+      "mono": "Consolas",
+      "casing": "lower",
+      "title_pt": 84,
+      "body_pt": 30
+    },
+    "motion": {
+      "enter": "type_on",
+      "ease": "linear",
+      "stagger_ms": 25,
+      "grid": true,
+      "scanline": false
+    },
+    "narration": {
+      "voice": "en-US-BrianNeural",
+      "tone": "旁觀式、只念指令與結果、零形容詞",
+      "number_first": true,
+      "sentences_max": 12,
+      "avoid": [
+        "形容詞",
+        "願景句"
+      ]
+    },
+    "bed": "keyboard ticks + low hum",
+    "best_for": "開發者工具、CLI、Agent harness、可重現性展示",
+    "risk": "對非技術評審門檻高",
+    "traits": {
+      "density": 0.7,
+      "energy": 0.3,
+      "trust": 0.86,
+      "formality": 0.5,
+      "brightness": 0.05,
+      "legibility": 0.8,
+      "motion_damping": 1.35
+    }
+  },
+  "storyboard": {
+    "mix": "technical",
+    "slots": [
+      {
+        "slot": "intro",
+        "job": "冷開場：先丟最硬的數字",
+        "pack": "terminal_native",
+        "label": "終端機原生",
+        "renderer": "s_terminal",
+        "renderer_ready": false,
+        "share": 0.15,
+        "seconds": 9.0,
+        "frames": 270
+      },
+      {
+        "slot": "body",
+        "job": "硬證據主場",
+        "pack": "terminal_native",
+        "label": "終端機原生",
+        "renderer": "s_terminal",
+        "renderer_ready": false,
+        "share": 0.65,
+        "seconds": 39.0,
+        "frames": 1170
+      },
+      {
+        "slot": "outro",
+        "job": "收斂成一句人話",
+        "pack": "dark_hud",
+        "label": "Dark HUD 科技感",
+        "renderer": "s1_hud",
+        "renderer_ready": true,
+        "share": 0.2,
+        "seconds": 12.0,
+        "frames": 360
+      }
+    ],
+    "total_seconds": 60.0,
+    "total_frames": 1800
+  },
+  "guards": {
+    "triggered": [],
+    "blocked_packs": {},
+    "rules": [
+      "正文對比 >= 4.5:1，字級 >= 18pt",
+      "所有文字距邊 >= 110px（1920x1080）",
+      "國際賽交付版 CJK 字元 = 0（含字幕）",
+      "cyber_neon 佔片長 <= 30%（保護觀看耐力）"
+    ]
+  },
+  "warnings": [
+    "renderer 's_terminal' 尚未實作；視覺契約仍完整產出，可先用 s1_hud/s2_keynote 近似，或依 spec 補實作（新增 pack 不必改路由）"
+  ],
+  "id": "34"
+}

@@ -1,0 +1,20 @@
+version: "2.0.0"
+bridge_name: "Quantum-Diffie-Hellman-8Way-Consortium"
+
+topology:
+  routes_count: 8
+  supported_pairs:
+    - "DOT <-> FAST"
+    - "POLKADOT <-> SOV"
+    - "COSMOS <-> NEAR"
+    - "SOLANA <-> ETH"
+    - "BSC <-> AVALANCHE"
+    - "POLYGON <-> STARCHAIN"
+    - "FANTOM <-> LUNAR_L2"
+    - "STELLAR <-> ARBITRUM"
+
+rate_limits:
+  target_tps: 100000
+  ack_latency_ms: 1.0
+  dual_key_x_sigma: true
+  max_packet_loss_pct: 0.05

@@ -1,0 +1,12 @@
+palette_name: Sovereign_Dark_Engineering_Forensics
+ratios: { neutral_canvas: 0.85, surface_card: 0.10, semantic_accent: 0.05 }
+colors:
+  bg_canvas: "#0B0F19"
+  bg_surface: "#151C2C"
+  border_steel: "#2A364F"
+  text_white: "#F8FAFC"
+  text_silver: "#94A3B8"
+  accent_red: "#EF4444"
+  accent_green: "#10B981"
+  accent_amber: "#F59E0B"
+  accent_cyan: "#38BDF8"

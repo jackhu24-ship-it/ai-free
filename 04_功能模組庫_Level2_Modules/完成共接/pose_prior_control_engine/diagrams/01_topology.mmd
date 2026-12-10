@@ -1,0 +1,12 @@
+graph TD
+    PoseVault[(Offline Pose Vault: 288 Poses x 5 Angles)] -->|Phase 1: TMR 3-of-2 & SRAM-PUF| Guard[Missing-View & Tri-Domain Envelope Guard]
+    SensorBus([1000Hz Cabin OMS / ADAS / Robot Telemetry]) --> DualStream[Phase 2: Non-Default CUDA Stream Critic 33% Window]
+    Guard --> DualStream
+    DualStream --> Kinematic4D[Phase 3: 4D SE(3) Continuous Trajectory + Depth/Lineart]
+    Kinematic4D --> PhysicsLoRA[In-SRAM Physics-LoRA r=4 Inference]
+    PhysicsLoRA --> HazardCheck{Posture Hazard or Drift > 0.08?}
+    HazardCheck -->|Drift > 0.08| Damping[Apply 1.35x Rigid Damping]
+    HazardCheck -->|Occupant Collapse / Collision| CANReflex[CAN-FD Hardware Reflex <= 1.85 us]
+    Damping --> OutputNode[Phase 4: 60 FPS Trajectory + 2-Pass ZDR Wipe]
+    CANReflex --> OutputNode
+    OutputNode --> WORMSeal([WORM-MOD37-APEX Audit Receipt])

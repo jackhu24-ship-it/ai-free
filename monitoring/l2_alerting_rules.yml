@@ -1,0 +1,32 @@
+groups:
+  - name: l2_deep_space_alerting_rules
+    rules:
+      - alert: L2QuantumDecoherenceHigh
+        expr: l2_quantum_entanglement_fidelity < 0.9950
+        for: 10s
+        labels:
+          severity: critical
+          team: deep-space-ops
+        annotations:
+          summary: "Deep-Space Lunar L2 Quantum Decoherence Detected"
+          description: "Entanglement fidelity dropped below 99.50% on node {{ $labels.node }}."
+
+      - alert: L2LaserDopplerJitterSpike
+        expr: l2_doppler_jitter_ps > 0.50
+        for: 5s
+        labels:
+          severity: warning
+          team: opto-electronics
+        annotations:
+          summary: "Doppler Jitter Residual Exceeds 0.50 ps"
+          description: "Relativistic timing jitter is {{ $value }} ps."
+
+      - alert: PqcVerificationLatencySpike
+        expr: pqc_sign_verify_latency_ms > 5.0
+        for: 15s
+        labels:
+          severity: warning
+          team: sec-ops
+        annotations:
+          summary: "PQC Verification Latency Spike"
+          description: "FIPS 203/204 verify latency exceeded 5.0 ms threshold."

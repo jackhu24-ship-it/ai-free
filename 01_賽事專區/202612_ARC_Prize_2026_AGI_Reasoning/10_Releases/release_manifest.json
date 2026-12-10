@@ -1,0 +1,14 @@
+{
+  "tournament_id": "16",
+  "tournament_name": "ARC Prize 2026 (ARC-AGI-3)",
+  "project_title": "PHANToM GRID :: ARC Prize 2026 (ARC-AGI-3)",
+  "archive_file": "PHANToM_GRID_ARC_Prize_2026_Release.zip",
+  "archive_size_bytes": 178303,
+  "archive_sha256": "3c5b7b904c754e7e6af0313a1b1444a0e649cf33e2491f9a3c36d991d7c9470e",
+  "status": "READY_FOR_OFFICIAL_DISPATCH",
+  "gate_before_ship_status": "PASS",
+  "signatures": {
+    "supreme_sovereign": "Jack Hu",
+    "commander": "Xiaomi"
+  }
+}

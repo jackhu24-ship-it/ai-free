@@ -1,0 +1,26 @@
+{
+  "model_name": "PHANToM-X1 Cyber Drone",
+  "materials": {
+    "carbon_fiber": {
+      "roughness": 0.28,
+      "metalness": 0.8,
+      "color": "#18181b"
+    },
+    "anodized_titanium": {
+      "roughness": 0.2,
+      "metalness": 0.95,
+      "color": "#334155"
+    },
+    "ion_thrusters": {
+      "color": "#00f0ff",
+      "glow_intensity": 3.5
+    }
+  },
+  "aerodynamics": {
+    "max_rpm": 12000,
+    "rotor_count": 4,
+    "max_thrust_n": 85.5
+  },
+  "vram_limit_gb": 50.0,
+  "target_fps": 60
+}

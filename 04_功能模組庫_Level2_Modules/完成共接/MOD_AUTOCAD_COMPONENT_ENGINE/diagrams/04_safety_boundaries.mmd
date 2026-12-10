@@ -1,0 +1,18 @@
+graph LR
+    subgraph External_Untrusted [External Input Zone]
+        InFile[Live CAD / Raw Prompt]
+    end
+
+    subgraph Security_Airlock [Zero-Trust Ingress & Resource Airlock]
+        ROCheck[Read-Only Snapshot Lock]
+        Sanitizer[Strict Whitelist & Metacharacter Blocker]
+        VRAMFuse[50.0 GB Hard VRAM Circuit Breaker]
+    end
+
+    subgraph LAW_ENG_09_Sandbox [LAW-ENG-09 Isolated Execution Core]
+        MicroKernel[<= 1.85us Microkernel + 1.35x Damping]
+        ZDRWiper[2-Pass Physical Wipe: 0xAA -> 0x00]
+    end
+
+    InFile --> ROCheck --> Sanitizer --> VRAMFuse --> MicroKernel --> ZDRWiper
+    ZDRWiper --> AuditVault[(WORM SHA-256 Ledger)]

@@ -1,0 +1,35 @@
+﻿graph TD
+    subgraph L0_Node_Ingress["[L0: 異質邊緣節點網絡]"]
+        Node_Leader["Leader 編排主節點<br/>(提案生成 / 狀態聚合)"]
+        Node_Follower_1["Follower 節點 1 (算力)"]
+        Node_Follower_2["Follower 節點 2 (感知)"]
+        Node_Follower_3["Follower 節點 3 (具身)"]
+    end
+    subgraph L1_Consensus_Engine["[L1: 拜占庭容錯與共識仲裁核]"]
+        Proposal_Gate["提案格式與籤章驗證哨兵<br/>(ECDSA / SHA-256)"]
+        Quorum_Counter["BFT Quorum 仲裁計數器<br/>(投票率 >= 67% 即時裁定)"]
+        Damping_Arbiter["網路抖動 1.35x 阻尼自癒協定"]
+    end
+    subgraph L2_DvP_Settlement["[L2: 交付對款 (DvP) 雙向原子結算]"]
+        State_Lock["位姿狀態變更鎖定 (State Lock)"]
+        Token_Release["調度授權發放 (Token Release)"]
+        FTTI_Watchdog["FTTI <= 50ms 結算看門狗"]
+    end
+    subgraph L3_Governance["[L3: 物理銷毀與防偽存證金庫]"]
+        ZDR_Purge["ZDR 雙重位元覆寫 (0xAA -> 0x00)"]
+        WeakRef_Gate["弱引用斷言 (assert weakref is None)"]
+        WORM_Vault["WORM-SWARM SHA-256 存證鋼印"]
+    end
+    Node_Leader --> Proposal_Gate
+    Node_Follower_1 --> Proposal_Gate
+    Node_Follower_2 --> Proposal_Gate
+    Node_Follower_3 --> Proposal_Gate
+    Proposal_Gate --> Quorum_Counter
+    Quorum_Counter --> Damping_Arbiter
+    Damping_Arbiter -->|Quorum 通過| State_Lock
+    State_Lock --> Token_Release
+    Quorum_Counter -->|超時/拜占庭叛變| FTTI_Watchdog
+    Token_Release --> ZDR_Purge
+    FTTI_Watchdog --> ZDR_Purge
+    ZDR_Purge --> WeakRef_Gate
+    WeakRef_Gate --> WORM_Vault

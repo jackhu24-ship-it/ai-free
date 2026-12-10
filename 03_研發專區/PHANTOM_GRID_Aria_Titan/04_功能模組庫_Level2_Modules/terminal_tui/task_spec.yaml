@@ -1,0 +1,36 @@
+# -*- coding: utf-8 -*-
+# PHANToM Grid :: 第十四站 華爾街深色機構級終端戰情儀表板 (PG-TITAN-TUI) 任務級驗收規格契約
+task_id: "PG-TASK-SPEC-16-TUI"
+module_id: "PG-TITAN-TUI"
+description: "華爾街深色機構級三欄終端戰情儀表板 (ANSI 雙緩衝無撕裂 ✕ 60 FPS 確定性刷新 ✕ 幾何防破框) 雙場景黑盒壓測與門禁驗收規格"
+author: "Jack Hu (Solo Architect) ✕ Secretary Xiaomi"
+
+test_matrix:
+  scenario_1_nominal:
+    description: "1,000 幀 60 FPS 高頻 ANSI 畫布極限壓測"
+    frame_count: 1000
+    assertions:
+      max_frame_render_latency_ms: 5.0
+      min_vertical_coverage_ratio: 0.78
+      three_column_layout_verified: true
+      nameplate_safe_verified: true
+      ansi_reset_verified: true
+      zdr_residue_mb: 0.000000
+
+  scenario_2_chaos:
+    description: "動態視窗拉伸縮放 ➔ 緊湊模式 ➔ ZDR 物理銷毀演練"
+    injections:
+      - stage: "COMPACT_RESIZE"
+        width: 90
+        height: 22
+        expected_coverage_ratio: 0.78
+        nameplate_safe: true
+      - stage: "ZDR_SCRUB"
+        expected_residual_mb: 0.000000
+    assertions:
+      self_healing_verified: true
+      zdr_residue_mb: 0.000000
+
+audit_receipt:
+  issuer: "SECRETARY XIAOMI ✕ COMMANDER JACK HU"
+  receipt_pattern: "^PG-RECEIPT-TUI-0x[0-9A-F]+$"

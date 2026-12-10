@@ -1,0 +1,14 @@
+graph TD
+    Sovereign([最高統帥 Jack Hu / Solo HITL]) -->|Pinout Specs & BOM Matrix| IngressGate[Phase 1: Ingress 語義與電氣規則校驗]
+
+    subgraph KICAD_EDA_NEXUS [PG-MOD-28 KiCad EDA Nexus Core]
+        IngressGate --> NetlistGen[Phase 2: S-Expression 網表與邏輯拓撲編譯]
+        NetlistGen --> RoutingEngine[Phase 3: pcbnew 自動佈線與 Gerber/STEP 生成]
+        
+        RoutingEngine --> DRCGuardCheck{DRC 間距與電壓降硬熔斷檢測}
+        DRCGuardCheck -->|Nominal: <=0.5V 壓降 / DRC 0 Error| DualOutput[Phase 4: 雙軌輸出 - SMT Gerber & 3D STEP]
+        DRCGuardCheck -->|Clearance Violation / 短路| ZeroMemory[2-Pass ZDR 記憶體覆寫清零 & 報警]
+    end
+
+    DualOutput --> SolidWorksSync[SolidWorks 機構組裝與干涉審查]
+    DualOutput --> WORMVault[簽發 WORM-KICAD 防偽審計收執]

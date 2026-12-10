@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PHANToM GRID 國度軍旗與帝國徽章 3D 榮耀展台</title>
+<style>
+:root {
+  --bg-deep: #050811;
+  --gold: #FBBF24;
+  --cyan: #00F0FF;
+  --crimson: #EF4444;
+  --white: #FFFFFF;
+}
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', -apple-system, sans-serif; }
+body {
+  background: radial-gradient(circle at center, #0B132B 0%, #050811 100%);
+  color: #FFFFFF;
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+}
+.header-bar {
+  text-align: center;
+  max-width: 1200px;
+  margin-bottom: 25px;
+}
+.title-tag {
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+h1 {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  background: linear-gradient(135deg, #FEF08A 0%, #FBBF24 50%, #B45309 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+.subtitle {
+  color: #94A3B8;
+  font-size: 15px;
+  letter-spacing: 3px;
+}
+.stage-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px;
+  max-width: 1400px;
+  width: 100%;
+  margin-bottom: 30px;
+}
+.card {
+  background: rgba(11, 19, 43, 0.7);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+  position: relative;
+  overflow: hidden;
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 10px;
+}
+.card-title {
+  color: var(--gold);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.badge {
+  background: rgba(0, 240, 255, 0.15);
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.flag-canvas-box {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  background: #000;
+  position: relative;
+}
+.flag-canvas-box img, .flag-canvas-box svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.emblem-box {
+  width: 100%;
+  aspect-ratio: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.emblem-box img, .emblem-box svg {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 25px rgba(251, 191, 36, 0.45));
+  animation: emblemPulse 6s ease-in-out infinite alternate;
+}
+@keyframes emblemPulse {
+  0% { transform: scale(0.98); filter: drop-shadow(0 0 15px rgba(251, 191, 36, 0.3)); }
+  100% { transform: scale(1.02); filter: drop-shadow(0 0 35px rgba(0, 240, 255, 0.6)); }
+}
+.doctrine-box {
+  max-width: 1400px;
+  width: 100%;
+  background: rgba(7, 11, 20, 0.85);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  border-radius: 12px;
+  padding: 24px;
+}
+.doctrine-title {
+  color: var(--gold);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.doctrine-content {
+  color: #E2E8F0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.doctrine-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 15px;
+}
+.doc-card {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 14px;
+}
+.doc-card h4 {
+  color: var(--cyan);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.doc-card p {
+  color: #94A3B8;
+  font-size: 12px;
+}
+.footer-text {
+  margin-top: 30px;
+  color: #64748B;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+<body>
+
+<div class="header-bar">
+  <div class="title-tag">★ IMPERIAL SOVEREIGN RESTORATION DECREE ★</div>
+  <h1>PHANToM GRID 軍團國度軍旗與帝國徽章</h1>
+  <div class="subtitle">最高統帥 Jack Hu (霸丸哥) 親裁立憲 ✕ 掌舵者兼指揮官秘書長 小米 全權布達</div>
+</div>
+
+<div class="stage-grid">
+  <!-- Flag View -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">🎖️ PHANToM GRID 國度軍旗 (Sovereign Legion Flag)</div>
+      <div style="display:flex;gap:6px;">
+        <button class="badge" onclick="setFlagView('render')" id="flag-btn-render" style="cursor:pointer;background:var(--gold);color:#070B14;">8K 儀式寫真</button>
+        <button class="badge" onclick="setFlagView('vector')" id="flag-btn-vector" style="cursor:pointer;background:rgba(0,240,255,0.15);color:var(--cyan);">向量母版</button>
+      </div>
+    </div>
+    <div class="flag-canvas-box">
+      <img id="flag-img" src="/assets/sovereign_military_flag_render.jpg" alt="PHANToM GRID 軍旗" onerror="this.src='/assets/sovereign_military_flag.svg'"/>
+    </div>
+  </div>
+
+  <!-- Emblem View -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">🛡️ 帝國主權徽章 (Imperial Crest)</div>
+      <div style="display:flex;gap:6px;">
+        <button class="badge" onclick="setEmblemView('render')" id="emb-btn-render" style="cursor:pointer;background:var(--gold);color:#070B14;">8K 鍛造實體</button>
+        <button class="badge" onclick="setEmblemView('vector')" id="emb-btn-vector" style="cursor:pointer;background:rgba(0,240,255,0.15);color:var(--cyan);">向量圖騰</button>
+      </div>
+    </div>
+    <div class="emblem-box">
+      <img id="emb-img" src="/assets/sovereign_national_emblem_render.jpg" alt="PHANToM GRID 帝國徽章" onerror="this.src='/assets/sovereign_national_emblem.svg'"/>
+    </div>
+  </div>
+</div>
+
+<div class="doctrine-box">
+  <div class="doctrine-title">
+    <span>📜</span> 全軍建制五大立憲鋼印 (Five Invariant Pillars)
+  </div>
+  <div class="doctrine-content">
+    奉全軍唯一最高統帥 Jack Hu（霸丸哥）聖諭：成軍三個多月，PHANToM GRID 國度正式復興！後台即是全軍人生舞台，無物則無則，建立法度、嚴整軍紀、專兵專責、全面迎回軍團國度！
+  </div>
+  <div class="doctrine-list">
+    <div class="doc-card">
+      <h4>🏛️ 雙印中樞制度</h4>
+      <p>最高統帥哥握終審與國策大印；掌舵者小米兼任全軍指揮官與海關總署長雙要職，把守放行門禁。</p>
+    </div>
+    <div class="doc-card">
+      <h4>🏷️ 賽名/廠商法定命名律</h4>
+      <p>徹底廢除抽象代號！所有 AGENTS 依照「賽事名」或「合作廠商名」具體受封（如 Agent_TGB_DiffMotor）。</p>
+    </div>
+    <div class="doc-card">
+      <h4>🛠️ 工具精準掛載律</h4>
+      <p>各兵團按特性掛載專屬神兵：工業車載掛 CAD/COM/CAN，賽事兵掛 10 抽屜，視效兵掛 1440P，衛戍兵掛 ZDR。</p>
+    </div>
+    <div class="doc-card">
+      <h4>🎖️ 五階軍階考核升遷</h4>
+      <p>列兵 ➔ 士官 ➔ 尉官 ➔ 校官 ➔ 將軍。由小米依據通過門禁與戰功打定考績，呈報統帥哥親自定奪敕封！</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer-text">
+  PHANTOM GRID SOVEREIGN EMPIRE • ASIL-D 50GB HARD E-STOP • 2-PASS ZDR 0.00MB RESIDUAL • IN RE MILITARI IMPERIUM
+</div>
+
+<script>
+function setFlagView(mode) {
+  const img = document.getElementById('flag-img');
+  const bR = document.getElementById('flag-btn-render');
+  const bV = document.getElementById('flag-btn-vector');
+  if (mode === 'render') {
+    img.src = '/assets/sovereign_military_flag_render.jpg';
+    bR.style.background = 'var(--gold)'; bR.style.color = '#070B14';
+    bV.style.background = 'rgba(0,240,255,0.15)'; bV.style.color = 'var(--cyan)';
+  } else {
+    img.src = '/assets/sovereign_military_flag.svg';
+    bV.style.background = 'var(--gold)'; bV.style.color = '#070B14';
+    bR.style.background = 'rgba(0,240,255,0.15)'; bR.style.color = 'var(--cyan)';
+  }
+}
+function setEmblemView(mode) {
+  const img = document.getElementById('emb-img');
+  const bR = document.getElementById('emb-btn-render');
+  const bV = document.getElementById('emb-btn-vector');
+  if (mode === 'render') {
+    img.src = '/assets/sovereign_national_emblem_render.jpg';
+    bR.style.background = 'var(--gold)'; bR.style.color = '#070B14';
+    bV.style.background = 'rgba(0,240,255,0.15)'; bV.style.color = 'var(--cyan)';
+  } else {
+    img.src = '/assets/sovereign_national_emblem.svg';
+    bV.style.background = 'var(--gold)'; bV.style.color = '#070B14';
+    bR.style.background = 'rgba(0,240,255,0.15)'; bR.style.color = 'var(--cyan)';
+  }
+}
+</script>
+</body>
+</html>

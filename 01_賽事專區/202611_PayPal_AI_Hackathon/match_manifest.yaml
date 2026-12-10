@@ -1,0 +1,28 @@
+match_id: "202611_PayPal_AI_Hackathon"
+tournament_title: "PayPal AI Hackathon 2026"
+organizer: "PayPal (Devpost)"
+submission_deadline: "2026-11-12 12:00 PM PT"
+prize_pool: "$67,500+ USD"
+official_portal: "https://paypalaihackathon.devpost.com/"
+participation_mode: "Solo Closed (PHANTOM GRID)"
+target_track: "Autonomous Financial Agents ✕ Agent-to-Agent DvP Settlement ✕ Fraud Defense"
+phantom_core_weapon: "分散式叢集共識與 DvP 原子排程 (SPEC_07) ✕ PPM 冗餘金庫 (SPEC_08) ✕ ASIL-D 零腦裂狀態機"
+
+required_deliverables:
+  - "01_專案企劃與架構_Specs"
+  - "02_核心代碼庫_SourceCode"
+  - "03_封面圖_CoverImage_16x9"
+  - "04_簡報投影片_Slides_PDF"
+  - "05_方案B演示影片_DemoVideo_1440P"
+  - "06_線上Demo部署_LiveApp"
+  - "07_官方提交文案_SubmissionPackage"
+  - "08_審計與認證_AuditReceipts"
+  - "09_混沌壓測與壓測報告_ChaosReports"
+  - "10_發布發行包與免安裝EXE_Releases"
+
+compliance_invariants:
+  spec_first: true
+  vram_ceiling_gb: 50.0
+  zdr_zero_residue_mb: 0.000000
+  vertical_coverage_ratio: 0.78
+  co_signed_by: "COMMANDER JACK HU ✕ EXECUTIVE SECRETARY XIAOMI"

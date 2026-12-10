@@ -1,0 +1,8 @@
+numpy>=1.26
+soundfile>=0.12
+Pillow>=10.0
+# Optional (features degrade gracefully when absent):
+# torch>=2.2        # Triton/CUDA kernel path
+# triton>=2.2       # CUDA only
+# fastapi>=0.110    # HUD route build_router()
+# pydantic>=2.6     # HUD route build_router()

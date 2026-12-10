@@ -1,0 +1,16 @@
+sequenceDiagram
+    autonumber
+    actor Supreme as Supreme Sovereign (Jack Hu)
+    participant CP as Command Post (Xiaomi)
+    participant Hub as Telemetry Hub (Port 9090)
+    participant Kernel as Master Sovereign Kernel
+    participant Vault as WORM Audit Vault
+
+    Supreme->>CP: Issue Master Directive (Zero Manual Burden)
+    CP->>Hub: Phase 1 Telemetry Pulse (Ingress)
+    CP->>Kernel: Phase 2 Staging & Kernel Allocation
+    Kernel->>Kernel: Phase 3 Compute (SRAM <= 1.85us, VRAM Guard)
+    Kernel->>Vault: Phase 4 2-Pass ZDR (0xAA -> 0x00) Wipe
+    Vault-->>CP: WORM Receipt Sealed (SHA-256)
+    CP->>Hub: Phase 4 Telemetry Pulse (Governance Released)
+    CP-->>Supreme: Mission Complete Report

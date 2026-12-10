@@ -1,0 +1,5 @@
+Metric,Target Boundary,Defense Invariant,Meltdown Threshold
+Cosmos Simulation Step,< 2.20 us,Multibody Physics Differential Solver,> 10.0 us (Step Decimation)
+VRAM Peak Usage,< 36.0 GB,Hierarchical VDB Spatial Grid Tree,> 50.0 GB (Hard Meltdown)
+Zero Dynamic Residue,0.00 MB,0xAA -> 0x00 Double Physical Purge,> 0.00 MB (ZDR Exception)
+Energy Conservation Error,< 1e-5 J,Symplectic Integrator Symplectic Flow,> 1e-3 J (Physics Drift)

@@ -1,0 +1,121 @@
+{
+  "module_id": "PG-MOD-88-HALLUCINATION-GUARD",
+  "alias": "MOD_AI_HALLUCINATION_GUARD_V3_SS",
+  "version": "v3.0-SS",
+  "mode": "FULL",
+  "grid_root": "G:\\我的雲端硬碟\\260803_opencode",
+  "started_utc": "20261206T021104Z",
+  "preflight": {
+    "drawers": 7,
+    "drawers_missing": [],
+    "files": 17,
+    "files_missing": [],
+    "ascii_violations": [],
+    "pass": true
+  },
+  "gate1": {
+    "script": "tests/test_closure.py",
+    "exit_code": 0,
+    "expect": "16/16 PASS",
+    "found": true,
+    "elapsed_ms": 156.04,
+    "pass": true,
+    "tail": [
+      "    }",
+      "  }",
+      "}"
+    ]
+  },
+  "gate2": {
+    "script": "tests/run_test_task.py",
+    "exit_code": 0,
+    "expect": "ALL PASS",
+    "found": true,
+    "elapsed_ms": 1128.54,
+    "pass": true,
+    "tail": [
+      "    }",
+      "  ]",
+      "}"
+    ]
+  },
+  "distill": {
+    "probes": 6,
+    "tripped": 6,
+    "records": 7,
+    "pii_leaked": false,
+    "forbidden_fields": [],
+    "worm": "WORM-DISTILL-PG88V3-F865312413AB459B",
+    "pass": true
+  },
+  "cover": {
+    "pass": true,
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 109742,
+    "title_safe_ratio": 0.8
+  },
+  "zdr": {
+    "sequence": "0xaa -> 0x55 -> 0x0",
+    "buffer_kb": 4096,
+    "residual_bytes": 0,
+    "residual_mb": 0.0,
+    "kernel_residual_mb": 0.0,
+    "pass": true
+  },
+  "certificate": {
+    "certificate_id": "CERT-PG88V3-AAB8565613A4C694",
+    "sha256": "aab8565613a4c69459517f5ef4c602cd2a7c53f3163ee616ef5b7c22b86687f2",
+    "do254": true,
+    "iso26262": true,
+    "rtm": true,
+    "anti_seu": true,
+    "spfm": 99.29,
+    "lfm": 91.27,
+    "pmhf": 4.529,
+    "pass": true
+  },
+  "manifest": {
+    "files": 24,
+    "total_bytes": 228172,
+    "manifest_sha256": "6cf71eadeceb0d1e9f784053e13a8040963866ed0bc5de321429091d2cedd7e9"
+  },
+  "ssot": {
+    "matrix": {
+      "file": "comprehensive_module_matrix.yaml",
+      "skipped": "already_registered",
+      "bytes": 70966
+    },
+    "router": {
+      "file": "intent_alias_router.yaml",
+      "skipped": "already_registered",
+      "bytes": 82685
+    },
+    "registry": {
+      "file": "GLOBAL_ELEMENTS_REGISTRY.md",
+      "skipped": "already_registered"
+    },
+    "skill": {
+      "file": "SKILL.md",
+      "skipped": "already_registered"
+    },
+    "validation": {
+      "matrix_modules": 201,
+      "matrix_has_alias": true,
+      "router_has_key": true,
+      "pass": true
+    }
+  },
+  "sync": {
+    "target": "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\完成共接\\mod_ai_hallucination_guard_v3_ss",
+    "copied": 26,
+    "failed": [],
+    "failed_count": 0,
+    "pass": true
+  },
+  "elapsed_ms": 4499.31,
+  "result": "SEALED_V3_SS",
+  "receipt": "WORM-SEAL-PG88V3-3FF4A8B19DBA7E59"
+}

@@ -1,0 +1,11 @@
+version: "1.0.0"
+policy: "EVM-Compatible-Green-Staking-Protocol"
+
+energy_metrics:
+  max_power_consumption_kwh_per_1k_nodes: 0.95  # Target <= 1.0 kwh
+  energy_reduction_target_pct: 1.0
+  carbon_neutral_verified: true
+
+rewards:
+  eco_friendly_apr_boost_pct: 3.5
+  carbon_credit_minting: true

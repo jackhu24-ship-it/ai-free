@@ -1,0 +1,12 @@
+# 📊 Pitch Deck Presentation Structure (10-Slide Standard)
+
+1. **Slide 1: Title & Authority Seal** (Tournament Title, PHANToM GRID Nameplate, Commander Seal)
+2. **Slide 2: Problem & Industry Friction** (Counterparty risk and deadlock in autonomous agent finance)
+3. **Slide 3: The PHANToM Solution** (TitanPay DvP Engine with single-slot atomic clearing)
+4. **Slide 4: System Architecture (Four Diagrams & One Table)** (Topology, microsecond sequence, ASIL-D FSM)
+5. **Slide 5: Core Tech Innovation** (Cluster consensus, PPM redundant vault, deterministic FSM)
+6. **Slide 6: Live Benchmarks & Latency** (1,000-frame stress test, P99 < 1.0ms, 50GB VRAM breaker)
+7. **Slide 7: ZDR Zero Data Retention** (2-Pass physical overwrite 0xAA -> 0x00, 0.00MB residue)
+8. **Slide 8: Product Readiness & Live App** (Interactive cloud environment and CLI TUI console)
+9. **Slide 9: Team & Execution Track Record** (Solo Architect Jack Hu ✕ Executive Secretary Xiaomi)
+10. **Slide 10: Conclusion & Direct Links** (GitHub Repo, Devpost Package, scannable QR Code)

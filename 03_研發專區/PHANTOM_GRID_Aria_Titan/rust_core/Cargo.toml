@@ -1,0 +1,16 @@
+[package]
+name = "phantom_titan_rust_core"
+version = "0.1.0"
+edition = "2021"
+authors = ["Commander Jack Hu <jackhu24@gmail.com>", "PHANTOM GRID AI Legion"]
+description = "PHANTOM GRID :: ARIA TITAN Microsecond Quant Engine (Rust Core)"
+
+[lib]
+name = "phantom_titan_rust_core"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "titan_bench"
+path = "src/main.rs"
+
+[dependencies]

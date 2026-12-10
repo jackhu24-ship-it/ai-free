@@ -1,0 +1,10 @@
+{
+  "module_id": "MOD_GOVERNANCE_ZDR",
+  "folder": "mod_governance_zdr",
+  "timestamp": 1793338625,
+  "status": "ALL_4_ATOMIC_GATES_AND_BLACKBOX_PASSED",
+  "latency_us": 1.16,
+  "damping": 1.35,
+  "zdr_residual_mb": 0.0,
+  "worm_seal": "WORM-GOVZDR-88D248158A51"
+}

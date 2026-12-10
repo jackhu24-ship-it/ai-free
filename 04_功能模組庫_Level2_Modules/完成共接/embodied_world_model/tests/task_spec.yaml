@@ -1,0 +1,3 @@
+module: PG-MOD-23-EMBODIED-WORLD
+task: "World Model Verification"
+max_latency_us: 1.85

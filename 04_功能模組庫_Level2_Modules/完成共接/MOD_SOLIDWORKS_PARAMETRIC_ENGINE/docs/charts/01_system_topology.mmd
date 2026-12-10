@@ -1,0 +1,36 @@
+flowchart TD
+    %% =========================================================================
+    %% PHANToM GRID - PG-MOD-SW-AUTO Chart 1: System Topology
+    %% Rule §3.4.38: Four Charts and One Table Seamless Specification
+    %% =========================================================================
+
+    subgraph INGRESS["Phase 1: Ingress & Schema Ingestion"]
+        CONFIG["configs/parts_batch_spec.json<br>(Parametric Batch Spec)"]
+        PARSER["Ingress Parser & Validator<br>(Geometric Boundary Checks)"]
+        CONFIG --> PARSER
+    end
+
+    subgraph ENGINE["Phase 2: SolidWorks Automation Core"]
+        SW_DISPATCH["SolidWorks ActiveX / COM Bridge<br>(SldWorks.Application)"]
+        FALLBACK["Headless VBA & Script Compiler<br>(Zero-Crash Offline Mode)"]
+        PARSER -->|"COM Available"| SW_DISPATCH
+        PARSER -->|"Offline / Headless"| FALLBACK
+    end
+
+    subgraph MACHINING["Phase 3: Parametric Machining Pipeline"]
+        EXTRUDE["1. FeatureExtrusion3<br>(Base 3D Block from Top Plane)"]
+        CUT["2. FeatureCut4<br>(Automated Through/Blind Hole Drilling)"]
+        FILLET["3. FeatureFillet<br>(Automated Edge Filleting & Deburring)"]
+        
+        SW_DISPATCH --> EXTRUDE
+        FALLBACK --> EXTRUDE
+        EXTRUDE --> CUT
+        CUT --> FILLET
+    end
+
+    subgraph GOVERNANCE["Phase 4: Output Governance & Verification"]
+        SAVE["SaveAs3 (.SLDPRT / .STEP)<br>& Compiled .bas Macro"]
+        WORM["WORM SHA-256 Audit Seal<br>& Physical Receipt (0.00MB ZDR)"]
+        FILLET --> SAVE
+        SAVE --> WORM
+    end

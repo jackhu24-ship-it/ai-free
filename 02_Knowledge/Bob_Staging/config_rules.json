@@ -1,0 +1,6 @@
+{
+  "system": "PHANTOM_GRID",
+  "version": "1.2.0",
+  "audit_gate": "STRICT_ALL_OR_NOTHING",
+  "timeout_seconds": 30
+}

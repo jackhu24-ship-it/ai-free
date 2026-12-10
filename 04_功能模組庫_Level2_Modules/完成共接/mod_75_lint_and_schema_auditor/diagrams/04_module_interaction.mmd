@@ -1,0 +1,4 @@
+graph LR
+    Input(Nexus Bus Signal) --> Check(VRAM Under 85pct and 50GB)
+    Check --> Exec(Execute MOD_75_LINT_AND_SCHEMA_AUDITOR)
+    Check --> Fuse(Emergency ZDR Fuse)

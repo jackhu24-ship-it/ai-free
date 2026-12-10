@@ -1,0 +1,72 @@
+{
+  "system": "PHANTOM GRID :: ARIA TITAN",
+  "module": "zdr_audit.py",
+  "last_updated_utc": "2026-10-10T15:19:10.509857+00:00",
+  "total_records": 4,
+  "records": [
+    {
+      "audit_id": "ZDR-AUDIT-1791645502641-14652D",
+      "timestamp_utc": "2026-10-10T15:18:22.641221+00:00",
+      "git_commit_sha": "012d113fa38e91a82e1977de7a3d0ca297cebbf3",
+      "target_context_handle_destroyed": "0x1c7ab8bc130",
+      "buffer_size_bytes": 4096,
+      "wipe_algorithm": "NIST_SP_800_88_REV1 (0xAA -> 0x55 -> 0x00 Multi-Pass)",
+      "pre_wipe_sha256": "eb9dec9db05c85ba69c9f210bc6cddf89ea2ce7a70e754d224d7e2b92d199915",
+      "pre_wipe_crc64": "0xDDC92F41C47E7FD6",
+      "post_wipe_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "post_wipe_crc64": "0x0000000000000000",
+      "zero_residuals_verified": true,
+      "handle_nullified": true,
+      "reason": "CLOSURE_3_TEST_AUDIT",
+      "compliance_status": "ASIL_D_VERIFIED_CLEAN"
+    },
+    {
+      "audit_id": "ZDR-AUDIT-1791645506853-B40A3E",
+      "timestamp_utc": "2026-10-10T15:18:26.853813+00:00",
+      "git_commit_sha": "012d113fa38e91a82e1977de7a3d0ca297cebbf3",
+      "target_context_handle_destroyed": "0x232517da160",
+      "buffer_size_bytes": 4096,
+      "wipe_algorithm": "NIST_SP_800_88_REV1 (0xAA -> 0x55 -> 0x00 Multi-Pass)",
+      "pre_wipe_sha256": "eb9dec9db05c85ba69c9f210bc6cddf89ea2ce7a70e754d224d7e2b92d199915",
+      "pre_wipe_crc64": "0xDDC92F41C47E7FD6",
+      "post_wipe_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "post_wipe_crc64": "0x0000000000000000",
+      "zero_residuals_verified": true,
+      "handle_nullified": true,
+      "reason": "CLOSURE_3_TEST_AUDIT",
+      "compliance_status": "ASIL_D_VERIFIED_CLEAN"
+    },
+    {
+      "audit_id": "ZDR-AUDIT-1791645550411-15AAE3",
+      "timestamp_utc": "2026-10-10T15:19:10.411541+00:00",
+      "git_commit_sha": "012d113fa38e91a82e1977de7a3d0ca297cebbf3",
+      "target_context_handle_destroyed": "0x20fc88485a0",
+      "buffer_size_bytes": 4096,
+      "wipe_algorithm": "NIST_SP_800_88_REV1 (0xAA -> 0x55 -> 0x00 Multi-Pass)",
+      "pre_wipe_sha256": "eb9dec9db05c85ba69c9f210bc6cddf89ea2ce7a70e754d224d7e2b92d199915",
+      "pre_wipe_crc64": "0xDDC92F41C47E7FD6",
+      "post_wipe_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "post_wipe_crc64": "0x0000000000000000",
+      "zero_residuals_verified": true,
+      "handle_nullified": true,
+      "reason": "CLOSURE_3_TEST_AUDIT",
+      "compliance_status": "ASIL_D_VERIFIED_CLEAN"
+    },
+    {
+      "audit_id": "ZDR-AUDIT-1791645550509-BB26BC",
+      "timestamp_utc": "2026-10-10T15:19:10.509857+00:00",
+      "git_commit_sha": "012d113fa38e91a82e1977de7a3d0ca297cebbf3",
+      "target_context_handle_destroyed": "0x19b2ff564e0",
+      "buffer_size_bytes": 4096,
+      "wipe_algorithm": "NIST_SP_800_88_REV1 (0xAA -> 0x55 -> 0x00 Multi-Pass)",
+      "pre_wipe_sha256": "eb9dec9db05c85ba69c9f210bc6cddf89ea2ce7a70e754d224d7e2b92d199915",
+      "pre_wipe_crc64": "0xDDC92F41C47E7FD6",
+      "post_wipe_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "post_wipe_crc64": "0x0000000000000000",
+      "zero_residuals_verified": true,
+      "handle_nullified": true,
+      "reason": "CLOSURE_3_TEST_AUDIT",
+      "compliance_status": "ASIL_D_VERIFIED_CLEAN"
+    }
+  ]
+}

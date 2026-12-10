@@ -1,0 +1,4 @@
+sequenceDiagram
+    Py->>Rust: Borrow Zero-Copy Buffer
+    Rust->>Rust: GIL-Free TMR Vote & Damping
+    Rust-->>Py: 3-Pass Volatile Wipe (0.00MB) + WORM

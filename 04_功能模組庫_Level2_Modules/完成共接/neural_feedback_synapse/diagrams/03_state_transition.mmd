@@ -1,0 +1,15 @@
+stateDiagram-v2
+    [*] --> STATE_SENSORY_BOOT: Initialize Afferent Probes & PTP Clock
+    STATE_SENSORY_BOOT --> STATE_CLOSED_LOOP: Clock Synchronized (Jitter <= 1.85us)
+    
+    state STATE_CLOSED_LOOP {
+        [*] --> Ingest_Proprioception
+        Ingest_Proprioception --> Assess_Error: Evaluate Prediction Residual e(t)
+        Assess_Error --> Ingest_Proprioception: Error < 5% (Optimal)
+        Assess_Error --> Dynamic_Damping: Error >= 5%, Apply 1.35x Damping
+    }
+
+    STATE_CLOSED_LOOP --> STATE_SPINAL_TRIP: Current > 180A OR Torque > 85Nm (Spinal Nociceptive Reflex)
+    STATE_SPINAL_TRIP --> ASIL_D_SAFE_STATE: Hardware PWM Inhibit in <= 1.85us
+    ASIL_D_SAFE_STATE --> ZDR_SEALED: 2-Pass Memory Purge (0.00MB Residual)
+    ZDR_SEALED --> [*]

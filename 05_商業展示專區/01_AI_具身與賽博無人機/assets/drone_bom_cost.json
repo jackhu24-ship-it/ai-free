@@ -1,0 +1,148 @@
+{
+  "product_id": "PG-CYBER-DRONE-X1",
+  "product_name": "Cyber Drone Concept X1",
+  "cost_accounting_standard": "ASIL-D Automotive & Aerospace Industrial Costing",
+  "currency": "USD",
+  "manufacturing_overhead": {
+    "smt_placement_per_point": 0.015,
+    "cnc_5axis_hourly_rate": 85.0,
+    "cleanroom_assembly_test_hourly_rate": 45.0,
+    "packaging_and_landed_freight_multiplier": 1.08
+  },
+  "components": [
+    {
+      "category": "機體結構",
+      "name": "T800 碳纖維熱壓機身",
+      "raw_material_cost": 320.0,
+      "machine_hours": 1.5,
+      "machine_cost": 127.5,
+      "yield_rate": 0.88,
+      "effective_cost": 508.52,
+      "moq": 100,
+      "notes": "3K熱壓成型，需吸收12%報廢損耗"
+    },
+    {
+      "category": "動力系統",
+      "name": "4215 高效無刷馬達 (4顆)",
+      "raw_material_cost": 180.0,
+      "machine_hours": 0.8,
+      "machine_cost": 68.0,
+      "yield_rate": 0.95,
+      "effective_cost": 261.05,
+      "moq": 400,
+      "notes": "650KV定制離子藍散熱鰭片，5%檢驗抽退"
+    },
+    {
+      "category": "動力驅動",
+      "name": "60A 4-in-1 FOC 正弦波電調",
+      "raw_material_cost": 85.0,
+      "machine_hours": 0.4,
+      "machine_cost": 34.0,
+      "yield_rate": 0.93,
+      "effective_cost": 127.96,
+      "moq": 100,
+      "notes": "微秒級換向響應韌體，7% SMT打件不良修補率"
+    },
+    {
+      "category": "旋翼組件",
+      "name": "1555 折疊碳纖維槳葉 (4對)",
+      "raw_material_cost": 70.0,
+      "machine_hours": 0.3,
+      "machine_cost": 25.5,
+      "yield_rate": 0.92,
+      "effective_cost": 103.8,
+      "moq": 500,
+      "notes": "動態平衡配重校準，8%不合格動平衡報廢"
+    },
+    {
+      "category": "中央算力",
+      "name": "PHANToM Edge AI 主板 (Jetson + FPGA)",
+      "raw_material_cost": 450.0,
+      "machine_hours": 1.2,
+      "machine_cost": 102.0,
+      "yield_rate": 0.96,
+      "effective_cost": 575.0,
+      "moq": 100,
+      "notes": "車規級防震點膠、ASIL-D硬熔斷燒錄"
+    },
+    {
+      "category": "航電感知",
+      "name": "六軸雙重冗餘 IMU + 雙目立體相機",
+      "raw_material_cost": 210.0,
+      "machine_hours": 0.8,
+      "machine_cost": 68.0,
+      "yield_rate": 0.94,
+      "effective_cost": 295.74,
+      "moq": 100,
+      "notes": "1000Hz光學校準與暗室景深標定"
+    },
+    {
+      "category": "能源系統",
+      "name": "6S 16000mAh 半固態鋰電組",
+      "raw_material_cost": 310.0,
+      "machine_hours": 0.5,
+      "machine_cost": 42.5,
+      "yield_rate": 0.97,
+      "effective_cost": 363.4,
+      "moq": 100,
+      "notes": "280Wh/kg電芯分容匹配，3%壓差超標剔除"
+    },
+    {
+      "category": "通訊天線",
+      "name": "雙頻抗干擾圖傳與跳頻天線",
+      "raw_material_cost": 110.0,
+      "machine_hours": 0.4,
+      "machine_cost": 34.0,
+      "yield_rate": 0.95,
+      "effective_cost": 151.58,
+      "moq": 100,
+      "notes": "AES-256通道射頻阻抗匹配"
+    },
+    {
+      "category": "結構緊固",
+      "name": "TC4 鈦合金螺栓組與防爆密封圈",
+      "raw_material_cost": 35.0,
+      "machine_hours": 0.2,
+      "machine_cost": 17.0,
+      "yield_rate": 0.99,
+      "effective_cost": 52.53,
+      "moq": 1000,
+      "notes": "含耐落防鬆膠水與氟橡膠密封環"
+    }
+  ],
+  "assembly_and_testing": {
+    "cleanroom_assembly_hours": 2.5,
+    "cleanroom_assembly_cost": 112.5,
+    "burn_in_and_vibration_testing_cost": 85.0
+  },
+  "packaging_and_landed": {
+    "flight_case_and_foam": 75.0,
+    "customs_and_landed_logistics": 85.0
+  },
+  "tier_matrix": {
+    "prototype_100_units": {
+      "cogs_per_unit": 2743.03,
+      "tooling_amortization": 350.0,
+      "total_unit_cost": 3093.03,
+      "b2b_wholesale_price": 4900.0,
+      "retail_msrp": 6400.0,
+      "gross_margin": "51.7%"
+    },
+    "batch_1000_units": {
+      "cogs_per_unit": 2180.5,
+      "tooling_amortization": 80.0,
+      "total_unit_cost": 2260.5,
+      "b2b_wholesale_price": 3950.0,
+      "retail_msrp": 5300.0,
+      "gross_margin": "57.3%"
+    },
+    "mass_10000_units": {
+      "cogs_per_unit": 1620.0,
+      "tooling_amortization": 15.0,
+      "total_unit_cost": 1635.0,
+      "b2b_wholesale_price": 3200.0,
+      "retail_msrp": 4600.0,
+      "gross_margin": "64.5%"
+    }
+  }
+}

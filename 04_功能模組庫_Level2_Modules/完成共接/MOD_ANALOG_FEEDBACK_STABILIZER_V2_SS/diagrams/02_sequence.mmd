@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    participant Host as Host harness
+    participant K as AnalogFeedbackStabilizerSS
+    participant Solver as Two-pole solver
+    participant Vault as ZdrVault
+
+    Host->>K: run(raw_spec, samples or measurement_source)
+    K->>K: phase1_ingress, guard_finite on six required keys
+    K->>K: phase2_staging, VRAM probe and arena
+    alt mode is HIL_PHYSICAL
+        K->>K: require measurement_source else AnalogHilError
+        Host-->>K: real sample stream
+    else mode is SIL_MOCK
+        Host-->>K: declared sample stream
+    end
+    K->>Solver: A_ol, A_cl, f_p1, Miller multiplier, C_eff
+    Solver->>Solver: bisection on loop gain magnitude for w_u
+    Solver-->>K: w_u and phase margin
+    K->>K: critic C1 at 33 percent, apply 1.35x damping if unsafe
+    K->>K: critic C2 at 66 percent, extend reason list if unsafe
+    K->>K: pre_zdr_distill, strip identifiers and sample values
+    K->>Vault: wipe 0xAA then 0x55 then 0x00
+    Vault-->>K: residual bytes from a real scan
+    K-->>Host: report with PM, headroom, clip count, damping and zdr scan

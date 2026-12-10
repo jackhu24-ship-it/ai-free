@@ -1,0 +1,3 @@
+module: PG-MOD-20-AGENT-VIGIL
+task: "Watchdog Verification"
+max_latency_us: 1.85

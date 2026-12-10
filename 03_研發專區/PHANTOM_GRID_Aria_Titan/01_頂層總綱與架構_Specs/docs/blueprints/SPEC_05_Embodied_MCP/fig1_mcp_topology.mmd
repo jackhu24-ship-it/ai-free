@@ -1,0 +1,47 @@
+graph TD
+    subgraph L0_Host_Ingress["[L0: 泰坦中樞大腦與 LLM 調用]"]
+        Titan_Orch["PG-NEXUS-CORE (MOD-13)<br/>中央編排大腦"]
+        Tool_Call_Stream["JSON-RPC 2.0 請求流<br/>(Stdio / IPC Unix Socket)"]
+    end
+
+    subgraph L1_MCP_Gateway["[L1: MCP 安全協議閘門與 Schema 審計]"]
+        Schema_Validator["Pydantic/AST 參數沙盒審計<br/>(防提示詞注入與畸形 Payload)"]
+        Rate_Limiter["微秒級調用頻率保護<br/>(QPS <= 2000, Skew <= 5.0ms)"]
+        Zero_Copy_Pipe["零拷貝管道緩衝隊列<br/>(Circular Staging Buffer)"]
+    end
+
+    subgraph L2_Tool_Execution["[L2: 具身工具與邊緣硬體轉發核]"]
+        direction TB
+        subgraph Embodied_Tools["具身硬體操作工具箱"]
+            Tool_Gripper["tool_actuate_gripper<br/>(機械夾爪控制)"]
+            Tool_Joint["tool_set_joint_positions<br/>(關節伺服位姿設定)"]
+            Tool_Sensor["tool_read_imu_camera<br/>(高頻感知流擷取)"]
+        end
+        subgraph Safety_Arbiter["ASIL-D 動力學看門狗"]
+            Critic_Bridge["MOD-04 Critic 幾何仲裁橋接"]
+            E_STOP_Gate["FTTI <= 50ms 硬熔斷抱閘閥"]
+        end
+        Embodied_Tools <--> Safety_Arbiter
+    end
+
+    subgraph L3_Governance["[L3: 物理銷毀與防偽存證金庫]"]
+        ZDR_Purge["ZDR 雙重位元覆寫 (0xAA -> 0x00)"]
+        WeakRef_Gate["弱引用斷言 (assert weakref is None)"]
+        WORM_Vault["WORM-MCP SHA-256 存證鋼印"]
+    end
+
+    Titan_Orch --> Tool_Call_Stream
+    Tool_Call_Stream --> Schema_Validator
+    Schema_Validator --> Rate_Limiter
+    Rate_Limiter --> Zero_Copy_Pipe
+
+    Zero_Copy_Pipe --> Tool_Gripper
+    Zero_Copy_Pipe --> Tool_Joint
+    Zero_Copy_Pipe --> Tool_Sensor
+
+    Safety_Arbiter -->|動力學合規| ZDR_Purge
+    Safety_Arbiter -->|過載/超時| E_STOP_Gate
+    E_STOP_Gate --> ZDR_Purge
+
+    ZDR_Purge --> WeakRef_Gate
+    WeakRef_Gate --> WORM_Vault

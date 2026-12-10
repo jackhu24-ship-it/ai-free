@@ -1,0 +1,9 @@
+contest_name: "Global Policy and Welfare Automation Hackathon"
+domain_track: "GOVERNANCE_SOCIAL_IMPACT"
+core_pain_point: "Software calculation bug denied SNAP food assistance to eligible households; only appealed cases were manually corrected while 413 silent families lost $25,861."
+judging_criteria_weights:
+  social_impact_and_equity: 0.40
+  technical_rigor_and_safety: 0.35
+  presentation_and_clarity: 0.25
+solution_hook: "Why should systemic government software errors only compensate the loudest claimant?"
+target_runtime_seconds: 90

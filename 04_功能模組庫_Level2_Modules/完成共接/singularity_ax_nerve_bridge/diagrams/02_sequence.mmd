@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    participant Cmd as Sovereign / Intent
+    participant Runner as SingularityAXBridgeRunner
+    participant Kernel as SingularityAXNerveKernel
+    participant UIA as Background UIA Tree
+    participant ZDR as 3-Pass ZDR Purge
+
+    Cmd->>Runner: Execute Cross-App Atomic DAG
+    Runner->>Runner: Freeze Non-Active Registers (<= 2 Modules)
+    loop For Each UI Step
+        Runner->>Kernel: Inspect PII & Safety Fuse
+        Kernel->>UIA: Invoke Control Pattern (No Mouse Steal)
+        UIA-->>Kernel: Tree Diff Telemetry
+        alt Tree Diff OK
+            Kernel-->>Runner: Step Committed -> Push to Undo Stack
+        else Tree Diff Failed
+            Kernel-->>Runner: Trigger Atomic Reverse Rollback
+        end
+    end
+    Runner->>ZDR: Wipe Transient Buffer (0xAA->0x55->0x00)
+    ZDR-->>Cmd: Return Execution Receipt (0.00 MB Residual)

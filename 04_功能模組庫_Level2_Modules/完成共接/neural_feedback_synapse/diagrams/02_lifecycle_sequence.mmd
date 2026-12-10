@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    participant Phys as Physical Actuators (Motor / Joints / Chassis)
+    participant Ingress as Afferent Neural Probe (1000Hz PTP)
+    participant Muscle as Neural Feedback Solver Kernel (Rust)
+    participant Actuator as Inverter Gate Drivers
+    participant Vault as WORM Audit Ledger
+
+    Phys->>Ingress: Stream Actual Phase Currents, Torque & Angle (Latency <= 1.85us)
+    Ingress->>Muscle: Pass Afferent Telemetry Frame
+    alt Severe Overcurrent (> 180A) OR Torque Impact (> 85Nm)
+        Muscle->>Actuator: Instant Spinal Nociceptive Reflex Inhibit (<= 1.85us)
+        Actuator->>Phys: Cut PWM Gate Signals (ASIL-D E-STOP)
+    else Nominal Closed-Loop Feedback
+        Muscle->>Muscle: Compute Error e(t) = Actual - Predicted
+        Muscle->>Actuator: Inject Reverse Compensation Torque & 1.35x Damping on High Error
+    end
+    Actuator->>Vault: Execute 2-Pass ZDR Purge and Issue WORM-NEURAL Receipt

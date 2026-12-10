@@ -1,0 +1,28 @@
+# Configuration for PG-MOD-PHYS-QUAD-TITAN
+module:
+  id: "PG-MOD-PHYS-QUAD-TITAN"
+  name: "Quad-Physical Foundation Titan Engine"
+  tier: "LEVEL-2-TITAN-SUBSYSTEM"
+  governance:
+    safety_level: "ASIL-D-READY"
+    tamper_standard: "FIPS-140-3-L4"
+    environmental_standard: "MIL-STD-810H"
+    zdr_mode: "2-PASS-PURGE"
+    zdr_passes: 2
+  battery_parameters:
+    nominal_bus_voltage_v: 400.0
+    internal_resistance_ohm: 0.025
+    max_continuous_current_a: 200.0
+    max_voltage_sag_v: 0.5
+  thermal_parameters:
+    thermal_resistance_k_w: 0.15
+    thermal_capacitance_j_k: 120.0
+    max_junction_temp_c: 105.0
+  vibration_parameters:
+    resonant_freq_hz: 125.0
+    resonance_window_hz: 5.0
+    max_accel_g: 5.0
+  puf_parameters:
+    master_puf_signature: "PUF-CHIP-9F83A20B"
+  damping_factor: 1.35
+  vram_max_mb: 51200

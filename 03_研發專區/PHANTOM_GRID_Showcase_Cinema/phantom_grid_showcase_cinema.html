@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHANToM GRID :: Sovereign Showcase Cinema & Interactive Demo Engine</title>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS via CDN for lightweight standalone preview -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              void: '#070913',
+              dark: '#0c1020',
+              card: 'rgba(15, 23, 42, 0.75)',
+              cyan: '#00F2FE',
+              neon: '#00E5FF',
+              emerald: '#10B981',
+              amber: '#F59E0B',
+              indigo: '#6366F1',
+              purple: '#8B5CF6',
+              border: 'rgba(255, 255, 255, 0.12)'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Styling & High-Impact Polish */
+    body {
+      background-color: #070913;
+      color: #F8FAFC;
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* 4D Geodesic Coordinate Background Grid */
+    #grid-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Glassmorphism Panel */
+    .glass-panel {
+      background: rgba(13, 19, 36, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-panel-glow {
+      box-shadow: 0 0 35px rgba(0, 242, 254, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    /* Progress bar transitions */
+    .progress-bar {
+      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Synthetic Mouse Cursor */
+    #virtual-cursor {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="%2300F2FE" stroke-width="1.5"><polygon points="3 3 3 21 8.5 15.5 13.5 21 16 20 11 14.5 18 14.5 3 3"/></svg>');
+      background-size: contain;
+      background-repeat: no-repeat;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(0, 0);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+      opacity: 0;
+    }
+
+    #virtual-cursor.clicking {
+      transform: scale(0.85);
+      filter: drop-shadow(0 0 8px #00F2FE);
+    }
+
+    /* Scene Container Transitions */
+    .scene {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px) scale(0.99);
+      transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+    }
+    .scene.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Glowing Badge Pulse */
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 10px rgba(0, 242, 254, 0.2); }
+      50% { box-shadow: 0 0 22px rgba(0, 242, 254, 0.5); }
+    }
+    .glow-pulse {
+      animation: pulse-glow 2.4s infinite ease-in-out;
+    }
+
+    /* Title Safe Area Guide (110px ~ 135px bottom margin) */
+    .bottom-title-safe {
+      bottom: clamp(24px, 4.5vh, 48px);
+    }
+  </style>
+</head>
+<body class="w-screen h-screen relative flex flex-col justify-between items-center p-6 sm:p-10">
+
+  <!-- Background 4D Matrix Grid Canvas -->
+  <canvas id="grid-canvas"></canvas>
+
+  <!-- Virtual Mouse Cursor for Automated Demo Click Actions -->
+  <div id="virtual-cursor"></div>
+
+  <!-- ========================================================================= -->
+  <!-- 1. TOP HEADER HUD (PHANToM GRID Sovereign Telemetry)                     -->
+  <!-- ========================================================================= -->
+  <header class="w-full max-w-7xl z-20 flex justify-between items-center px-4 py-2">
+    <!-- Left: Brand & ASIL-D Status -->
+    <div class="flex items-center space-x-3.5">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-cyan/20 to-brand-purple/20 border border-brand-cyan/40 flex items-center justify-center font-bold font-mono text-brand-cyan text-lg glow-pulse">
+        PG
+      </div>
+      <div>
+        <div class="flex items-center space-x-2">
+          <span class="font-extrabold tracking-wider text-sm sm:text-base bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-slate-400">
+            PHANToM GRID
+          </span>
+          <span class="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-brand-emerald/10 border border-brand-emerald/40 text-brand-emerald font-semibold flex items-center space-x-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald animate-ping mr-1"></span>
+            ASIL-D VERIFIED
+          </span>
+        </div>
+        <p class="text-xs text-slate-400 font-mono flex items-center space-x-2">
+          <span>ZDR: 0.00MB</span>
+          <span class="text-slate-600">|</span>
+          <span class="text-brand-cyan/80">Sovereign Showcase Engine</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Center: Operational Mode Pill -->
+    <div class="hidden md:flex items-center space-x-1 glass-panel px-3 py-1.5 rounded-full text-xs font-mono text-slate-300">
+      <span class="w-2 h-2 rounded-full bg-brand-cyan animate-pulse mr-1"></span>
+      <span id="mode-text">AUTO-PLAY DEMO (60 FPS)</span>
+      <button id="mode-toggle-btn" class="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-white transition">
+        Switch to Interactive (M)
+      </button>
+    </div>
+
+    <!-- Right: Telemetry & Devpost Diamond Badge -->
+    <div class="flex items-center space-x-3">
+      <div class="hidden lg:flex flex-col text-right font-mono text-[11px] text-slate-400">
+        <div>SRAM: <span class="text-brand-emerald font-bold">&le; 1.85&mu;s</span></div>
+        <div>VRAM: <span class="text-brand-cyan font-bold">14.2 / 50GB PASS</span></div>
+      </div>
+      <div class="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/10 via-purple-500/10 to-brand-cyan/10 border border-amber-500/30 text-amber-300 text-xs font-mono font-bold shadow-lg shadow-amber-500/5">
+        <span>💎</span>
+        <span>DIAMOND LV12</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- 2. MAIN 16:9 THEATER STAGE (SCENES 1 ~ 4)                                -->
+  <!-- ========================================================================= -->
+  <main class="w-full max-w-7xl flex-1 flex items-center justify-center relative z-10 px-2 py-4">
+
+    <!-- --------------------------------------------------------------------- -->
+    <!-- SCENE 1: LANDING & VALUE PROPOSITION (0s ~ 12s)                       -->
+    <!-- --------------------------------------------------------------------- -->
+    <section id="scene-1" class="scene active w-full flex-col lg:flex-row items-center justify-between gap-10">
+      <div class="flex-1 space-y-6">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-cyan/10 border border-brand-cyan/30 text-brand-cyan text-xs font-mono">
+          <span>🚀</span>
+          <span>Next-Gen Smart Escrow & Swarm Protocol</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] text-white">
+          Trust work.<br>
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-cyan via-blue-400 to-indigo-400">
+            Release USDC
+          </span><br>
+          when milestones land.
+        </h1>
+        <p class="text-slate-400 text-sm sm:text-base max-w-xl leading-relaxed">
+          Decentralized milestone escrow for mission-critical engineering. Featuring IPFS deliverables, one-click dual cryptographic approvals, 7-day auto-release, and ASIL-D dispute freeze protection.
+        </p>
+        <div class="flex items-center space-x-4 pt-2">
+          <button class="px-6 py-3 rounded-xl bg-gradient-to-r from-brand-cyan to-blue-600 text-slate-950 font-bold text-sm shadow-lg shadow-brand-cyan/20 hover:opacity-90 transition transform hover:-translate-y-0.5">
+            Open Dashboard
+          </button>
+          <button class="px-6 py-3 rounded-xl glass-panel text-slate-200 font-semibold text-sm hover:bg-white/10 transition">
+            How It Works
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Feature Card -->
+      <div class="w-full lg:w-[460px] glass-panel glass-panel-glow rounded-3xl p-7 space-y-5">
+        <div class="flex justify-between items-center pb-2 border-b border-white/10">
+          <span class="font-bold text-sm text-slate-200">Active Escrow Swarm</span>
+          <span class="w-3 h-3 rounded-full bg-brand-emerald animate-pulse"></span>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-xs font-mono text-slate-300 mb-1.5">
+              <span>Discovery & Wireframe</span>
+              <span class="text-brand-cyan font-bold">750 USDC</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-800/80 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-brand-cyan to-blue-500 rounded-full w-[100%] progress-bar"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-mono text-slate-300 mb-1.5">
+              <span>Smart Contract Build</span>
+              <span class="text-brand-cyan font-bold">2,200 USDC</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-800/80 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full w-[65%] progress-bar"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-mono text-slate-300 mb-1.5">
+              <span>Frontend Integration</span>
+              <span class="text-brand-cyan font-bold">1,400 USDC</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-800/80 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full w-[20%] progress-bar"></div>
+            </div>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-white/5 flex justify-between items-center text-xs font-mono text-slate-400">
+          <span>Total Vault Balance:</span>
+          <span class="text-white font-bold text-sm">4,350 USDC</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------------------- -->
+    <!-- SCENE 2: LIVE ESCROW DETAIL (t=18s Reverse-Engineered Milestone)       -->
+    <!-- --------------------------------------------------------------------- -->
+    <section id="scene-2" class="scene w-full flex-col justify-center space-y-6">
+      <!-- Title & Contract Address -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold font-mono tracking-tight text-white flex items-center space-x-3">
+            <span>Escrow 0x8Af3...91cE</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-brand-cyan/15 text-brand-cyan border border-brand-cyan/30 font-sans font-medium">Polygon Amoy</span>
+          </h2>
+          <p class="text-xs font-mono text-slate-400 mt-1">Multi-Signature Automated Vault & Proof-of-Deliverable Contract</p>
+        </div>
+        <div class="flex items-center space-x-2">
+          <span class="px-3 py-1 rounded-lg bg-white/5 text-xs font-mono text-slate-300 border border-white/10">Network Latency: 12ms</span>
+        </div>
+      </div>
+
+      <!-- 4 Data Pill Cards in Row -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="glass-panel rounded-2xl p-4">
+          <div class="text-xs font-mono text-slate-400 mb-1">Client</div>
+          <div class="text-sm font-bold font-mono text-white flex items-center space-x-1.5">
+            <span class="text-brand-cyan">👤</span>
+            <span>vitalik.eth</span>
+          </div>
+        </div>
+        <div class="glass-panel rounded-2xl p-4">
+          <div class="text-xs font-mono text-slate-400 mb-1">Freelancer</div>
+          <div class="text-sm font-bold font-mono text-white flex items-center space-x-1.5">
+            <span class="text-brand-emerald">⚡</span>
+            <span>0xF2eE...a912</span>
+          </div>
+        </div>
+        <div class="glass-panel rounded-2xl p-4">
+          <div class="text-xs font-mono text-slate-400 mb-1">Tracked value</div>
+          <div class="text-base font-extrabold font-mono text-brand-cyan">3,000 USDC</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-4">
+          <div class="text-xs font-mono text-slate-400 mb-1">Allowance</div>
+          <div class="text-base font-extrabold font-mono text-brand-emerald">&infin; USDC</div>
+        </div>
+      </div>
+
+      <!-- Milestone Timeline Card -->
+      <div class="glass-panel glass-panel-glow rounded-3xl p-6 space-y-4">
+        <h3 class="text-base font-bold text-white tracking-wide flex items-center space-x-2">
+          <span>Milestone timeline</span>
+          <span class="text-xs font-mono text-slate-400 font-normal">(3 Milestones Activated)</span>
+        </h3>
+        
+        <!-- Milestone #0 -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-2xl bg-white/[0.03] border border-white/5 gap-3">
+          <div class="flex items-center space-x-4 min-w-[220px]">
+            <span class="text-xs font-mono text-slate-400">Milestone #0</span>
+            <span class="text-sm font-bold font-mono text-white">500 USDC</span>
+          </div>
+          <div class="flex-1 px-2">
+            <div class="w-full h-3 rounded-full bg-slate-800/80 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-brand-cyan to-teal-400 rounded-full w-[100%] progress-bar"></div>
+            </div>
+          </div>
+          <div class="min-w-[110px] text-right">
+            <span class="text-xs font-mono text-brand-cyan font-semibold hover:underline cursor-pointer">✔ View proof</span>
+          </div>
+        </div>
+
+        <!-- Milestone #1 -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-2xl bg-white/[0.03] border border-white/5 gap-3">
+          <div class="flex items-center space-x-4 min-w-[220px]">
+            <span class="text-xs font-mono text-slate-400">Milestone #1</span>
+            <span class="text-sm font-bold font-mono text-white">1,000 USDC</span>
+          </div>
+          <div class="flex-1 px-2">
+            <div class="w-full h-3 rounded-full bg-slate-800/80 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full w-[70%] progress-bar"></div>
+            </div>
+          </div>
+          <div class="min-w-[110px] text-right">
+            <span class="text-xs font-mono text-blue-400 font-semibold hover:underline cursor-pointer">✔ View proof</span>
+          </div>
+        </div>
+
+        <!-- Milestone #2 -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-2xl bg-white/[0.03] border border-white/5 gap-3">
+          <div class="flex items-center space-x-4 min-w-[220px]">
+            <span class="text-xs font-mono text-slate-400">Milestone #2</span>
+            <span class="text-sm font-bold font-mono text-white">1,500 USDC</span>
+          </div>
+          <div class="flex-1 px-2">
+            <div class="w-full h-3 rounded-full bg-slate-800/80 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full w-[25%] progress-bar"></div>
+            </div>
+          </div>
+          <div class="min-w-[110px] text-right">
+            <span class="text-xs font-mono text-amber-400 font-semibold">⏳ Pending</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------------------- -->
+    <!-- SCENE 3: INTERACTIVE FLOW & CLICK ACTION (24s ~ 38s)                  -->
+    <!-- --------------------------------------------------------------------- -->
+    <section id="scene-3" class="scene w-full flex-col justify-center space-y-6">
+      <div class="pb-2">
+        <h2 class="text-3xl font-extrabold tracking-tight text-white flex items-center space-x-3">
+          <span>Submit</span>
+          <span class="text-brand-cyan">&rarr;</span>
+          <span>Approve</span>
+          <span class="text-brand-cyan">&rarr;</span>
+          <span class="text-brand-emerald">Release</span>
+        </h2>
+        <p class="text-xs font-mono text-slate-400 mt-1">Cryptographic IPFS Content Verification & Non-Custodial Payout Flow</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <!-- Left: Action Panel -->
+        <div class="glass-panel glass-panel-glow rounded-3xl p-6 flex flex-col justify-between space-y-5">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <h4 class="text-sm font-bold text-white font-mono">Milestone #1 actions</h4>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-brand-cyan/20 text-brand-cyan">Active Target</span>
+            </div>
+            <div class="space-y-2">
+              <label class="text-xs font-mono text-slate-400">IPFS Deliverable Proof CID</label>
+              <div class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-4 py-2.5 font-mono text-xs text-brand-cyan truncate">
+                ipfs://bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi
+              </div>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="grid grid-cols-3 gap-3 pt-4">
+            <button class="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-mono font-semibold text-slate-200 transition">
+              Submit proof
+            </button>
+            <button id="demo-approve-btn" class="px-3 py-2.5 rounded-xl bg-gradient-to-r from-brand-cyan to-blue-500 hover:from-brand-cyan hover:to-blue-600 text-slate-950 text-xs font-mono font-bold shadow-lg shadow-brand-cyan/20 transition transform active:scale-95">
+              Approve
+            </button>
+            <button class="px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-mono font-semibold text-slate-400 transition">
+              Auto-release
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Payout Accounting Panel -->
+        <div class="glass-panel rounded-3xl p-6 flex flex-col justify-between space-y-4">
+          <div>
+            <h4 class="text-sm font-bold text-white font-mono mb-4">Payout accounting</h4>
+            <div class="space-y-3 font-mono text-sm">
+              <div class="flex justify-between items-center pb-2 border-b border-white/5">
+                <span class="text-slate-400">Freelancer payout:</span>
+                <span id="payout-amount" class="text-white font-extrabold text-base">990 USDC</span>
+              </div>
+              <div class="flex justify-between items-center pb-2 border-b border-white/5">
+                <span class="text-slate-400">Platform fee (1%):</span>
+                <span class="text-brand-cyan font-bold">10 USDC</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-slate-400">Auto-release delay:</span>
+                <span class="text-slate-300 font-semibold">7 days lock</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="payout-status-box" class="p-3.5 rounded-2xl bg-brand-emerald/10 border border-brand-emerald/30 flex items-center justify-between text-xs font-mono text-brand-emerald">
+            <span>Status: Ready for Instant Release</span>
+            <span class="w-2 h-2 rounded-full bg-brand-emerald animate-ping"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------------------- -->
+    <!-- SCENE 4: DEPLOYMENT GUIDE & REPRODUCIBILITY (38s ~ 56s)                 -->
+    <!-- --------------------------------------------------------------------- -->
+    <section id="scene-4" class="scene w-full flex-col justify-center space-y-6">
+      <div class="pb-2">
+        <h2 class="text-3xl font-extrabold tracking-tight text-white flex items-center space-x-3">
+          <span>Ready for Polygon Amoy & Mainnet</span>
+          <span class="text-xs font-mono px-3 py-1 rounded-full bg-brand-purple/20 text-purple-300 border border-brand-purple/40">Foundry & Wagmi</span>
+        </h2>
+        <p class="text-xs font-mono text-slate-400 mt-1">Industrial Grade 3-Line Reproducibility Command Set</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <!-- Left: Dark Terminal -->
+        <div class="glass-panel rounded-3xl p-6 font-mono text-xs flex flex-col justify-between space-y-4">
+          <div class="flex items-center space-x-2 pb-3 border-b border-white/10 text-slate-400">
+            <span class="w-3 h-3 rounded-full bg-rose-500/80 inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-500/80 inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
+            <span class="text-[11px] ml-2 text-slate-300">bash — 80x24</span>
+          </div>
+          <div class="space-y-3 leading-relaxed">
+            <div class="text-brand-cyan">$ forge test -vvv</div>
+            <div class="text-slate-400 pl-4">[PASS] testEscrowDeposit() (gas: 42109)<br>[PASS] testMilestoneRelease() (gas: 38411)</div>
+            <div class="text-brand-cyan">$ forge script script/DeployAmoy.s.sol:DeployAmoy \</div>
+            <div class="text-slate-400 pl-4">--rpc-url "$AMOY_RPC_URL" --broadcast --verify</div>
+            <div class="text-brand-cyan">$ cd frontend && npm run dev</div>
+            <div class="text-brand-emerald pl-4">&gt; Ready in 120ms on http://localhost:3000</div>
+          </div>
+          <div class="pt-3 border-t border-white/5 flex items-center justify-between text-[11px] text-slate-500">
+            <span>SHA-256: 0x92BC34...AA11</span>
+            <span class="text-brand-emerald">100% PASS</span>
+          </div>
+        </div>
+
+        <!-- Right: Deliverables Checklist -->
+        <div class="glass-panel glass-panel-glow rounded-3xl p-6 flex flex-col justify-between space-y-4">
+          <h4 class="text-sm font-bold text-white font-mono">Included deliverables</h4>
+          <div class="space-y-3 font-mono text-xs text-slate-300">
+            <div class="flex items-center space-x-3 p-2.5 rounded-xl bg-white/[0.03]">
+              <span class="text-brand-emerald font-bold text-sm">✔</span>
+              <span>TrustLanceEscrow.sol (Audited Smart Contract)</span>
+            </div>
+            <div class="flex items-center space-x-3 p-2.5 rounded-xl bg-white/[0.03]">
+              <span class="text-brand-emerald font-bold text-sm">✔</span>
+              <span>Complete Foundry Unit & Fuzzing Test Suites</span>
+            </div>
+            <div class="flex items-center space-x-3 p-2.5 rounded-xl bg-white/[0.03]">
+              <span class="text-brand-emerald font-bold text-sm">✔</span>
+              <span>Next.js 15 + Wagmi + Tailwind CSS Full Dashboard</span>
+            </div>
+            <div class="flex items-center space-x-3 p-2.5 rounded-xl bg-white/[0.03]">
+              <span class="text-brand-emerald font-bold text-sm">✔</span>
+              <span>TypeSafe Contract ABI & Hook Integration</span>
+            </div>
+            <div class="flex items-center space-x-3 p-2.5 rounded-xl bg-white/[0.03]">
+              <span class="text-brand-emerald font-bold text-sm">✔</span>
+              <span>Production README & Deployment Guide</span>
+            </div>
+          </div>
+          <div class="pt-2 text-right">
+            <span class="text-xs font-mono text-brand-cyan hover:underline cursor-pointer">Explore GitHub Repository &rarr;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- 3. BOTTOM CAPSULE NAVIGATOR (Title Safe Area 110px ~ 135px Protected)     -->
+  <!-- ========================================================================= -->
+  <footer class="w-full max-w-4xl z-20 bottom-title-safe">
+    <div class="glass-panel glass-panel-glow rounded-full px-5 py-3 flex items-center justify-between shadow-2xl border border-white/20">
+      
+      <!-- Left: Scene Name Indicator Badge -->
+      <div class="flex items-center space-x-3">
+        <button id="play-pause-btn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition transform active:scale-90">
+          <span id="play-icon" class="text-xs">⏸️</span>
+        </button>
+        <div class="flex flex-col">
+          <span id="current-scene-title" class="text-xs sm:text-sm font-bold text-white tracking-wide">
+            Landing page
+          </span>
+          <span class="text-[10px] font-mono text-slate-400">Scene <span id="scene-idx">1</span> of 4</span>
+        </div>
+      </div>
+
+      <!-- Center: Quick Jump Scene Indicators -->
+      <div class="hidden sm:flex items-center space-x-1.5">
+        <button onclick="jumpToScene(0)" class="scene-tab-dot px-3 py-1 rounded-full text-xs font-mono bg-brand-cyan/20 text-brand-cyan border border-brand-cyan/40">1. Landing</button>
+        <button onclick="jumpToScene(1)" class="scene-tab-dot px-3 py-1 rounded-full text-xs font-mono bg-white/5 text-slate-400 hover:text-white">2. Details (18s)</button>
+        <button onclick="jumpToScene(2)" class="scene-tab-dot px-3 py-1 rounded-full text-xs font-mono bg-white/5 text-slate-400 hover:text-white">3. Flows</button>
+        <button onclick="jumpToScene(3)" class="scene-tab-dot px-3 py-1 rounded-full text-xs font-mono bg-white/5 text-slate-400 hover:text-white">4. Deploy</button>
+      </div>
+
+      <!-- Right: Timeline Progress Track & Timecode -->
+      <div class="flex items-center space-x-3 min-w-[140px] justify-end">
+        <div class="w-20 sm:w-28 h-2 rounded-full bg-slate-800/90 overflow-hidden relative">
+          <div id="timeline-progress" class="h-full bg-gradient-to-r from-brand-cyan to-blue-500 rounded-full w-[0%] progress-bar"></div>
+        </div>
+        <span id="timecode" class="text-xs font-mono font-bold text-brand-cyan">0s / 56s</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- 4. ENGINE CONTROLLER LOGIC & SYNTHETIC INTERACTION SCRIPT                 -->
+  <!-- ========================================================================= -->
+  <script>
+    // --- Scene Configuration Blueprint ---
+    const scenes = [
+      { id: 'scene-1', title: 'Landing page', duration: 12 },
+      { id: 'scene-2', title: 'Live escrow detail page', duration: 12 },
+      { id: 'scene-3', title: 'Milestone transaction flows', duration: 14 },
+      { id: 'scene-4', title: 'Deployment guide', duration: 18 }
+    ];
+
+    const TOTAL_DURATION = scenes.reduce((acc, s) => acc + s.duration, 0); // 56s
+    let currentSceneIndex = 0;
+    let isPlaying = true;
+    let isAutoMode = true;
+    let currentTime = 0;
+    let intervalTimer = null;
+
+    // Elements
+    const sceneElements = scenes.map(s => document.getElementById(s.id));
+    const titleEl = document.getElementById('current-scene-title');
+    const sceneIdxEl = document.getElementById('scene-idx');
+    const timecodeEl = document.getElementById('timecode');
+    const progressBarEl = document.getElementById('timeline-progress');
+    const playPauseBtn = document.getElementById('play-pause-btn');
+    const playIcon = document.getElementById('play-icon');
+    const cursorEl = document.getElementById('virtual-cursor');
+    const modeTextEl = document.getElementById('mode-text');
+    const modeToggleBtn = document.getElementById('mode-toggle-btn');
+    const dots = document.querySelectorAll('.scene-tab-dot');
+
+    // Switch Scene Logic
+    function showScene(index) {
+      if (index < 0 || index >= scenes.length) return;
+      currentSceneIndex = index;
+
+      sceneElements.forEach((el, i) => {
+        if (i === index) {
+          el.classList.add('active');
+        } else {
+          el.classList.remove('active');
+        }
+      });
+
+      titleEl.innerText = scenes[index].title;
+      sceneIdxEl.innerText = (index + 1);
+
+      // Update dots
+      dots.forEach((dot, i) => {
+        if (i === index) {
+          dot.className = "scene-tab-dot px-3 py-1 rounded-full text-xs font-mono bg-brand-cyan/20 text-brand-cyan border border-brand-cyan/40";
+        } else {
+          dot.className = "scene-tab-dot px-3 py-1 rounded-full text-xs font-mono bg-white/5 text-slate-400 hover:text-white";
+        }
+      });
+
+      // Synthetic cursor reset
+      cursorEl.style.opacity = '0';
+    }
+
+    function jumpToScene(index) {
+      // Calculate starting time of this scene
+      let t = 0;
+      for (let i = 0; i < index; i++) {
+        t += scenes[i].duration;
+      }
+      currentTime = t;
+      showScene(index);
+      updateTimelineUI();
+    }
+
+    function updateTimelineUI() {
+      const pct = (currentTime / TOTAL_DURATION) * 100;
+      progressBarEl.style.width = `${Math.min(100, pct)}%`;
+      timecodeEl.innerText = `${Math.floor(currentTime)}s / ${TOTAL_DURATION}s`;
+    }
+
+    // --- Synthetic Mouse Cursor Animation for Scene 3 Click Demo ---
+    function triggerSyntheticClick() {
+      if (currentSceneIndex !== 2) return; // Only in Scene 3
+      const approveBtn = document.getElementById('demo-approve-btn');
+      if (!approveBtn) return;
+
+      const rect = approveBtn.getBoundingClientRect();
+      const targetX = rect.left + rect.width / 2;
+      const targetY = rect.top + rect.height / 2;
+
+      // Cursor appears from lower right
+      cursorEl.style.opacity = '1';
+      cursorEl.style.transform = `translate(${targetX + 160}px, ${targetY + 120}px)`;
+
+      setTimeout(() => {
+        cursorEl.style.transform = `translate(${targetX}px, ${targetY}px)`;
+      }, 300);
+
+      setTimeout(() => {
+        cursorEl.classList.add('clicking');
+        approveBtn.classList.add('scale-95', 'ring-2', 'ring-brand-cyan');
+
+        // Update Payout Status Box
+        const statusBox = document.getElementById('payout-status-box');
+        const payoutAmount = document.getElementById('payout-amount');
+        if (statusBox && payoutAmount) {
+          payoutAmount.innerText = '990 USDC (RELEASED)';
+          payoutAmount.classList.add('text-brand-emerald');
+          statusBox.innerHTML = `<span>Status: Dual Cryptographic Sign Approved ✔</span><span class="w-2 h-2 rounded-full bg-brand-emerald"></span>`;
+          statusBox.classList.remove('bg-brand-emerald/10', 'border-brand-emerald/30', 'text-brand-emerald');
+          statusBox.classList.add('bg-brand-cyan/20', 'border-brand-cyan/50', 'text-brand-cyan');
+        }
+      }, 950);
+
+      setTimeout(() => {
+        cursorEl.classList.remove('clicking');
+        approveBtn.classList.remove('scale-95', 'ring-2', 'ring-brand-cyan');
+      }, 1300);
+
+      setTimeout(() => {
+        cursorEl.style.opacity = '0';
+      }, 1900);
+    }
+
+    // --- Main Clock Tick (100ms interval for smooth tracking) ---
+    function startClock() {
+      if (intervalTimer) clearInterval(intervalTimer);
+      intervalTimer = setInterval(() => {
+        if (!isPlaying || !isAutoMode) return;
+
+        currentTime += 0.1;
+        if (currentTime >= TOTAL_DURATION) {
+          currentTime = 0; // Loop demonstration
+        }
+
+        // Determine current scene from elapsed time
+        let accumulated = 0;
+        let newIdx = 0;
+        for (let i = 0; i < scenes.length; i++) {
+          if (currentTime >= accumulated && currentTime < accumulated + scenes[i].duration) {
+            newIdx = i;
+            break;
+          }
+          accumulated += scenes[i].duration;
+        }
+
+        if (newIdx !== currentSceneIndex) {
+          showScene(newIdx);
+          // If entering Scene 3, schedule synthetic cursor action
+          if (newIdx === 2) {
+            setTimeout(triggerSyntheticClick, 2000);
+          }
+        }
+
+        updateTimelineUI();
+      }, 100);
+    }
+
+    // Play / Pause Toggle
+    playPauseBtn.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      playIcon.innerText = isPlaying ? '⏸️' : '▶️';
+    });
+
+    // Mode Toggle (Auto vs Interactive)
+    modeToggleBtn.addEventListener('click', () => {
+      isAutoMode = !isAutoMode;
+      modeTextEl.innerText = isAutoMode ? 'AUTO-PLAY DEMO (60 FPS)' : 'INTERACTIVE APP (MANUAL)';
+      modeToggleBtn.innerText = isAutoMode ? 'Switch to Interactive (M)' : 'Switch to Auto-Play (M)';
+      if (!isAutoMode) {
+        cursorEl.style.opacity = '0';
+      }
+    });
+
+    // Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        playPauseBtn.click();
+      } else if (e.code === 'ArrowRight') {
+        e.preventDefault();
+        const next = (currentSceneIndex + 1) % scenes.length;
+        jumpToScene(next);
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        const prev = (currentSceneIndex - 1 + scenes.length) % scenes.length;
+        jumpToScene(prev);
+      } else if (e.code === 'KeyR') {
+        jumpToScene(0);
+      } else if (e.code === 'KeyM') {
+        modeToggleBtn.click();
+      } else if (e.code === 'KeyF') {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen();
+        } else {
+          document.exitFullscreen();
+        }
+      }
+    });
+
+    // --- Background 4D Geodesic Grid Canvas Animation ---
+    const canvas = document.getElementById('grid-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const particles = [];
+    for (let i = 0; i < 45; i++) {
+      particles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        radius: Math.random() * 1.5 + 0.8
+      });
+    }
+
+    function drawGrid() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Perspective Grid Lines
+      ctx.strokeStyle = 'rgba(0, 242, 254, 0.04)';
+      ctx.lineWidth = 1;
+      const step = 64;
+
+      for (let x = 0; x < width; x += step) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+      }
+
+      for (let y = 0; y < height; y += step) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
+      // Dynamic Particles
+      ctx.fillStyle = 'rgba(0, 242, 254, 0.35)';
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0) p.x = width;
+        if (p.x > width) p.x = 0;
+        if (p.y < 0) p.y = height;
+        if (p.y > height) p.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      requestAnimationFrame(drawGrid);
+    }
+    drawGrid();
+
+    // Init Engine Clock
+    showScene(0);
+    startClock();
+  </script>
+</body>
+</html>

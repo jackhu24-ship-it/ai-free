@@ -1,0 +1,22 @@
+module_identification:
+  module_id: "MOD_PHANTOM_SOVEREIGN_APEX_SS"
+  tier: "SS-TIER"
+  certification: "ISO-26262-ASIL-D / DO-254-DAL-A / MIL-STD-810H"
+  hardware_modes: ["SIL_MOCK", "HIL_PHYSICAL"]
+fmeda_metrics:
+  spfm_pct: 99.45
+  lfm_pct: 94.30
+  pmhf_fit: 4.2
+gates:
+  max_kernel_latency_us: 1.85
+  vram_ollama_unload_gb: 48.0
+  vram_hard_meltdown_gb: 50.0
+  rigidity_damping_scalar: 1.35
+  zdr_protocol: "3-Pass DoD 5220.22-M (0xAA -> 0x55 -> 0x00)"
+scenarios:
+  - gate: "GATE_1_GOLDEN_AND_CASCADE"
+    description: "20 consecutive nominal cycles + local token routing + Pre-ZDR skill distillation"
+    expected_residual_mb: 0.00
+  - gate: "GATE_2_CHAOS_MELTDOWN_AND_SEU"
+    description: "Inject SEU bit-flip, >0.25 drift (1.35x damping), 48.5GB unload, and 52.0GB meltdown fuse"
+    expected_status: "ALL_GATES_PASSED"

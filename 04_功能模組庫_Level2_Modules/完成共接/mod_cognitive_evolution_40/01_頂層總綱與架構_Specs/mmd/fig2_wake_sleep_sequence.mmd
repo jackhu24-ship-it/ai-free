@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    actor Supreme as 🎖️ 最高統帥 (Jack Hu)
+    participant Orchestrator as 🧠 24/7 守護主腦 (Daemon 兼 FSM)
+    participant R1_MCTS as 🌲 Room 1: rStar MCTS
+    participant R2_World as 🔮 Room 2: JEPA 沙盒
+    participant R3_Reward as ⚖️ Room 3: 純規則獎勵
+    participant Terminal as 💻 物理終端 (Terminal)
+    participant R5_Sleep as 🌙 Room 5: 睡眠蒸餾
+    participant Ledger as 🛡️ Rule 44 避坑法典
+
+    Note over Supreme,Orchestrator: 【階段一：在線任務清醒期 (Wake Phase)】
+    Supreme->>Orchestrator: 下達任務指令 (工單 200 Tokens 內)
+    Orchestrator->>R1_MCTS: 啟動測試期計算擴展 (展開候選動作 A1, A2, A3)
+    R1_MCTS->>R2_World: 傳送候選動作至 JEPA / AST 心理沙盒
+    R2_World-->>R3_Reward: 推演未來隱狀態表徵與幾何邊界
+    alt 違反硬規則或幾何破框
+        R3_Reward-->>R1_MCTS: 判定失敗 (Prune & Backtrack 剪枝回溯)
+    else 通過純規則斷言 (Exit Code == 0)
+        R3_Reward-->>Orchestrator: 裁定安全放行 (Rule Assertions Passed)
+        Orchestrator->>Terminal: 下發實體物理執行
+        Terminal-->>Orchestrator: 回傳執行回執與原始情節軌跡
+    end
+
+    Note over Orchestrator,Ledger: 【階段二：離線睡眠鞏固期 (Sleep Phase)】
+    Orchestrator->>Orchestrator: 偵測系統進入閒置狀態 (Idle Trigger)
+    Orchestrator->>R5_Sleep: 啟動仿生睡眠記憶鞏固排程 (CLS 雙重學習)
+    R5_Sleep->>R5_Sleep: 1. 離線軌跡回放與價值打分
+    R5_Sleep->>R5_Sleep: 2. 噪聲修剪 (清除無語義輪詢碎片)
+    R5_Sleep->>Ledger: 3. 提煉不變量真理法典，寫入 COGNITIVE_PITFALLS_LEDGER
+    R5_Sleep-->>Orchestrator: 睡眠鞏固完成，重置極簡冷啟動上下文 (Context Reset)
+    Orchestrator-->>Supreme: 呈報心智進化大盤回執 (Token 20 內)

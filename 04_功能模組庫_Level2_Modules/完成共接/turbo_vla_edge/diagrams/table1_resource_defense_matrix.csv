@@ -1,0 +1,5 @@
+Metric,Target Boundary,Defense Invariant,Meltdown Threshold
+Speculative Token Latency,< 2.00 us,Draft Model Speculative Verification,> 5.0 us (Drop Speculation)
+VRAM Peak Usage,< 16.0 GB (Edge Optimized),Speculative KV-Cache Rolling Buffer,> 50.0 GB (Hard Meltdown)
+Zero Dynamic Residue,0.00 MB,0xAA -> 0x00 Double Physical Purge,> 0.00 MB (ZDR Exception)
+Control Frequency,>= 32.0 Hz,Hard Real-Time Token Generation Loop,< 20.0 Hz (Safety Stop)

@@ -1,0 +1,48 @@
+{
+  "commander": "JACK HU",
+  "active_project_id": "2",
+  "selected_stock": "NVDA",
+  "live_prices": {
+    "USD/TWD": 31.91,
+    "EUR/TWD": 35.743,
+    "EUR/USD": 1.1206,
+    "NVDA": 229.28,
+    "TSLA": 382.7,
+    "AAPL": 336.64,
+    "BTC": 82580.0
+  },
+  "strategy_val": "USD/TWD 31.910",
+  "benchmark_val": "EUR/TWD 35.743",
+  "latency_ms": 0.28,
+  "sharpe_ratio": "三角基差 +0.043%",
+  "max_drawdown": "年化波幅 5.1%",
+  "workload": {
+    "quant": 100,
+    "coding": 70,
+    "research": 85,
+    "ops": 90
+  },
+  "rust_engine": {
+    "status": "ONLINE",
+    "latency_us": 50.5,
+    "throughput_qps": 519.5,
+    "operators": 6
+  },
+  "governance": {
+    "vram_usage_pct": 38.2,
+    "nan_sentry": "ARMED",
+    "zdr_mode": "READY_0x00"
+  },
+  "office_2_radar": {
+    "status": "LIVE_MONITORING",
+    "current_campaign": "EXIT_GATE_MATRIX_VERIFICATION",
+    "vram_ceiling": "PEAK <= 50GB (PASSED)",
+    "golden_stability": "ERROR <= 0.08 (PASSED)",
+    "chaos_damping": "1.35x ENGAGED (PASSED)",
+    "zdr_physical_wipe": "REF_IS_NONE (PASSED)",
+    "exit_gate_status": "ALL_4_GATES_PASSED",
+    "last_heartbeat": "LIVE_NOW"
+  },
+  "is_running": true,
+  "updated_at": "2026-10-11 03:33:30"
+}

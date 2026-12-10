@@ -1,0 +1,12 @@
+# 📊 Pitch Deck Presentation Structure (10-Slide Standard)
+
+1. **Slide 1: Title & Authority Seal** (Tournament Title, PHANToM GRID Nameplate, Commander Seal)
+2. **Slide 2: Problem & Industry Friction** (On-call engineer fatigue and manual triage bottlenecks)
+3. **Slide 3: The PHANToM Solution** (Alexa+ Autonomous SRE Hub with FastMCP and Bedrock)
+4. **Slide 4: System Architecture (Four Diagrams & One Table)** (Topology, microsecond sequence, ASIL-D FSM)
+5. **Slide 5: Core Tech Innovation** (FastMCP server, AST hotfix synthesizer, Bedrock reasoning)
+6. **Slide 6: Live Benchmarks & Latency** (1,500 chaos iterations, MTTR 185ms, zero cart drop)
+7. **Slide 7: ZDR Zero Data Retention** (2-Pass physical overwrite 0xAA -> 0x00, 0.00MB residue)
+8. **Slide 8: Product Readiness & Live App** (Interactive 3D web simulator and voice console)
+9. **Slide 9: Team & Execution Track Record** (Solo Architect Jack Hu ✕ Executive Secretary Xiaomi)
+10. **Slide 10: Conclusion & Direct Links** (GitHub Repo, Devpost Package, scannable QR Code)

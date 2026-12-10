@@ -1,0 +1,40 @@
+module_id: "PG-MOD-46-VEHICLE-CAN-EMC-HIL"
+version: "1.0.0-SOVEREIGN"
+asil_level: "ASIL-D"
+
+can_fd_spec:
+  nominal_bitrate_kbps: 500
+  data_bitrate_kbps: 5000
+  sample_point_percent: 80.0
+  payload_bytes: 64
+  split_termination_ohms: 120.0
+  bus_bias_voltage_v: 2.5
+
+differential_thresholds:
+  dominant_min_v: 1.5
+  dominant_typ_v: 2.0
+  dominant_max_v: 3.0
+  recessive_min_v: -0.1
+  recessive_typ_v: 0.0
+  recessive_max_v: 0.1
+
+emc_profiles:
+  iso_7637_pulse_1:
+    peak_voltage_v: -100.0
+    duration_ms: 2.0
+    clamped_voltage_v: -28.5
+  iso_7637_pulse_2a:
+    peak_voltage_v: 50.0
+    duration_ms: 0.05
+    clamped_voltage_v: 28.5
+  iso_11452_bci:
+    frequency_mhz_min: 1.0
+    frequency_mhz_max: 400.0
+    current_injection_ma: 100.0
+
+safety_invariants:
+  kernel_latency_budget_us: 1.85
+  watchdog_timeout_ms: 50.0
+  vram_limit_gb: 50.0
+  damping_factor: 1.35
+  zdr_residual_limit_mb: 0.00

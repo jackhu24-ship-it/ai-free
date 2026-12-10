@@ -1,0 +1,15 @@
+sequenceDiagram
+autonumber
+participant Cmd as Commander / Dispatcher
+participant Router as ContestCreativeRouter
+participant Kernel as SovereignSSKernel
+participant Compiler as MultiDeliverableCompiler
+participant Ledger as WORM_ZDR_Vault
+
+Cmd->>Router: Submit Contest Name & Sanitized Data Payload
+Router->>Kernel: Verify Data-vs-Instructions & DO-254 TMR Quorum
+Kernel-->>Router: Return 3s Conclusion Hook, Visual & 85/10/5 Palette
+Router->>Compiler: Synthesize 1440P Video + 10p Deck + 12p Proposal
+Compiler->>Kernel: Apply 1.35x Damping & Verify <= 1.85us Budget
+Kernel->>Ledger: Distill Zero-PII Experience & Run 3-Pass ZDR Wipe
+Ledger-->>Cmd: Issue WORM SHA-256 Receipt (0.00 MB Residual)

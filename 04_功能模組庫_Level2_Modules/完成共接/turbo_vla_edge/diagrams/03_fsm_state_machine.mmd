@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> STATE_IDLE: System Boots & INT4 Weight Check
+    STATE_IDLE --> STATE_INGRESS: Vehicle Ingress Frame Verified (VRAM < 1.0GB)
+    STATE_INGRESS --> STATE_SPECULATIVE_RUN: SRAM Latency <= 1.85us Verified
+    STATE_SPECULATIVE_RUN --> STATE_DAMPED_THROTTLE: Speculation Drift or Low Confidence (Damping = 1.35x)
+    STATE_DAMPED_THROTTLE --> STATE_SPECULATIVE_RUN: Trajectory Re-aligned & Confirmed
+    STATE_SPECULATIVE_RUN --> STATE_HARD_ESTOP: VRAM >= 2.0GB Hard Violation
+    STATE_SPECULATIVE_RUN --> STATE_ZDR_PURGE: 32Hz Frame Execution Succeeded
+    STATE_HARD_ESTOP --> STATE_ZDR_PURGE: ASIL-D Emergency Lock & Zeroize
+    STATE_ZDR_PURGE --> [*]: Bitwise Clean (0x00) & WORM Sealed

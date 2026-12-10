@@ -1,0 +1,16 @@
+flowchart LR
+ subgraph HostEnv ["Kaggle Offline Isolated Sandbox"]
+ Dataset["/kaggle/input/google-quantum-ai-circuit-compilation/circuits/"]
+ SubmissionDir["compiled_circuits/ & verification_log.json"]
+ end
+ subgraph PhantomShield ["PHANToM Grid Core Security Layer"]
+ ASILD["ASIL-D Zero Brain-Split FSM (runner.py)"]
+ QuantumCore["Qualtran Clifford+T & Z3 SMT "]
+ VRAMGuard["50GB Hard Circuit Breaker"]
+ ZDRDestructor["ZDR 2-Pass Memory Purger (0xAA -> 0x00)"]
+ end
+ Dataset --> ASILD
+ ASILD --> QuantumCore
+ QuantumCore --> VRAMGuard
+ VRAMGuard --> ZDRDestructor
+ ZDRDestructor --> SubmissionDir

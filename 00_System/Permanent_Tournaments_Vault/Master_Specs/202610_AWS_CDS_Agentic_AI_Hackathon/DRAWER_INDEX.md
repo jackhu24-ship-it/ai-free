@@ -1,0 +1,11 @@
+# PHANTOM GRID :: 01_Specs
+- Tournament: `202610_AWS_CDS_Agentic_AI_Hackathon`
+- Purpose: Whitepaper / SPEC (four diagrams + Table 1)
+- Status: placeholder-free index (LAW-ENG-09)
+- Related assets in this folder:
+  - `README.md`
+  - `OFFICIAL_SUBMITTED_STATUS.md`
+  - `01_Specs_and_Architecture\SPEC_AWS_TelcoSwarm_SRE.md`
+  - `01_Specs_and_Architecture\DRAWER_TOPOLOGY_TREE.md`
+  - `01_Specs_and_Architecture\mmd\05_master_defense_matrix.md`
+  - `06_SubmissionPackage\Devpost_Submission_Package.md`

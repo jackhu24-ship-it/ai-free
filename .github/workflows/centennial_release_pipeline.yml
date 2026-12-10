@@ -1,0 +1,35 @@
+name: StarChain Centennial Release Pipeline (v1.0.0)
+
+on:
+  push:
+    tags:
+      - 'v1.0.0*'
+  workflow_dispatch:
+
+jobs:
+  validate-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Codebase
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Step 1 - Cross-Check ESG Compliance Data
+        run: |
+          python tools/compliance_cross_checker.py
+
+      - name: Step 2 - Run Full Matrix Unit Tests (129+ tests)
+        run: |
+          python -m unittest discover -s TEST -p "test_*.py" -v
+
+      - name: Step 3 - Package Centennial Distribution Zip Bundle
+        run: |
+          python tools/packager_centennial_release.py
+
+      - name: Step 4 - Verify Helm Deployment & Line Rate
+        run: |
+          python scripts/deploy_cyber_galaxy_helm.py

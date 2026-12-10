@@ -1,0 +1,12 @@
+Brain_ID,Brain_Name,Tier_Level,Assigned_Office,Latency_SLA,VRAM_Footprint,Cost_Profile,Formal_Verification_Role
+B01,DeepSeek-R1,Tier 1,Office 2 (小深),5-30s,8x80GB (私有化),0 Token (私有叢集),Room 3 GRPO 純規則因果推演
+B02,QwQ-32B,Tier 1,Office 1 (小克),1-5s,1x24GB (本地4090),0 Token (本地離線),底層代碼自生與語法自檢
+B03,Claude 3.7 Sonnet,Tier 1,Office 3 (小開),1-15s,雲端託管,商業計費 (動態思考預算),10 大抽屜全要素總裝與多媒體重構
+B04,OpenAI o3,Tier 1,指揮所破壁隊,10-60s,雲端託管,商業計費 (破壁特遣),極限死鎖與長鏈並發架構終審
+B05,Gemini 2.0 Flash,Tier 1,天文平台 (小小米),0.2-2s,雲端託管,極低成本 (Flash),2M 上下文深空雷達與空間幾何審計
+B06,Lean 4 + DeepSeek-Prover,Tier 2,海關安檢 (小米),1-60s,純CPU+搜索GPU,100% 開源 (0 成本),ASIL-D 零腦裂司法級數學證明
+B07,Microsoft Z3 Solver,Tier 2,海關安檢 (小米),1-10ms,純CPU (幾十MB),100% 開源 (0 成本),微秒級幾何防破框與一階死鎖排查
+B08,Meta V-JEPA,Tier 3,Office 2 (Room 2),20-50ms,單卡 16GB,100% 開源 (0 成本),非生成式潛在空間 15 秒因果推演 (<50GB)
+B09,DreamerV3 / Genie 2,Tier 3,Office 3 (沙盒 B),0.1-1s,多卡叢集/單卡,開源論文/權重,1500 次雲端極限混沌故障壓測
+B10,Liquid AI LFM2,Tier 4,Office 1 (小克),5-30ms,端側 CPU/NPU (<4GB),輕量/開源,無 KV-Cache 膨脹連續時間常態監控
+B11,SNN / Intel Loihi 2,Tier 4,車載邊緣微內核,<100us,專用神經形態硬體,硬體功耗 (<1W),微秒級事件驅動物理煞車與 ZDR 清零

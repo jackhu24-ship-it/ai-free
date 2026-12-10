@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phantom-mod19-cinema"
+version = "1.0.0"
+description = "PHANToM GRID :: Pure Web 3D Cinema & Spatiotemporal Holographic Director (CVN-01 Carrier PBR & 60 FPS Recorder)"
+authors = [{ name = "Jack Hu", email = "jackhu24@gmail.com" }]
+license = { text = "Proprietary" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2.0",
+    "triton>=2.1.0; platform_system == 'Linux'",
+    "pydantic>=2.0.0",
+    "pyyaml>=6.0",
+    "pytest>=7.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

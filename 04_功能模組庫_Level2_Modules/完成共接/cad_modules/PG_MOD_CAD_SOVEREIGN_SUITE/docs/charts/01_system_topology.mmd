@@ -1,0 +1,43 @@
+flowchart TD
+    %% =========================================================================
+    %% PHANToM GRID - PG-MOD-CAD-SOVEREIGN-SUITE Chart 1: System Topology
+    %% Rule §3.4.38: Four Charts and One Table Seamless Specification
+    %% =========================================================================
+
+    subgraph CLIENT["User / Sovereign Interface"]
+        CLI["06_終端控制台_Level4_CLI/cad.bat<br>(Unified 1-N Interactive Console)"]
+        PYTHON_API["pipeline/cad_master_pipeline.py<br>(Python ASIL-D Automation API)"]
+    end
+
+    subgraph SUITE["PG-MOD-CAD-SOVEREIGN-SUITE (AutoCAD Master Arsenal)"]
+        subgraph SUB1["Subsystem 1: Routing & Drafting"]
+            ROUTER["CAD Precision Routing Engine<br>(OSNAP Zero-Skew & FILLET R=0 Gap Defense)"]
+        end
+
+        subgraph SUB2["Subsystem 2: Component & BOM"]
+            COMP["AutoCAD Component Engine<br>(BLOCK Definitions, ATTDEF & Python BOM)"]
+        end
+
+        subgraph SUB3["Subsystem 3: Drawing Inspection & GD&T"]
+            INSPECT["5-Step Structural Inspector<br>(TitleBlock, Layers, ISO 286 Fits, Ra, GD&T)"]
+        end
+
+        subgraph SUB4["Subsystem 4: Layout Production & Plot"]
+            LAYOUT["Layout Production Engine<br>(A0-A4 Viewport Locking, Defpoints, PDF Export)"]
+        end
+    end
+
+    subgraph ARSENAL_HUB["PHANToM Grid Docking & Governance"]
+        HUB["Central Arsenal Docking Hub<br>(phantom_arsenal_docking_hub.py)"]
+        ZDR["2-Pass ZDR Memory Zeroing<br>(0.00MB Residual & 50GB VRAM E-STOP)"]
+        WORM["WORM SHA-256 Release Seal"]
+    end
+
+    CLI --> PYTHON_API
+    PYTHON_API --> SUB3
+    SUB3 --> SUB1
+    SUB1 --> SUB2
+    SUB2 --> SUB4
+    SUB4 --> HUB
+    HUB --> ZDR
+    ZDR --> WORM

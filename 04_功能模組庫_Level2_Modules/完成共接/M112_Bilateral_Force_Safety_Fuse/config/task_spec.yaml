@@ -1,0 +1,16 @@
+module_id: M112_BILATERAL_FORCE_SAFETY_FUSE_V2_SS
+tier: "SS-TIER"
+certification_domains: ["ISO_26262_ASIL_D", "DO_254_DAL_A", "DOD_5220_22_M"]
+hardware_modes: ["SIL_MOCK", "HIL_PHYSICAL"]
+firmware_artifact: "firmware/m112_tmr_3ch_node.ino"
+hil_driver_artifact: "src/hil_arduino_tmr_driver.py"
+fmeda_metrics:
+  spfm_pct: 99.42
+  lfm_pct: 94.15
+  pmhf_fit: 4.8
+sla_thresholds:
+  max_kernel_latency_us: 1.85
+  vram_circuit_breaker_gb: 50.00
+  rigidity_damping_multiplier: 1.35
+  zdr_wipe_passes: ["0xAA", "0x55", "0x00"]
+  zdr_max_residual_mb: 0.00

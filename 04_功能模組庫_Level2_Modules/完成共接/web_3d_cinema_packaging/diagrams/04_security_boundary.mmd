@@ -1,0 +1,20 @@
+graph LR
+    subgraph Zone0_Nominal ["Zone 0: Nominal Zone"]
+        N1("VRAM: 0.0 - 45.0 GB")
+        N2("Kernel Latency: <= 1.85 us")
+        N3("Frame Rate: 60 FPS Solid")
+        N4("Kinematic Damping: 1.00x")
+    end
+    subgraph Zone1_Throttle ["Zone 1: Throttle Zone"]
+        T1("VRAM: 45.0 - 50.0 GB")
+        T2("Frame Jitter: 55 - 59 FPS")
+        T3("Damping Jump: 1.35x Active")
+    end
+    subgraph Zone2_Meltdown ["Zone 2: ASIL-D Meltdown"]
+        M1("VRAM: >= 50.0 GB Hard E-STOP")
+        M2("FTTI Lock: <= 50.0 ms")
+        M3("Emergency Power Cut")
+        M4("2-Pass ZDR Purge")
+    end
+    Zone0_Nominal --> Zone1_Throttle
+    Zone1_Throttle --> Zone2_Meltdown

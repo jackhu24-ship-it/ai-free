@@ -1,0 +1,29 @@
+graph LR
+    subgraph Zone0["Untrusted Input Boundary"]
+        U1["External Docs / Video / Prompts"]
+        U2["Raw Telemetry / Sensor Tensors"]
+    end
+
+    subgraph Zone1["Sovereign Hard Gates and Isolation"]
+        G1["Type Contract and Axiom Whitelist"]
+        G2["50.0 GB VRAM Hard Circuit Breaker"]
+        G3["1.35x Damping and Hysteresis Watchdog"]
+        G4["92% Autonomous / 8% Sovereign Gate"]
+    end
+
+    subgraph Zone2["Distillation and Physical Destruction (ZDR)"]
+        D1["Pre-ZDR Zero-PII Skill Distiller"]
+        Z1["3-Pass Overwrite (0xAA->0x55->0x00)"]
+        Z2["0.00 MB Residual Check and SHA-256 WORM"]
+    end
+
+    U1 --> G1
+    U2 --> G1
+    G1 --> G2
+    G2 --> G3
+    G3 --> G4
+    G4 -->|92% Approved| D1
+    D1 --> Z1
+    Z1 --> Z2
+    G4 -->|8% Locked / Anomaly| Z1
+    G2 -->|>= 50.0 GB| Z1

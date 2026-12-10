@@ -1,0 +1,21 @@
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> INGRESS : run requested
+    INGRESS --> REJECT : schema failure
+    INGRESS --> REJECT : bool or str given as dimension
+    INGRESS --> REJECT : NaN or Inf given as dimension
+    INGRESS --> REJECT : dimension outside envelope
+    INGRESS --> REJECT : fillet radius <= 0
+    INGRESS --> PROBED : validation clean
+    PROBED --> REJECT_BACKEND : strict policy and a track is not REAL
+    PROBED --> STAGED : auto policy or all tracks REAL
+    STAGED --> COMPUTE : tracks routed
+    COMPUTE --> DAMPED : polygon budget exceeded at 33 or 66 percent
+    DAMPED --> COMPUTE : factor 1.35 applied
+    COMPUTE --> GOVERNANCE : artefacts written
+    GOVERNANCE --> SEALED : ZDR byte scan residual 0
+    GOVERNANCE --> GOVERNANCE_FAULT : residual greater than 0
+    SEALED --> IDLE
+    REJECT --> IDLE
+    REJECT_BACKEND --> IDLE
+    GOVERNANCE_FAULT --> IDLE

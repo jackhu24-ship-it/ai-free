@@ -1,0 +1,76 @@
+module_id: "PG-MOD-46-VEHICLE-CAN-EMC-HIL"
+version: "3.0.0-SS-OMEGA"
+asil_level: "ASIL-D"
+dal_level: "DO-254 DAL-A"
+
+can_fd_spec:
+  nominal_bitrate_kbps: 500
+  data_bitrate_kbps: 5000
+  sample_point_percent: 80.0
+  payload_bytes: 64
+  split_termination_ohms: 120.0
+  bus_bias_voltage_v: 2.5
+
+differential_thresholds:
+  dominant_min_v: 1.5
+  dominant_typ_v: 2.0
+  dominant_max_v: 3.0
+  recessive_min_v: -0.1
+  recessive_typ_v: 0.0
+  recessive_max_v: 0.1
+
+emc_profiles:
+  iso_7637_pulse_1:
+    peak_voltage_v: -100.0
+    duration_ms: 2.0
+    clamped_voltage_v: -28.5
+  iso_7637_pulse_2a:
+    peak_voltage_v: 50.0
+    duration_ms: 0.05
+    clamped_voltage_v: 28.5
+  iso_11452_bci:
+    frequency_mhz_min: 1.0
+    frequency_mhz_max: 400.0
+    current_injection_ma: 100.0
+  ece_r10_6th:
+    limit_30_75mhz_dbuv: 32.0
+    limit_75_400mhz_dbuv: 30.0
+    margin_critical_db: 3.0
+
+miners_rule_fatigue:
+  damage_trip_threshold: 0.70
+  damage_release_threshold: 0.55
+  hysteresis_active: true
+  rigid_damping_boost: 1.35
+
+tmr_redundancy:
+  standard: "DO-254 DAL-A"
+  channels: 3
+  voting_rule: "2_OF_3"
+  seu_bitflip_mitigation: true
+  commander_hitl_confidence_floor: 0.95
+  commander_hitl_gate_pct: 8.0
+
+cross_cad_closed_loop:
+  harness_module: "PG-MOD-27-HARNESS"
+  harness_clamp_ferrite: "17.5x9.5x28.5 mm"
+  harness_heatshrink_labor_sec: 45
+  kicad_module: "PG-MOD-49"
+  kicad_bypass_cap: "0402 100pF"
+
+pre_zdr_distillation:
+  enabled: true
+  zero_pii_strip: true
+  distilled_log_file: "distilled_skills_ss.jsonl"
+
+test_the_tester:
+  mutant_traps_total: 12
+  required_interception_ratio: 1.0
+
+safety_invariants:
+  kernel_latency_budget_us: 1.85
+  watchdog_timeout_ms: 50.0
+  vram_limit_gb: 50.0
+  damping_factor: 1.35
+  zdr_residual_limit_mb: 0.00
+  zdr_mode: "3-Pass DoD (0xAA -> 0x55 -> 0x00)"

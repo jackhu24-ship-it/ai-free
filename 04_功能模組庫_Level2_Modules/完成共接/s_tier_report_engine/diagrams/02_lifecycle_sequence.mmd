@@ -1,0 +1,14 @@
+sequenceDiagram
+    autonumber
+    participant User as 最高統帥 (自然語言意圖)
+    participant Router as 動態風格與頁數路由器 (Ingress)
+    participant SkinGen as 動態視覺皮膚合成器 (Dynamic Skinning)
+    participant Engine as 雙軌報告渲染算子 (Compute)
+    participant Gate as 85/10/5 與防破版門禁 (Audit)
+
+    User->>Router: 下達「做一份『XXXX』的報告 / 簡報」（風格可指定，亦可由系統依主題自動創作）
+    Router->>Router: 鎖定頁數軌道（賽事 10 頁 / 商業 12 頁）
+    Router->>SkinGen: 依產業調性或指定風格，動態生成專屬字體堆疊與色票矩陣（不固定寫死）
+    SkinGen->>Engine: 注入動態皮膚變數 + 結構化內容（骨肉解耦）
+    Engine->>Gate: 執行單頁 <= 5 節點、85/10/5 克制律與 1 頁 1 張分頁鎖定檢查
+    Gate-->>User: 輸出具備獨特視覺風格的 16:9 獨立 HTML / PDF 交付件

@@ -1,0 +1,11 @@
+sequenceDiagram
+    autonumber
+    participant Ingress as Phase 1: Ingress Boundary
+    participant Staging as Phase 2: Memory Staging
+    participant Compute as Phase 3: Fused Kernel
+    participant Gov as Phase 4: Governance ZDR
+
+    Ingress->>Staging: Strict Shape & Dtype Validation
+    Staging->>Compute: Contiguous Zero-Copy Staging
+    Compute->>Gov: 1.35x Rigid Damped Tensor
+    Gov-->>Gov: 2-Pass ZDR (0xAA -> 0x00) & WORM Receipt

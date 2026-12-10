@@ -1,0 +1,12 @@
+﻿stateDiagram-v2
+    [*] --> GLOBAL_SCAN
+    GLOBAL_SCAN --> HIERARCHY_LOCKED
+    HIERARCHY_LOCKED --> HONORIFIC_STRICT: listener rank > speaker rank
+    HIERARCHY_LOCKED --> CASUAL_BANMAL: listener rank < speaker rank
+    HIERARCHY_LOCKED --> TECHNICAL_RIGID: glossary locked terms
+    HONORIFIC_STRICT --> AMBER_REVIEW: identity reversal or pun
+    CASUAL_BANMAL --> AMBER_REVIEW: emotion shift
+    TECHNICAL_RIGID --> PASS_OUTPUT
+    AMBER_REVIEW --> PASS_OUTPUT: human sign-off
+    PASS_OUTPUT --> ZDR_WIPED
+    ZDR_WIPED --> [*]

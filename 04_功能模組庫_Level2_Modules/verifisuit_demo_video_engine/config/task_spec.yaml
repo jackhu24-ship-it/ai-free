@@ -1,0 +1,51 @@
+version: 2.0.0
+updated_at: '2026-12-02T11:15:00+08:00'
+
+# MOD_VIDEO_VERIFISUIT_STUDIO 影片格式合約
+# Reference: Rule 65 / STD-VIDEO v4.0 / PHANToM Grid SS Tier
+
+video_format:
+  resolution: 1920 × 1080 px          # Full HD 16:9 寬螢幕
+  support_upgrade: 2560 × 1440 2K QHD  # 無損升頻支援
+  frame_rate: 60 FPS                  # H.264 / MP4 High Profile
+  codec: MP4 High Profile
+  color_space: bt709
+  color_depth: 8-bit
+
+audio_format:
+  target_lufs: -14 LUFS             # 音軌響度標準
+  true_peak_limit: ≤−1.0 dBTP       # 峰值上限
+  speech_rate: 155–165 WPM          # 旁白語速鎖定
+
+timing:
+  total_duration: 03:05              # 總時長 185 秒
+  act_count: 7                        # 七幕結構
+  act_breakdown:
+    - Act 1: 00:00 – 00:25   # 痛點破題與定位 (25 秒)
+    - Act 2: 00:25 – 00:50   # 技術棧亮牌與生命週期閉環 (25 秒)
+    - Act 3: 00:50 – 01:08   # Verification Studio (QR & WhatsApp 入口) (18 秒)
+    - Act 4: 01:08 – 01:28   # Business KYB 企業官方商登查驗 (20 秒)
+    - Act 5: 01:28 – 02:05   # Document Forensics & Anti-Tamper Lab (37 秒)
+    - Act 6: 02:05 – 02:16   # Verify Certificate & Audit Timelines (11 秒)
+    - Act 7: 02:16 – 03:05   # 端到端 WhatsApp 實機對話驗證與收尾 (49 秒)
+
+safe_boundaries:
+  title_safe: 80%                  # 中央 80% 安全框（四邊內縮 10%）
+  subtitle_height: 82%–88%         # 底部字幕置於畫面高度 82%–88%
+  margin_left: 192 px              # 左邊距（10% 安全框）
+  margin_right: 192 px             # 右邊距（10% 安全框）
+  margin_top: 108 px               # 上邊距（10% 安全框）
+  margin_bottom: 108 px            # 下邊距（10% 安全框）
+
+palette:
+  primary: "#F8FAFC"              # 潔淨雲霧白 (Canvas)
+  secondary: "#FFFFFF"            # 純淨雪白 (Card)
+  dark_accent: "#0F172A"          # 深色對比區 (Dark Accent)
+  accent_1: "#2563EB"             # 強調色 1 (Trust Cobalt)
+  accent_2: "#10B981"             # 強調色 2 (Verified Emerald)
+  accent_3: "#F59E0B"             # 強調色 3 (Audit Amber)
+
+governance:
+  zdr_sequence: "0xAA -> 0x55 -> 0x00"     # 3-Pass DoD 物理銷毀
+  zdr_audit_receipt: true                  # WORM 收執啟用
+  module_ss_tier: true                     # SS 級模組標記

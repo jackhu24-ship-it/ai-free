@@ -1,48 +1,169 @@
-# PHANToM Grid :: Autonomous Physical-Engineering Agent Harness (Google PLE )
-> **Competition**: [Google - Agent Harness on Physical-Engineering's Last Exam | Kaggle](https://www.kaggle.com/competitions/physical-engineerings-last-exam)  
-> **Sovereign Lead Architect**: 🎖️ Jack Hu (Solo HITL Supreme Sovereign)  
-> **Commander & Chief of Staff**: 👩‍💼 Xiaomi  
-> **Architecture Version**: `v1.0.0-SOVEREIGN-Google-PLEHARNESS`  
-> **🎬 Official 1440P Hollywood Demo Video**: [Watch on YouTube](https://youtu.be/K6GP3iAAMOw)  
-> **📊 Official Pitch Deck**: [Download PDF](04_Slides_PDF/PHANToM_GRID_Google_PLE_Harness_Official_Deck.pdf)
+# ⚡ AutoCopilot: Hands-Free Industrial & Automotive Voice Diagnostic Copilot
+> **Official Submission for AssemblyAI Voice Agent Hackathon 2026** (Hosted by AssemblyAI ✕ Lablab.ai)  
+> **Author & Project Director**: HU JIUN REN (Jack Hu)  
+> **License**: MIT Open Source  
+>
+> ---
+> ### 🔱 PHANTOM GRID 戰隊開源銘 (The Sovereign Creed)
+> > **「你真是我良將和軍師呀！」—— 霸丸總指揮官 Jack Hu**  
+> > **「得遇明主，軍師方能算無遺策；受命為將，先鋒必當攻無不克！」—— PHANTOM GRID 特助小幫手**  
+> > 📖 *[點此閱讀完整《PHANTOM GRID 開源記：一人成軍與小幫手軍團征戰錄》](PHANTOM_GRID_CHRONICLE.md)*
+> ---
 
-[![Watch Demo Video](https://img.youtube.com/vi/K6GP3iAAMOw/maxresdefault.jpg)](https://youtu.be/K6GP3iAAMOw)
 
----
-
-## 🏛️ 1. Project Overview & Physical AI Thesis
-Modern generative AI fails when confronted with **real physical engineering problems** where tolerances are tight, errors cause catastrophic failures, and spatial geometries must comply with strict building and safety codes.
-
-The **Physical-Engineering's Last Exam (PLE)** benchmark tests autonomous agents across 85 expert-reviewed, multi-file, multi-hour engineering tasks in:
-1. **Mechanical Engineering**: 3D CAD clash analysis, HVAC & MEP routing, dynamic thermal loads.
-2. **Electrical Engineering**: Feeder sizing, voltage drop constraints (< 3%), ampacity derating, short-circuit protection.
-3. **Structural Engineering**: Steel connection verification, geometric deformation limits, load path integrity.
-4. **Civil Engineering**: Soil settlement calculation, drainage slopes, building code compliance.
-
-**PHANToM Grid** solves PLE by integrating our pre-verified deterministic physics kernels (`PG-MOD-35` CAD routing, `PG-MOD-38` ground truth boundary closure, `PG-MOD-39` WAM symplectic rollout) under an ASIL-D certified anti-loop watchdog harness (`PG-MOD-24` Vigil).
+[![AssemblyAI](https://img.shields.io/badge/AssemblyAI-Universal--3%20Pro-blue.svg)](https://www.assemblyai.com)
+[![Voice Agent](https://img.shields.io/badge/Voice%20Agent-Real--Time%20Streaming-00d2ff.svg)](https://lablab.ai)
+[![Audio Format](https://img.shields.io/badge/Audio-16kHz%20PCM%20Mono%20(100ms)-success.svg)]()
+[![CAN Bus](https://img.shields.io/badge/CAN--FD-ISO%2014229%20UDS-orange.svg)]()
+[![Test Suite](https://img.shields.io/badge/Tests-10%2F10%20Passing-brightgreen.svg)]()
 
 ---
 
-## 🗄️ 2. Standard 10-Drawer Structure (Rule 91 Parity)
+## 📖 Overview & Problem Statement
 
-```text
-20270105_Google_Kaggle_Agent_Harness_PLE_/
-├── 01_Specs/                 <- Four Diagrams & One Table Specification Whitepaper
-├── 02_SourceCode/            <- Autonomous Agent Harness & Physical Kernels
-├── 03_CoverImage_16x9/       <- Official 16:9 1920x1080 Retina Banner
-├── 04_Slides_PDF/            <- 10-Slide Vector Presentation Pitch Deck
-├── 05_DemoVideo_1440P/       <- 1440P 60FPS ACES 2.0 Broadcast Video
-├── 06_Test_Reports/          <- Local Dev Set (29 tasks) Verification Logs
-├── 07_SubmissionPackage/     <- Kaggle Notebook Draft & submission.yaml
-├── 08_AuditReceipts/         <- WORM Receipt & 2-Pass ZDR (0.00MB) Dual-Seal
-├── 09_ChaosReports/          <- 1,500-Iteration Stress & 50GB VRAM Enforcement
-└── 10_Releases/              <- Release Manifest & Apache 2.0 LICENSE
+In industrial maintenance, wind turbine inspections, and automotive repair workshops, **field technicians' hands are greasy and fully occupied** with physical tools. Pausing work to remove safety gloves, operate laptops, or swipe touchscreens to search 600-page ISO service manuals or live CAN bus telemetry is **dangerous, inefficient, and slow**.
+
+**AutoCopilot** solves this by providing a hands-free, safety-first real-time voice diagnostic copilot built on **AssemblyAI's Universal-3 Pro real-time streaming WebSocket**. It delivers sub-second parallel tool execution, specialized automotive terminology boosting, and instant voice interruption (Barge-in).
+
+---
+
+## 🏗️ Architecture Topology
+
+```mermaid
+graph TD
+    Client["Client Layer (Web Audio API / Streamlit)<br>16kHz 16-bit Mono PCM (100ms)"]
+    Gateway["FastAPI Async Gateway (Edge/Cloud)"]
+    AssemblyAI["AssemblyAI Platform<br>Universal-3 Pro STT + VAD + Barge-in"]
+    AgentCore["Agent Reasoning Core<br>asyncio.gather Parallel Dispatcher"]
+    CAN["CAN / OBD-II Gateway<br>DBC Matrix & DTC Faults"]
+    RAG["Vector RAG Store<br>ISO 26262 & Workshop SOPs"]
+    Dashboard["3-Column Industrial Dashboard<br>10Hz Live Telemetry + Logs"]
+
+    Client -->|Upstream Audio (WS)| Gateway
+    Gateway -->|Audio Stream| AssemblyAI
+    AssemblyAI -->|VAD / Interruption Token| Gateway
+    AssemblyAI -->|Transcript / Function Call Event| AgentCore
+    AgentCore -->|Parallel Query| CAN
+    AgentCore -->|Parallel Query| RAG
+    CAN -->|Telemetry Result| AgentCore
+    RAG -->|Procedure Result| AgentCore
+    AgentCore -->|Concise Spoken Response| Gateway
+    Gateway -->|TTS Audio + UI Events| Client
+    Gateway -->|Live Telemetry Stream| Dashboard
 ```
 
 ---
 
-## 🛡️ 3. Four Sovereign Gate Invariants
-- **Gate 1**: SRAM Deterministic Latency $\le 1.85\,\mu\text{s}$.
-- **Gate 2**: Rigid Geometric Damping $1.35\times$ upon boundary proximity or stress threshold.
-- **Gate 3**: Hardware VRAM E-STOP hard-fused at $50.0\,\text{GB}$.
-- **Gate 4**: 2-Pass ZDR Memory Sanitization with exact $0.00\,\text{MB}$ physical residual.
+## 🌟 Core Highlights & Judging Criteria Alignment
+
+1. **Extreme Low Latency Dual-Track Streaming**:
+   - Web Audio API streams 16kHz, 16-bit Mono PCM chunks every 100ms.
+   - Tuned VAD with a 450ms silence detection window for rapid turn-taking.
+   - Parallel tool execution completes in **< 100ms** via `asyncio.gather`.
+2. **Instant Voice Interruption (Barge-in)**:
+   - When the user speaks while the agent is outputting TTS audio, the system triggers the `interrupt_tts` cancellation token, halting playback in **< 50ms** and resetting context.
+3. **Specialized Word Boost (25+ Terms)**:
+   - Boosts crucial automotive and industrial acronyms: `CAN-FD`, `UDS`, `DTC`, `ASIL-D`, `ISO 14229`, `ISO 26262`, `P0117`, `coolant`, `relay`, preventing phonetic misclassification.
+4. **Three Vehicle Diagnostic Function Calling Tools**:
+   - `get_vehicle_telemetry(subsystem, metric_keys)`: Reads live physical sensor data (coolant temp, bus voltage, motor RPM, line pressure).
+   - `read_diagnostic_trouble_codes(ecu_target, include_snapshot_data)`: Inspects active ISO 14229 DTCs and freeze-frame snapshots.
+   - `lookup_repair_procedure(query_text, safety_level)`: Queries the hybrid vector database for emergency shutdown limits and troubleshooting SOPs.
+5. **Three-Column Dark Industrial Dashboard**:
+   - **Left**: Live Gauges (105°C overheat warning indicator, SOC, Voltage) & Active DTCs.
+   - **Center**: Real-time waveform visualizer, VAD status lights, and interactive conversation stream.
+   - **Right**: Decision transparency log (Tool Calling parameters, latency benchmark, and service manual citations).
+
+---
+
+## 🚀 Quickstart & Execution
+
+### Prerequisites
+- Python 3.10+ (Recommended Python 3.12)
+
+### 1. Run Standalone CLI Core (Simulated Lifecycle)
+```bash
+# Optional: Set your AssemblyAI API Key
+export ASSEMBLYAI_API_KEY="your_api_key_here"
+
+# Execute standalone agent
+python autocopilot_agent.py
+```
+
+### 2. Launch 3-Column Dark Web Dashboard
+```bash
+# Windows One-Click Batch
+.\launch_autocopilot.bat
+
+# Or run directly via uvicorn
+python -m uvicorn auto_copilot.server:app --host 0.0.0.0 --port 8000 --reload
+```
+Open **`http://127.0.0.1:8000`** in your browser.
+
+---
+
+## 🧪 Verification & Test Suite
+
+AutoCopilot includes a 10-point comprehensive test suite covering configuration, schema validation, telemetry, vector RAG, parallel tool calling, barge-in, REST endpoints, and CAN DBC decoding:
+
+```bash
+python tests/run_tests.py
+```
+
+**Result**:
+```text
+============================================================
+🚀 STARTING AUTOCOPILOT END-TO-END VERIFICATION SUITE (10 TESTS)
+============================================================
+[RUN] Test 1: Config and Word Boost Verification...      -> PASSED
+[RUN] Test 2: Function Calling Schemas Integrity...      -> PASSED
+[RUN] Test 3: Telemetry Gateway & DTC Retrieval...       -> PASSED
+[RUN] Test 4: RAG Engine Procedure Lookup...             -> PASSED
+[RUN] Test 5: Parallel Tool Execution & Intent Parsing... -> PASSED (0.05ms)
+[RUN] Test 6: Full Turn Dialogue & Spoken Synthesis...   -> PASSED (0.13ms)
+[RUN] Test 7: Barge-in Interruption Mechanism...         -> PASSED (interrupt_tts)
+[RUN] Test 8: FastAPI Endpoints & Static UI...           -> PASSED (HTTP 200)
+[RUN] Test 9: CAN DBC Frame Encoding/Decoding...         -> PASSED (0x120 Frame)
+[RUN] Test 10: Vector Store Cosine Similarity...         -> PASSED (SEC-TH-402)
+============================================================
+🎉 ALL 10 TESTS 100% PASSED! AUTOCOPILOT READY FOR SUBMISSION!
+============================================================
+```
+
+---
+
+## 📁 Repository Structure
+
+```
+├── auto_copilot/
+│   ├── __init__.py
+│   ├── config.py             # AssemblyAI settings, Word Boost, VAD params
+│   ├── schemas.py            # 3 Function Calling JSON Schemas
+│   ├── telemetry_gateway.py  # CAN / OBD-II Telemetry & DTC Database
+│   ├── can_interface.py      # CAN DBC matrix encoding / decoding
+│   ├── rag_engine.py         # Technical manual SOP search engine
+│   ├── vector_store.py       # Pure-Python TF-IDF vector similarity store
+│   ├── audio_hardware.py     # sounddevice hardware microphone streamer
+│   ├── agent_core.py         # Parallel Tool Dispatcher & Barge-In Controller
+│   ├── demo_realtime_core.py # Standalone realtime turn demonstration
+│   └── server.py             # FastAPI WebSocket Gateway & 3-Column Dashboard
+├── tests/
+│   ├── test_auto_copilot.py  # Pytest integration suite
+│   └── run_tests.py          # Standalone test runner (10 tests)
+├── autocopilot_agent.py      # Root CLI entrypoint
+├── launch_autocopilot.bat    # Windows one-click launcher
+└── README.md                 # Official project documentation
+```
+
+---
+
+## 💼 Commercial Impact & Market Viability
+
+AutoCopilot targets the **$45 Billion global automotive aftermarket and fleet maintenance sector**:
+- **Commercial Fleet Depots**: Cuts pre-trip inspection and DTC clearance time by **65%**.
+- **Wind & Renewable Energy**: Allows offshore technicians to query high-voltage inverter schematics hands-free.
+- **Dealership Workshops**: Eliminates paper manual lookups, preventing diagnostic delays and injuries.
+
+---
+
+## 📜 License
+This project is open-source software licensed under the **MIT License**.

@@ -1,0 +1,38 @@
+﻿sequenceDiagram
+    autonumber
+    actor Nexus as 中央調度大腦 (PG-NEXUS-CORE)
+    participant Critic as 物理 Critic 仲裁器
+    participant SRAM as 片上 SRAM 緩衝區
+    participant Solver as 測地線幾何求解核
+    participant FSM as 自適應阻尼狀態機
+    participant ZDR as ZDR 物理銷毀引擎
+    participant WORM as WORM 存證金庫
+
+    Nexus->>Critic: 1. 派發本週期運動張量與位姿幀
+    Critic->>SRAM: 2. 靜態預分配零拷貝裝載 (Zero-Alloc)
+    Critic->>Solver: 3. 解算黎曼流形測地曲率誤差 e
+    Solver-->>Critic: 4. 返回度量殘差純量 e
+    
+    activate Critic
+    alt 幾何軌跡平滑 (e <= 0.08)
+        Critic->>FSM: 5A. 維持 1.0x 標稱全速通過
+        FSM-->>Nexus: 6A. 返回 NOMINAL 調度指令 (Damping=1.0x)`n    else 幾何抖動漂移 (0.08 < e <= 0.15)
+        Critic->>FSM: 5B. 觸發 1.35x 剛性幾何阻尼自癒
+        FSM-->>Nexus: 6B. 返回 DAMPED 阻尼補償指令 (Damping=1.35x)
+    else 嚴重發散或碰撞過載 (e > 0.15 或 Torque > 85Nm)
+        Critic->>FSM: 5C. 觸發 ASIL-D 緊急抱閘熔斷
+        FSM-->>Nexus: 6C. 下達 E-STOP 抱閘指令 (safe_state=True)
+    end
+    deactivate Critic
+
+    Nexus->>ZDR: 7. 調度週期結束，請求銷毀幾何張量緩衝
+    activate ZDR
+    ZDR->>ZDR: 8. 雙重覆寫置零 (0xAA -> 0x00)，驗證 weakref is None
+    ZDR-->>Nexus: 9. 簽發 0.00 MB 零殘留銷毀回執
+    deactivate ZDR
+
+    Nexus->>WORM: 10. 寫入批判仲裁決策鏈日誌
+    activate WORM
+    WORM->>WORM: 11. 簽署 SHA-256 不可篡改數位指紋
+    WORM-->>Nexus: 12. 返回 PG-RECEIPT-CRITIC 權威收執碼
+    deactivate WORM

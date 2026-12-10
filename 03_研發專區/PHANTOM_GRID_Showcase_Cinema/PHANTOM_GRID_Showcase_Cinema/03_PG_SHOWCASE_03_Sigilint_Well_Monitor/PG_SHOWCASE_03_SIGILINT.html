@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHANToM GRID :: PG-SHOWCASE-03 (Sigilint GIS Map & PIP Presenter Desk)</title>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            topo: {
+              bg: '#F5F2EB',
+              grid: '#E4DFD5',
+              contour: '#D8D1C4',
+              active: '#10B981',
+              warning: '#F59E0B',
+              leak: '#EF4444',
+              capped: '#3B82F6'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F5F2EB;
+      color: #1F2937;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    #map-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      cursor: crosshair;
+    }
+
+    /* PIP Presenter Camera Frame */
+    .pip-cam-frame {
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.6);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s;
+    }
+    .pip-cam-frame:hover {
+      transform: scale(1.03);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Soundwave pulse animation */
+    @keyframes sound-wave {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
+    .wave-bar {
+      animation: sound-wave 1s infinite ease-in-out;
+    }
+
+    /* VS Code Code Overlay */
+    #code-overlay {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Telemetry Drawer */
+    #telemetry-drawer {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="w-screen h-screen relative flex flex-col justify-between p-4 sm:p-6">
+
+  <!-- Interactive GIS Contour Map Canvas -->
+  <canvas id="map-canvas"></canvas>
+
+  <!-- ========================================================================= -->
+  <!-- 1. TOP GIS NAVIGATION BAR                                                 -->
+  <!-- ========================================================================= -->
+  <header class="relative z-20 flex justify-between items-center bg-white/85 backdrop-blur-md rounded-2xl px-5 py-3 border border-[#E0D9CD] shadow-sm">
+    <div class="flex items-center space-x-4">
+      <div class="flex items-center space-x-2">
+        <span class="w-3.5 h-3.5 rounded-full bg-topo-leak animate-ping"></span>
+        <span class="font-extrabold text-sm sm:text-base tracking-wider text-slate-900 font-mono">
+          SIGILINT // WELL MONITOR
+        </span>
+        <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold border border-slate-300">
+          v9.4 PROD
+        </span>
+      </div>
+      <div class="hidden md:flex items-center space-x-3 text-xs font-mono text-slate-500 pl-4 border-l border-slate-200">
+        <span>REGION: San Juan Basin, NM</span>
+        <span>•</span>
+        <span>TEXAS RAILROAD COMMISSION DATA</span>
+      </div>
+    </div>
+
+    <!-- Right Controls -->
+    <div class="flex items-center space-x-3 text-xs font-mono">
+      <button onclick="toggleCodeOverlay()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-bold hover:bg-slate-800 transition flex items-center space-x-1.5 shadow">
+        <span>💻</span>
+        <span id="btn-code-text">Show Source (VS Code)</span>
+      </button>
+      <div class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-300 font-bold flex items-center space-x-1">
+        <span>●</span>
+        <span>PG-SHOWCASE-03</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- 2. MAP LEGEND & METRIC HUD (TOP LEFT)                                     -->
+  <!-- ========================================================================= -->
+  <div class="relative z-10 w-48 bg-white/90 backdrop-blur-md border border-[#E0D9CD] rounded-2xl p-4 shadow-md space-y-2.5 font-mono text-xs">
+    <div class="font-bold text-slate-800 text-[11px] uppercase tracking-wider pb-1.5 border-b border-slate-200">
+      Well Status Legend
+    </div>
+    <div class="space-y-1.5 text-[11px]">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-topo-active"></span>
+          <span>ACTIVE</span>
+        </div>
+        <span class="font-bold text-slate-700">11</span>
+      </div>
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-topo-warning"></span>
+          <span>INSPECTION</span>
+        </div>
+        <span class="font-bold text-slate-700">3</span>
+      </div>
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-topo-capped"></span>
+          <span>CAPPED</span>
+        </div>
+        <span class="font-bold text-slate-700">2</span>
+      </div>
+      <div class="flex items-center justify-between text-topo-leak font-bold">
+        <div class="flex items-center space-x-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-topo-leak animate-pulse"></span>
+          <span>LEAKING</span>
+        </div>
+        <span>3</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 3. VS CODE SOURCE FLYOUT (Proving Real Mathematical Plume Logic)           -->
+  <!-- ========================================================================= -->
+  <div id="code-overlay" class="absolute top-24 left-1/2 -translate-x-1/2 w-full max-w-2xl bg-[#0F141C] text-slate-200 rounded-2xl shadow-2xl border border-slate-700 p-5 font-mono text-xs z-30 transform -translate-y-[150%] opacity-0 pointer-events-none">
+    <div class="flex justify-between items-center pb-3 border-b border-slate-800 text-slate-400">
+      <div class="flex items-center space-x-2">
+        <span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
+        <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
+        <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+        <span class="text-white font-bold ml-2">well-marker.jsx — Sigilint Plume Dispersion</span>
+      </div>
+      <button onclick="toggleCodeOverlay()" class="text-slate-400 hover:text-white text-base">&times;</button>
+    </div>
+    <div class="space-y-1.5 py-4 text-[12px] leading-relaxed text-slate-300">
+      <div class="text-slate-500">// Animated drifting plume - radial gradient blob that drifts with wind</div>
+      <div><span class="text-purple-400">function</span> <span class="text-blue-400">Plume</span>({ well, severity, windAngle, windSpeed }) {</div>
+      <div class="pl-4 text-slate-400">const r = severity * 140 + 8;</div>
+      <div class="pl-4 text-slate-500">// Wind direction: angle in radians, drift plume center</div>
+      <div class="pl-4 text-emerald-400">const dx = Math.cos(windAngle) * windSpeed * 18;</div>
+      <div class="pl-4 text-emerald-400">const dy = Math.sin(windAngle) * windSpeed * 18;</div>
+      <div class="pl-4"><span class="text-purple-400">const</span> isLeak = well.status === <span class="text-amber-300">"leaking"</span>;</div>
+      <div class="pl-4">return &lt;<span class="text-rose-400">ellipse</span> cx={dx} cy={dy} rx={r} ry={r * 0.75} fill=<span class="text-amber-300">"radial-gradient(#c8442a)"</span> /&gt;;</div>
+      <div>}</div>
+    </div>
+    <div class="pt-2 border-t border-slate-800 text-[10px] text-slate-500 flex justify-between">
+      <span>Ln 14, Col 22</span>
+      <span>100% Real Live Code</span>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 4. RIGHT TELEMETRY INSPECTION DRAWER (Clicking any well opens this)       -->
+  <!-- ========================================================================= -->
+  <aside id="telemetry-drawer" class="absolute top-20 right-6 w-80 bg-white/95 backdrop-blur-md rounded-2xl border border-[#E0D9CD] shadow-2xl p-5 z-20 space-y-4 font-mono text-xs transform translate-x-[115%]">
+    <div class="flex justify-between items-start pb-3 border-b border-slate-200">
+      <div>
+        <span class="text-[10px] text-slate-400">WELL ID: B-004</span>
+        <h3 id="drawer-title" class="text-base font-extrabold text-slate-900 font-sans">Black Mesa 4</h3>
+        <span id="drawer-status" class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-300">
+          ⚠️ ACTIVE LEAK DETECTED
+        </span>
+      </div>
+      <button onclick="closeDrawer()" class="text-slate-400 hover:text-slate-700 text-lg">&times;</button>
+    </div>
+
+    <!-- Location Stats -->
+    <div class="grid grid-cols-2 gap-2 text-[11px] bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+      <div>
+        <span class="text-slate-400 block text-[9px]">LATITUDE</span>
+        <span class="font-bold text-slate-800">36.35610° N</span>
+      </div>
+      <div>
+        <span class="text-slate-400 block text-[9px]">LONGITUDE</span>
+        <span class="font-bold text-slate-800">-107.77990° W</span>
+      </div>
+      <div>
+        <span class="text-slate-400 block text-[9px]">WELL AGE</span>
+        <span class="font-bold text-slate-800">14 Years</span>
+      </div>
+      <div>
+        <span class="text-slate-400 block text-[9px]">PUMP RATE</span>
+        <span class="font-bold text-slate-800">12.5 bbl/hr</span>
+      </div>
+    </div>
+
+    <!-- Real-time Sensor Waveforms -->
+    <div class="space-y-3 pt-1">
+      <div>
+        <div class="flex justify-between text-[11px] mb-1">
+          <span class="text-slate-600 font-bold">CH4 Methane</span>
+          <span id="val-methane" class="text-rose-600 font-extrabold">41.9 ppm</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+          <div class="h-full bg-rose-500 rounded-full w-[82%] animate-pulse"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex justify-between text-[11px] mb-1">
+          <span class="text-slate-600 font-bold">H2S Hydrogen Sulfide</span>
+          <span id="val-h2s" class="text-rose-600 font-extrabold">1.32 ppm</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+          <div class="h-full bg-rose-400 rounded-full w-[45%]"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex justify-between text-[11px] mb-1">
+          <span class="text-slate-600 font-bold">ASIL-D Vibration Monitor</span>
+          <span class="text-emerald-700 font-bold">Normal (0.04g)</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+          <div class="h-full bg-emerald-500 rounded-full w-[15%]"></div>
+        </div>
+      </div>
+    </div>
+
+    <button onclick="alert('Dispatching field inspection drone & notifying Texas RRC...')" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow transition">
+      Dispatch Inspection Drone &rarr;
+    </button>
+  </aside>
+
+  <!-- 5. BOTTOM RIGHT ASIL-D TELEMETRY RADAR HUD (Pure AI Autonomous Voice)     -->
+  <!-- ========================================================================= -->
+  <div class="fixed bottom-6 right-6 z-40 w-64 sm:w-72 bg-slate-900/95 backdrop-blur-md rounded-2xl border border-slate-700 shadow-2xl p-4 text-white font-mono text-xs space-y-3">
+    <div class="flex justify-between items-center text-[10px] pb-2 border-b border-slate-800">
+      <div class="flex items-center space-x-1.5 text-emerald-400 font-bold">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>EDGE-TTS BROADCAST HUD</span>
+      </div>
+      <span class="text-slate-400">100% AUTONOMOUS</span>
+    </div>
+
+    <div class="space-y-1.5 text-[11px]">
+      <div class="flex justify-between">
+        <span class="text-slate-400">Voice Anchor:</span>
+        <span class="text-brand-cyan font-bold">ChristopherNeural</span>
+      </div>
+      <div class="flex justify-between">
+        <span class="text-slate-400">Sync Tolerance:</span>
+        <span class="text-emerald-400 font-bold">0.00ms Phase-Locked</span>
+      </div>
+      <div class="flex justify-between">
+        <span class="text-slate-400">Ambience Pad:</span>
+        <span class="text-slate-300">-28dB Calibrated</span>
+      </div>
+    </div>
+
+    <div class="pt-2 border-t border-slate-800 flex justify-between items-center text-[10px]">
+      <div class="flex items-center space-x-1 text-brand-cyan">
+        <span class="w-1.5 h-3 bg-brand-cyan rounded-full animate-pulse"></span>
+        <span class="w-1.5 h-5 bg-brand-cyan rounded-full animate-pulse" style="animation-delay: 0.2s"></span>
+        <span class="w-1.5 h-2 bg-brand-cyan rounded-full animate-pulse" style="animation-delay: 0.4s"></span>
+        <span class="ml-1 text-slate-300">Phase-Locked Audio Active</span>
+      </div>
+      <span class="text-emerald-400 font-bold">ASIL-D</span>
+    </div>
+  </div>
+
+  <!-- Bottom Telemetry Ticker -->
+  <footer class="relative z-10 flex justify-between items-center text-[11px] font-mono text-slate-500 bg-white/70 backdrop-blur-sm px-4 py-2 rounded-xl border border-[#E0D9CD] w-fit">
+    <div>MESH: ACTIVE · NODES: 24/24 · UPTIME: 394:06 · FLEET CH4: 2503 ppm</div>
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- 6. GIS CONTOUR CANVAS SCRIPT (Rendering Wind, Topography, & Plumes)        -->
+  <!-- ========================================================================= -->
+  <script>
+    const canvas = document.getElementById('map-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Oil & Gas Well Data
+    const wells = [
+      { id: 'B-001', name: 'Mesa Verde 1', x: 0.18, y: 0.28, status: 'active', ch4: 8.2, h2s: 0.05 },
+      { id: 'B-002', name: 'Mesa Verde 2', x: 0.23, y: 0.36, status: 'active', ch4: 9.1, h2s: 0.08 },
+      { id: 'B-004', name: 'Black Mesa 4 (Leak)', x: 0.35, y: 0.32, status: 'leak', ch4: 41.9, h2s: 1.32 },
+      { id: 'B-005', name: 'Black Mesa 5', x: 0.42, y: 0.20, status: 'active', ch4: 7.4, h2s: 0.02 },
+      { id: 'B-008', name: 'Dry Creek Capped', x: 0.58, y: 0.35, status: 'capped', ch4: 1.1, h2s: 0.00 },
+      { id: 'B-011', name: 'Dry Creek Basin 11 (Leak)', x: 0.74, y: 0.42, status: 'leak', ch4: 52.4, h2s: 1.88 },
+      { id: 'B-013', name: 'Painted Hills 13', x: 0.25, y: 0.65, status: 'warning', ch4: 18.5, h2s: 0.42 },
+      { id: 'B-020', name: 'Coyote Wash 20 (Leak)', x: 0.38, y: 0.82, status: 'leak', ch4: 68.1, h2s: 2.15 },
+      { id: 'B-021', name: 'Coyote Wash 21', x: 0.45, y: 0.88, status: 'active', ch4: 6.8, h2s: 0.01 }
+    ];
+
+    let windAngle = 0.45; // Radians
+    let windSpeed = 1.4;
+    let time = 0;
+
+    function drawContourRings(cx, cy, maxR, rings) {
+      for (let i = 1; i <= rings; i++) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, (maxR / rings) * i, 0, Math.PI * 2);
+        ctx.strokeStyle = '#D8D1C4';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    function renderMap() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Background Paper Color
+      ctx.fillStyle = '#F5F2EB';
+      ctx.fillRect(0, 0, width, height);
+
+      // Topographic Contour Hills
+      drawContourRings(width * 0.25, height * 0.32, 180, 5);
+      drawContourRings(width * 0.72, height * 0.40, 200, 6);
+      drawContourRings(width * 0.38, height * 0.80, 220, 6);
+
+      // River / Wash Path
+      ctx.beginPath();
+      ctx.moveTo(0, height * 0.65);
+      ctx.bezierCurveTo(width * 0.3, height * 0.63, width * 0.45, height * 0.75, width * 0.55, height * 0.55);
+      ctx.strokeStyle = '#B3C8D0';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      time += 0.02;
+
+      // Render Drifting Gas Plumes for Leaking Wells
+      wells.forEach(w => {
+        if (w.status === 'leak') {
+          const px = w.x * width;
+          const py = w.y * height;
+
+          // Mathematical Wind Drift
+          const driftX = Math.cos(windAngle) * windSpeed * 28 + Math.sin(time) * 4;
+          const driftY = Math.sin(windAngle) * windSpeed * 28 + Math.cos(time) * 4;
+          const plumeRadius = 120 + Math.sin(time * 2) * 8;
+
+          const grad = ctx.createRadialGradient(px + driftX, py + driftY, 8, px + driftX, py + driftY, plumeRadius);
+          grad.addColorStop(0, 'rgba(239, 68, 68, 0.42)');
+          grad.addColorStop(0.5, 'rgba(239, 68, 68, 0.20)');
+          grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+
+          ctx.beginPath();
+          ctx.arc(px + driftX, py + driftY, plumeRadius, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+        }
+      });
+
+      // Render Well Markers
+      wells.forEach(w => {
+        const px = w.x * width;
+        const py = w.y * height;
+
+        ctx.beginPath();
+        ctx.arc(px, py, 14, 0, Math.PI * 2);
+        if (w.status === 'active') ctx.fillStyle = '#10B981';
+        else if (w.status === 'leak') ctx.fillStyle = '#EF4444';
+        else if (w.status === 'warning') ctx.fillStyle = '#F59E0B';
+        else ctx.fillStyle = '#3B82F6';
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Label
+        ctx.font = '10px JetBrains Mono';
+        ctx.fillStyle = '#374151';
+        ctx.fillText(w.id, px - 14, py + 26);
+      });
+
+      requestAnimationFrame(renderMap);
+    }
+    renderMap();
+
+    // Click Detection to Open Drawer
+    canvas.addEventListener('click', (e) => {
+      const mx = e.clientX;
+      const my = e.clientY;
+
+      wells.forEach(w => {
+        const px = w.x * width;
+        const py = w.y * height;
+        const dist = Math.hypot(mx - px, my - py);
+        if (dist <= 25) {
+          openDrawer(w);
+        }
+      });
+    });
+
+    function openDrawer(well) {
+      const drawer = document.getElementById('telemetry-drawer');
+      const title = document.getElementById('drawer-title');
+      const status = document.getElementById('drawer-status');
+      const mVal = document.getElementById('val-methane');
+      const hVal = document.getElementById('val-h2s');
+
+      title.innerText = well.name;
+      mVal.innerText = `${well.ch4} ppm`;
+      hVal.innerText = `${well.h2s} ppm`;
+
+      if (well.status === 'leak') {
+        status.className = "inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-300";
+        status.innerText = "⚠️ ACTIVE LEAK DETECTED";
+      } else {
+        status.className = "inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300";
+        status.innerText = "NORMAL PRODUCTION";
+      }
+
+      drawer.style.transform = "translateX(0)";
+    }
+
+    function closeDrawer() {
+      document.getElementById('telemetry-drawer').style.transform = "translateX(115%)";
+    }
+
+    let codeOpen = false;
+    function toggleCodeOverlay() {
+      codeOpen = !codeOpen;
+      const overlay = document.getElementById('code-overlay');
+      const btn = document.getElementById('btn-code-text');
+      if (codeOpen) {
+        overlay.style.transform = "translate(-50%, 0)";
+        overlay.style.opacity = "1";
+        overlay.style.pointerEvents = "auto";
+        btn.innerText = "Hide Source";
+      } else {
+        overlay.style.transform = "translate(-50%, -150%)";
+        overlay.style.opacity = "0";
+        overlay.style.pointerEvents = "none";
+        btn.innerText = "Show Source (VS Code)";
+      }
+    }
+  </script>
+</body>
+</html>

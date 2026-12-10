@@ -1,0 +1,11 @@
+graph TD
+    Agent["AI Agent / Orchestrator (Brain)"] -->|Schema & AST Payload| Validator["PG-MOD-31-Validator (Schema Lock)"]
+    Validator -->|Valid AST <= 60 Nodes| LayoutEngine["PG-MOD-31-LayoutEngine (Force-Directed / Isometric)"]
+    Validator -->|Invalid / Excess| Meltdown["Trigger VRAM Meltdown & ZDR Purge"]
+    
+    LayoutEngine -->|Computed Coordinates| RenderEngine["PG-MOD-31-RenderEngine (SVG / Canvas / CSS)"]
+    RenderEngine -->|Inject Damping Physics| RenderEngine
+    
+    RenderEngine -->|60 FPS Interactive Artifact| BundleHTML["Bundle as Standalone .html"]
+    BundleHTML -->|Cryptographic Receipt| WORM_Vault["WORM Audit Vault (ZDR 0.00MB)"]
+    WORM_Vault -->|Confirmed| UserView["User / Presenter (Viewer)"]

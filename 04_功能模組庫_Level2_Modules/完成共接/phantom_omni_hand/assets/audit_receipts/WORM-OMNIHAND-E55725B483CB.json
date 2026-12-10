@@ -1,0 +1,10 @@
+{
+  "module_id": "MOD_OMNI_HAND_BRIDGE",
+  "status": "PASS",
+  "defense_status": "READY",
+  "latency_us": 0.1,
+  "damping": 1.075,
+  "zdr_residual_mb": 0.0,
+  "worm_receipt": "WORM-OMNIHAND-E55725B483CB",
+  "tasks_passed": 4
+}

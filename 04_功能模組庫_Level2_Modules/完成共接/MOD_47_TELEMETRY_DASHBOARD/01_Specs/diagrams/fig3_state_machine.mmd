@@ -1,0 +1,31 @@
+stateDiagram-v2
+    [*] --> Idle: 系統拉起 (Zero-Touch Boot)
+    Idle --> Ingress: 模組註冊與探針就緒 (Phase 1)
+    Ingress --> Staging: 記憶體映射與環形緩衝啟動 (Phase 2)
+    Staging --> Compute_Normal: 算力推論 VRAM < 48GB (Phase 3)
+    
+    state Compute_Normal {
+        [*] --> Polling_10ms
+        Polling_10ms --> Buffer_Rolling: 無鎖寫入 Ring Buffer
+        Buffer_Rolling --> Polling_10ms
+    }
+
+    Compute_Normal --> Warning_48GB: VRAM >= 48GB (預警區)
+    Warning_48GB --> Compute_Normal: 負載下降 < 48GB
+    Warning_48GB --> Breaker_Meltdown: VRAM >= 51200MB (50GB 硬熔斷)
+
+    state Breaker_Meltdown {
+        [*] --> SIGKILL_Process: 旁路直發中斷訊號
+        SIGKILL_Process --> Force_ZDR: 強制釋放與物理置零
+    }
+
+    Compute_Normal --> Governance: 運算正常收官 (Phase 4)
+    Breaker_Meltdown --> Governance: 熔斷緊急降級
+    
+    state Governance {
+        [*] --> ZDR_2Pass_Wipe: 0xAA -> 0x00 物理覆寫
+        ZDR_2Pass_Wipe --> Generate_SHA256: 產出審計憑證
+        Generate_SHA256 --> Lock_UI_State: 前端鎖定歸零看板
+    }
+
+    Governance --> Idle: 任務重置 / 下一輪工單

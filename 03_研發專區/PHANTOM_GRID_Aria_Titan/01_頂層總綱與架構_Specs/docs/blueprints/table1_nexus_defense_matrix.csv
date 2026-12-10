@@ -1,0 +1,9 @@
+﻿phase,metric_variable,nominal_spec,critical_limit,action_taken,fallback_protocol
+Phase 1: Ingress,ptp_clock_skew_ms,<= 1.0 ms,> 5.0 ms,觸發卡爾曼濾波微調注入 1.25x 阻尼,強制回退本地單調納秒晶振
+Phase 1: Ingress,nexus_vram_peak_gb,<= 45.0 GiB,>= 50.0 GiB,暫停非關鍵神經特徵凍結新分配,降級為靜態幾何代理模式
+Phase 2: Staging,cross_bus_latency_ms,<= 0.02 ms,> 0.05 ms,調節零拷貝環形指標優先調度底盤幀,丟棄非安全感知點雲封包
+Phase 2: Staging,comm_overlap_ratio,>= 85%,< 70%,調節 Ring AllReduce 塊大小非同步優先,降級為單節點串行排程
+Phase 3: Compute,geodesic_drift_residual,e <= 0.08,0.08 < e <= 0.15,動態 Critic 介入注入 1.35x 剛性幾何阻尼,縮小更新步長連錯3幀凍結位姿
+Phase 3: Compute,ftti_reaction_time_ms,<= 20.0 ms,> 50.0 ms,觸發硬熔斷抱閘 E-STOP=True 鎖死執行機構,切入唯讀安全孤島模式
+Phase 4: Governance,nexus_buffer_residual_mb,0.00 MB,> 0.00 MB,執行 0xAA->0x00 雙重覆寫物理置零強制回收,觸發硬中斷拋出 CRITICAL 終止
+Phase 4: Governance,nexus_worm_audit_hash,SHA-256 簽名通過,日誌竄改或指紋不符,鎖死儲存控制器拒絕後續工單,終止通訊並觸發告警自毀

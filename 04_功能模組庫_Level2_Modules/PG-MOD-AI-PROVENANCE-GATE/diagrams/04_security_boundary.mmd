@@ -1,0 +1,21 @@
+graph LR
+    subgraph Untrusted_Zone [Untrusted Input Zone]
+        RAW[Raw External Text / Adversarial Prompt]
+    end
+
+    subgraph Sandbox_Compute_Zone [PHANToM Isolated Compute Sandbox]
+        GUARD[50GB VRAM Hardware Watchdog]
+        SRAM[SRAM Register-Only Tensor Calculation]
+        DAMP[1.35x Statistical Damping Clamp]
+    end
+
+    subgraph Governance_Audit_Zone [Zero Data Retention Zone]
+        WIPE[2-Pass Overwrite: 0xAA then 0x00]
+        RECEIPT[Immutable Audit Receipt .json]
+    end
+
+    RAW -->|Sanitized IDs| GUARD
+    GUARD --> SRAM
+    SRAM --> DAMP
+    DAMP -->|Purge Raw Tensors| WIPE
+    WIPE --> RECEIPT

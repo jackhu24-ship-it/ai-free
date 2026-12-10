@@ -1,0 +1,21 @@
+module_id: "PG-MOD-17-COSMOS"
+module_name: "Cosmos Physical Self-Play Sandbox"
+standard: "ASIL-D Functional Safety Guaranteed"
+boundaries:
+  max_sram_latency_us: 1.85
+  warning_vram_gb: 45.0
+  hard_meltdown_vram_gb: 50.0
+  max_physics_drift_tolerance: 0.15
+  damping_jump_scalar: 1.35
+  zdr_overwrite_passes: 2
+tasks:
+  scenario_a:
+    name: "Golden Path Nominal Physical Self-Play Rollout"
+    iterations: 50
+    nominal_vram_gb: 27.5
+  scenario_b:
+    name: "Extreme Chaos Physical Violation & Meltdown Injection"
+    injections:
+      - "ENERGY_EXPLOSION_DRIFT_0.85"
+      - "GLOBAL_VRAM_SPIKE_54GB"
+      - "NONCE_REPLAY_ATTACK"

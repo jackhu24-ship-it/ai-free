@@ -1,0 +1,27 @@
+graph TD
+    subgraph Phase1 [Phase 1: Ingress and Safety Guard]
+        CROSS_INGRESS(Cross-Embodiment Telemetry Ingress) --> NONCE_GUARD(Nonce and 50GB VRAM Guard)
+        NONCE_GUARD --> SRAM_STAGING(Pinned Host-to-Device SRAM Staging)
+    end
+    subgraph Level1 [Level 1: 1.85us Physics Triton Kernel]
+        SRAM_STAGING --> TRITON_PHYSICS(Triton Conservation and Manifold Kernel)
+        TRITON_PHYSICS --> SRAM_GUARD(Zero Bank Conflict SRAM Guard)
+    end
+    subgraph Level2 [Level 2: OSCAR and Cosmos 3 Nexus]
+        SRAM_GUARD --> EMBODIMENT_MAP(OSCAR Cross-Embodiment Action Mapper)
+        EMBODIMENT_MAP --> SELFPLAY_ROLLOUT(Cosmos 3 Physical Self-Play Rollout)
+        SELFPLAY_ROLLOUT --> CONSERVATION_CHK(Energy and Momentum Invariant Arbiter)
+    end
+    subgraph Phase3 [Phase 3: 1.35x Kinematic Damping Governor]
+        CONSERVATION_CHK --> DRIFT_CHK{Physics Drift Over 0.15?}
+        DRIFT_CHK -- Nominal --> DAMP_NOM(Nominal Damping 1.00x)
+        DRIFT_CHK -- Violation --> DAMP_ACT(Active Damping Jump 1.35x)
+        DAMP_NOM --> ACTUATION(Physics Verified Trajectory Stream)
+        DAMP_ACT --> ACTUATION
+    end
+    subgraph Phase4 [Phase 4: ASIL-D Meltdown and ZDR Vault]
+        ACTUATION --> VRAM_CHK{VRAM Over 50GB?}
+        VRAM_CHK -- Yes --> HARD_ESTOP(ASIL-D Meltdown Hardware E-STOP)
+        VRAM_CHK -- No --> PURGE(2-Pass ZDR Bitwise Purge 0xAA to 0x00)
+        PURGE --> WORM_VAULT(WORM Audit Receipt Engine PG-RECEIPT-COSMOS)
+    end

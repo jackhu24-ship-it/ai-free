@@ -1,0 +1,367 @@
+{
+  "schema": "pg.style_spec/1.0",
+  "genome_version": "1.1.0",
+  "generated_at": "2026-12-09T08:41:25",
+  "input": {
+    "title": "Abu Dhabi Health AI Challenge (護欄測試)",
+    "brief_chars": 295,
+    "brief_excerpt": "Improve patient triage in hospital emergency departments and support elderly care at home. Healthcare data governance, clinical validation and accessibility are mandatory. Judges include clinicians; solutions must be saf",
+    "platform": "devpost",
+    "platform_label": "Devpost（企業獎金賽）",
+    "duration_s": 60.0,
+    "fps": 30
+  },
+  "detected": {
+    "domains": {
+      "health": [
+        "health",
+        "healthcare",
+        "patient",
+        "clinical",
+        "hospital",
+        "triage"
+      ],
+      "vulnerable": [
+        "elderly",
+        "vulnerable"
+      ]
+    },
+    "top_evidence": {
+      "editorial_news": [
+        "health",
+        "patient",
+        "accessibility",
+        "elderly",
+        "care",
+        "hospital",
+        "clinical",
+        "triage"
+      ]
+    }
+  },
+  "ranking": [
+    {
+      "pack": "editorial_news",
+      "label": "新聞紀錄片",
+      "renderer": "s_editorial",
+      "renderer_ready": false,
+      "score": 0.7934,
+      "raw_score": 0.7934,
+      "parts": {
+        "fit": 1.0,
+        "judge": 0.35,
+        "tone": 0.923,
+        "formality": 1.0,
+        "legibility": 1.0
+      },
+      "evidence": [
+        {
+          "kw": "health",
+          "w": 2.414,
+          "in_title": true
+        },
+        {
+          "kw": "patient",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "accessibility",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "elderly",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "care",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "hospital",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "clinical",
+          "w": 1.609,
+          "in_title": false
+        },
+        {
+          "kw": "triage",
+          "w": 1.609,
+          "in_title": false
+        }
+      ],
+      "hit_count": 8,
+      "blocked_by": null,
+      "rank": 1
+    },
+    {
+      "pack": "keynote_minimal",
+      "label": "Keynote 極簡",
+      "renderer": "s2_keynote",
+      "renderer_ready": true,
+      "score": 0.6635,
+      "raw_score": 0.6635,
+      "parts": {
+        "fit": 0.0,
+        "judge": 1.0,
+        "tone": 0.81,
+        "formality": 0.96,
+        "legibility": 0.98
+      },
+      "evidence": [],
+      "hit_count": 0,
+      "blocked_by": null,
+      "rank": 2
+    },
+    {
+      "pack": "isometric_2p5d",
+      "label": "等角 2.5D 架構",
+      "renderer": "s_iso",
+      "renderer_ready": true,
+      "score": 0.578,
+      "raw_score": 0.578,
+      "parts": {
+        "fit": 0.0,
+        "judge": 0.85,
+        "tone": 0.747,
+        "formality": 0.84,
+        "legibility": 0.85
+      },
+      "evidence": [],
+      "hit_count": 0,
+      "blocked_by": null,
+      "rank": 3
+    },
+    {
+      "pack": "dark_hud",
+      "label": "Dark HUD 科技感",
+      "renderer": "s1_hud",
+      "renderer_ready": true,
+      "score": 0.5261,
+      "raw_score": 0.5261,
+      "parts": {
+        "fit": 0.0,
+        "judge": 0.7,
+        "tone": 0.717,
+        "formality": 0.77,
+        "legibility": 0.93
+      },
+      "evidence": [],
+      "hit_count": 0,
+      "blocked_by": null,
+      "rank": 4
+    },
+    {
+      "pack": "dashboard_live",
+      "label": "即時儀表板",
+      "renderer": "s_dashboard",
+      "renderer_ready": false,
+      "score": 0.4563,
+      "raw_score": 0.4563,
+      "parts": {
+        "fit": 0.118,
+        "judge": 0.35,
+        "tone": 0.693,
+        "formality": 0.82,
+        "legibility": 0.89
+      },
+      "evidence": [
+        {
+          "kw": "validation",
+          "w": 1.609,
+          "in_title": false
+        }
+      ],
+      "hit_count": 1,
+      "blocked_by": null,
+      "rank": 5
+    },
+    {
+      "pack": "terminal_native",
+      "label": "終端機原生",
+      "renderer": "s_terminal",
+      "renderer_ready": false,
+      "score": 0.39,
+      "raw_score": 0.39,
+      "parts": {
+        "fit": 0.0,
+        "judge": 0.35,
+        "tone": 0.7,
+        "formality": 0.62,
+        "legibility": 0.87
+      },
+      "evidence": [],
+      "hit_count": 0,
+      "blocked_by": null,
+      "rank": 6
+    },
+    {
+      "pack": "cyber_neon",
+      "label": "賽博霓虹 / 故障",
+      "renderer": "s3_cyber",
+      "renderer_ready": true,
+      "score": 0.0,
+      "raw_score": 0.3576,
+      "parts": {
+        "fit": 0.0,
+        "judge": 0.35,
+        "tone": 0.637,
+        "formality": 0.52,
+        "legibility": 0.79
+      },
+      "evidence": [],
+      "hit_count": 0,
+      "blocked_by": "no-neon-on-health",
+      "rank": 7
+    },
+    {
+      "pack": "vhs_retro",
+      "label": "復古 VHS / 80s",
+      "renderer": "s_vhs",
+      "renderer_ready": false,
+      "score": 0.0,
+      "raw_score": 0.351,
+      "parts": {
+        "fit": 0.0,
+        "judge": 0.35,
+        "tone": 0.76,
+        "formality": 0.42,
+        "legibility": 0.69
+      },
+      "evidence": [],
+      "hit_count": 0,
+      "blocked_by": "no-neon-on-health",
+      "rank": 8
+    }
+  ],
+  "chosen": {
+    "pack": "editorial_news",
+    "label": "新聞紀錄片",
+    "score": 0.7934,
+    "renderer": "s_editorial",
+    "renderer_ready": false,
+    "palette": {
+      "bg": "#0E1220",
+      "fg": "#E8EEFC",
+      "dim": "#7C86A0",
+      "accent": [
+        "#FF9F43",
+        "#E8EEFC"
+      ],
+      "warn": "#FF6B6B"
+    },
+    "type": {
+      "display": "Georgia",
+      "body": "Segoe UI",
+      "mono": "Consolas",
+      "casing": "title",
+      "title_pt": 86,
+      "body_pt": 34
+    },
+    "motion": {
+      "enter": "slow_pan",
+      "ease": "in_out_sine",
+      "stagger_ms": 110,
+      "grid": false,
+      "scanline": false
+    },
+    "narration": {
+      "voice": "en-US-AriaNeural",
+      "tone": "報導體、先講人再講技術、語速放慢 10%",
+      "number_first": false,
+      "sentences_max": 20,
+      "avoid": [
+        "炫技",
+        "高頻剪接"
+      ]
+    },
+    "bed": "warm pad + light strings",
+    "best_for": "社會影響力獎、健康醫療、公共政策 / 研究",
+    "risk": "需要真實人物或案例，否則顯得空泛",
+    "traits": {
+      "density": 0.45,
+      "energy": 0.32,
+      "trust": 0.95,
+      "formality": 0.88,
+      "brightness": 0.45,
+      "legibility": 0.93,
+      "motion_damping": 1.35
+    }
+  },
+  "storyboard": {
+    "mix": "narrative",
+    "slots": [
+      {
+        "slot": "intro",
+        "job": "先講人 / 問題",
+        "pack": "editorial_news",
+        "label": "新聞紀錄片",
+        "renderer": "s_editorial",
+        "renderer_ready": false,
+        "share": 0.22,
+        "seconds": 13.2,
+        "frames": 396
+      },
+      {
+        "slot": "body",
+        "job": "證據與方法",
+        "pack": "editorial_news",
+        "label": "新聞紀錄片",
+        "renderer": "s_editorial",
+        "renderer_ready": false,
+        "share": 0.56,
+        "seconds": 33.6,
+        "frames": 1008
+      },
+      {
+        "slot": "outro",
+        "job": "影響力收束",
+        "pack": "keynote_minimal",
+        "label": "Keynote 極簡",
+        "renderer": "s2_keynote",
+        "renderer_ready": true,
+        "share": 0.22,
+        "seconds": 13.2,
+        "frames": 396
+      }
+    ],
+    "total_seconds": 60.0,
+    "total_frames": 1800
+  },
+  "guards": {
+    "triggered": [
+      {
+        "id": "no-neon-on-health",
+        "domains": [
+          "health",
+          "vulnerable"
+        ],
+        "forbid": [
+          "cyber_neon",
+          "vhs_retro"
+        ],
+        "reason": "醫療 / 弱勢題材禁用高刺激或戲謔視覺"
+      }
+    ],
+    "blocked_packs": {
+      "cyber_neon": "no-neon-on-health",
+      "vhs_retro": "no-neon-on-health"
+    },
+    "rules": [
+      "正文對比 >= 4.5:1，字級 >= 18pt",
+      "所有文字距邊 >= 110px（1920x1080）",
+      "國際賽交付版 CJK 字元 = 0（含字幕）",
+      "cyber_neon 佔片長 <= 30%（保護觀看耐力）"
+    ]
+  },
+  "warnings": [
+    "renderer 's_editorial' 尚未實作；視覺契約仍完整產出，可先用 s1_hud/s2_keynote 近似，或依 spec 補實作（新增 pack 不必改路由）"
+  ],
+  "id": "42-H"
+}

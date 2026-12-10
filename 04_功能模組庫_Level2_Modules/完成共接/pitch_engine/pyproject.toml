@@ -1,0 +1,11 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pitch_engine"
+version = "1.0.0"
+description = "PHANToM Grid PG-MOD-73-PITCH-ENGINE: Pitch Presentation and Visualization Enhancement Engine"
+authors = [{ name = "Jack Hu & Commander Xiaomi" }]
+dependencies = []
+requires-python = ">=3.10"

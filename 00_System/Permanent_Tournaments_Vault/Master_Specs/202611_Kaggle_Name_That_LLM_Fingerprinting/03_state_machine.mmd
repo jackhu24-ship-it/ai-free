@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> STANDBY: Core Initialization Complete
+    STANDBY --> INGEST: Ingest Evaluation Data
+    INGEST --> REASONING: Feature Extraction & Causal Reasoning
+    REASONING --> FUSE_CHECK: Dynamic VRAM Monitoring
+    FUSE_CHECK --> REASONING: Memory Nominal (< 50GB)
+    FUSE_CHECK --> CIRCUIT_BREAKER: Memory Exceeded (>= 50GB)
+    CIRCUIT_BREAKER --> ZDR_PURGE: EmergencyPhysicalRelease
+    REASONING --> WRITE_SUBMISSION: Synthesize Submission Package
+    WRITE_SUBMISSION --> ZDR_PURGE: 2-Pass Physical Memory Purge (0.00MB)
+    ZDR_PURGE --> [*]: Mission Completed & Verified

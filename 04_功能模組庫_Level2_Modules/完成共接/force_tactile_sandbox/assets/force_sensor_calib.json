@@ -1,0 +1,13 @@
+{
+  "sensor_model": "ATI-Axia80-ASIL-D",
+  "stiffness_matrix": [
+    1.2,
+    1.2,
+    1.5,
+    2.0,
+    2.0,
+    2.5
+  ],
+  "max_payload_nm": 85.0,
+  "sampling_hz": 60
+}

@@ -1,0 +1,934 @@
+[
+  {
+    "page_index": 1,
+    "page_name": "Page-1",
+    "canvas_dimensions": {
+      "width": 1100,
+      "height": 850,
+      "aspect_ratio": 1.294
+    },
+    "photo_slots_count": 4,
+    "svg_decorations_count": 9,
+    "photo_slots": [
+      {
+        "cell_id": "nJ6K6TVJ8XwYyXc3D18u-1",
+        "x": 18.9,
+        "y": 187.0,
+        "width": 551.19,
+        "height": 367.5,
+        "aspect_ratio": 1.5,
+        "orientation": "Landscape",
+        "clip_path": "url(#9e46169e-0301-486c-a6fe-d139fee7a391)",
+        "source_url": "https://asset.visual-paradigm.com/asset/e2/e287f77c-9412-49bb-b6f1-b5f12bdea5ff/photo-1601871925712-3c803d50fa72.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "nJ6K6TVJ8XwYyXc3D18u-2",
+        "x": 557.78,
+        "y": 246.5,
+        "width": 552.72,
+        "height": 367.5,
+        "aspect_ratio": 1.504,
+        "orientation": "Landscape",
+        "clip_path": "url(#68c07de9-4b6d-477b-9519-44d2523b0e3c)",
+        "source_url": "https://asset.visual-paradigm.com/asset/df/dfd45ce6-ceda-4a9b-a08e-fcefcd0577ca/photo-1496747611176-843222e1e57c.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "nJ6K6TVJ8XwYyXc3D18u-3",
+        "x": 48.0,
+        "y": 328.3,
+        "width": 493.0,
+        "height": 740.9,
+        "aspect_ratio": 0.665,
+        "orientation": "Portrait",
+        "clip_path": "url(#9190a3ea-5146-498c-9e4a-29471d4b6049)",
+        "source_url": "https://asset.visual-paradigm.com/asset/b0/b0918d1b-9b23-4259-915a-cd0eef304c5e/photo-1532347922424-c652d9b7208e.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "nJ6K6TVJ8XwYyXc3D18u-4",
+        "x": 531.88,
+        "y": 515.0,
+        "width": 551.25,
+        "height": 367.5,
+        "aspect_ratio": 1.5,
+        "orientation": "Landscape",
+        "clip_path": "url(#2daaa26f-b26a-46ee-93dc-ec7b2ea679cb)",
+        "source_url": "https://asset.visual-paradigm.com/asset/ac/ac241108-764c-4aa3-b23b-c432cf0f34cc/photo-1501871732394-eccc65227089.jpg",
+        "format": "JPEG/Web Photo Slot"
+      }
+    ]
+  },
+  {
+    "page_index": 2,
+    "page_name": "Page-2",
+    "canvas_dimensions": {
+      "width": 1100,
+      "height": 850,
+      "aspect_ratio": 1.294
+    },
+    "photo_slots_count": 7,
+    "svg_decorations_count": 14,
+    "photo_slots": [
+      {
+        "cell_id": "QJ0oJ5wvrgaQyeEHaC38-16",
+        "x": 10.0,
+        "y": -89.33,
+        "width": 346.67,
+        "height": 462.66,
+        "aspect_ratio": 0.749,
+        "orientation": "Portrait",
+        "clip_path": "url(#c2ea30f2-1f11-4328-b47e-350fbb0ea3bf)",
+        "source_url": "https://asset.visual-paradigm.com/asset/73/73f974e3-ed56-4635-a7f9-869a71854b53/photo-1571743947964-bd07c1d1cf1a.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "QJ0oJ5wvrgaQyeEHaC38-19",
+        "x": 10.0,
+        "y": 194.73,
+        "width": 346.67,
+        "height": 462.53,
+        "aspect_ratio": 0.75,
+        "orientation": "Portrait",
+        "clip_path": "url(#857a17bd-5c52-497c-bc5e-9bb2faec2adc)",
+        "source_url": "https://asset.visual-paradigm.com/asset/f9/f9813690-c034-4d81-9f4c-5497c15e7bc1/photo-1525183995014-bd94c0750cd5.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "QJ0oJ5wvrgaQyeEHaC38-22",
+        "x": 10.0,
+        "y": 477.35,
+        "width": 346.67,
+        "height": 465.3,
+        "aspect_ratio": 0.745,
+        "orientation": "Portrait",
+        "clip_path": "url(#5370b5af-42b2-46f8-a967-c76ace77312d)",
+        "source_url": "https://asset.visual-paradigm.com/asset/9b/9bb85384-649f-4a28-9cea-c071eab96044/photo-1484638674449-f648c50528c1.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "QJ0oJ5wvrgaQyeEHaC38-17",
+        "x": 376.67,
+        "y": -161.0,
+        "width": 713.33,
+        "height": 535.0,
+        "aspect_ratio": 1.333,
+        "orientation": "Landscape",
+        "clip_path": "url(#40279e12-b2b4-4ff8-a16c-819d4bbc66da)",
+        "source_url": "https://asset.visual-paradigm.com/asset/e8/e808adb6-aa7f-4db5-9dfc-c3e839c6174c/photo-1570469104943-b3f9aa53f049.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "QJ0oJ5wvrgaQyeEHaC38-18",
+        "x": 376.67,
+        "y": -158.21,
+        "width": 713.33,
+        "height": 955.43,
+        "aspect_ratio": 0.747,
+        "orientation": "Portrait",
+        "clip_path": "url(#37109c11-fbba-4c87-93ec-7220a41f141e)",
+        "source_url": "https://asset.visual-paradigm.com/asset/06/06487b3b-c334-4825-840b-3d9f7dc5fb5e/photo-1506477331477-33d5d8b3dc85.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "QJ0oJ5wvrgaQyeEHaC38-20",
+        "x": 376.67,
+        "y": 380.91,
+        "width": 346.67,
+        "height": 516.19,
+        "aspect_ratio": 0.672,
+        "orientation": "Portrait",
+        "clip_path": "url(#4ac7a08f-bf32-47c1-8553-5f5a122e7049)",
+        "source_url": "https://asset.visual-paradigm.com/asset/e1/e1ba4e9c-3fd3-4a34-ac89-db310a7028d3/photo-1586500036706-41963de24d8b.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "QJ0oJ5wvrgaQyeEHaC38-21",
+        "x": 743.33,
+        "y": 423.92,
+        "width": 346.67,
+        "height": 430.16,
+        "aspect_ratio": 0.806,
+        "orientation": "Portrait",
+        "clip_path": "url(#bb7e75cd-b91b-497e-b973-2d6d0384773e)",
+        "source_url": "https://asset.visual-paradigm.com/asset/38/38be3b8a-ecf0-4154-8988-9e23451cdd97/photo-1585572336833-4f34f2101c18.jpg",
+        "format": "JPEG/Web Photo Slot"
+      }
+    ]
+  },
+  {
+    "page_index": 3,
+    "page_name": "Page-3",
+    "canvas_dimensions": {
+      "width": 1100,
+      "height": 850,
+      "aspect_ratio": 1.294
+    },
+    "photo_slots_count": 1,
+    "svg_decorations_count": 3,
+    "photo_slots": [
+      {
+        "cell_id": "HJv5JLvLyGgn4C_oCgF--0",
+        "x": 0.0,
+        "y": -198.72,
+        "width": 702.13,
+        "height": 1053.8,
+        "aspect_ratio": 0.666,
+        "orientation": "Portrait",
+        "clip_path": null,
+        "source_url": "https://asset.visual-paradigm.com/asset/43/43601d52-5a2a-4b18-9526-9cfe50de9d31/photo-1515023115689-589c33041d3c.jpg",
+        "format": "JPEG/Web Photo Slot"
+      }
+    ]
+  },
+  {
+    "page_index": 4,
+    "page_name": "Page-4",
+    "canvas_dimensions": {
+      "width": 1100,
+      "height": 850,
+      "aspect_ratio": 1.294
+    },
+    "photo_slots_count": 4,
+    "svg_decorations_count": 8,
+    "photo_slots": [
+      {
+        "cell_id": "xe8ZegAyatPywe9yZPIc-0",
+        "x": 119.0,
+        "y": -243.23,
+        "width": 612.0,
+        "height": 459.51,
+        "aspect_ratio": 1.332,
+        "orientation": "Landscape",
+        "clip_path": "url(#b3fd21ce-9880-4260-b221-5ce6f46ce0f8)",
+        "source_url": "https://asset.visual-paradigm.com/asset/ef/ef5a9d81-b6ad-4c45-b507-a73e5642bbf1/photo-1473186578172-c141e6798cf4.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "xe8ZegAyatPywe9yZPIc-1",
+        "x": 119.0,
+        "y": 115.88,
+        "width": 612.0,
+        "height": 408.0,
+        "aspect_ratio": 1.5,
+        "orientation": "Landscape",
+        "clip_path": "url(#06fe47da-600f-454c-b9fd-e900d2ddf318)",
+        "source_url": "https://asset.visual-paradigm.com/asset/02/0226bcff-195f-417f-be04-b44ba2f83155/photo-1530064161350-7824b8cdeee9.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "xe8ZegAyatPywe9yZPIc-2",
+        "x": 119.0,
+        "y": 329.13,
+        "width": 612.0,
+        "height": 408.0,
+        "aspect_ratio": 1.5,
+        "orientation": "Landscape",
+        "clip_path": "url(#da239143-2b5a-4c32-93ad-a149027753a6)",
+        "source_url": "https://asset.visual-paradigm.com/asset/49/490d893a-efd1-4364-8587-dba48acd99f5/photo-1562636714-adbfdd55959d.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "xe8ZegAyatPywe9yZPIc-3",
+        "x": 119.0,
+        "y": 542.38,
+        "width": 612.0,
+        "height": 408.0,
+        "aspect_ratio": 1.5,
+        "orientation": "Landscape",
+        "clip_path": "url(#52831af5-0e59-4c7d-af36-437add8ee277)",
+        "source_url": "https://asset.visual-paradigm.com/asset/d5/d5579b36-319d-44f4-9895-483b4ee1125c/photo-1501443762994-82bd5dace89a.jpg",
+        "format": "JPEG/Web Photo Slot"
+      }
+    ]
+  },
+  {
+    "page_index": 5,
+    "page_name": "Page-5",
+    "canvas_dimensions": {
+      "width": 1100,
+      "height": 850,
+      "aspect_ratio": 1.294
+    },
+    "photo_slots_count": 1,
+    "svg_decorations_count": 3,
+    "photo_slots": [
+      {
+        "cell_id": "JvbHG_Yo2zYvGxnFCOYy-0",
+        "x": -146.53,
+        "y": 0.0,
+        "width": 1023.15,
+        "height": 682.18,
+        "aspect_ratio": 1.5,
+        "orientation": "Landscape",
+        "clip_path": null,
+        "source_url": "https://asset.visual-paradigm.com/asset/de/de926783-3e47-47f4-b171-7fe01897b8cf/photo-1481152508843-1ec796b30a8b.jpg",
+        "format": "JPEG/Web Photo Slot"
+      }
+    ]
+  },
+  {
+    "page_index": 6,
+    "page_name": "Page-6",
+    "canvas_dimensions": {
+      "width": 1100,
+      "height": 850,
+      "aspect_ratio": 1.294
+    },
+    "photo_slots_count": 5,
+    "svg_decorations_count": 10,
+    "photo_slots": [
+      {
+        "cell_id": "KvUm3WKzq3BwpG-Gxyv_-2",
+        "x": 155.0,
+        "y": -18.35,
+        "width": 520.0,
+        "height": 346.69,
+        "aspect_ratio": 1.5,
+        "orientation": "Landscape",
+        "clip_path": "url(#7cd809f5-9add-4272-bd5d-7536c66ef28b)",
+        "source_url": "https://asset.visual-paradigm.com/asset/00/00f78999-2193-430d-9e50-6efb0f02b6ab/photo-1501438400798-b40ff50396c8.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "KvUm3WKzq3BwpG-Gxyv_-5",
+        "x": 632.53,
+        "y": 30.0,
+        "width": 374.92,
+        "height": 250.0,
+        "aspect_ratio": 1.5,
+        "orientation": "Landscape",
+        "clip_path": "url(#ca9e6dc9-9eb1-4905-920a-7f0653f5d7b6)",
+        "source_url": "https://asset.visual-paradigm.com/asset/b1/b1c190a6-7b62-4610-aa66-4fcf45274676/photo-1476571000482-3f8d96222bb9.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "KvUm3WKzq3BwpG-Gxyv_-8",
+        "x": 133.7,
+        "y": 300.0,
+        "width": 292.59,
+        "height": 520.0,
+        "aspect_ratio": 0.563,
+        "orientation": "Portrait",
+        "clip_path": "url(#a1ae4fd0-ed5f-4d88-b02b-a7a401574f83)",
+        "source_url": "https://asset.visual-paradigm.com/asset/04/04e792ca-f295-4408-9d34-902d627e6e37/photo-1500815845799-7748ca339f27.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "KvUm3WKzq3BwpG-Gxyv_-12",
+        "x": 362.51,
+        "y": 570.0,
+        "width": 374.97,
+        "height": 250.0,
+        "aspect_ratio": 1.5,
+        "orientation": "Landscape",
+        "clip_path": "url(#e7728731-2459-4dd2-b5b2-c7d26c05c6c8)",
+        "source_url": "https://asset.visual-paradigm.com/asset/d3/d327fe56-457b-4239-b0bd-3cef6939e2d9/photo-1503888162233-e16bea2cef78.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "KvUm3WKzq3BwpG-Gxyv_-15",
+        "x": 219.0,
+        "y": 300.0,
+        "width": 779.24,
+        "height": 520.0,
+        "aspect_ratio": 1.499,
+        "orientation": "Landscape",
+        "clip_path": "url(#630ad3b9-9a3a-4275-8521-c7e5ac4335a4)",
+        "source_url": "https://asset.visual-paradigm.com/asset/f5/f5db1ce0-bd35-459d-ad7e-e1671815bb87/photo-1578753369247-3f6fe06c7534.jpg",
+        "format": "JPEG/Web Photo Slot"
+      }
+    ]
+  },
+  {
+    "page_index": 7,
+    "page_name": "Page-7",
+    "canvas_dimensions": {
+      "width": 1100,
+      "height": 850,
+      "aspect_ratio": 1.294
+    },
+    "photo_slots_count": 1,
+    "svg_decorations_count": 3,
+    "photo_slots": [
+      {
+        "cell_id": "Yc02X6TUj42B62bjWnam-1",
+        "x": 0.0,
+        "y": -38.98,
+        "width": 697.67,
+        "height": 929.23,
+        "aspect_ratio": 0.751,
+        "orientation": "Portrait",
+        "clip_path": null,
+        "source_url": "https://asset.visual-paradigm.com/asset/d1/d16cf964-6316-4b3a-8601-c927b1565bdb/photo-1577256436245-8640190473bf.jpg",
+        "format": "JPEG/Web Photo Slot"
+      }
+    ]
+  },
+  {
+    "page_index": 8,
+    "page_name": "Page-8",
+    "canvas_dimensions": {
+      "width": 1100,
+      "height": 850,
+      "aspect_ratio": 1.294
+    },
+    "photo_slots_count": 3,
+    "svg_decorations_count": 6,
+    "photo_slots": [
+      {
+        "cell_id": "VGOHsOzTvAABlkYHcNXq-8",
+        "x": -427.0,
+        "y": 211.0,
+        "width": 891.25,
+        "height": 591.72,
+        "aspect_ratio": 1.506,
+        "orientation": "Landscape",
+        "clip_path": "url(#540af883-27db-452d-981f-b42ace66af41)",
+        "source_url": "https://asset.visual-paradigm.com/asset/82/82c8a812-db91-4eca-91c6-834440acd60c/photo-1503382630452-c7922498a25a.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "VGOHsOzTvAABlkYHcNXq-10",
+        "x": 291.67,
+        "y": 211.0,
+        "width": 396.05,
+        "height": 591.72,
+        "aspect_ratio": 0.669,
+        "orientation": "Portrait",
+        "clip_path": "url(#80cde284-2f47-4bfa-8809-2843c843dcc3)",
+        "source_url": "https://asset.visual-paradigm.com/asset/25/250b1113-3deb-4105-a68f-69e2ea572cc7/photo-1500413632212-05a742db5e08.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "VGOHsOzTvAABlkYHcNXq-12",
+        "x": 370.03,
+        "y": 211.0,
+        "width": 892.26,
+        "height": 591.72,
+        "aspect_ratio": 1.508,
+        "orientation": "Landscape",
+        "clip_path": "url(#60bfbeb6-2e47-426f-bfe0-52bb165c6908)",
+        "source_url": "https://asset.visual-paradigm.com/asset/c8/c843fb75-1e1f-478e-b2ce-512e609ac5ea/photo-1609098239495-86e3187115d8.jpg",
+        "format": "JPEG/Web Photo Slot"
+      }
+    ]
+  },
+  {
+    "page_index": 9,
+    "page_name": "Page-9",
+    "canvas_dimensions": {
+      "width": 1100,
+      "height": 850,
+      "aspect_ratio": 1.294
+    },
+    "photo_slots_count": 1,
+    "svg_decorations_count": 3,
+    "photo_slots": [
+      {
+        "cell_id": "NWUDNTWU37Y_P-bB6Y2q-0",
+        "x": 342.0,
+        "y": -74.13,
+        "width": 668.0,
+        "height": 1002.0,
+        "aspect_ratio": 0.667,
+        "orientation": "Portrait",
+        "clip_path": null,
+        "source_url": "https://asset.visual-paradigm.com/asset/14/140000e1-f8cf-4875-99f0-6269c2c1c42d/photo-1503891450247-ee5f8ec46dc3.jpg",
+        "format": "JPEG/Web Photo Slot"
+      }
+    ]
+  },
+  {
+    "page_index": 10,
+    "page_name": "Page-10",
+    "canvas_dimensions": {
+      "width": 1100,
+      "height": 850,
+      "aspect_ratio": 1.294
+    },
+    "photo_slots_count": 3,
+    "svg_decorations_count": 6,
+    "photo_slots": [
+      {
+        "cell_id": "WjBjsO-BYsrzjeFCIeAH-2",
+        "x": -64.0,
+        "y": 30.0,
+        "width": 520.0,
+        "height": 520.0,
+        "aspect_ratio": 1.0,
+        "orientation": "Square",
+        "clip_path": "url(#d2f16863-1474-43a4-add4-4892ae5f7a03)",
+        "source_url": "https://asset.visual-paradigm.com/asset/4c/4c228256-badd-413f-bf50-3c4c1f9b6712/photo-1593692531842-a4497f5cd59a.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "WjBjsO-BYsrzjeFCIeAH-5",
+        "x": 475.0,
+        "y": 26.67,
+        "width": 385.0,
+        "height": 256.67,
+        "aspect_ratio": 1.5,
+        "orientation": "Landscape",
+        "clip_path": "url(#8718fdd8-ec3f-4f0a-92aa-dda75db03112)",
+        "source_url": "https://asset.visual-paradigm.com/asset/2d/2dcc377d-50f2-4a83-973c-168db7cd2d86/photo-1532121032426-855c544b816f.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "WjBjsO-BYsrzjeFCIeAH-9",
+        "x": 70.0,
+        "y": 372.0,
+        "width": 790.0,
+        "height": 526.67,
+        "aspect_ratio": 1.5,
+        "orientation": "Landscape",
+        "clip_path": "url(#652484e2-839c-49bf-b80a-bec7ef3a9927)",
+        "source_url": "https://asset.visual-paradigm.com/asset/f5/f51dcd15-0d01-4b48-9f31-9d5a511692bd/photo-1549248166-7a3b3ac4ab66.jpg",
+        "format": "JPEG/Web Photo Slot"
+      }
+    ]
+  },
+  {
+    "page_index": 11,
+    "page_name": "Page-11",
+    "canvas_dimensions": {
+      "width": 1100,
+      "height": 850,
+      "aspect_ratio": 1.294
+    },
+    "photo_slots_count": 1,
+    "svg_decorations_count": 3,
+    "photo_slots": [
+      {
+        "cell_id": "eS0akn8l3Yf-KNcvjCq2-0",
+        "x": -87.78,
+        "y": 0.0,
+        "width": 869.78,
+        "height": 653.06,
+        "aspect_ratio": 1.332,
+        "orientation": "Landscape",
+        "clip_path": null,
+        "source_url": "https://asset.visual-paradigm.com/asset/82/82c86468-268b-48d7-aad4-89dc326cf5a2/photo-1505279340786-1e3b097e227a.jpg",
+        "format": "JPEG/Web Photo Slot"
+      }
+    ]
+  },
+  {
+    "page_index": 12,
+    "page_name": "Page-12",
+    "canvas_dimensions": {
+      "width": 1100,
+      "height": 850,
+      "aspect_ratio": 1.294
+    },
+    "photo_slots_count": 3,
+    "svg_decorations_count": 6,
+    "photo_slots": [
+      {
+        "cell_id": "-tmiP7GfUzQZUKKADJsD-1",
+        "x": 10.0,
+        "y": -113.7,
+        "width": 444.0,
+        "height": 653.9,
+        "aspect_ratio": 0.679,
+        "orientation": "Portrait",
+        "clip_path": "url(#e2bcd3fd-20ab-4248-8ea7-4310b79ec577)",
+        "source_url": "https://asset.visual-paradigm.com/asset/34/34cb82fc-d76b-47b4-850d-20697ef3b3b4/photo-1531498681050-acee0b4825a3.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "-tmiP7GfUzQZUKKADJsD-2",
+        "x": 10.0,
+        "y": 306.75,
+        "width": 444.0,
+        "height": 666.0,
+        "aspect_ratio": 0.667,
+        "orientation": "Portrait",
+        "clip_path": "url(#2a7e736b-ae77-4581-982d-562b064674fa)",
+        "source_url": "https://asset.visual-paradigm.com/asset/a0/a050758e-3707-4daf-937b-f0f1c67b9ab2/photo-1605688915525-7be700812e9e.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "-tmiP7GfUzQZUKKADJsD-0",
+        "x": 291.38,
+        "y": -113.0,
+        "width": 809.25,
+        "height": 1079.0,
+        "aspect_ratio": 0.75,
+        "orientation": "Portrait",
+        "clip_path": "url(#8385561c-fc71-4a5e-860b-35a1c44d5a57)",
+        "source_url": "https://asset.visual-paradigm.com/asset/dd/dd7d72f9-c9ee-4156-bf83-2a696de8be2e/photo-1544695356-5b292a580e49.jpg",
+        "format": "JPEG/Web Photo Slot"
+      }
+    ]
+  },
+  {
+    "page_index": 13,
+    "page_name": "Page-13",
+    "canvas_dimensions": {
+      "width": 1100,
+      "height": 850,
+      "aspect_ratio": 1.294
+    },
+    "photo_slots_count": 1,
+    "svg_decorations_count": 3,
+    "photo_slots": [
+      {
+        "cell_id": "A3TxuI6tj1toxT1_-z9q-0",
+        "x": -145.64,
+        "y": 0.0,
+        "width": 1013.51,
+        "height": 676.32,
+        "aspect_ratio": 1.499,
+        "orientation": "Landscape",
+        "clip_path": null,
+        "source_url": "https://asset.visual-paradigm.com/asset/ff/ff03ab5c-a01f-4449-a86f-f50848b24ffc/photo-1472245088132-ccd50746725c.jpg",
+        "format": "JPEG/Web Photo Slot"
+      }
+    ]
+  },
+  {
+    "page_index": 14,
+    "page_name": "Page-14",
+    "canvas_dimensions": {
+      "width": 1100,
+      "height": 850,
+      "aspect_ratio": 1.294
+    },
+    "photo_slots_count": 7,
+    "svg_decorations_count": 14,
+    "photo_slots": [
+      {
+        "cell_id": "z5_bzZ6qgQPfn7jLLIZZ-2",
+        "x": -94.06,
+        "y": 10.0,
+        "width": 598.2,
+        "height": 405.0,
+        "aspect_ratio": 1.477,
+        "orientation": "Landscape",
+        "clip_path": "url(#317a9e68-53a8-4da4-a30d-cb64b8caf972)",
+        "source_url": "https://asset.visual-paradigm.com/asset/20/20966000-9a76-4fc1-a199-44447d965eaa/photo-1486890598084-3673ba1808c1.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "z5_bzZ6qgQPfn7jLLIZZ-5",
+        "x": 161.99,
+        "y": 435.0,
+        "width": 260.76,
+        "height": 405.0,
+        "aspect_ratio": 0.644,
+        "orientation": "Portrait",
+        "clip_path": "url(#c01bac58-742e-4337-8ece-117b04ad5bbc)",
+        "source_url": "https://asset.visual-paradigm.com/asset/69/6956fe22-83e6-42b9-bb72-2ea65f982d17/photo-1587453711536-04fa854f970c.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "z5_bzZ6qgQPfn7jLLIZZ-8",
+        "x": 401.67,
+        "y": 10.0,
+        "width": 298.05,
+        "height": 405.0,
+        "aspect_ratio": 0.736,
+        "orientation": "Portrait",
+        "clip_path": "url(#06a2471f-5368-44f8-9bf0-58108b6467c8)",
+        "source_url": "https://asset.visual-paradigm.com/asset/48/482a5207-ab59-4322-af90-b8c78381f57a/photo-1575390648661-0c65f6dacf69.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "z5_bzZ6qgQPfn7jLLIZZ-11",
+        "x": 431.74,
+        "y": 352.5,
+        "width": 237.92,
+        "height": 357.51,
+        "aspect_ratio": 0.665,
+        "orientation": "Portrait",
+        "clip_path": "url(#9898641f-04d1-4d50-983c-73c6cb23d006)",
+        "source_url": "https://asset.visual-paradigm.com/asset/fa/fa814f46-0374-46a0-9852-16be8fbe16b2/photo-1613717566228-ecbbb5515b31.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "z5_bzZ6qgQPfn7jLLIZZ-14",
+        "x": 431.74,
+        "y": 647.5,
+        "width": 288.22,
+        "height": 192.5,
+        "aspect_ratio": 1.497,
+        "orientation": "Landscape",
+        "clip_path": "url(#5ac2db35-34d7-41c2-89de-7b33a7d4e304)",
+        "source_url": "https://asset.visual-paradigm.com/asset/07/072fde74-5f38-4355-9975-18431eaf05af/photo-1572983390686-9f04d1fb480c.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "z5_bzZ6qgQPfn7jLLIZZ-17",
+        "x": 675.88,
+        "y": 10.0,
+        "width": 265.89,
+        "height": 405.0,
+        "aspect_ratio": 0.657,
+        "orientation": "Portrait",
+        "clip_path": "url(#fd7c8392-b235-4e98-8a29-98580c599fdf)",
+        "source_url": "https://asset.visual-paradigm.com/asset/87/878968d6-a53b-4423-af3e-51a32ef511ff/photo-1627054294189-4abd72021135.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "z5_bzZ6qgQPfn7jLLIZZ-20",
+        "x": 649.6,
+        "y": 435.0,
+        "width": 318.46,
+        "height": 405.0,
+        "aspect_ratio": 0.786,
+        "orientation": "Portrait",
+        "clip_path": "url(#9348a922-e301-4ceb-8b86-febfb7bf2aff)",
+        "source_url": "https://asset.visual-paradigm.com/asset/09/0965c995-7f83-4780-9760-152e1547d99d/photo-1527588574470-7152d7c3c15e.jpg",
+        "format": "JPEG/Web Photo Slot"
+      }
+    ]
+  },
+  {
+    "page_index": 15,
+    "page_name": "Page-15",
+    "canvas_dimensions": {
+      "width": 1100,
+      "height": 850,
+      "aspect_ratio": 1.294
+    },
+    "photo_slots_count": 1,
+    "svg_decorations_count": 3,
+    "photo_slots": [
+      {
+        "cell_id": "jK3uXXy_qRy-emKdpszp-0",
+        "x": -0.45,
+        "y": 1.0,
+        "width": 564.89,
+        "height": 848.65,
+        "aspect_ratio": 0.666,
+        "orientation": "Portrait",
+        "clip_path": null,
+        "source_url": "https://asset.visual-paradigm.com/asset/db/db2426ff-9457-4f4c-bb50-ac3881163993/photo-1517314583824-ae67ae5a43c7.jpg",
+        "format": "JPEG/Web Photo Slot"
+      }
+    ]
+  },
+  {
+    "page_index": 16,
+    "page_name": "Page-16",
+    "canvas_dimensions": {
+      "width": 1100,
+      "height": 850,
+      "aspect_ratio": 1.294
+    },
+    "photo_slots_count": 5,
+    "svg_decorations_count": 10,
+    "photo_slots": [
+      {
+        "cell_id": "ljQq5vFqK-Rq__xoYC83-2",
+        "x": 35.0,
+        "y": 27.69,
+        "width": 520.0,
+        "height": 389.61,
+        "aspect_ratio": 1.335,
+        "orientation": "Landscape",
+        "clip_path": "url(#1342741a-3cfa-4861-ad6c-a95a3bc98585)",
+        "source_url": "https://asset.visual-paradigm.com/asset/09/09cd4d49-656b-40c4-9aed-8c3c03658bff/photo-1516051662687-567d7c4e8f6a.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "ljQq5vFqK-Rq__xoYC83-1",
+        "x": 335.0,
+        "y": 30.0,
+        "width": 538.96,
+        "height": 385.0,
+        "aspect_ratio": 1.4,
+        "orientation": "Landscape",
+        "clip_path": "url(#f5906b94-6417-4347-aeb4-7de7f63dfc84)",
+        "source_url": "https://asset.visual-paradigm.com/asset/55/55fc44d6-a24f-4275-925a-6fae7abf9059/photo-1576217498508-de2ee5c189ab.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "ljQq5vFqK-Rq__xoYC83-0",
+        "x": 35.0,
+        "y": 262.92,
+        "width": 790.0,
+        "height": 526.67,
+        "aspect_ratio": 1.5,
+        "orientation": "Landscape",
+        "clip_path": "url(#c6d281a5-78bf-4098-9848-0a5ccd0916d8)",
+        "source_url": "https://asset.visual-paradigm.com/asset/90/902a5d70-2872-4632-bd1b-e6fd2e2538b7/photo-1582824036190-f65992f6f1ce.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "ljQq5vFqK-Rq__xoYC83-3",
+        "x": 35.0,
+        "y": 600.43,
+        "width": 385.0,
+        "height": 256.64,
+        "aspect_ratio": 1.5,
+        "orientation": "Landscape",
+        "clip_path": "url(#a8ef3e3f-5a49-4ff4-958e-2a1ac550ea14)",
+        "source_url": "https://asset.visual-paradigm.com/asset/72/725fe6b1-4830-469e-af60-95d3c1c8c17a/photo-1467044705596-744699fa8931.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "ljQq5vFqK-Rq__xoYC83-4",
+        "x": 440.0,
+        "y": 600.42,
+        "width": 385.0,
+        "height": 256.67,
+        "aspect_ratio": 1.5,
+        "orientation": "Landscape",
+        "clip_path": "url(#815a0c0a-78f1-43fe-95d9-57f760816b98)",
+        "source_url": "https://asset.visual-paradigm.com/asset/bf/bf9ff127-c88d-4e01-828c-4709da003b3a/photo-1523287281576-5b596107a6ae.jpg",
+        "format": "JPEG/Web Photo Slot"
+      }
+    ]
+  },
+  {
+    "page_index": 17,
+    "page_name": "Page-17",
+    "canvas_dimensions": {
+      "width": 1100,
+      "height": 850,
+      "aspect_ratio": 1.294
+    },
+    "photo_slots_count": 1,
+    "svg_decorations_count": 3,
+    "photo_slots": [
+      {
+        "cell_id": "RjC6Sd8aGsath8ykhwlK-0",
+        "x": 315.04,
+        "y": 0.0,
+        "width": 679.91,
+        "height": 849.89,
+        "aspect_ratio": 0.8,
+        "orientation": "Portrait",
+        "clip_path": null,
+        "source_url": "https://asset.visual-paradigm.com/asset/2e/2e417006-f54a-495b-9c96-768adff077c9/photo-1562592069-427682a44f7a.jpg",
+        "format": "JPEG/Web Photo Slot"
+      }
+    ]
+  },
+  {
+    "page_index": 18,
+    "page_name": "Page-18",
+    "canvas_dimensions": {
+      "width": 1100,
+      "height": 850,
+      "aspect_ratio": 1.294
+    },
+    "photo_slots_count": 5,
+    "svg_decorations_count": 10,
+    "photo_slots": [
+      {
+        "cell_id": "5ZKWRzMcU6e8eUgaUBaE-2",
+        "x": 45.0,
+        "y": 97.02,
+        "width": 307.64,
+        "height": 532.72,
+        "aspect_ratio": 0.577,
+        "orientation": "Portrait",
+        "clip_path": "url(#ddf18ef9-3bff-4430-bee1-fe841dbb25c3)",
+        "source_url": "https://asset.visual-paradigm.com/asset/dd/dd403045-3d77-46f4-a0ea-9939ff547caf/photo-1575994743564-636799792f01.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "5ZKWRzMcU6e8eUgaUBaE-5",
+        "x": -90.59,
+        "y": 511.12,
+        "width": 578.82,
+        "height": 317.34,
+        "aspect_ratio": 1.824,
+        "orientation": "Landscape",
+        "clip_path": "url(#f3f77b8a-7714-48ed-9418-e610f0b2f858)",
+        "source_url": "https://asset.visual-paradigm.com/asset/ae/ae521cf8-f630-42dd-b9ec-44e17b40c3a9/photo-1588599038144-7fb39aed293d.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "5ZKWRzMcU6e8eUgaUBaE-8",
+        "x": 277.23,
+        "y": 188.17,
+        "width": 498.47,
+        "height": 656.84,
+        "aspect_ratio": 0.759,
+        "orientation": "Portrait",
+        "clip_path": "url(#8d0e2dcb-ecb5-4599-8e52-ee48a79bde7a)",
+        "source_url": "https://asset.visual-paradigm.com/asset/96/9651f757-a205-4d3a-a9b7-2f2106a6a1d8/photo-1547550972-cda7fbbf1cc2.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "5ZKWRzMcU6e8eUgaUBaE-11",
+        "x": 636.97,
+        "y": 204.71,
+        "width": 434.27,
+        "height": 317.34,
+        "aspect_ratio": 1.368,
+        "orientation": "Landscape",
+        "clip_path": "url(#da952a48-6812-4d06-9c15-087701f57a34)",
+        "source_url": "https://asset.visual-paradigm.com/asset/b3/b37569f2-559d-4563-aed9-81b16a895ad2/photo-1579743975156-54562977c111.jpg",
+        "format": "JPEG/Web Photo Slot"
+      },
+      {
+        "cell_id": "5ZKWRzMcU6e8eUgaUBaE-14",
+        "x": 637.02,
+        "y": 511.12,
+        "width": 434.16,
+        "height": 317.34,
+        "aspect_ratio": 1.368,
+        "orientation": "Landscape",
+        "clip_path": "url(#0f9b294a-1d71-4d1d-a879-faf6b0296844)",
+        "source_url": "https://asset.visual-paradigm.com/asset/49/49634a1f-4527-477a-816f-526853a58086/photo-1597998337501-45fec7f0defe.jpg",
+        "format": "JPEG/Web Photo Slot"
+      }
+    ]
+  },
+  {
+    "page_index": 19,
+    "page_name": "Page-19",
+    "canvas_dimensions": {
+      "width": 1100,
+      "height": 850,
+      "aspect_ratio": 1.294
+    },
+    "photo_slots_count": 1,
+    "svg_decorations_count": 3,
+    "photo_slots": [
+      {
+        "cell_id": "YAIZDWMKE5XjMGk26s_4-0",
+        "x": -2.0,
+        "y": -131.51,
+        "width": 712.14,
+        "height": 928.88,
+        "aspect_ratio": 0.767,
+        "orientation": "Portrait",
+        "clip_path": null,
+        "source_url": "https://asset.visual-paradigm.com/asset/0b/0b409096-c984-4349-987e-2ea7e1b63c5c/photo-1564436644974-d6e275defaa1.jpg",
+        "format": "JPEG/Web Photo Slot"
+      }
+    ]
+  },
+  {
+    "page_index": 20,
+    "page_name": "Page-20",
+    "canvas_dimensions": {
+      "width": 1100,
+      "height": 850,
+      "aspect_ratio": 1.294
+    },
+    "photo_slots_count": 1,
+    "svg_decorations_count": 3,
+    "photo_slots": [
+      {
+        "cell_id": "rnn0dDKd8PZIT1Rn50bk-0",
+        "x": 38.41,
+        "y": 25.0,
+        "width": 1022.59,
+        "height": 574.91,
+        "aspect_ratio": 1.779,
+        "orientation": "Landscape",
+        "clip_path": "url(#7a6b81ce-e600-4a2f-844d-28fe0f84a779)",
+        "source_url": "https://asset.visual-paradigm.com/asset/96/96d7d401-6cce-422c-9211-82eeb3ab55cd/photo-1496131567027-f594499b5c8b.jpg",
+        "format": "JPEG/Web Photo Slot"
+      }
+    ]
+  }
+]

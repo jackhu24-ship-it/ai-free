@@ -1,0 +1,18 @@
+stateDiagram-v2
+    %% ==============================================================================
+    %% PHANToM Grid :: ASIL-D Dual-Phase Cognitive State Machine (fig3)
+    %% Invariant: Zero Split-Brain, Strict FTTI 小於等於 50ms, Zero Degradation
+    %% ==============================================================================
+
+    [*] --> STANDBY: 守護進程開機 (Daemon Bootstrap)
+
+    STANDBY --> WAKE_INGRESS: 接獲任務工單 (Ingress Ticket)
+    WAKE_INGRESS --> COMPUTING_SANDBOX: 產生候選動作序列 (rStar MCTS)
+    
+    COMPUTING_SANDBOX --> WAKE_INGRESS: 規則檢驗失敗 (剪枝回溯重試)
+    COMPUTING_SANDBOX --> DISPATCHED_EXECUTION: 純規則斷言通過 (Rule-based Gate Passed)
+    
+    DISPATCHED_EXECUTION --> STANDBY: 終端物理執行完畢，交付回執
+    
+    STANDBY --> SLEEP_PHASE: 系統閒置超時 (Idle Timeout Trigger)
+    SLEEP_PHASE --> STANDBY: 仿生睡眠鞏固完成，極簡冷啟動重置 (Context Refresh)

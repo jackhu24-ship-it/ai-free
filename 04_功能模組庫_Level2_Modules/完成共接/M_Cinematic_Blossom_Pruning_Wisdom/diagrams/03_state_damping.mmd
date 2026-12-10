@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> INGRESS_VALIDATED: Finite & Shape Pass
+    INGRESS_VALIDATED --> STAGING_LOCKED: Static Arena Bound
+    STAGING_LOCKED --> NOMINAL_COMPUTE: AngularVel <= 1.8 rad/s
+    NOMINAL_COMPUTE --> DAMPED_COMPUTE: 33%/66% OR Spike > 1.8 (1.35x Damping)
+    DAMPED_COMPUTE --> ZDR_PURGING: Velocity Converged
+    NOMINAL_COMPUTE --> ZDR_PURGING: Frame Complete
+    INGRESS_VALIDATED --> ABORTED_SAFE: NaN/Inf Detected
+    STAGING_LOCKED --> VRAM_FUSE_TRIPPED: VRAM > 50.0 GB
+    ZDR_PURGING --> [*]: 3-Pass Zeroed + Weakref == 0 + SHA-256

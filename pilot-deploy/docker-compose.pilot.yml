@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  pilot-telemetry-gateway:
+    image: registry.company.com/telemetry-6g:1.0.2
+    container_name: pilot-telemetry-node
+    restart: always
+    environment:
+      - PILOT_MODE=true
+      - TARGET_HUB=Taipei-Tokyo-Singapore
+      - AUTOSCALE_MAX_GBPS=150
+    ports:
+      - "9200:9200"
+
+  pilot-l2-quantum-relay:
+    image: registry.company.com/l2-quantum-relay:1.0.2
+    container_name: pilot-l2-node
+    restart: always
+    environment:
+      - LUNAR_L2_RELAY=enabled
+      - DOPPLER_RESIDUAL_LIMIT_PS=0.5

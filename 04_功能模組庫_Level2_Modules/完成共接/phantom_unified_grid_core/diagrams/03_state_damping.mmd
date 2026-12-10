@@ -1,0 +1,18 @@
+stateDiagram-v2
+    [*] --> Ingress_Validation: 接收跨領域任務載荷
+    
+    Ingress_Validation --> Circuit_Breaker_Tripped: 偵測 NaN/Inf 毒化或未授權指令注入
+    Ingress_Validation --> Nominal_Compute: 通過 KYC 鑑識，進入零成本算力路由
+    
+    Nominal_Compute --> Damping_Throttle: 單卡顯存接近 48GB 或 Agent 迴圈震盪
+    Damping_Throttle --> Nominal_Compute: 套用 1.35x 剛性阻尼並降載收斂
+    Damping_Throttle --> Circuit_Breaker_Tripped: 顯存突破 50.0 GB 硬上限
+    
+    Circuit_Breaker_Tripped --> PPM_Vault_Rollback: 啟動 95ms 原地災備狀態回滾
+    PPM_Vault_Rollback --> Governance_ZDR_Purge: 隔離異常上下文並進入清零程序
+    
+    Nominal_Compute --> Commander_8Pct_Gate: 信心度 < 0.95 或需修改 SSOT 基線
+    Nominal_Compute --> Governance_ZDR_Purge: 信心度 >= 0.95 且通過憲兵合規檢查
+    Commander_8Pct_Gate --> Governance_ZDR_Purge: 統帥於 7 吋看板點擊放行/退回
+    
+    Governance_ZDR_Purge --> [*]: Pre-ZDR 蒸餾完成 + 3-Pass 覆寫 (0.00 MB 殘留)

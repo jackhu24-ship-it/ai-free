@@ -1,0 +1,21 @@
+tournament_id: '15'
+tournament_name: 'Google - The Gemma 4 Developer Agent Competition'
+project_title: 'PHANToM GRID :: Google - The Gemma 4 Developer Agent Competition'
+platform: Kaggle
+portal_url: 'https://www.kaggle.com/competitions/gemma-4-developer-agent-competition'
+prize_pool: '$110,000 USD'
+focus_domain: 'Autonomous Coding Agent & SWE-Bench'
+lead_agents: 'Xiao-Liu (Agent 32) ✕ Xiao-Kai (Agent 04) ✕ Xiao-Ke (Agent 24)'
+status: REGISTERED_IN_PREPARATION
+solo_compliant: true
+free_entry: true
+registration_fee: '$0.00'
+evaluation:
+  metric_name: 'SWE Unit Test Pass Rate & Patch Validity'
+  input_spec: '/kaggle/input/gemma-4-developer-agent-competition/tasks.jsonl (contains issue descriptions, repo commit hashes, and base worktrees across fastapi, rich, requests, httpx).'
+  output_spec: 'submission.json containing task_id and patch mapped per task.'
+rules:
+  rule_65_tri_standard: true
+  rule_74_work_end_update: true
+  vram_limit_gb: 50.0
+  zdr_zero_residue_mb: 0.0

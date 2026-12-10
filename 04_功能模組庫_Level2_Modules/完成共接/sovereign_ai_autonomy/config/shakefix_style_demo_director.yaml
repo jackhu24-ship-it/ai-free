@@ -1,0 +1,30 @@
+# PHANToM Grid - ShakeFix-Style Competition & Commercial Demo Director Script
+# Pure ASCII Compliant per Section 3.4.24 | Target <= 225s (165s tight cut)
+
+demo_profile:
+  title: "PHANToM Grid: 0-Human Multi-AI Relay & Sub-1.85us Automotive Self-Healing"
+  target_duration_sec: 165
+  max_allowed_sec: 225
+  theme_palette:
+    canvas_bg: "#0B0F19"
+    card_bg: "#151C2C"
+    accent_pass: "#10B981"
+    accent_gate: "#F59E0B"
+    accent_trip: "#EF4444"
+  acts:
+    - act: 1
+      time_range: "00:00 - 00:25"
+      hook: "Real lethal automotive hazard: 5V throttle harness thermal drift / wire cut causes uncontrolled surge on legacy controllers."
+      visual: "Left Arduino physical rig (unplug wire / turn pot) + Right 7-Inch HUD live waveform spike."
+    - act: 2
+      time_range: "00:25 - 01:15"
+      hook: "92% autonomous triage: Rust triggers 1.35x damping in <=1.85us; local Ollama distills recovery skill ($0 Paid Cloud)."
+      visual: "Top 5-station ER Board capsules advancing while HUMAN TOUCHES remains 0; compile waits sped up 8x."
+    - act: 3
+      time_range: "01:15 - 02:05"
+      hook: "Test-the-Tester benchmark & side-by-side Diff collision: 5/5 planted bad fixes blocked; low confidence locks 8% Sovereign Gate."
+      visual: "Red vs Green collision Diff cards + amber #F59E0B padlock."
+    - act: 4
+      time_range: "02:05 - 02:45"
+      hook: "Commander one-tap approval, 2-Pass ZDR physical wipe (0.00 MB residual), and SHA-256 WORM seal."
+      visual: "Close-up tap [Approve] on 7-Inch touch screen -> Emerald ZDR 0.00 MB banner freeze-frame."

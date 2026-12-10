@@ -1,0 +1,39 @@
+﻿stateDiagram-v2
+    [*] --> PRE_PRODUCTION: 劇本載入 / 好采鳥初始化 / 雙流隊列預分配
+    
+    PRE_PRODUCTION --> SHOOTING_CALL: 接收 OTIO/USD 鏡頭軌跡與相機外參
+    
+    SHOOTING_CALL --> NOMINAL_TAKE: 幾何殘差 e <= 0.08 且 FPS 穩鎖 24.0 / 60.0
+    SHOOTING_CALL --> MOTION_DAMPED: 運鏡加速度過高 (> 0.5g) 或 0.08 < e <= 0.15
+    SHOOTING_CALL --> RENDER_MELTDOWN: 顯存 >= 50.0 GiB 或光追數值溢出 (NaN/Inf)
+
+    state NOMINAL_TAKE {
+        [*] --> FullStreamRender: 滿血 ACEScg 2.39:1 光追渲染
+        FullStreamRender --> AudioInterlock: 杜比空間音訊精確鎖相 (<= 1.0ms)
+    }
+
+    state MOTION_DAMPED {
+        [*] --> CriticIntervention: 動態 Critic 仲裁器介入
+        CriticIntervention --> SplineSmoothing: 注入 1.35x 剛性物理阻尼重平滑
+    }
+
+    MOTION_DAMPED --> NOMINAL_TAKE: 鏡頭幾何抖動收斂 (e <= 0.08)
+    MOTION_DAMPED --> RENDER_MELTDOWN: 連續 5 幀阻尼無法抑制發散
+
+    state RENDER_MELTDOWN {
+        [*] --> VRAM_CircuitBreak: 顯存哨兵硬熔斷
+        VRAM_CircuitBreak --> ProxyFallback: 降級為 ProRes 422 Proxy 靜態凍結影格
+    }
+
+    NOMINAL_TAKE --> POST_PROCESSING: 單鏡頭 Take 驗收通過
+    MOTION_DAMPED --> POST_PROCESSING: 阻尼修正 Take 驗收通過
+    RENDER_MELTDOWN --> POST_PROCESSING: 熔斷降級 Take 處置完畢
+
+    state POST_PROCESSING {
+        [*] --> ZDR_BitwisePurge: 雙重物理位元覆寫 (0xAA -> 0x00)
+        ZDR_BitwisePurge --> ResidualAssert: assert weakref is None (0.00 MB)
+        ResidualAssert --> MasterEncoding: Apple ProRes 4444 XQ / IMF 壓制
+        MasterEncoding --> WORM_Lock: 簽發 WORM-HOLLYWOOD-SHA256
+    }
+
+    POST_PROCESSING --> PRE_PRODUCTION: 推進至下一分鏡場景 (Next Scene/Shot)

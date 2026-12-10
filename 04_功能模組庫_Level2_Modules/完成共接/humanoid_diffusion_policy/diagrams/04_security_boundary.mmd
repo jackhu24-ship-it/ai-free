@@ -1,0 +1,7 @@
+graph LR
+    subgraph Security_Perimeter ("System 1 顯存與延遲防禦邊界")
+        VRAM_LIMIT("VRAM 鎖定上限 25% (<= 12GB)")
+        LATENCY_LIMIT("單次 Chunk 去噪 <= 18.5ms")
+        JERK_LIMIT("加加速度 Jerk <= 1.35x 物理閾值")
+        ZDR("2-Pass ZDR (0.00MB) 清零銷毀")
+    end

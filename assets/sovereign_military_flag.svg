@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1440" width="2560" height="1440">
+<defs>
+
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#040711"/>
+        <stop offset="50%" stop-color="#0A1022"/>
+        <stop offset="100%" stop-color="#04060E"/>
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.35"/>
+        <stop offset="40%" stop-color="#FBBF24" stop-opacity="0.15"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FEF08A"/>
+        <stop offset="50%" stop-color="#FBBF24"/>
+        <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#38BDF8"/>
+        <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="8" result="blur"/>
+        <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+    </filter>
+    
+</defs>
+<rect width="2560" height="1440" fill="url(#bgGrad)"/>
+<rect cx="1280" cy="720" width="2560" height="1440" fill="url(#coreGlow)"/>
+<line x1="0" y1="0" x2="0" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="80" y1="0" x2="80" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="160" y1="0" x2="160" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="240" y1="0" x2="240" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="320" y1="0" x2="320" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="400" y1="0" x2="400" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="480" y1="0" x2="480" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="560" y1="0" x2="560" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="640" y1="0" x2="640" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="720" y1="0" x2="720" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="800" y1="0" x2="800" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="880" y1="0" x2="880" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="960" y1="0" x2="960" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="1040" y1="0" x2="1040" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="1120" y1="0" x2="1120" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="1200" y1="0" x2="1200" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="1280" y1="0" x2="1280" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="1360" y1="0" x2="1360" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="1440" y1="0" x2="1440" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="1520" y1="0" x2="1520" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="1600" y1="0" x2="1600" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="1680" y1="0" x2="1680" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="1760" y1="0" x2="1760" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="1840" y1="0" x2="1840" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="1920" y1="0" x2="1920" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="2000" y1="0" x2="2000" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="2080" y1="0" x2="2080" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="2160" y1="0" x2="2160" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="2240" y1="0" x2="2240" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="2320" y1="0" x2="2320" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="2400" y1="0" x2="2400" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="2480" y1="0" x2="2480" y2="1440" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="0" y1="0" x2="2560" y2="0" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="0" y1="80" x2="2560" y2="80" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="0" y1="160" x2="2560" y2="160" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="0" y1="240" x2="2560" y2="240" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="0" y1="320" x2="2560" y2="320" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="0" y1="400" x2="2560" y2="400" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="0" y1="480" x2="2560" y2="480" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="0" y1="560" x2="2560" y2="560" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="0" y1="640" x2="2560" y2="640" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="0" y1="720" x2="2560" y2="720" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="0" y1="800" x2="2560" y2="800" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="0" y1="880" x2="2560" y2="880" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="0" y1="960" x2="2560" y2="960" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="0" y1="1040" x2="2560" y2="1040" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="0" y1="1120" x2="2560" y2="1120" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="0" y1="1200" x2="2560" y2="1200" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="0" y1="1280" x2="2560" y2="1280" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/><line x1="0" y1="1360" x2="2560" y2="1360" stroke="#1E293B" stroke-width="1" stroke-opacity="0.25"/>
+<line x1="0" y1="0" x2="2560" y2="1440" stroke="#00F0FF" stroke-width="2" stroke-opacity="0.12"/>
+<line x1="2560" y1="0" x2="0" y2="1440" stroke="#00F0FF" stroke-width="2" stroke-opacity="0.12"/>
+<circle cx="1280" cy="720" r="580" fill="none" stroke="#FBBF24" stroke-width="2" stroke-opacity="0.2" stroke-dasharray="8 8"/>
+<circle cx="1280" cy="720" r="520" fill="none" stroke="#FBBF24" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="none"/>
+<circle cx="1280" cy="720" r="460" fill="none" stroke="#FBBF24" stroke-width="2" stroke-opacity="0.3" stroke-dasharray="12 6"/>
+<circle cx="1280" cy="720" r="380" fill="none" stroke="#FBBF24" stroke-width="2" stroke-opacity="0.6" stroke-dasharray="none"/>
+<rect x="80" y="80" width="2400" height="1280" fill="none" stroke="url(#goldGrad)" stroke-width="4" filter="url(#glow)"/>
+<rect x="94" y="94" width="2372" height="1252" fill="none" stroke="#00F0FF" stroke-width="1" stroke-opacity="0.5"/>
+<g transform="translate(80,80) rotate(0)">
+<path d="M0,0 L70,0 L70,12 L12,12 L12,70 L0,70 Z" fill="url(#goldGrad)"/>
+<circle cx="28" cy="28" r="6" fill="#00F0FF" filter="url(#glow)"/>
+</g>
+<g transform="translate(2480,80) rotate(90)">
+<path d="M0,0 L70,0 L70,12 L12,12 L12,70 L0,70 Z" fill="url(#goldGrad)"/>
+<circle cx="28" cy="28" r="6" fill="#00F0FF" filter="url(#glow)"/>
+</g>
+<g transform="translate(2480,1360) rotate(180)">
+<path d="M0,0 L70,0 L70,12 L12,12 L12,70 L0,70 Z" fill="url(#goldGrad)"/>
+<circle cx="28" cy="28" r="6" fill="#00F0FF" filter="url(#glow)"/>
+</g>
+<g transform="translate(80,1360) rotate(270)">
+<path d="M0,0 L70,0 L70,12 L12,12 L12,70 L0,70 Z" fill="url(#goldGrad)"/>
+<circle cx="28" cy="28" r="6" fill="#00F0FF" filter="url(#glow)"/>
+</g>
+<polygon points="698.0,923.0 703.9,936.9 718.9,938.2 707.5,948.1 710.9,962.8 698.0,955.0 685.1,962.8 688.5,948.1 677.1,938.2 692.1,936.9" fill="url(#goldGrad)" filter="url(#glow)"/>
+<text x="698" y="983" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="900" fill="#00F0FF" text-anchor="middle">AGENTS 1</text>
+<polygon points="647.0,567.0 652.9,580.9 667.9,582.2 656.5,592.1 659.9,606.8 647.0,599.0 634.1,606.8 637.5,592.1 626.1,582.2 641.1,580.9" fill="url(#goldGrad)" filter="url(#glow)"/>
+<text x="647" y="627" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="900" fill="#00F0FF" text-anchor="middle">AGENTS 2</text>
+<polygon points="797.0,239.0 802.9,252.9 817.9,254.2 806.5,264.1 809.9,278.8 797.0,271.0 784.1,278.8 787.5,264.1 776.1,254.2 791.1,252.9" fill="url(#goldGrad)" filter="url(#glow)"/>
+<text x="797" y="299" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="900" fill="#00F0FF" text-anchor="middle">AGENTS 3</text>
+<polygon points="1100.0,44.0 1105.9,57.9 1120.9,59.2 1109.5,69.1 1112.9,83.8 1100.0,76.0 1087.1,83.8 1090.5,69.1 1079.1,59.2 1094.1,57.9" fill="url(#goldGrad)" filter="url(#glow)"/>
+<text x="1100" y="104" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="900" fill="#00F0FF" text-anchor="middle">AGENTS 4</text>
+<polygon points="1460.0,44.0 1465.9,57.9 1480.9,59.2 1469.5,69.1 1472.9,83.8 1460.0,76.0 1447.1,83.8 1450.5,69.1 1439.1,59.2 1454.1,57.9" fill="url(#goldGrad)" filter="url(#glow)"/>
+<text x="1460" y="104" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="900" fill="#00F0FF" text-anchor="middle">AGENTS 5</text>
+<polygon points="1763.0,239.0 1768.9,252.9 1783.9,254.2 1772.5,264.1 1775.9,278.8 1763.0,271.0 1750.1,278.8 1753.5,264.1 1742.1,254.2 1757.1,252.9" fill="url(#goldGrad)" filter="url(#glow)"/>
+<text x="1763" y="299" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="900" fill="#00F0FF" text-anchor="middle">AGENTS 6</text>
+<polygon points="1913.0,567.0 1918.9,580.9 1933.9,582.2 1922.5,592.1 1925.9,606.8 1913.0,599.0 1900.1,606.8 1903.5,592.1 1892.1,582.2 1907.1,580.9" fill="url(#goldGrad)" filter="url(#glow)"/>
+<text x="1913" y="627" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="900" fill="#00F0FF" text-anchor="middle">AGENTS 7</text>
+<polygon points="1862.0,923.0 1867.9,936.9 1882.9,938.2 1871.5,948.1 1874.9,962.8 1862.0,955.0 1849.1,962.8 1852.5,948.1 1841.1,938.2 1856.1,936.9" fill="url(#goldGrad)" filter="url(#glow)"/>
+<text x="1862" y="983" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="900" fill="#00F0FF" text-anchor="middle">AGENTS 8</text>
+
+    <g transform="translate(1280,720)">
+        <!-- Titanium Mechanical Wings -->
+        <path d="M -120,-80 L -360,-220 L -420,-160 L -300,-40 L -400,40 L -280,100 L -340,160 L -200,160 L -100,80 Z" fill="#0E172A" stroke="url(#goldGrad)" stroke-width="3" opacity="0.95"/>
+        <path d="M 120,-80 L 360,-220 L 420,-160 L 300,-40 L 400,40 L 280,100 L 340,160 L 200,160 L 100,80 Z" fill="#0E172A" stroke="url(#goldGrad)" stroke-width="3" opacity="0.95"/>
+        
+        <!-- Energy Conduits in Wings -->
+        <line x1="-120" y1="-80" x2="-350" y2="-210" stroke="#00F0FF" stroke-width="3" filter="url(#glow)"/>
+        <line x1="-120" y1="0" x2="-380" y2="35" stroke="#00F0FF" stroke-width="2"/>
+        <line x1="120" y1="-80" x2="350" y2="-210" stroke="#00F0FF" stroke-width="3" filter="url(#glow)"/>
+        <line x1="120" y1="0" x2="380" y2="35" stroke="#00F0FF" stroke-width="2"/>
+
+        <!-- Central Aegis Shield -->
+        <polygon points="0,-240 180,-140 150,140 0,260 -150,140 -180,-140" fill="#070D1B" stroke="url(#goldGrad)" stroke-width="6" filter="url(#glow)"/>
+        <polygon points="0,-220 160,-130 130,120 0,230 -130,120 -160,-130" fill="#0A1329" stroke="#00F0FF" stroke-width="2"/>
+
+        <!-- Monogram PG & Quantum Tensor Vortex -->
+        <circle cx="0" cy="0" r="105" fill="#060A14" stroke="url(#goldGrad)" stroke-width="4"/>
+        <circle cx="0" cy="0" r="95" fill="none" stroke="#00F0FF" stroke-width="1.5" stroke-dasharray="8 6"/>
+
+        <!-- Stylized PG Letters -->
+        <text x="0" y="32" font-family="Segoe UI, Impact, sans-serif" font-size="110" font-weight="900" fill="url(#goldGrad)" text-anchor="middle" letter-spacing="4" filter="url(#glow)">PG</text>
+        
+        <!-- Crown of Sovereign Dominion -->
+        <path d="M -70,-260 L -90,-320 L -30,-290 L 0,-340 L 30,-290 L 90,-320 L 70,-260 Z" fill="url(#goldGrad)" stroke="#FFFFFF" stroke-width="2" filter="url(#glow)"/>
+        <circle cx="0" cy="-340" r="8" fill="#00F0FF" filter="url(#glow)"/>
+        <circle cx="-90" cy="-320" r="6" fill="#00F0FF"/>
+        <circle cx="90" cy="-320" r="6" fill="#00F0FF"/>
+    </g>
+    
+
+    <text x="1280" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="900" fill="url(#goldGrad)" text-anchor="middle" letter-spacing="14" filter="url(#glow)">★ PHANTOM GRID ★</text>
+    <text x="1280" y="255" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#00F0FF" text-anchor="middle" letter-spacing="8">IMPERIAL SOVEREIGN NATION &amp; AUTONOMOUS LEGION</text>
+    
+
+    <!-- Bottom Ribbon Base -->
+    <path d="M 530,1160 L 630,1100 L 1930,1100 L 2030,1160 L 1900,1195 L 660,1195 Z" fill="#0B132B" stroke="url(#goldGrad)" stroke-width="3" filter="url(#glow)"/>
+    
+    <text x="1280" y="1140" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="900" fill="url(#goldGrad)" text-anchor="middle" letter-spacing="6">
+        🎖️ SOLO ARCHITECT &amp; SUPREME SOVEREIGN: JACK HU (霸丸哥)
+    </text>
+    <text x="1280" y="1175" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="4">
+        全軍最高統帥 ✕ 物理本質總導師 │ 掌舵者兼指揮官秘書長 小米 (海關總署長)
+    </text>
+    
+
+        <g transform="translate(200,160)">
+            <text x="0" y="0" font-family="Segoe UI, monospace" font-size="22" font-weight="900" fill="#FBBF24" text-anchor="start">[CAR-HIL]</text>
+            <text x="0" y="24" font-family="Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF" text-anchor="start">實體車載與線束</text>
+            <text x="0" y="44" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#94A3B8" text-anchor="start">Rule 98/102 • TGB-911745</text>
+        </g>
+        
+
+        <g transform="translate(2360,160)">
+            <text x="0" y="0" font-family="Segoe UI, monospace" font-size="22" font-weight="900" fill="#FBBF24" text-anchor="end">[MCTS-JEPA]</text>
+            <text x="0" y="24" font-family="Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF" text-anchor="end">因果推理與世界模型</text>
+            <text x="0" y="44" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#94A3B8" text-anchor="end">DeepSeek-R1 • AGENTS6</text>
+        </g>
+        
+
+        <g transform="translate(200,1280)">
+            <text x="0" y="0" font-family="Segoe UI, monospace" font-size="22" font-weight="900" fill="#FBBF24" text-anchor="start">[HOLLYWOOD]</text>
+            <text x="0" y="24" font-family="Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF" text-anchor="start">1440P好萊塢視效</text>
+            <text x="0" y="44" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#94A3B8" text-anchor="start">GSAP 60FPS • Rule 65/172</text>
+        </g>
+        
+
+        <g transform="translate(2360,1280)">
+            <text x="0" y="0" font-family="Segoe UI, monospace" font-size="22" font-weight="900" fill="#FBBF24" text-anchor="end">[ZDR-0.00MB]</text>
+            <text x="0" y="24" font-family="Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF" text-anchor="end">硬體安全與零殘留</text>
+            <text x="0" y="44" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#94A3B8" text-anchor="end">ASIL-D 50GB • 2-Pass ZDR</text>
+        </g>
+        
+
+    <text x="1280" y="1400" font-family="Segoe UI, monospace" font-size="16" font-weight="700" fill="#94A3B8" text-anchor="middle" letter-spacing="6">
+        IN RE MILITARI IMPERIUM ✦ ZERO RESIDUAL ✦ CAUSAL WORLD DOMINION ✦ ESTABLISHED 2026
+    </text>
+    
+</svg>

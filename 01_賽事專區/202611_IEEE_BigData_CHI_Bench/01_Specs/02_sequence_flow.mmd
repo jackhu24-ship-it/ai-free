@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    actor Judge as Benchmark Judge
+    participant R as Track A Runner FSM
+    participant C as Track B Healthcare Core
+    participant MCP as FastMCP Tool Gateway (87 Tools)
+    participant M as Hardware Watchdog (50GB)
+    participant Z as ZDR Memory Purger (0.00MB)
+
+    Judge->>R: Ingest Clinical Case and Operations Handbook
+    R->>M: Pre-flight VRAM ceiling check (under 50.0 GB)
+    R->>C: Dispatch clinical evaluation case ticket
+    C->>C: Execute SRAM Bio-Telemetry Anomaly Detection (1.18us)
+    C->>MCP: Query clinical guidelines EHR records and coverage policy
+    MCP-->>C: Return verified medical observations and lab criteria
+    C->>C: Deterministic rule verification and policy grounding check
+    C->>MCP: Issue Prior Auth / UM Determination / Care Plan
+    C->>R: Return terminal workflow status and execution trace
+    R->>Z: Trigger 2-Pass physical memory zeroing (0xAA to 0x00)
+    Z-->>Judge: Confirm 100% Policy Pass and 0.00 MB Residual PHI

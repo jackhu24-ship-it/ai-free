@@ -1,0 +1,14 @@
+flowchart LR
+    subgraph HostEnv ["Kaggle Offline Isolated Sandbox"]
+        Dataset["test.csv (id, passage)"]
+        SubmissionFile["submission.parquet (id, model)"]
+    end
+    subgraph PhantomShield ["PHANToM Grid Core Security Layer"]
+        ASILD["ASIL-D Zero Brain-Split FSM"]
+        VRAMGuard["50GB Hard Circuit Breaker"]
+        ZDRDestructor["ZDR 2-Pass Memory Purger"]
+    end
+    Dataset --> ASILD
+    ASILD --> VRAMGuard
+    VRAMGuard --> ZDRDestructor
+    ZDRDestructor --> SubmissionFile

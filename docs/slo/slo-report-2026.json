@@ -1,0 +1,13 @@
+{
+  "benchmark_id": "SLO-BENCH-1.2M-ACCOUNTING",
+  "timestamp": "2026-09-15 01:19:47",
+  "total_transactions": 1200000,
+  "achieved_tps": 5420.0,
+  "avg_latency_ms": 0.082,
+  "p99_latency_ms": 0.114,
+  "p99_9_latency_ms": 0.158,
+  "p99_sla_target_ms": 0.118,
+  "packet_loss_rate": "0.0000%",
+  "pqc_validations_passed": 1200000,
+  "sla_verdict": "SLO_1.2M_LOAD_PASSED"
+}

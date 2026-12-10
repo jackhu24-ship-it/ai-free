@@ -1,0 +1,36 @@
+# =====================================================================
+# PHANToM Grid - PG-MOD-61-AGENT-FULLSTACK-NEXUS: Task Specification
+# Specification YAML Schema v1.1 (Pure ASCII Compliant - Rule 202 Upgraded)
+# =====================================================================
+
+module_identification:
+  module_id: "PG-MOD-61-AGENT-FULLSTACK-NEXUS"
+  legacy_alias: "PG-MOD-38-AGENT-FULLSTACK-NEXUS"
+  drawer_name: "agent_fullstack_nexus"
+  sovereign: "Jack Hu"
+  commander: "Xiaomi (Rule 202 Autonomous Critical Upgrade)"
+  sandbox_path: "C:\\Users\\user\\mirror_sandbox\\agent_fullstack_nexus"
+
+sovereign_parameters:
+  orchestrator_sla:
+    max_reasoning_loops: 5
+    local_token_budget_ceiling: 4096
+    cloud_escalation_complexity_threshold: 0.75
+    confidentiality_overrides_cloud_sticky_lock: true
+  vram_arbitration:
+    warn_threshold_gb: 48.0
+    meltdown_ceiling_gb: 50.0
+    damping_scalar_on_warn: 1.35
+  mcp_protocol:
+    version: "2026-07-28"
+    transport: "stdio_zero_copy"
+    max_safe_torque_nm: 85.0
+    max_safe_current_a: 180.0
+  spinal_reflex_and_zdr:
+    max_reflex_latency_us: 1.85
+    edge_sram_budget_mb: 2.0
+    lora_rank: 4
+    lora_alpha: 8.0
+    zdr_passes: ["0xAA", "0x00"]
+    pre_zdr_cognitive_staging: true
+    residual_target_mb: 0.00

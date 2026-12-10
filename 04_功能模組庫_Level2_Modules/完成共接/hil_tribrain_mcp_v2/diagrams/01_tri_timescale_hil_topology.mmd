@@ -1,0 +1,7 @@
+flowchart TD
+    SLOW["1Hz Slow Brain: VLM Strategic Planner (keep_alive=0 VRAM Mutex)"] -->|"Symbolic move_to_waypoint(x,y,v)"| GRAPH["LangGraph Time-Travel Checkpoint + AutoGen Shadow SIL Pre-Rollout"]
+    GRAPH -->|"Stateless JSON-RPC 2.0 (_meta + SHM)"| MCP["MCP 2.0 Server (Resources / Tools / Prompts)"]
+    MCP --> MID["50Hz Mid-Brain: Physics-LoRA (r=4, alpha=8, SRAM <=2MB)"]
+    MID --> FAST["1000Hz Fast Brain: Rust no_std Reflex Kernel (CAN-FD / EtherCAT / ROS2 <=1.85us)"]
+    FAST -->|"HIL Sensor Residual > 0.25"| GRAPH
+    FAST --> VAULT["Pre-ZDR Cognitive Memory Vault + 2-Pass ZDR (0.00MB)"]

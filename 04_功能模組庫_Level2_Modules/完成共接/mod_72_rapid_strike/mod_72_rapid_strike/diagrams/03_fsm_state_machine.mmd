@@ -1,0 +1,7 @@
+stateDiagram-v2
+    [*] --> Standby
+    Standby --> IngressVerified: Nonce & VRAM < 50GB Checked
+    IngressVerified --> KernelExecuted: SRAM Kernel <= 1.85us
+    KernelExecuted --> DampingApplied: Drift > 0.25 -> 1.35x Damping
+    DampingApplied --> ZDRPurged: 2-Pass Wipe (0xAA -> 0x00)
+    ZDRPurged --> [*]: WORM Receipt Sealed

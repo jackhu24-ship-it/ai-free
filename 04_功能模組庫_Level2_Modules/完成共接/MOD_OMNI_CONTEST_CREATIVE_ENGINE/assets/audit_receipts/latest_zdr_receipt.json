@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-11-21T21:59:41.590858+00:00",
+  "module": "MOD_OMNI_CONTEST_CREATIVE_ENGINE",
+  "tier": "SS-GRADE-SOVEREIGN",
+  "visual_restraint_law": "85_10_5_MATTE_BLACK_TITANIUM_AMBER",
+  "title_safe_box_ratio": 0.8,
+  "contest_name": "DeveloperWeek 2027",
+  "skin_id": "SS_KEYNOTE_SOVEREIGN",
+  "template_id": "TEMPLATE-04-STORY-CANVAS",
+  "deliverables_compiled": [
+    "1440P_SS_VIDEO",
+    "SS_PITCH_DECK_10P_PDF",
+    "SS_BUSINESS_PROPOSAL_12P_PDF"
+  ],
+  "vram_peak_gb": 14.2,
+  "damping_factor": 1.35,
+  "zdr_residual_mb": 0.0,
+  "zdr_wipe_status": "VERIFIED_0xAA_TO_0x00",
+  "latency_us": 11.0,
+  "sha256_digest": "1b584692f1c143e77b8545129071ea0029b56667566a5575795fbdf69edb5e97"
+}

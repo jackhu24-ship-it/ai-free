@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    participant LocalCore as Local Dual-Brain (Ollama x Rust)
+    participant Sampler as Edge Sampler Engine
+    participant ZDR as 2-Pass ZDR Purge Guard
+    participant Handoff as Pawn Register (handoff.md)
+    participant Cloud as Cloud Strategic Brain (Gemini)
+
+    LocalCore->>Sampler: Stream inference tensors and confidence scores
+    Sampler->>Sampler: Compute Shannon Entropy and kinematic deviation
+    alt Confidence >= 0.85 AND Zero Boundary Violation (Nominal)
+        Sampler->>ZDR: Classify as redundant sample, trigger zero-copy release
+        ZDR-->>LocalCore: Memory purged to 0.00MB residual, continue without delay
+    else Confidence < 0.85 OR 1.35x Damping Triggered (Edge Case)
+        Sampler->>Sampler: Slice raw tensor window (+/- 3000ms)
+        Sampler->>ZDR: Scrub PII / private annotations, preserve numerical vectors
+        Sampler->>Handoff: Package into lightweight capsule (<= 5MB)
+        Handoff->>Cloud: Synchronize to G Drive SSOT vault, sign WORM receipt
+        Cloud->>Cloud: Trigger incremental LoRA fine-tuning in background
+    end

@@ -1,0 +1,17 @@
+task_name: "provost_marshal_hard_gate_audit"
+module_id: "MOD_75_PROVOST_MARSHAL"
+target_standards:
+  scripture: "docs/SOVEREIGN_SCRIPTURE_OF_DOCS.md"
+  hollywood_cine: "docs/HOLLYWOOD_CINE_SPEC.md"
+gates:
+  - id: "GATE_1_SCRIPTURE_NOMINAL"
+    threshold: "100% PASS"
+  - id: "GATE_2_ZOMBIE_TABLE_MELTDOWN"
+    threshold: "FAIL_ON_BROKEN_PIPE"
+  - id: "GATE_3_DANGLING_POINTER"
+    threshold: "FAIL_ON_MISSING_FILE"
+  - id: "GATE_4_HOLLYWOOD_AUDIO_SAFE_ZONE"
+    threshold: "FAIL_ON_LUFS_OUT_OF_BOUNDS"
+governance:
+  zdr_residual_mb_max: 0.00
+  vram_fuse_gb: 50.0

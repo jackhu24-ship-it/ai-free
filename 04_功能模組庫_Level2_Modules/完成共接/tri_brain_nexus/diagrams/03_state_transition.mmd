@@ -1,0 +1,17 @@
+stateDiagram-v2
+    [*] --> PTP_INIT: System initialized, locking hardware PTP clock
+    
+    PTP_INIT --> SYNC_LOCKED: Phase error <= 50ns
+    
+    SYNC_LOCKED --> INFERENCE_STREAM: Streaming multimodal tensors
+    
+    state INFERENCE_STREAM {
+        [*] --> ProcessTensors
+        ProcessTensors --> HUD_BROADCAST: Frame packed for Web HUD
+        ProcessTensors --> AUTO_HANDOFF: State differential detected
+    }
+
+    HUD_BROADCAST --> ZDR_CLEANSE: 60 FPS telemetry published
+    AUTO_HANDOFF --> ZDR_CLEANSE: Silent SHA-256 state committed
+    
+    ZDR_CLEANSE --> SYNC_LOCKED: 2-Pass ZDR (0.00MB) complete, return to locked clock

@@ -1,0 +1,8 @@
+# .rgignore
+OneDrive/
+**/OneDrive/**
+*.pdf
+*.zip
+*.tar.gz
+node_modules/
+.git/

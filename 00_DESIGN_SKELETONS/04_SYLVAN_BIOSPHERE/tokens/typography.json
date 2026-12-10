@@ -1,0 +1,35 @@
+{
+  "theme_id": "04_SYLVAN_BIOSPHERE",
+  "presentation_fonts": {
+    "L1_faction_title": {
+      "family": "Cinzel, Cormorant Garamond, 思源宋體, serif",
+      "weight": 700,
+      "transform": "uppercase",
+      "letter_spacing": "0.06em",
+      "usage": "生態陣營主標題、巨型穹頂科研艦型號標識"
+    },
+    "L2_section_label": {
+      "family": "Montserrat, Nunito, 台北黑體 Bold, sans-serif",
+      "weight": 600,
+      "transform": "uppercase",
+      "letter_spacing": "0.12em",
+      "usage": "生物群系指標、生命維持系統參數、循環艙區塊標籤"
+    },
+    "L3_technical_spec": {
+      "family": "JetBrains Mono, Share Tech Mono, monospace",
+      "weight": 400,
+      "letter_spacing": "0.05em",
+      "usage": "光合作用流速、碳循環平衡係數、氣壓溫度高精遙測數據"
+    }
+  },
+  "short_form_video_subtitle": {
+    "family": "Montserrat ExtraBold, Nunito Black, sans-serif",
+    "fill": "#FFFFFF",
+    "stroke_color": "#064E3B",
+    "stroke_width_px": 6,
+    "drop_shadow": "0px 4px 12px rgba(6, 78, 59, 0.75)",
+    "safe_zone_y_percent": "68% - 78%",
+    "max_lines": 3,
+    "max_words_per_line": 4
+  }
+}

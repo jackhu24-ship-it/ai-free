@@ -1,0 +1,13 @@
+sequenceDiagram
+    autonumber
+    participant Sovereign as 最高統帥 (Brain)
+    participant Schema as EEA 原理圖算子 (Electrical)
+    participant CAD as 3D 線束路由引擎 (Mechanical)
+    participant BOM as 車用線纜 BOM 成本引擎 (Commercial)
+    participant WORM as WORM 審計保險庫
+
+    Sovereign->>Schema: 輸入車載 ECU 與感測器點位清單
+    Schema->>CAD: 產出電氣邏輯連接表與網表 (Netlist)
+    CAD->>CAD: 執行 3D 空間路由、曲率防護與干涉檢查
+    CAD->>BOM: 傳遞線束長度、線徑 (AWG) 與端子數量
+    BOM->>WORM: 計算銅價波動、包材與工時成本，簽發審計收執

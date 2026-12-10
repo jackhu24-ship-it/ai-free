@@ -1,0 +1,33 @@
+{
+  "system_id": "HACKATHON_10_DECK",
+  "name": "黑方 10 頁黑客松專用色板系統 (Dark-Ops 10-Page Hackathon Pitch)",
+  "version": "1.0.0",
+  "core_positioning": "極客硬核、高張力攻防、賽博軍事終端感 (100% 全暗黑高對比 Full Dark-Ops Mode)",
+  "tokens": {
+    "canvas_void_black": "#0B0E14",
+    "canvas_obsidian_black": "#111318",
+    "card_opaque_surface": "#161B26",
+    "card_border": "#2A3241",
+    "border_temple_gold": "#C89D54",
+    "semantic_accents": {
+      "red_team_alert": "#DC2626",
+      "red_armor_blood": "#8B1E24",
+      "telemetry_benchmark": "#EA580C",
+      "system_core_plasma": "#38BDF8",
+      "ion_engine_white": "#A5F3FC",
+      "zero_defect_verified": "#10B981"
+    }
+  },
+  "pages": {
+    "P01": { "chapter": "COVER", "bg": "#0B0E14", "card": "#161B26", "gold_border": "#C89D54", "accent": "#38BDF8", "label": "Project Codename & Hook" },
+    "P02": { "chapter": "THE_PROBLEM", "bg": "#0B0E14", "card": "#161B26", "gold_border": "#C89D54", "accent": "#DC2626", "label": "Critical Bottleneck & Red-Team Alert" },
+    "P03": { "chapter": "THE_SOLUTION", "bg": "#111318", "card": "#161B26", "gold_border": "#C89D54", "accent": "#38BDF8", "label": "Autonomous Engine & Sovereign Core" },
+    "P04": { "chapter": "ARCHITECTURE", "bg": "#111318", "card": "#161B26", "gold_border": "#C89D54", "accent": "#38BDF8", "label": "Spec-First Zero-Defect Topology" },
+    "P05": { "chapter": "CORE_INNOVATION", "bg": "#0B0E14", "card": "#161B26", "gold_border": "#C89D54", "accent": "#EA580C", "label": "Under the Hood: Kernel & Algorithms" },
+    "P06": { "chapter": "LIVE_DEMO", "bg": "#0B0E14", "card": "#161B26", "gold_border": "#C89D54", "accent": "#10B981", "label": "Real-Time Terminal Execution (LIVE)" },
+    "P07": { "chapter": "BENCHMARKS", "bg": "#111318", "card": "#161B26", "gold_border": "#C89D54", "accent": "#EA580C", "label": "Latency & Throughput (S / A+ Bars)" },
+    "P08": { "chapter": "SECURITY_VERIFICATION", "bg": "#0B0E14", "card": "#161B26", "gold_border": "#C89D54", "accent": "#10B981", "label": "Sandbox Isolation & 2-Pass ZDR" },
+    "P09": { "chapter": "SCALABILITY_ROADMAP", "bg": "#111318", "card": "#161B26", "gold_border": "#C89D54", "accent": "#38BDF8", "label": "Post-Hackathon Multi-Track Delivery" },
+    "P10": { "chapter": "ENDGAME_CTA", "bg": "#0B0E14", "card": "#161B26", "gold_border": "#C89D54", "accent": "#A5F3FC", "label": "GitHub Repo, Live URL & Final Pitch" }
+  }
+}

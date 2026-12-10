@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>PG-MOD-31 :: 3D 立體蛋糕式 Token 算力消耗圓餅圖</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #070B14;
+    color: #F8FAFC;
+    font-family: system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+  #topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 28px;
+    background: #0D1424;
+    border-bottom: 1px solid #1E293B;
+  }
+  .brand { font-size: 16px; font-weight: 700; color: #38BDF8; }
+  .btn-group { display: flex; gap: 8px; }
+  button {
+    background: #1E293B;
+    color: #CBD5E1;
+    border: 1px solid #334155;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  button:hover, button.active {
+    background: #0284C7;
+    color: #FFFFFF;
+    border-color: #38BDF8;
+  }
+  #main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    padding: 24px;
+  }
+  #chart-box {
+    width: 560px;
+    height: 460px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg { width: 100%; height: 100%; overflow: visible; }
+  .slice-group {
+    cursor: pointer;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  #legend-panel {
+    width: 340px;
+    background: #0F172A;
+    border: 1px solid #1E293B;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  }
+  #legend-panel h2 { margin: 0 0 4px 0; font-size: 16px; color: #F8FAFC; }
+  .subtitle { font-size: 12px; color: #94A3B8; margin-bottom: 18px; }
+  .legend-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    background: #1E293B66;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .legend-item:hover, .legend-item.active {
+    background: #1E293B;
+    border-color: #38BDF8;
+    transform: translateX(4px);
+  }
+  .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; margin-right: 10px; }
+  .item-left { display: flex; align-items: center; font-size: 13px; font-weight: 600; }
+  .item-right { text-align: right; }
+  .pct { font-size: 14px; font-weight: 700; color: #38BDF8; }
+  .tokens { font-size: 11px; color: #94A3B8; }
+  #total-box {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #1E293B;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  #total-tokens { font-size: 20px; font-weight: 800; color: #4ADE80; }
+</style>
+</head>
+<body>
+  <div id="topbar">
+    <div class="brand">PG-MOD-31 :: 3D 蛋糕式 Token 算力消耗分析引擎</div>
+    <div class="btn-group">
+      <button class="active" onclick="loadDataset('agent', this)">多代理協作模式</button>
+      <button onclick="loadDataset('vision', this)">車規圖紙視覺解析</button>
+      <button onclick="loadDataset('codegen', this)">雙軌代碼與門禁壓測</button>
+    </div>
+  </div>
+
+  <div id="main">
+    <div id="chart-box">
+      <svg id="pie-svg" viewBox="-260 -210 520 440"></svg>
+    </div>
+
+    <div id="legend-panel">
+      <h2 id="panel-title">多代理協作模式 Token 分布</h2>
+      <div class="subtitle">滑鼠懸停或點擊扇區可自動彈出檢視細節</div>
+      <div id="legend-list"></div>
+      <div id="total-box">
+        <span style="font-size: 12px; color: #94A3B8;">總計消耗量 (Tokens)</span>
+        <span id="total-tokens">1,250,000</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATASETS = {
+      agent: {
+        title: "多代理協作模式 Token 分布",
+        items: [
+          { label: "四圖一表白皮書推理", tokens: 525000, top: "#38BDF8", side: "#0284C7" },
+          { label: "雙軌代碼與算子生成", tokens: 375000, top: "#34D399", side: "#059669" },
+          { label: "四大門禁閉環壓測", tokens: 200000, top: "#FBBF24", side: "#D97706" },
+          { label: "SSOT 狀態同步與審計", tokens: 150000, top: "#A78BFA", side: "#7C3AED" }
+        ]
+      },
+      vision: {
+        title: "車規圖紙視覺解析 Token 分布",
+        items: [
+          { label: "多視圖幾何特徵提取", tokens: 680000, top: "#38BDF8", side: "#0284C7" },
+          { label: "Pydantic v2 合約轉譯", tokens: 290000, top: "#34D399", side: "#059669" },
+          { label: "邊緣異常熵值採樣", tokens: 180000, top: "#FBBF24", side: "#D97706" },
+          { label: "2-Pass ZDR 脫敏銷毀", tokens: 90000, top: "#A78BFA", side: "#7C3AED" }
+        ]
+      },
+      codegen: {
+        title: "雙軌代碼與門禁壓測 Token 分布",
+        items: [
+          { label: "Rust 微內核與 FFI 綁定", tokens: 590000, top: "#38BDF8", side: "#0284C7" },
+          { label: "自動化單元測試閉環", tokens: 340000, top: "#34D399", side: "#059669" },
+          { label: "Pure ASCII 憲兵校驗", tokens: 160000, top: "#FBBF24", side: "#D97706" },
+          { label: "WORM 憑證封裝簽章", tokens: 110000, top: "#A78BFA", side: "#7C3AED" }
+        ]
+      }
+    };
+
+    const RX = 195;
+    const RY = 115;
+    const DEPTH = 36;
+    let activeIdx = 0;
+
+    function polarToIso(angleRad) {
+      return {
+        x: RX * Math.cos(angleRad),
+        y: RY * Math.sin(angleRad)
+      };
+    }
+
+    function renderCakePie(key) {
+      const ds = DATASETS[key];
+      document.getElementById('panel-title').textContent = ds.title;
+      const total = ds.items.reduce((acc, item) => acc + item.tokens, 0);
+      document.getElementById('total-tokens').textContent = total.toLocaleString();
+
+      const svg = document.getElementById('pie-svg');
+      const legend = document.getElementById('legend-list');
+      svg.innerHTML = '';
+      legend.innerHTML = '';
+
+      let startAngle = -Math.PI / 2;
+      const slices = ds.items.map((item, idx) => {
+        const sliceAngle = (item.tokens / total) * Math.PI * 2;
+        const endAngle = startAngle + sliceAngle;
+        const midAngle = (startAngle + endAngle) / 2;
+        const pct = ((item.tokens / total) * 100).toFixed(1);
+        const obj = { ...item, idx, startAngle, endAngle, midAngle, pct };
+        startAngle = endAngle;
+        return obj;
+      });
+
+      // Sort by Y depth so front slices overlap back slices properly
+      const sortedForRender = [...slices].sort((a, b) => Math.sin(a.midAngle) - Math.sin(b.midAngle));
+
+      sortedForRender.forEach(s => {
+        const p1 = polarToIso(s.startAngle);
+        const p2 = polarToIso(s.endAngle);
+        const largeArc = (s.endAngle - s.startAngle) > Math.PI ? 1 : 0;
+
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("class", "slice-group");
+        g.setAttribute("id", `slice-${s.idx}`);
+
+        // Outer curved wall (cake thickness)
+        const wallPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        const dWall = `M ${p1.x} ${p1.y} A ${RX} ${RY} 0 ${largeArc} 1 ${p2.x} ${p2.y} L ${p2.x} ${p2.y + DEPTH} A ${RX} ${RY} 0 ${largeArc} 0 ${p1.x} ${p1.y + DEPTH} Z`;
+        wallPath.setAttribute("d", dWall);
+        wallPath.setAttribute("fill", s.side);
+        wallPath.setAttribute("stroke", "#0F172A");
+        wallPath.setAttribute("stroke-width", "1");
+
+        // Top cake surface
+        const topPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        const dTop = `M 0 0 L ${p1.x} ${p1.y} A ${RX} ${RY} 0 ${largeArc} 1 ${p2.x} ${p2.y} Z`;
+        topPath.setAttribute("d", dTop);
+        topPath.setAttribute("fill", s.top);
+        topPath.setAttribute("stroke", "#0F172A");
+        topPath.setAttribute("stroke-width", "1.5");
+
+        // Percentage label on top surface
+        const labelPos = polarToIso(s.midAngle);
+        const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        txt.setAttribute("x", labelPos.x * 0.62);
+        txt.setAttribute("y", labelPos.y * 0.62 + 4);
+        txt.setAttribute("fill", "#060913");
+        txt.setAttribute("font-size", "13");
+        txt.setAttribute("font-weight", "800");
+        txt.setAttribute("text-anchor", "middle");
+        txt.textContent = `${s.pct}%`;
+
+        g.appendChild(wallPath);
+        g.appendChild(topPath);
+        g.appendChild(txt);
+
+        g.addEventListener('mouseenter', () => highlightSlice(s.idx, slices));
+        g.addEventListener('click', () => highlightSlice(s.idx, slices));
+        svg.appendChild(g);
+      });
+
+      slices.forEach(s => {
+        const row = document.createElement('div');
+        row.className = 'legend-item';
+        row.id = `legend-${s.idx}`;
+        row.innerHTML = `
+          <div class="item-left">
+            <span class="dot" style="background:${s.top}"></span>
+            <span>${s.label}</span>
+          </div>
+          <div class="item-right">
+            <div class="pct">${s.pct}%</div>
+            <div class="tokens">${s.tokens.toLocaleString()} tok</div>
+          </div>
+        `;
+        row.addEventListener('mouseenter', () => highlightSlice(s.idx, slices));
+        row.addEventListener('click', () => highlightSlice(s.idx, slices));
+        legend.appendChild(row);
+      });
+
+      highlightSlice(0, slices);
+    }
+
+    function highlightSlice(idx, slices) {
+      slices.forEach(s => {
+        const g = document.getElementById(`slice-${s.idx}`);
+        const row = document.getElementById(`legend-${s.idx}`);
+        if (s.idx === idx) {
+          const dx = Math.cos(s.midAngle) * 18;
+          const dy = Math.sin(s.midAngle) * 12;
+          g.style.transform = `translate(${dx}px, ${dy}px)`;
+          row.classList.add('active');
+        } else {
+          g.style.transform = 'translate(0px, 0px)';
+          row.classList.remove('active');
+        }
+      });
+    }
+
+    function loadDataset(key, btn) {
+      document.querySelectorAll('.btn-group button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCakePie(key);
+    }
+
+    renderCakePie('agent');
+  </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+{"timestamp": "2026-10-11 17:27:19 CST", "wiped_bytes": 72, "buffers_count": 2, "metadata": {"task": "cross_gpu_handoff"}, "commander": "COMMANDER_JACK_HU_SOLO", "sha256_hash": "0df074428c8289fe1cca8d728401532d0679c76b82f7e8bf7709c151969c54a3"}
+{"timestamp": "2026-10-11 18:26:37 CST", "wiped_bytes": 72, "buffers_count": 2, "metadata": {"task": "cross_gpu_handoff"}, "commander": "COMMANDER_JACK_HU_SOLO", "sha256_hash": "51a8938c6015aa200054383d05ef6899fc67ad3d79564f208830bc7cfe2eb283"}
+{"timestamp": "2026-10-11 18:28:23 CST", "wiped_bytes": 72, "buffers_count": 2, "metadata": {"task": "cross_gpu_handoff"}, "commander": "COMMANDER_JACK_HU_SOLO", "wipe_latency_ms": 0.0052000104915350676, "sha256_hash": "40dafc77983ef2d9aa157f9638f3077f7b06e1b1434fd48fcc62b63f3cbd5a75"}

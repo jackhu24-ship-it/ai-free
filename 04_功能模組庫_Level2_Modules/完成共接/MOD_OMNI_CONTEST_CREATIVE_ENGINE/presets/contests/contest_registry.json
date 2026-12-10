@@ -1,0 +1,90 @@
+{
+  "Kiroween 2026": {
+    "domain": "Dark-Mode Agentic IDE & Chaos Resilience",
+    "skin_id": "SS_KIROWEEN_NOIR",
+    "three_sec_hook": "Zero midnight outages: autonomous ghost-swarms isolate and patch live bugs in 1.85us.",
+    "visual_metaphor": "Dark obsidian code vault illuminated by neon purple/amber circuit breakers.",
+    "target_metrics": [
+      "<= 1.85us Spinal Reflex",
+      "0.00 MB ZDR Residual",
+      "50.0GB VRAM Circuit Breaker"
+    ]
+  },
+  "Meta VR Start 2026": {
+    "domain": "Spatial Computing & 4D Tactile Control",
+    "skin_id": "SS_SPATIAL_SOVEREIGN",
+    "three_sec_hook": "Eliminate sim-to-real collapse: 1.85us spinal reflex + 10-step online Physics-LoRA healing.",
+    "visual_metaphor": "1440P neural manifold particle lattice + 60Hz spatial oscilloscope HUD.",
+    "target_metrics": [
+      "<= 1.85us Reflex",
+      "10-Step In-SRAM LoRA",
+      "0.00% Hardware Damage"
+    ]
+  },
+  "AWS CDS Agentic AI": {
+    "domain": "TelcoSwarm SRE & Autonomous Cloud Ops",
+    "skin_id": "SS_AWS_TELCO_SOVEREIGN",
+    "three_sec_hook": "Slash telco ops cost by 65% with autonomous swarm self-healing before SLA breach.",
+    "visual_metaphor": "Multi-node telecom mesh shielded by amber/cyan deterministic quorum rings.",
+    "target_metrics": [
+      "65% Ops Cost Drop",
+      "ASIL-D Zero Downtime",
+      "1.35x Rigid Damping"
+    ]
+  },
+  "GitLab Transcend": {
+    "domain": "DevSecOps & Deterministic CI Remediation",
+    "skin_id": "SS_GITLAB_AIRLOCK",
+    "three_sec_hook": "One winning appeal heals every harmed user via Zero-AI deterministic CI replay.",
+    "visual_metaphor": "Dual-track airlock separating AI code synthesis from deterministic payout replay.",
+    "target_metrics": [
+      "210s Triage-to-MR",
+      "100% Deterministic Replay",
+      "0 Adverse Actions"
+    ]
+  },
+  "PayPal AI Hackathon": {
+    "domain": "Autonomous Commerce & Zero-Fraud Settlement",
+    "skin_id": "SS_FINTECH_SOVEREIGN",
+    "three_sec_hook": "Autonomous agentic checkout backed by cryptographic 3-Pass ZDR zero-data retention.",
+    "visual_metaphor": "Sovereign titanium vault ledger with real-time 0xAA->0x55->0x00 purge proof.",
+    "target_metrics": [
+      "3-Pass ZDR 0.00MB",
+      "Sub-2ms Risk Scoring",
+      "Zero Residual Memory"
+    ]
+  },
+  "OpenCV AI 2026": {
+    "domain": "Edge Vision & Real-Time Defect Inspection",
+    "skin_id": "SS_VISION_SOVEREIGN",
+    "three_sec_hook": "Zero-cloud 120 FPS edge vision cutting hardware defect escape rate to 0.00%.",
+    "visual_metaphor": "Split-screen optical stream vs 80% safe-zone bounding-box telemetry HUD.",
+    "target_metrics": [
+      "120 FPS Edge Inference",
+      "0.00% Defect Escape",
+      "50.0GB VRAM Safe Cap"
+    ]
+  },
+  "AMD AI League": {
+    "domain": "Heterogeneous Kernel & VRAM Optimization",
+    "skin_id": "SS_SILICON_SOVEREIGN",
+    "three_sec_hook": "Push local silicon to 1.35x rigid damping under a hard 50.0GB VRAM circuit breaker.",
+    "visual_metaphor": "Bare-metal register heatmap + Rust/Triton sub-2us latency gauge cluster.",
+    "target_metrics": [
+      "<= 1.85us Kernel Latency",
+      "50.0GB Hard Cutoff",
+      "Zero-Copy Rust DMA"
+    ]
+  },
+  "DeveloperWeek 2027": {
+    "domain": "Full-Stack Enterprise Orchestration",
+    "skin_id": "SS_KEYNOTE_SOVEREIGN",
+    "three_sec_hook": "Unified Tri-Brain (Rust + Ollama + Cloud) command center with ASIL-D zero downtime.",
+    "visual_metaphor": "Executive billboard canvas with 56pt Titanium White H1 & 3-sec ROI verdict.",
+    "target_metrics": [
+      "111+ Integrated Modules",
+      "65% Ops Cost Reduction",
+      "ASIL-D Zero Downtime"
+    ]
+  }
+}

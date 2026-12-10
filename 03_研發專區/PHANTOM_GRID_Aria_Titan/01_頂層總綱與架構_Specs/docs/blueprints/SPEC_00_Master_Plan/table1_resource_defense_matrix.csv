@@ -1,0 +1,10 @@
+Resource Dimension,Target Metric,Warning Threshold,Physical Fuse Mechanism,Responsible Unit
+GPU VRAM,<= 45.0 GB,48.0 GB,50.0 GB SIGKILL hard fuse,Office 1 (Chief Pioneer Claude)
+System RAM,<= 64.0 GB,70.0 GB,Auto GC and local namespace purge,Office 1 (Chief Pioneer Claude)
+ZDR Physical Residue,0.00 MB,> 0.00 MB,Double pass (0xAA -> 0x00) zeroization refusal,Command Customs (Commander Xiaomi)
+Inference Latency,<= 31.25 ms (32Hz),30.0 ms,Speculative decoding & model pruning trigger,Office 1 (Chief Pioneer Claude)
+Vertical Content Coverage,>= 78.0%,< 78.0%,flex_space_balancer greedy layout compensation,Office 3 (Commander Ma / Pioneer Kai)
+A/V Phase-Lock Precision,0.00 ms (syllable level),+- 5.0 ms,ffprobe duration recalibration & remux,Office 3 (Pioneer Kai)
+L1 Constitution Lines,<= 80 lines,85 lines,Auto-offload operational rules to L2,Command Post (Commander Xiaomi)
+Air-Gap Isolation ACL,3 Persons Whitelist,Non-whitelist breach,Physical port severance & immediate containment,Prison Sentinel (Warden IronGuard-01)
+Work-End Update Pass Rate,100% ALL PASS,< 100%,Block sign-off and force handoff.md logging,Command Customs (Commander Xiaomi)

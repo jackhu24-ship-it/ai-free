@@ -1,0 +1,11 @@
+graph TD
+    subgraph Self_Heal_Topology ("PG-MOD-50 In-SRAM Physics-LoRA Topology")
+        RESIDUAL("預測殘差 e(t) = y_actual - ŷ") --> TRIGGER{"e(t) >= 3-Sigma 檢測"}
+        TRIGGER -->|"是 (溫漂/磨損/摩擦突變)"| SRAM_SGD("In-SRAM 10-Step SGD 反向傳播 (r=4, alpha=8)")
+        TRIGGER -->|"否 (常態)"| BYPASS("直接放行名義前饋")
+        SRAM_SGD --> CONVERGE{"Loss < 0.05 檢驗"}
+        CONVERGE -->|"合格"| HOT_SWAP("熱插拔注入 WBC 前饋補償 Delta_tau")
+        CONVERGE -->|"超限/發散"| DAMP_LOCK("1.35x 剛性幾何阻尼抱閘")
+        HOT_SWAP --> WBC("全身控制與力矩輸出")
+        DAMP_LOCK --> WBC
+    end

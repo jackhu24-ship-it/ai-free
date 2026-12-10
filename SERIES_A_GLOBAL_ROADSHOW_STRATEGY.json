@@ -1,0 +1,39 @@
+{
+  "program": "Global Series A $35M Roadshow & APAC 6G Corridor Tour",
+  "stops": [
+    {
+      "city": "Taipei (Xinyi)",
+      "focus": "1km NLOS 0.35THz Base Station Live Demonstration",
+      "target_partners": [
+        "TSMC",
+        "Chunghwa Telecom",
+        "Foxconn"
+      ]
+    },
+    {
+      "city": "Tokyo (Marunouchi)",
+      "focus": "Autonomous Humanoid-EV Cabin Synergy & NTT Docomo Joint Lab",
+      "target_partners": [
+        "Toyota",
+        "SoftBank",
+        "Sony"
+      ]
+    },
+    {
+      "city": "Singapore (Marina Bay)",
+      "focus": "GreenLedger Sovereign Carbon AMM Pool & ESG Clearing",
+      "target_partners": [
+        "Temasek",
+        "SGX",
+        "DBS"
+      ]
+    }
+  ],
+  "financials": {
+    "target_raise": "$35,000,000 USD",
+    "lead_investor_allocation": "$20,000,000 USD",
+    "projected_arr_2027": "$42,500,000 USD",
+    "break_even_timeline": "Q3 2027"
+  },
+  "status": "ROADSHOW_EXECUTION_READY"
+}

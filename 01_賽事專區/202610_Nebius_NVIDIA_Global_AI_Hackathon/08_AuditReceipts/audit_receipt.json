@@ -1,0 +1,35 @@
+{
+  "receipt_id": "PG-RECEIPT-NVIDIA-0x7C92F011E4A83D1E",
+  "match_id": "202610_Nebius_NVIDIA_Global_AI_Hackathon",
+  "title": "Nebius x NVIDIA Global AI Hackathon",
+  "project_title": "PHANToM GRID :: Autonomous Physical AI & Edge SRE Orchestrator",
+  "status": "RATIFIED_READY_FOR_DEPLOYMENT",
+  "sha256_hash": "797ffd5b1561069ecf97470199d2053057353f40c9c6e39e8a15956b68872095",
+  "chaos_benchmark": {
+    "total_cycles": 1500,
+    "nominal_cycles": 1000,
+    "chaos_injection_cycles": 500,
+    "p99_latency_ms": 34.7533,
+    "avg_latency_ms": 26.0750,
+    "kernel_latency_ms": 0.0082,
+    "zdr_residue_mb": 0.000000,
+    "vram_limit_gb": 50.0,
+    "verdict": "1500_CHAOS_PASS"
+  },
+  "deliverables_verified": {
+    "01_Specs": "PASS (Four Diagrams & One Table, Atomic Reclaim)",
+    "02_SourceCode": "PASS (Nebius Token Factory Client + Nemotron + Triton + ASIL-D FSM)",
+    "03_CoverImage_16x9": "PASS (1920x1080 16:9 Standard)",
+    "04_Slides_PDF": "PASS (10 Slides, >=78% Vertical Coverage, QR Code Embedded)",
+    "05_DemoVideo_1440P": "PASS (2560x1440 QHD, 163.4s, Title Safe Area Buffer)",
+    "06_LiveApp": "PASS (FastMCP Agent Server & Cloud Deployment Guide)",
+    "07_SubmissionPackage": "PASS (Devpost Official Submission Copy with Partner Feedback)",
+    "08_AuditReceipts": "PASS (Cryptographic Clearance Receipt)",
+    "09_ChaosReports": "PASS (1,500-Cycle Chaos Benchmark Report)",
+    "10_Releases": "PASS (Binary Release Manifest)"
+  },
+  "ratified_by": [
+    "COMMANDER JACK HU (SOLO ARCHITECT)",
+    "EXECUTIVE SECRETARY XIAOMI (CUSTOMS & AUDIT)"
+  ]
+}

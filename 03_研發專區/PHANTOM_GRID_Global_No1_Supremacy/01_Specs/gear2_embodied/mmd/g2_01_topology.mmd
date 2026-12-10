@@ -1,0 +1,7 @@
+flowchart TD
+    CTRL["PHANToM Grid 控制器 (Rust 微內核)"] --> BR["MuJoCo / ROS2 擬真橋 (bridge.py)"]
+    BR --> XML["MJCF / URDF 機器人關節拓撲模型"]
+    XML --> SIM["MuJoCo 物理引擎 (mujoco 3.13.0)"]
+    SIM --> SENS["關節姿態 (qpos) 與角速度 (qvel) 遙測"]
+    SENS --> CTRL
+    SENS --> TUI["華爾街深色 TUI / 遙測儀表板"]

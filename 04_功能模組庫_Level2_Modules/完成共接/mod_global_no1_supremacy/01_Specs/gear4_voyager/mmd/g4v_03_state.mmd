@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> CANDIDATE
+    CANDIDATE --> STATIC_OK: AST 通過
+    CANDIDATE --> REJECTED: 違規import/呼叫
+    STATIC_OK --> ADMITTED: 沙盒測試全過
+    STATIC_OK --> REJECTED: 失敗/逾時
+    ADMITTED --> REVALIDATING: revalidate_all
+    REVALIDATING --> ADMITTED: PASS
+    REVALIDATING --> REJECTED: 被竄改/失效

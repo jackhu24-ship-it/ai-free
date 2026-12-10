@@ -1,0 +1,36 @@
+graph LR
+    subgraph Input["Declared by caller"]
+        SPEC["task_spec.yaml"]
+    end
+    subgraph Check["Ingress wall"]
+        FIN["guard_finite<br/>reject bool str NaN Inf"]
+        ENV["dimension envelope<br/>0.01 to 100000 mm"]
+        FIL["fillet radius > 0"]
+    end
+    subgraph Tracks["Geometry tracks"]
+        A["Track A DXF"]
+        B["Track B B-Rep"]
+        C["Track C GLB"]
+    end
+    subgraph Guard["Resource guard"]
+        VR["VRAM probe<br/>NVML or UNAVAILABLE"]
+        BR{"below 50 GB"}
+        DMP["1.35x damping at critics"]
+    end
+    subgraph Vault["Governance"]
+        Z["ZDR 0xAA to 0x00"]
+        SC["byte scan residual"]
+        WORM["WORM receipt"]
+    end
+    SPEC --> FIN --> ENV --> FIL
+    FIL --> A
+    FIL --> B
+    FIL --> C
+    A --> VR
+    B --> VR
+    C --> VR
+    VR --> BR
+    BR -- no --> DMP
+    BR -- yes --> Z
+    DMP --> Z
+    Z --> SC --> WORM

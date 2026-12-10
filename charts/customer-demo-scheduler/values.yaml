@@ -1,0 +1,20 @@
+replicaCount: 3
+image:
+  repository: starchain/customer-demo-scheduler
+  pullPolicy: IfNotPresent
+  tag: "v0.3.0-e2e"
+service:
+  type: ClusterIP
+  port: 8080
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 75
+resources:
+  limits:
+    cpu: 1000m
+    memory: 1024Mi
+  requests:
+    cpu: 100m
+    memory: 256Mi

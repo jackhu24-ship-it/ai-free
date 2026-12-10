@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    participant HW as Physical Hardware (Windings / Harness / Power MOSFETs)
+    participant Probe as Edge Wear Probe
+    participant LoRA as Edge Physics-LoRA Engine
+    participant Actuator as Microsecond Edge Actuator
+    participant WORM as WORM Audit Ledger
+
+    HW->>Probe: Stream Actual Phase Currents, Voltages & Temps (Latency <= 1.85us)
+    Probe->>Probe: Compare Against Theoretical Netlist to Compute Delta (dR, dL)
+    alt Physical Degradation Detected (Thermal Drift or Bearing Resistance Spike)
+        Probe->>LoRA: Trigger Edge Sampling & Execute 10-Step Online Fine-Tuning in SRAM
+        LoRA->>LoRA: Synthesize 2MB Physics Antibody (phys_wear_adapter.bin)
+        LoRA->>Actuator: Hot-Patch Physics-LoRA Weights
+        Actuator->>HW: Autonomously Adjust Feedforward Voltage Compensation (Self-Healing)
+    else Nominal Parameters
+        Probe->>Actuator: Release Standard Nominal FOC Drive Vector
+    end
+    Actuator->>WORM: Execute 2-Pass ZDR Purge and Sign WORM-PHYS-HEAL Receipt

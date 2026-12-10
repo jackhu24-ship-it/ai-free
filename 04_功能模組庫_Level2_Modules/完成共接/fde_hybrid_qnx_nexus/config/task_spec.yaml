@@ -1,0 +1,33 @@
+module_identification:
+  module_id: "PG-MOD-57-FDE-HYBRID-QNX-NEXUS"
+  code_name: "fde_hybrid_qnx_nexus"
+  version: "1.0.0-SOVEREIGN"
+  tier: "LEVEL_4_SOVEREIGN_MASTER_CLI"
+  active_brain_policy: "FREE_CLOUD_AND_LOCAL_SANDBOX_ONLY_RULE_201"
+
+hard_invariants:
+  max_sram_latency_us: 1.85
+  vram_warning_gb: 48.0
+  vram_estop_gb: 50.0
+  rigid_damping_scalar: 1.35
+  zdr_passes: 2
+  zdr_target_residual_mb: 0.00
+  pre_zdr_cognitive_staging: true
+  pure_ascii_enforced: true
+
+blacktech_pillars:
+  qnx_microkernel_ipc:
+    posix_mount_path: "/dev/phantom_qnx"
+    ipc_primitives: ["MsgSend", "MsgReceive", "MsgReply"]
+    enforces_secpol: true
+  hybrid_ember_router:
+    work_split_cost_ratio: 0.3333
+    cost_savings_pct: 66.67
+    on_device_confidence_threshold: 0.90
+  earned_autonomy_codetinder:
+    initial_trust_level: 1
+    max_trust_level: 4
+    swipe_actions: ["SWIPE_RIGHT_APPROVE", "SWIPE_LEFT_REJECT"]
+  fde_evals_cds_bus:
+    eval_stages: ["what_found", "how_diagnosed", "what_changed"]
+    cds_channels: ["RCS", "WHATSAPP", "SMS", "SES"]

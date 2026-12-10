@@ -1,0 +1,14 @@
+flowchart LR
+    subgraph Loop1["Loop 1: Pipeline Integration (Compute Stream)"]
+        A1["Main Inference Stream"] -->|"torch.cuda.Event (Critic 33%)"| A2["Non-Default Anchor Stream"]
+        A2 -->|"Zero-Copy FFI Guard"| A3["4D Spatiotemporal Residual (e)"]
+    end
+    subgraph Loop2["Loop 2: Actuation & Safety Reflex (Bus & Hardware)"]
+        A3 -->|"CAN-FD 64B / SOME-IP"| B1["pg-twin Digital Twin"]
+        A3 -->|"e > 0.25 or VRAM > 50GB"| B2["Hardware IRQ (Bypass Loop)"]
+        B2 -->|"1.35x Damping & -6.5m/s2"| B3["pg-pilot Escape Cone Actuator"]
+    end
+    subgraph Loop3["Loop 3: Synaptic LoRA Closure (Neural Weights)"]
+        B3 -->|"High-Quality Trajectory Logs"| C1["JSONL Dataset Distiller"]
+        C1 -->|"Zero-Init LoRA (W0 + B*A)"| C2["Core Brain Causal Intuition"]
+    end

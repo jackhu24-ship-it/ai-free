@@ -1,0 +1,7 @@
+{"step": 1, "action": "FILL_COLOR(4)", "state_changed": true, "mismatch_pixels": 42, "mismatch_ratio": 0.42}
+{"step": 2, "action": "CONNECT_PATH(3,7)", "state_changed": true, "mismatch_pixels": 28, "mismatch_ratio": 0.28}
+{"step": 3, "action": "ROTATE_GRID(90)", "state_changed": false, "mismatch_pixels": 28, "mismatch_ratio": 0.28}
+{"step": 4, "action": "ALIGN_SYMMETRY(H)", "state_changed": true, "mismatch_pixels": 14, "mismatch_ratio": 0.14}
+{"step": 5, "action": "FILL_REGION(2)", "state_changed": true, "mismatch_pixels": 6, "mismatch_ratio": 0.06}
+{"step": 6, "action": "INVERT_BINARY", "state_changed": false, "mismatch_pixels": 6, "mismatch_ratio": 0.06}
+{"step": 7, "action": "REFINE_BORDER(1)", "state_changed": true, "mismatch_pixels": 0, "mismatch_ratio": 0.0}

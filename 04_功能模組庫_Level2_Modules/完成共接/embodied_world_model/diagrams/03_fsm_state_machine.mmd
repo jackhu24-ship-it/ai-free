@@ -1,0 +1,5 @@
+stateDiagram-v2
+    [*] --> Standby
+    Standby --> Simulating: Trajectory Stream Ingress
+    Simulating --> Intervened: Physical Drift > 0.15 Detected
+    Intervened --> [*]: WORM Sealed & ZDR Purged

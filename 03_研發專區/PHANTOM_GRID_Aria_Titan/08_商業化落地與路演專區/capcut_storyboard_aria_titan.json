@@ -1,0 +1,151 @@
+{
+  "project_name": "PHANTOM GRID :: ARIA TITAN 60s Sovereign Quant Roadshow",
+  "version": "1.0.0",
+  "format": {
+    "resolution": "1920x1080",
+    "fps": 60,
+    "total_duration_sec": 56.5,
+    "aspect_ratio": "16:9",
+    "color_profile": "Cyberpunk Neon Dark Glassmorphism"
+  },
+  "compliance": {
+    "rule_09": "CapCut Web Magic Tools Bridge Standard",
+    "rule_13_safe_area": "Title Safe Area y <= 970px (110px bottom margin protected)",
+    "rule_13_contrast": "38pt Arial Bold White (#FFFFFF) with Gold Header (#FBBF24)",
+    "rule_13_timing": "56.5 seconds strictly under 60s threshold, 109 words (130 wpm steady tempo)"
+  },
+  "scenes": [
+    {
+      "scene_id": "SCENE_01",
+      "name": "開場震撼 (The Sovereign Quantum Leap)",
+      "time_range": {
+        "start": "00:00:00.000",
+        "end": "00:00:10.500",
+        "duration_sec": 10.5
+      },
+      "camera": "Slow cinematic push-in on Cyber Command Nexus HUD",
+      "visual_assets": {
+        "background": "#080C14 Deep Cyber Void",
+        "main_element": "Cyber Command Nexus HUD Booting sequence with glowing cyan (#00E5FF) borders",
+        "badge": "PHANTOM GRID :: ARIA TITAN",
+        "highlight_box": "[40, 785, 1880, 970] Subtitle Container Safe Area"
+      },
+      "narration": {
+        "speaker": "[AI NARRATOR]",
+        "voice": "en-US-ChristopherNeural (Edge-TTS Master)",
+        "text": "Welcome to ARIA TITAN, the sovereign quant and currency nexus built by PHANTOM GRID for high-frequency decision making.",
+        "word_count": 20
+      },
+      "sound_fx": "Low-frequency cinematic cyber drop whoosh (48kHz stereo)",
+      "keyframe_triggers": [
+        { "timestamp_sec": 1.2, "action": "Flash HUD Title with neon cyan pulse" },
+        { "timestamp_sec": 5.5, "action": "Zoom into 4-Expert Orchestration indicators" }
+      ]
+    },
+    {
+      "scene_id": "SCENE_02",
+      "name": "痛點揭密 (The Multi-Million Dollar Trap)",
+      "time_range": {
+        "start": "00:00:10.500",
+        "end": "00:00:21.500",
+        "duration_sec": 11.0
+      },
+      "camera": "Split-screen wipe from left to right",
+      "visual_assets": {
+        "left_panel": "Legacy Cloud Terminal displaying 'DISCONNECTED 504' and '$50,000/yr' cost watermark in crimson red (#EF4444)",
+        "right_panel": "ARIA TITAN Air-Gapped Offline Node pulsating in emerald green (#10B981) '100% SOVEREIGN & SECURE'",
+        "contrast_arrow": "Dynamic comparison matrix overlay"
+      },
+      "narration": {
+        "speaker": "[AI NARRATOR]",
+        "voice": "en-US-ChristopherNeural",
+        "text": "Traditional institutions burn millions on fragile cloud terminals that crash when connections fail, exposing private strategies to cloud leaks.",
+        "word_count": 19
+      },
+      "sound_fx": "Digital glitch alarm tone followed by clean isolation lock sound",
+      "keyframe_triggers": [
+        { "timestamp_sec": 13.0, "action": "Highlight $50,000 red penalty badge" },
+        { "timestamp_sec": 18.0, "action": "Activate Air-Gapped Sovereignty green shield" }
+      ]
+    },
+    {
+      "scene_id": "SCENE_03",
+      "name": "0.28微秒實測 (The Rust Breakthrough)",
+      "time_range": {
+        "start": "00:00:21.500",
+        "end": "00:00:33.500",
+        "duration_sec": 12.0
+      },
+      "camera": "Macro zoom on microsecond execution oscilloscope and telemetry dials",
+      "visual_assets": {
+        "hud_telemetry": "Latency Gauge pinning at '0.28 microseconds' with amber gold flare (#F59E0B)",
+        "graph_1": "Bellman-Ford 4-currency negative cycle path trace: USD -> EUR -> TWD -> JPY",
+        "graph_2": "Shannon Entropy curve showing dynamic noise filtering: H(X) < 0.65 Safe Zone"
+      },
+      "narration": {
+        "speaker": "[AI NARRATOR]",
+        "voice": "en-US-ChristopherNeural",
+        "text": "ARIA TITAN shatters limits with a native Rust core. It detects triangular arbitrage cycles in 0.28 microseconds and filters market noise with Shannon entropy.",
+        "word_count": 25
+      },
+      "sound_fx": "High-tech computation micro-chirps and laser scan audio sweep",
+      "keyframe_triggers": [
+        { "timestamp_sec": 24.5, "action": "Display '0.28 μs' ultra-bold metric stamp" },
+        { "timestamp_sec": 29.0, "action": "Highlight Shannon Entropy noise rejection boundary" }
+      ]
+    },
+    {
+      "scene_id": "SCENE_04",
+      "name": "四象限實戰大盤 (Real-Time Strip-Chart HUD)",
+      "time_range": {
+        "start": "00:00:33.500",
+        "end": "00:00:46.000",
+        "duration_sec": 12.5
+      },
+      "camera": "Dynamic panning across 4-in-1 cyber command quadrants",
+      "visual_assets": {
+        "quadrant_1": "Continuous physical strip-chart USD/TWD showing live tick propagation every 3 seconds",
+        "quadrant_2": "Seamless color transition from red pen to black pen across 45-second screen boundaries",
+        "quadrant_3": "Real-time clock converting elapsed seconds to '1分05秒' financial ticks",
+        "quadrant_4": "WAL snapshot recovery demonstrator (0.8s hot reboot banner)"
+      },
+      "narration": {
+        "speaker": "[AI NARRATOR]",
+        "voice": "en-US-ChristopherNeural",
+        "text": "Our continuous physical strip-chart streams real USD to TWD ticks seamlessly. Zero data resets, seamless color transitions, and WAL crash recovery in under one second.",
+        "word_count": 26
+      },
+      "sound_fx": "Precision mechanical chart recorder needle tick and electronic telemetry pulse",
+      "keyframe_triggers": [
+        { "timestamp_sec": 36.0, "action": "Draw dashed bridge needle between screen 1 and screen 2" },
+        { "timestamp_sec": 42.0, "action": "Simulate instant 0.8s WAL log recovery flash" }
+      ]
+    },
+    {
+      "scene_id": "SCENE_05",
+      "name": "商業價值收尾 (Sovereign Wealth Deployment)",
+      "time_range": {
+        "start": "00:00:46.000",
+        "end": "00:00:56.500",
+        "duration_sec": 10.5
+      },
+      "camera": "Grand pull-back displaying full multi-terminal enterprise deployment topology",
+      "visual_assets": {
+        "centerpiece": "Single portable executable package icon (ARIA_TITAN.exe, 0-Dependencies)",
+        "licensing_badges": "Enterprise On-Prem Sovereign License & Dual-Track Vault Seal",
+        "commander_signature": "PHANTOM GRID :: Jack Hu Solo Architect Signature Stamp"
+      },
+      "narration": {
+        "speaker": "[AI NARRATOR]",
+        "voice": "en-US-ChristopherNeural",
+        "text": "Deploy anywhere offline with zero cloud dependencies. ARIA TITAN delivers institutional-grade quant supremacy straight to your private vault.",
+        "word_count": 19
+      },
+      "sound_fx": "Epic resonant bass finale with crystal clarity chime",
+      "keyframe_triggers": [
+        { "timestamp_sec": 48.0, "action": "Illuminate Zero-Dependency Portable Packaging Badge" },
+        { "timestamp_sec": 53.0, "action": "Stamp Official PHANTOM GRID Sovereign Seal" }
+      ]
+    }
+  ]
+}

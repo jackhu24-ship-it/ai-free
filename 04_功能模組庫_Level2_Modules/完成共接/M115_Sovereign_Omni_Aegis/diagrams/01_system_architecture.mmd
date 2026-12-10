@@ -1,0 +1,22 @@
+graph TD
+    subgraph Physical_HIL_Ingress [Layer 1: Physical HIL & Multi-Modal Ingress]
+        Arduino[Arduino 0-5V A0/A1/A2 50Hz] -->|USB 115200bps| TMR[DO-254 DAL-A TMR Anti-SEU Voter]
+        CmdIn[Operator / Multi-Agent Payload] --> SecGate[Formal Invariant & Prompt-Injection Guard]
+    end
+
+    subgraph Sovereign_Compute_Core [Layer 2: SS-Tier Microkernel <= 1.85us]
+        TMR --> Kernel[1.35x Rigid Geometric Damping Solver]
+        SecGate --> VRAMGate{VRAM <= 50.00 GB & Pool < 96%?}
+        VRAMGate -->|Local <= 50GB| LocalGPU[Local GPU / Rust Zero-Copy Kernel]
+        VRAMGate -->|Large > 50GB & IP Private| HarborRDMA[Apple Harbor 512GB TB5 RDMA Pool]
+        VRAMGate -.->|Overload / Public IP / Force > 500N| Watchdog[ASIL-D Hardware Watchdog STO]
+        LocalGPU & HarborRDMA --> ConfGate{Confidence >= 0.95?}
+        ConfGate -->|Yes| Kernel
+        ConfGate -->|No: < 0.95| HITL[8% Commander Gate: 7-Inch HUD Lock]
+    end
+
+    subgraph ZDR_Audit_Vault [Layer 3: Pre-ZDR Distillation & 3-Pass DoD Vault]
+        Kernel & Watchdog --> Distill[Pre-ZDR Sanitized Skill Distiller - Zero PII]
+        Distill --> DoDWipe[3-Pass DoD 5220.22-M Wipe: 0xAA -> 0x55 -> 0x00]
+        DoDWipe --> WORM[(Chained SHA-256 WORM + :9090/:9091 HUD Voice)]
+    end

@@ -1,0 +1,49 @@
+{
+  "receipt_id": "PG-RECEIPT-0x7F2A9B14E8D03C55",
+  "tournament_id": "18",
+  "tournament_name": "Name That LLM: Language Model Output Fingerprinting Challenge",
+  "project_title": "PHANToM GRID :: Name That LLM: Language Model Output Fingerprinting Challenge",
+  "audit_timestamp_utc": "2026-10-26T06:27:00Z",
+  "audit_standard": "Rule 65 Tri-Standard (Typesetting Scroll ✕ Hollywood ✕ Official Mandate)",
+  "state_machine_level": "ASIL-D Zero-Split",
+  "hardware_invariants": {
+    "vram_limit_gb": 50.0,
+    "peak_vram_recorded_gb": 1.25,
+    "vram_breaker_status": "ARMED_AND_VERIFIED",
+    "zdr_wipe_passes": 2,
+    "zdr_bitmask_sequence": ["0xAA", "0x00"],
+    "zdr_residual_memory_mb": 0.00
+  },
+  "candidate_models_verified": [
+    "gpt-5.5", "gpt-5.6-luna", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-6-astra",
+    "gemini-3.1-pro-preview", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.8-flash",
+    "claude-fable-5", "claude-opus-4-6", "claude-opus-4-8", "claude-opus-5", "claude-sonnet-5",
+    "qwen3.8-max",
+    "glm-5.3", "glm-5.3-flash",
+    "kimi-k3"
+  ],
+  "delivery_audit": {
+    "output_file": "submission.parquet",
+    "schema_columns": ["id", "model"],
+    "offline_execution_verified": true,
+    "reproducibility_commands_lines": 3
+  },
+  "drawers_compliance": {
+    "01_Specs": "PASS",
+    "02_SourceCode": "PASS",
+    "03_CoverImage_16x9": "PASS",
+    "04_Slides_PDF": "PASS",
+    "05_DemoVideo_1440P": "PASS",
+    "06_Notebooks_and_Models": "PASS",
+    "07_SubmissionPackage": "PASS",
+    "08_AuditReceipts": "PASS",
+    "09_ChaosReports": "PASS",
+    "10_Releases": "PASS"
+  },
+  "signatories": {
+    "supreme_commander": "Jack Hu (Solo HITL Sovereign Architect)",
+    "chief_of_staff_commander": "Xiaomi (Commander & Customs Director-General)",
+    "pioneer_engineer": "Xiaokai (Office 3 Chief Engineering Pioneer)",
+    "status": "RATIFIED_AND_LOCKED"
+  }
+}

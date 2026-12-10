@@ -1,0 +1,22 @@
+manifest_version: "v1.0.0"
+module_id: "MOD-OMNI-HAND-01"
+module_name: "PHANToM Grid Omnipotent Control Hand (萬能操控之手)"
+spec_compliance: "ASIL-D"
+channels:
+  - id: "L1_NATIVE"
+    protocols: ["Socket", "COM", "bpy"]
+    latency_target: "<1ms"
+  - id: "L2_MCP"
+    protocol: "FastMCP JSON-RPC"
+    latency_target: "<3ms"
+  - id: "L3_HEADLESS"
+    protocol: "subprocess sanitized"
+    latency_target: "pipeline"
+  - id: "L4_VISION_FALLBACK"
+    protocol: "VLM coordinates"
+    latency_target: "<500ms"
+safety:
+  vram_hard_limit_gb: 50.0
+  zdr_cleanup_target_mb: 0.00
+audit_receipt: "PG-RECEIPT-OMNI-HAND-0x892FBC013D47EA92"
+ratification: "COMMANDER JACK HU X EXECUTIVE SECRETARY XIAOMI"

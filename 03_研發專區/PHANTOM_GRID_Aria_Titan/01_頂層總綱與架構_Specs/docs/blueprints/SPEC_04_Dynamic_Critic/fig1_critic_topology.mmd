@@ -1,0 +1,45 @@
+﻿graph TD
+    subgraph L0_Geometry_Ingress["[L0: 幾何與位姿特徵輸入]"]
+        DiT_Pose["神經渲染特徵與位姿張量<br/>(Quaternion q / Position x)"]
+        IMU_Feed["高頻 IMU / 輪速感知流<br/>(1kHz 角速度與加速度)"]
+        SRAM_Window["SRAM 片上瞬態緩衝窗口<br/>(32KB 零拷貝 Staging)"]
+    end
+
+    subgraph L1_Critic_Metric["[L1: 物理度量與殘差解算核]"]
+        Geodesic_Solver["測地線曲率求解核<br/>(Riemannian Metric g_ij)"]
+        Kinematic_Guard["動力學極限檢測器<br/>(Torque <= 85Nm / a <= 12m/s²)"]
+        Residual_Eval["殘差標量度量計 e<br/>(e = |K_actual - K_nominal|)"]
+    end
+
+    subgraph L2_Damping_Arbiter["[L2: 自適應阻尼仲裁微內核]"]
+        Critic_FSM["Critic 多階阻尼狀態機"]
+        Nominal_Pass["標稱放行 (Damping = 1.0x)"]
+        Rigid_Damping["1.35x 剛性幾何阻尼注入器"]
+        FTTI_Brake_Unit["FTTI <= 50ms ASIL-D 抱閘閥"]
+    end
+
+    subgraph L3_Governance["[L3: 物理銷毀與防偽存證金庫]"]
+        ZDR_Purge["ZDR 雙重位元覆寫 (0xAA -> 0x00)"]
+        WeakRef_Gate["弱引用斷言 (assert weakref is None)"]
+        WORM_Vault["WORM-CRITIC SHA-256 存證鋼印"]
+    end
+
+    DiT_Pose --> SRAM_Window
+    IMU_Feed --> SRAM_Window
+    SRAM_Window --> Geodesic_Solver
+    SRAM_Window --> Kinematic_Guard
+
+    Geodesic_Solver --> Residual_Eval
+    Kinematic_Guard --> Residual_Eval
+
+    Residual_Eval -->|e <= 0.08| Nominal_Pass
+    Residual_Eval -->|0.08 < e <= 0.15| Rigid_Damping
+    Residual_Eval -->|e > 0.15 或動力學超限| FTTI_Brake_Unit
+
+    Nominal_Pass --> Critic_FSM
+    Rigid_Damping --> Critic_FSM
+    FTTI_Brake_Unit --> Critic_FSM
+
+    Critic_FSM --> ZDR_Purge
+    ZDR_Purge --> WeakRef_Gate
+    WeakRef_Gate --> WORM_Vault

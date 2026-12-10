@@ -1,0 +1,31 @@
+﻿# ==============================================================================
+# PHANToM Grid :: Distributed Swarm Consensus (PG-MOD-07-SWARM)
+# Step 4: 黑盒任務級規格邊界合約 (task_spec.yaml)
+# ==============================================================================
+
+version: "v2.4.0-phantom"
+module_id: "PG-MOD-07-SWARM"
+target_layer: "04_功能模組庫_Level2_Modules/swarm_consensus"
+
+cluster_topology:
+  world_size: 4
+  max_ping_ms: 10.0
+  comm_ring_mode: "STATIC_NCCL"
+
+resource_envelope:
+  vram_soft_warning_gb: 45.0
+  vram_hard_ceiling_gb: 50.0
+  overlap_ratio_min_pct: 80.0
+
+numerical_contracts:
+  epipolar_residual_nominal: 0.08
+  epipolar_residual_critical: 0.15
+  rigid_damping_level_1: 1.35
+  rigid_damping_level_2: 1.80
+  byzantine_fork_delta_max: 0.10
+
+governance:
+  zdr_in_place_purge: true
+  assert_weakref_destroyed: true
+  settlement_protocol: "SOLANA_DVP"
+  audit_hash_algorithm: "SHA-256"

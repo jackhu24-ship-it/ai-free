@@ -1,0 +1,12 @@
+# 📊 Pitch Deck 簡報結構綱要 (10-Slide Standard)
+
+1. **Slide 1: Title & Authority Seal** (賽事名稱、PHANToM GRID 銘牌、統帥落款)
+2. **Slide 2: Problem & Industry Friction** (當前 AI Agent 與邊緣系統的延遲、安全與漂移痛點)
+3. **Slide 3: The PHANToM Solution** (PHANToM Grid :: 車規級微秒延遲具身機器人控制大腦——基於 NVIDIA Triton SRAM 融合算子與 ASIL-D 確定性狀態機，實現 1.0ms 內感知到動作的端到端超實時運動學閉環。)
+4. **Slide 4: System Architecture (四圖一表)** (三欄佈局、微秒級時序與 ASIL-D 狀態機)
+5. **Slide 5: Core Tech Innovation** (Titan SRAM 片上幾何融合算子 (SPEC_16) ✕ 具身動作控制器 (SPEC_11) ✕ 多模態感測器融合 (SPEC_12))
+6. **Slide 6: Live Benchmarks & Latency** (1,000 幀壓測、P99 < 1.0ms、50GB 顯存熔斷)
+7. **Slide 7: ZDR Zero Data Retention** (物理雙重覆寫 0xAA -> 0x00，0.00MB 殘留確證)
+8. **Slide 8: Product Readiness & Live App** (雲端即時互動環境與 CLI TUI 控制台)
+9. **Slide 9: Team & Execution Track Record** (Solo Architect Jack Hu ✕ 秘書處小米 ✕ 14 站全滿貫)
+10. **Slide 10: Conclusion & Direct Links** (GitHub 連結、Devpost 提交包、可掃碼 QR Code)

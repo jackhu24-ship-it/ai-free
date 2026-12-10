@@ -1,0 +1,8 @@
+﻿phase,metric_variable,nominal_spec,critical_limit,action_taken,fallback_protocol
+Phase 1: Ingress,tx_digest_valid,100% 通過 SHA-256 校驗,哈希損壞或未授權寫入,拒絕事務記錄異常來源,阻斷連線通道拋出安全異常
+Phase 1: Ingress,tmr_agreement_ratio,3/3 (100% 完美一致),< 2/3 (< 67%) 無法達成多數決,拒絕推進狀態機觸發回滾,保持上一輪確認系統位姿狀態
+Phase 2: Staging,wal_flush_latency_ms,<= 0.5 ms 微秒轉發,> 1.0 ms 且 <= 2.0 ms 隊列積壓,注入 1.35x 剛性時間窗擴展阻尼平滑,採用環形緩衝最後已知快照快取
+Phase 3: Compute,channel_drift_delta,delta <= 0.02 緊密對齊,0.02 < delta <= 0.08 單通道微偏離,隔離微偏離通道啟動 1.35x 幾何補償,降級為雙通道主備監控模式
+Phase 3: Compute,vault_ftti_latency_ms,<= 15.0 ms 即時反應,> 50.0 ms 超出 ASIL-D 上限,觸發硬熔斷抱閘 E-STOP=True 全域凍結,鎖死全車伺服切入安全孤島模式
+Phase 4: Governance,vault_buffer_residual_mb,0.00 MB,> 0.00 MB 記憶體殘留,執行 0xAA->0x00 雙重覆寫清零強制GC,拋出 CRITICAL 終止進程
+Phase 4: Governance,vault_worm_audit_hash,SHA-256 通過,外部篡改或指紋不符,鎖死控制器匯流排拒絕派發,終止通訊並觸發告警自毀

@@ -1,0 +1,19 @@
+graph LR
+    subgraph SelfPlayDefense ["Autonomous Reasoning & Verifiable Defense"]
+        R1["Zero Human Data Dependency: 100% Sandbox Verifiable Rewards"]
+        R2["Binary Outcome Assertion: Strict +1.0 (Pass) vs -1.0 (Hallucination)"]
+        R3["1.35x Exploration Entropy Damping on Policy Updates"]
+    end
+
+    subgraph HardwareDefense ["ASIL-D & Safety Enclosure"]
+        R4["Verification Latency SLA <= 1.85 us (SRAM Memory Loop)"]
+        R5["50GB VRAM Hard Meltdown ASIL-D Governor"]
+        R6["Sandboxed AST Sandbox: 0 Host Code Injection Risk"]
+    end
+
+    subgraph GovernanceAudit ["Audit & Zero-Residual Defense"]
+        R7["2-Pass ZDR Memory Scramble: 0xAA -> 0x00 (0.00 MB Residual)"]
+        R8["Cryptographic WORM Receipt (SHA-256 Ledger Lock)"]
+    end
+
+    SelfPlayDefense --> HardwareDefense --> GovernanceAudit

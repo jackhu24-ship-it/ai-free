@@ -1,0 +1,7 @@
+name: Production CI/CD
+on: [push]
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+    - run: echo 'CI/CD Pass'

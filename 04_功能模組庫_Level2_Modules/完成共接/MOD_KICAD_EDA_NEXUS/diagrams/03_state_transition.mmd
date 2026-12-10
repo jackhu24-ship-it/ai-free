@@ -1,0 +1,15 @@
+stateDiagram-v2
+    [*] --> KICAD_INGRESS : 讀取電氣接腳與工作電壓
+    KICAD_INGRESS --> NETLIST_COMPILED : 語法解析完成，無孤立節點
+    
+    state PCB_ROUTING_ARENA {
+        [*] --> Auto_Routing
+        Auto_Routing --> DRC_Verification : 執行電氣安全間隙掃描
+        DRC_Verification --> Auto_Routing : 訊號完整，符合車規標準
+        DRC_Verification --> Damping_Trip : 間距過小觸發 1.35x 剛性絕緣阻尼
+    }
+
+    NETLIST_COMPILED --> PCB_ROUTING_ARENA : 載入 PCB 板框與打件封裝庫
+    PCB_ROUTING_ARENA --> DUAL_EXPORT : 門禁全綠，導出 Gerber 與 STEP
+    DUAL_EXPORT --> ZDR_SEALED : 執行 2-Pass 清零並固化存證
+    ZDR_SEALED --> [*]

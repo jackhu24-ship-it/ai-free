@@ -1,0 +1,23 @@
+{
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "2.35:1"
+  },
+  "target_fps": 60,
+  "pbr_packaging": {
+    "metalness": 0.88,
+    "roughness": 0.22,
+    "normal_scale": 0.65
+  },
+  "post_fx": {
+    "bloom_threshold": 0.85,
+    "dof_blur_max": 8.0,
+    "aces_filmic": true
+  },
+  "audio": {
+    "sample_rate": 48000,
+    "drone_freq_hz": 55.0
+  },
+  "max_vram_gb": 50.0
+}

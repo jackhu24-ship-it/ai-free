@@ -1,0 +1,51 @@
+{
+  "benchmark_id": "BENCHMARK-E2E-1791658220",
+  "timestamp_utc": "2026-10-10T18:50:20Z",
+  "target_system": "PHANTOM GRID :: ARIA TITAN",
+  "pipeline_version": "2.0.0",
+  "atomic_settlement_benchmarks": {
+    "total_settlements": 1000,
+    "success_rate": 1.0,
+    "total_duration_sec": 0.2285,
+    "effective_tps": 4376.15,
+    "latency_distribution_ms": {
+      "mean": 0.206,
+      "min": 0.1289,
+      "p50": 0.1938,
+      "p90": 0.2621,
+      "p99": 0.3687,
+      "max": 0.9865
+    },
+    "subsystem_latency_breakdown_ms": {
+      "mcp_telemetry_avg": 0.0352,
+      "triton_geodesic_avg": 0.1231,
+      "solana_dvp_avg": 0.0119,
+      "zdr_shred_avg": 0.0279
+    },
+    "triton_sram_hit_rate": 0.9985,
+    "zero_residual_rate": 0.0,
+    "zero_residual_count": 1000
+  },
+  "chaos_resilience_benchmarks": {
+    "total_injections": 50,
+    "types_tested": [
+      "NODE_DROPOUT (30%~60%)",
+      "LATENCY_SPIKE (200~600ms)"
+    ],
+    "recovery_success_rate": 1.0,
+    "zdr_self_healing_latency_ms": {
+      "mean": 0.0715,
+      "min": 0.0668,
+      "max": 0.0937,
+      "sla_threshold": 85.0,
+      "sla_compliant": true
+    },
+    "active_nodes_restored": 128
+  },
+  "compliance_and_governance": {
+    "solana_anchor_dvp": "VERIFIED (Double-Leg Atomicity & Anti-Replay)",
+    "model_context_protocol": "VERIFIED (2024-11-05 Specification)",
+    "nist_sp_800_88_rev1": "VERIFIED (0.000000% Pure Zero Residue)",
+    "asil_d_zero_exception": true
+  }
+}

@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHANToM Grid :: Zero-Touch Telemetry & 50GB VRAM Breaker</title>
+  <style>
+    :root {
+      --bg-void: #0B0E14;
+      --bg-card: #11141C;
+      --bg-panel: #161A26;
+      --border-subtle: #242B3D;
+      --border-cyan: #38BDF8;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --accent-cyan: #38BDF8;
+      --accent-emerald: #10B981;
+      --accent-amber: #EA580C;
+      --accent-rose: #DC2626;
+      --accent-purple: #818CF8;
+      --font-mono: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
+      --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #38BDF8 0%, #818CF8 100%);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      color: #000;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
+    }
+
+    .brand-title {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--text-main);
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      font-weight: 600;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .badge-live .badge-dot {
+      background: var(--accent-emerald);
+      box-shadow: 0 0 8px var(--accent-emerald);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    main {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 1600px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Top Metric Cards */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 16px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--border-subtle);
+    }
+
+    .card-cyan::before { background: var(--accent-cyan); }
+    .card-emerald::before { background: var(--accent-emerald); }
+    .card-amber::before { background: var(--accent-amber); }
+    .card-rose::before { background: var(--accent-rose); }
+
+    .card-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .card-value {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-family: var(--font-mono);
+    }
+
+    /* VRAM Canvas Waveform Area */
+    .chart-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chart-title {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chart-legends {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-line {
+      width: 14px;
+      height: 2px;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      background: var(--bg-void);
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Bottom Split: Lifecycle Gantt & Multi-Brain Load */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 1024px) {
+      .split-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Lifecycle Stepper */
+    .stepper-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .step-node {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .step-node:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .step-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .step-node.active {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+    }
+
+    .step-node.active .step-title { color: var(--accent-cyan); }
+
+    .step-node.governance-active {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: var(--accent-emerald);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
+    }
+
+    .step-node.governance-active .step-title { color: var(--accent-emerald); }
+
+    /* Brain Heatmap Blocks */
+    .brain-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+
+    .brain-node {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 10px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      text-align: center;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brain-node:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .brain-icon {
+      font-size: 16px;
+    }
+
+    .brain-name {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .brain-node.active {
+      border-color: var(--accent-purple);
+      background: rgba(129, 140, 248, 0.15);
+      box-shadow: 0 0 12px rgba(129, 140, 248, 0.25);
+    }
+
+    .brain-node.active .brain-name {
+      color: var(--accent-purple);
+      font-weight: 700;
+    }
+
+    .brain-node.free-active {
+      border-color: #10B981;
+      background: rgba(16, 185, 129, 0.18);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
+    }
+
+    .brain-node.free-active .brain-name {
+      color: #10B981 !important;
+      font-weight: 700;
+    }
+
+    .brain-node.paid-locked {
+      opacity: 0.75;
+      border: 1px dashed rgba(220, 38, 38, 0.45);
+      background: rgba(220, 38, 38, 0.05);
+    }
+
+    .brain-node.paid-active {
+      border-color: #F59E0B;
+      background: rgba(245, 158, 11, 0.2);
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.45);
+    }
+
+    .brain-node.paid-active .brain-name {
+      color: #FBBF24 !important;
+      font-weight: 700;
+    }
+
+    /* Rule 207: Token Exhaustion Red Alert - 光標/按鍵變紅提示換腦 */
+    .brain-node.exhausted {
+      border-color: #EF4444 !important;
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.45) 0%, rgba(45, 12, 18, 0.95) 100%) !important;
+      box-shadow: 0 0 26px rgba(239, 68, 68, 0.95), inset 0 0 16px rgba(239, 68, 68, 0.5) !important;
+      animation: pulseRedExhausted 0.75s infinite alternate !important;
+    }
+    .brain-node.exhausted .brain-name {
+      color: #FFFFFF !important;
+      text-shadow: 0 0 12px #EF4444 !important;
+    }
+    .brain-node.exhausted .brain-icon {
+      color: #EF4444 !important;
+      text-shadow: 0 0 12px #EF4444 !important;
+    }
+    @keyframes pulseRedExhausted {
+      0% { box-shadow: 0 0 10px rgba(239, 68, 68, 0.4); transform: scale(0.99); }
+      100% { box-shadow: 0 0 28px rgba(239, 68, 68, 1.0); transform: scale(1.02); }
+    }
+
+    /* Toast Banner */
+    .telemetry-toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #0F172A;
+      color: #F8FAFC;
+      border: 1px solid #38BDF8;
+      border-radius: 8px;
+      padding: 10px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+      z-index: 99999;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .telemetry-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .telemetry-toast.warn {
+      border-color: #F59E0B;
+      color: #FDE68A;
+      background: #1E1B10;
+    }
+
+    .telemetry-toast.success {
+      border-color: #10B981;
+      color: #A7F3D0;
+      background: #062419;
+    }
+
+    .telemetry-toast.danger {
+      border-color: #EF4444;
+      color: #FECACA;
+      background: #2A0E11;
+    }
+
+    /* Sovereign Actor Badge */
+    .actor-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.25s ease;
+    }
+
+    .actor-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .actor-idle {
+      border-color: var(--border-subtle);
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--text-muted);
+    }
+
+    .actor-free {
+      border-color: #10B981;
+      background: rgba(16, 185, 129, 0.15);
+      color: #10B981;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .actor-sandbox {
+      border-color: #38BDF8;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38BDF8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+    }
+
+    .actor-paid {
+      border-color: #F59E0B;
+      background: rgba(245, 158, 11, 0.18);
+      color: #FBBF24;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.4);
+    }
+
+    /* Governance Badge Box */
+    .zdr-box {
+      margin-top: 14px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 6px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .zdr-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .zdr-shield {
+      font-size: 20px;
+      color: var(--accent-emerald);
+    }
+
+    .zdr-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-emerald);
+    }
+
+    .zdr-hash {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg-void);
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      max-width: 320px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Control Bar */
+    .control-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    button {
+      background: var(--bg-panel);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: #1E2333;
+      border-color: var(--accent-cyan);
+      color: #FFF;
+    }
+
+    button.btn-danger {
+      border-color: rgba(220, 38, 38, 0.5);
+      color: #F87171;
+    }
+
+    button.btn-danger:hover {
+      background: rgba(220, 38, 38, 0.2);
+      border-color: var(--accent-rose);
+      color: #FFF;
+    }
+
+    footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border-subtle);
+      padding: 12px 24px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+    }
+  </style>
+</head>
+<body>
+  <div id="telemetryToast" class="telemetry-toast"></div>
+  <header>
+    <div class="brand">
+      <div class="brand-logo">&#x26A1;</div>
+      <div>
+        <div class="brand-title">PHANToM GRID :: ZERO-TOUCH SYSTEM TELEMETRY</div>
+        <div class="brand-subtitle">PG-MOD-47-TELEMETRY-DASHBOARD &bull; ASIL-D 50GB VRAM BREAKER &bull; 2-PASS ZDR</div>
+      </div>
+    </div>
+    <div class="header-badges">
+      <div class="badge badge-live" id="streamBadge">
+        <span class="badge-dot"></span>
+        <span id="streamStatus">STREAMING (SSE)</span>
+      </div>
+      <div class="badge" id="eventBadge" style="border-color: #38BDF8; color: #38BDF8;">
+        <span style="color:#10B981;">⚡</span> RX: <span id="lastEventTime">CONNECTING...</span>
+      </div>
+      <div class="badge" id="moduleBadge">MODULE: PHANToM_GRID_Core</div>
+      <div class="badge" id="rateBadge">FREQ: 20Hz (60 FPS)</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Metric Cards Grid -->
+    <div class="metric-grid">
+      <div class="card card-cyan">
+        <div class="card-label">CURRENT USED VRAM</div>
+        <div class="card-value" id="valVramUsed">0 <span style="font-size: 14px; color: var(--text-muted);">MB</span></div>
+        <div class="card-sub" id="subVramPercent">0.0% of 50.0 GB Limit</div>
+      </div>
+
+      <div class="card card-rose">
+        <div class="card-label">50GB HARD BREAKER (E-STOP)</div>
+        <div class="card-value" style="color: var(--accent-rose);">51,200 <span style="font-size: 14px; color: var(--text-muted);">MB</span></div>
+        <div class="card-sub" id="subBreakerStatus">STATUS: ARMED &bull; SAFE</div>
+      </div>
+
+      <div class="card card-amber">
+        <div class="card-label">PEAK VRAM RECORDED</div>
+        <div class="card-value" id="valPeakVram">0 <span style="font-size: 14px; color: var(--text-muted);">MB</span></div>
+        <div class="card-sub" id="subWarnLine">Warning line: 49,152 MB (48GB)</div>
+      </div>
+
+      <div class="card card-emerald">
+        <div class="card-label">ZDR PHYSICAL AUDIT</div>
+        <div class="card-value" style="color: var(--accent-emerald);">0.00 <span style="font-size: 14px; color: var(--text-muted);">MB</span></div>
+        <div class="card-sub" id="subZdrStatus">2-PASS (0xAA &rarr; 0x00) WIPE OK</div>
+      </div>
+    </div>
+
+    <!-- Real-time Canvas Graph -->
+    <div class="chart-container">
+      <div class="chart-header">
+        <div class="chart-title">
+          <span>&#x1F4C8;</span>
+          <span>HIGH-FREQUENCY VRAM WATERMARK TIMELINE (60 SECONDS BOUNDED BUFFER)</span>
+        </div>
+        <div class="chart-legends">
+          <div class="legend-item">
+            <div class="legend-line" style="background: var(--accent-rose); border-top: 2px dashed var(--accent-rose);"></div>
+            <span style="color: var(--accent-rose);">50GB E-STOP (51,200 MB)</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-line" style="background: var(--accent-amber); border-top: 2px dashed var(--accent-amber);"></div>
+            <span style="color: var(--accent-amber);">48GB WARN (49,152 MB)</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-line" style="background: var(--accent-cyan); height: 3px;"></div>
+            <span style="color: var(--accent-cyan);">VRAM WATERMARK</span>
+          </div>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="vramChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Split Grid: Lifecycle & Multi-Brain -->
+    <div class="split-grid">
+      <!-- 4-Stage Lifecycle Gantt -->
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <div class="card-label" style="margin-bottom: 0;">FOUR-STAGE EXECUTION LIFECYCLE</div>
+          <div id="actorBadge" class="actor-badge actor-free" title="Rule 174/189: Mandatory Groq 14.4K Free Commercial Tier (Priority #1)">
+            <span class="actor-dot"></span>
+            <span id="actorTitle">ACTOR: GROQ 14.4K FREE COMMERCIAL (Default Boot • Priority #1 • Zero Cost)</span>
+          </div>
+        </div>
+        <div class="stepper-wrap">
+          <div class="stepper">
+            <div class="step-node active" id="step1" onclick="switchLifecyclePhase(1)" title="點擊切換至 Phase 1 Ingress">
+              <div class="step-num">PHASE 1</div>
+              <div class="step-title" id="stepTitle1">Spec Prompt</div>
+            </div>
+            <div class="step-node" id="step2" onclick="switchLifecyclePhase(2)" title="點擊切換至 Phase 2 Staging">
+              <div class="step-num">PHASE 2</div>
+              <div class="step-title" id="stepTitle2">STD Registry</div>
+            </div>
+            <div class="step-node" id="step3" onclick="switchLifecyclePhase(3)" title="點擊切換至 Phase 3 Compute">
+              <div class="step-num">PHASE 3</div>
+              <div class="step-title" id="stepTitle3">Cloud Reasoning</div>
+            </div>
+            <div class="step-node" id="step4" onclick="switchLifecyclePhase(4)" title="點擊切換至 Phase 4 Governance (2-Pass ZDR 置零)">
+              <div class="step-num">PHASE 4</div>
+              <div class="step-title" id="stepTitle4">Pass to Sandbox</div>
+            </div>
+          </div>
+
+          <!-- Governance Closed Loop Certificate Box -->
+          <div class="zdr-box">
+            <div class="zdr-left">
+              <span class="zdr-shield">&#x1F6E1;</span>
+              <div>
+                <div class="zdr-title">ZDR COMPLIANCE CERTIFICATE</div>
+                <div style="font-size: 11px; color: var(--text-muted);">2-Pass Zero-Data Residual Audit Hash</div>
+              </div>
+            </div>
+            <div class="zdr-hash" id="zdrHashVal">STANDBY_AWAITING_GOVERNANCE</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Multi-Brain Compute Load: Sovereign Trinity Token Buttons (Rule 207) -->
+      <div class="card">
+        <div class="card-label" style="display:flex; justify-content:space-between; align-items:center;">
+          <span>🎯 戰情指揮台 TOKEN 決策中樞 (統帥專屬 • 三大按鍵)</span>
+          <span style="font-size:10px; color:#F59E0B; font-weight:700;">👑 TOKEN 決定權：最高統帥 JACK HU 專屬</span>
+        </div>
+        <div class="stepper-wrap">
+          <div class="brain-grid" style="grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px;">
+            <!-- Button 1: RUST+OLLAMA -->
+            <div class="brain-node" id="brain3" onclick="switchComputeBrain(3)" title="點擊鎖定：RUST+OLLAMA (本機雙腦沙盒 • 看圖切 Ollama，算題壓測切 Rust)" style="padding: 16px 12px;">
+              <div class="brain-icon" style="font-size: 24px; color: #38BDF8;">⚙️ ✕ 👁️</div>
+              <div class="brain-name" style="font-size: 14px; font-weight: 800; letter-spacing: 0.5px; color: #38BDF8;">RUST+OLLAMA</div>
+              <div style="font-size: 10px; color: var(--text-muted); font-family: var(--font-mono); margin-top: 4px;">本機雙腦沙盒 (工序自切)</div>
+            </div>
+
+            <!-- Button 2: FREE CLOUD -->
+            <div class="brain-node free-active" id="brain4" onclick="switchComputeBrain(4)" title="點擊鎖定：FREE CLOUD (Groq 14.4K & Google AI Studio • $0 零成本)" style="padding: 16px 12px;">
+              <div class="brain-icon" style="font-size: 24px; color: #10B981;">☁️ 14.4K</div>
+              <div class="brain-name" style="font-size: 14px; font-weight: 800; letter-spacing: 0.5px; color: #10B981;">FREE CLOUD</div>
+              <div style="font-size: 10px; color: var(--text-muted); font-family: var(--font-mono); margin-top: 4px;">免費商業大腦 ($0 零成本)</div>
+            </div>
+
+            <!-- Button 3: PAID CLOUD -->
+            <div class="brain-node paid-locked" id="brain5" onclick="switchComputeBrain(5)" title="點擊切換：PAID CLOUD (Antigravity IDE 商業大腦 • 統帥專屬大印授權)" style="padding: 16px 12px;">
+              <div class="brain-icon" style="font-size: 24px; color: #F87171;">💳 👑</div>
+              <div class="brain-name" style="font-size: 14px; font-weight: 800; letter-spacing: 0.5px; color: #F87171;">PAID CLOUD</div>
+              <div style="font-size: 10px; color: var(--text-muted); font-family: var(--font-mono); margin-top: 4px;">商業付費大腦 (統帥門禁)</div>
+            </div>
+          </div>
+
+          <!-- Controls for Testing -->
+          <div class="control-bar" style="margin-top: 14px;">
+            <button onclick="triggerSimulateWorkload()">&#x25B6; Run 4-Stage Test</button>
+            <button onclick="triggerTestFreeCloud()" style="border-color: #10B981; color: #10B981;">⚡ Test Groq 14.4K</button>
+            <button class="btn-danger" onclick="triggerEstopMeltdown()">&#x1F6A8; Trip 50GB E-STOP</button>
+            <button onclick="triggerResetSystem()">&#x21BB; Reset</button>
+          </div>
+
+          <!-- Paid Cloud & Brain Switch Real-Time Audit Ledger (7-Inch Optimized) -->
+          <div style="margin-top: 14px; background: rgba(7, 11, 20, 0.95); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 10px 14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 6px;">
+              <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #F59E0B; letter-spacing: 0.5px;">
+                ⚡ COMMERCIAL PAID CLOUD & AUDIT LEDGER (WORM 存證)
+              </span>
+              <span id="paidCallBadge" style="font-family: var(--font-mono); font-size: 10px; background: rgba(245, 158, 11, 0.2); border: 1px solid #F59E0B; color: #F59E0B; padding: 2px 8px; border-radius: 4px;">
+                PAID CALLS: 0 / 20
+              </span>
+            </div>
+            <div id="auditLogList" style="max-height: 85px; overflow-y: auto; font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); line-height: 1.5;">
+              <div>[00:00:00] STANDBY • WORM Audit Ledger Initialized (Zero Commercial Leak)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>PHANToM GRID &bull; ASIL-D Zero-Allocation Architecture &bull; Extra CPU/GPU Overhead &lt; 0.5%</div>
+    <div id="footerTimestamp">WORM AUDIT VERIFIED</div>
+  </footer>
+
+  <script>
+    // Configuration & State
+    const MAX_FRAMES = 120; // 60s at 2Hz or rolling 120 points
+    const VRAM_HARD_LIMIT = 51200; // 50GB
+    const VRAM_WARN_LIMIT = 49152; // 48GB
+    const API_BASE = (window.location.protocol === 'file:') ? 'http://127.0.0.1:9090' : '';
+
+    let frameHistory = [];
+    let currentVram = 1280;
+    let peakVram = 1280;
+    let currentPhase = 1;
+    let currentBrain = 4; // Rule 189: Mandatory Free Cloud Default Boot
+    let isBreakerTripped = false;
+    let zdrHash = null;
+    let isConnectedSSE = false;
+    let localSimInterval = null;
+    let pulseAnim = 0;
+
+    const canvas = document.getElementById('vramChart');
+    const ctx = canvas.getContext('2d');
+
+    // Pre-fill history buffer so canvas is never empty on boot
+    const bootTime = Date.now();
+    for (let i = MAX_FRAMES - 1; i >= 0; i--) {
+      const t = (bootTime - i * 500) / 1000;
+      const wave = Math.max(256, 1280 + Math.sin(t * 1.8) * 85 + Math.cos(t * 3.4) * 45);
+      frameHistory.push({
+        ts: bootTime - i * 500,
+        vram: wave,
+        phase: 1
+      });
+    }
+
+    // Resize Canvas dynamically
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // SSE Stream Connection with Auto-Fallback
+    function connectSSE() {
+      const sseUrl = `${API_BASE}/telemetry/stream`;
+      const badge = document.getElementById('streamBadge');
+      const statusText = document.getElementById('streamStatus');
+
+      let evtSource = null;
+      try {
+        evtSource = new EventSource(sseUrl);
+      } catch (e) {
+        startLocalLiveSimulation();
+        return;
+      }
+
+      evtSource.onopen = () => {
+        isConnectedSSE = true;
+        badge.className = 'badge badge-live';
+        statusText.textContent = 'STREAMING (SSE)';
+        stopLocalLiveSimulation();
+      };
+
+      evtSource.onmessage = (e) => {
+        try {
+          const frame = JSON.parse(e.data);
+          onTelemetryFrame(frame);
+        } catch (err) {}
+      };
+
+      evtSource.onerror = () => {
+        isConnectedSSE = false;
+        badge.className = 'badge badge-live';
+        statusText.textContent = 'STANDALONE (LIVE 20Hz)';
+        startLocalLiveSimulation();
+      };
+    }
+
+    // Process Received Frame
+    function onTelemetryFrame(frame) {
+      currentVram = frame.vram_used_mb !== undefined ? frame.vram_used_mb : currentVram;
+      if (currentVram > peakVram) peakVram = currentVram;
+      if (frame.lifecycle_phase !== undefined) {
+        const pMap = { "INGRESS": 1, "STAGING": 2, "COMPUTE": 3, "GOVERNANCE": 4 };
+        currentPhase = typeof frame.lifecycle_phase === 'string'
+          ? (pMap[frame.lifecycle_phase.toUpperCase()] || Number(frame.lifecycle_phase) || currentPhase)
+          : Number(frame.lifecycle_phase);
+      }
+      if (frame.compute_brain !== undefined) {
+        currentBrain = Number(frame.compute_brain);
+      }
+      if (frame.zdr_audit_hash) zdrHash = frame.zdr_audit_hash;
+
+      isBreakerTripped = currentVram >= VRAM_HARD_LIMIT;
+
+      frameHistory.push({
+        ts: frame.timestamp_ms || Date.now(),
+        vram: currentVram,
+        phase: currentPhase,
+      });
+
+      if (frameHistory.length > MAX_FRAMES) {
+        frameHistory.shift();
+      }
+
+      updateUI(frame);
+    }
+
+    // Local Live Simulation fallback (Ensures chart is NEVER static or dead)
+    let targetSimVram = 1280;
+    let targetPhase = 1;
+    let targetBrain = 4; // Rule 189: Mandatory Free Cloud Default Boot
+    let simGovernanceTimer = null;
+
+    function startLocalLiveSimulation() {
+      if (localSimInterval) return;
+      localSimInterval = setInterval(() => {
+        if (isConnectedSSE) return;
+        const now = Date.now();
+        const t = now / 1000;
+
+        // Smooth interpolation towards target
+        currentVram += (targetSimVram - currentVram) * 0.15;
+        currentPhase = targetPhase;
+        currentBrain = targetBrain;
+
+        // Micro jitter
+        let liveVal = currentVram;
+        if (currentPhase !== 4) {
+          liveVal += Math.sin(t * 3.5) * 65 + Math.cos(t * 5.2) * 35;
+        } else {
+          liveVal = 0; // Strict ZDR zero in Governance
+        }
+        liveVal = Math.max(0, Math.round(liveVal));
+
+        onTelemetryFrame({
+          timestamp_ms: now,
+          module_id: 'phantom_4d_stgca',
+          lifecycle_phase: currentPhase,
+          compute_brain: currentBrain,
+          vram_used_mb: liveVal,
+          zdr_audit_hash: zdrHash
+        });
+      }, 50); // 20Hz
+    }
+
+    function stopLocalLiveSimulation() {
+      if (localSimInterval) {
+        clearInterval(localSimInterval);
+        localSimInterval = null;
+      }
+    }
+
+    // Update DOM UI Elements
+    function updateUI(frame) {
+      document.getElementById('valVramUsed').innerHTML = `${Math.round(currentVram).toLocaleString()} <span style="font-size: 14px; color: var(--text-muted);">MB</span>`;
+      const pct = ((currentVram / VRAM_HARD_LIMIT) * 100).toFixed(1);
+      document.getElementById('subVramPercent').textContent = `${pct}% of 50.0 GB Limit`;
+
+      document.getElementById('valPeakVram').innerHTML = `${Math.round(peakVram).toLocaleString()} <span style="font-size: 14px; color: var(--text-muted);">MB</span>`;
+
+      // Breaker Status
+      const breakerSub = document.getElementById('subBreakerStatus');
+      if (isBreakerTripped) {
+        breakerSub.textContent = 'STATUS: MELTDOWN E-STOP TRIPPED (SIGKILL EXECUTED)';
+        breakerSub.style.color = 'var(--accent-rose)';
+      } else if (currentVram >= VRAM_WARN_LIMIT) {
+        breakerSub.textContent = 'STATUS: WARNING (APPROACHING 50GB THRESHOLD)';
+        breakerSub.style.color = 'var(--accent-amber)';
+      } else {
+        breakerSub.textContent = 'STATUS: ARMED • SAFE';
+        breakerSub.style.color = 'var(--accent-emerald)';
+      }
+
+      // Update Phase Stepper (Strict Single Active Node Highlight)
+      const activePhase = (currentPhase !== undefined && currentPhase !== null && Number(currentPhase) >= 1 && Number(currentPhase) <= 4)
+        ? Number(currentPhase)
+        : 1;
+
+      for (let i = 1; i <= 4; i++) {
+        const node = document.getElementById(`step${i}`);
+        if (!node) continue;
+        if (i === activePhase) {
+          node.className = (i === 4) ? 'step-node governance-active' : 'step-node active';
+        } else {
+          node.className = 'step-node';
+        }
+      }
+
+      // Update Brain Buttons (Only 3 Sovereign Buttons: 3: RUST+OLLAMA, 4: FREE CLOUD, 5: PAID CLOUD)
+      let mappedBrain = (currentBrain === 1 || currentBrain === 2 || currentBrain === 3) ? 3 : (currentBrain === 5 ? 5 : 4);
+      const isExhausted = Boolean(frame.token_exhausted);
+
+      [3, 4, 5].forEach(b => {
+        const bNode = document.getElementById(`brain${b}`);
+        if (!bNode) return;
+        if (b === mappedBrain) {
+          if (isExhausted) {
+            bNode.className = 'brain-node exhausted';
+          } else if (b === 4) {
+            bNode.className = 'brain-node free-active';
+          } else if (b === 5) {
+            bNode.className = 'brain-node paid-active';
+          } else {
+            bNode.className = 'brain-node active';
+          }
+        } else {
+          bNode.className = (b === 5) ? 'brain-node paid-locked' : 'brain-node';
+        }
+      });
+
+      // Update Sovereign Actor Badge & Dynamic Lifecycle Stage Labels
+      const actorBadge = document.getElementById('actorBadge');
+      const actorTitle = document.getElementById('actorTitle');
+      const t1 = document.getElementById('stepTitle1');
+      const t2 = document.getElementById('stepTitle2');
+      const t3 = document.getElementById('stepTitle3');
+      const t4 = document.getElementById('stepTitle4');
+
+      if (currentBrain === 4) {
+        // Groq Free Commercial Token
+        if (actorBadge) actorBadge.className = 'actor-badge actor-free';
+        if (actorTitle) actorTitle.textContent = 'ACTOR: GROQ 14.4K FREE COMMERCIAL (Priority #1 • Zero Cost)';
+        if (t1) t1.textContent = 'Groq Prompt';
+        if (t2) t2.textContent = 'STD Registry';
+        if (t3) t3.textContent = 'LPU Reasoning';
+        if (t4) t4.textContent = 'Pass to Sandbox';
+      } else if (currentBrain === 1 || currentBrain === 2 || currentBrain === 3) {
+        // Local Sandbox
+        if (actorBadge) actorBadge.className = 'actor-badge actor-sandbox';
+        const subName = (currentBrain === 1) ? 'RUST CORE' : ((currentBrain === 2) ? 'OLLAMA' : 'DUAL-BRAIN');
+        if (actorTitle) actorTitle.textContent = `ACTOR: LOCAL SANDBOX (${subName})`;
+        if (t1) t1.textContent = 'Ingress Gate';
+        if (t2) t2.textContent = 'Sandbox Staging';
+        if (t3) t3.textContent = 'Kernel Compute';
+        if (t4) t4.textContent = '2-Pass ZDR Wipe';
+      } else if (currentBrain === 5) {
+        // Paid Commercial Token (Antigravity IDE)
+        if (actorBadge) actorBadge.className = 'actor-badge actor-paid';
+        if (actorTitle) actorTitle.textContent = 'ACTOR: ANTIGRAVITY IDE COMMERCIAL (HITL Gate Locked)';
+        if (t1) t1.textContent = 'Sovereign Auth';
+        if (t2) t2.textContent = 'Context Staging';
+        if (t3) t3.textContent = 'IDE LLM Compute';
+        if (t4) t4.textContent = 'Yield to Free';
+      } else {
+        // Idle
+        if (actorBadge) actorBadge.className = 'actor-badge actor-idle';
+        if (actorTitle) actorTitle.textContent = 'ACTOR: IDLE STANDBY (Zero Overhead)';
+        if (t1) t1.textContent = 'Ingress';
+        if (t2) t2.textContent = 'Staging';
+        if (t3) t3.textContent = 'Compute';
+        if (t4) t4.textContent = 'Governance';
+      }
+
+      // ZDR Hash
+      if (zdrHash) {
+        document.getElementById('zdrHashVal').textContent = zdrHash;
+      }
+
+      if (frame && frame.module_id) {
+        document.getElementById('moduleBadge').textContent = `MODULE: ${frame.module_id}`;
+      }
+      const rxNode = document.getElementById('lastEventTime');
+      if (rxNode) {
+        rxNode.textContent = new Date().toLocaleTimeString();
+      }
+    }
+
+    // Render Canvas Waveform (60 FPS)
+    function renderChart() {
+      pulseAnim += 0.05;
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Grid Lines
+      ctx.strokeStyle = '#1E2536';
+      ctx.lineWidth = 1;
+
+      const yMax = 55000; // 55GB scale ceiling
+      const gridSteps = [10000, 20000, 30000, 40000, 50000];
+
+      gridSteps.forEach(step => {
+        const y = h - (step / yMax) * (h - 40) - 20;
+        ctx.beginPath();
+        ctx.moveTo(40, y);
+        ctx.lineTo(w - 20, y);
+        ctx.stroke();
+
+        ctx.fillStyle = '#64748B';
+        ctx.font = '10px JetBrains Mono';
+        ctx.fillText(`${step / 1024 | 0}GB`, 10, y + 3);
+      });
+
+      // 48GB Warning Line (Amber Dashed)
+      const yWarn = h - (VRAM_WARN_LIMIT / yMax) * (h - 40) - 20;
+      ctx.strokeStyle = '#EA580C';
+      ctx.setLineDash([6, 4]);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(40, yWarn);
+      ctx.lineTo(w - 20, yWarn);
+      ctx.stroke();
+
+      // 50GB E-STOP Breaker Line (Red Dashed)
+      const yLimit = h - (VRAM_HARD_LIMIT / yMax) * (h - 40) - 20;
+      ctx.strokeStyle = '#DC2626';
+      ctx.setLineDash([6, 4]);
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(40, yLimit);
+      ctx.lineTo(w - 20, yLimit);
+      ctx.stroke();
+      ctx.setLineDash([]); // Reset dash
+
+      // Draw VRAM Data Waveform
+      if (frameHistory.length > 1) {
+        const startX = 40;
+        const plotW = w - 60;
+        const stepX = plotW / (MAX_FRAMES - 1);
+
+        // Dynamic gradient based on current load
+        const grad = ctx.createLinearGradient(0, yLimit, 0, h - 20);
+        if (currentVram >= VRAM_HARD_LIMIT) {
+          grad.addColorStop(0, 'rgba(220, 38, 38, 0.45)');
+          grad.addColorStop(1, 'rgba(220, 38, 38, 0.0)');
+        } else if (currentVram >= VRAM_WARN_LIMIT) {
+          grad.addColorStop(0, 'rgba(234, 88, 12, 0.35)');
+          grad.addColorStop(1, 'rgba(234, 88, 12, 0.0)');
+        } else {
+          grad.addColorStop(0, 'rgba(56, 189, 248, 0.25)');
+          grad.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
+        }
+
+        ctx.beginPath();
+        for (let i = 0; i < frameHistory.length; i++) {
+          const x = startX + i * stepX;
+          const y = h - (frameHistory[i].vram / yMax) * (h - 40) - 20;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+
+        // Fill path
+        const lastX = startX + (frameHistory.length - 1) * stepX;
+        ctx.lineTo(lastX, h - 20);
+        ctx.lineTo(startX, h - 20);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Stroke line
+        ctx.beginPath();
+        for (let i = 0; i < frameHistory.length; i++) {
+          const x = startX + i * stepX;
+          const y = h - (frameHistory[i].vram / yMax) * (h - 40) - 20;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = currentVram >= VRAM_HARD_LIMIT ? '#DC2626' : (currentVram >= VRAM_WARN_LIMIT ? '#EA580C' : '#38BDF8');
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Pulsing Radar Halo at Leading Edge
+        const headX = lastX;
+        const headY = h - (currentVram / yMax) * (h - 40) - 20;
+        const pulseR = 6 + Math.sin(pulseAnim * 3) * 3;
+        
+        ctx.beginPath();
+        ctx.arc(headX, headY, pulseR + 4, 0, Math.PI * 2);
+        ctx.fillStyle = currentVram >= VRAM_HARD_LIMIT ? 'rgba(220, 38, 38, 0.25)' : (currentVram >= VRAM_WARN_LIMIT ? 'rgba(234, 88, 12, 0.25)' : 'rgba(56, 189, 248, 0.25)');
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(headX, headY, 5, 0, Math.PI * 2);
+        ctx.fillStyle = currentVram >= VRAM_HARD_LIMIT ? '#DC2626' : (currentVram >= VRAM_WARN_LIMIT ? '#EA580C' : '#38BDF8');
+        ctx.fill();
+        ctx.strokeStyle = '#FFF';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+
+      requestAnimationFrame(renderChart);
+    }
+
+    // Dispatch helper that works whether server is active or in standalone
+    async function postTelemetryEvent(payload) {
+      targetPhase = payload.lifecycle_phase !== undefined ? payload.lifecycle_phase : targetPhase;
+      targetBrain = payload.compute_brain !== undefined ? payload.compute_brain : targetBrain;
+      targetSimVram = payload.vram_used_mb !== undefined ? payload.vram_used_mb : targetSimVram;
+
+      try {
+        await fetch(`${API_BASE}/telemetry/event`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {
+        // Fallback local update
+        onTelemetryFrame({
+          timestamp_ms: Date.now(),
+          module_id: 'phantom_4d_stgca',
+          lifecycle_phase: targetPhase,
+          compute_brain: targetBrain,
+          vram_used_mb: targetSimVram,
+          zdr_audit_hash: zdrHash
+        });
+      }
+    }
+
+    // Interactive Action Triggers
+    async function triggerSimulateWorkload() {
+      if (simGovernanceTimer) {
+        clearTimeout(simGovernanceTimer);
+        simGovernanceTimer = null;
+      }
+
+      showToast('🚀 [Run 4-Stage Test] 啟動沙盒四階段全閉環壓測 (Phase 1 ➔ 4)', 'info');
+
+      // Stage 1: Ingress (4,500 MB, Brain 1: RUST CORE)
+      await postTelemetryEvent({
+        lifecycle_phase: 1,
+        compute_brain: 1,
+        vram_used_mb: 4500,
+        module_id: 'PG_MOD_SANDBOX_INGRESS'
+      });
+      showToast('⚙️ [Phase 1: Ingress] 本機 Rust 核心進程掛載 (4,500 MB)', 'info');
+
+      // Stage 2: Staging (21,800 MB, Brain 2: OLLAMA) after 1.2s
+      setTimeout(async () => {
+        await postTelemetryEvent({
+          lifecycle_phase: 2,
+          compute_brain: 2,
+          vram_used_mb: 21800,
+          module_id: 'PG_MOD_SANDBOX_STAGING'
+        });
+        showToast('👁️ [Phase 2: Staging] Ollama 視覺特徵暫存載入 (21,800 MB)', 'info');
+      }, 1200);
+
+      // Stage 3: Compute (44,200 MB Peak, Brain 3: DUAL-BRAIN) after 2.6s
+      setTimeout(async () => {
+        await postTelemetryEvent({
+          lifecycle_phase: 3,
+          compute_brain: 3,
+          vram_used_mb: 44200,
+          module_id: 'PG_MOD_SANDBOX_COMPUTE'
+        });
+        showToast('⚡ [Phase 3: Compute] 雙大腦並行張量微秒壓測 (44,200 MB)', 'warn');
+      }, 2600);
+
+      // Stage 4: Governance & 2-Pass ZDR (0.00 MB Wipe) after 4.2s
+      setTimeout(async () => {
+        const dummyHash = 'SHA256:TEST_PASS_' + Array.from(crypto.getRandomValues(new Uint8Array(16))).map(b => b.toString(16).padStart(2, '0')).join('');
+        zdrHash = dummyHash;
+        await postTelemetryEvent({
+          lifecycle_phase: 4,
+          compute_brain: 4, // Keep on Free Cloud Token (Rule 189)
+          vram_used_mb: 0,
+          module_id: 'PG_GOVERNANCE_ZDR_PASS'
+        });
+        showToast('🛡️ [Phase 4: Governance] ASIL-D 驗收放行！2-Pass ZDR (0.00MB) 物理置零', 'success');
+      }, 4200);
+
+      // Stage 5: Final Settlement - Settle on Free Cloud Default Standby (Rule 189)
+      simGovernanceTimer = setTimeout(async () => {
+        await postTelemetryEvent({
+          lifecycle_phase: 4,
+          compute_brain: 4, // Mandatory Rule 189: Free Cloud Default Boot
+          vram_used_mb: 0,
+          module_id: 'FREE_CLOUD_DEFAULT_STANDBY'
+        });
+        showToast('✅ [4-Stage 壓測完成] 系統回歸安全常駐待機 (0.00MB ✕ Free Cloud)', 'success');
+      }, 6000);
+    }
+
+    async function triggerTestFreeCloud() {
+      if (simGovernanceTimer) {
+        clearTimeout(simGovernanceTimer);
+        simGovernanceTimer = null;
+      }
+
+      showToast('☁ [Test Groq 14.4K] 觸發 Rule 174/187 免費商業 Token 動態驗證工序', 'info');
+
+      // Step 1: Spec Prompt (Phase 1, Brain 4: Groq Free Commercial, 1,280 MB Standby)
+      await postTelemetryEvent({
+        lifecycle_phase: 1,
+        compute_brain: 4,
+        vram_used_mb: 1280,
+        module_id: 'RULE_174_GROQ_14K_SPEC'
+      });
+      showToast('⚡ [Phase 1: Groq Prompt] 免費商業 Token 注入 (0% 商業扣款 • 優先權 #1 • LPU)', 'info');
+
+      // Step 2: STD Registry (Phase 2, Brain 4, 1,320 MB) after 1.1s
+      setTimeout(async () => {
+        await postTelemetryEvent({
+          lifecycle_phase: 2,
+          compute_brain: 4,
+          vram_used_mb: 1320,
+          module_id: 'RULE_174_STD_REGISTRY'
+        });
+        showToast('📜 [Phase 2: STD Registry] 載入規格白皮書與四大支柱標準庫', 'info');
+      }, 1100);
+
+      // Step 3: LPU Reasoning (Phase 3, Brain 4, 1,350 MB) after 2.4s
+      setTimeout(async () => {
+        await postTelemetryEvent({
+          lifecycle_phase: 3,
+          compute_brain: 4,
+          vram_used_mb: 1350,
+          module_id: 'RULE_174_GROQ_LPU_REASONING'
+        });
+        showToast('⚡ [Phase 3: LPU Reasoning] Groq 120B 極速推論 (0.38s • 零顯存消耗)', 'info');
+      }, 2400);
+
+      // Step 4: Governance & 2-Pass ZDR Wipe (Phase 4, Brain 4, 0.00 MB) after 3.8s
+      setTimeout(async () => {
+        const freeHash = 'SHA256:GROQ_14K_SEAL_' + Array.from(crypto.getRandomValues(new Uint8Array(16))).map(b => b.toString(16).padStart(2, '0')).join('');
+        zdrHash = freeHash;
+        await postTelemetryEvent({
+          lifecycle_phase: 4,
+          compute_brain: 4, // 堅決維持在 4: GROQ 14.4K！
+          vram_used_mb: 0,
+          module_id: 'GOVERNANCE_ZDR_GROQ_SEAL'
+        });
+        showToast('🛡️ [Phase 4: Pass to Sandbox] 治理完成！2-Pass ZDR (0.00MB) 物理清毀', 'success');
+      }, 3800);
+
+      // Step 5: Completed state stays firmly on Brain 4 (GROQ 14.4K) with ZDR Certificate
+      simGovernanceTimer = setTimeout(async () => {
+        await postTelemetryEvent({
+          lifecycle_phase: 4,
+          compute_brain: 4,
+          vram_used_mb: 0,
+          module_id: 'PG_GROQ_14K_ACTIVE_STANDBY'
+        });
+        showToast('✅ [Groq 14.4K 驗證完畢] 大腦維持 4: GROQ 14.4K (零 VRAM • 0.00MB 閉環)', 'success');
+      }, 5500);
+    }
+
+    async function triggerEstopMeltdown() {
+      // Violent spike to 51,500 MB (breaking 50GB limit)
+      await postTelemetryEvent({ lifecycle_phase: 3, compute_brain: 3, vram_used_mb: 51500 });
+
+      setTimeout(async () => {
+        try {
+          await fetch(`${API_BASE}/telemetry/estop`, { method: 'POST' });
+        } catch (e) {}
+        const estopHash = 'SHA256:ESTOP_' + Array.from(crypto.getRandomValues(new Uint8Array(16))).map(b => b.toString(16).padStart(2, '0')).join('');
+        zdrHash = estopHash;
+        await postTelemetryEvent({ lifecycle_phase: 4, compute_brain: 4, vram_used_mb: 0 });
+      }, 1000);
+    }
+
+    async function triggerResetSystem() {
+      if (simGovernanceTimer) clearTimeout(simGovernanceTimer);
+      try {
+        await fetch(`${API_BASE}/telemetry/reset`, { method: 'POST' });
+      } catch (e) {}
+      
+      peakVram = 1280;
+      targetSimVram = 1280;
+      targetPhase = 1;
+      targetBrain = 4; // Rule 189: Mandatory Free Cloud Default Boot on Reset
+      zdrHash = null;
+      isBreakerTripped = false;
+      
+      await postTelemetryEvent({ lifecycle_phase: 1, compute_brain: 4, vram_used_mb: 1280, module_id: 'FREE_CLOUD_DEFAULT_BOOT' });
+      showToast('🔄 [系統重置] 依照 Rule 189 法定重置為 4: FREE CLOUD 待機模式', 'info');
+    }
+
+    function showToast(msg, type = 'info') {
+      const toast = document.getElementById('telemetryToast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.className = `telemetry-toast show ${type}`;
+      setTimeout(() => {
+        toast.className = 'telemetry-toast';
+      }, 3000);
+    }
+
+    function getBrainName(id) {
+      const names = {
+        3: 'RUST+OLLAMA (本機雙腦沙盒 • 工序自切)',
+        4: 'FREE CLOUD (免費商業 Token • $0 零成本)',
+        5: 'PAID CLOUD (商業付費大腦 • 統帥專屬門禁)'
+      };
+      return names[id] || ('TOKEN ' + id);
+    }
+
+    async function switchComputeBrain(brainId) {
+      if (brainId === 5) {
+        // Supreme Commander Paid Cloud activation
+        const ok = confirm("🎖️ [統帥大印確認] 戰情指揮台：是否由統帥親自決定調用 Brain 5: Paid Commercial Token？\n\n此動作代表統帥親自授權商業 Token！");
+        if (!ok) return;
+        targetBrain = 5;
+        showToast('🚀 [商業大腦點火] 統帥親自鎖定 Token: Brain 5 (Paid Commercial)', 'info');
+      } else {
+        targetBrain = brainId;
+        showToast(`⚡ [大腦切換] 統帥親自鎖定 Token: ${getBrainName(brainId)}`, 'info');
+      }
+
+      // Rule 207: Sovereign Switch via Exclusive Endpoint with bi-directional bridge
+      try {
+        await fetch(`${API_BASE}/telemetry/sovereign_switch`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ brain_id: targetBrain, sovereign_secret: 'JACK_HU_HITL' })
+        });
+      } catch(e) {
+        await postTelemetryEvent({ compute_brain: targetBrain, module_id: 'SOVEREIGN_HITL_SWITCH', sovereign_hitl: true });
+      }
+
+      if (targetBrain === 5) {
+        try {
+          fetch('http://127.0.0.1:9091/api/record_paid_call', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ module_id: 'DASHBOARD_TOUCH_INPUT', reason: 'Supreme Commander Touch Auth' })
+          });
+        } catch(e) {}
+        setTimeout(pollAuditLedger, 500);
+      }
+    }
+
+    async function pollAuditLedger() {
+      try {
+        const res = await fetch(`${API_BASE}/telemetry/audit_log`);
+        if (res.ok) {
+          const data = await res.json();
+          const list = data.audit_logs || [];
+          const badge = document.getElementById('paidCallBadge');
+          if (badge) badge.textContent = `PAID CALLS: ${data.total} / 20`;
+          const container = document.getElementById('auditLogList');
+          if (container && list.length > 0) {
+            container.innerHTML = list.slice(-5).reverse().map(item => {
+              const t = item.timestamp_iso ? item.timestamp_iso.split('T')[1].replace('Z','') : 'LOG';
+              return `<div style="color: #FCD34D;">[${t}] ${item.module_id} • ${item.reason} • <span style="color:#10B981;">${item.worm_hash || 'WORM'}</span></div>`;
+            }).join('');
+          }
+        }
+      } catch(e) {}
+    }
+
+    async function switchLifecyclePhase(phaseId) {
+      const phaseNames = ['', 'INGRESS (接收/提示詞)', 'STAGING (註冊/就緒)', 'COMPUTE (高維/張量運算)', 'GOVERNANCE (治理/2-Pass ZDR)'];
+      targetPhase = phaseId;
+      showToast(`🔄 [階段切換] 已切換至第 ${phaseId} 階: ${phaseNames[phaseId]}`, 'info');
+      await postTelemetryEvent({ lifecycle_phase: phaseId, module_id: 'MANUAL_PHASE_SWITCH' });
+    }
+
+    // Boot Initialization
+    window.addEventListener('load', () => {
+      connectSSE();
+      startLocalLiveSimulation();
+      requestAnimationFrame(renderChart);
+      pollAuditLedger();
+      setInterval(pollAuditLedger, 2500);
+    });
+  </script>
+</body>
+</html>

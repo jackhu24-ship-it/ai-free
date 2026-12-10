@@ -1,0 +1,18 @@
+[package]
+name = "rust_zero_copy_llm"
+version = "2.0.0"
+edition = "2021"
+authors = ["PHANToM Grid Sovereign Fleet <commander@phantom-grid.internal>"]
+description = "Pure Rust no_std zero-copy inference microkernel & volatile ZDR"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Strictly zero dependencies for pure no_std determinism
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

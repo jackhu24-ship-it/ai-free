@@ -1,0 +1,7 @@
+graph TD
+    Client[Client Workstation / Edge Node] --> Gateway[PHANToM Ingress Router]
+    Gateway --> TrackA[Track A: ASIL-D Lifecycle Runner]
+    Gateway --> TrackB[Track B: Neural Processing Core]
+    TrackA --> Guard[50GB VRAM Hardware Fuse]
+    TrackA --> ZDR[Two-Pass 0xAA->0x00 Memory Purge]
+    TrackB --> Output[Verified Artifact Package]

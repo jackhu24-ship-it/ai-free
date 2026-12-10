@@ -1,0 +1,34 @@
+name: StarChain Milestone 200 Full Release Automation Pipeline
+
+on:
+  push:
+    tags: [ 'v0.4.0*', 'v1.0.0*' ]
+  workflow_dispatch:
+
+jobs:
+  full-stack-governance-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Full Security Hardening & Zero-Vulnerability Gate
+        run: |
+          python tools/coverage_and_quality_gate.py
+
+      - name: Authorize Main-Net Consensus
+        run: |
+          python src/mainnet_consensus_authorizer.py
+
+      - name: Run 5k TPS Performance Benchmark
+        run: |
+          python scripts/run_pbf_performance_bench.py
+
+      - name: Package Vercel & Helm Production Bundles
+        run: |
+          python scripts/package_vercel_charts_v0_4_0.py

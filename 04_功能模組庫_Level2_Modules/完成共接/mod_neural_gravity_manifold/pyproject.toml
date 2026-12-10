@@ -1,0 +1,5 @@
+[project]
+name = "neural_gravity_manifold"
+version = "3.0.0"
+description = "黎曼流形重力場測地線導引與零塞車路由算子"
+requires-python = ">=3.10"

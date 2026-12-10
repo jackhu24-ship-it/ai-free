@@ -1,0 +1,6 @@
+graph TB
+    S0(Idle Standby) --> S1(IngressValidation Spec and Tensor Check)
+    S1 --> S2(StagingExecution Dual Track Code Landed)
+    S2 --> S3(TritonCompute 4D Manifold and Damping Execution)
+    S3 --> S4(GovernanceAudit VRAM Guard and ZDR Verification)
+    S4 --> S5(Production Ready Git Audit Signed)

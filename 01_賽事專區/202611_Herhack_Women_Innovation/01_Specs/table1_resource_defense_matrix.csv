@@ -1,0 +1,6 @@
+Asset,Threshold,Measured,Failsafe_Action,Audit_Status
+GPU_VRAM,<= 50.0GB,28.4GB,Circuit_Breaker_Trip,PASS_OPTIMAL
+Host_DRAM,<= 64.0GB,18.2GB,Dynamic_Chunk_Compression,PASS_OPTIMAL
+CPU_Usage,<= 90.0%,64.2%,Thread_Affinity_Throttle,PASS_OPTIMAL
+ZDR_Residue,== 0.00MB,0.00MB,Two_Pass_Zero_Scrub,PASS_CLEARED
+Network_Egress,== 0 Packets,0,Air_Gapped_Socket_Drop,PASS_ISOLATED

@@ -1,0 +1,27 @@
+graph TD
+    subgraph Phase1 [Phase 1: Force Telemetry Ingress]
+        SENSOR(6-Axis Force Torque Sensor Ingress) --> NONCE(Nonce and VRAM Guard)
+        NONCE --> SRAM_STAGING(Pinned Host-to-Device SRAM Staging)
+    end
+    subgraph Level1 [Level 1: 1.85us Force Triton Kernel]
+        SRAM_STAGING --> TRITON_FORCE(Triton Fused Force Torque Microkernel)
+        TRITON_FORCE --> BANK_GUARD(Zero Bank Conflict Guard)
+    end
+    subgraph Level2 [Level 2: FM-VLA Force Memory Nexus]
+        BANK_GUARD --> FM_ENC(Contact-Rich Force Memory Sequence Encoder)
+        FM_ENC --> PREDICTOR(Future Contact Force Predictor)
+        PREDICTOR --> STIFFNESS(Active Compliance and Stiffness Arbiter)
+    end
+    subgraph Phase3 [Phase 3: 1.35x Kinematic Damping Governor]
+        STIFFNESS --> FORCE_CHK{Contact Torque Over 85Nm?}
+        FORCE_CHK -- Nominal --> DAMP_NOM(Nominal Damping 1.00x)
+        FORCE_CHK -- Violation --> DAMP_ACT(Active Damping Jump 1.35x)
+        DAMP_NOM --> ACTUATION(Robot Actuation Stream)
+        DAMP_ACT --> ACTUATION
+    end
+    subgraph Phase4 [Phase 4: ASIL-D Meltdown and ZDR Vault]
+        ACTUATION --> VRAM_MONITOR{VRAM Over 50GB?}
+        VRAM_MONITOR -- Yes --> HARD_ESTOP(ASIL-D Hardware E-STOP and Power Brake)
+        VRAM_MONITOR -- No --> PURGE(2-Pass ZDR Bitwise Purge 0xAA to 0x00)
+        PURGE --> WORM_VAULT(WORM Audit Receipt Engine PG-RECEIPT-FORCE)
+    end

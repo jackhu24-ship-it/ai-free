@@ -1,0 +1,8 @@
+﻿phase,metric_variable,nominal_spec,critical_limit,action_taken,fallback_protocol
+Phase 1: Ingress,ptp_clock_skew_ms,<= 0.8 ms,> 1.5 ms,啟動動態時空插值重採樣補償,降級為本地最後已知時鐘基準
+Phase 1: Ingress,sensor_frame_jitter_ms,<= 1.0 ms,> 3.0 ms,動態調整環形緩衝讀取指針,啟用前一幀外推預測模型
+Phase 2: Staging,ring_buffer_latency_ms,<= 0.5 ms,> 2.0 ms,拋棄過期歷史特徵幀保持最新窗口,重置無鎖隊列讀寫指針
+Phase 3: Compute,pointcloud_residual_e,e <= 0.05,0.05 < e <= 0.12,注入 1.35x 剛性空間阻尼平滑位姿,採用滑動平均濾波
+Phase 3: Compute,stream_ftti_latency_ms,<= 15.0 ms,> 50.0 ms,觸發硬熔斷抱閘 E-STOP=True 切斷伺服,鎖死驅動切入安全停車態
+Phase 4: Governance,stream_buffer_residual_mb,0.00 MB,> 0.00 MB,執行 0xAA->0x00 雙重覆寫清零強制GC,拋出 CRITICAL 終止進程
+Phase 4: Governance,stream_worm_audit_hash,SHA-256 通過,外部篡改或指紋不符,鎖死控制器匯流排拒絕派發,終止通訊並觸發告警自毀

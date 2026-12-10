@@ -1,0 +1,14 @@
+graph TD
+    A["INGRESS<br/>raw analog spec"] --> B["PHASE 1<br/>schema + finite guard"]
+    B -- invalid --> X["HARD REJECT"]
+    B --> C["PHASE 2 STAGING<br/>VRAM fuse 50GB + vault arena"]
+    C --> D["PHASE 3 COMPUTE<br/>A_ol, A_cl, f_p1, Miller, bisection w_u, PM"]
+    D --> E{"Critic C1 at 33 percent<br/>PM / Q-point / clipping"}
+    E -- unsafe --> F["DAMPING 1.35x<br/>reason recorded"]
+    E -- safe --> G{"Critic C2 at 66 percent"}
+    F --> G
+    G -- unsafe --> F
+    G -- safe --> H["PHASE 4 GOVERNANCE<br/>Pre-ZDR distill + 3-pass wipe"]
+    H --> I["Byte scan residual"]
+    I --> J["WORM receipt + IDLE"]
+    X --> J

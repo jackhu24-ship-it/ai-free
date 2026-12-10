@@ -1,0 +1,15 @@
+graph TD
+    TaskIn([Incoming Multi-Domain Task]) --> Phase1[Phase 1: Single-Track Register Freeze & Scope Gate]
+    Phase1 --> SilentRouter{0-Token Rust Macro / Local Filter?}
+
+    SilentRouter -->|Routine / Deterministic 90%| RustDaemon[Local Rust Silent Daemon: 0 Cloud Tokens]
+    SilentRouter -->|Semantic / Sovereign Decision 10%| OnDemandMount[Phase 2: On-Demand 1-to-2 Module Mount]
+
+    OnDemandMount --> HysteresisCheck[Phase 3: TMR Voter + Hysteresis Fatigue & 50GB VRAM Guard]
+    HysteresisCheck -->|Fatigue Loop >= 3 or VRAM >= 46GB| DampingRebirth[1.35x Rigid Damping / Ephemeral Rebirth]
+    HysteresisCheck -->|Nominal Envelope| ExecuteCore[Execute Bounded Inference <= 1.85us]
+
+    DampingRebirth --> Phase4[Phase 4: Pre-ZDR Zero-PII Distill & 3-Pass ZDR Wipe]
+    ExecuteCore --> Phase4
+    RustDaemon --> Phase4
+    Phase4 --> WORM([WORM SHA-256 Receipt & 0.00 MB Residual])

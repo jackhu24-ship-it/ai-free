@@ -1,0 +1,116 @@
+{
+  "pbr_system_version": "1.0.0",
+  "engine_compatibility": ["Arnold 7.x", "Cycles 4.x", "Unreal Engine 5.4+"],
+  "themes": {
+    "01_FORGE_BLUEPRINT": {
+      "hull_armor": {
+        "material_name": "Cast Gunmetal Iron",
+        "base_color": "#1F2428",
+        "metallic": 0.88,
+        "roughness": 0.42,
+        "anisotropy": 0.15,
+        "normal_depth": "medium_hammered_texture"
+      },
+      "brass_trim": {
+        "material_name": "Antique Imperial Brass",
+        "base_color": "#B45309",
+        "metallic": 0.92,
+        "roughness": 0.28,
+        "anisotropy": 0.35
+      },
+      "furnace_emission": {
+        "material_name": "Superheated Orange Vent",
+        "base_color": "#EA580C",
+        "emission_color": "#FF6D00",
+        "emission_intensity": 12.0
+      }
+    },
+    "02_CRIMSON_VOID": {
+      "hull_armor": {
+        "material_name": "Crimson Anodized Plating",
+        "base_color": "#8B1E24",
+        "metallic": 0.82,
+        "roughness": 0.25,
+        "clearcoat": 0.65
+      },
+      "gold_accents": {
+        "material_name": "Polished Temple Gold",
+        "base_color": "#C89D54",
+        "metallic": 0.95,
+        "roughness": 0.18
+      },
+      "ion_engine": {
+        "material_name": "Cryo-Ion Exhaust Plasma",
+        "base_color": "#A5F3FC",
+        "emission_color": "#38BDF8",
+        "emission_intensity": 18.5
+      }
+    },
+    "03_AURELIAN_FLEET": {
+      "hull_armor": {
+        "material_name": "Sacred Ceramic Nano-Plates",
+        "base_color": "#F8FAFC",
+        "metallic": 0.15,
+        "roughness": 0.12,
+        "subsurface_weight": 0.25,
+        "subsurface_radius": [0.8, 0.6, 0.4]
+      },
+      "baroque_gold": {
+        "material_name": "24K High-Reflectance Gold",
+        "base_color": "#D97706",
+        "metallic": 0.98,
+        "roughness": 0.14
+      },
+      "antimatter_core": {
+        "material_name": "Antimatter Singularity Glow",
+        "base_color": "#38BDF8",
+        "emission_color": "#0284C7",
+        "emission_intensity": 25.0
+      }
+    },
+    "04_SYLVAN_BIOSPHERE": {
+      "hull_armor": {
+        "material_name": "Bionic Ivory Chitin",
+        "base_color": "#FAF8F5",
+        "metallic": 0.10,
+        "roughness": 0.22,
+        "sheen_weight": 0.45
+      },
+      "bio_dome_glass": {
+        "material_name": "Geodesic Nano-Glass",
+        "base_color": "#FAF8F5",
+        "transmission": 0.92,
+        "ior": 1.52,
+        "roughness": 0.05
+      },
+      "chlorophyll_accent": {
+        "material_name": "Bio-Luminescent Emerald",
+        "base_color": "#10B981",
+        "emission_color": "#34D399",
+        "emission_intensity": 9.0
+      }
+    },
+    "05_OBSIDIAN_PLASMA": {
+      "hull_armor": {
+        "material_name": "Matte Obsidian Carbon-Chitin",
+        "base_color": "#111318",
+        "metallic": 0.95,
+        "roughness": 0.16,
+        "anisotropy": 0.45,
+        "anisotropy_rotation": 0.25
+      },
+      "champagne_filigree": {
+        "material_name": "Royal Champagne Relief Gold",
+        "base_color": "#C5A059",
+        "metallic": 0.94,
+        "roughness": 0.20
+      },
+      "rift_plasma": {
+        "material_name": "Violet-Blue Plasma Rift Core",
+        "base_color": "#60A5FA",
+        "emission_color": "#818CF8",
+        "emission_intensity": 30.0
+      }
+    }
+  }
+}

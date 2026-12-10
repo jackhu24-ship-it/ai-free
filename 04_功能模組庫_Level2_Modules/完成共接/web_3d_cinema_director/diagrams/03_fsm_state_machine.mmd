@@ -1,0 +1,19 @@
+stateDiagram-v2
+    [*] --> STATE_STANDBY: System Boots & Cinema Pre-check
+    STATE_STANDBY --> STATE_SHOT1_ESTABLISHING: T=0.0s (Deep Space Warp Exit)
+    STATE_SHOT1_ESTABLISHING --> STATE_SHOT2_HOLOGRAM: T=5.0s (Deck Hologram Low-Angle)
+    STATE_SHOT2_HOLOGRAM --> STATE_SHOT3_FLYBY: T=10.0s (Bridge High-Speed Fly-by)
+    STATE_SHOT3_FLYBY --> STATE_SHOT4_FINALE: T=15.0s (Wingman Barrel Roll Finale)
+    STATE_SHOT4_FINALE --> STATE_RECORD_FINISH: T=20.0s (MediaRecorder Stream Flushed)
+
+    state "Safety Damping State" as DampingState {
+        NominalDamping: Damping Scalar 1.00x
+        RigidDamping: Damping Scalar 1.35x
+        NominalDamping --> RigidDamping: High Dynamic Jitter / Torque > 85Nm
+        RigidDamping --> NominalDamping: Kinematic Trajectory Restored
+    }
+
+    STATE_RECORD_FINISH --> STATE_HARD_ESTOP: VRAM >= 50.0GB Detected
+    STATE_RECORD_FINISH --> STATE_ZDR_PURGE: 60 FPS Exported Successfully
+    STATE_HARD_ESTOP --> STATE_ZDR_PURGE: Emergency Brake & Zeroize
+    STATE_ZDR_PURGE --> [*]: Bitwise Clean (0x00) & WORM Sealed

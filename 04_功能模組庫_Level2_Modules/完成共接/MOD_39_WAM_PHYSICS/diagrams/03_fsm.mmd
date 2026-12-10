@@ -1,0 +1,19 @@
+stateDiagram-v2
+    [*] --> STATE_STANDBY : Boot & System Calibrated
+    
+    STATE_STANDBY --> STATE_INGRESS_PARSING : Frame & State Ingested
+    
+    STATE_INGRESS_PARSING --> STATE_MENTAL_ROLLOUT : State Validated
+    STATE_INGRESS_PARSING --> STATE_EMERGENCY_ESTOP : Ingress Boundary Violated
+    
+    STATE_MENTAL_ROLLOUT --> STATE_COLLISION_VERIFY : 50 Latent Steps Simulated
+    
+    STATE_COLLISION_VERIFY --> STATE_ACTION_DISPATCH : All 50 Steps Safe (0 Collisions)
+    STATE_COLLISION_VERIFY --> STATE_DAMPED_BRAKE : Collision Detected / Constraint Breach
+    
+    STATE_DAMPED_BRAKE --> STATE_GOVERNANCE_ZDR : 1.35x Damping Applied
+    STATE_ACTION_DISPATCH --> STATE_GOVERNANCE_ZDR : Action Sent (Latency <= 1.85us)
+    
+    STATE_EMERGENCY_ESTOP --> STATE_GOVERNANCE_ZDR : Hard Meltdown Trip
+    
+    STATE_GOVERNANCE_ZDR --> STATE_STANDBY : 2-Pass ZDR Complete (0.00MB) & WORM Sealed

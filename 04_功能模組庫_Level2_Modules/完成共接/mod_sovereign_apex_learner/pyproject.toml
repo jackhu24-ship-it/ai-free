@@ -1,0 +1,6 @@
+[project]
+name = "mod-sovereign-apex-learner"
+version = "1.0.0"
+description = "Sovereign Apex Self-Evolving Learning and Zero-Residue Governance Core (SS-TIER)"
+requires-python = ">=3.9"
+dependencies = []

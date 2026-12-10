@@ -1,0 +1,62 @@
+{
+  "suite_id": "PG-MOD-CAD-SOVEREIGN-SUITE",
+  "version": "2.0.0",
+  "status": "ASIL_D_PIPELINE_SUCCESS",
+  "stages": {
+    "stage1_inspection": {
+      "drawing_name": "PG-SOVEREIGN-CHASSIS-WIRE-ASSY",
+      "overall_status": "PASSED_ASIL_D_INSPECTION",
+      "fits_count": 3,
+      "roughness_count": 2,
+      "gdt_frames_count": 3
+    },
+    "stage2_routing": {
+      "orthogonal_accuracy": "PASS (Zero 89.98 deg Skew)",
+      "corner_closure": "PASS (FILLET R=0 Non-Linear Gap Defense)",
+      "polyline_integrity": "PASS (Continuous PLINE Standard)"
+    },
+    "stage3_bom": {
+      "total_items": 3,
+      "items": [
+        {
+          "item_no": 1,
+          "part_no": "PN-1001",
+          "name": "Main Harness Bracket",
+          "qty": 1,
+          "material": "SUS304"
+        },
+        {
+          "item_no": 2,
+          "part_no": "PN-2004",
+          "name": "Chassis Mount Bushing",
+          "qty": 4,
+          "material": "AL6061-T6"
+        },
+        {
+          "item_no": 3,
+          "part_no": "PN-3012",
+          "name": "High-Voltage Cable Clip",
+          "qty": 12,
+          "material": "PA66-GF30"
+        }
+      ]
+    },
+    "stage4_layout_export": {
+      "jobs_processed": 1,
+      "generated_files": {
+        "lisp": "C:\\Users\\user\\.gemini\\antigravity\\worktrees\\260803_opencode\\lets_get_started\\02_模組專區_Level2_CommonModules\\cad_modules\\PG_MOD_CAD_SOVEREIGN_SUITE\\output\\batch_layout_setup.lsp",
+        "script": "C:\\Users\\user\\.gemini\\antigravity\\worktrees\\260803_opencode\\lets_get_started\\02_模組專區_Level2_CommonModules\\cad_modules\\PG_MOD_CAD_SOVEREIGN_SUITE\\output\\batch_plot.scr"
+      },
+      "safety_checks": {
+        "psltscale_enforced": 1,
+        "display_locked_enforced": true,
+        "defpoints_layer_enforced": true
+      }
+    }
+  },
+  "security": {
+    "zdr_status": "CLEARED (0.00MB Residual)",
+    "vram_limit": "50GB Hardware Guard PASS"
+  },
+  "master_worm_seal": "47732eb9274fabd88a04e2a869a279abc2f7f662e49dbe2837a4329c6529d40f"
+}

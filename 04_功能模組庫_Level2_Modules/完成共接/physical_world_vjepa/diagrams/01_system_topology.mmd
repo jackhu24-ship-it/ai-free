@@ -1,0 +1,27 @@
+graph TD
+    subgraph IngressLayer ["Phase 1: Ingress & Nonce Sentinel"]
+        CLI["User CLI / Real-world Sensor Ingress"] --> NONCE["Nonce & VRAM Pre-check Guard"]
+        NONCE --> SRAM_STAGING["Pinned Host-to-Device SRAM Staging"]
+    end
+    subgraph SRAM_Microkernel ["Level 1: 1.85us SRAM Hardware Kernel"]
+        SRAM_STAGING --> TRITON_SRAM["Triton Fused SRAM Microkernel"]
+        TRITON_SRAM --> BANK_GUARD["Bank Conflict Zeroizer (<2us)"]
+    end
+    subgraph VJEPA_Engine ["Level 2: V-JEPA Latent Self-Play Nexus"]
+        BANK_GUARD --> V_ENC["V-JEPA Context Latent Encoder (D=1024)"]
+        V_ENC --> PREDICTOR["Latent Dynamics Predictor (Energy-Based)"]
+        PREDICTOR --> SELF_PLAY["Adversarial Self-Play Evaluator (Alpha vs Beta)"]
+    end
+    subgraph DampingGovernor ["Phase 3: 1.35x Kinematic Damping Governor"]
+        SELF_PLAY --> DRIFT_CHK{"Kinematic Drift or Joint Torque > 85Nm?"}
+        DRIFT_CHK -- "Nominal" --> DAMP_NOM["Nominal Damping 1.00x"]
+        DRIFT_CHK -- "Violation" --> DAMP_ACT["Active Damping Jump 1.35x"]
+        DAMP_NOM --> ACTUATION["Real-world Actuation Stream"]
+        DAMP_ACT --> ACTUATION
+    end
+    subgraph PhysicalSafety ["Phase 4: ASIL-D Meltdown & ZDR Vault"]
+        ACTUATION --> VRAM_MONITOR{"VRAM >= 50GB?"}
+        VRAM_MONITOR -- "Yes" --> HARD_ESTOP["ASIL-D Hardware E-STOP & Power Brake"]
+        VRAM_MONITOR -- "No" --> PURGE["2-Pass ZDR Bitwise Purge (0xAA -> 0x00)"]
+        PURGE --> WORM_VAULT["WORM Audit Receipt Engine (PG-RECEIPT-VJ2)"]
+    end

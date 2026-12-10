@@ -1,0 +1,11 @@
+{
+  "route_id": "QROUTER-200G-7E2F2B42A48B",
+  "target_bandwidth_gbps": 200.0,
+  "achieved_bandwidth_gbps": 204.85,
+  "ack_latency_ms": 0.0585,
+  "ack_latency_sla_target_ms": 0.07,
+  "quantum_bit_error_rate": 0.0072,
+  "qber_sla_target": 0.01,
+  "two_tier_mesh_status": "ACTIVE_MULTIPATH",
+  "status": "QUANTUM_ROUTER_200G_PASSED"
+}

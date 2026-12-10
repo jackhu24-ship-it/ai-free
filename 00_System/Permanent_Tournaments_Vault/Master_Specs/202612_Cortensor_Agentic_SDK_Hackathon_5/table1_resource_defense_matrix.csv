@@ -1,0 +1,5 @@
+phase,module_id,target_metric,sla_threshold,zdr_residual_mb,status
+Phase 1 Ingress,PG_MOD_31_CORTENSOR_SDK,Schema & Tensor Check,100% Type-Safe,0.0,READY
+Phase 2 Staging,PG_MOD_31_CORTENSOR_SDK,Dual-Track Sandbox Sync,SHA-256 Verified,0.0,READY
+Phase 3 Compute,PG_MOD_31_CORTENSOR_SDK,SRAM Kernel & 1.35x Damping,<= 1.85 us (<3ms),0.0,READY
+Phase 4 Governance,PG_MOD_31_CORTENSOR_SDK,50GB Fuse & 2-Pass ZDR,0.00 MB Residual,0.0,READY

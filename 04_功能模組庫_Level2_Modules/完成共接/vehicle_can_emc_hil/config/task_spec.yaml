@@ -1,0 +1,12 @@
+module_id: PG-MOD-46-VEHICLE-CAN-EMC-HIL
+name: Vehicle Can Emc Hil
+domain: EDGE_PHYSICS
+tier: LEVEL-2-SOVEREIGN-OPERATOR
+drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\vehicle_can_emc_hil
+hard_gates:
+  latency_us: 1.85
+  vram_gb: 50.0
+  damping: 1.35
+  zdr_passes: 3
+global_setting: true
+global_skill: vehicle-can-emc-hil

@@ -1,0 +1,15 @@
+graph LR
+    PhysFeedback[Physical Telemetry Stream] --> ResCheck{Physical Residual >= 3-Sigma?}
+    ResCheck -->|Nominal| NominalDrive[Execute Nominal Microsecond Drive]
+    ResCheck -->|Over-Limit| LoRATrain[Activate Edge Physics-LoRA Online Training]
+
+    LoRATrain --> LossCheck{LoRA Self-Learning Loss < 0.05?}
+    LossCheck -->|Converged| HotPatch[Actuator Mounts Antibody, Reconstructs Vector Self-Healing]
+    LossCheck -->|Diverged| ApplyDamping[Apply 1.35x Rigid Physical Damping & Derating]
+    
+    HotPatch --> EstopGuard{Electrical Short OR Mechanical Seizure?}
+    ApplyDamping --> EstopGuard
+    EstopGuard -->|Nominal| OutputSafe[Drive Hardware Closed-Loop]
+    EstopGuard -->|Fatal Fault| E_STOP[ASIL-D Physical Hard E-STOP]
+    E_STOP --> WIPE[2-Pass 0xAA -> 0x00 Physical Purge]
+    WIPE --> SignReceipt[Sign WORM-HEAL Audit Receipt: 0.00MB Residual]

@@ -1,0 +1,84 @@
+{
+  "module_id": "PG-MOD-88-HALLUCINATION-GUARD",
+  "alias": "MOD_AI_HALLUCINATION_GUARD_V3_SS",
+  "version": "v3.0-SS",
+  "cert_version": "v3.0-SS",
+  "issued_utc": "20261206T021108Z",
+  "do254": {
+    "level": "DAL-A",
+    "technique": "TMR_TRIPLE_REDUNDANT_VOTE",
+    "fault_injection": {
+      "votes": [
+        true,
+        true,
+        false
+      ],
+      "expected_result": true
+    },
+    "vote": {
+      "votes": [
+        true,
+        true,
+        false
+      ],
+      "result": true,
+      "agreement": 0.6667,
+      "fault_detected": true,
+      "divergent_channels": [
+        "C_provenance"
+      ],
+      "latches": {
+        "A_pattern": 0,
+        "B_numeric": 0,
+        "C_provenance": 1
+      },
+      "technique": "DO-254 DAL-A TMR_TRIPLE_REDUNDANT_VOTE"
+    },
+    "pass": true
+  },
+  "iso26262": {
+    "asil": "ASIL-D",
+    "fmeda": {
+      "asil": "ASIL-D",
+      "total_fit": 48.0,
+      "lambda_spf_fit": 0.339,
+      "lambda_latent_fit": 4.19,
+      "spfm_percent": 99.29,
+      "lfm_percent": 91.27,
+      "pmhf_fit": 4.529,
+      "spfm_pass": true,
+      "lfm_pass": true,
+      "pmhf_pass": true,
+      "pass": true
+    },
+    "pass": true
+  },
+  "traceability": {
+    "direction": "BIDIRECTIONAL",
+    "rtm": {
+      "requirements": 12,
+      "forward_coverage_percent": 100.0,
+      "backward_coverage_percent": 100.0,
+      "forward_gaps": [],
+      "backward_orphans": [],
+      "pass": true
+    },
+    "pass": true
+  },
+  "anti_seu": {
+    "execution_gate": {
+      "mode": "SIL_MOCK",
+      "hil_ack": false,
+      "armed": true,
+      "modes_supported": [
+        "SIL_MOCK",
+        "HIL_PHYSICAL"
+      ],
+      "action": "PASS"
+    },
+    "pass": true
+  },
+  "pass": true,
+  "certificate_sha256": "aab8565613a4c69459517f5ef4c602cd2a7c53f3163ee616ef5b7c22b86687f2",
+  "certificate_id": "CERT-PG88V3-AAB8565613A4C694"
+}

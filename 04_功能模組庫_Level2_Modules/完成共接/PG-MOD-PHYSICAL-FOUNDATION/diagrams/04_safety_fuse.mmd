@@ -1,0 +1,10 @@
+graph LR
+    PhysData[Physical Telemetry Stream] --> HWLimit{Jitter <= 50us AND Temp <= 85C?}
+    HWLimit -->|Normal| Relay[Direct Feed to Rust Real-Time Bus]
+    HWLimit -->|Over-Limit| ApplyDamping[Apply 1.35x Physical Damping]
+    ApplyDamping --> HWLimit
+
+    Relay --> AbortCheck{Fatal Short-Circuit OR Loss-of-Signal?}
+    AbortCheck -->|Yes| HardTrip[ASIL-D Hardware E-STOP]
+    HardTrip --> WIPE[2-Pass 0xAA -> 0x00 Physical Purge]
+    WIPE --> Audit[Sign WORM-PHYSICAL Audit Receipt]

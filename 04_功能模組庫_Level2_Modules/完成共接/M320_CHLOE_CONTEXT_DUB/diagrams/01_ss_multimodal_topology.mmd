@@ -1,0 +1,15 @@
+graph TD
+    subgraph Ingress[Tri-stream ingress]
+        V[Visual cues: distance / expression, supplied by upstream extractor] --> FUSE[Aligned cue tensor]
+        A[Audio cues: F0, rate, pauses, supplied by upstream extractor] --> FUSE
+        T[Transcript / whitepaper] --> FUSE
+    end
+    FUSE --> MEM[(Persistent cross-episode relation graph JSON)]
+    MEM --> P1[Pass-1: hierarchy from ranks, else remembered relation, human pin wins]
+    P1 --> K[SS kernel: register bias x irony relaxation x syllable penalty]
+    K --> GATE{confidence}
+    GATE -->|ok| OUT[SRT <=28 chars / ASCII official]
+    GATE -->|<=8 percent| HUD[HUD amber gate]
+    HUD -->|human correction| PIN[pin register, persist, recompute pair]
+    PIN -.-> K
+    OUT --> ZDR[3-pass ZDR 0xAA, 0x55, 0x00]

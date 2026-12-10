@@ -1,0 +1,31 @@
+﻿graph TD
+    subgraph L0_Telemetry_Feeds["[L0: 遙測數據流輸入 (Telemetry Feeds)]"]
+        Orch_Feed["Nexus 調度大腦遙測<br/>(Latency / Skew / VRAM)"]
+        Critic_Feed["Critic 幾何仲裁遙測<br/>(Damping / e-residual)"]
+        ASIL_Feed["ASIL-D 看門狗狀態<br/>(E-STOP / FTTI / ZDR)"]
+    end
+
+    subgraph L1_TUI_Engine["[L1: TUI 核心雙緩衝與防爆幾何排版]"]
+        Canvas_Buffer["零拷貝 ANSI 終端畫布<br/>(Double Buffering Canvas)"]
+        Layout_Engine["華爾街暗夜三欄佈局引擎<br/>(Left:系統 / Mid:波形 / Right:告警)"]
+        Geometry_Guard["§3.3 幾何天條哨兵<br/>(覆蓋率 >= 86.4% / 銘牌淨空)"]
+    end
+
+    subgraph L2_Rendering["[L2: 終端原生渲染層 (Terminal Render)]"]
+        ANSI_Parser["24-bit TrueColor 色彩映射<br/>(Neon Cyan / Gold / Crimson)"]
+        Flicker_Filter["無閃爍行重繪差分器<br/>(Dirty Rows Differential Scrubber)"]
+    end
+
+    subgraph L3_Presentation["[L3: 終端即時呈象與互動]"]
+        CLI_Console["Windows Terminal / VS Code CLI<br/>(80x24 / 120x40 自適應流體網格)"]
+    end
+
+    Orch_Feed --> Canvas_Buffer
+    Critic_Feed --> Canvas_Buffer
+    ASIL_Feed --> Canvas_Buffer
+
+    Canvas_Buffer --> Layout_Engine
+    Layout_Engine --> Geometry_Guard
+    Geometry_Guard --> ANSI_Parser
+    ANSI_Parser --> Flicker_Filter
+    Flicker_Filter --> CLI_Console

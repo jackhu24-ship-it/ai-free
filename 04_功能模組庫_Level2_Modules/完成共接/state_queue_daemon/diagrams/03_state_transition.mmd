@@ -1,0 +1,22 @@
+stateDiagram-v2
+    [*] --> HUD_STANDBY : Boot Tri-Brain & Open 7-Inch Frameless App Window
+    HUD_STANDBY --> TIER1_EXECUTION : Touch Ignite / External Webhook Event
+
+    state TIER1_EXECUTION {
+        [*] --> Rust_Ollama_Compute
+        Rust_Ollama_Compute --> Local_Retry : Gate Failed (Retry 1 of 2)
+        Local_Retry --> Rust_Ollama_Compute : Self-Healed Locally ($0)
+        Rust_Ollama_Compute --> Damping_Engaged : Current > 180A / Torque > 85Nm / VRAM >= 48GB
+        Damping_Engaged --> Rust_Ollama_Compute : Apply 1.35x Rigid Damping (< 1.85us)
+    }
+
+    TIER1_EXECUTION --> TIER3_PAID_ESCALATION : Retries >= 2 or Complexity >= 0.80
+    TIER1_EXECUTION --> PRE_ZDR_DISTILL : Nominal Pass (Confidence >= 0.95)
+    TIER3_PAID_ESCALATION --> PRE_ZDR_DISTILL : Cloud Audit Confidence >= 0.95
+    TIER3_PAID_ESCALATION --> SOVEREIGN_HITL_LOCK : Confidence < 0.95 (8% Commander Gate)
+
+    SOVEREIGN_HITL_LOCK --> PRE_ZDR_DISTILL : Commander Taps [Approve] on 7-Inch HUD
+    SOVEREIGN_HITL_LOCK --> ZDR_EMERGENCY_PURGE : Commander Taps [Reject] or Loop >= 5
+
+    PRE_ZDR_DISTILL --> ZDR_EMERGENCY_PURGE : Save Distilled Skill & Execute 0xAA->0x00
+    ZDR_EMERGENCY_PURGE --> [*] : 0.00 MB Residual & WORM Receipt Displayed on HUD

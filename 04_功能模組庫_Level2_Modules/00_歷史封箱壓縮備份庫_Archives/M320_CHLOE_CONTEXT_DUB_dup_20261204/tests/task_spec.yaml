@@ -1,0 +1,19 @@
+module: M320_CHLOE_CONTEXT_DUB
+version: 1.1.0
+gates:
+  kernel_latency_us: 1.85        # enforced only when backend == triton-cuda
+  vram_fuse_gb: 50.0
+  zdr_residual_bytes: 0
+  human_gate_ratio_max: 0.08
+  subtitle_line_max_chars: 28
+scenarios:
+  - id: GOLDEN_PATH_HIERARCHY
+    ranks: {Father_40yo: 5, Daughter_10yo: 1}
+    expect: {register_daughter_to_father: HONORIFIC_STRICT, register_father_to_daughter: CASUAL_BANMAL}
+  - id: HACKATHON_STRICT_ASCII
+    official_ascii_only: true
+    expect: {ascii_only: true}
+  - id: RANK_INVERSION_CHAOS
+    note: junior speaks casually to senior with ambiguous double meaning; must land in the Human Gate
+  - id: GATE_QUOTA_OVERFLOW
+    note: more risky lines than the 8% quota; overflow must be reported, never hidden

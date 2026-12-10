@@ -1,0 +1,7 @@
+graph TD
+    Drawing["AutoCAD 實體圖面 (*.dwg / *.dxf)"] --> Step1["第 1 階：查閱圖框與標題欄 (Title Block)"]
+    Step1 --> Step2["第 2 階：檢視圖層與物件結構 (Layers)"]
+    Step2 --> Step3["第 3 階：區分模型與配置空間 (Model vs. Layout)"]
+    Step3 --> Step4["第 4 階：閱讀技術備註與規範 (General Notes)"]
+    Step4 --> Step5["第 5 階：核對尺寸標註與零組件表 (Dimensions & BOM)"]
+    Step5 --> AuditPass["ASIL-D 審計放行 + WORM SHA-256 + ZDR 0.00MB"]

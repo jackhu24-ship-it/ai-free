@@ -1,0 +1,4 @@
+# Python bytecode caches (never ship compiled artifacts)
+__pycache__/
+*.pyc
+*.pyo

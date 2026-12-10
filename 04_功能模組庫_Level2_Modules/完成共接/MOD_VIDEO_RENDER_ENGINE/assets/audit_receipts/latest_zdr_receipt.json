@@ -1,0 +1,15 @@
+{
+  "timestamp_utc": "2026-12-03T16:26:08.581689+00:00",
+  "module": "MOD_VIDEO_RENDER_ENGINE",
+  "standard": "STD-VIDEO-v4.0 + v5.3.0-SKELETON-PALETTE",
+  "contest_track": "security_chaos_redblue",
+  "bound_skeleton_palette": "SKIN_SECURITY_CRIMSON",
+  "master_resolution": "2560x1440",
+  "scenes_processed": 5,
+  "avg_metadata_latency_us": 8.12,
+  "vram_peak_gb": 18.2,
+  "damping_factor": 1.35,
+  "zdr_residual_mb": 0.0,
+  "zdr_wipe_status": "VERIFIED_0xAA_TO_0x00",
+  "sha256_digest": "8bf0cae4b21a6fec2bda1291caf2cc65c219deeb6520e6b59bf6aa78762ca8c3"
+}

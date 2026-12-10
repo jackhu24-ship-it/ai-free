@@ -1,0 +1,34 @@
+module_identification:
+  module_id: "PG-MOD-SS-NEXUS-GENESIS"
+  drawer_name: "phantom_ss_nexus_genesis"
+  tier: "SS-TIER-COMPLETE"
+  hardware_mode: "SIL_MOCK"  # Switch to HIL_PHYSICAL when real CAN/MCU board is attached
+
+sovereign_parameters:
+  max_reasoning_loops: 5
+  vram_warn_gb: 48.0
+  vram_meltdown_gb: 50.0
+  max_safe_torque_nm: 85.0
+  max_safe_current_a: 180.0
+  max_reflex_latency_us: 1.85
+  rigid_damping_scalar: 1.35
+  max_payback_months: 18.0
+  zdr_residual_target_mb: 0.00
+
+table_1_defense_matrix:
+  - stage: "Phase 1: Ingress (Routing, Tool Genesis & Anti-Regression Customs)"
+    metrics: "loop_count < 5, capability_dedup, sticky_session_lock"
+    hard_gate: "Reject duplicate capability tags & runaway loops >= 5"
+    recovery: "Auto-synthesize missing tool in sandbox & hot-mount via MCP"
+  - stage: "Phase 2: Staging (MCP 1-to-1 Isolation & 2049 Aftermarket ROI)"
+    metrics: "torque <= 85.0 Nm, payback_months <= 18.0"
+    hard_gate: "Block over-torque commands & unprofitable heavy-capex plans"
+    recovery: "Engage 1.35x damping or reject non-compliant commercial specs"
+  - stage: "Phase 3: Compute (Sub-1.85us Reflex & In-SRAM Physics-LoRA)"
+    metrics: "latency <= 1.85 us, VRAM < 50.0 GB, residual <= 0.05"
+    hard_gate: "Immediate PWM cutoff on >180A surge or >=50GB VRAM"
+    recovery: "1.35x rigid damping & <=2MB SRAM LoRA online self-healing"
+  - stage: "Phase 4: Governance (Pre-ZDR Skill Distillation & 2-Pass Wipe)"
+    metrics: "0xAA -> 0x00 memory overwrite, SHA-256 WORM receipt"
+    hard_gate: "Strict 0.00 MB sensitive data residual"
+    recovery: "Strip PII into abstract skill rules before physical wipe"

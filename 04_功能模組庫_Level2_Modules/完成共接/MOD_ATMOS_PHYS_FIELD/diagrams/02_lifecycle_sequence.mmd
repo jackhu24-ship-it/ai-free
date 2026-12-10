@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    participant Caller as PHANToM Grid Orchestrator
+    participant Runner as Track A Lifecycle Runner
+    participant Kernel as Track B Physics Kernel
+    participant ZDR as Phase 4 ZDR Governor
+
+    Caller->>Runner: Submit Atmospheric State Tensors
+    Runner->>Runner: Phase 1 Ingress Physical Bounds Check
+    Runner->>Runner: Phase 2 Verify VRAM <= 51,200 MB
+    Runner->>Kernel: Phase 3 Compute Transmittance, Drag & Friction Mu
+    alt Wind Speed > 55.0 m/s
+        Kernel-->>Runner: Engage 1.35x Damping Scalar
+    else Wind Speed <= 55.0 m/s
+        Kernel-->>Runner: Return Nominal 1.0x Coupling
+    end
+    Runner->>ZDR: Phase 4 2-Pass Overwrite (0xAA -> 0x00)
+    ZDR-->>Caller: Emit Physics Tensors + 0.00MB WORM Receipt

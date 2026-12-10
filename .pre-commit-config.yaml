@@ -1,0 +1,31 @@
+﻿repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.9.0
+    hooks:
+      - id: ruff
+        args: [--fix]
+        files: ^(tests/|ai/|bridge/)
+      - id: ruff-format
+        files: ^(tests/|ai/|bridge/)
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.14.0
+    hooks:
+      - id: mypy
+        args: [--ignore-missing-imports]
+        files: ^(tests/|ai/|bridge/)
+
+  - repo: local
+    hooks:
+      - id: handoff-integrity-guard
+        name: handoff integrity guard (no section loss / PITFALL-111)
+        entry: python scripts/handoff_guard.py --check-git
+        language: system
+        files: ^handoff\.md$
+        pass_filenames: false
+      - id: constitution-integrity-guard
+        name: constitution marker guard (no rule clause loss / PITFALL-115)
+        entry: python scripts/handoff_guard.py --check-constitution
+        language: system
+        files: ^AGENTS\d*\.md$
+        pass_filenames: false

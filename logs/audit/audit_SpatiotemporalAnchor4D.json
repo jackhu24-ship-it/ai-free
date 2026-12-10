@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-10-07T17:03:29.939151Z",
+  "module": "SpatiotemporalAnchor4D",
+  "zdr_verified": true,
+  "sha256_fingerprint": "eeaa2f74d69da957273d48930a165504235bfb4f7bbf35930a8566f6b8422fc8",
+  "output_shape": [
+    2,
+    5,
+    64
+  ],
+  "output_dtype": "torch.float32",
+  "metrics": {
+    "raw_curvature": 0.00048828125,
+    "ema_residual": 0.0001464843808207661,
+    "is_damped": 0.0,
+    "is_fallback": 0.0,
+    "damping_applied": 1.0,
+    "fallback_counter": 0.0,
+    "needs_reinit": 0.0,
+    "det_error_max": 0.0
+  }
+}

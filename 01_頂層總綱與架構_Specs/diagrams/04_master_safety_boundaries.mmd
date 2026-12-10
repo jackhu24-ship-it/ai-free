@@ -1,0 +1,7 @@
+graph LR
+    Command["推論提示詞 / 矢量流"] -->|Borrow Checker Guard| Limit{"記憶體洩漏與限制檢查?"}
+    Limit -->|Safe| Execute["執行純 Rust SIMD 推論"]
+    Limit -->|Violation| Emergency["觸發硬熔斷電路斷開 (ASIL-D E-STOP)"]
+    Emergency --> WIPE["執行 2-Pass ZDR Secure Wipe (0.00MB Residual)"]
+    Execute --> Audit["簽署 WORM-RUST-ZDR 加密收執"]
+    WIPE --> Audit

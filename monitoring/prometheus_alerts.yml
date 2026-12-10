@@ -1,0 +1,20 @@
+groups:
+  - name: telemetry-6g-alerts
+    rules:
+      - alert: HighPacketLossRatio
+        expr: telemetry_packet_loss_ratio > 0.0001
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "6G NLOS Telemetry High Packet Loss Detected"
+          description: "Packet loss ratio exceeds 0.01% on node {{ $labels.instance }}."
+
+      - alert: HighDopplerJitterResidual
+        expr: telemetry_jitter_residual_ns > 1.50
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Doppler Clock Jitter Residual Exceeds Threshold"
+          description: "Jitter residual is {{ $value }} ns (limit: 1.50 ns) on Lunar-L2 link."

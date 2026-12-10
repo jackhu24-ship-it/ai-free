@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070A12"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="boxGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect x="20" y="20" width="1240" height="680" rx="12" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Title Safe Area Header -->
+  <text x="60" y="65" font-family="monospace, sans-serif" font-size="24" font-weight="bold" fill="#00F0FF" filter="url(#glow)">[CHART 01] SYSTEM TOPOLOGY &amp; DUAL-BRAIN FLOW</text>
+  <text x="60" y="92" font-family="sans-serif" font-size="13" fill="#94A3B8">PHANToM Grid SSOT Architecture | ASIL-D STO | &lt;=1.85us Spinal Reflex | 2-Pass ZDR</text>
+
+  <!-- Phase 1: Sensory Ingress -->
+  <rect x="60" y="130" width="260" height="230" rx="8" fill="url(#boxGrad)" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="80" y="165" font-family="sans-serif" font-size="16" font-weight="bold" fill="#38BDF8">Phase 1: Ingress (1000Hz)</text>
+  <text x="80" y="195" font-family="sans-serif" font-size="12" fill="#E2E8F0">Sensors: Current / Resolvers</text>
+  <text x="80" y="215" font-family="sans-serif" font-size="12" fill="#E2E8F0">6-DOF Torque / IMU / Thermal</text>
+  <path d="M 190 230 L 190 260" stroke="#00F0FF" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="75" y="270" width="230" height="70" rx="6" fill="#1E1B4B" stroke="#818CF8" stroke-width="1"/>
+  <text x="90" y="295" font-family="sans-serif" font-size="12" font-weight="bold" fill="#A5B4FC">Spinal Reflex Gate (&lt;=1.85us)</text>
+  <text x="90" y="315" font-family="sans-serif" font-size="11" fill="#CBD5E1">Torque &gt; 85Nm | Tilt &gt; 35deg</text>
+
+  <!-- Emergency Reflex Branch -->
+  <path d="M 305 305 L 360 305" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="4,4"/>
+  <rect x="360" y="275" width="220" height="60" rx="6" fill="#450A0A" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="375" y="300" font-family="sans-serif" font-size="13" font-weight="bold" fill="#FCA5A5">Spinal E-STOP (&lt;=1.85us)</text>
+  <text x="375" y="320" font-family="sans-serif" font-size="11" fill="#FECACA">PWM Cutoff &amp; 1.35x Damping</text>
+
+  <!-- Phase 2 & 3: Dual-Brain & LoRA Loop -->
+  <rect x="620" y="130" width="340" height="420" rx="8" fill="url(#boxGrad)" stroke="#10B981" stroke-width="1.5"/>
+  <text x="640" y="165" font-family="sans-serif" font-size="16" font-weight="bold" fill="#34D399">Phase 2 &amp; 3: Dual-Brain &amp; Self-Healing</text>
+
+  <rect x="640" y="185" width="300" height="70" rx="6" fill="#064E3B" stroke="#059669" stroke-width="1"/>
+  <text x="655" y="210" font-family="sans-serif" font-size="13" font-weight="bold" fill="#6EE7B7">System 2 World Model (1-5Hz)</text>
+  <text x="655" y="230" font-family="sans-serif" font-size="11" fill="#A7F3D0">Predicts State y_hat(t) &amp; Subgoal Embeddings</text>
+
+  <rect x="640" y="275" width="300" height="70" rx="6" fill="#0F766E" stroke="#0D9488" stroke-width="1"/>
+  <text x="655" y="300" font-family="sans-serif" font-size="13" font-weight="bold" fill="#5EEAD4">System 1 Diffusion Policy (50Hz)</text>
+  <text x="655" y="320" font-family="sans-serif" font-size="11" fill="#99F6E4">8-Step Action Chunking &amp; Real-Time Denoising</text>
+
+  <rect x="640" y="365" width="300" height="80" rx="6" fill="#78350F" stroke="#D97706" stroke-width="1"/>
+  <text x="655" y="390" font-family="sans-serif" font-size="13" font-weight="bold" fill="#FDE68A">Edge Physics-LoRA (r=4, alpha=8)</text>
+  <text x="655" y="410" font-family="sans-serif" font-size="11" fill="#FEF3C7">In-SRAM Online Fine-Tune (Loss &lt; 0.05)</text>
+  <text x="655" y="428" font-family="sans-serif" font-size="11" fill="#FBBF24">Hot-Swap Feedforward Self-Healing Output</text>
+
+  <rect x="640" y="465" width="300" height="65" rx="6" fill="#1E293B" stroke="#64748B" stroke-width="1"/>
+  <text x="655" y="490" font-family="sans-serif" font-size="13" font-weight="bold" fill="#E2E8F0">Microsecond Edge Actuator</text>
+  <text x="655" y="510" font-family="sans-serif" font-size="11" fill="#94A3B8">Clarke/Park FOC &amp; Closed-Loop Closed</text>
+
+  <!-- Phase 4: Governance -->
+  <rect x="1000" y="130" width="220" height="420" rx="8" fill="url(#boxGrad)" stroke="#A855F7" stroke-width="1.5"/>
+  <text x="1015" y="165" font-family="sans-serif" font-size="15" font-weight="bold" fill="#C084FC">Phase 4: Governance</text>
+
+  <rect x="1015" y="200" width="190" height="110" rx="6" fill="#3B0764" stroke="#9333EA" stroke-width="1"/>
+  <text x="1025" y="228" font-family="sans-serif" font-size="12" font-weight="bold" fill="#E9D5FF">2-Pass ZDR Purge</text>
+  <text x="1025" y="250" font-family="sans-serif" font-size="11" fill="#DDD6FE">Pass 1: 0xAA Overwrite</text>
+  <text x="1025" y="270" font-family="sans-serif" font-size="11" fill="#DDD6FE">Pass 2: 0x00 Purge</text>
+  <text x="1025" y="292" font-family="sans-serif" font-size="12" font-weight="bold" fill="#34D399">Residual: 0.00 MB PASS</text>
+
+  <rect x="1015" y="330" width="190" height="90" rx="6" fill="#1E1B4B" stroke="#6366F1" stroke-width="1"/>
+  <text x="1025" y="358" font-family="sans-serif" font-size="12" font-weight="bold" fill="#C7D2FE">WORM Audit Vault</text>
+  <text x="1025" y="380" font-family="sans-serif" font-size="11" fill="#E0E7FF">SHA-256 Tamper-Proof</text>
+  <text x="1025" y="402" font-family="sans-serif" font-size="11" fill="#A5B4FC">WORM-EMBODIED-SYNAPSE</text>
+
+  <!-- Connectors -->
+  <path d="M 320 200 L 620 200" stroke="#38BDF8" stroke-width="2" stroke-dasharray="3,3"/>
+  <path d="M 580 305 L 620 305" stroke="#EF4444" stroke-width="2"/>
+  <path d="M 960 255 L 1000 255" stroke="#10B981" stroke-width="2"/>
+  <path d="M 960 495 L 1000 495" stroke="#A855F7" stroke-width="2"/>
+
+  <!-- Footer Banner -->
+  <rect x="60" y="580" width="1160" height="80" rx="8" fill="#0B132B" stroke="#1E293B" stroke-width="1"/>
+  <text x="80" y="612" font-family="monospace, sans-serif" font-size="14" fill="#38BDF8">STATUS: 100% OPERATIONAL | 50GB VRAM GUARD ACTIVE | 0.00MB RESIDUAL SEALED</text>
+  <text x="80" y="638" font-family="sans-serif" font-size="12" fill="#64748B">PHANToM Grid Sovereign Arsenal | Commander Xiaomi Verification Seal | Solo Architect: Jack Hu</text>
+</svg>

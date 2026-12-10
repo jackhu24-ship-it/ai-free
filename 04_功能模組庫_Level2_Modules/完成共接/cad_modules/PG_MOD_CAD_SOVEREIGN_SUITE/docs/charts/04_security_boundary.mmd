@@ -1,0 +1,38 @@
+flowchart TD
+    %% =========================================================================
+    %% PHANToM GRID - PG-MOD-CAD-SOVEREIGN-SUITE Chart 4: Security & Hard Gates
+    %% Rule §3.4.38: Four Charts and One Table Seamless Specification
+    %% =========================================================================
+
+    IN["Raw Drawing / Job Request"]
+
+    subgraph GATE1["Gate 1: Ingress & Schema Guard"]
+        G1{"Title Block Complete ?<br>Layer Standard Compliant ?<br>Zero Defpoints in Outline ?"}
+    end
+
+    subgraph GATE2["Gate 2: Geometric & GD&T Guard"]
+        G2{"Orthogonal Skew < 0.001 deg ?<br>Corner Gap Closure FILLET R=0 ?<br>Fits Valid (Clearance/Transition/Interference) ?"}
+    end
+
+    subgraph GATE3["Gate 3: BOM & Balloon Parity Guard"]
+        G3{"Balloon Count == BOM Item Count ?<br>Zero Unreferenced Part Callouts ?"}
+    end
+
+    subgraph GATE4["Gate 4: Viewport & Layout Guard"]
+        G4{"Viewport Within Paper Margin ?<br>DisplayLocked == True ?<br>Layer == Defpoints ?<br>PSLTSCALE == 1 ?"}
+    end
+
+    subgraph OUT["Outcome"]
+        PASS["ASIL-D FULL APPROVAL<br>(Issue Master WORM Seal & Export PDF)"]
+        FAIL["HARD INTERCEPT & E-STOP<br>(Log Anomaly Without Silent Fallback)"]
+    end
+
+    IN --> G1
+    G1 -->|No| FAIL
+    G1 -->|Yes| G2
+    G2 -->|No| FAIL
+    G2 -->|Yes| G3
+    G3 -->|No| FAIL
+    G3 -->|Yes| G4
+    G4 -->|No| FAIL
+    G4 -->|Yes| PASS

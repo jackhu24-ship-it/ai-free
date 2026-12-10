@@ -1,0 +1,15 @@
+stateDiagram-v2
+    [*] --> HARNESS_INIT : 初始化車規線束與拓撲編排環境
+    HARNESS_INIT --> NETLIST_LOCKED : 驗證電氣網表與安規合約
+    NETLIST_LOCKED --> ROUTING_EXECUTION : 執行 3D 空間佈線與壓降運算
+    
+    state ROUTING_EXECUTION {
+        [*] --> Path_Routing
+        Path_Routing --> Thermal_Damping : 檢測線束溫升與電壓降
+        Thermal_Damping --> Path_Routing : 效能正常 (<= 0.5V 壓降)
+        Thermal_Damping --> Damping_Trip : 負載過高觸發 1.35x 剛性絕緣阻尼
+    }
+
+    ROUTING_EXECUTION --> EXPORT_TRIGGER : 總圖確認與 2D/3D 成品導出
+    EXPORT_TRIGGER --> ZDR_SEALED : 執行 2-Pass 清理與合規固化
+    ZDR_SEALED --> [*]

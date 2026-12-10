@@ -1,0 +1,10 @@
+module_id: PG-MOD-AI-PROVENANCE-GATE
+vram_limit_gb: 50.0
+damping_factor: 1.35
+dual_track_weights:
+  stat_weight: 0.45
+  seq_weight: 0.55
+  short_text_stat_weight: 0.20
+  short_text_seq_weight: 0.80
+short_text_threshold: 128
+decision_threshold: 0.65

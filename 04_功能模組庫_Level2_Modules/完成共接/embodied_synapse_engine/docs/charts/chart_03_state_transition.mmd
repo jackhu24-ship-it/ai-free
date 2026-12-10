@@ -1,0 +1,18 @@
+stateDiagram-v2
+    [*] --> HARDWARE_LOCKED : Hardware & PTP Clock Locked (<= 1.85us)
+    HARDWARE_LOCKED --> CLOSED_LOOP_MONITORING : Enter Dual-Brain & Neural Loop
+
+    state CLOSED_LOOP_MONITORING {
+        [*] --> Nominal_Tracking
+        Nominal_Tracking --> Residual_Check : Compare Predicted vs Actual Feedback
+        Residual_Check --> Nominal_Tracking : Residual Within Safe Bound
+        Residual_Check --> Edge_LoRA_Self_Learn : Residual Exceeded -> Wake Physics-LoRA (r=4, alpha=8)
+        Edge_LoRA_Self_Learn --> Autonomous_Self_Heal : Hot-Swap Feedforward & Self-Heal Drift
+        Autonomous_Self_Heal --> Nominal_Tracking : Residual Converged to Steady State
+    }
+
+    CLOSED_LOOP_MONITORING --> DAMPING_135X : Load Drift or Convergence Fault -> 1.35x Damping
+    DAMPING_135X --> SPINAL_EMERGENCY_STOP : Spinal Hard Interrupt or Critical Fault
+    CLOSED_LOOP_MONITORING --> ZDR_PURGING : Session Complete or Safe Stop
+    SPINAL_EMERGENCY_STOP --> ZDR_PURGING : Force Cut Output & Start 2-Pass Wipe
+    ZDR_PURGING --> [*] : 0.00MB Residual Verified & WORM Sealed

@@ -1,0 +1,23 @@
+graph TD
+    CloudBrain([Cloud Brain SSOT: Gemini ✕ NotebookLM]) -->|Compile Ingress & Architecture| OrganismMaster[PG-MOD-AUTONOMOUS-ORGANISM Master]
+
+    subgraph AUTONOMOUS_ORGANISM_SANDBOX [Autonomous Organism Local Pipeline]
+        PTPClock((IEEE 802.1AS 1000Hz PTP Pulse)) -->|Deterministic Microsecond Epoch <= 50us| TimeSliceArbiter[CUDA Stream Priority 0 Time-Slice Arbiter]
+        
+        TimeSliceArbiter -->|Token Gap Preemption <= 1.85us| RustKernel[Local Muscle: Rust Microkernel Operator]
+        TimeSliceArbiter -->|Vision/Chat Decode Window| OllamaVision[Local Vision: Ollama Vision & Chat]
+
+        RustKernel --> IdleProbe{System Idle or Charging?}
+        IdleProbe -->|Idle State Active| CosmosDreamer[PG-MOD-17 COSMOS Latent Self-Play Engine]
+        IdleProbe -->|Operational Stress| HardWorkSink[Normal Real-Time Mission Pipeline]
+
+        CosmosDreamer -->|Simulate 10,000 Extreme Chaos Cases| VirtualFaults[Virtual Sensor Jitter / Storm / Wire Fracture]
+        VirtualFaults -->|Extract High-Entropy Deviations| AntiBodyGenerator[On-the-Fly Micro-LoRA Matrix Synthesizer]
+        AntiBodyGenerator -->|JIT Hot-Patching Without Restart| OllamaVision
+
+        HardWorkSink --> HUDStream[60 FPS WebGL Holographic HUD]
+        HardWorkSink --> AutoHandoff[Silent Auto-Handoff Daemon]
+    end
+
+    AutoHandoff -->|Zero Manual Handoff Sync| CloudBrain
+    RustKernel -->|Mission End Trigger 2-Pass| ZDRPurge[2-Pass 0xAA->0x00 Purge: 0.00MB Residual]

@@ -1,0 +1,54 @@
+﻿graph TD
+    subgraph L0_Input["L0: 劇本時序與情緒張力輸入 (Ingress & Emotion Parser)"]
+        FDX_Script["好萊塢劇本 (Final Draft FDX / Fountain)"]
+        Audio_Track["多軌原聲帶 (Raw Multichannel Audio)"]
+        OTIO_Timeline["OpenTimelineIO 剪輯時鐘軌道"]
+    end
+
+    subgraph L1_GoodHarvest["L1: 好采鳥智能導演核心 (Good-Harvest Supreme Director)"]
+        NLP_Beats["三幕式節奏與情緒曲線解析器 (Tension Arc)"]
+        SplineCam_6DOF["6DOF 相機樣條曲線解算 (180° 軸線防護)"]
+        USD_Schema["OpenUSD 虛擬相機節點注入 (UsdGeom.Camera)"]
+    end
+
+    subgraph L2_Staging["L2: 雙流非同步緩衝與色彩防線 (Staging & Color Gate)"]
+        ACES_Pipe["ACES 2.0 廣色域映射 (ACEScg / AP0 / AP1)"]
+        FilmGuard["VRAM_FilmGuard (50.0 GiB 硬熔斷哨兵)"]
+        NCCL_Scheduler["多卡 NCCL 雙流非同步排程器 (雙流並行)"]
+    end
+
+    subgraph L3_NeuralRender["L3: 殿堂級神經光追與品質仲裁 (Compute & Arbiter)"]
+        RayCache["Triton 片上神經光追快取 (4D Radiance Field)"]
+        Anamorphic_Optics["2.39:1 電影光斑與變形景深卷積 (Anamorphic Flare)"]
+        Dolby_Atmos["杜比全景聲 7.1.4 空間音效 (Lipsync <= 1.0ms)"]
+        Critic_Arbiter["動態 Critic 仲裁器 (1.35x 幾何物理阻尼)"]
+    end
+
+    subgraph L4_Governance["L4: 虛擬棚同步與國防級母帶封存 (Governance & Mastering)"]
+        LiveLink_MCP["Live Link / OSC 虛擬攝影棚即時直通"]
+        ZDR_Purge["ZDR 物理雙重位元抹除 (0xAA -> 0x00 零殘留)"]
+        ProRes_IMF["SMPTE 2067-2 IMF / Apple ProRes 4444 XQ 母帶"]
+        WORM_Seal["WORM-HOLLYWOOD SHA-256 不可竄改存檔鋼印"]
+    end
+
+    FDX_Script --> NLP_Beats
+    Audio_Track --> NLP_Beats
+    OTIO_Timeline --> NLP_Beats
+    NLP_Beats --> SplineCam_6DOF
+    SplineCam_6DOF --> USD_Schema
+    USD_Schema --> ACES_Pipe
+    ACES_Pipe --> FilmGuard
+    FilmGuard --> NCCL_Scheduler
+
+    NCCL_Scheduler -->|CUDA Stream 0| RayCache
+    NCCL_Scheduler -->|CUDA Stream 0| Anamorphic_Optics
+    NCCL_Scheduler -->|CUDA Stream 1| Dolby_Atmos
+
+    RayCache --> Critic_Arbiter
+    Critic_Arbiter -->|曲率漂移 e > 0.08| SplineCam_6DOF
+    Anamorphic_Optics --> Dolby_Atmos
+
+    Dolby_Atmos --> LiveLink_MCP
+    Dolby_Atmos --> ZDR_Purge
+    ZDR_Purge --> ProRes_IMF
+    ProRes_IMF --> WORM_Seal

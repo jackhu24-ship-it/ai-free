@@ -1,0 +1,11 @@
+{
+  "autonomy_ratio": 0.92,
+  "hud_profile": "compact_7inch",
+  "max_relay_loop_count": 5,
+  "min_auto_confidence": 0.95,
+  "module_id": "PG-MOD-39-STATE-QUEUE-DAEMON",
+  "section": "SEC-3.4.48",
+  "solidified_at": 1795101479,
+  "sovereign_hitl_ratio": 0.08,
+  "worm_receipt": "WORM-SEC3448-96AF6B4B9BEB2F3E"
+}

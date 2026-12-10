@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHANToM GRID :: PG-SHOWCASE-04 (LineGuard CV Manufacturing Intelligence)</title>
+  <!-- Google Fonts: Newsreader & Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cv: {
+              bg: '#121414',
+              sidebar: '#171A1A',
+              card: '#1D2121',
+              border: '#2A3030',
+              amber: '#D97706',
+              amberGlow: '#F59E0B',
+              text: '#E5E7EB',
+              muted: '#8A9494'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #121414;
+      color: #E5E7EB;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .card-panel {
+      background: #1D2121;
+      border: 1px solid #2B3333;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-item-active {
+      background: rgba(217, 119, 6, 0.12);
+      border-left: 3px solid #F59E0B;
+      color: #FBBF24;
+    }
+
+    /* Soundwave pulse animation */
+    @keyframes wave {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .wave-bar {
+      animation: wave 1s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="flex w-screen h-screen">
+
+  <!-- ========================================================================= -->
+  <!-- 1. LEFT ENTERPRISE SIDEBAR                                                -->
+  <!-- ========================================================================= -->
+  <aside class="w-64 bg-cv-sidebar border-r border-cv-border flex flex-col justify-between p-4 z-20 shrink-0">
+    <div class="space-y-6">
+      <!-- Brand Logo -->
+      <div class="flex items-center space-x-3 px-2 pt-2">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500/20 to-orange-500/20 border border-amber-500/40 flex items-center justify-center font-bold text-amber-400 font-mono text-sm">
+          ⛶
+        </div>
+        <div>
+          <div class="font-extrabold text-sm tracking-wider text-white">LineGuard CV</div>
+          <div class="text-[9px] font-mono uppercase tracking-widest text-cv-muted">MANUFACTURING INTELLIGENCE</div>
+        </div>
+      </div>
+
+      <!-- Workspace Selector -->
+      <div class="bg-cv-card rounded-xl p-3 border border-cv-border flex justify-between items-center cursor-pointer hover:border-amber-500/40 transition">
+        <div class="flex items-center space-x-2.5">
+          <span class="text-amber-400 text-sm">🏭</span>
+          <div>
+            <div class="text-xs font-bold text-white">Plant operations</div>
+            <div class="text-[10px] text-cv-muted">Primary workspace</div>
+          </div>
+        </div>
+        <span class="text-cv-muted text-xs">&darr;</span>
+      </div>
+
+      <!-- Navigation Links -->
+      <div class="space-y-4">
+        <div>
+          <div class="text-[10px] font-mono uppercase tracking-widest text-cv-muted px-2 mb-2 font-bold">WORKSPACE</div>
+          <nav class="space-y-1 text-xs font-medium">
+            <button onclick="switchTab('overview')" id="tab-btn-overview" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg nav-item-active transition text-left">
+              <span class="flex items-center space-x-2.5">
+                <span>📊</span>
+                <span>Overview</span>
+              </span>
+            </button>
+            <button onclick="switchTab('analysis')" id="tab-btn-analysis" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-cv-muted hover:text-white hover:bg-white/5 transition text-left">
+              <span class="flex items-center space-x-2.5">
+                <span>📹</span>
+                <span>Video analysis</span>
+              </span>
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            </button>
+            <button class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-cv-muted hover:text-white hover:bg-white/5 transition text-left">
+              <span class="flex items-center space-x-2.5">
+                <span>⚠️</span>
+                <span>Event review</span>
+              </span>
+              <span class="text-[10px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-400 font-bold">4</span>
+            </button>
+            <button class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-lg text-cv-muted hover:text-white hover:bg-white/5 transition text-left">
+              <span>⚙️</span>
+              <span>Stations & rules</span>
+            </button>
+          </nav>
+        </div>
+
+        <div>
+          <div class="text-[10px] font-mono uppercase tracking-widest text-cv-muted px-2 mb-2 font-bold">CONFIGURATION</div>
+          <nav class="space-y-1 text-xs font-medium text-cv-muted">
+            <button class="w-full flex items-center space-x-2.5 px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition text-left">
+              <span>📋</span>
+              <span>Inspection rules</span>
+            </button>
+            <button class="w-full flex items-center space-x-2.5 px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition text-left">
+              <span>📷</span>
+              <span>Camera & PLC</span>
+            </button>
+            <button class="w-full flex items-center space-x-2.5 px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition text-left">
+              <span>📑</span>
+              <span>System & reports</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar Bottom Status -->
+    <div class="p-3 bg-cv-card/60 rounded-xl border border-cv-border text-[11px] font-mono text-cv-muted flex items-center justify-between">
+      <span>ASIL-D MONITOR</span>
+      <span class="text-emerald-400 font-bold">ACTIVE</span>
+    </div>
+  </aside>
+
+  <!-- ========================================================================= -->
+  <!-- 2. MAIN PRODUCTION INTELLIGENCE WORKSPACE                                 -->
+  <!-- ========================================================================= -->
+  <main class="flex-1 overflow-y-auto p-6 sm:p-10 space-y-8 relative">
+
+    <!-- Top Breadcrumb & Controls Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-cv-border gap-4">
+      <div>
+        <div class="text-xs font-mono text-cv-muted">Operations / <span class="text-white font-bold" id="current-view-name">Overview</span></div>
+        <div class="text-[10px] font-mono tracking-widest uppercase text-amber-500 font-bold mt-1">— OPERATIONS OVERVIEW</div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1">Production intelligence.</h1>
+        <p class="text-xs text-cv-muted mt-1">Monitor station activity, review visual evidence, and keep quality events traceable in real time.</p>
+      </div>
+
+      <div class="flex items-center space-x-3">
+        <button onclick="refreshData()" class="px-4 py-2.5 rounded-xl border border-cv-border bg-cv-card hover:bg-white/5 text-xs font-mono font-semibold text-white transition flex items-center space-x-1.5 shadow">
+          <span>↗</span>
+          <span>Refresh data</span>
+        </button>
+        <button onclick="switchTab('analysis')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white text-xs font-mono font-bold shadow-lg shadow-amber-600/20 transition flex items-center space-x-2">
+          <span>🎥</span>
+          <span>Analyze video</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW A: OVERVIEW DASHBOARD (The 46s Keyframe Mirror!)                 -->
+    <!-- ===================================================================== -->
+    <div id="view-overview" class="space-y-8">
+      <!-- 4 Top Metric Cards (Exact t=46s Layout) -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card-panel rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="flex justify-between items-start">
+            <span class="text-xs font-medium text-cv-muted">Configured stations</span>
+            <span class="p-2 rounded-lg bg-amber-500/10 text-amber-400 text-sm">🏭</span>
+          </div>
+          <div>
+            <div class="text-3xl font-extrabold font-mono text-white">2</div>
+            <div class="text-[11px] text-cv-muted font-mono mt-1">• Across this organization</div>
+          </div>
+        </div>
+
+        <div class="card-panel rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="flex justify-between items-start">
+            <span class="text-xs font-medium text-cv-muted">Connected cameras</span>
+            <span class="p-2 rounded-lg bg-blue-500/10 text-blue-400 text-sm">📷</span>
+          </div>
+          <div>
+            <div class="text-3xl font-extrabold font-mono text-white">0 / 0</div>
+            <div class="text-[11px] text-cv-muted font-mono mt-1">• Only verified online states</div>
+          </div>
+        </div>
+
+        <div class="card-panel rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="flex justify-between items-start">
+            <span class="text-xs font-medium text-cv-muted">Open alerts</span>
+            <span class="p-2 rounded-lg bg-rose-500/10 text-rose-400 text-sm">⚠️</span>
+          </div>
+          <div>
+            <div class="text-3xl font-extrabold font-mono text-amber-400">4</div>
+            <div class="text-[11px] text-cv-muted font-mono mt-1">• Awaiting operator review</div>
+          </div>
+        </div>
+
+        <div class="card-panel rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="flex justify-between items-start">
+            <span class="text-xs font-medium text-cv-muted">Queued analyses</span>
+            <span class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 text-sm">⏱️</span>
+          </div>
+          <div>
+            <div class="text-3xl font-extrabold font-mono text-white">0</div>
+            <div class="text-[11px] text-cv-muted font-mono mt-1">• Waiting for a worker</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Middle Inspection Feed & Quality Signals (Exact t=46s Layout) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left: Inspection Feed (8 Cols) -->
+        <div class="lg:col-span-8 card-panel rounded-3xl p-6 space-y-5">
+          <div class="flex justify-between items-center pb-3 border-b border-cv-border">
+            <div>
+              <span class="text-[10px] font-mono uppercase text-cv-muted font-bold">INSPECTION FEED</span>
+              <h3 class="text-base font-bold text-white">Recent events</h3>
+            </div>
+            <button class="text-xs font-mono text-amber-400 hover:underline">View all &rarr;</button>
+          </div>
+
+          <div class="space-y-3 font-mono text-xs">
+            <!-- Event 1 -->
+            <div class="p-4 rounded-2xl bg-white/[0.02] border border-cv-border flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 hover:border-amber-500/30 transition">
+              <div class="flex items-start space-x-3">
+                <span class="text-amber-400 text-base">⚠️</span>
+                <div>
+                  <div class="font-bold text-white flex items-center space-x-2">
+                    <span>Potential missing component: Component Socket Color Presence</span>
+                    <span class="text-[9px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 font-bold">WARNING</span>
+                  </div>
+                  <div class="text-[11px] text-cv-muted mt-1">Potential Missing Component • 0.8s into video • 10/30/2026 2:11:08 PM</div>
+                </div>
+              </div>
+              <button onclick="alert('Viewing visual evidence bounding box at 0.8s...')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 font-semibold text-xs border border-white/10">
+                Open
+              </button>
+            </div>
+
+            <!-- Event 2 -->
+            <div class="p-4 rounded-2xl bg-white/[0.02] border border-cv-border flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 hover:border-amber-500/30 transition">
+              <div class="flex items-start space-x-3">
+                <span class="text-amber-400 text-base">⚠️</span>
+                <div>
+                  <div class="font-bold text-white flex items-center space-x-2">
+                    <span>Surface Defect Detected: Surface Fracture & Scratch Detector</span>
+                    <span class="text-[9px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 font-bold">WARNING</span>
+                  </div>
+                  <div class="text-[11px] text-cv-muted mt-1">Surface Defect Detected • 0.0s into video • 10/30/2026 2:11:08 PM</div>
+                </div>
+              </div>
+              <button onclick="alert('Viewing visual evidence bounding box at 0.0s...')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 font-semibold text-xs border border-white/10">
+                Open
+              </button>
+            </div>
+
+            <!-- Event 3 -->
+            <div class="p-4 rounded-2xl bg-white/[0.02] border border-cv-border flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 hover:border-amber-500/30 transition">
+              <div class="flex items-start space-x-3">
+                <span class="text-amber-400 text-base">⚠️</span>
+                <div>
+                  <div class="font-bold text-white flex items-center space-x-2">
+                    <span>Potential missing component: Component Socket Color Presence</span>
+                    <span class="text-[9px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 font-bold">WARNING</span>
+                  </div>
+                  <div class="text-[11px] text-cv-muted mt-1">Potential Missing Component • 0.8s into video • 10/30/2026 1:22:51 PM</div>
+                </div>
+              </div>
+              <button class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 font-semibold text-xs border border-white/10">
+                Open
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Quality Signals Bar Breakdown (4 Cols) -->
+        <div class="lg:col-span-4 card-panel rounded-3xl p-6 space-y-5">
+          <div class="pb-3 border-b border-cv-border">
+            <span class="text-[10px] font-mono uppercase text-cv-muted font-bold">QUALITY SIGNALS</span>
+            <h3 class="text-base font-bold text-white">Severity distribution</h3>
+          </div>
+
+          <div class="space-y-4 font-mono text-xs">
+            <div>
+              <div class="flex justify-between text-cv-muted text-xs mb-1.5">
+                <span>Total recorded events</span>
+                <span class="text-white font-bold text-sm">4</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full bg-amber-500 rounded-full w-[100%]"></div>
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-2 text-[11px]">
+              <div class="flex justify-between items-center">
+                <span class="flex items-center space-x-2 text-cv-muted">
+                  <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                  <span>Critical</span>
+                </span>
+                <span class="text-white font-bold">0</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="flex items-center space-x-2 text-cv-muted">
+                  <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                  <span>High</span>
+                </span>
+                <span class="text-white font-bold">0</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="flex items-center space-x-2 text-amber-400 font-semibold">
+                  <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                  <span>Warning</span>
+                </span>
+                <span class="text-amber-400 font-bold">4</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="flex items-center space-x-2 text-cv-muted">
+                  <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                  <span>Info</span>
+                </span>
+                <span class="text-white font-bold">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW B: VIDEO ANALYSIS WORKBENCH (The 80s Keyframe Mirror!)           -->
+    <!-- ===================================================================== -->
+    <div id="view-analysis" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left: Upload & Inspection Rule Engine -->
+        <div class="lg:col-span-5 card-panel rounded-3xl p-6 space-y-5">
+          <div class="border-2 border-dashed border-cv-border rounded-2xl p-8 text-center space-y-3 bg-black/20 hover:border-amber-500/40 transition cursor-pointer">
+            <span class="text-3xl text-amber-400">📤</span>
+            <div>
+              <div class="text-sm font-bold text-white">Choose a video file</div>
+              <div class="text-[11px] font-mono text-cv-muted">MP4, MOV, AVI, MKV or WebM</div>
+            </div>
+            <button class="px-4 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-mono font-semibold text-white">
+              Browse files
+            </button>
+            <div class="text-[10px] text-cv-muted font-mono">Maximum file size: 200MB by default</div>
+          </div>
+
+          <div class="card-panel rounded-2xl p-4 bg-black/30 border border-cv-border space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-white flex items-center space-x-2">
+                <span>⛶</span>
+                <span>Automated station inspection</span>
+              </span>
+              <span class="text-[9px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold">ACTIVE ENGINE</span>
+            </div>
+            <p class="text-[11px] text-cv-muted leading-relaxed">
+              High-speed frame sampling with adaptive lighting and anomaly heuristics.
+            </p>
+          </div>
+
+          <button onclick="runSimulationAnalysis()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-bold text-xs font-mono shadow-lg transition">
+            Upload & queue analysis &rarr;
+          </button>
+        </div>
+
+        <!-- Right: Real-time Inspection Video Player & CV Findings -->
+        <div class="lg:col-span-7 card-panel rounded-3xl p-6 space-y-5">
+          <div class="flex justify-between items-center pb-3 border-b border-cv-border font-mono text-xs">
+            <span class="text-cv-muted">SELECTED JOB: 7eab65ec-4b26-45d4-ab35-4f851d38775b</span>
+            <span class="text-emerald-400 font-bold">Completed</span>
+          </div>
+
+          <!-- Video Mockup Player -->
+          <div class="relative w-full aspect-[16/9] bg-black rounded-2xl border border-cv-border overflow-hidden flex flex-col justify-between p-4">
+            <!-- Simulated Video Frame (Car Factory Line) -->
+            <div class="flex justify-between items-center text-xs font-mono text-slate-400 z-10">
+              <span class="bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded text-[10px] font-bold">ASSEMBLY STATION 4</span>
+              <span>24 FPS LIVE</span>
+            </div>
+
+            <!-- Bounding Box CV Defect Detection -->
+            <div class="relative w-full flex-1 flex items-center justify-center">
+              <div class="w-64 h-32 rounded-lg border-2 border-amber-400 bg-amber-500/10 flex flex-col justify-between p-2 shadow-lg shadow-amber-500/20 animate-pulse">
+                <span class="text-[10px] font-mono font-bold bg-amber-500 text-slate-950 px-1.5 py-0.5 rounded w-fit">
+                  DEFECT: MISSING SOCKET (98.4%)
+                </span>
+                <span class="text-[9px] font-mono text-amber-300 self-end">x: 120, y: 84, w: 240, h: 120</span>
+              </div>
+            </div>
+
+            <!-- Player Controls -->
+            <div class="flex justify-between items-center text-xs font-mono text-slate-400 pt-2 border-t border-white/10 z-10">
+              <div class="flex items-center space-x-2">
+                <span>▶</span>
+                <span>0:46 / 2:37</span>
+              </div>
+              <span>OpenCV Inference Latency: 14ms</span>
+            </div>
+          </div>
+
+          <!-- Analysis Results Counters -->
+          <div class="grid grid-cols-3 gap-3 font-mono text-xs p-4 bg-black/30 rounded-2xl border border-cv-border">
+            <div>
+              <span class="text-[10px] text-cv-muted block">Frames Sampled</span>
+              <span class="text-base font-bold text-white">144</span>
+            </div>
+            <div>
+              <span class="text-[10px] text-cv-muted block">Rules Evaluated</span>
+              <span class="text-base font-bold text-white">1</span>
+            </div>
+            <div>
+              <span class="text-[10px] text-cv-muted block">Analysis Speed</span>
+              <span class="text-base font-bold text-emerald-400">24 FPS</span>
+            </div>
+          </div>
+
+          <button onclick="alert('Reviewing 4 Computer Vision findings with annotated bounding box crops...')" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs font-mono transition">
+            Review findings &rarr;
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- 3. TOP RIGHT PIP PRESENTER WEBCAM FRAME (Mirroring Rabiul Hasan Webcam!)   -->
+  <!-- ========================================================================= -->
+  <div class="fixed top-6 right-6 z-40 w-56 aspect-[4/3] bg-cv-card rounded-2xl overflow-hidden border border-cv-border shadow-2xl flex flex-col justify-between p-3 text-white">
+    <div class="flex justify-between items-center text-[9px] font-mono">
+      <span class="px-1.5 py-0.2 rounded bg-rose-600 text-white font-bold flex items-center space-x-1">
+        <span class="w-1 h-1 rounded-full bg-white animate-ping"></span>
+        <span>REC</span>
+      </span>
+      <span class="text-cv-muted">Rabiul Hasan</span>
+    </div>
+
+    <!-- Center Avatar -->
+    <div class="flex flex-col items-center justify-center my-auto">
+      <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-600 to-orange-600 flex items-center justify-center font-bold text-white text-lg shadow-lg">
+        RH
+      </div>
+      <div class="text-[11px] font-bold mt-1 text-slate-200">Presenter Feed</div>
+    </div>
+
+    <div class="flex justify-between items-center text-[9px] font-mono text-cv-muted pt-1 border-t border-cv-border">
+      <div class="flex items-center space-x-1 text-amber-400">
+        <span class="w-1 wave-bar bg-amber-400 rounded-full inline-block"></span>
+        <span class="w-1 wave-bar bg-amber-400 rounded-full inline-block" style="animation-delay: 0.2s"></span>
+        <span class="w-1 wave-bar bg-amber-400 rounded-full inline-block" style="animation-delay: 0.4s"></span>
+        <span class="ml-1 text-slate-300">Speaking</span>
+      </div>
+      <span>1080P</span>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 4. CONTROLLER SCRIPTS                                                     -->
+  <!-- ========================================================================= -->
+  <script>
+    function switchTab(tab) {
+      const viewOverview = document.getElementById('view-overview');
+      const viewAnalysis = document.getElementById('view-analysis');
+      const btnOverview = document.getElementById('tab-btn-overview');
+      const btnAnalysis = document.getElementById('tab-btn-analysis');
+      const title = document.getElementById('current-view-name');
+
+      if (tab === 'overview') {
+        viewOverview.classList.remove('hidden');
+        viewAnalysis.classList.add('hidden');
+        btnOverview.className = "w-full flex items-center justify-between px-3 py-2.5 rounded-lg nav-item-active transition text-left";
+        btnAnalysis.className = "w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-cv-muted hover:text-white hover:bg-white/5 transition text-left";
+        title.innerText = "Overview";
+      } else {
+        viewOverview.classList.add('hidden');
+        viewAnalysis.classList.remove('hidden');
+        btnOverview.className = "w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-cv-muted hover:text-white hover:bg-white/5 transition text-left";
+        btnAnalysis.className = "w-full flex items-center justify-between px-3 py-2.5 rounded-lg nav-item-active transition text-left";
+        title.innerText = "Video analysis";
+      }
+    }
+
+    function refreshData() {
+      alert("Refreshing live PLC & camera telemetry feed... All 2 stations verified [ASIL-D NORMAL]");
+    }
+
+    function runSimulationAnalysis() {
+      alert("Queued sample video into OpenCV GPU inference pipeline... Completed 144 frames in 6.0s!");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+flowchart LR
+    A["禁用 shell (shell=False)"] --> B["白名單比對 argv[0] 基名"]
+    B --> C["環境變數清洗"]
+    C --> D["逾時強制終止"]
+    D --> E["輸出截斷"]

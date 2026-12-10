@@ -1,0 +1,297 @@
+{
+  "XiaoKe_Office1": {
+    "agent_id": "XiaoKe_Office1",
+    "installed_features": {
+      "F1_SEARCH_ENGINE": {
+        "installed_at": 1792473536.9085157,
+        "metadata": {
+          "name": "rStar Dual-Tree MCTS Search",
+          "drawer": "04_Modules/01_search_engine",
+          "entry_point": "rstar_dual_evaluator.py",
+          "role": "Test-time compute scaling & candidate tree pruning"
+        },
+        "status": "ONLINE"
+      },
+      "F2_WORLD_MODEL": {
+        "installed_at": 1792473536.9085157,
+        "metadata": {
+          "name": "JEPA Latent World Model & AST Symbolic Sandbox",
+          "drawer": "04_Modules/02_world_model",
+          "entry_point": "symbolic_ast_predictor.py",
+          "role": "Pre-execution causal dependency prediction & 180px geometry defense"
+        },
+        "status": "ONLINE"
+      },
+      "F3_REWARD_GUARD": {
+        "installed_at": 1792473536.9085157,
+        "metadata": {
+          "name": "DeepSeek-R1 GRPO Pure-Rule Reward Guard",
+          "drawer": "04_Modules/03_reward_guard",
+          "entry_point": "rule_based_reward_engine.py",
+          "role": "Strict exit code == 0 gate & anti-hallucination verification"
+        },
+        "status": "ONLINE"
+      },
+      "F4_SKILL_MANAGER": {
+        "installed_at": 1792473536.9085157,
+        "metadata": {
+          "name": "Voyager Code Skill Synthesizer",
+          "drawer": "04_Modules/04_skill_manager",
+          "entry_point": "skill_library_manager.py",
+          "role": "Autonomous code invariant extraction & vector retrieval"
+        },
+        "status": "ONLINE"
+      },
+      "F5_SLEEP_CONSOLIDATION": {
+        "installed_at": 1792473536.9085157,
+        "metadata": {
+          "name": "Bionic Dual-Phase Sleep Consolidation",
+          "drawer": "04_Modules/05_sleep_consolidation",
+          "entry_point": "offline_replay_auditor.py",
+          "role": "Offline trace replay, noise distillation & Rule 44 armor update"
+        },
+        "status": "ONLINE"
+      }
+    },
+    "created_at": 1792468203.2446773,
+    "updated_at": 1792473536.9085157,
+    "authorized_by": "Acting Commander Xiaomi (HITL Supreme Charter M301)",
+    "zdr_residual_mb": 0.0
+  },
+  "XiaoShen_Office2": {
+    "agent_id": "XiaoShen_Office2",
+    "installed_features": {
+      "F1_SEARCH_ENGINE": {
+        "installed_at": 1792473536.932637,
+        "metadata": {
+          "name": "rStar Dual-Tree MCTS Search",
+          "drawer": "04_Modules/01_search_engine",
+          "entry_point": "rstar_dual_evaluator.py",
+          "role": "Test-time compute scaling & candidate tree pruning"
+        },
+        "status": "ONLINE"
+      },
+      "F2_WORLD_MODEL": {
+        "installed_at": 1792473536.932637,
+        "metadata": {
+          "name": "JEPA Latent World Model & AST Symbolic Sandbox",
+          "drawer": "04_Modules/02_world_model",
+          "entry_point": "symbolic_ast_predictor.py",
+          "role": "Pre-execution causal dependency prediction & 180px geometry defense"
+        },
+        "status": "ONLINE"
+      },
+      "F3_REWARD_GUARD": {
+        "installed_at": 1792473536.932637,
+        "metadata": {
+          "name": "DeepSeek-R1 GRPO Pure-Rule Reward Guard",
+          "drawer": "04_Modules/03_reward_guard",
+          "entry_point": "rule_based_reward_engine.py",
+          "role": "Strict exit code == 0 gate & anti-hallucination verification"
+        },
+        "status": "ONLINE"
+      },
+      "F4_SKILL_MANAGER": {
+        "installed_at": 1792473536.932637,
+        "metadata": {
+          "name": "Voyager Code Skill Synthesizer",
+          "drawer": "04_Modules/04_skill_manager",
+          "entry_point": "skill_library_manager.py",
+          "role": "Autonomous code invariant extraction & vector retrieval"
+        },
+        "status": "ONLINE"
+      },
+      "F5_SLEEP_CONSOLIDATION": {
+        "installed_at": 1792473536.932637,
+        "metadata": {
+          "name": "Bionic Dual-Phase Sleep Consolidation",
+          "drawer": "04_Modules/05_sleep_consolidation",
+          "entry_point": "offline_replay_auditor.py",
+          "role": "Offline trace replay, noise distillation & Rule 44 armor update"
+        },
+        "status": "ONLINE"
+      }
+    },
+    "created_at": 1792468203.2457259,
+    "updated_at": 1792473536.932637,
+    "authorized_by": "Acting Commander Xiaomi (HITL Supreme Charter M301)",
+    "zdr_residual_mb": 0.0
+  },
+  "XiaoMa_Office3": {
+    "agent_id": "XiaoMa_Office3",
+    "installed_features": {
+      "F1_SEARCH_ENGINE": {
+        "installed_at": 1792473536.9547439,
+        "metadata": {
+          "name": "rStar Dual-Tree MCTS Search",
+          "drawer": "04_Modules/01_search_engine",
+          "entry_point": "rstar_dual_evaluator.py",
+          "role": "Test-time compute scaling & candidate tree pruning"
+        },
+        "status": "ONLINE"
+      },
+      "F2_WORLD_MODEL": {
+        "installed_at": 1792473536.9547439,
+        "metadata": {
+          "name": "JEPA Latent World Model & AST Symbolic Sandbox",
+          "drawer": "04_Modules/02_world_model",
+          "entry_point": "symbolic_ast_predictor.py",
+          "role": "Pre-execution causal dependency prediction & 180px geometry defense"
+        },
+        "status": "ONLINE"
+      },
+      "F3_REWARD_GUARD": {
+        "installed_at": 1792473536.9547439,
+        "metadata": {
+          "name": "DeepSeek-R1 GRPO Pure-Rule Reward Guard",
+          "drawer": "04_Modules/03_reward_guard",
+          "entry_point": "rule_based_reward_engine.py",
+          "role": "Strict exit code == 0 gate & anti-hallucination verification"
+        },
+        "status": "ONLINE"
+      },
+      "F4_SKILL_MANAGER": {
+        "installed_at": 1792473536.9547439,
+        "metadata": {
+          "name": "Voyager Code Skill Synthesizer",
+          "drawer": "04_Modules/04_skill_manager",
+          "entry_point": "skill_library_manager.py",
+          "role": "Autonomous code invariant extraction & vector retrieval"
+        },
+        "status": "ONLINE"
+      },
+      "F5_SLEEP_CONSOLIDATION": {
+        "installed_at": 1792473536.9547439,
+        "metadata": {
+          "name": "Bionic Dual-Phase Sleep Consolidation",
+          "drawer": "04_Modules/05_sleep_consolidation",
+          "entry_point": "offline_replay_auditor.py",
+          "role": "Offline trace replay, noise distillation & Rule 44 armor update"
+        },
+        "status": "ONLINE"
+      }
+    },
+    "created_at": 1792468203.246458,
+    "updated_at": 1792473536.9547439,
+    "authorized_by": "Acting Commander Xiaomi (HITL Supreme Charter M301)",
+    "zdr_residual_mb": 0.0
+  },
+  "XiaoKai_Office3": {
+    "agent_id": "XiaoKai_Office3",
+    "installed_features": {
+      "F1_SEARCH_ENGINE": {
+        "installed_at": 1792473536.9678216,
+        "metadata": {
+          "name": "rStar Dual-Tree MCTS Search",
+          "drawer": "04_Modules/01_search_engine",
+          "entry_point": "rstar_dual_evaluator.py",
+          "role": "Test-time compute scaling & candidate tree pruning"
+        },
+        "status": "ONLINE"
+      },
+      "F2_WORLD_MODEL": {
+        "installed_at": 1792473536.9678216,
+        "metadata": {
+          "name": "JEPA Latent World Model & AST Symbolic Sandbox",
+          "drawer": "04_Modules/02_world_model",
+          "entry_point": "symbolic_ast_predictor.py",
+          "role": "Pre-execution causal dependency prediction & 180px geometry defense"
+        },
+        "status": "ONLINE"
+      },
+      "F3_REWARD_GUARD": {
+        "installed_at": 1792473536.9678216,
+        "metadata": {
+          "name": "DeepSeek-R1 GRPO Pure-Rule Reward Guard",
+          "drawer": "04_Modules/03_reward_guard",
+          "entry_point": "rule_based_reward_engine.py",
+          "role": "Strict exit code == 0 gate & anti-hallucination verification"
+        },
+        "status": "ONLINE"
+      },
+      "F4_SKILL_MANAGER": {
+        "installed_at": 1792473536.9678216,
+        "metadata": {
+          "name": "Voyager Code Skill Synthesizer",
+          "drawer": "04_Modules/04_skill_manager",
+          "entry_point": "skill_library_manager.py",
+          "role": "Autonomous code invariant extraction & vector retrieval"
+        },
+        "status": "ONLINE"
+      },
+      "F5_SLEEP_CONSOLIDATION": {
+        "installed_at": 1792473536.9678216,
+        "metadata": {
+          "name": "Bionic Dual-Phase Sleep Consolidation",
+          "drawer": "04_Modules/05_sleep_consolidation",
+          "entry_point": "offline_replay_auditor.py",
+          "role": "Offline trace replay, noise distillation & Rule 44 armor update"
+        },
+        "status": "ONLINE"
+      }
+    },
+    "created_at": 1792468203.2469652,
+    "updated_at": 1792473536.9678216,
+    "authorized_by": "Acting Commander Xiaomi (HITL Supreme Charter M301)",
+    "zdr_residual_mb": 0.0
+  },
+  "XiaoXiaoMi_Astronomy": {
+    "agent_id": "XiaoXiaoMi_Astronomy",
+    "installed_features": {
+      "F1_SEARCH_ENGINE": {
+        "installed_at": 1792473536.9927459,
+        "metadata": {
+          "name": "rStar Dual-Tree MCTS Search",
+          "drawer": "04_Modules/01_search_engine",
+          "entry_point": "rstar_dual_evaluator.py",
+          "role": "Test-time compute scaling & candidate tree pruning"
+        },
+        "status": "ONLINE"
+      },
+      "F2_WORLD_MODEL": {
+        "installed_at": 1792473536.9927459,
+        "metadata": {
+          "name": "JEPA Latent World Model & AST Symbolic Sandbox",
+          "drawer": "04_Modules/02_world_model",
+          "entry_point": "symbolic_ast_predictor.py",
+          "role": "Pre-execution causal dependency prediction & 180px geometry defense"
+        },
+        "status": "ONLINE"
+      },
+      "F3_REWARD_GUARD": {
+        "installed_at": 1792473536.9927459,
+        "metadata": {
+          "name": "DeepSeek-R1 GRPO Pure-Rule Reward Guard",
+          "drawer": "04_Modules/03_reward_guard",
+          "entry_point": "rule_based_reward_engine.py",
+          "role": "Strict exit code == 0 gate & anti-hallucination verification"
+        },
+        "status": "ONLINE"
+      },
+      "F4_SKILL_MANAGER": {
+        "installed_at": 1792473536.9927459,
+        "metadata": {
+          "name": "Voyager Code Skill Synthesizer",
+          "drawer": "04_Modules/04_skill_manager",
+          "entry_point": "skill_library_manager.py",
+          "role": "Autonomous code invariant extraction & vector retrieval"
+        },
+        "status": "ONLINE"
+      },
+      "F5_SLEEP_CONSOLIDATION": {
+        "installed_at": 1792473536.9927459,
+        "metadata": {
+          "name": "Bionic Dual-Phase Sleep Consolidation",
+          "drawer": "04_Modules/05_sleep_consolidation",
+          "entry_point": "offline_replay_auditor.py",
+          "role": "Offline trace replay, noise distillation & Rule 44 armor update"
+        },
+        "status": "ONLINE"
+      }
+    },
+    "created_at": 1792468203.2475157,
+    "updated_at": 1792473536.9927459,
+    "authorized_by": "Acting Commander Xiaomi (HITL Supreme Charter M301)",
+    "zdr_residual_mb": 0.0
+  }
+}

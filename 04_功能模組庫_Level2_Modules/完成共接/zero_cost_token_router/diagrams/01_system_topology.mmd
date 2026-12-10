@@ -1,0 +1,20 @@
+graph TD
+    Ingress([Incoming Task / Prompt & Context]) --> Gate1[Phase 1: Ingress Tokenizer & ASCII Contract Guard]
+
+    subgraph TOKEN_ROUTER_CORE [PG-MOD-44 Zero-Cost-First Token Cascade Core]
+        Gate1 --> SkillLookup{Pre-ZDR Distilled Skill Hit?}
+        SkillLookup -->|Cache Hit $0| Tier1[Tier 1: Free Cloud SSOT + Local Rust + Ollama $0]
+        SkillLookup -->|New Pattern| EnvelopeCheck{Tokens <= 4096 & VRAM < 48GB?}
+        EnvelopeCheck -->|Nominal $0| Tier1
+        Tier1 -->|Pass >= 0.90 Conf| Distill[Pre-ZDR Sanitized Skill & Pitfall Distiller]
+        Tier1 -->|Fail Retry < 2| Tier2[Tier 2: Local Ollama Self-Heal + 1.35x Damping $0]
+        Tier2 -->|Healed $0| Distill
+        Tier2 -->|Retry >= 2 Exhausted| LockCheck{Paid Cloud DPAPI Vault Unlocked?}
+        EnvelopeCheck -->|Tokens > 4096 or VRAM >= 48GB| LockCheck
+        LockCheck -->|Locked Default $0| Gate8[8% Sovereign HITL Hold on 7-Inch HUD]
+        LockCheck -->|Unlocked 30m Window| Tier3[Tier 3: Paid Cloud Gemini Second-Opinion]
+        Tier3 --> Distill
+    end
+
+    Distill --> ZDRPurge[Phase 4: 2-Pass ZDR Wipe 0xAA->0x00 & 0.00MB Residue]
+    ZDRPurge --> WORM([WORM SHA-256 Receipt & Local C:/ SSOT])

@@ -1,0 +1,21 @@
+{
+  "platform": "Devpost",
+  "tournament_id": "202612_Kiroween_Dark_Mode_Hackathon",
+  "title": "Kiroween 2026",
+  "sender": "Devpost <support@devpost.com>",
+  "subject": "Submissions are open: start building for Kiroween 2026 - Kiroween 2026",
+  "prize_pool": ",000 USD",
+  "submission_deadline": "2026-12-04 14:00:00 PT",
+  "categories": [
+    "Resurrection (Bring a dead technology back to life)",
+    "Frankenstein (Stitch together technologies that do not usually work together)",
+    "Skeleton Crew (Build a lean code template, then show two different apps built from it)",
+    "Costume Contest (Build any app with a haunting, polished user interface)"
+  ],
+  "mandatory_rules": [
+    "New projects only (started after October 30, 2026)",
+    "Public GitHub repo MUST include the /.kiro directory at root (do NOT add to .gitignore)",
+    "Free Kiro credits: 4,000 free Kiro credits available on Resources tab by Dec 1"
+  ],
+  "official_portal": "https://kiroween.devpost.com/"
+}

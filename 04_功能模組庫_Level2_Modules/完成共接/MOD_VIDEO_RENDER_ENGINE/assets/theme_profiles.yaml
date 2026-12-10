@@ -1,0 +1,86 @@
+version: "4.0.0"
+tracks:
+  developer_tools_kernel:
+    name: "Developer Tools and High-Performance Kernel"
+    template_id: "TEMPLATE-01-TERMINAL-LOGS"
+    primary_accent: "#00E5FF"
+    secondary_accent: "#102037"
+    pacing_mode: "FAST_PACED_CLI"
+    shot_duration_range_s: [3.0, 5.0]
+    visual_metaphor: "Surgical scalpel slicing through code anomalies"
+    narrative_archetype: "EXTREME_PHYSICAL_STRESS_TO_MICROSECOND_BREAKTHROUGH"
+    card_geometry:
+      active_border_color: "#00E5FF"
+      active_border_width_px: 6
+      title_pt: 30
+      body_pt: 24
+
+  embodied_spatial_telemetry:
+    name: "Embodied Robotics, Spatial Perception and Telemetry"
+    template_id: "TEMPLATE-02-DYNAMIC-HUD"
+    primary_accent: "#10B981"
+    secondary_accent: "#F59E0B"
+    pacing_mode: "DYNAMIC_PHYSICAL_HUD"
+    shot_duration_range_s: [4.0, 6.0]
+    visual_metaphor: "Fighter jet HUD with 60Hz real-time oscilloscope tracking"
+    narrative_archetype: "REALTIME_CONTROL_AND_FAILSAFE_DAMPING"
+    card_geometry:
+      active_border_color: "#FBBF24"
+      active_border_width_px: 10
+      title_pt: 32
+      body_pt: 26
+
+  security_chaos_arena:
+    name: "Cybersecurity, Penetration and Chaos Engineering"
+    template_id: "TEMPLATE-03-CHAOS-ARENA"
+    primary_accent: "#EF4444"
+    secondary_accent: "#00F0FF"
+    pacing_mode: "RED_BLUE_DYNAMIC_CLASH"
+    shot_duration_range_s: [2.5, 4.5]
+    visual_metaphor: "Energy shield deflecting malicious cyber kinetic impact"
+    narrative_archetype: "ATTACK_INJECTION_VS_INSTANT_ESTOP_DEFENSE"
+    card_geometry:
+      active_border_color: "#EF4444"
+      active_border_width_px: 8
+      title_pt: 32
+      body_pt: 26
+
+  enterprise_commercial_story:
+    name: "Enterprise Automation, SaaS and Public Policy Governance"
+    template_id: "TEMPLATE-04-STORY-CANVAS"
+    primary_accent: "#F59E0B"
+    secondary_accent: "#FFFFFF"
+    pacing_mode: "CINEMATIC_KEYNOTE_PAUSE"
+    shot_duration_range_s: [5.0, 8.0]
+    visual_metaphor: "Apple-grade keynote stage with high-contrast ROI curves"
+    narrative_archetype: "PERSONAL_MICRO_PAIN_TO_SYSTEMIC_REMEDY"
+    card_geometry:
+      active_border_color: "#F59E0B"
+      active_border_width_px: 8
+      title_pt: 34
+      body_pt: 26
+
+  diorama_accessibility_agent:
+    name: "Walnut Diorama, Stitched Cardboard Agent & 3D Accessibility Tree"
+    template_id: "TEMPLATE-05-DIORAMA-PHYSICS"
+    primary_accent: "#00F5D4"
+    secondary_accent: "#FBBF24"
+    pacing_mode: "DIORAMA_TACTILE_PACING"
+    shot_duration_range_s: [3.0, 6.0]
+    visual_metaphor: "Warm walnut tabletop diorama with shallow DoF bokeh, bipedal cardboard agent and frosted 3D accessibility glass"
+    narrative_archetype: "SCREENSHOT_COLLAPSE_TO_A11Y_AUTOMATION_TRIUMPH"
+    card_geometry:
+      active_border_color: "#00F5D4"
+      active_border_width_px: 8
+      title_pt: 32
+      body_pt: 26
+    physics_profile:
+      desk_wood: "Warm Walnut"
+      max_angular_velocity_rad_s: 2.8
+      damping_factor: 1.35
+      cardboard_roughness: 0.78
+      cardboard_metallic: 0.05
+      glass_transmission: 0.72
+      gold_metallic: 0.95
+      gold_roughness: 0.18
+

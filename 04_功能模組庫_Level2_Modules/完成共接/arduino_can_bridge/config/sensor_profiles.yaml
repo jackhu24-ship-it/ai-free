@@ -1,0 +1,54 @@
+# PHANToM Grid - PG-MOD-44-ARDUINO-CAN-BRIDGE Sensor Profiles
+# Ratiometric 0.5V-4.5V Mapping & Guard-Band Parameters (ISO 26262 ASIL-D)
+# Pure ASCII Compliant per Section 3.4.24
+
+guard_band_defaults:
+  short_to_gnd_v: 0.25
+  short_to_5v_v: 4.75
+  dual_ch_max_delta_v: 0.15
+  fault_damping_scalar: 1.35
+
+sensors:
+  THROTTLE_TPS_01:
+    mode: ARDUINO_SERIAL
+    adc_bits: 10
+    v_ref: 5.0
+    phys_min: 0.0
+    phys_max: 100.0
+    unit: "%"
+    dual_channel: true
+
+  OIL_PRESSURE_01:
+    mode: ARDUINO_SERIAL
+    adc_bits: 10
+    v_ref: 5.0
+    phys_min: 0.0
+    phys_max: 10.0
+    unit: "Bar"
+    dual_channel: false
+
+  COOLANT_NTC_01:
+    mode: ARDUINO_SERIAL
+    adc_bits: 10
+    v_ref: 5.0
+    phys_min: -40.0
+    phys_max: 125.0
+    unit: "C"
+    dual_channel: false
+
+  HARNESS_RAIL_DROP_01:
+    mode: ARDUINO_SERIAL
+    adc_bits: 10
+    v_ref: 5.0
+    phys_min: 0.0
+    phys_max: 5.0
+    unit: "V"
+    max_allowed_drop_v: 0.50
+
+  ECU_TORQUE_CAN_01:
+    mode: CAN_BUS
+    can_id: 0x123
+    scale: 0.1
+    offset: 0.0
+    unit: "Nm"
+    max_safe_nm: 85.0

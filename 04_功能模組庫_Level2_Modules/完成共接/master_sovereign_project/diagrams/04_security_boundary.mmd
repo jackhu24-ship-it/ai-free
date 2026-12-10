@@ -1,0 +1,15 @@
+graph LR
+    subgraph Nominal [Zone 0 Sovereign Nominal]
+        N1(VRAM < 45GB)
+        N2(Latency <= 1.85us)
+    end
+    subgraph DampingZone [Zone 1 Drift Suppression]
+        T1(Drift > 0.25)
+        T2(Rigid Damping 1.35x)
+    end
+    subgraph Meltdown [Zone 2 ASIL-D Hard E-STOP]
+        M1(VRAM >= 50GB E-STOP)
+        M2(Immediate 2-Pass ZDR Wipe)
+    end
+    Nominal --> DampingZone
+    DampingZone --> Meltdown

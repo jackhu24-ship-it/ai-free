@@ -1,0 +1,11 @@
+graph TD
+MCP[AI Agent via --mcp Stdio] --> P1[Phase 1: PII Redactor & Injection Guard]
+WD[Event Watchdog] --> P1
+P1 --> P2[Phase 2: Static Slots + DO-254 TMR Voter]
+P2 --> P3[Phase 3: Rust 0-Token Macro / Free Ollama / Paid Cloud]
+P3 --> GATE{Confidence >= 0.95 & VRAM < 50GB?}
+GATE -- Confidence < 0.95 --> HITL[8% Commander HITL Lock]
+GATE -- VRAM >= 50GB --> FUSE[Hard Resource Circuit Breaker]
+GATE -- Pass --> DIST[Pre-ZDR Zero-PII Skill Distiller]
+DIST --> ZDR[3-Pass DoD ZDR: 0xAA -> 0x55 -> 0x00]
+ZDR --> BUS[SQLite WAL state_bus.db + 7-Inch HUD + WORM SHA-256]

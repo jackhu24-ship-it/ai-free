@@ -1,0 +1,50 @@
+# PHANToM Grid :: palette_vault.yaml v2.0-SS
+# 金融合規信任風色票庫 (85 / 10 / 5 色彩克制律)
+# Reference: Rule 65 / Rule 173 / Enterprise RegTech Trust
+
+# 色票角色定義
+palette:
+  # 主畫布底色 (Canvas)
+  # 占比：85%
+  # 用途：Verification Studio、Business KYB 與 Certificate 控制台背景
+  # 效果：營造銀行級透明專業感
+  canvas: "#F8FAFC"          # 潔淨雲霧白 (Cloud White)
+  rgb_canvas: [248, 250, 252]
+
+  # 卡片容器底 (Surface)
+  # 占比：10%
+  # 用途：憑證資訊卡、Metadata 鑑識面板、時間軸節點卡片
+  # 效果：搭配 #E2E8F0 1.5px 細邊框
+  surface: "#FFFFFF"          # 純淨雪白 (Pure Card)
+  rgb_surface: [255, 255, 255]
+
+  # 深色對比區 (Dark Accent)
+  # 占比：主文字/頂欄
+  # 用途：頂部導覽列、核心標題文字與片頭/片尾技術棧展示卡片
+  # 對比度：> 15:1 (文字背景)
+  dark_accent: "#0F172A"      # 深邃午夜藍 (Midnight Slate)
+  rgb_dark_accent: [15, 23, 42]
+
+  # 次要說明文字 (Muted)
+  # 占比：輔助標籤
+  # 用途：欄位名稱、時間戳記、憑證編號與次要說明文案
+  muted: "#475569"            # 石板灰 (Cool Slate)
+  rgb_muted: [71, 85, 105]
+
+  # 強調色 1：核心品牌/行動
+  # 占比：< 2%
+  # 用途：「Verify on WhatsApp」、「Verify CAC」、「Authenticator」主行動按鈕與架構連線
+  accent_1: "#2563EB"         # 信任鈷藍 (Trust Cobalt)
+  rgb_accent_1: [37, 99, 235]
+
+  # 強調色 2：驗證通過/即時通道
+  # 占比：< 2%
+  # 用途：VERIFIED 憑證徽章、防篡改通過狀態、WhatsApp 對話氣泡與 QR 通道指示燈
+  accent_2: "#10B981"         # 驗證翡翠綠 (Verified Emerald)
+  rgb_accent_2: [16, 185, 129]
+
+  # 強調色 3：到期預警/鑑識掃描
+  # 占比：< 1%
+  # 用途：文件到期前主動提醒（Expiry Warning）與防篡改掃描光標提示
+  accent_3: "#F59E0B"         # 審計琥珀金 (Audit Amber)
+  rgb_accent_3: [245, 158, 11]

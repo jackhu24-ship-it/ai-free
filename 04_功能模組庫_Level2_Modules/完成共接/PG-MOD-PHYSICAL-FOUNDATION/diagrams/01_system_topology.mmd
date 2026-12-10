@@ -1,0 +1,15 @@
+graph TD
+    subgraph PHYSICAL_INGRESS_LAYER [Physical Ingress & Actuation Sandbox]
+        Sensors[External Sensors: IMU 6-DOF / SocketCAN] -->|Phase 1: 1000Hz PTP Stream| RingBuffer[Lock-Free Ring Buffer /dev/shm]
+        RingBuffer --> JitterFilter[Clock Jitter & Geometric Kalman Filter]
+        
+        EEA_Harness[PG-MOD-27 Wire Harness Netlist] --> PCB_HIL[PG-MOD-28 KiCad PCB & HIL Loop]
+        PCB_HIL --> Actuators[PG-MOD-29 PMSM Motor & Actuators]
+        
+        Actuators --> GuardCheck{Physical Hard Limits: Torque > 85Nm OR V_drop > 0.5V?}
+        GuardCheck -->|Fault| HardBrake[Trigger ASIL-D Hardware E-STOP]
+        GuardCheck -->|Normal| ContractOut[Phase 4: Strong-Typed Physical State Vector Struct]
+    end
+
+    ContractOut -->|Zero-Copy UVA / IPC| RustCore[Rust Real-Time Microkernel Muscle]
+    HardBrake --> WIPE[2-Pass ZDR Memory Purge: 0.00MB Residual]

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PG LOCKED HERO</title>
+<style>
+  html,body{margin:0;padding:0;background:#070b14;overflow:hidden}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+  #bg{position:absolute;left:0;top:0;display:block}
+  #cap{position:absolute;left:108px;width:864px;text-align:center;
+       font-family:"Segoe UI",Arial,sans-serif;color:#ffffff}
+  #kicker{font-size:42px;letter-spacing:7px;color:#00e5ff;margin-bottom:22px;font-weight:600}
+  #title{font-size:88px;line-height:1.14;font-weight:700}
+  #sub{font-size:36px;color:#9fb3c8;margin-top:26px}
+  #barwrap{position:absolute;left:108px;width:864px;height:10px;
+           background:#16202f;border-radius:5px;overflow:hidden}
+  #bar{height:10px;width:0px;background:#10b981}
+  #hud{position:absolute;left:108px;width:864px;font-family:Consolas,monospace;
+       font-size:30px;color:#64748b}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <div id="cap"><div id="kicker">PHANTOM GRID</div><div id="title"></div><div id="sub"></div></div>
+  <div id="barwrap"><div id="bar"></div></div>
+  <div id="hud"><span id="hl"></span></div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var q={};
+  var raw=location.hash.replace(/^#/,"");
+  raw.split("&").forEach(function(seg){
+    if(!seg){return;}
+    var idx=seg.indexOf("=");
+    var k=idx<0?seg:seg.slice(0,idx);
+    var v=idx<0?"":seg.slice(idx+1);
+    q[decodeURIComponent(k)]=decodeURIComponent(v);
+  });
+
+  var frame=parseFloat(q.frame||"0");
+  var total=Math.max(1,parseFloat(q.total||"1"));
+  var title=q.title||"LOCKED SCENE";
+  var sub=q.sub||"DETERMINISTIC FRAME";
+  var safeY=parseFloat(q.y||"0.5");
+  var t=frame/Math.max(1,total-1);
+
+  var c=document.getElementById("bg");
+  var g=c.getContext("2d");
+
+  var grad=g.createLinearGradient(0,0,1080,1920);
+  grad.addColorStop(0,"#070b14");
+  grad.addColorStop(1,"#0f1b2e");
+  g.fillStyle=grad;
+  g.fillRect(0,0,1080,1920);
+
+  g.lineWidth=2;
+  g.strokeStyle="rgba(0,229,255,"+(0.045+0.10*t).toFixed(4)+")";
+  var i,y,x;
+  for(i=0;i<18;i++){ y=Math.round(i*106.6667); g.beginPath(); g.moveTo(0,y); g.lineTo(1080,y); g.stroke(); }
+  for(i=0;i<10;i++){ x=Math.round(i*120); g.beginPath(); g.moveTo(x,0); g.lineTo(x,1920); g.stroke(); }
+
+  var cx=540+Math.cos(t*6.2831853)*250;
+  var cy=470+Math.sin(t*6.2831853)*110;
+  g.fillStyle="#00e5ff";
+  g.beginPath(); g.arc(cx,cy,13,0,6.2831853); g.fill();
+
+  var capTop=Math.round(safeY*1920-260);
+  var cap=document.getElementById("cap");
+  cap.style.top=capTop+"px";
+
+  document.getElementById("title").textContent=title;
+  document.getElementById("sub").textContent=sub;
+
+  var barwrap=document.getElementById("barwrap");
+  barwrap.style.top=Math.round(safeY*1920+300)+"px";
+  document.getElementById("bar").style.width=Math.round(864*t)+"px";
+
+  var hud=document.getElementById("hud");
+  hud.style.top=Math.round(safeY*1920+380)+"px";
+  document.getElementById("hl").textContent="FRAME "+String(frame+1)+"/"+String(total)+"  T="+t.toFixed(4);
+
+  document.body.setAttribute("data-rendered","1");
+})();
+</script>
+</body>
+</html>

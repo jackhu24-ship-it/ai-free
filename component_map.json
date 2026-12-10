@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-08-29 03:55:24",
+  "system_version": "1.0.1",
+  "total_components": 6,
+  "components": [
+    {
+      "name": "telemetry-6g-core",
+      "version": "1.0.1",
+      "type": "core-engine",
+      "deps": [
+        "pic18f-ecan-bridge",
+        "event-bus-mcu"
+      ],
+      "tags": [
+        "6G",
+        "NLOS",
+        "ASIL-D"
+      ]
+    },
+    {
+      "name": "lunar-l2-quantum-relay",
+      "version": "1.0.1",
+      "type": "space-gateway",
+      "deps": [
+        "telemetry-6g-core",
+        "pqc-lattice-crypto"
+      ],
+      "tags": [
+        "Quantum",
+        "L2",
+        "DeepSpace"
+      ]
+    },
+    {
+      "name": "autonomous-swarm-sarl-hub",
+      "version": "1.0.1",
+      "type": "ai-neural-mesh",
+      "deps": [
+        "telemetry-6g-core"
+      ],
+      "tags": [
+        "MARL",
+        "SARL",
+        "Self-Healing"
+      ]
+    },
+    {
+      "name": "pqc-lattice-crypto",
+      "version": "1.0.1",
+      "type": "security-engine",
+      "deps": [],
+      "tags": [
+        "Kyber-1024",
+        "Dilithium-5",
+        "NIST-Level5"
+      ]
+    },
+    {
+      "name": "event-bus-mcu",
+      "version": "1.0.1",
+      "type": "ipc-streamer",
+      "deps": [],
+      "tags": [
+        "62.5kHz",
+        "Zero-Loss"
+      ]
+    },
+    {
+      "name": "pic18f-ecan-bridge",
+      "version": "1.0.1",
+      "type": "hardware-adapter",
+      "deps": [],
+      "tags": [
+        "ECAN",
+        "PIC18F25K80",
+        "16MHz"
+      ]
+    }
+  ]
+}

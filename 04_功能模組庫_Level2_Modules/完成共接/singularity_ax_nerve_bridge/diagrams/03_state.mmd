@@ -1,0 +1,13 @@
+stateDiagram-v2
+    [*] --> FROZEN_MOUNT: Single-Track Register Freeze
+    FROZEN_MOUNT --> SAFETY_SCAN: PII Redaction & Destructive Fuse
+    SAFETY_SCAN --> ZERO_TOKEN_INVOKE: Macro Cache Hit
+    SAFETY_SCAN --> LOCAL_RESOLVE: Macro Cache Miss
+    ZERO_TOKEN_INVOKE --> VERIFY_DIFF: Tree Diff Telemetry
+    LOCAL_RESOLVE --> VERIFY_DIFF: Tree Diff Telemetry
+
+    VERIFY_DIFF --> COMMITTED: All Steps Passed
+    VERIFY_DIFF --> ATOMIC_ROLLBACK: Any Step Failed
+    ATOMIC_ROLLBACK --> ZDR_PURGE: Reverse Unwind Stack
+    COMMITTED --> ZDR_PURGE: 3-Pass DoD Zeroing
+    ZDR_PURGE --> [*]: 0.00 MB Residual

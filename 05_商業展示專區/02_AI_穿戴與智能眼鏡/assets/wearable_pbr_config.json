@@ -1,0 +1,21 @@
+{
+  "titanium_tc4": {
+    "roughness": 0.18,
+    "metalness": 0.95,
+    "color": "0xd1d5db"
+  },
+  "gold_champagne": {
+    "roughness": 0.22,
+    "metalness": 0.92,
+    "color": "0xfbbf24"
+  },
+  "ppg_sensor_glow": {
+    "color": "0x10b981",
+    "intensity": 3.5
+  },
+  "microled_display": {
+    "color": "0x00e5ff",
+    "nits": 1000,
+    "transmission": 0.85
+  }
+}

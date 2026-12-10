@@ -1,0 +1,26 @@
+module_id: "PG-MOD-37-POSE-PRIOR-ENGINE"
+version: "3.0.0-APEX-FROZEN"
+tri_domain_compliance:
+  automotive: "ISO_26262_ASIL_D"
+  defense: "MIL_STD_461G_200Vm"
+  aerospace: "DO_254_DAL_A_TMR"
+  aspice_level: "CL3"
+  rtm_trace_id: "REQ-POSE-001 -> TC-APEX-001"
+  min_spfm_pct: 99.0
+  min_lfm_pct: 90.0
+  max_pmhf_fit: 10.0
+  max_safe_state_trip_us: 1.85
+  temp_min_c: -55.0
+  temp_max_c: 125.0
+  max_voltage_sag_v: 0.5
+embodied_apex_gates:
+  cuda_stream_priority: 0
+  critic_window_pct: 33
+  lora_rank: 4
+  lora_alpha: 8
+  max_lora_loss: 0.05
+  max_vram_gb: 50.0
+  drift_threshold: 0.08
+  damping_multiplier: 1.35
+  banned_detectors: ["openpose", "dwpose"]
+  zdr_residual_mb_target: 0.0

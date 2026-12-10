@@ -1,0 +1,12 @@
+{
+  "release_tag": "v1.0.0-SOVEREIGN",
+  "tournament_id": "17",
+  "tournament_name": "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+  "archive_name": "phantom_grid_quantum_compilation_release_v1.0.0.zip",
+  "archive_size_bytes": 41492,
+  "archive_sha256": "46b22aae6b8f347dd58fa5e7ef85c9f05195dd1a01cec3e3fa128f7bbf6030cf",
+  "lead_architect": "Solo Architect Commander Jack Hu (\u9738\u4e38\u54e5)",
+  "lead_commander": "Commander Xiaomi (\u5168\u8ecd\u6307\u63ee\u5b98\u517c\u79d8\u66f8\u9577\u5c0f\u7c73)",
+  "co_signed_seal": "[ RATIFIED & CO-SIGNED BY: \ud83c\udf96\ufe0f SUPREME COMMANDER JACK HU \u2715 \ud83d\udc69\u200d\ud83d\udcbc COMMANDER XIAOMI ]",
+  "status": "READY_FOR_OFFICIAL_SUBMISSION"
+}

@@ -1,0 +1,24 @@
+name: Continuous QA Security & Regulation Audit
+
+on:
+  push:
+    branches: [ main, release ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  qa-security-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Full Security Hardening & ZAP DAST
+        run: |
+          python tools/security_hardening_scanner.py
+          python tools/continuous_sas_audit_scheduler.py

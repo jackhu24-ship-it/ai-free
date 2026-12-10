@@ -1,0 +1,13 @@
+graph LR
+subgraph Sandbox_LAW_ENG_09 [LAW-ENG-09 Mirror Sandbox & Data/Instruction Airlock]
+S1[Strict ASCII & Injection Guard]
+S2[85/10/5 Restraint & 80% Title Safe Box]
+S3[DO-254 DAL-A TMR Anti-SEU Voter]
+end
+subgraph Hardware_ASIL_D [ISO 26262 ASIL-D Hardware & ZDR Boundary]
+H1[<= 1.85 us Kernel Dispatch Budget]
+H2[50.0 GB VRAM Hard Circuit Breaker]
+H3[3-Pass DoD ZDR 0xAA->0x55->0x00 0.00MB]
+end
+Sandbox_LAW_ENG_09 --> Hardware_ASIL_D
+Hardware_ASIL_D --> Out[(assets/audit_receipts/)]

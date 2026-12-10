@@ -1,0 +1,15 @@
+stateDiagram-v2
+    [*] --> DIAGRAM_INIT : Initialize Template Registry & SVG/CSS Engine
+    DIAGRAM_INIT --> AST_LOCKED : Validate Input JSON Schema & Node Limits
+    AST_LOCKED --> RENDER_PIPELINE : Compute Coordinates & Animated Bezier Paths
+
+    state RENDER_PIPELINE {
+        [*] --> Physics_Layout
+        Physics_Layout --> Gate_Audit : Check Node Collisions & Frame Budget
+        Gate_Audit --> Physics_Layout : Nominal (0 Collisions / >= 60 FPS)
+        Gate_Audit --> Damping_Active : Density Overload -> Trigger 1.35x Spacing Damping
+    }
+
+    RENDER_PIPELINE --> ARTIFACT_SEALED : Bundle Zero-CDN Standalone HTML
+    ARTIFACT_SEALED --> ZDR_PURGED : 2-Pass Memory Overwrite (0.00MB Residual)
+    ZDR_PURGED --> [*]

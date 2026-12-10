@@ -1,0 +1,6 @@
+sequenceDiagram
+    participant G as 整合門禁
+    participant C as Cognitive_Evolution 測試
+    G->>C: pytest（最多重試 1 次，僅限計時類失敗）
+    C-->>G: exit code + 摘要
+    G-->>G: 判定並回報

@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant T as pytest
+    participant Z as z3_state_machine_proof
+    participant R as runner.TRANSITIONS
+    T->>Z: check_all()
+    Z->>R: 讀轉移表
+    Z->>Z: 對每條性質求解 Not(P)
+    Z-->>T: {性質: 已證明/反例}
+    T->>Z: check_all(變異表)
+    Z-->>T: 預期出現反例

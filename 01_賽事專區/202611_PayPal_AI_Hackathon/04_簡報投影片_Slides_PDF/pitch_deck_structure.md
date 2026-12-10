@@ -1,0 +1,12 @@
+# 📊 Pitch Deck 簡報結構綱要 (10-Slide Standard)
+
+1. **Slide 1: Title & Authority Seal** (賽事名稱、PHANToM GRID 銘牌、統帥落款)
+2. **Slide 2: Problem & Industry Friction** (當前 AI Agent 與邊緣系統的延遲、安全與漂移痛點)
+3. **Slide 3: The PHANToM Solution** (PHANToM Grid :: TitanPay DvP Engine——首套支援金融級雙向貨銀對付 (DvP) 原子排程與拜占庭防分叉之自主代理清結算防禦協議，實現 Sum(Net)=0 絕對守恆與 0.00MB 隱私清零。)
+4. **Slide 4: System Architecture (四圖一表)** (三欄佈局、微秒級時序與 ASIL-D 狀態機)
+5. **Slide 5: Core Tech Innovation** (分散式叢集共識與 DvP 原子排程 (SPEC_07) ✕ PPM 冗餘金庫 (SPEC_08) ✕ ASIL-D 零腦裂狀態機)
+6. **Slide 6: Live Benchmarks & Latency** (1,000 幀壓測、P99 < 1.0ms、50GB 顯存熔斷)
+7. **Slide 7: ZDR Zero Data Retention** (物理雙重覆寫 0xAA -> 0x00，0.00MB 殘留確證)
+8. **Slide 8: Product Readiness & Live App** (雲端即時互動環境與 CLI TUI 控制台)
+9. **Slide 9: Team & Execution Track Record** (Solo Architect Jack Hu ✕ 秘書處小米 ✕ 14 站全滿貫)
+10. **Slide 10: Conclusion & Direct Links** (GitHub 連結、Devpost 提交包、可掃碼 QR Code)

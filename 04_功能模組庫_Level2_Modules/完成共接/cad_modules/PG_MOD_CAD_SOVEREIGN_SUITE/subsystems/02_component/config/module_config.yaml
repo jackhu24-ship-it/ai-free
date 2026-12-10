@@ -1,0 +1,22 @@
+# MOD_AUTOCAD_COMPONENT_ENGINE - System Configuration Matrix
+module_id: MOD_AUTOCAD_COMPONENT_ENGINE
+module_name: AutoCAD Component Engine & Display Optimization Suite
+version: 2.0.0
+author: Solo HITL Sovereign
+
+autocad_specs:
+  supported_versions: ["2024", "2025", "2026"]
+  exchange_formats: [".dwg", ".lsp", ".json", ".csv"]
+  attributes:
+    - tag: PART_NO
+      prompt: "Enter Part Number"
+      default: "PN-0000"
+    - tag: MATERIAL
+      prompt: "Enter Material Spec"
+      default: "SUS304"
+
+display_and_rendering_optimization:
+  hardware_acceleration: false  # 設為 false 避免傳統 CAD 軟體文字模糊
+  dpi_scaling_override: "Application"
+  font_family: "JetBrainsMono Nerd Font, Consolas, monospace"
+  terminal_default_profile: "Command Prompt"

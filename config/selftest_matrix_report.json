@@ -1,0 +1,102 @@
+{
+  "generated_at": "2026-12-01T01:32:40+0800",
+  "elapsed_sec": 1577.33,
+  "tally": {
+    "PASS": 10,
+    "WARN": 1,
+    "FAIL": 0,
+    "SKIP": 0
+  },
+  "total": 11,
+  "verdict": "GREEN",
+  "rows": [
+    {
+      "no": 1,
+      "label": "QRE 金鑰 / 模型清單",
+      "key": "qre.models",
+      "status": "PASS",
+      "counter": "models=11 max_ctx=131072 480ms",
+      "detail": "openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, openai/gpt-oss-safeguard-20b"
+    },
+    {
+      "no": 2,
+      "label": "QRE 對話實打（限流計數器）",
+      "key": "qre.chat",
+      "status": "PASS",
+      "counter": "503ms tok=125 req 999/1000 reset=1m26.4s",
+      "detail": "回覆='MATRIX-OK'"
+    },
+    {
+      "no": 3,
+      "label": "ROUTER 全庫殘留掃描",
+      "key": "router.residue",
+      "status": "PASS",
+      "counter": "openrouter_hits=0 scanned=10125 retired_marks=24",
+      "detail": "現役零殘留（歷史封存與已標註退役者不計）"
+    },
+    {
+      "no": 4,
+      "label": "ROUTER 瀑布鏈與 Agent 綁定",
+      "key": "router.chain",
+      "status": "PASS",
+      "counter": "endpoints=3 chain=groq->google_ai_studio->ollama agents=5",
+      "detail": "瀑布鏈完整"
+    },
+    {
+      "no": 5,
+      "label": "OpenCode 模型綁定 QRE",
+      "key": "opencode.binding",
+      "status": "PASS",
+      "counter": "global=groq/openai/gpt-oss-120b project=groq/openai/gpt-oss-120b auth=3prov",
+      "detail": "全域與專案皆綁 QRE(Groq)"
+    },
+    {
+      "no": 6,
+      "label": "OPENROUTER 環境變數清除",
+      "key": "env.purged",
+      "status": "WARN",
+      "counter": "user=0 machine=0 proc=73",
+      "detail": "持久層已清空；本進程仍繼承舊環境變數（父進程啟動時就帶著），重開 OpenCode 視窗即歸零"
+    },
+    {
+      "no": 7,
+      "label": "大腦 SSOT 狀態",
+      "key": "brain.ssot",
+      "status": "PASS",
+      "counter": "brain=3 phase=1",
+      "detail": "Dual-Brain (Rust + Ollama)"
+    },
+    {
+      "no": 8,
+      "label": "商業 Token 熔斷器",
+      "key": "fuse.paid",
+      "status": "PASS",
+      "counter": "fuse=TRIPPED allowed=False",
+      "detail": "商業 Token 物理斷電中 ($0.00)"
+    },
+    {
+      "no": 9,
+      "label": "7 吋遙測中樞 :9090",
+      "key": "telemetry",
+      "status": "PASS",
+      "counter": "brain=? phase=? vram=1320MB",
+      "detail": "5ms 真實回應"
+    },
+    {
+      "no": 10,
+      "label": "本機 Ollama 眼睛",
+      "key": "ollama",
+      "status": "PASS",
+      "counter": "models=26 367ms",
+      "detail": "nomic-embed-text:latest, phantom-coder-sola:v2, phantom-desktopops:latest, phantom-deepalgo:latest"
+    },
+    {
+      "no": 11,
+      "label": "Handoff / Antigravity 對接",
+      "key": "handoff.bridge",
+      "status": "PASS",
+      "counter": "synced=0 drift=0",
+      "detail": "母庫與 Antigravity 位元一致"
+    }
+  ]
+}

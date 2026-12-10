@@ -1,0 +1,14 @@
+{
+  "snapshot_bundle": "prod_snapshot_v1.0.0.zip",
+  "snapshot_sha256": "17222cb7aa0350fea49ffc660c26d979039aaa0e96ef6c2cd477e566f19ba2d9",
+  "size_mb": 0.003,
+  "size_sla_limit_mb": 500.0,
+  "captured_at": "2026-08-31 12:27:50",
+  "rollback_procedure": [
+    "1. helm rollback cyber-galaxy-stack [REVISION_ID]",
+    "2. kubectl apply -f infra/quantum_gateway.yaml",
+    "3. restore database snapshot from G:\\\u6211\u7684\u96f2\u7aef\u786c\u789f\\AI\u7522\u51fa\u6210\u54c1\u7e3d\u5eab\\00_\ud83d\ude80_\u4e00\u9375\u5de5\u5177\u7ad9\\prod_snapshot_v1.0.0.zip",
+    "4. run python tools/check_prod_health.py to verify rollback state"
+  ],
+  "status": "SNAPSHOT_AND_ROLLBACK_PLAN_READY"
+}

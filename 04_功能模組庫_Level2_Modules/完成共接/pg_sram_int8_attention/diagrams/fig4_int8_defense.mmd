@@ -1,0 +1,12 @@
+graph LR
+    subgraph SramSafety [SRAM 微秒安全防衛邊界]
+        L1[延遲門禁 <= 0.85us]
+        L2[SRAM 鎖頁防撕裂 100%]
+        L3[50GB VRAM 硬熔斷鎖死]
+        L4[2-Pass ZDR 清零 0.00MB]
+    end
+
+    L1 -->|超標阻尼| L2
+    L2 -->|記憶體突波| L3
+    L3 -->|安全降級| L4
+    L4 -->|WORM封箱| RECEIPT[WORM-SRAM 不可篡改收執]

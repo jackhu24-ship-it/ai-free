@@ -1,0 +1,9 @@
+{
+  "motor_id": "PMSM-SERVO-01",
+  "pole_pairs": 4,
+  "rated_torque_nm": 65.0,
+  "peak_torque_nm": 85.0,
+  "rated_current_a": 120.0,
+  "foc_frequency_khz": 20.0,
+  "thermal_limit_c": 105.0
+}

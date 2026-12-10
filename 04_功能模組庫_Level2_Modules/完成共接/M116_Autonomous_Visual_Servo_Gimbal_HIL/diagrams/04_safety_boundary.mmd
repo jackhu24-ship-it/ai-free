@@ -1,0 +1,35 @@
+graph LR
+    subgraph Zone_A ["Zone A: Untrusted Ingress & Physical Environment"]
+        OPT_INPUT["Raw Optical Video Feed (1080P/60FPS)"]
+        USB_SERIAL["USB Serial Hardware Bus (COM Port)"]
+        SERVO_HW["Physical Servo Motor & Potentiometer"]
+    end
+
+    subgraph Zone_B ["Zone B: ASIL-D / DAL-A Deterministic Execution Enclave"]
+        TMR_GATE["DO-254 DAL-A TMR Voter & CRC32 Guard"]
+        RUST_ENCLAVE["Deterministic Rust Microkernel (<= 1.85us SRAM)"]
+        DAMP_GUARD["1.35x Rigid Geometric Damping Limiter"]
+        VRAM_BREAKER["50GB VRAM Circuit Breaker (E-STOP)"]
+        WATCHDOG["Hardware Watchdog (Max Missed Heartbeats = 3)"]
+    end
+
+    subgraph Zone_C ["Zone C: ZDR Immutable Audit Vault"]
+        PRE_ZDR["Pre-ZDR Skill Distiller (0% PII Strip)"]
+        WORM_STORE["WORM Audit Ledger (distilled_skills_ss.jsonl)"]
+        DOD_PURGE["3-Pass DoD 5220.22-M Purge (0xAA->0x55->0x00)"]
+        ZERO_RESIDUAL["Zero Data Retention (0.00 MB Memory Residual)"]
+    end
+
+    OPT_INPUT -->|"Frame Ingestion"| TMR_GATE
+    USB_SERIAL -->|"Serial Stream"| TMR_GATE
+    TMR_GATE -->|"Verified Data"| RUST_ENCLAVE
+    RUST_ENCLAVE <--> DAMP_GUARD
+    RUST_ENCLAVE <--> VRAM_BREAKER
+    RUST_ENCLAVE <--> WATCHDOG
+    
+    RUST_ENCLAVE -->|"Target PWM Setpoint"| SERVO_HW
+    VRAM_BREAKER -->|"Emergency Trip (STO)"| PRE_ZDR
+    WATCHDOG -->|"Timeout Trip"| PRE_ZDR
+    PRE_ZDR --> WORM_STORE
+    WORM_STORE --> DOD_PURGE
+    DOD_PURGE --> ZERO_RESIDUAL

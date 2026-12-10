@@ -1,0 +1,5 @@
+stateDiagram-v2
+    [*] --> BORROWED_VIEW
+    BORROWED_VIEW --> GIL_FREE_COMPUTE
+    GIL_FREE_COMPUTE --> VOLATILE_ZDR
+    VOLATILE_ZDR --> [*]

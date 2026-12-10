@@ -1,0 +1,15 @@
+graph LR
+    subgraph Nominal [Zone 0 Nominal]
+        N1[VRAM < 45GB]
+        N2[Temp <= 75C]
+    end
+    subgraph Throttle [Zone 1 Throttle]
+        T1[VRAM 45-50GB]
+        T2[Damping 1.35x]
+    end
+    subgraph Meltdown [Zone 2 Meltdown]
+        M1[VRAM >= 50GB E-STOP]
+        M2[2-Pass ZDR Purge]
+    end
+    Nominal --> Throttle
+    Throttle --> Meltdown

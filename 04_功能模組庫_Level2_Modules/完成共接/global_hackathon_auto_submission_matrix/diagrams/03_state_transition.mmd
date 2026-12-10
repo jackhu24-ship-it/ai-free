@@ -1,0 +1,22 @@
+stateDiagram-v2
+    [*] --> Ingress_Audit: Receive Tournament Submission Payload
+    
+    Ingress_Audit --> Customs_Scanning: Ingress Validated (10 Drawers Present)
+    Ingress_Audit --> Rejected: Missing Required Drawer or Corrupt Asset
+    
+    Customs_Scanning --> Customs_Passed: 0% CJK & 0% Prize & 0% Secret Leak
+    Customs_Scanning --> Rejected: Security Linter Violation Detected
+    
+    Customs_Passed --> Multi_Channel_Dispatch: Issue Release Seal & Lock Payload
+    Multi_Channel_Dispatch --> Verify_Live_Endpoint: Verify Vultr / Cloudflare (HTTP 200)
+    Verify_Live_Endpoint --> Multi_Channel_Dispatch: Live App Verified
+    
+    Multi_Channel_Dispatch --> ZDR_Cleansing: All Endpoints Acknowledged (200 OK)
+    Multi_Channel_Dispatch --> Dispatch_Retry: Network Jitter / Transient 5xx
+    Dispatch_Retry --> Multi_Channel_Dispatch: Exponential Backoff Retry (<= 5x)
+    Dispatch_Retry --> Hard_Abort: Retry Budget Depleted
+    
+    ZDR_Cleansing --> Sealed_Complete: Memory Overwritten (0.00MB) & WORM Receipt
+    Sealed_Complete --> [*]
+    Rejected --> [*]
+    Hard_Abort --> [*]

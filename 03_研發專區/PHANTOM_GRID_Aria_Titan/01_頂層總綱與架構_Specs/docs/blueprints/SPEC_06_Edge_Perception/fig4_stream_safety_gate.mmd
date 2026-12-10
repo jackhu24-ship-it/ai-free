@@ -1,0 +1,30 @@
+﻿graph LR
+    subgraph Rigid_Hard_Ceilings["[剛性物理硬邊界 (Hard Ceilings)]"]
+        HC1["PTP 時鐘最大容忍溫飄: Skew <= 1.5 ms"]
+        HC2["感知吞吐環形隊列延遲: Latency <= 2.0 ms"]
+        HC3["車規容錯時間間隔: FTTI <= 50.0 ms"]
+        HC4["傳感器斷流丟包容忍度: 嚴格 0 幀丟失"]
+        HC5["記憶體物理殘留容忍: 嚴格 0.00 MB"]
+    end
+    subgraph Defense_Mechanisms["[自適應防禦處置機制 (Defenses)]"]
+        DM1["IEEE 1588v2 納秒級硬標籤動態濾波"]
+        DM2["無鎖環形零拷貝共享暫存池 (Zero-Alloc)"]
+        DM3["連續 3 幀溫飄插值平滑與降級保護"]
+        DM4["E-STOP 電子硬抱閘與感知隔離斷路器"]
+        DM5["0xAA -> 0x00 雙重覆寫物理置零 (ZDR Purge)"]
+    end
+    subgraph Audit_Mastering["[權威存證與審計金庫 (Vault)]"]
+        AM1["WORM-STREAM-SHA256 不可篡改數位指紋"]
+        AM2["多源感知對齊決策鏈審計日誌"]
+        AM3["PG-RECEIPT-STREAM 官方審計收執鋼印"]
+    end
+    HC1 --> DM1
+    HC2 --> DM2
+    HC3 --> DM4
+    HC4 --> DM3
+    HC5 --> DM5
+    DM1 --> AM2
+    DM2 --> AM2
+    DM3 --> AM1
+    DM4 --> AM1
+    DM5 --> AM3

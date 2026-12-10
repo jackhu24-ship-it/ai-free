@@ -1,0 +1,26 @@
+﻿{
+    "divine_modules":  [
+                           "DBC_CODEC_ENGINE",
+                           "AUTOSAR_E2E_PROFILE_4",
+                           "AUTOMOTIVE_PROTOCOL_FUZZER",
+                           "UN_R160_BLACK_BOX_EDR",
+                           "ISO_14229_UDS_DIAGNOSTIC_SHIELD"
+                       ],
+    "version":  "1.0.0-PROD",
+    "tool_name":  "phantom_grid_auto",
+    "commander_seal_id":  "SEAL-JACK-HU-PG-AUTO-20261002",
+    "artifacts":  {
+                      "phantom_grid_auto.py":  "9EC3D04FF4AB6E4BECD83450C1EFBEFCC07CFD42D596DE5223A2E7E6E4ED3805",
+                      "test_phantom_grid_auto.py":  "24CBB3533C6C448421173F6DC6A28DEA09B1BA6D07E6BD8651173B8EF16DB1AD"
+                  },
+    "pass_rate":  "100.0%",
+    "cli_alias":  "pg-auto",
+    "release_id":  "REL-20261002-PG-AUTO-BOB-FORGED-002",
+    "commander":  "Jack Hu",
+    "test_suite_passed":  213,
+    "builder":  "Special Ops Engineer Bob (GPU Accelerated)",
+    "customs_verifier":  "Secretary Xiaomi (AST \u0026 Vehicle Gateway Verified)",
+    "sealed_at":  "2026-10-02T18:53:28+08:00",
+    "test_suite_total":  213,
+    "seal_status":  "SOVEREIGN_AUTHORITY_SEALED"
+}

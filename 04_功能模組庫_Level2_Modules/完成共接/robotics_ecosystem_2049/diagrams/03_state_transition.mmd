@@ -1,0 +1,18 @@
+stateDiagram-v2
+    [*] --> LaborIntensiveFactory : Legacy 100,000-Worker Manual Assembly
+    LaborIntensiveFactory --> HardwareTippingPoint : Robot Unit Cost Reaches $1,400 Tipping Point
+    HardwareTippingPoint --> FieldIntegration : Engage 'Sell & Install' (RaaS + Collision Envelope)
+    FieldIntegration --> DomainSkillTraining : Engage 'Teach It' (LoRA Skill Cartridge >=99.0% Yield)
+
+    state ACTIVE_ROBOT_FLEET {
+        [*] --> NominalProduction
+        NominalProduction --> PredictiveWearDrift : Joint Wear Index > 0.15 or Legacy Line Jitter
+        PredictiveWearDrift --> Service4SMaintenance : Engage 1.35x Damping + 4S Hot-Swap (<=4h SLA)
+        Service4SMaintenance --> NominalProduction : Restore Nominal Tact & >=99.0% Yield
+    }
+
+    DomainSkillTraining --> ACTIVE_ROBOT_FLEET : Safety & Yield Gates Verified
+    ACTIVE_ROBOT_FLEET --> SafetyMeltdown : Unauthorized Remote Control or Collision Breach
+    SafetyMeltdown --> ZDR_AuditClosure : Cut Power <=1.85us + 2-Pass ZDR Client IP Wipe (0.00MB)
+    ACTIVE_ROBOT_FLEET --> ZDR_AuditClosure : Contract Cycle Completed
+    ZDR_AuditClosure --> [*] : Reusable Skill Cartridge Saved & WORM Sealed

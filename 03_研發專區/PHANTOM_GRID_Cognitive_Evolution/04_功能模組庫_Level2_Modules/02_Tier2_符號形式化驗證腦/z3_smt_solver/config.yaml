@@ -1,0 +1,19 @@
+# Z3 SMT Geometric Constraint Solver Configuration
+# 嚴格落實 SPEC_43 規範
+
+solver:
+  engine: "Microsoft Z3 SMT"
+  timeout_ms: 2.0                    # 2.0ms 硬即時熔斷時間預算
+  memory_limit_mb: 50.0              # CPU 記憶體上限 50MB
+  logic: "QF_LIA"                    # Quantifier-Free Linear Integer Arithmetic
+  zdr_purge: true                    # 求解結束強制執行 0xAA 物理清零
+
+font_policy:
+  max_pt: 42                         # 頂格大標題字級
+  min_pt: 28                         # 下限安全字級 (不可小於 28pt，防畫面空洞)
+  step_down_sequence: [42, 36, 32, 28]
+
+terminal_canvas:
+  default_width: 1920
+  default_height: 1080
+  safe_margin_px: 24

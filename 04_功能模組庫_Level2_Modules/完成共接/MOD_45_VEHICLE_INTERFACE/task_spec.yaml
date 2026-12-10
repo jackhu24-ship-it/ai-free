@@ -1,0 +1,15 @@
+task_name: phantom_grid_automotive_asil_d_verification
+safety_integrity_level: ASIL-D
+hardware_target: "MCU_STM32H7_CAN_FD"
+architect: Jack Hu (Supreme Sovereign) & Commander Xiaomi
+governance_policies:
+  max_jitter_ms: 1.0
+  heartbeat_timeout_ms: 50
+  ftti_limit_ms: 100
+test_scenarios:
+  - id: SCENARIO_A_GOLDEN_STREAM
+    description: "Normal multi-channel CAN telemetry streaming at 5000 fps."
+    assertion: "VRAM < 50GB, Jitter < 0.8ms, ZDR_active == true"
+  - id: SCENARIO_B_BUS_OFF_CHAOS
+    description: "Inject physical bus-off error frame via SocketCAN fault interface."
+    assertion: "Detect CAN_ERR_BUSOFF within 10ms, execute _phase4 recovery, restore within 100ms."

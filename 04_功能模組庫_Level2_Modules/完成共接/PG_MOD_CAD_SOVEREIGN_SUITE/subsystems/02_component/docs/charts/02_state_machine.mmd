@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> UNINITIALIZED
+    UNINITIALIZED --> CONFIG_LOADED: 載入 comprehensive_module_matrix.yaml
+    CONFIG_LOADED --> BLOCK_DEFINED: 定義圖塊與 ATTDEF 標籤
+    BLOCK_DEFINED --> SYMBOL_CHECK: AutoLISP 查核符號表 (tblsearch)
+    SYMBOL_CHECK --> BATCH_INSERTING: 沿網格矩陣等距批次放置
+    SYMBOL_CHECK --> ERROR_ABORT: 圖塊未定義中止
+    BATCH_INSERTING --> ATTRIBUTES_EXTRACTED: DATAEXTRACTION 屬性讀取
+    ATTRIBUTES_EXTRACTED --> BOM_AGGREGATED: 料號規格聚合與成本結算
+    BOM_AGGREGATED --> AUDITED_ZDR: 產出 WORM 雜湊 + ZDR 就地置零
+    AUDITED_ZDR --> [*]

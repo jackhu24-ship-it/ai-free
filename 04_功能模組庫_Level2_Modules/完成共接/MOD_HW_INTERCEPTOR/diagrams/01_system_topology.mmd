@@ -1,0 +1,18 @@
+graph TD
+    subgraph DBC_CONTRACT [DBC 通訊矩陣契約立憲]
+        DBC[vehicle_matrix.dbc<br>ID / DLC / Signals / Endianness] --> SignalCodec[DBC Signal Codec<br>Physical Value <-> Raw Binary Frame]
+    end
+
+    subgraph HIL_CLOSED_LOOP [HIL 四階段防熔斷閉環]
+        SignalCodec -->|Phase 1: Ingress| CRCGuard[DLC & CRC32 合約檢核<br>無懸空訊號 / 純 ASCII]
+        CRCGuard -->|Phase 2: Staging| RingDMA[零拷貝環形佇列 DMA<br>Jitter <= 2.0ms 抖動濾網]
+        RingDMA -->|Phase 3: Compute| BusTransceiver[CAN-FD 實體收發器<br>5 Mbps 數據段 / 1.85us 迴圈]
+        
+        BusTransceiver --> TelemetryCheck{ASIL-D 熔斷審計<br>扭矩 > 85Nm 或 電壓降 > 0.5V}
+        
+        TelemetryCheck -->|Normal| ActionLoop[致動器反饋閉環 & 1.35x 剛性抑制]
+        TelemetryCheck -->|Fault / Overload| MeltdownTrip[ASIL-D 硬熔斷 E-STOP<br>Bus-Off 強制斷電 & 實體繼電器跳脫]
+        
+        ActionLoop --> ZDRWorm[Phase 4: Governance<br>2-Pass ZDR 清零 0.00MB & WORM-CAN 存證]
+        MeltdownTrip --> ZDRWorm
+    end

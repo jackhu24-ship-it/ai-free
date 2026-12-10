@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    actor Hardware as Stereo Vision / Point Cloud Sensors
+    participant Sentinel as Ingress Sentinel (Phase 1)
+    participant SRAM as Triton 3DGS Covariance Microkernel
+    participant Engine as PointWorld Vision Engine
+    participant Governor as 1.35x Damping Governor (Phase 3)
+    participant Vault as 2-Pass ZDR & WORM Vault (Phase 4)
+
+    Hardware->>Sentinel: Dispatch Stereo RGB-D Point Cloud Frame
+    Sentinel->>Sentinel: Assert Ingress Nonce & VRAM (<50GB)
+    Sentinel->>SRAM: Zero-Copy Load into Pinned L1 SRAM
+    SRAM->>SRAM: Run Gaussian Splat Projection (Latency <= 1.85us)
+    SRAM->>Engine: Stream 3DGS Covariance Tensor
+    Engine->>Engine: Solve Continuous PointWorld Spatial Field
+    Engine->>Governor: Emit Depth Residual & Occlusion Metric
+    alt Depth Residual > 0.12m or High Visual Occlusion
+        Governor->>Governor: Force Dynamic 1.35x Rigid Damping Jump
+    else Nominal Clear Spatial Field
+        Governor->>Governor: Maintain Nominal 1.00x Damping
+    end
+    Governor->>Hardware: Stream Spatial Grounded Action Commands
+    Hardware->>Vault: Spatial Step Execution Finished
+    Vault->>Vault: 2-Pass Bitwise Overwrite (0xAA -> 0x00)
+    Vault-->>Hardware: Sign Monotonic Receipt (WORM-EYE-PASS)

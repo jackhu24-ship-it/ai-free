@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    actor Vehicle as Vehicle Sensor & Actuator
+    participant Sentinel as Ingress Sentinel (Phase 1)
+    participant SRAM as Triton INT4 Speculative Kernel
+    participant Engine as 32Hz Speculative VLA Engine
+    participant Governor as 1.35x Damping Governor (Phase 3)
+    participant Vault as 2-Pass ZDR & WORM Vault (Phase 4)
+
+    Vehicle->>Sentinel: Dispatch Multimodal Frame (31.25ms Budget)
+    Sentinel->>Sentinel: Assert Ingress Nonce & VRAM (<1.0GB)
+    Sentinel->>SRAM: Zero-Copy Load into Pinned L1 SRAM
+    SRAM->>SRAM: Run Speculative Sampling (Latency <= 1.85us)
+    SRAM->>Engine: Stream Speculative Draft Tokens
+    Engine->>Engine: Parallel Verify Draft Tokens (>=32Hz)
+    Engine->>Governor: Emit Verified Action & Confidence Score
+    alt Confidence < 0.70 or Dynamic Jitter Detected
+        Governor->>Governor: Trigger Dynamic 1.35x Rigid Damping Jump
+    else High Confidence Nominal Trajectory
+        Governor->>Governor: Maintain Nominal 1.00x Damping
+    end
+    Governor->>Vehicle: Stream 32Hz Real-time Actuation Command
+    Vehicle->>Vault: Frame Lifecycle Complete
+    Vault->>Vault: 2-Pass Bitwise Overwrite (0xAA -> 0x00)
+    Vault-->>Vehicle: Sign Monotonic Receipt (WORM-TURBO-PASS)

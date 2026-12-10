@@ -1,0 +1,21 @@
+graph TD
+    User([指揮所 / 參賽團隊 / 評審員]) --> IngressGate[Phase 1: Ingress Gate 邊界校驗]
+    
+    subgraph MOD_72_RAPID_STRIKE_KERNEL [MOD_72 核心管線引擎]
+        IngressGate --> TimeGate{72h 時鐘窗口審計}
+        TimeGate -->|T+0h~6h| SpecAnchor[Act 1/2: 骨架抽屜定錨 & 四圖一表立憲]
+        TimeGate -->|T+6h~24h| CoreLoop[Core Loop: 單管線極限貫通 & 最小 UI]
+        TimeGate -->|T+24h~48h| GoldenGuard[Golden Path: 黃金路徑凍結 & 四大門禁]
+        TimeGate -->|T+48h~72h| SubmissionEngine[Deliverables: 4分影片分鏡 & 公開部署]
+        
+        SpecAnchor --> StateSync[狀態機即時收斂]
+        CoreLoop --> StateSync
+        GoldenGuard --> StateSync
+        SubmissionEngine --> StateSync
+        
+        StateSync --> DampingEngine[1.35x 擾動抑制與降級路由]
+        DampingEngine --> VRAMGuard{顯存/延遲硬熔斷審計}
+    end
+    
+    VRAMGuard -->|Normal| OutputSink[Phase 4: 合規收執與成果交付]
+    VRAMGuard -->|Trip| HardEstop[ASIL-D 硬中斷 & 2-Pass ZDR 清毀]

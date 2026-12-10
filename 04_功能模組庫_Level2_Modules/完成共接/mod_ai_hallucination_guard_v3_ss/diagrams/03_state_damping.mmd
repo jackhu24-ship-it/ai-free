@@ -1,0 +1,17 @@
+stateDiagram-v2
+    [*] --> Ingress
+    Ingress --> HardStopVRAM: vram >= 50.0 GB
+    Ingress --> HardStopHIL: HIL_PHYSICAL without ack
+    Ingress --> Staging: nominal
+    Staging --> Compute: slots reset
+    Compute --> Damped: risk > 0 or critic 0.33 / 0.66
+    Compute --> Clear: risk == 0
+    Damped --> HitlGate: confidence < 0.95 and risk >= 0.85
+    Damped --> Abstain: gray familiarity or leading prompt
+    Clear --> Pass: confidence >= 0.95
+    HitlGate --> Governance: commander decides
+    Abstain --> Governance: blank beats a guess
+    Pass --> Governance: ship
+    HardStopVRAM --> Governance
+    HardStopHIL --> Governance
+    Governance --> [*]: 0.00 MB residual + WORM receipt

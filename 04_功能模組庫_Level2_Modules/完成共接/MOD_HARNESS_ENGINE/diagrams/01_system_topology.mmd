@@ -1,0 +1,13 @@
+graph TD
+    Sovereign([最高統帥 Jack Hu / Solo HITL]) -->|EEA Schematic & Pinout Specs| IngressGate[Phase 1: Harness Contract & E/E Schema Validation]
+    
+    subgraph HARNESS_ENGINE [MOD_HARNESS_ENGINE Core]
+        IngressGate --> RoutingEngine[Phase 2: 3D Routing & Spatial Clearance Optimization]
+        RoutingEngine --> BOMCalculator[Phase 3: Copper Weight, Connector & Terminal BOM Penetration]
+        
+        BOMCalculator --> GuardCheck{Voltage Drop & Thermal Meltdown Guard}
+        GuardCheck -->|Nominal (<= 0.5V Drop / <= 85°C)| OutputSink[Phase 4: Export 2D Harness Drawing, STEP & WORM Audit]
+        GuardCheck -->|Anomaly / Overload| ZeroMemory[2-Pass ZDR Memory Purge & ASIL-D E-STOP]
+    end
+
+    ZeroMemory --> WORM_Log[WORM Cryptographic Receipt & 0.00MB Residual]

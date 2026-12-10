@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> PHASE1_INGRESS
+    PHASE1_INGRESS --> PHASE2_STAGING: Zero-Copy Pointer & Schema Verified
+    PHASE2_STAGING --> PHASE3_COMPUTE: VRAM <= 50.0GB & Critic Window Armed
+    PHASE2_STAGING --> HARD_ESTOP_ZDR: VRAM > 50.0GB (ASIL-D Meltdown)
+    PHASE3_COMPUTE --> ESCAPE_CONE_IRQ: Residual e > 0.25 (Bypass Loop)
+    PHASE3_COMPUTE --> PHASE4_GOVERNANCE: Nominal / 1.35x Damped Hold
+    ESCAPE_CONE_IRQ --> PHASE4_GOVERNANCE: Hardware Reflex & LoRA Distilled
+    HARD_ESTOP_ZDR --> [*]: 2-Pass ZDR (0xAA -> 0x00 = 0.00MB)
+    PHASE4_GOVERNANCE --> [*]: WORM SHA-256 Receipt Sealed

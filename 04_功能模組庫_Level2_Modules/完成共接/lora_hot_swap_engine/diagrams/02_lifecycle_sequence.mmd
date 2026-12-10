@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    participant Arbiter as Local Arbiter and Watchdog Core
+    participant LoRAMgr as LoRA Dynamic Orchestrator
+    participant Ollama as Ollama Inference Engine
+    participant Bridge as Pydantic Contract Bridge
+    participant SHM as POSIX Shared Memory (/dev/shm)
+    participant Rust as Rust Real-Time Tensor Kernel
+    participant WORM as WORM Audit Signer
+
+    Arbiter->>LoRAMgr: Issue Task Context (e.g., Automotive Wire Spec)
+    LoRAMgr->>Ollama: Mount Dedicated Low-Rank Matrix (automotive_contract_lora.bin)
+    Ollama->>Bridge: Stream Structured Token Stream
+    Bridge->>Bridge: Execute Pydantic v2 Strong-Typed Schema Validation
+    Bridge->>SHM: Direct Zero-Copy Write into SHM Pointer (Ring Buffer)
+    SHM->>Rust: Microsecond Binary Read (Raw Pointer Deref <= 50us)
+    Rust->>Rust: Execute High-Speed SIMD Tensor Operations (64-byte Aligned)
+    alt Detect Anomaly or New Edge Case
+        Rust->>LoRAMgr: Tag Edge Case Features
+        LoRAMgr->>WORM: Push to handoff.md Register, Sign Receipt
+    end
+    Rust->>SHM: Task Complete, Execute 2-Pass (0xAA -> 0x00) Memory Zeroing
+    WORM-->>Arbiter: Issue 0.00MB Residue Guarantee

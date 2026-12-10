@@ -1,0 +1,35 @@
+flowchart TD
+    %% =========================================================================
+    %% PHANToM GRID - PG-MOD-SW-AUTO Chart 4: Security & Hard Safety Boundary
+    %% Rule §3.4.38: Four Charts and One Table Seamless Specification
+    %% =========================================================================
+
+    IN["Raw Component Parameter Input<br>(length, width, thickness, hole_d, fillet_r)"]
+
+    subgraph GATE1["Gate 1: Dimension Non-Zero Check"]
+        C1{"Length > 0 ?<br>Width > 0 ?<br>Thickness > 0 ?"}
+    end
+
+    subgraph GATE2["Gate 2: Hole & Wall Thickness Guard"]
+        C2{"Hole_Diameter <<br>min(Length, Width) ?"}
+    end
+
+    subgraph GATE3["Gate 3: Fillet Geometric Feasibility"]
+        C3{"2 * Fillet_Radius <<br>min(Length, Width) ?"}
+        C4{"Fillet_Radius <<br>Thickness ?"}
+    end
+
+    subgraph ACTION["Defense Resolution"]
+        PASS["SAFE EXECUTION<br>(Proceed to Extrude, Cut & Fillet)"]
+        TRIP["HARD REJECTION (E-STOP)<br>(Fallback to Standard Engineering Tolerance)"]
+    end
+
+    IN --> C1
+    C1 -->|No| TRIP
+    C1 -->|Yes| C2
+    C2 -->|No| TRIP
+    C2 -->|Yes| C3
+    C3 -->|No| TRIP
+    C3 -->|Yes| C4
+    C4 -->|No| TRIP
+    C4 -->|Yes| PASS

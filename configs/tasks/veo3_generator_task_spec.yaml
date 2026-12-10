@@ -1,0 +1,18 @@
+# VEO3 Generator Task Specification (configs/tasks/veo3_generator_task_spec.yaml)
+task_name: "VEO3_Autonomous_Video_Generation"
+version: "3.1.0"
+provider: "Google_DeepMind_Veo3_Gen"
+cost_tier: "$0.08_per_second"
+
+default_parameters:
+  model: "fast"          # fast ($0.08/s), quality ($0.22/s), lite
+  resolution: "1080p"    # 720p, 1080p, 4k
+  aspect_ratio: "16:9"   # 16:9 (Landscape), 9:16 (Portrait)
+  duration_sec: 8        # 4, 6, 8
+  with_audio: true       # Experimental synchronized audio
+  max_prompt_chars: 2000
+
+governance_rules:
+  zero_desktop_pollution: true
+  vault_destination: "G:\\我的雲端硬碟\\AI產出成品總庫\\Videos_1080P\\"
+  zdr_residual_limit: 0.0

@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    participant Cmd as Commander / Observatory
+    participant Runner as SSOTCrossingRunner
+    participant Kernel as SSOTIntegrityKernel (TMR/ZDR)
+    participant LocalSSOT as C:/phantom_ssot_local
+    participant CloudVault as G:/260803_opencode
+
+    Cmd->>Runner: dispatch(record_payload, mode=ACTIVE_SHIFT)
+    Runner->>Runner: _phase1_ingress() [Anti-Injection & 8% Sovereign Gate]
+    Runner->>LocalSSOT: _phase2_staging() [Check NVMe Free Space & Lock-Free Path]
+    LocalSSOT-->>Runner: Staging Ready (0ms Cloud Lock)
+    Runner->>Kernel: _phase3_compute() [TMR 3-Way Vote & Pre-ZDR Skill Distill]
+    Kernel-->>LocalSSOT: Atomic Write + os.fsync() -> handoff.md
+    alt Commander Issues CROSS_RIVER
+        Cmd->>Runner: trigger_crossing(mode=CROSS_RIVER)
+        Runner->>CloudVault: One-Way Atomic Mirror (Exclude *.db-wal/*.db-shm)
+        CloudVault-->>Runner: Mirror Checksum Verified
+    end
+    Runner->>Kernel: _phase4_governance() [3-Pass ZDR 0xAA->0x55->0x00]
+    Kernel-->>Cmd: WORM SHA-256 Receipt (0.00 MB Residue)

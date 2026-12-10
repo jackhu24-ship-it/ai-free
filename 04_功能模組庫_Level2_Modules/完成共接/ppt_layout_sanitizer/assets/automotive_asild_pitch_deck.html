@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>PHANToM Grid :: ISO 26262 ASIL-D 車規級域控制器提案簡報 (EP01~EP08 + AUTO09)</title>
+<style>
+  :root {
+    --bg-outer: #E5E3DD;
+    --bg-slide: #F8F7F4;
+    --ink: #111111;
+    --sub-ink: #333333;
+    --muted-ink: #555555;
+    --card-bg: #FFFFFF;
+    --accent: #FF4F00;
+    --accent-soft: #FFF8F5;
+    --th-bg: #111111;
+    --th-ink: #FFFFFF;
+    --border-subtle: #CCCCCC;
+  }
+  body.skin-cyber {
+    --bg-outer: #03050A;
+    --bg-slide: #070B14;
+    --ink: #F8FAFC;
+    --sub-ink: #CBD5E1;
+    --muted-ink: #94A3B8;
+    --card-bg: #0F172A;
+    --accent: #38BDF8;
+    --accent-soft: #0C2438;
+    --th-bg: #0284C7;
+    --th-ink: #FFFFFF;
+    --border-subtle: #1E293B;
+  }
+  body.skin-luxury {
+    --bg-outer: #0A0A0D;
+    --bg-slide: #121215;
+    --ink: #F8FAFC;
+    --sub-ink: #D4D4D8;
+    --muted-ink: #A1A1AA;
+    --card-bg: #1C1C21;
+    --accent: #D4AF37;
+    --accent-soft: #262115;
+    --th-bg: #D4AF37;
+    --th-ink: #121215;
+    --border-subtle: #27272A;
+  }
+  body.skin-esg {
+    --bg-outer: #E6EFE9;
+    --bg-slide: #F4F8F5;
+    --ink: #14261C;
+    --sub-ink: #274435;
+    --muted-ink: #4A6B5A;
+    --card-bg: #FFFFFF;
+    --accent: #15803D;
+    --accent-soft: #ECFDF3;
+    --th-bg: #14261C;
+    --th-ink: #FFFFFF;
+    --border-subtle: #C6DCD0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg-outer);
+    color: var(--ink);
+    font-family: "Helvetica Neue", Arial, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* EP03: 16:9 (1280x720) + 80% Title Safe 10% Margin Frame */
+  .slide {
+    width: 1280px;
+    height: 720px;
+    margin: 24px auto;
+    background: var(--bg-slide);
+    border: 2px solid var(--ink);
+    padding: 44px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+  }
+  .slide:last-of-type { page-break-after: auto; break-after: auto; }
+
+  @page { size: 1280px 720px; margin: 0; }
+  @media print {
+    body { background: var(--bg-slide); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .slide { margin: 0; border: none; }
+    #hud { display: none !important; }
+  }
+
+  #hud {
+    position: fixed; top: 14px; right: 20px; background: #111111; color: #F8F7F4;
+    padding: 8px 14px; font-size: 12px; font-weight: 700; z-index: 100;
+    display: flex; gap: 8px; align-items: center; border: 2px solid var(--accent);
+  }
+  .btn { background: #222222; color: #FFF; border: 1px solid #555; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); }
+
+  /* AUTO09: Automotive ASIL-D & Traceability Header Bar */
+  .auto-header {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 2px solid var(--ink); padding-bottom: 10px;
+  }
+  .asil-strip { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .asil-badge {
+    background: var(--ink); color: var(--bg-slide);
+    font-size: 11px; font-weight: 900; padding: 3px 8px; letter-spacing: 1px;
+  }
+  .asil-badge.accent { background: var(--accent); color: #FFFFFF; }
+  .trace-id { font-family: monospace; font-size: 12px; font-weight: 700; color: var(--muted-ink); }
+  .title { font-size: 40px; font-weight: 900; color: var(--ink); margin-top: 8px; line-height: 1.15; }
+  .pnum { font-size: 14px; font-weight: 900; border: 1.5px solid var(--ink); padding: 4px 10px; background: var(--card-bg); }
+
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 14px 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; align-items: stretch; }
+  .card {
+    background: var(--card-bg); border: 1.5px solid var(--ink); padding: 24px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .card.accent-top { border-top: 6px solid var(--accent); }
+  .card h3 { font-size: 22px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
+  .card p { font-size: 18px; color: var(--sub-ink); line-height: 1.55; }
+  .num { font-size: 48px; font-weight: 900; color: var(--accent); line-height: 1.05; margin-bottom: 8px; }
+  .num-dark { font-size: 48px; font-weight: 900; color: var(--ink); line-height: 1.05; margin-bottom: 8px; }
+
+  /* AUTO09: ASPICE Baseline & Three-Role Sign-Off Footer */
+  .auto-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; font-weight: 700; color: var(--muted-ink);
+    border-top: 1.5px solid var(--ink); padding-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+  <div id="hud">
+    <span>EP01~EP08 + AUTO09 車規合規版</span>
+    <button class="btn" onclick="document.body.className=''">瑞士極簡白</button>
+    <button class="btn" onclick="document.body.className='skin-cyber'">賽博曜石藍</button>
+    <button class="btn" onclick="document.body.className='skin-luxury'">黑金高奢版</button>
+    <button class="btn" onclick="document.body.className='skin-esg'">永續森林綠</button>
+    <button class="btn primary" onclick="window.print()">輸出車規簡報 PDF</button>
+  </div>
+
+  <!-- PAGE 01: COVER WITH ASIL-D & BASELINE LOCK -->
+  <section class="slide">
+    <div class="auto-header">
+      <div class="asil-strip">
+        <span class="asil-badge accent">ISO 26262 ASIL-D</span>
+        <span class="asil-badge">ASPICE CL3</span>
+        <span class="asil-badge">AEC-Q100 GRADE 0</span>
+        <span class="trace-id">RTM: REQ-SYS-001 &rarr; TC-HIL-001</span>
+      </div>
+      <span class="pnum">BASELINE v1.0-FROZEN | 01 / 04</span>
+    </div>
+    <div class="body" style="gap:24px;">
+      <h1 style="font-size:56px;font-weight:900;line-height:1.12;">車規級 ASIL-D 線控底盤域控制器<br>微秒級神經反射與四維物理防禦</h1>
+      <p style="font-size:20px;color:var(--sub-ink);max-width:920px;line-height:1.5;">整合 Rust #![no_std] 零堆硬實時核心（0.42 &mu;s）、FMEDA 定量安全保護與 2-Pass ZDR 零殘留信任根，符合 OEM / Tier-1 嚴苛量產稽核標準。</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:2px solid var(--ink);padding-top:18px;">
+        <div><div class="num" style="font-size:44px;">0.42 &mu;s</div><div style="font-size:18px;font-weight:700;">Safe-State 硬體跳脫週期 (&le; 1.85 &mu;s)</div></div>
+        <div><div class="num-dark" style="font-size:44px;">99.42%</div><div style="font-size:18px;font-weight:700;">FMEDA 單點故障度量 (SPFM &ge; 99%)</div></div>
+        <div><div class="num-dark" style="font-size:44px;">-40~125&deg;C</div><div style="font-size:18px;font-weight:700;">AEC-Q100 全溫域與 200 V/m 抗干擾</div></div>
+      </div>
+    </div>
+    <div class="auto-footer">
+      <span>Author: Jack Hu | Safety Reviewer: Independent QA | Approver: Sovereign</span>
+      <span>ISO 21434 CSMS | SRAM-PUF Verified | ZDR: 0.00 MB</span>
+    </div>
+  </section>
+
+  <!-- PAGE 02: THREE-BOX ARCHITECTURE WITH TRACEABILITY -->
+  <section class="slide">
+    <div class="auto-header">
+      <div>
+        <div class="asil-strip">
+          <span class="asil-badge accent">ISO 26262-4 SYSTEM</span>
+          <span class="trace-id">RTM: REQ-ARCH-004 &rarr; TC-HIL-012</span>
+        </div>
+        <h2 class="title">三箱式異質雙腦安全島架構（3 秒看懂故障隔離流）</h2>
+      </div>
+      <span class="pnum">BASELINE v1.0-FROZEN | 02 / 04</span>
+    </div>
+    <div class="body">
+      <div class="grid-3">
+        <div class="card">
+          <h3>BOX 1 :: 冗餘感測與時間同步</h3>
+          <p>&bull; 雙冗餘隔離 CAN-FD / TSN 乙太網<br>&bull; IEEE 802.1AS 1000Hz 絕對時間戳<br>&bull; 感測器斷線／短路微秒級診斷覆蓋</p>
+        </div>
+        <div class="card accent-top">
+          <h3>BOX 2 :: AURIX 鎖步安全島</h3>
+          <p>&bull; 3-of-2 三模冗餘表決（免疫 SEU 翻轉）<br>&bull; 異常觸發 &le; 1.85 &mu;s Safe-State 切斷<br>&bull; 1.35x 剛性阻尼防線控轉向振盪</p>
+        </div>
+        <div class="card">
+          <h3>BOX 3 :: 功率執行與 ZDR 存證</h3>
+          <p>&bull; 6 相 SiC 逆變器與硬體互鎖閘極驅動<br>&bull; Orin NX 執行非同步健康預測（PHM）<br>&bull; 異常斷電執行 2-Pass ZDR 機密清零</p>
+        </div>
+      </div>
+    </div>
+    <div class="auto-footer">
+      <span>Author: Jack Hu | Safety Reviewer: Independent QA | Approver: Sovereign</span>
+      <span>SAFE-STATE: HARDWARE RELAY OPEN (&lt; 1.85 us) | ZDR: 0.00 MB</span>
+    </div>
+  </section>
+
+  <!-- PAGE 03: FMEDA & AEC-Q100 QUANTITATIVE SAFETY METRICS -->
+  <section class="slide">
+    <div class="auto-header">
+      <div>
+        <div class="asil-strip">
+          <span class="asil-badge accent">ISO 26262-5 FMEDA</span>
+          <span class="trace-id">RTM: REQ-SAFE-009 &rarr; TC-FMEDA-099</span>
+        </div>
+        <h2 class="title">FMEDA 定量安全指標與車規環境應力包絡</h2>
+      </div>
+      <span class="pnum">BASELINE v1.0-FROZEN | 03 / 04</span>
+    </div>
+    <div class="body">
+      <div class="grid-2">
+        <div class="card accent-top">
+          <div>
+            <div style="font-size:18px;font-weight:800;color:var(--muted-ink);">ISO 26262-5 ASIL-D 定量度量驗證</div>
+            <div class="num">4.8 FIT</div>
+          </div>
+          <p>&bull; <strong>SPFM（單點故障度量）</strong>：<strong>99.42%</strong>（門檻 &ge; 99.0%）<br>&bull; <strong>LFM（潛在故障度量）</strong>：<strong>94.15%</strong>（門檻 &ge; 90.0%）<br>&bull; <strong>PMHF（隨機失效率）</strong>：<strong>4.8 FIT</strong>（門檻 &lt; 10 FIT）</p>
+        </div>
+        <div class="card">
+          <div>
+            <div style="font-size:18px;font-weight:800;color:var(--muted-ink);">AEC-Q100 / ISO 16750 / 11452 環境驗證</div>
+            <div class="num-dark">200 V/m</div>
+          </div>
+          <p>&bull; <strong>工作溫域</strong>：-40&deg;C 至 +125&deg;C（AEC-Q100 Grade 1）<br>&bull; <strong>機械振動</strong>：125Hz 隨機振動＋自適應陷波抑制<br>&bull; <strong>供電與電磁</strong>：瞬態壓降 &le; 0.5V / BCI 200 V/m 抗擾</p>
+        </div>
+      </div>
+    </div>
+    <div class="auto-footer">
+      <span>Author: Jack Hu | Safety Reviewer: Independent QA | Approver: Sovereign</span>
+      <span>FMEDA VERIFIED: SPFM 99.42% / LFM 94.15% / PMHF 4.8 FIT</span>
+    </div>
+  </section>
+
+  <!-- PAGE 04: ASPICE TRACEABILITY & OEM DELIVERY SIGN-OFF -->
+  <section class="slide">
+    <div class="auto-header">
+      <div>
+        <div class="asil-strip">
+          <span class="asil-badge accent">ASPICE CL3 &amp; ISO 21434</span>
+          <span class="trace-id">RTM: REQ-REL-012 &rarr; TC-AUDIT-100</span>
+        </div>
+        <h2 class="title">ASPICE 雙向追溯閉環與車廠量產交付基線</h2>
+      </div>
+      <span class="pnum">BASELINE v1.0-FROZEN | 04 / 04</span>
+    </div>
+    <div class="body">
+      <div class="grid-3">
+        <div class="card">
+          <div class="num-dark">100%</div>
+          <h3>雙向需求追蹤（RTM）</h3>
+          <p>每條安全目標從系統需求、Rust #![no_std] 算子到 HIL 測試報告全數鎖定唯一 ID，零遺漏。</p>
+        </div>
+        <div class="card accent-top">
+          <div class="num">0 Bytes</div>
+          <h3>零動態記憶體分配</h3>
+          <p>嚴格遵守 MISRA-C / Rust no_std 規範，靜態堆疊 128 Bytes，杜絕記憶體碎片與溢位當機。</p>
+        </div>
+        <div class="card">
+          <div class="num-dark">0.00 MB</div>
+          <h3>SRAM PUF 信任根與 ZDR</h3>
+          <p>晶片硬體指紋防篡改簽章，異常破拆或產線燒錄結束自動執行 2-Pass ZDR 物理清零。</p>
+        </div>
+      </div>
+    </div>
+    <div class="auto-footer">
+      <span>Author: Jack Hu | Safety Reviewer: Independent QA | Approver: Sovereign</span>
+      <span>WORM SEAL: WORM-AUTO09-ASIL-D-20261128 | ZDR: 0.00 MB</span>
+    </div>
+  </section>
+
+</body>
+</html>

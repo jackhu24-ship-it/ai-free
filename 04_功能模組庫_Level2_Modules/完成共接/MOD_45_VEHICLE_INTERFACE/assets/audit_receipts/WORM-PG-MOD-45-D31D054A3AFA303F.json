@@ -1,0 +1,22 @@
+{
+  "module": "PG-MOD-45-VEHICLE-INTERFACE",
+  "standard": "ISO 26262 ASIL-D // CAN-FD 64B // IEEE 802.1AS",
+  "mode": "full-audit",
+  "gates": {
+    "nominal_latency_us": 1.15,
+    "latency_pass": true,
+    "throughput_fps": 658016.0,
+    "zero_drop_pass": true,
+    "watchdog_healthy": true,
+    "watchdog_timeout_trip_pass": true,
+    "bus_off_isolated_pass": true,
+    "bus_off_recovery_pass": true,
+    "damping_ratio": 1.35,
+    "damping_pass": true,
+    "vram_clamp_pass": true,
+    "zdr_residual_mb": 0.0,
+    "zdr_clean_pass": true
+  },
+  "status": "ALL_GATES_PASS",
+  "signature": "CO-SIGNED: COMMANDER JACK HU x SECRETARY XIAOMI"
+}

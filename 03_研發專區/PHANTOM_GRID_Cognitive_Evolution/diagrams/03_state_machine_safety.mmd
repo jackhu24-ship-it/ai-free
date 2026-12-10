@@ -1,0 +1,4 @@
+graph TB
+    Idle(Idle State) --> Active(Compute Active)
+    Active --> Damped(1.35x Rigid Damping)
+    Damped --> ZDR(2Pass ZDR 0xAA to 0x00)

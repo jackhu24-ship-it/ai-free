@@ -1,0 +1,19 @@
+graph LR
+    subgraph DangerZone [Anti-Patterns & Physical Hazards]
+        D1[Infinite LLM Self-Talk Loop Burning Tokens]
+        D2[Cross-Server MCP Chat History Snooping]
+        D3[VLM & Rust Tensor VRAM Collision OOM]
+        D4[Direct Raw Over-Torque > 85Nm to Motor]
+    end
+
+    subgraph SafeBoundary [PHANToM Grid Four Physical & Logical Defense Lines]
+        S1[LangGraph Dual-Threshold Vigil Router + loop_count >= 5 Circuit Breaker]
+        S2[MCP Host Strict 1-to-1 Sandbox & _meta Capability Whitelist]
+        S3[keep_alive=0 VRAM Mutex + 48GB 1.35x Damping / 50GB E-STOP]
+        S4[Symbolic Tool Gate -32001 + <=1.85us Rust Reflex & 1.35x Brake]
+    end
+
+    D1 -.->|Intercepted by| S1
+    D2 -.->|Isolated by| S2
+    D3 -.->|Arbitrated by| S3
+    D4 -.->|Clamped by| S4

@@ -1,0 +1,51 @@
+﻿sequenceDiagram
+    autonumber
+    actor Studio as 奧斯卡級片廠導演 / DCC (Maya/UE5/Avid)
+    participant GH as 好采鳥智能導演 (GoodHarvest)
+    participant Pipe as 渲染微內核 (Render Core)
+    participant Critic as 動態 Critic 仲裁器
+    participant Guard as VRAM_FilmGuard
+    participant ZDR as ZDR 物理銷毀區
+    participant WORM as WORM 母帶金庫
+
+    Studio->>GH: 1. 注入 FDX 劇本、OTIO 軌道與音效素材
+    activate GH
+    GH->>GH: 2. 三幕式情緒解析與 6DOF 樣條曲線計算
+    GH->>GH: 3. 封裝 UsdGeom.Camera 參數矩陣
+    GH->>Pipe: 4. 下發 OpenUSD 鏡頭數據包 (CUDA Stream 0)
+    deactivate GH
+
+    activate Pipe
+    Pipe->>Guard: 5. 巡檢顯存水位並預鎖定 4K 浮點緩衝 (<= 50GB)
+    Guard-->>Pipe: 6. 顯存水位核准通過 (VRAM Safe)
+    
+    par 雙流非同步排程 (NCCL Overlapped >= 85%)
+        Pipe->>Pipe: 7. ACEScg 色彩轉換與片上神經光追 (Stream 0)
+    and
+        Pipe->>Pipe: 8. 杜比全景聲 7.1.4 空間音軌波形合成 (Stream 1)
+    end
+
+    Pipe->>Critic: 9. 提交光度殘差與測地曲率度量
+    activate Critic
+    alt 測地曲率 e <= 0.08
+        Critic-->>Pipe: 10A. 鏡頭軌跡平滑合格，全速推進
+    else 測地曲率 0.08 < e <= 0.15
+        Critic-->>Pipe: 10B. 注入 1.35x 剛性幾何阻尼衰減平滑
+    else 顯存超標 >= 50GB 或光追發散
+        Critic->>Guard: 10C. 觸發硬熔斷，降級為 ProRes 422 靜態代理
+    end
+    deactivate Critic
+
+    Pipe->>ZDR: 11. 單鏡頭 Take 交付，請求物理清除 Scratchpad 記憶體
+    deactivate Pipe
+
+    activate ZDR
+    ZDR->>ZDR: 12. 雙重位元覆寫 (0xAA -> 0x00)，驗證 weakref is None
+    ZDR-->>Pipe: 13. 簽發 0.00 MB 零殘留銷毀回執 (Zero-Remanence Verified)
+    deactivate ZDR
+
+    activate WORM
+    Pipe->>WORM: 14. 交付 ProRes 4444 XQ / SMPTE 2067-2 IMF 母帶
+    WORM->>WORM: 15. 簽署 SHA-256 數位指紋並啟動唯讀硬體鎖
+    WORM-->>Studio: 16. 返回世界級電影母帶與不可竄改存檔證書
+    deactivate WORM

@@ -1,0 +1,1 @@
+# Act 1 Scaffold for MOD_SPEC_FIRST_GENERATOR

@@ -1,0 +1,43 @@
+module_id: PG-MOD-84-VNA-PHY-ORACLE
+drawer: mod_vna_phy_impedance
+governance_standard: "ASIL-D-style outer guard + LAW-ENG-09 sandbox + DoD-5220.22-M 3-Pass ZDR"
+honest_scope:
+  pure_python_v1_0: true
+  rust_no_std_1_85us_target: "RESERVED / NOT CLAIMED (no Rust toolchain verified)"
+  hil_physical: "RESERVED INTERFACE ONLY / no real instrument connectivity claimed"
+  tmr_triple_modular_redundancy: "NOT IMPLEMENTED in v1.0"
+  fmeda_quantitative_metrics: "NOT CLAIMED in v1.0"
+hard_gates:
+  vram_circuit_breaker_gb: 50.0
+  shunt_thru_switch_ohm: 1.0
+  ground_loop_floor_ohm: 0.005
+  rigidity_damping_factor: 1.35
+  passivity_max: 1.0
+  port_extension_residual_deg_max: 10.0
+  zdr_protocol: "3-Pass DoD (0xAA -> 0x55 -> 0x00)"
+  zdr_residual_mb: 0.00
+  weakrefs_alive_max: 0
+  kernel_latency_us_target_hardware: 1.85   # target; not hard-asserted for pure-Python v1.0
+acceptance_gates:
+  gate_1_whitebox_physics:
+    name: "Physical laws, Port Extension de-embed, S11/Shunt-Thru routing, SRF 1.35x, ground-loop, calibration boundary"
+    checks:
+      - nominal_inductor_phase_positive_and_deembedded
+      - srf_polarity_inversion_triggers_1_35x
+      - milliohm_dut_routes_to_shunt_thru_s21
+      - low_freq_ground_loop_alert
+      - non_finite_nan_inf_rejected
+      - passivity_abs_s_gt_1_rejected
+      - cal_kit_bounds_enforced
+      - monotonic_frequency_axis_required
+      - vram_50gb_circuit_breaker
+      - zdr_3pass_residual_mb_0_00
+      - weakrefs_alive_0
+      - hil_physical_reserved_rejected_without_instrument
+  gate_2_chaos_stress:
+    name: "1000-round black-box chaos"
+    rounds: 1000
+    golden_passes: 700
+    vram_meltdown_blocks: 150
+    cal_poison_and_passivity_blocks: 150
+    cumulative_zdr_residual_mb: 0.00

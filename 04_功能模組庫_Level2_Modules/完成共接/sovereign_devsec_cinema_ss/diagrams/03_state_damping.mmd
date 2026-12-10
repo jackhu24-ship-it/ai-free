@@ -1,0 +1,17 @@
+stateDiagram-v2
+[*] --> INGRESS_ISOLATED : Data-vs-Instructions Locked (<= 1.85 us)
+INGRESS_ISOLATED --> FORENSICS_DIFF_ACTIVE : Failing Test & Dual-Diff Evaluation
+state TMR_AND_DAMPING_ARBITRATION {
+[*] --> Nominal_1_0x
+Nominal_1_0x --> TMR_SEU_Healed : Single-Channel Flip -> Majority Healed
+Nominal_1_0x --> Rigid_Damping_1_35x : Drift / 7-Inch Small Font / VRAM >= 48GB
+TMR_SEU_Healed --> Rigid_Damping_1_35x : Stabilization Applied
+}
+FORENSICS_DIFF_ACTIVE --> TMR_AND_DAMPING_ARBITRATION
+TMR_AND_DAMPING_ARBITRATION --> HITL_COMMANDER_LOCK : Confidence < 0.95 or Self-Merge Attempt
+TMR_AND_DAMPING_ARBITRATION --> CIRCUIT_BREAKER_ESTOP : Prompt Injection or VRAM >= 50.0GB
+TMR_AND_DAMPING_ARBITRATION --> CINEMA_RENDER_SEALED : Confidence >= 0.95 & Dual-Diff Verified
+HITL_COMMANDER_LOCK --> ZDR_3PASS_PURGE : Explicit Commander Approval
+CIRCUIT_BREAKER_ESTOP --> ZDR_3PASS_PURGE : Emergency Isolation & Skill Distillation
+CINEMA_RENDER_SEALED --> ZDR_3PASS_PURGE : Nominal Closure
+ZDR_3PASS_PURGE --> [*] : 0.00 MB Residual & WORM Signed

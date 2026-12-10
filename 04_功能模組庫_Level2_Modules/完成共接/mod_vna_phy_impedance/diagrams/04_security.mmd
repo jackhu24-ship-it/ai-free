@@ -1,0 +1,15 @@
+graph LR
+    subgraph Untrusted_RF_Ingress [Untrusted measurement boundary]
+        RAW[Raw S-param + fixture params]
+        CAL[SOL Cal Kit parasitic + passivity gate]
+    end
+    subgraph Controlled_Compute_Enclave [PHANToM Grid controlled compute isolation]
+        VRAM[50.0 GB VRAM hard breaker]
+        ROUTE[S11 / Shunt-Thru S21 dual track]
+        SRF[SRF flip + 1.35x damping arbitration]
+    end
+    subgraph ZDR_Vault [ZDR settlement + tamper-evident audit]
+        WIPE[3-Pass physical wipe 0xAA->0x55->0x00]
+        WORM[WORM SHA-256 receipt]
+    end
+    RAW --> CAL --> VRAM --> ROUTE --> SRF --> WIPE --> WORM

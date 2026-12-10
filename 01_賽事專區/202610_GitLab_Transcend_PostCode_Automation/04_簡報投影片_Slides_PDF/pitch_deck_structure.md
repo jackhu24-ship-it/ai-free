@@ -1,0 +1,12 @@
+# 📊 GitLab Transcend Pitch Deck 結構綱要 (10-Slide Standard)
+
+1. **Slide 1: Title & Authority Seal** (賽事名稱、GitLab/Google/Anthropic 標牌、統帥落款)
+2. **Slide 2: Problem & What Happens After Code** (代碼爆炸後的隱蔽投毒、記憶體洩漏與審計黑盒子)
+3. **Slide 3: The PHANToM Solution** (ASIL-D Gate-Before-Ship Sentinel ✕ MCP 具身連接器)
+4. **Slide 4: System Architecture (四圖一表)** (GitLab Duo 橋接、840ms 時序、狀態機與防禦矩陣)
+5. **Slide 5: Core Tech Innovation: AST Anti-Poisoning** (深度語法樹分析、100% 阻絕動態反射與系統呼叫)
+6. **Slide 6: Live Benchmarks & Performance** (840ms 決策延遲、P99 < 1.0s、50GB 顯存熔斷守衛)
+7. **Slide 7: 2-Pass ZDR Zero Data Retention** (物理雙重覆寫 0xAA -> 0x00，0.000000 MB 殘留確證)
+8. **Slide 8: WORM Cryptographic Dual-Signature Audit** (不可篡改 SHA-256 Merkle 鏈，法規遵從收執憑證)
+9. **Slide 9: Team & Execution Track Record** (Solo Architect Jack Hu ✕ 秘書處小米 ✕ 14 站全滿貫)
+10. **Slide 10: Conclusion & Direct Links** (GitHub 連結、Devpost 提交包、8080 Live Demo 部署)

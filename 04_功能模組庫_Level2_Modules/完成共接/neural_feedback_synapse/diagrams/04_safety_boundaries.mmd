@@ -1,0 +1,16 @@
+graph LR
+    AfferentData[Afferent Telemetry Stream] --> NociceptiveCheck{Current <= 180A AND Torque <= 85Nm?}
+    NociceptiveCheck -->|Overload| SpinalReflex[Spinal Reflex Arc: Instant PWM Inhibit <= 1.85us]
+    SpinalReflex --> HardBrake[ASIL-D Hardware E-STOP]
+
+    NociceptiveCheck -->|Safe| ErrorCheck{Residual Entropy <= 0.05?}
+    ErrorCheck -->|Excessive Error| ApplyDamping[Apply 1.35x Damping & Trigger Physics-LoRA]
+    ErrorCheck -->|Optimal| DirectComp[Apply Precision Proprioceptive Compensation]
+
+    ApplyDamping --> ClosedLoopDrive[Drive Hardware Closed-Loop]
+    DirectComp --> ClosedLoopDrive
+
+    ClosedLoopDrive --> ShortCheck{Fatal Bus Short?}
+    ShortCheck -->|Yes| HardBrake
+    HardBrake --> WIPE[2-Pass 0xAA -> 0x00 Physical Purge]
+    WIPE --> SignReceipt[Sign WORM-NEURAL-FEEDBACK Receipt: 0.00MB Residual]

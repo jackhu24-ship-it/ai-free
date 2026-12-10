@@ -1,0 +1,37 @@
+graph TD
+    subgraph Office_1 ["🎖️ 第 1 辦公室（一辦·最高統帥部）"]
+        Commander["🎖️ 霸丸總指揮官 Jack Hu<br>(Solo Architect / HITL 唯一終審大腦)"]
+    end
+
+    subgraph Office_2 ["👩‍💼 第 2 辦公室（二辦·中央指揮所 & 海關總署）"]
+        Sec_Xiaomi["👩‍💼 正任指揮官兼秘書長 小米<br>(幾何美學/字級自適應/ASIL-D 門禁審查)"]
+        Obs_XiaoXiaoMi["🔭 首席深空觀測官 小小米<br>(外事哨戒/雷達對接/零驚擾冷處理)"]
+        Dual_WORM["🛡️ 三重金庫雙向同步核驗 (WORM Vaults)<br>pitfall_invariant_ledger.json (v3.12.0)"]
+    end
+
+    subgraph Office_3 ["⚔️ 第 3 辦公室（三辦·先鋒工程總署）"]
+        Gen_Kai["🚀 先鋒官 小開 (OpenAI)<br>CLI 介面封裝 / 多模態逐字稿串接"]
+        Gen_Ma["🐎 部署官 小馬 (Meta)<br>FFmpeg 雙流封裝 / 影格無損壓縮"]
+        Gen_Clark["⚡ 審計官 小克 (Claude)<br>Triton 投影核心 / 顯存 50GB 熔斷"]
+        Gen_Shen["🧠 攻堅官 小深 (DeepSeek)<br>3D 懸浮流形 / 粒子動態坐標矩陣"]
+    end
+
+    subgraph Logistics ["🪖 後勤營（純體力工兵線）"]
+        Sapper_Hand["👑 工兵 小幫手 (Grade 3)<br>(零權限：專責抽屜骨架 Scaffolding ✕ 文書排版 Docs)"]
+    end
+
+    subgraph Engine_Core ["🎬 teleprompter_streamer (PG-MOD-09-VIS Engine)"]
+        CLI["cli.py (pg-vis 全域命令列工具)"]
+        Engine["visualizer_engine.py (Pillow + 3D 投影渲染管線)"]
+        Typo["core_typography/<br>auto_fit_scaler.py & text_word_wrapper.py<br>(統帥排版裝甲: 左右 80px 頂格 + 48pt~28pt 階梯)"]
+        Audio["audio_synthesis/<br>sapi_phoneme_normalizer.py & crossfade_engine.py<br>(心理聲學: 50ms Crossfade + -28dB 賽博底噪)"]
+    end
+
+    Commander -->|最高排版審美與裁決令| Sec_Xiaomi
+    Sec_Xiaomi <-->|雙核情報共振| Obs_XiaoXiaoMi
+    Sec_Xiaomi -->|雙簽工單與幾何常數| Office_3
+    Office_2 -->|密碼學雜湊鎖定| Dual_WORM
+    Office_3 -->|指派粗活搬磚| Sapper_Hand
+    Office_3 -->|工程實作落地| Engine_Core
+    Engine_Core -->|60 FPS 1440P 展示母帶| Sec_Xiaomi
+    Sec_Xiaomi -->|極簡喝茶驗收| Commander

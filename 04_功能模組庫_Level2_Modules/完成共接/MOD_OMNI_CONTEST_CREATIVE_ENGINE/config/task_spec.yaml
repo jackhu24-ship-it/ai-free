@@ -1,0 +1,60 @@
+module_identification:
+  module_id: "MOD_OMNI_CONTEST_CREATIVE_ENGINE_V2_SS"
+  tier: "SS-TIER"
+  certification: "ISO-26262-ASIL-D / DO-254-DAL-A / RULE-65-VERIFIED"
+  hardware_modes: ["SIL_MOCK", "HIL_PHYSICAL"]
+
+fmeda_metrics:
+  spfm_pct: 99.42
+  lfm_pct: 94.15
+  pmhf_fit: 4.8
+
+hardware_and_visual_limits:
+  vram_hard_limit_gb: 50.0
+  microkernel_max_latency_us: 1.85
+  rigidity_damping_factor: 1.35
+  visual_restraint_85_10_5: [0.85, 0.10, 0.05]
+  title_safe_box_ratio: 0.80
+  hero_h1_pt: 56
+  pitch_deck_max_pages: 10
+  business_plan_max_pages: 12
+  zdr_passes: ["0xAA", "0x55", "0x00"]
+  max_residual_mb: 0.0
+
+rtm_traceability:
+  - req_id: "REQ-CREATIVE-001"
+    tc_id: "TC-SS-001"
+    description: "Enforce 85/10/5 Restraint Law, 80% Title Safe Box, 56pt H1 & Data-vs-Instructions isolation"
+
+  - req_id: "REQ-CREATIVE-002"
+    tc_id: "TC-SS-002"
+    description: "DO-254 DAL-A TMR 3-channel majority voting against SEU bit-flips in layout telemetry"
+
+  - req_id: "REQ-CREATIVE-003"
+    tc_id: "TC-SS-003"
+    description: "50GB VRAM hard circuit breaker + 1.35x damping + 3-Pass DoD ZDR (0.00 MB) + Pre-ZDR distillation"
+
+table_1_defense_matrix:
+  - stage: "Phase 1: Ingress & Isolation"
+    metrics_indicators: "Strict ASCII, Data-vs-Instructions Airlock, VRAM <= 50.0 GB"
+    critical_boundary: "Zero prompt injection, allocated_vram_gb <= 50.0"
+    trigger_condition: "Injection tag detected or VRAM > 50.0 GB"
+    fallback_action: "Block pipeline & Execute 3-Pass ZDR Wipe"
+
+  - stage: "Phase 2: Staging & Visual Restraint"
+    metrics_indicators: "85/10/5 Palette Tokens, 80% Title Safe Box, 3s Conclusion Hook"
+    critical_boundary: "Canvas #0D1117 (85%), Text #FFFFFF 56pt (10%), Amber #FBBF24 (5%)"
+    trigger_condition: "Color ratio drift or margin overflow"
+    fallback_action: "Engage Online Physics-LoRA 10-Step Self-Healing"
+
+  - stage: "Phase 3: Compute & TMR Voting"
+    metrics_indicators: "Micro-kernel latency <= 1.85 us, DO-254 TMR 3-channel consensus"
+    critical_boundary: "Single-kernel op <= 1.85 us, 1.35x rigid damping on drift > 0.25"
+    trigger_condition: "SEU bit-flip or geometric drift > 0.25"
+    fallback_action: "TMR majority vote override & apply 1.35x damping scalar"
+
+  - stage: "Phase 4: Governance & 3-Pass ZDR"
+    metrics_indicators: "Pre-ZDR Zero-PII Distiller, 0xAA->0x55->0x00 Wipe, SHA-256 WORM"
+    critical_boundary: "Residual memory == 0.00 MB, Rule 65 1920x1080 PNG verified"
+    trigger_condition: "Non-zero byte residual or missing cover/receipt"
+    fallback_action: "Force memory lock & fail closure gate"

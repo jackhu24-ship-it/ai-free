@@ -1,0 +1,32 @@
+# =====================================================================
+# PHANToM Grid - SEC-3.4.48 Sovereign HITL Boundary Matrix (PG-MOD-39-SS-TIER)
+# 92% Full-Autonomy Execution Envelope vs. 8% Sovereign Human Hard Gates
+# Pure ASCII Compliant per Section 3.4.24.
+# =====================================================================
+
+sovereign_governance:
+  constitution_id: "SEC-3.4.48-SOVEREIGN-HITL-BOUNDARY"
+  sovereign_commander: "Jack Hu (Solo Architect)"
+  autonomy_split:
+    autonomous_execution_pct: 92
+    sovereign_hitl_boundary_pct: 8
+
+  autonomous_domains:
+    - "Multi-AI SQLite WAL state bus relay (Local Rust <-> Ollama <-> Headless Gemini)"
+    - "Pre-ZDR sanitized skill distillation & Physics-LoRA SRAM adaptation"
+    - "Sub-1.85us spinal nociceptive reflex & 1.35x rigid damping intervention"
+    - "2-Pass ZDR physical memory purge (0xAA -> 0x00, 0.00MB residual)"
+
+  sovereign_hitl_gates:
+    gate_1_confidence_floor: 0.95
+    gate_2_max_relay_loops: 5
+    gate_3_self_merge_prohibition: true
+    gate_4_external_contract_lock: true
+    gate_5_physical_mcu_flash_lock: true
+
+  zero_cost_cascade_budget:
+    local_token_cap: 4096
+    complexity_ceiling: 0.80
+    max_local_retries: 2
+    vram_warn_gb: 48.0
+    max_paid_calls_per_day: 20

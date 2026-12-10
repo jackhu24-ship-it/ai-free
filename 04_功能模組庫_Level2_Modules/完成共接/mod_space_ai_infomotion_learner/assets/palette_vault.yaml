@@ -1,0 +1,48 @@
+# PHANToM Grid :: Palette Vault (85/10/5 視覺克制律主題庫)
+# 嚴格恪守 Rule 266: 85% 背景底色, 10% 結構骨幹, 5% 聚焦高光 (WCAG >= 4.5:1)
+
+space_ai_datacenter:
+  name: "太空機房 5 章節 (Space AI Datacenter)"
+  rule_ratio: "85/10/5"
+  background_85: "#05070D"       # 85% 深空曜黑
+  structure_10: "#1E2A4A"        # 10% 鈦鋼骨架藍
+  accent_5: "#00E5FF"            # 5% 冰藍輻射高光
+  chapters:
+    c1_orbital_node: "#00E5FF"    # 冰藍: 星座部署
+    c2_vacuum_trap: "#9D4EDD"     # 異質紫: 真空絕熱瓶頸
+    c3_stefan_boltzmann: "#FFD166"# 晨金: 熱輻射方程
+    c4_radiator_wings: "#EF476F"  # 警示紅: 巨型散熱翼展
+    c5_graphene_cooling: "#06D6A0"# 矩陣綠: 石墨烯超導散熱
+  wcag_contrast_ratio: 7.82
+
+swiss_minimalist:
+  name: "瑞士天卷 (Swiss Minimalist)"
+  rule_ratio: "85/10/5"
+  background_85: "#0A0A0A"
+  structure_10: "#333333"
+  accent_5: "#F0F0F0"
+  wcag_contrast_ratio: 12.4
+
+biomedical_edge:
+  name: "醫療生化 (Biomedical Edge)"
+  rule_ratio: "85/10/5"
+  background_85: "#03120E"
+  structure_10: "#0F382C"
+  accent_5: "#20E3B2"
+  wcag_contrast_ratio: 8.45
+
+quant_finance:
+  name: "量化金融 (Quant Finance)"
+  rule_ratio: "85/10/5"
+  background_85: "#0B0E14"
+  structure_10: "#24334A"
+  accent_5: "#FFB703"
+  wcag_contrast_ratio: 9.12
+
+embodied_robotics:
+  name: "具身雙臂 (Embodied Robotics)"
+  rule_ratio: "85/10/5"
+  background_85: "#0E0C09"
+  structure_10: "#362F24"
+  accent_5: "#FF6B35"
+  wcag_contrast_ratio: 6.85

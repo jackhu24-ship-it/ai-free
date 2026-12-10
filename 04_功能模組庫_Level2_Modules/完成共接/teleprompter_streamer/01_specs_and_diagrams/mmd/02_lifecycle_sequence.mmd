@@ -1,0 +1,31 @@
+sequenceDiagram
+    autonumber
+    actor 統帥 as 🎖️ 霸丸總指揮官 (Jack Hu)
+    participant 二辦 as 👩‍💼 正任指揮官小米 (二辦海關)
+    participant CLI as 🎬 全域工具 (pg-vis cli.py)
+    participant 引擎 as 🎨 渲染引擎 (visualizer_engine.py)
+    participant 排版 as 📐 排版裝甲 (core_typography)
+    participant 聲學 as 🔊 心理聲學 (audio_synthesis)
+    participant 金庫 as 🛡️ 三重金庫 (08_AuditReceipts)
+
+    Note over 統帥, 金庫: 【階段 I：任務發起與參數鎖定】
+    統帥->>CLI: 輸入逐字稿文案與參數 (pg-vis render --script input.json)
+    CLI->>二辦: 檢查二辦審查印戳與幾何死卡常數 (Padding=80px, Width=2240px)
+    二辦-->>CLI: 海關核准放行 (Gate-Before-Ship PASS)
+
+    Note over 統帥, 金庫: 【階段 II：音畫雙流並行處理】
+    par 畫面幾何渲染
+        CLI->>排版: 計算單字長度與貪婪字級探測 [48, 42, 38, 34, 28pt]
+        排版->>排版: 超過 16 單字自動折雙排 (起點 x=75)
+        排版->>引擎: 輸出滿版文字層與 3D 粒子流形 (2560x1440 60 FPS)
+    and 語音合成與混音
+        CLI->>聲學: 執行 SAPI XML 音標正規化 (防破音撕裂)
+        聲學->>聲學: 施加 50ms 線性 Crossfade 交叉淡化
+        聲學->>聲學: 鋪設 -28dB 賽博科技環境底噪 (Ambient Bed)
+    end
+
+    Note over 統帥, 金庫: 【階段 III：合流封裝與物理銷毀】
+    引擎->>CLI: FFmpeg 無損音畫雙流合流封裝 (PHANTOM_GRID_Demo_1440P.mp4)
+    CLI->>二辦: 執行 2-Pass ZDR (0xAA->0x00) 記憶體物理銷毀 (殘留 0.00MB)
+    二辦->>金庫: 簽發 WORM 驗收憑證並同步三重金庫
+    二辦-->>統帥: 呈遞好萊塢級 1440P 展示母帶 (統帥悠閒喝茶驗收)

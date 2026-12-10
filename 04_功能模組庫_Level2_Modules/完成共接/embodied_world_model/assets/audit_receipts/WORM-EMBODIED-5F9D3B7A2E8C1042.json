@@ -1,0 +1,11 @@
+{
+  "module_id": "PG-MOD-23-EWM",
+  "folder": "embodied_world_model",
+  "timestamp": 1793336218,
+  "status": "ALL_4_ATOMIC_GATES_AND_BLACKBOX_PASSED",
+  "latency_bound_us": 1.85,
+  "vram_meltdown_gb": 50.0,
+  "damping_factor": 1.35,
+  "zdr_residual_mb": 0.0,
+  "worm_seal": "WORM-EMBODIED-5F9D3B7A2E8C1042"
+}

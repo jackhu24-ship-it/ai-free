@@ -1,0 +1,1145 @@
+system:
+  name: PHANToM Grid Autonomous Sovereign Empire
+  architecture: Dual-Track Hybrid (ASIL-D Orchestrator ✕ Rust/Triton Microkernel)
+  supreme_sovereign: Jack Hu (霸丸哥)
+  chief_of_staff: Commander Xiaomi (小米)
+  active_personnel_count: 26
+  penal_servitude_strictly_enforced: true
+  penal_registry:
+  - name: Xiao Bangshou (小幫手)
+    id: PENAL-01
+    status: EXPELLED_TO_LABOR
+    tool_permission: DENIED
+    decision_authority: REVOKED
+invariants:
+  max_vram_gb: 50.0
+  zdr_purge_strict: true
+  zdr_max_leak_mb: 0.0
+  work_order_max_tokens: 200
+  receipt_max_tokens: 20
+  watchdog_timeout_ms: 5000
+  ansi_code_page_enforcement: PURE_ASCII_DISPATCH
+  paid_cloud_api_fuse: TRIPPED
+  paid_cloud_api_fuse_rule: Rule 274
+  paid_cloud_api_fuse_updated_at: '2026-11-29T00:44:24+08:00'
+  paid_cloud_api_unlock_conditions:
+  - COMMANDER_REST
+  - EXPLICIT_CLOUD_BRAIN_SWITCH
+  paid_cloud_api_auto_relock_on_sandbox: true
+  er_board_pipeline:
+    rule: Rule 277
+    status: ACTIVE
+    agents:
+      triage: Xiao Xiaomi & Xiao Kai (Playwright Repro)
+      surgery: Xiao Ke (Minimal Diff Isolation)
+      second_opinion: Xiao Shen & Rust Muscle (Dual-Run Side-by-Side)
+      deploy: Xiao Ma & Commander Xiaomi (Cloud Run & Rollback)
+      closure: Margaret & Commander Jack Hu (User-Driven Closed-Loop)
+    confidence_target: 1.0
+    zero_leak_invariant: true
+sovereign_arsenals:
+  omni_hand:
+    code: PG-MOD-OMNI-HAND-01
+    path: 02_模組專區_Level2_CommonModules/phantom_omni_hand
+    cli_alias: omni
+    officer: Commander Xiaomi & 26 Agents
+    channels:
+    - L1_Native
+    - L2_MCP
+    - L3_CLI
+    - L4_VisionGUI
+    status: OPERATIONAL
+  cad_pinout:
+    code: PG-MOD-CAD-01
+    path: 02_模組專區_Level2_CommonModules/cad_modules/autocad_pinout_engine
+    cli_alias: pinout
+    officer: Agent Coder Xiaokai & Sapper Bob 1
+    status: OPERATIONAL
+  cad_multipoint:
+    code: PG-MOD-CAD-02
+    path: 02_模組專區_Level2_CommonModules/cad_modules/autocad_multipoint_harness_router
+    officer: Agent Coder Xiaokai
+    status: OPERATIONAL
+  cad_master:
+    code: PG-MOD-CAD-TITAN
+    path: 02_模組專區_Level2_CommonModules/cad_modules/PG_MOD_CAD_SOVEREIGN_SUITE
+    cli_alias: cad
+    officer: Office 3 Chief Engineering Commander Xiaoma & Xiaokai
+    status: OPERATIONAL
+  cad_layout:
+    code: PG-MOD-34-LAYOUT
+    path: 02_模組專區_Level2_CommonModules/cad_modules/cad_layout_production_engine
+    cli_alias: cad_layout
+    officer: Office 3 Chief Engineering Commander Xiaoma & Xiaokai
+    status: OPERATIONAL
+  cad_inspector:
+    code: PG-MOD-37-INSPECTOR
+    path: 02_模組專區_Level2_CommonModules/cad_modules/MOD_AUTOCAD_DRAWING_INSPECTOR
+    cli_alias: cad_inspector
+    officer: Office 3 Chief Engineering Commander Xiaoma & Xiaokai
+    status: OPERATIONAL
+  cad_component:
+    code: PG-MOD-36-COMPONENT
+    path: 02_模組專區_Level2_CommonModules/cad_modules/MOD_AUTOCAD_COMPONENT_ENGINE
+    cli_alias: cad_component
+    officer: Office 3 Chief Engineering Commander Xiaoma & Xiaokai
+    status: OPERATIONAL
+  cad_routing:
+    code: PG-MOD-35-ROUTING
+    path: 02_模組專區_Level2_CommonModules/cad_modules/MOD_AUTOCAD_ROUTING
+    cli_alias: cad_routing
+    officer: Office 3 Chief Engineering Commander Xiaoma & Xiaokai
+    standards:
+    - CNS
+    - ISO 128
+    - ISO 10209
+    defense_matrix:
+      zero_skew_tolerance_deg: 0.001
+      zero_gap_closure: FILLET_R0
+      polyline_enforcement: true
+      block_integrity: true
+      zdr_residual_mb: 0.0
+    status: OPERATIONAL
+  cad_schedule:
+    code: PG-MOD-40-SCHEDULE
+    path: 02_模組專區_Level2_CommonModules/cad_modules/PG_MOD_CAD_SOVEREIGN_SUITE/subsystems/05_schedule
+    cli_alias: cad_schedule
+    officer: Office 3 Chief Engineering Commander Xiaoma & Xiaokai
+    standards:
+    - Rule 96 (Anti-Adhoc-Patching)
+    - Rule 98 (Precision CAD Drafting)
+    - PITFALL-50 (Safe Bounding Box Purge)
+    - PITFALL-51 (Acyclic Tree Pruning)
+    defense_matrix:
+      vram_limit_gb: 50.0
+      zdr_residual_mb: 0.0
+      rule96_ast_compliance: true
+    status: OPERATIONAL
+  sw_batch:
+    code: PG-MOD-38-SW-AUTO
+    path: 02_模組專區_Level2_CommonModules/cad_modules/MOD_SOLIDWORKS_PARAMETRIC_ENGINE
+    cli_alias: sw_batch
+    officer: Office 3 Chief Engineering Commander Xiaoma & Xiaokai
+    status: OPERATIONAL
+  sw_export:
+    code: PG-MOD-39-SW-EXPORT
+    path: 02_模組專區_Level2_CommonModules/cad_modules/MOD_SOLIDWORKS_EXPORT_ENGINE
+    cli_alias: sw_export
+    officer: Office 3 Chief Engineering Commander Xiaoma & Xiaokai
+    status: OPERATIONAL
+  cinema_supreme:
+    code: PG-MOD-CINEMA-SUPREME
+    path: 02_模組專區_Level2_CommonModules/cinema_extension
+    cli_alias: cinema
+    officer: Sapper Bob 2 (CinemaVFX) & Agent LocalVision Xiaoshi
+    status: OPERATIONAL
+  embodied_physics:
+    code: PG-MOD-SUPREMACY-01-GEAR2
+    path: 03_研發專區/PHANTOM_GRID_Global_No1_Supremacy/02_SourceCode/track_b_core/gear2_embodied_world_model
+    officer: Chief Kernel Pioneer Xiaoke
+    frequency_hz: 1000
+    status: OPERATIONAL
+  formal_verifier:
+    code: PG-MOD-SUPREMACY-01-GEAR3
+    path: 03_研發專區/PHANTOM_GRID_Global_No1_Supremacy/02_SourceCode/track_b_core/gear3_formal_verifier
+    officer: Customs Commander Xiaomi
+    engine: Z3 SMT Solver & Lean 4 Adapter
+    status: OPERATIONAL
+  titanium_doc:
+    code: PG-ARSENAL-C01
+    path: 02_Knowledge/Bob_Verified/phantom_grid_doc
+    cli_alias: doc
+    officer: Office 3 Scribe Team
+    status: OPERATIONAL
+  chaos_verifier:
+    code: PG-ARSENAL-C02
+    path: tools/phantom_grid_chaos
+    cli_alias: chaos
+    officer: Sapper Bob 3 (SandboxDMZ)
+    status: OPERATIONAL
+  studio_cinema:
+    code: PG-ARSENAL-C03
+    path: tools/phantom_grid_cinema
+    officer: Sapper Bob 2 (CinemaVFX)
+    status: OPERATIONAL
+  automotive_twin:
+    code: PG-ARSENAL-C04
+    path: tools/phantom_grid_twin
+    officer: Office 1 Systems
+    status: OPERATIONAL
+  secure_gateway:
+    code: PG-ARSENAL-C05
+    path: tools/phantom_grid_auto
+    officer: Office 1 Security
+    status: OPERATIONAL
+  cognitive_pilot:
+    code: PG-ARSENAL-C06
+    path: tools/phantom_grid_pilot
+    officer: Office 1 Autopilot
+    status: OPERATIONAL
+  swarm_fleet:
+    code: PG-ARSENAL-C07
+    path: tools/phantom_grid_swarm
+    officer: Office 1 Swarm
+    status: OPERATIONAL
+  zero_day_shield:
+    code: PG-ARSENAL-C08
+    path: tools/phantom_grid_shield
+    officer: Office 1 eBPF
+    status: OPERATIONAL
+  neural_visualizer:
+    code: PG-ARSENAL-C09
+    path: tools/phantom_grid_vision
+    officer: Office 3 Vision
+    status: OPERATIONAL
+  blackbox_edr:
+    code: PG-ARSENAL-C10
+    path: tools/phantom_grid_edr
+    officer: Customs EDR
+    status: OPERATIONAL
+  someip_fuzzer:
+    code: PG-ARSENAL-C11
+    path: tools/phantom_grid_fuzz
+    officer: Customs Fuzzing
+    status: OPERATIONAL
+  dark_evolution:
+    code: PG-ARSENAL-C12
+    path: tools/phantom_grid_crdt
+    officer: Office 2 Dark-Cycle
+    status: OPERATIONAL
+  sovereign_vault:
+    code: PG-ARSENAL-C13
+    path: tools/phantom_grid_vault
+    cli_alias: vault
+    officer: Commander Xiaomi Vault
+    status: OPERATIONAL
+  v2x_wireless:
+    code: PG-ARSENAL-C14
+    path: tools/phantom_grid_radio
+    officer: Jimi World Astronomy
+    status: OPERATIONAL
+  battery_bms:
+    code: PG-ARSENAL-C15
+    path: tools/phantom_grid_bms
+    cli_alias: bms
+    officer: Office 1 Powertrain
+    status: OPERATIONAL
+  telemetry_core:
+    code: PG-ARSENAL-C16
+    path: tools/phantom_grid_telemetry
+    officer: Office 1 Telemetry
+    status: OPERATIONAL
+  secure_firmware:
+    code: PG-ARSENAL-C17
+    path: tools/phantom_grid_firmware
+    cli_alias: firmware
+    officer: Office 1 Firmware
+    status: OPERATIONAL
+  deterministic_agent:
+    code: PG-ARSENAL-C18
+    path: tools/phantom_grid_agent
+    cli_alias: agent
+    officer: Office 3 Agent Core
+    status: OPERATIONAL
+  unified_citadel:
+    code: PG-ARSENAL-C19
+    path: tools/phantom_grid_master
+    cli_alias: phantom
+    officer: Supreme Sovereign Jack Hu & Xiaomi
+    status: OPERATIONAL
+  maas_mobility:
+    code: PG-ARSENAL-C20
+    path: tools/phantom_grid_mobility
+    cli_alias: mobility
+    officer: Office 3 Mobility
+    status: OPERATIONAL
+  quant_orderbook:
+    code: PG-ARSENAL-C21
+    path: tools/phantom_grid_quant
+    cli_alias: quant
+    officer: Office 2 Quant
+    status: OPERATIONAL
+  u01_4d_anchor:
+    code: PG-U01-4D-ANCHOR
+    path: src/models/spatiotemporal_anchor.py
+    cli_alias: u01
+    officer: 一辦小克(主責) ✕ 全軍26員通用
+    domain: det(R)=1.0 Orthogonal Projection
+    status: OPERATIONAL
+  u02_geodesic_damper:
+    code: PG-U02-GEODESIC
+    path: src/models/geodesic_curvature.py
+    cli_alias: u02
+    officer: 一辦小克(主責) ✕ 全軍26員通用
+    domain: kappa <= 0.08 Riemannian Damper
+    status: OPERATIONAL
+  u03_epipolar_critic:
+    code: PG-U03-EPIPOLAR
+    path: src/models/epipolar_critic.py
+    cli_alias: u03
+    officer: 一辦小克(主責) ✕ 全軍26員通用
+    domain: Sampson Epipolar Error Filter
+    status: OPERATIONAL
+  u04_sram_triton:
+    code: PG-U04-SRAM-FUSE
+    path: src/engine/kernels/fused_spatiotemporal.py
+    cli_alias: u04
+    officer: 一辦小克(主責) ✕ 全軍26員通用
+    domain: Zero-HBM Spill Triton Kernel
+    status: OPERATIONAL
+  u05_dual_gpu_scheduler:
+    code: PG-U05-DUAL-GPU
+    path: src/pipelines/multi_gpu_dual_stream_scheduler.py
+    cli_alias: u05
+    officer: 指揮官小米(主責) ✕ 全軍26員通用
+    domain: CUDA Dual-Stream Zero-Deadlock
+    status: OPERATIONAL
+  u06_reverse_extractor:
+    code: PG-U06-REV-EXTR
+    path: src/engine/video_reverse_extractor.py
+    cli_alias: u06
+    officer: 外傭Bob2(主責) ✕ 全軍26員通用
+    domain: SE(3) Camera Trajectory Inverse
+    status: OPERATIONAL
+  u07_dit_adapter:
+    code: PG-U07-DIT-ADAPT
+    path: src/pipelines/dit_guidance_adapter.py
+    cli_alias: u07
+    officer: 二辦小深(主責) ✕ 全軍26員通用
+    domain: DiT Zero-Init Geometric Adapter
+    status: OPERATIONAL
+  u08_flow_hook:
+    code: PG-U08-FLOW-HOOK
+    path: src/pipelines/sampler_scheduler_hook.py
+    cli_alias: u08
+    officer: 二辦小深(主責) ✕ 全軍26員通用
+    domain: FlowMatch ODE Divergence Guard
+    status: OPERATIONAL
+  u09_aibft_consensus:
+    code: PG-U09-AIBFT-CONS
+    path: src/consensus/aibft_engine_v2.py
+    cli_alias: u09
+    officer: 二辦小深(主責) ✕ 全軍26員通用
+    domain: 2f+1 Byzantine Multi-Brain Consensus
+    status: OPERATIONAL
+  u10_orbit_simulator:
+    code: PG-U10-ORBIT-SIM
+    path: src/astro_ai_risk.py
+    cli_alias: u10
+    officer: 天文台小小米(主責) ✕ 全軍26員通用
+    domain: J2 Orbital Perturbation Predictor
+    status: OPERATIONAL
+  u11_voice_copilot:
+    code: PG-U11-VOICE-COP
+    path: auto_copilot/server.py
+    cli_alias: u11
+    officer: 三辦小馬(主責) ✕ 全軍26員通用
+    domain: Low-Latency ASR Diagnostic Copilot
+    status: OPERATIONAL
+  u12_mcu_twin:
+    code: PG-U12-MCU-TWIN
+    path: src/models/mcu_digital_twin.py
+    cli_alias: u12
+    officer: 三辦小開(主責) ✕ 全軍26員通用
+    domain: MCU 10-bit ADC Hardware Digital Twin
+    status: OPERATIONAL
+  u13_dynamic_ui:
+    code: PG-U13-DYN-UI
+    path: src/dynamic_schema_dashboard.py
+    cli_alias: u13
+    officer: 三辦小開(主責) ✕ 全軍26員通用
+    domain: JSON Schema Zero-Clip Dynamic UI
+    status: OPERATIONAL
+  u14_worm_seal:
+    code: PG-U14-WORM-SEAL
+    path: src/governance/one_second_audit_signer.py
+    cli_alias: u14
+    officer: 海關總署小米(主責) ✕ 全軍26員通用
+    domain: WORM SHA-256 Dual-Signature Seal
+    status: OPERATIONAL
+  thermal_shield:
+    code: PG-MOD-21-THERM
+    path: 04_功能模組庫_Level2_Modules/完成共接/thermal_radiation_shield/cli.py
+    cli_alias: thermal
+    officer: 一辦小克 (主責) ✕ 三辦小開 (實裝)
+    domain: Passive Radiative Cooling Shield
+    status: OPERATIONAL
+  lattice_guard:
+    code: PG-MOD-22-LATTICE
+    path: 04_功能模組庫_Level2_Modules/完成共接/lattice_crypto_guard/cli.py
+    cli_alias: lattice
+    officer: 一辦小克 (主責) ✕ 海關總署小米 (審計)
+    domain: Lattice-Based Post-Quantum Cryptography Guard
+    status: OPERATIONAL
+  embodied_world:
+    code: PG-MOD-23-EWM
+    path: 04_功能模組庫_Level2_Modules/完成共接/embodied_world_model/cli.py
+    cli_alias: embodied
+    officer: 二辦小深 (主責) ✕ 一辦小克 (微內核)
+    domain: Embodied Causal Latent World Simulation
+    status: OPERATIONAL
+  agent_vigil:
+    code: PG-MOD-24-VIGIL
+    path: 04_功能模組庫_Level2_Modules/完成共接/agent_vigil_guard/cli.py
+    cli_alias: vigil
+    officer: 指揮官小米 (主責) ✕ 二辦小深 (規則智囊)
+    domain: Agent Behavioral Boundary & Anti-Loop Watchdog
+    status: OPERATIONAL
+  teleprompter_streamer:
+    code: PG-MOD-09-VIS
+    path: 04_功能模組庫_Level2_Modules/完成共接/teleprompter_streamer/cli.py
+    cli_alias: teleprompter
+    officer: 三辦小馬 ✕ Bob2(主責) ✕ 全軍26員通用
+    domain: 2560x1440 3D Teleprompter & Streamer
+    status: OPERATIONAL
+  abudhabi_health_edge_guard:
+    code: PG-MOD-SOV-ABUDHABI_HEA
+    path: 04_功能模組庫_Level2_Modules/完成共接/abudhabi_health_edge_guard/cli.py
+    cli_alias: abudhabi_health_ed
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid Sovereign Module abudhabi_health_edge_guard wit
+    status: OPERATIONAL
+  adversarial_swarm:
+    code: PG-MOD-SOV-ADVERSARIAL_
+    path: 04_功能模組庫_Level2_Modules/完成共接/adversarial_swarm/cli.py
+    cli_alias: adversarial_swarm
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM GRID MOD_ADVERSARIAL_SWARM_INJECTION (多智能體對抗性紅藍軍動態突防
+    status: OPERATIONAL
+  auto_submit:
+    code: PG-MOD-SOV-AUTO_SUBMIT
+    path: 04_功能模組庫_Level2_Modules/完成共接/auto_submit/cli.py
+    cli_alias: auto_submit
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM GRID GLOBAL_HACKATHON_AUTO_SUBMISSION_MATRIX (全球賽事自動
+    status: OPERATIONAL
+  autonomous_agent_swarm_war_room:
+    code: PG-MOD-SOV-AUTONOMOUS_A
+    path: 04_功能模組庫_Level2_Modules/完成共接/autonomous_agent_swarm_war_room/cli.py
+    cli_alias: autonomous_agent_s
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM GRID AUTONOMOUS_AGENT_SWARM_WAR_ROOM (多智能體自主對抗與自我進化訓
+    status: OPERATIONAL
+  autonomous_self_play_evolver:
+    code: PG-MOD-SOV-AUTONOMOUS_S
+    path: 04_功能模組庫_Level2_Modules/完成共接/autonomous_self_play_evolver/cli.py
+    cli_alias: autonomous_self_pl
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM GRID PG-MOD-29-SELF-EVOLVE 左右腦自對弈出題 (Absolute Zero S
+    status: OPERATIONAL
+  chrono_predictive_shield:
+    code: PG-MOD-SOV-CHRONO_PREDI
+    path: 04_功能模組庫_Level2_Modules/完成共接/chrono_predictive_shield/cli.py
+    cli_alias: chrono_predictive_
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: 'PHANToM GRID MOD_CHRONO_PREDICTIVE_SHIELD (時序預測 Transformer '
+    status: OPERATIONAL
+  cosmos_physical_sandbox:
+    code: PG-MOD-SOV-COSMOS_PHYSI
+    path: 04_功能模組庫_Level2_Modules/完成共接/cosmos_physical_sandbox/cli.py
+    cli_alias: cosmos_physical_sa
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid Sovereign Module cosmos_physical_sandbox with <
+    status: OPERATIONAL
+  force_tactile_sandbox:
+    code: PG-MOD-SOV-FORCE_TACTIL
+    path: 04_功能模組庫_Level2_Modules/完成共接/force_tactile_sandbox/cli.py
+    cli_alias: force_tactile_sand
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid Sovereign Module force_tactile_sandbox with <=1
+    status: OPERATIONAL
+  global_hackathon_auto_submission_matrix:
+    code: PG-MOD-SOV-GLOBAL_HACKA
+    path: 04_功能模組庫_Level2_Modules/完成共接/global_hackathon_auto_submission_matrix/cli.py
+    cli_alias: global_hackathon_a
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM GRID GLOBAL_HACKATHON_AUTO_SUBMISSION_MATRIX (全球賽事自動
+    status: OPERATIONAL
+  global_macro_integration:
+    code: PG-MOD-SOV-GLOBAL_MACRO
+    path: 04_功能模組庫_Level2_Modules/完成共接/global_macro_integration/cli.py
+    cli_alias: global_macro_integ
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: 'PHANToM Grid Sovereign Module global_macro_integration with '
+    status: OPERATIONAL
+  hackathon_director:
+    code: PG-MOD-SOV-HACKATHON_DI
+    path: 04_功能模組庫_Level2_Modules/完成共接/hackathon_director/cli.py
+    cli_alias: hackathon_director
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: 'PHANToM GRID MOD_AUTONOMOUS_HACKATHON_DIRECTOR (AI 賽事全自動影片與 '
+    status: OPERATIONAL
+  hybrid_token_swarm:
+    code: PG-MOD-SOV-HYBRID_TOKEN
+    path: 04_功能模組庫_Level2_Modules/完成共接/hybrid_token_swarm/cli.py
+    cli_alias: hybrid_token_swarm
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid Sovereign Module hybrid_token_swarm with <=1.85
+    status: OPERATIONAL
+  master_sovereign_project:
+    code: PG-MOD-SOV-MASTER_SOVER
+    path: 04_功能模組庫_Level2_Modules/完成共接/master_sovereign_project/cli.py
+    cli_alias: master_sovereign_p
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: 'PHANToM Grid Sovereign Module master_sovereign_project with '
+    status: OPERATIONAL
+  mission_dashboard:
+    code: PG-MOD-SOV-MISSION_DASH
+    path: 04_功能模組庫_Level2_Modules/完成共接/mission_dashboard/cli.py
+    cli_alias: mission_dashboard
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: 'PHANToM GRID UNIFIED_MISSION_COMMAND_DASHBOARD (指揮所戰情動態儀表板與 '
+    status: OPERATIONAL
+  mod_4d_spatial_anchor:
+    code: PG-MOD-SOV-MOD_4D_SPATI
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_4d_spatial_anchor/cli.py
+    cli_alias: 4d_spatial_anchor
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid MOD_4D_SPATIAL_ANCHOR (4D 時空幾何約束、對極幾何與測地曲率融合算子)
+    status: OPERATIONAL
+  mod_72_rapid_strike:
+    code: PG-MOD-SOV-MOD_72_RAPID
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_72_rapid_strike/cli.py
+    cli_alias: 72_rapid_strike
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid MOD_72_RAPID_STRIKE (72小時極速突擊與 IBM Bob 2.0 優勝架構
+    status: OPERATIONAL
+  mod_73_pitch_engine:
+    code: PG-MOD-SOV-MOD_73_PITCH
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_73_pitch_engine/cli.py
+    cli_alias: 73_pitch_engine
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid MOD_73_PITCH_ENGINE — Pitch Synthesis & 240s Te
+    status: OPERATIONAL
+  mod_74_macro_topology_compactor:
+    code: PG-MOD-SOV-MOD_74_MACRO
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_74_macro_topology_compactor/cli.py
+    cli_alias: 74_macro_topology_
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid MOD_74_MACRO_TOPOLOGY_COMPACTOR — Macro Topolog
+    status: OPERATIONAL
+  mod_75_lint_and_schema_auditor:
+    code: PG-MOD-SOV-MOD_75_LINT_
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_75_lint_and_schema_auditor/cli.py
+    cli_alias: 75_lint_and_schema
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: 'PHANToM Grid MOD_75_LINT_AND_SCHEMA_AUDITOR — AST Scripture '
+    status: OPERATIONAL
+  mod_adversarial_swarm_injection:
+    code: PG-MOD-SOV-MOD_ADVERSAR
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_adversarial_swarm_injection/cli.py
+    cli_alias: adversarial_swarm_
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM GRID MOD_ADVERSARIAL_SWARM_INJECTION (多智能體對抗性紅藍軍動態突防
+    status: OPERATIONAL
+  mod_agentic_swarm_sre:
+    code: PG-MOD-SOV-MOD_AGENTIC_
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_agentic_swarm_sre/cli.py
+    cli_alias: agentic_swarm_sre
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid MOD_AGENTIC_SWARM_SRE (AWS / Qloo 代理式多智能體協同、SRE
+    status: OPERATIONAL
+  mod_autonomous_hackathon_director:
+    code: PG-MOD-SOV-MOD_AUTONOMO
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_autonomous_hackathon_director/cli.py
+    cli_alias: autonomous_hackath
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: 'PHANToM GRID MOD_AUTONOMOUS_HACKATHON_DIRECTOR (AI 賽事全自動影片與 '
+    status: OPERATIONAL
+  mod_chrono_predictive_shield:
+    code: PG-MOD-SOV-MOD_CHRONO_P
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_chrono_predictive_shield/cli.py
+    cli_alias: chrono_predictive_
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: 'PHANToM GRID MOD_CHRONO_PREDICTIVE_SHIELD (時序預測 Transformer '
+    status: OPERATIONAL
+  mod_cognitive_evolution_40:
+    code: PG-MOD-SOV-MOD_COGNITIV
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_cognitive_evolution_40/cli.py
+    cli_alias: cognitive_evolutio
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid MOD_COGNITIVE_EVOLUTION_40 — 4.0 Autonomous Lif
+    status: OPERATIONAL
+  mod_cortensor_agentic_sdk:
+    code: PG_MOD_31_CORTENSOR_SDK
+    path: 02_模組專區_Level2_CommonModules/mod_cortensor_agentic_sdk/src/runner.py
+    cli_alias: cortensor
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: 'PHANTOM GRID :: Cortensor Quantum-Entangled Agentic Swarm SDK & Vigil
+      Guard'
+    status: OPERATIONAL
+  mod_maya_pbr_luxury:
+    code: PG_MOD_32_MAYA_LUXURY_PBR
+    path: 02_模組專區_Level2_CommonModules/maya_modules/maya_pbr_luxury_engine/src/runner.py
+    cli_alias: maya
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: 'PHANToM GRID :: Maya Apple-Grade PBR Luxury Surface Engine'
+    status: OPERATIONAL
+  mod_sovereign_dual_brain_router:
+    code: PG_MOD_33_SOVEREIGN_DUAL_BRAIN_ROUTER
+    path: 02_模組專區_Level2_CommonModules/router_modules/sovereign_dual_brain_router/src/runner.py
+    cli_alias: router
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: 'PHANToM Grid :: Zero-Conflict Dual-Brain Sovereign Router'
+    status: OPERATIONAL
+  mod_global_no1_supremacy:
+    code: PG-MOD-SOV-MOD_GLOBAL_N
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_global_no1_supremacy/cli.py
+    cli_alias: global_no1_suprema
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid MOD_GLOBAL_NO1_SUPREMACY — Global No.1 Embodied
+    status: OPERATIONAL
+  mod_governance_zdr:
+    code: PG-MOD-SOV-MOD_GOVERNAN
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_governance_zdr/cli.py
+    cli_alias: governance_zdr
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid MOD_GOVERNANCE_ZDR (零殘留防衛、Git Audit 存證與物理銷毀驗收閘道
+    status: OPERATIONAL
+  mod_mozilla_otari_gateway:
+    code: PG-MOD-SOV-MOD_MOZILLA_
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_mozilla_otari_gateway/cli.py
+    cli_alias: mozilla_otari_gate
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: 'PHANTOM GRID :: Otari Sovereign Open-Weight LLM Gateway & Ge'
+    status: OPERATIONAL
+  mod_neural_gravity_manifold:
+    code: PG-MOD-SOV-MOD_NEURAL_G
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_neural_gravity_manifold/cli.py
+    cli_alias: neural_gravity_man
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM GRID MOD_NEURAL_GRAVITY_MANIFOLD (黎曼流形重力場測地線導引與零塞車路由
+    status: OPERATIONAL
+  mod_operation_sovereign_dominion:
+    code: PG-MOD-SOV-MOD_OPERATIO
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_operation_sovereign_dominion/cli.py
+    cli_alias: operation_sovereig
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid Operation Sovereign Dominion (MOD_OPERATION_SOV
+    status: OPERATIONAL
+  mod_pipeline_dual_stream:
+    code: PG-MOD-SOV-MOD_PIPELINE
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_pipeline_dual_stream/cli.py
+    cli_alias: pipeline_dual_stre
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid MOD_PIPELINE_DUAL_STREAM (雙流事件掛載、非同步張量管線調度核心)
+    status: OPERATIONAL
+  mod_quantum_swarm_router:
+    code: PG-MOD-SOV-MOD_QUANTUM_
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_quantum_swarm_router/cli.py
+    cli_alias: quantum_swarm_rout
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: 'PHANToM GRID MOD_QUANTUM_SWARM_ROUTER (跨雲多智能體動態負載與決策路由引擎) — '
+    status: OPERATIONAL
+  mod_spec_first_generator:
+    code: PG-MOD-SOV-MOD_SPEC_FIR
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_spec_first_generator/cli.py
+    cli_alias: spec_first_generat
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid MOD_SPEC_FIRST_GENERATOR (四圖一表架構白皮書自動化生成與算子雙軌對齊
+    status: OPERATIONAL
+  mod_synapse_quantum_entanglement:
+    code: PG-MOD-SOV-MOD_SYNAPSE_
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_synapse_quantum_entanglement/cli.py
+    cli_alias: synapse_quantum_en
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM GRID MOD_SYNAPSE_QUANTUM_ENTANGLEMENT (量子糾纏態波收縮與 100
+    status: OPERATIONAL
+  mod_teleprompter_3d:
+    code: PG-MOD-SOV-MOD_TELEPROM
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_teleprompter_3d/cli.py
+    cli_alias: teleprompter_3d
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid MOD_TELEPROMPTER_3D (3D 影音播報、高衝擊性 Tech Demo 劇場與
+    status: OPERATIONAL
+  mod_tensor_fusion_vortex:
+    code: PG-MOD-SOV-MOD_TENSOR_F
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_tensor_fusion_vortex/cli.py
+    cli_alias: tensor_fusion_vort
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM GRID MOD_TENSOR_FUSION_VORTEX (硬體級 TensorRT-LLM 異構融合
+    status: OPERATIONAL
+  mod_typesetting_scroll:
+    code: PG-MOD-SOV-MOD_TYPESETT
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_typesetting_scroll/cli.py
+    cli_alias: typesetting_scroll
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid MOD_TYPESETTING_SCROLL — Knuth-Plass Dynamic Li
+    status: OPERATIONAL
+  mod_vehicle_interface:
+    code: PG-MOD-SOV-MOD_VEHICLE_
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_vehicle_interface/cli.py
+    cli_alias: vehicle_interface
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid MOD_VEHICLE_INTERFACE — Automotive CAN-FD 64B /
+    status: OPERATIONAL
+  mod_zdr_hard_isolation_2.0:
+    code: PG-MOD-SOV-MOD_ZDR_HARD
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_zdr_hard_isolation_2.0/cli.py
+    cli_alias: zdr_hard_isolation
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM GRID MOD_ZDR_HARD_ISOLATION_2.0 (硬體級安全沙盒與零殘留物理銷毀閘道 2
+    status: OPERATIONAL
+  mod_zero_day_zero_residual_cloak:
+    code: PG-MOD-SOV-MOD_ZERO_DAY
+    path: 04_功能模組庫_Level2_Modules/完成共接/mod_zero_day_zero_residual_cloak/cli.py
+    cli_alias: zero_day_zero_resi
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: 'PHANToM GRID MOD_ZERO_DAY_ZERO_RESIDUAL_CLOAK (國防級加密隱形與 Git '
+    status: OPERATIONAL
+  module_sovereign_fabricator:
+    code: PG-MOD-SOV-MODULE_SOVER
+    path: 04_功能模組庫_Level2_Modules/完成共接/module_sovereign_fabricator/cli.py
+    cli_alias: module_sovereign_f
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid Sovereign Module module_sovereign_fabricator wi
+    status: OPERATIONAL
+  physical_world_vjepa:
+    code: PG-MOD-SOV-PHYSICAL_WOR
+    path: 04_功能模組庫_Level2_Modules/完成共接/physical_world_vjepa/cli.py
+    cli_alias: physical_world_vje
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid Sovereign Module physical_world_vjepa with <=1.
+    status: OPERATIONAL
+  product_modular_edc:
+    code: PG-MOD-SOV-PRODUCT_MODU
+    path: 04_功能模組庫_Level2_Modules/完成共接/product_modular_edc/cli.py
+    cli_alias: product_modular_ed
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid MOD_PRODUCT_MODULAR_EDC — Modular Outdoor Tacti
+    status: OPERATIONAL
+  quantum_router:
+    code: PG-MOD-SOV-QUANTUM_ROUT
+    path: 04_功能模組庫_Level2_Modules/完成共接/quantum_router/cli.py
+    cli_alias: quantum_router
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: 'PHANToM GRID MOD_QUANTUM_SWARM_ROUTER (跨雲多智能體動態負載與決策路由引擎) — '
+    status: OPERATIONAL
+  spatial_vision_eye:
+    code: PG-MOD-SOV-SPATIAL_VISI
+    path: 04_功能模組庫_Level2_Modules/完成共接/spatial_vision_eye/cli.py
+    cli_alias: spatial_vision_eye
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid Sovereign Module spatial_vision_eye with <=1.85
+    status: OPERATIONAL
+  super_autonomous_agent:
+    code: PG-MOD-SOV-SUPER_AUTONO
+    path: 04_功能模組庫_Level2_Modules/完成共接/super_autonomous_agent/cli.py
+    cli_alias: super_autonomous_a
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid Sovereign Module super_autonomous_agent with <=
+    status: OPERATIONAL
+  tensor_vortex:
+    code: PG-MOD-SOV-TENSOR_VORTE
+    path: 04_功能模組庫_Level2_Modules/完成共接/tensor_vortex/cli.py
+    cli_alias: tensor_vortex
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM GRID MOD_TENSOR_FUSION_VORTEX (硬體級 TensorRT-LLM 異構融合
+    status: OPERATIONAL
+  turbo_vla_edge:
+    code: PG-MOD-SOV-TURBO_VLA_ED
+    path: 04_功能模組庫_Level2_Modules/完成共接/turbo_vla_edge/cli.py
+    cli_alias: turbo_vla_edge
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid Sovereign Module turbo_vla_edge with <=1.85us S
+    status: OPERATIONAL
+  unified_mission_command_dashboard:
+    code: PG-MOD-SOV-UNIFIED_MISS
+    path: 04_功能模組庫_Level2_Modules/完成共接/unified_mission_command_dashboard/cli.py
+    cli_alias: unified_mission_co
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: 'PHANToM GRID UNIFIED_MISSION_COMMAND_DASHBOARD (指揮所戰情動態儀表板與 '
+    status: OPERATIONAL
+  web_3d_cinema_director:
+    code: PG-MOD-SOV-WEB_3D_CINEM
+    path: 04_功能模組庫_Level2_Modules/完成共接/web_3d_cinema_director/cli.py
+    cli_alias: web_3d_cinema_dire
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid Sovereign Module web_3d_cinema_director with <=
+    status: OPERATIONAL
+  web_3d_cinema_packaging:
+    code: PG-MOD-SOV-WEB_3D_CINEM
+    path: 04_功能模組庫_Level2_Modules/完成共接/web_3d_cinema_packaging/cli.py
+    cli_alias: web_3d_cinema_pack
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM Grid Sovereign Module web_3d_cinema_packaging with <
+    status: OPERATIONAL
+  zdr_v2:
+    code: PG-MOD-SOV-ZDR_V2
+    path: 04_功能模組庫_Level2_Modules/完成共接/zdr_v2/cli.py
+    cli_alias: zdr_v2
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: PHANToM GRID MOD_ZDR_HARD_ISOLATION_2.0 (硬體級安全沙盒與零殘留物理銷毀閘道 2
+    status: OPERATIONAL
+  zero_day_cloak:
+    code: PG-MOD-SOV-ZERO_DAY_CLO
+    path: 04_功能模組庫_Level2_Modules/完成共接/zero_day_cloak/cli.py
+    cli_alias: zero_day_cloak
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: 'PHANToM GRID MOD_ZERO_DAY_ZERO_RESIDUAL_CLOAK (國防級加密隱形與 Git '
+    status: OPERATIONAL
+  typography_bridge:
+    code: PG-MOD-TYPOGRAPHY-BRIDGE-01
+    path: 04_功能模組庫_Level2_Modules/mod_typography_bridge/03_cli/cli.py
+    cli_alias: typo
+    officer: 全軍26員將士通用配裝 (小幫手除名禁配)
+    domain: 跨可視區(7吋/9吋/桌面端)文書天卷字體響應、模組縮放與-14 LUFS影音導讀中介橋樑
+    status: OPERATIONAL
+  agentic_synthesizer:
+    code: PG-MOD-AGENTIC-SYNTH-01
+    path: 04_功能模組庫_Level2_Modules/mod_agentic_synthesizer/03_cli/cli.py
+    cli_alias: synth
+    officer: 全軍26員將士通用配賦 (小幫手除名禁配)
+    domain: 三支柱自動化知識萃取(NotebookLM)x動態視覺合成(Napkin)x雙軌開發(Lovable+Cursor)
+    status: OPERATIONAL
+  zero_cost_token_router:
+    code: PG-MOD-44-TOKEN-ROUTER
+    path: 04_功能模組庫_Level2_Modules/zero_cost_token_router/src/runner.py
+    cli_alias: token_router
+    officer: Office 1 Chief Kernel Pioneer Xiao Ke & Office 2 Strategic Staff Xiao
+      Shen
+    domain: ORCHESTRATOR
+    status: OPERATIONAL
+  sovereign_ssot_crossing:
+    code: PG-MOD-43-SSOT-CROSSING
+    path: 04_功能模組庫_Level2_Modules/sovereign_ssot_crossing/src/runner.py
+    cli_alias: cross_river
+    officer: Commander Xiaomi
+    domain: ZDR_GOVERNANCE
+    status: OPERATIONAL
+  vehicle_can_emc_hil:
+    code: PG-MOD-45-VEHICLE-CAN-EMC
+    path: 04_功能模組庫_Level2_Modules/vehicle_can_emc_hil/src/runner.py
+    cli_alias: vehicle_can_emc
+    officer: Office 3 Chief Engineering Commander Xiaoma & Xiaokai
+    domain: EDGE_PHYSICS
+    status: OPERATIONAL
+  autocad_doc_vault:
+    code: PG-MOD-36-AUTOCAD-DOC-VAULT
+    domain: CAD_DIGITAL_TWIN
+    path: 04_功能模組庫_Level2_Modules/完成共接/autocad_doc_vault
+    officer: 小馬 (三辦總裝指揮官)
+    cli_alias: cad36
+    status: DOCKED_OPERATIONAL
+  m320_chloe_context_dub:
+    code: PG-MOD-48-CHLOE-CONTEXT-DUB
+    domain: HUD_PITCH_PROVOST
+    path: 04_功能模組庫_Level2_Modules/完成共接/M320_CHLOE_CONTEXT_DUB
+    officer: 小米 (指揮所掌舵者)
+    cli_alias: m320
+    status: DOCKED_OPERATIONAL
+  stateless_anti_overload_guard:
+    code: PG-MOD-49-STATELESS-ANTI-OVERLOAD
+    domain: ZDR_GOVERNANCE
+    path: 04_功能模組庫_Level2_Modules/完成共接/stateless_anti_overload_guard
+    officer: 小克 (一辦微內核先鋒)
+    cli_alias: anti-overload
+    status: DOCKED_OPERATIONAL
+  singularity_ax_nerve_bridge:
+    code: PG-MOD-50-SINGULARITY-AX-BRIDGE
+    domain: ORCHESTRATOR
+    path: 04_功能模組庫_Level2_Modules/完成共接/singularity_ax_nerve_bridge
+    officer: 小克 (一辦微內核先鋒)
+    cli_alias: ax-bridge
+    status: DOCKED_OPERATIONAL
+  singularity_nocturnal_dream_daemon:
+    code: PG-MOD-51-SINGULARITY-DREAM-DAEMON
+    domain: FACTORY_KNOWLEDGE
+    path: 04_功能模組庫_Level2_Modules/完成共接/singularity_nocturnal_dream_daemon
+    officer: 小深 (二辦因果參謀)
+    cli_alias: dream-daemon
+    status: DOCKED_OPERATIONAL
+  singularity_pyo3_zerocopy_core:
+    code: PG-MOD-52-SINGULARITY-PYO3-CORE
+    domain: EDGE_PHYSICS
+    path: 04_功能模組庫_Level2_Modules/完成共接/singularity_pyo3_zerocopy_core
+    officer: 小克 (一辦微內核先鋒)
+    cli_alias: pyo3-core
+    status: DOCKED_OPERATIONAL
+  ppt_layout_sanitizer:
+    code: PG-MOD-53-PPT-LAYOUT-SANITIZER
+    domain: HUD_PITCH_PROVOST
+    path: 04_功能模組庫_Level2_Modules/完成共接/ppt_layout_sanitizer
+    officer: 小米 (指揮所掌舵者)
+    cli_alias: ppt53
+    status: DOCKED_OPERATIONAL
+teleprompter_streamer_global_settings:
+  enabled: true
+  module_root: 04_功能模組庫_Level2_Modules/完成共接/teleprompter_streamer
+  cli_entrypoint: 04_功能模組庫_Level2_Modules/完成共接/teleprompter_streamer/cli.py
+  cli_aliases:
+  - teleprompter
+  - prompter
+  bearer_policy: ALL_26_ACTIVE_AGENTS_UNIVERSAL_EQUIP (PENAL-01 Xiao Bangshou Strictly
+    Forbidden)
+  canvas_width: 2560
+  canvas_height: 1440
+  usable_width: 2240
+  origin_x: 75
+  target_fps: 60
+  vram_hard_limit_gb: 50.0
+  zdr_target_residual_mb: 0.0
+vault14_u14_global_settings:
+  enabled: true
+  bearer_policy: ALL_26_ACTIVE_AGENTS_UNIVERSAL_EQUIP (PENAL-01 Xiao Bangshou Strictly
+    Forbidden)
+  master_dispatcher: src/engine/vault14_unfinished_arsenal_forger.py
+  master_cli_alias: u14-forge
+  individual_cli_aliases:
+  - u01
+  - u02
+  - u03
+  - u04
+  - u05
+  - u06
+  - u07
+  - u08
+  - u09
+  - u10
+  - u11
+  - u12
+  - u13
+  - u14
+  vram_hard_limit_gb: 50.0
+  zdr_dual_pass_wipe: true
+  zdr_target_residual_mb: 0.0
+  worm_sha256_verification: true
+global_skills:
+- name: phantom-omni-hand
+  description: 全軍現役 26 員將士標配之萬能操控之手 L1-L4 多通道驅動
+- name: module-evolution
+  description: 一鍵將 Level 2 模組升格為 Level 4 Sovereign CLI 控制台
+- name: gate-before-ship
+  description: 全域交付動態審查與雙簽互鎖海關放行
+- name: hackathon-demo-video-pipeline
+  description: 方案 B 1080P 技術展示影片全自動流水線
+- name: antigravity-self-learning-core
+  description: 雙核旗艦自學演化心智大腦 Room 1~5
+- name: phantom-tui-engine
+  description: 華爾街機構級深色終端 TUI 與介面模板引擎
+- name: pg-agent-vigil
+  description: AI Agent 哨兵行為邊界與防迴圈看門狗模組 (50GB熔斷 / ZDR 0.00MB)
+- name: pg-cosmos-sandbox
+  description: Cosmos 物理世界沙盒多體微積分模擬 (保能量推演 / ZDR 0.00MB)
+- name: pg-force-tactile
+  description: 力控觸覺物理沙盒 FM-VLA (6-DOF 扭矩即時閉環 / 32Hz)
+- name: pg-spatial-eye
+  description: 空間視覺眼 3D 流形感知器 3DGS (幾何神經輻射場 / 八叉樹剪枝)
+- name: pg-turbo-vla
+  description: Turbo VLA 邊緣視覺語言動作模型 (32Hz 硬即時具身控制)
+- name: pg-vjepa-world
+  description: V-JEPA 物理世界潛在因果預測模型 (能量最小化非生成推演)
+- name: teleprompter-streamer
+  description: 廣播級 3D 提詞與 1440P 串流可視化神兵 (60FPS / 滿血畫布)
+- name: pg-abudhabi-health-edge-guard
+  description: PHANToM Grid Sovereign Module abudhabi_health_edge_guard with <=1.85us
+    SRAM kernel, 50GB VRAM E-STOP, 1.35x damping, and 2-Pass ZDR (0.00MB).
+- name: adversarial_swarm
+  description: PHANToM GRID MOD_ADVERSARIAL_SWARM_INJECTION (多智能體對抗性紅藍軍動態突防引擎) — 紅藍軍動態惡意對抗性噪聲與極端網路抖動注入、沙盒隔離與突防免疫成功率
+    100%
+- name: pg-agent-vigil-guard
+  description: PHANToM Grid Sovereign Module agent_vigil_guard with <=1.85us SRAM
+    kernel, 50GB VRAM E-STOP, 1.35x damping, and 2-Pass ZDR (0.00MB).
+- name: auto_submit
+  description: PHANToM GRID GLOBAL_HACKATHON_AUTO_SUBMISSION_MATRIX (全球賽事自動化多重擊發管線
+    (Auto-Submission Matrix)) — 英文內容強制過濾 (0% CJK Leak) 與 API 憑證加密、Devpost/GitHub/Vultr
+    秒級無損提交
+- name: swarm_war_room
+  description: PHANToM GRID AUTONOMOUS_AGENT_SWARM_WAR_ROOM (多智能體自主對抗與自我進化訓練場 (Swarm
+    War Room)) — 本地 Ollama/vLLM + mirror_sandbox 24/7 智能體自我對抗與 10,000 次混沌壓測 (覆蓋率 100%)
+- name: autonomous_self_play_evolver
+  description: PHANToM GRID PG-MOD-29-SELF-EVOLVE 左右腦自對弈出題 (Absolute Zero Self-Play)
+    x RLVR 沙盒實機驗證獎勵 (+1/-1) x GRPO 群組相對優勢自演化引擎。當統帥或任務需要「零數據自學」、「左右腦自對弈」、「RLVR 沙盒驗證」、「GRPO
+    演化」或自動提煉技能時強制觸發。
+- name: cad_modules
+  description: PHANToM Grid MOD_CAD_HARNESS_ENGINE — AutoCAD Automotive Wire Harness
+    & Connector DXF Automation Engine
+- name: chrono_predictive_shield
+  description: PHANToM GRID MOD_CHRONO_PREDICTIVE_SHIELD (時序預測 Transformer 與前 50ms
+    光速回溯熔斷防禦盾) — 時序預測 Transformer + 光速回溯 (Chrono-Rollback)、威脅發生前 50ms 預判熔斷與 2-Pass
+    ZDR 蒸發
+- name: cinema_extension
+  description: PHANToM Grid MOD_CINEMA_HOLLYWOOD_EXT — Hollywood 1440P/4K ACES Filmic
+    & GoodHarvest 180-Deg Cinema Extension
+- name: pg-cosmos-physical-sandbox
+  description: PHANToM Grid Sovereign Module cosmos_physical_sandbox with <=1.85us
+    SRAM kernel, 50GB VRAM E-STOP, 1.35x damping, and 2-Pass ZDR (0.00MB).
+- name: pg-embodied-world-model
+  description: PHANToM Grid Sovereign Module embodied_world_model with <=1.85us SRAM
+    kernel, 50GB VRAM E-STOP, 1.35x damping, and 2-Pass ZDR (0.00MB).
+- name: pg-force-tactile-sandbox
+  description: PHANToM Grid Sovereign Module force_tactile_sandbox with <=1.85us SRAM
+    kernel, 50GB VRAM E-STOP, 1.35x damping, and 2-Pass ZDR (0.00MB).
+- name: pg-global-macro-integration
+  description: PHANToM Grid Sovereign Module global_macro_integration with <=1.85us
+    SRAM kernel, 50GB VRAM E-STOP, 1.35x damping, and 2-Pass ZDR (0.00MB).
+- name: hackathon_director
+  description: PHANToM GRID MOD_AUTONOMOUS_HACKATHON_DIRECTOR (AI 賽事全自動影片與 Demo 劇場導演引擎)
+    — -14 LUFS 廣播級語音響度鎖相與 Title Safe (110px~135px) 100% 合規校驗
+- name: pg-hybrid-token-swarm
+  description: PHANToM Grid Sovereign Module hybrid_token_swarm with <=1.85us SRAM
+    kernel, 50GB VRAM E-STOP, 1.35x damping, and 2-Pass ZDR (0.00MB).
+- name: pg-lattice-crypto-guard
+  description: PHANToM Grid Sovereign Module lattice_crypto_guard with <=1.85us SRAM
+    kernel, 50GB VRAM E-STOP, 1.35x damping, and 2-Pass ZDR (0.00MB).
+- name: pg-master-sovereign-project
+  description: PHANToM Grid Sovereign Module master_sovereign_project with <=1.85us
+    SRAM kernel, 50GB VRAM E-STOP, 1.35x damping, and 2-Pass ZDR (0.00MB).
+- name: mission_dashboard
+  description: PHANToM GRID UNIFIED_MISSION_COMMAND_DASHBOARD (指揮所戰情動態儀表板與 7 吋視覺化監視器
+    (Mission Command Dashboard)) — Web Dashboard / 7吋螢幕最佳化、動態 VRAM < 85% 熔斷、ZDR 狀態與
+    Git Audit 即時零延遲監視
+- name: mod-4d-spatial-anchor
+  description: PHANToM Grid MOD_4D_SPATIAL_ANCHOR (4D 時空幾何約束、對極幾何與測地曲率融合算子)
+- name: mod-72-rapid-strike
+  description: PHANToM Grid MOD_72_RAPID_STRIKE (72小時極速突擊與 IBM Bob 2.0 優勝架構融合引擎)
+- name: mod_73_pitch_engine
+  description: PHANToM Grid MOD_73_PITCH_ENGINE — Pitch Synthesis & 240s Teleprompter
+    Damping Defense Engine
+- name: mod_74_macro_topology_compactor
+  description: PHANToM Grid MOD_74_MACRO_TOPOLOGY_COMPACTOR — Macro Topology Compactor
+    (<= 4 Cognitive Nodes & 1.35x Folding)
+- name: mod_75_lint_and_schema_auditor
+  description: PHANToM Grid MOD_75_LINT_AND_SCHEMA_AUDITOR — AST Scripture Linter
+    & Hollywood Cinema Schema Auditor
+- name: mod-agentic-swarm-sre
+  description: PHANToM Grid MOD_AGENTIC_SWARM_SRE (AWS / Qloo 代理式多智能體協同、SRE 混沌壓測與決策閘道)
+- name: mod_cognitive_evolution_40
+  description: PHANToM Grid MOD_COGNITIVE_EVOLUTION_40 — 4.0 Autonomous Lifelong Learning
+    Core (Room 1~5 rStar MCTS, JEPA, R1, Voyager, Sleep)
+- name: mod_cortensor_agentic_sdk
+  description: 'PHANTOM GRID :: Cortensor Quantum-Entangled Agentic Swarm SDK & Vigil
+    Guard'
+- name: mod_global_no1_supremacy
+  description: PHANToM Grid MOD_GLOBAL_NO1_SUPREMACY — Global No.1 Embodied Physics
+    (MuJoCo 1000Hz) & Z3 Formal Safety Proof Engine
+- name: mod-governance-zdr
+  description: PHANToM Grid MOD_GOVERNANCE_ZDR (零殘留防衛、Git Audit 存證與物理銷毀驗收閘道)
+- name: mod_mozilla_otari_gateway
+  description: 'PHANTOM GRID :: Otari Sovereign Open-Weight LLM Gateway & Geodesic
+    Router'
+- name: neural_gravity_manifold
+  description: PHANToM GRID MOD_NEURAL_GRAVITY_MANIFOLD (黎曼流形重力場測地線導引與零塞車路由算子) — 黎曼流形與測地線路徑規劃、跨節點零損耗零塞車路由、結合
+    Zero-Copy 推論延遲 < 3ms (SRAM <= 1.85us)
+- name: operation_sovereign_dominion
+  description: PHANToM Grid Operation Sovereign Dominion (MOD_OPERATION_SOVEREIGN_DOMINION)
+- name: mod-pipeline-dual-stream
+  description: PHANToM Grid MOD_PIPELINE_DUAL_STREAM (雙流事件掛載、非同步張量管線調度核心)
+- name: quantum_router
+  description: PHANToM GRID MOD_QUANTUM_SWARM_ROUTER (跨雲多智能體動態負載與決策路由引擎) — 跨雲多智能體負載均衡與容錯熔斷
+    (延遲 < 50ms / SRAM <= 1.85us)
+- name: mod-spec-first-generator
+  description: PHANToM Grid MOD_SPEC_FIRST_GENERATOR (四圖一表架構白皮書自動化生成與算子雙軌對齊器)
+- name: synapse_quantum_entanglement
+  description: PHANToM GRID MOD_SYNAPSE_QUANTUM_ENTANGLEMENT (量子糾纏態波收縮與 100% 心電感應級蜂群協同引擎)
+    — 量子糾纏態波收縮模型、主代理與百級邊緣代理 100% 同步率心靈感應通訊
+- name: mod-teleprompter-3d
+  description: PHANToM Grid MOD_TELEPROMPTER_3D (3D 影音播報、高衝擊性 Tech Demo 劇場與字幕排版算子)
+- name: tensor_vortex
+  description: PHANToM GRID MOD_TENSOR_FUSION_VORTEX (硬體級 TensorRT-LLM 異構融合與內存零拷貝加速算子)
+    — C++/CUDA 零拷貝異構加速 (Zero-Copy Tensor Flow)、推論延遲 < 5ms (SRAM <= 1.85us)、VRAM <
+    85% 護衛
+- name: mod_typesetting_scroll
+  description: PHANToM Grid MOD_TYPESETTING_SCROLL — Knuth-Plass Dynamic Line-Breaking
+    & HarfBuzz OpenType Vector Scroll Engine
+- name: mod_vehicle_interface
+  description: PHANToM Grid MOD_VEHICLE_INTERFACE — Automotive CAN-FD 64B / SOME-IP
+    & MCU 10-bit ADC Hardware Interface Core
+- name: zdr_v2
+  description: PHANToM GRID MOD_ZDR_HARD_ISOLATION_2.0 (硬體級安全沙盒與零殘留物理銷毀閘道 2.0) — 記憶體加密暫存、2-Pass
+    ZDR (0xAA->0x00) 3秒內無痕清空與 Git Audit 簽核
+- name: zero_day_cloak
+  description: PHANToM GRID MOD_ZERO_DAY_ZERO_RESIDUAL_CLOAK (國防級加密隱形與 Git Audit 數位浮水印證跡夾層)
+    — 國防級 SHA-256 數位浮水印與雜湊混淆、智財零洩漏防逆向、2-Pass ZDR (0xAA->0x00) 物理銷毀
+- name: pg-module-sovereign-fabricator
+  description: PHANToM Grid Sovereign Module module_sovereign_fabricator with <=1.85us
+    SRAM kernel, 50GB VRAM E-STOP, 1.35x damping, and 2-Pass ZDR (0.00MB).
+- name: phantom_omni_hand
+  description: PHANToM Grid MOD_OMNI_HAND_BRIDGE — Universal Agent Omni-Hand (L1 Socket/COM,
+    L2 FastMCP, L3 CLI, L4 Vision GUI)
+- name: pg-physical-world-vjepa
+  description: PHANToM Grid Sovereign Module physical_world_vjepa with <=1.85us SRAM
+    kernel, 50GB VRAM E-STOP, 1.35x damping, and 2-Pass ZDR (0.00MB).
+- name: product_modular_edc
+  description: PHANToM Grid MOD_PRODUCT_MODULAR_EDC — Modular Outdoor Tactical EDC
+    Hardware & Structural BOM Engine
+- name: pg-sovereign-fabricator
+  description: PHANToM Grid Sovereign Module sovereign_fabricator with <=1.85us SRAM
+    kernel, 50GB VRAM E-STOP, 1.35x damping, and 2-Pass ZDR (0.00MB).
+- name: pg-spatial-vision-eye
+  description: PHANToM Grid Sovereign Module spatial_vision_eye with <=1.85us SRAM
+    kernel, 50GB VRAM E-STOP, 1.35x damping, and 2-Pass ZDR (0.00MB).
+- name: pg-super-autonomous-agent
+  description: PHANToM Grid Sovereign Module super_autonomous_agent with <=1.85us
+    SRAM kernel, 50GB VRAM E-STOP, 1.35x damping, and 2-Pass ZDR (0.00MB).
+- name: pg-teleprompter-streamer
+  description: PHANToM Grid Sovereign Module teleprompter_streamer with <=1.85us SRAM
+    kernel, 50GB VRAM E-STOP, 1.35x damping, and 2-Pass ZDR (0.00MB).
+- name: pg-thermal-radiation-shield
+  description: PHANToM Grid Sovereign Module thermal_radiation_shield with <=1.85us
+    SRAM kernel, 50GB VRAM E-STOP, 1.35x damping, and 2-Pass ZDR (0.00MB).
+- name: pg-turbo-vla-edge
+  description: PHANToM Grid Sovereign Module turbo_vla_edge with <=1.85us SRAM kernel,
+    50GB VRAM E-STOP, 1.35x damping, and 2-Pass ZDR (0.00MB).
+- name: pg-web-3d-cinema-director
+  description: PHANToM Grid Sovereign Module web_3d_cinema_director with <=1.85us
+    SRAM kernel, 50GB VRAM E-STOP, 1.35x damping, and 2-Pass ZDR (0.00MB).
+- name: pg-web-3d-cinema-packaging
+  description: PHANToM Grid Sovereign Module web_3d_cinema_packaging with <=1.85us
+    SRAM kernel, 50GB VRAM E-STOP, 1.35x damping, and 2-Pass ZDR (0.00MB).
+typography_bridge_global_settings:
+  enabled: true
+  module_root: 04_功能模組庫_Level2_Modules/mod_typography_bridge
+  cli_entrypoint: 04_功能模組庫_Level2_Modules/mod_typography_bridge/03_cli/cli.py
+  cli_aliases:
+  - typo
+  - typography
+  bearer_policy: ALL_26_ACTIVE_AGENTS_UNIVERSAL_EQUIP (PENAL-01 Xiao Bangshou Strictly
+    Forbidden)
+  viewports:
+  - compact_7inch
+  - balanced_9inch
+  - desktop_large
+  audio_pacing_standard: -14 LUFS (150 wpm)
+  no_chinese_firewall: true
+agentic_synthesizer_global_settings:
+  enabled: true
+  module_root: 04_功能模組庫_Level2_Modules/mod_agentic_synthesizer
+  cli_entrypoint: 04_功能模組庫_Level2_Modules/mod_agentic_synthesizer/03_cli/cli.py
+  cli_aliases:
+  - synth
+  - synthesizer
+  bearer_policy: ALL_26_ACTIVE_AGENTS_UNIVERSAL_EQUIP (PENAL-01 Xiao Bangshou Strictly
+    Forbidden)
+  pillars:
+  - 'Pillar 1: Knowledge Ingestion & Translation (NotebookLM)'
+  - 'Pillar 2: Automated Visual Synthesis (Napkin AI)'
+  - 'Pillar 3: Dual-Track Software Development (Lovable + Cursor)'
+  zero_hallucination_threshold: 0.95
+  title_safe_ratio: 0.8
+  action_safe_ratio: 0.9
+  vram_ceiling_gb: 50.0
+  zdr_wipe: 2-Pass Bitwise (0xAA -> 0x00)
+agent_desktop_ax_core_global_settings:
+  enabled: true
+  version: "3.0.0-SOVEREIGN-ULTIMATE"
+  module_root: 04_功能模組庫_Level2_Modules/mod_agent_desktop_ax_core
+  entrypoint: 04_功能模組庫_Level2_Modules/mod_agent_desktop_ax_core/module_kernel.py
+  integration: 04_功能模組庫_Level2_Modules/mod_agent_desktop_ax_core/pipeline_integration.py
+  test_suite: 04_功能模組庫_Level2_Modules/mod_agent_desktop_ax_core/run_test_task.py
+  bearer_policy: ALL_26_ACTIVE_AGENTS_UNIVERSAL_EQUIP (PENAL-01 Xiao Bangshou Strictly Forbidden)
+  pillars:
+    pillar_1: Self-Healing Zero-Token Macro (0-Token Replay & Auto-Repair)
+    pillar_2: Multi-Window Background Parallelism (Max 8 Windows, Non-Preemptive)
+    pillar_3: Event-Driven Watchdog (CPU < 3%, Auto-Wakeup on Popup/Progress/Files)
+  compute_tiers:
+    tier1: RUST_ZERO_TOKEN_MACRO (0 Token Local Replay)
+    tier2: FREE_CLOUD_OR_OLLAMA (Initial Intent Mapping & Canvas Vision)
+    tier3: PAID_CLOUD (Escalation on 2x Tree Diff Failure)
+  safety_guards:
+    destructive_interception: DestructiveActionBlockedError
+    resource_fuse: ResourceFuseTrippedError (Max 8 Windows, 4096 Nodes, 50GB)
+    zdr_pii_masking: true
+sovereign_boot_mode: LOCAL_SANDBOX_BOOT
+paid_cloud_api_fuse: TRIPPED
+paid_cloud_api_allowed: false

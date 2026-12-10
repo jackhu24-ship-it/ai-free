@@ -1,0 +1,38 @@
+# ==============================================================================
+# PHANToM Grid :: Supreme Hollywood Cinema Extension (PG-MOD-CINEMA-SUPREME)
+# Step 4: 黑盒任務級規格邊界合約 (task_spec.yaml)
+# ==============================================================================
+
+version: "v1.0.0-ASILD"
+task_id: "TASK-CINEMA-SUPREME-001"
+module_id: "PG-MOD-CINEMA-SUPREME"
+target_layer: "02_模組專區_Level2_CommonModules/cinema_extension"
+
+authorities:
+  commander: "🎖️ Jack Hu (Solo Architect)"
+  secretary: "👩‍💼 Xiaomi Customs"
+
+resource_envelope:
+  vram_soft_warning_gib: 45.0
+  vram_hard_ceiling_gib: 50.0
+  latency_budget_per_frame_ms: 41.667 # 24 FPS budget
+  nccl_min_overlap_ratio: 0.85
+  max_av_sync_drift_ms: 1.0
+
+geometric_contracts:
+  resolution: "3840x1600"
+  aspect_ratio: "2.39:1 Anamorphic"
+  fps_standards: [24.0, 48.0, 60.0]
+  color_space: "ACES 2.0 (ACEScg / AP0 / AP1)"
+  max_g_force: 0.20
+  nominal_geodesic_drift: 0.08
+  critical_geodesic_drift: 0.15
+  rigid_damping_scalar: 1.35
+  rule_180_axis_protection: true
+
+governance:
+  zdr_in_place_purge: true
+  zdr_residual_ceiling_mb: 0.000000
+  audit_hash_algorithm: "SHA-256"
+  worm_receipt_prefix: "PG-RECEIPT-CINEMA-"
+  iso_compliance: "ASIL-D"

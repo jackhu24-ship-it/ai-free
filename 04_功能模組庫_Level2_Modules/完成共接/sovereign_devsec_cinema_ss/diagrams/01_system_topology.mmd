@@ -1,0 +1,11 @@
+graph TD
+RawInput([External Advisory / Logs / Audio / Video Spec]) -->|Phase 1: Data vs Instructions Isolation| IngressGuard[Ingress Sentinel: Pure ASCII & <=1.85us Check]
+subgraph SOVEREIGN_DEVSEC_CINEMA_CORE [PG-MOD-42-SOVEREIGN-DEVSEC-CINEMA SS-Tier Engine]
+IngressGuard --> ForensicsDiff[Phase 2: Commit-Pinned Forensics & Side-by-Side Diff Arbiter]
+ForensicsDiff --> TMRVoter{DO-254 DAL-A TMR Anti-SEU & Confidence Gate}
+TMRVoter -->|Confidence >= 0.95 & Nominal| CinemaRender[Phase 3: 10-Act 60FPS Auto-Director & 80% Safe Renderer]
+TMRVoter -->|Confidence < 0.95 or Surge| DampingHITL[Engage 1.35x Damping & Lock 8% Sovereign HITL Gate]
+DampingHITL --> CinemaRender
+end
+CinemaRender --> ZDRVault[Phase 4: Pre-ZDR Skill Distillation & 3-Pass DoD ZDR 0xAA->0x55->0x00]
+ZDRVault --> FinalSeal([1080p60 Cinema Master + 1920x1080 PNG Cover + WORM SHA-256 Receipt])

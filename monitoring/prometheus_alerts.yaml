@@ -1,0 +1,5 @@
+groups:
+- name: sla-alerts
+  rules:
+  - alert: ThzLatencySpike
+    expr: thz_latency_ns > 15

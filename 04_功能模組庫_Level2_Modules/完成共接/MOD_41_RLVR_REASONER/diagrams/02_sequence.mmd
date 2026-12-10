@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    participant Agent as Autonomous Agent
+    participant Left as Left-Brain Problem Generator
+    participant Right as Right-Brain CoT Explorer
+    participant Sandbox as Verifiable Reward Sandbox
+    participant GRPO as GRPO Advantage Engine
+    participant Gov as Governance & ZDR
+
+    Agent->>Left: Trigger Self-Play Exploration Cycle
+    Left->>Right: Pose Challenging Constraint / Geometry Problem
+    loop Group Sampling (K Candidates)
+        Right->>Right: Generate Reasoning Step Rollout
+        Right->>Sandbox: Execute Candidate Solution
+        Sandbox-->>GRPO: Return Verifiable Outcome (+1.0 Pass / -1.0 Fail)
+    end
+    GRPO->>GRPO: Compute Group Relative Advantage Norm
+    GRPO->>Agent: Evolve Policy with 1.35x Exploration Damping
+    Agent->>Gov: Send Self-Play Execution Telemetry
+    Gov->>Gov: Execute 2-Pass ZDR (0xAA -> 0x00) Memory Reset (0.00 MB)
+    Gov-->>Agent: Issue WORM Audit Receipt
