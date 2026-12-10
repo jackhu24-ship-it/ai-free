@@ -17714,3 +17714,15 @@ esolve_theme() 自然語言解析器。
 - **存權重收執**：`WORM-APEX-A0A4BE7E20F3163D`（PG-MOD-103：Layer1 DPO 池 10 筆 / Layer2 router+critic acc 1.00 / Layer3 toolchain_ready / 3-Pass ZDR 0.00 MB）。
 - **作業基地**：DriveFS 事故期間 .git 全量鏡像 `C:\Users\user\pg_git`（robocopy 23,655 檔），快照引擎 `snapshot_push.py`（樹閘＋掃描＋黑名單三重防護）。
 - **簽章**：小米（Command Post）代呈，2026-12-10。
+
+### [SOVEREIGN-CROSSING-PG95-PIPER-2026-12-07] PG-MOD-95 v1.2 Piper + G: DRIVE OUTAGE
+- Piper neural TTS bound: zh_CN-huayan-medium (22.05 kHz mono, 60.27 MB, MIT, offline), RTF 0.06.
+- Gates: Gate1 10/10 (P50 0.20 us), Gate2 1000/1000 (P50 19.60 us), Gate3 PASS (Piper WAV 174,240 B / 3.95 s; qwen2.5:3b 51 tokens / 513 ms; TCP 52888 probe handled).
+- E2E through runner: assets/output/demo_zh_piper.wav 235,168 B / 5.332 s; commercial licence still hard-blocked; load 0.70 -> 1.35x damping.
+- Ledgers: matrix 206 modules (PG95 v1.2-SS), router 50 intents / 190 routes (local_studio_suite_pg95), registry v1.2 row, SPEC pure ASCII sec5-6, WORM_INDEX v1.2, Dojo atlas 203 cards (ORCHESTRATOR 46).
+- Commits made on G: before outage: 9866d62 (feat pg95) and f416379 (handoff preserve).
+- INCIDENT: Google Drive G: read/write failed at data plane (open OK, read/write IOException) right after those commits. Push to upstream-ple failed: diverged 244 behind / 129 ahead; branch push also aborted with transport disconnect. No destructive git ops were run.
+- Safety net: C:\Users\user\mirror_sandbox\MOD_LOCAL_STUDIO_SUITE intact (614 files / 1.80 MB) including adapters, engines.yaml with Piper paths, tests, spec, WORM receipts and WAVs.
+- Next: after Drive recovers, verify HEAD, re-run handoff_guard --check-constitution, then decide remote strategy with the Commander.
+
+
