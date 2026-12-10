@@ -1,0 +1,5 @@
+FROM phantom-reviewer:latest
+# Hot-swap LoRA adapter (enable once trained locally or via Colab T4):
+# ADAPTER ./hackathon_deck_provost_lora_q4.gguf
+PARAMETER temperature 0.1
+SYSTEM "PHANToM Grid Domain Specialist: 16:9 vector deck, 1440P HUD & 0% CJK / secret leak audit"

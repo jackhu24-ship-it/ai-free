@@ -1,0 +1,12 @@
+stateDiagram-v2
+    [*] --> ELASTIC_NOMINAL
+    ELASTIC_NOMINAL --> PRESTRESS_DAMPED_135X : D >= 0.70 or VRAM >= 48.0 GB
+    PRESTRESS_DAMPED_135X --> ELASTIC_NOMINAL : D < 0.55 and VRAM < 46.0 GB
+    PRESTRESS_DAMPED_135X --> PHASE_RECONFIG : D >= 0.92 (Pre-Meltdown Reconfig)
+    PHASE_RECONFIG --> ELASTIC_NOMINAL : Snapshot Saved & Fatigue Cooled
+    PRESTRESS_DAMPED_135X --> ESTOP_50GB : VRAM >= 50.0 GB
+    ELASTIC_NOMINAL --> HITL_8PCT_LOCKED : Visual Confidence < 0.95
+    HITL_8PCT_LOCKED --> ZDR_PURGE : Sovereign Override / Hold
+    ELASTIC_NOMINAL --> ZDR_PURGE : Approved MP4 & .usda Export
+    ESTOP_50GB --> ZDR_PURGE : Forced Cleanup
+    ZDR_PURGE --> [*] : 0.00 MB + WORM + Zero-PII JSONL

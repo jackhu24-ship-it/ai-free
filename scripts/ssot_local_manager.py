@@ -108,21 +108,57 @@ def backup_to_gdrive_end_of_shift() -> int:
         "/XD",
         "__pycache__",
         ".pytest_cache",
+        ".vault",
         "/XF",
         "*.db-wal",
         "*.db-shm",
         "*.tmp",
     ]
     res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    # Robocopy exit codes 0-7 indicate success
-    if res.returncode <= 7:
-        print(f"[END-OF-SHIFT-BACKUP-OK] Local SSOT safely mirrored to: {GDRIVE_BACKUP_ROOT}")
-        print(f"[HANDOFF-SYNCED]         {target_handoff}")
-        return 0
+    if res.returncode > 7:
+        err_msg = res.stderr.decode("ansi", errors="replace")
+        print(f"[BACKUP-ERROR] Local SSOT robocopy code {res.returncode}\n{err_msg}", file=sys.stderr)
+        return res.returncode
 
-    err_msg = res.stderr.decode("ansi", errors="replace")
-    print(f"[BACKUP-ERROR] Robocopy returned code {res.returncode}\n{err_msg}", file=sys.stderr)
-    return res.returncode
+    # 3. Backup local mirror_sandbox (%USERPROFILE%\mirror_sandbox) to G-drive mirror_sandbox/
+    #    Exclude volatile build/cache/quarantine dirs so new PC gets 100% clean Mirror Body
+    local_mirror = USER_HOME / "mirror_sandbox"
+    if local_mirror.exists():
+        target_mirror_box = GDRIVE_BACKUP_ROOT / "mirror_sandbox"
+        target_mirror_box.mkdir(parents=True, exist_ok=True)
+        mirror_cmd = [
+            "robocopy",
+            str(local_mirror),
+            str(target_mirror_box),
+            "/E",
+            "/XO",
+            "/R:2",
+            "/W:1",
+            "/XD",
+            "target",
+            ".venv",
+            "__pycache__",
+            "_pycache",
+            ".pytest_cache",
+            "_quarantine_debug",
+            "/XF",
+            "*.db-wal",
+            "*.db-shm",
+            "*.tmp",
+            "*.log",
+            "*.pdb",
+            "*.obj",
+        ]
+        m_res = subprocess.run(mirror_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        if m_res.returncode > 7:
+            err_msg = m_res.stderr.decode("ansi", errors="replace")
+            print(f"[BACKUP-ERROR] Mirror-Body robocopy code {m_res.returncode}\n{err_msg}", file=sys.stderr)
+            return m_res.returncode
+        print(f"[MIRROR-BODY-SYNCED]     {local_mirror} -> {target_mirror_box}")
+
+    print(f"[END-OF-SHIFT-BACKUP-OK] Local SSOT & Mirror Body safely mirrored to: {GDRIVE_BACKUP_ROOT}")
+    print(f"[HANDOFF-SYNCED]         {target_handoff}")
+    return 0
 
 
 if __name__ == "__main__":

@@ -1,0 +1,5 @@
+FROM qwen2.5:3b
+# Hot-swap LoRA adapter (enable once trained locally or via Colab T4):
+# ADAPTER ./autocad_harness_lora_q4.gguf
+PARAMETER temperature 0.1
+SYSTEM "PHANToM Grid Domain Specialist: AutoCAD automotive harness BOM & 5-stage geometry inspection"

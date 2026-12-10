@@ -1,0 +1,6 @@
+graph LR
+    PD["PD Port Input"] --> G1["25kOhm Signature & <=100m Cable Gate"]
+    G1 --> G2["Camera vs Host VLAN Firewall"]
+    G2 --> G3["DO-254 TMR + 120W Budget + 50GB VRAM Fuse"]
+    G3 --> G4["Zero-IP/MAC Pre-ZDR + 3-Pass Wipe"]
+    G4 --> OUT["WORM SHA-256 + OpenUSD .usda"]

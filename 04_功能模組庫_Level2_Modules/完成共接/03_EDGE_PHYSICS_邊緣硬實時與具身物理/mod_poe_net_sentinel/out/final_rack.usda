@@ -1,0 +1,28 @@
+#usda 1.0
+(
+    doc = "PHANToM Grid PG-MOD-93-POE-NET-SENTINEL Rack Topology"
+    upAxis = "Y"
+)
+
+def Xform "PoESwitchRack"
+{
+    custom double phantom:totalAllocatedWatts = 82.06
+    def Cube "Port_1_CAM_01"
+    {
+        custom string poe:standard = "802.3af"
+        custom double poe:allocatedWatts = 15.4
+        custom int poe:linkMbps = 1000
+    }
+    def Cube "Port_2_CAM_02"
+    {
+        custom string poe:standard = "802.3at"
+        custom double poe:allocatedWatts = 22.22
+        custom int poe:linkMbps = 100
+    }
+    def Cube "Port_3_PTZ_03"
+    {
+        custom string poe:standard = "802.3bt"
+        custom double poe:allocatedWatts = 44.44
+        custom int poe:linkMbps = 1000
+    }
+}

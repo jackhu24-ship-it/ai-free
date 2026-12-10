@@ -1,0 +1,12 @@
+stateDiagram-v2
+    [*] --> POE_NOMINAL
+    POE_NOMINAL --> BUDGET_DAMPED_135X : PoE >= 96.0W or D >= 0.70
+    BUDGET_DAMPED_135X --> POE_NOMINAL : PoE < 84.0W and D < 0.55
+    BUDGET_DAMPED_135X --> PRE_MELTDOWN_RECONFIG : D >= 0.92
+    PRE_MELTDOWN_RECONFIG --> POE_NOMINAL : Low-Priority Ports Shed & Cooled
+    POE_NOMINAL --> HITL_8PCT_LOCKED : Topology Confidence < 0.95
+    BUDGET_DAMPED_135X --> ESTOP_TRIPPED : VRAM >= 50.0GB or PoE > 120.0W Unreducible
+    POE_NOMINAL --> ZDR_SEALED : Export .usda & WORM
+    HITL_8PCT_LOCKED --> ZDR_SEALED : Preview Emitted
+    ESTOP_TRIPPED --> ZDR_SEALED : Emergency Wipe
+    ZDR_SEALED --> [*] : 0.00 MB Residue

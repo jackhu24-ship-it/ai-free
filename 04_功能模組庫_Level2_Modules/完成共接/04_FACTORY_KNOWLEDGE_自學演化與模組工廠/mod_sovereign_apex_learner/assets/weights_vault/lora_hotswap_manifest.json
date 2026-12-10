@@ -1,0 +1,41 @@
+{
+  "module_id": "PG-MOD-103-SOVEREIGN-APEX-LEARNER",
+  "pool_samples": 14,
+  "toolchain": {
+    "ready": true,
+    "missing": [],
+    "versions": {
+      "torch": "2.15.0+cpu",
+      "transformers": "5.27.0",
+      "peft": "0.22.0",
+      "trl": "1.20.0",
+      "datasets": "5.2.0",
+      "accelerate": "1.16.0",
+      "gguf": "installed"
+    }
+  },
+  "adapters": {
+    "autocad_harness_inspector": {
+      "base_ollama_model": "qwen2.5:3b",
+      "adapter_file": "autocad_harness_lora_q4.gguf",
+      "purpose": "AutoCAD automotive harness BOM & 5-stage geometry inspection",
+      "modelfile": "G:\\\u6211\u7684\u96f2\u7aef\u786c\u789f\\260803_opencode\\04_\u529f\u80fd\u6a21\u7d44\u5eab_Level2_Modules\\\u5b8c\u6210\u5171\u63a5\\04_FACTORY_KNOWLEDGE_\u81ea\u5b78\u6f14\u5316\u8207\u6a21\u7d44\u5de5\u5ee0\\mod_sovereign_apex_learner\\assets\\weights_vault\\Modelfile.autocad_harness_inspector",
+      "base_model_immutable": true
+    },
+    "qnx_rust_kernel_debugger": {
+      "base_ollama_model": "phantom-coder:latest",
+      "adapter_file": "qnx_rust_kernel_lora_q4.gguf",
+      "purpose": "QNX Neutrino 8.0 / Rust <=1.85us microkernel & ZDR debugging",
+      "modelfile": "G:\\\u6211\u7684\u96f2\u7aef\u786c\u789f\\260803_opencode\\04_\u529f\u80fd\u6a21\u7d44\u5eab_Level2_Modules\\\u5b8c\u6210\u5171\u63a5\\04_FACTORY_KNOWLEDGE_\u81ea\u5b78\u6f14\u5316\u8207\u6a21\u7d44\u5de5\u5ee0\\mod_sovereign_apex_learner\\assets\\weights_vault\\Modelfile.qnx_rust_kernel_debugger",
+      "base_model_immutable": true
+    },
+    "hackathon_deck_provost": {
+      "base_ollama_model": "phantom-reviewer:latest",
+      "adapter_file": "hackathon_deck_provost_lora_q4.gguf",
+      "purpose": "16:9 vector deck, 1440P HUD & 0% CJK / secret leak audit",
+      "modelfile": "G:\\\u6211\u7684\u96f2\u7aef\u786c\u789f\\260803_opencode\\04_\u529f\u80fd\u6a21\u7d44\u5eab_Level2_Modules\\\u5b8c\u6210\u5171\u63a5\\04_FACTORY_KNOWLEDGE_\u81ea\u5b78\u6f14\u5316\u8207\u6a21\u7d44\u5de5\u5ee0\\mod_sovereign_apex_learner\\assets\\weights_vault\\Modelfile.hackathon_deck_provost",
+      "base_model_immutable": true
+    }
+  },
+  "training_target": "LOCAL_CPU_PEFT_AND_FREE_CLOUD_T4_QLORA"
+}

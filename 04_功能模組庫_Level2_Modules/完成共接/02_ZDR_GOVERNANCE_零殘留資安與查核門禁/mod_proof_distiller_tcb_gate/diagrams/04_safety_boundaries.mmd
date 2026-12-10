@@ -1,0 +1,16 @@
+graph LR
+    subgraph UNTRUSTED [Untrusted 92pct AI Output]
+        RAW[Raw Proof / Candidate Code]
+    end
+    subgraph ISOLATED_TCB [Deterministic TCB Kernel]
+        HASH[SHA-256 Spec Lock]
+        AX[Axiom Whitelist]
+        DAG[Kahn Termination Check]
+        TC[Type Contract Gate]
+    end
+    subgraph SOVEREIGN_8PCT [8pct Sovereign Boundary]
+        BRIEF[3-Box Brief]
+        ZDR[3-Pass ZDR 0.00 MB]
+        WORM[WORM SHA-256 Receipt]
+    end
+    RAW --> HASH --> AX --> DAG --> TC --> BRIEF --> ZDR --> WORM

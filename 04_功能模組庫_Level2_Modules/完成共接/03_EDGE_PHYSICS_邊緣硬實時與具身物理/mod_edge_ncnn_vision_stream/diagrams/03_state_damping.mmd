@@ -1,0 +1,17 @@
+stateDiagram-v2
+    [*] --> IDLE_INIT : Module armed and model ready
+
+    IDLE_INIT --> HIGH_SPEED_TRACKING : Valid target acquired (conf >= acquire_thresh)
+    HIGH_SPEED_TRACKING --> DAMPED_COASTING : Occlusion or jump > 0.25 (1.35x damping)
+    DAMPED_COASTING --> HIGH_SPEED_TRACKING : Target re-locked and centroid stabilized
+    DAMPED_COASTING --> TARGET_LOST_HOLD : Coasting frames exceeded hold window
+
+    TARGET_LOST_HOLD --> HIGH_SPEED_TRACKING : Target re-acquired
+    TARGET_LOST_HOLD --> DEGRADED_SAFE_MODE : Temp >= 75C or FPS < 15.0
+    HIGH_SPEED_TRACKING --> DEGRADED_SAFE_MODE : Temp >= 75C or FPS < 15.0
+
+    DEGRADED_SAFE_MODE --> HIGH_SPEED_TRACKING : Thermal and FPS recovered
+    DEGRADED_SAFE_MODE --> ZDR_TEARDOWN : Temp >= 82C or VRAM >= 50GB or Fatal
+    HIGH_SPEED_TRACKING --> ZDR_TEARDOWN : Temp >= 82C or VRAM >= 50GB or E-STOP
+
+    ZDR_TEARDOWN --> [*] : 3-Pass DoD ZDR (0.00MB) complete

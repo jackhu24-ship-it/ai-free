@@ -1,0 +1,23 @@
+graph LR
+    subgraph Input_Boundary["Input and Model Boundary"]
+        A1["Shape [H,W,3] Finite Check"] --> A2["320x320 FP16 (160x160 Degraded)"]
+        A2 --> A3["Hysteresis Acquire/Hold + Class Lock"]
+    end
+
+    subgraph Runtime_Fuse["Runtime Fuse and Hardware Boundary"]
+        B1["VRAM Hard Fuse (< 50.0 GB)"] --> B4{"Any Trip?"}
+        B2["SoC Thermal Guard (75C Warn / 82C Trip)"] --> B4
+        B3["FPS Floor Guard (< 15.0 FPS Streak)"] --> B4
+        B4 -->|No| B5["Nominal Dual-Stream Pan-Tilt Output"]
+        B4 -->|Yes| B6["Motor E-STOP + 8pct HITL Ticket"]
+    end
+
+    subgraph ZDR_Boundary["Pre-ZDR and 3-Pass DoD ZDR"]
+        C1["Pre-ZDR Zero-PII Rule Distill"] --> C2["3-Pass Overwrite (0xAA -> 0x55 -> 0x00)"]
+        C2 --> C3["0.00 MB Residue + WORM SHA-256"]
+    end
+
+    A3 --> B1
+    A3 --> B2
+    A3 --> B3
+    B6 --> C1

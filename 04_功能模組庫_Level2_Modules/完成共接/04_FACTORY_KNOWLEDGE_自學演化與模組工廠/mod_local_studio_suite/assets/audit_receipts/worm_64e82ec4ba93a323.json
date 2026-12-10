@@ -1,0 +1,19 @@
+{
+  "module_id": "PG-MOD-95-LOCAL-STUDIO-SUITE",
+  "timestamp": "2026-12-07T14:44:43Z",
+  "zdr_passes": 3,
+  "zdr_sequence": "0xAA -> 0x55 -> 0x00",
+  "residual_memory_mb": 0.0,
+  "worm_sha256": "64e82ec4ba93a32323f8f35776ed9a072cec259d716e5897c8f5930bbda834c7",
+  "result": {
+    "engine": "omlx",
+    "status": "EXECUTED",
+    "damping_applied": 1.35,
+    "latency_us": 14.3,
+    "details": {
+      "backend": "Apple_MLX",
+      "ssd_kv_cache": true,
+      "effective_batch": 1
+    }
+  }
+}

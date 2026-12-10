@@ -1,0 +1,20 @@
+{
+  "module_id": "PG-MOD-95-LOCAL-STUDIO-SUITE",
+  "timestamp": "2026-12-07T14:44:37Z",
+  "zdr_passes": 3,
+  "zdr_sequence": "0xAA -> 0x55 -> 0x00",
+  "residual_memory_mb": 0.0,
+  "worm_sha256": "66e7364959252a8fcd257a1a021fe5e1a2134426f10f18106cf15c6162ef3397",
+  "result": {
+    "engine": "voicestudio",
+    "status": "EXECUTED",
+    "damping_applied": 1.0,
+    "latency_us": 5.2,
+    "details": {
+      "language": "zh-TW",
+      "supported_languages": 646,
+      "mode": "voice_clone",
+      "offline": true
+    }
+  }
+}

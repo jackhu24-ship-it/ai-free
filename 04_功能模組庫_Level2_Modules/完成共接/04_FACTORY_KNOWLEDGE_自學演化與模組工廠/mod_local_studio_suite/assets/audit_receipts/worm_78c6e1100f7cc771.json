@@ -1,0 +1,19 @@
+{
+  "module_id": "PG-MOD-95-LOCAL-STUDIO-SUITE",
+  "timestamp": "2026-12-07T14:44:38Z",
+  "zdr_passes": 3,
+  "zdr_sequence": "0xAA -> 0x55 -> 0x00",
+  "residual_memory_mb": 0.0,
+  "worm_sha256": "78c6e1100f7cc771f5544c731671b8f81eaa11d3f904cc42c5077f050857882f",
+  "result": {
+    "engine": "crossdesk",
+    "status": "EXECUTED",
+    "damping_applied": 1.0,
+    "latency_us": 5.7,
+    "details": {
+      "transport": "Browser_WebRTC",
+      "lan_direct": true,
+      "self_hosted_relay": false
+    }
+  }
+}

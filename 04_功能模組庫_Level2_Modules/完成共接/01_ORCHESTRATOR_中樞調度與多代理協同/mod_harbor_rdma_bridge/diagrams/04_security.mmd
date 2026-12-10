@@ -1,0 +1,10 @@
+graph LR
+    U["Untrusted Peer Frame"] --> G1["Ingress Whitelist<br/>rank / dtype / tag ban"]
+    G1 --> G2["Per-Node VRAM Fuse<br/>50.0 GB hard limit"]
+    G2 --> G3["Rigid Damping<br/>1.35x pressure valve"]
+    G3 --> G4["Sandbox Boundary<br/>LAW-ENG-09 isolation"]
+    G4 --> G5["3-Pass ZDR Vault<br/>0xAA to 0x55 to 0x00"]
+    G5 --> G6["WORM Ledger<br/>SHA-256 immutable"]
+    G1 -.-> X["Fault Lock plus purge"]
+    G2 -.-> X
+    G3 -.-> X

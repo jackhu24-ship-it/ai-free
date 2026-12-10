@@ -1,0 +1,20 @@
+graph TD
+    subgraph Edge_Vision["Edge Vision Ingress and NCNN Inference (Pi 5 / ARM)"]
+        CAM["Camera Ingress (0/1, Flip, uint8)"] --> PRE["Preprocess and Dynamic ROI (320x320 / FP16)"]
+        PRE --> NCNN["NCNN Inference Kernel (YOLOv8n / 11n / 26n)"]
+        NCNN --> HYST["Confidence Hysteresis and Class Lock Filter"]
+    end
+
+    subgraph Grid_Core["PHANToM Grid Dual-Stream Core (Lock-Free Ring Buffer)"]
+        HYST --> RB["Fixed-Capacity Dual-Stream Ring Buffer"]
+        RB --> DAMPER["5-State Damped Centroid Filter (1.35x Damping)"]
+        DAMPER --> PID["Pan-Tilt Kinematic Solver (UART Packet)"]
+        GOV["Thermal / FPS / 50GB VRAM Fuse Guard"] -.->|Degrade / E-STOP| PRE
+        GOV -.->|8pct HITL Gate| HUD["7-Inch HUD :9091"]
+        GOV -.->|Pre-ZDR Distill + 3-Pass DoD| ZDR["ZDR Zeroizer (0xAA->0x55->0x00)"]
+    end
+
+    subgraph Actuator_HW["External Actuator Hardware"]
+        PID -->|UART 115200bps| ARD["Arduino Controller"]
+        ARD -->|PWM| SERVO["2-Axis Pan-Tilt Gimbal"]
+    end

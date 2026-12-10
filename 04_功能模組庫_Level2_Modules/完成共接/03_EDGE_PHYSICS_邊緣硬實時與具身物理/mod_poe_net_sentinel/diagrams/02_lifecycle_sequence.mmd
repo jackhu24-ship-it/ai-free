@@ -1,0 +1,12 @@
+sequenceDiagram
+    autonumber
+    participant MCP as Stdio MCP Client
+    participant POE as PoE Topology Arbitrator
+    participant TMR as TMR & Hysteresis Kernel
+    participant USD as OpenUSD Rack Exporter
+    participant ZDR as Zero-IP Pre-ZDR & 3-Pass Wipe
+    MCP->>POE: tools/call (ports, cable_m, pd_kohm, vlans)
+    POE->>POE: Verify 25kOhm signature, <=100m cable, VLAN isolation
+    POE->>TMR: Evaluate 3-ch budget/VRAM + Miner S^3 fatigue
+    TMR-->>USD: Emit rack topology .usda (or lock HITL_8PCT_LOCKED)
+    USD->>ZDR: Redact IP/MAC + append rule + 0xAA->0x55->0x00 (0.00 MB)

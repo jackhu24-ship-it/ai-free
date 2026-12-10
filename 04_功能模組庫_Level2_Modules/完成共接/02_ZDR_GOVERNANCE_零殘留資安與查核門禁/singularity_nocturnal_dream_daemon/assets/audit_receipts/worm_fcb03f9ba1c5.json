@@ -1,0 +1,12 @@
+{
+  "module_id": "PG-MOD-51-SINGULARITY-DREAM-DAEMON",
+  "cycle_id": "DREAM-20261208-145110",
+  "zdr_passes": [
+    "0xAA",
+    "0x55",
+    "0x00"
+  ],
+  "zdr_residual_mb": 0.0,
+  "distilled_count": 1,
+  "worm_sha256": "fcb03f9ba1c5801c0da09337749dc6314689168b4267d06b8ffe325f50193a9d"
+}

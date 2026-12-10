@@ -1,0 +1,18 @@
+#usda 1.0
+(
+    doc = "PHANToM Grid PG-MOD-92-AGENT-3D-67JS V3-SS Scene (export_mp4)"
+    upAxis = "Y"
+)
+
+def Xform "World"
+{
+    def Camera "DirectorCam"
+    {
+        double3 xformOp:translate = (0.000, 1.500, -4.000)
+        custom int phantom:effectiveSpp = 47
+    }
+    def Cube "HeroSubject"
+    {
+        double size = 2.0
+    }
+}

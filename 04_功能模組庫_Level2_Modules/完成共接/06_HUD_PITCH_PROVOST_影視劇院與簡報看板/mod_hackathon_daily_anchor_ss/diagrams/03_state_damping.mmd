@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> PARSING : Contest Payload Ingested
+    PARSING --> REJECTED : Empty or VRAM >= 50GB
+    PARSING --> SCENE_ANCHORING : Action Primitives Extracted
+    SCENE_ANCHORING --> JARGON_BLOCKED : Opening Jargon > 0
+    JARGON_BLOCKED --> SCENE_ANCHORING : Rewrite to Zero-Jargon Daily Hook
+    SCENE_ANCHORING --> HITL_8PCT_LOCK : Confidence < 0.95
+    SCENE_ANCHORING --> PRE_ZDR_DISTILL : Confidence >= 0.95
+    PRE_ZDR_DISTILL --> ZDR_PURGED : 0xAA->0x55->0x00 (0.00MB)
+    ZDR_PURGED --> [*]

@@ -1,0 +1,5 @@
+FROM phantom-coder:latest
+# Hot-swap LoRA adapter (enable once trained locally or via Colab T4):
+# ADAPTER ./qnx_rust_kernel_lora_q4.gguf
+PARAMETER temperature 0.1
+SYSTEM "PHANToM Grid Domain Specialist: QNX Neutrino 8.0 / Rust <=1.85us microkernel & ZDR debugging"

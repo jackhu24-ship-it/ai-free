@@ -1,0 +1,22 @@
+graph TD
+    U[Commander 8pct Spec Baseline] --> P1[Phase 1: SHA-256 Spec Lock]
+    AI[AI 92pct Proof Search] --> P2[Phase 2: Track B TCB Kernel]
+    P1 --> P2
+    subgraph TCB_KERNEL [Minimal Trusted Computing Base]
+        K1[Axiom Whitelist & Keyword Guard]
+        K2[Proof DAG Cycle & Compression]
+        K3[Curry-Howard Type Contract Gate]
+        K4[50GB VRAM Fuse & 1.35x Damping]
+    end
+    P2 --> K1
+    P2 --> K2
+    P2 --> K3
+    P2 --> K4
+    K1 --> P3[Phase 3: 3-Box Decision Brief]
+    K2 --> P3
+    K3 --> P3
+    K4 --> P3
+    P3 -->|Confidence >= 0.95 & Clean| PASS[PASS_AUTO_APPROVED]
+    P3 -->|Violation or < 0.95| HITL[HITL_APPROVAL_REQUIRED_8PCT_GATE]
+    PASS --> P4[Phase 4: Pre-ZDR Distill + 3-Pass ZDR + WORM]
+    HITL --> P4

@@ -1,0 +1,20 @@
+[package]
+name = "tmr_damping_kernel_rs"
+version = "3.0.0"
+edition = "2021"
+
+[lib]
+name = "tmr_damping_kernel_rs"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+python = ["dep:pyo3"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["extension-module"], optional = true }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

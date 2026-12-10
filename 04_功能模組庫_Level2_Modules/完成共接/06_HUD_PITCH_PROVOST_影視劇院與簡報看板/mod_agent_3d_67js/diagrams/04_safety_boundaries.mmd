@@ -1,0 +1,7 @@
+graph LR
+    IN["3-Ch Telemetry + 67js MCP Args"] --> G1["DO-254 DAL-A TMR Voter"]
+    G1 --> G2["Miner S^3 Hysteresis + 50GB Breaker"]
+    G2 --> G3["8% Sovereign HITL Gate"]
+    G3 --> Z1["Pre-ZDR Zero-PII Distillation"]
+    Z1 --> Z2["3-Pass DoD Wipe 0xAA->0x55->0x00"]
+    Z2 --> WORM["WORM SHA-256 + .usda Artifact"]

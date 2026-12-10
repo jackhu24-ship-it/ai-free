@@ -1,0 +1,14 @@
+{
+  "module_id": "PG-MOD-95-LOCAL-STUDIO-SUITE",
+  "timestamp": "2026-12-07T14:45:42Z",
+  "zdr_passes": 3,
+  "zdr_sequence": "0xAA -> 0x55 -> 0x00",
+  "residual_memory_mb": 0.0,
+  "worm_sha256": "0962ca06de1142e5884458f512add5f5c254c8c06d00381f417f53f1d0000f82",
+  "result": {
+    "engine": "crossdesk",
+    "status": "BLOCKED_BY_GUARD",
+    "reason": "CIRCUIT_BREAKER_50GB: requested 64.00 GB >= 50.00 GB",
+    "damping_applied": 1.0
+  }
+}

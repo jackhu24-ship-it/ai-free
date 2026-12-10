@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant Client as KYC Ingress
+    participant Engine as KYCForensicsEngine
+    participant Damping as DampingGate_1_35x
+    participant ZDR as ZDR_2Pass_Purge
+
+    Client->>Engine: Submit Identity Artifact & Telemetry
+    Engine->>Engine: Dual-Consensus Forensics Audit
+    Engine->>Damping: Verify Confidence & Apply 1.35x Damping
+    Damping-->>Engine: Bounded Verdict + Risk Score
+    Engine->>ZDR: Zeroize Scratch Buffer (0xAA -> 0x00)
+    ZDR-->>Client: Sealed WORM Receipt (0.00 MB Residual)

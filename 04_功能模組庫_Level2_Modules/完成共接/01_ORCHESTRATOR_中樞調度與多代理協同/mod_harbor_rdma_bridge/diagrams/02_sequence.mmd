@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant C as Client
+    participant H as Head Rank
+    participant W as Worker Ranks
+    participant F as TB5 RDMA Fabric
+    participant G as Governance
+    C->>H: submit shard request
+    H->>H: Phase 1 frame guard within 1.85 us
+    H->>W: fabric probe and rank election
+    W-->>H: TB5 peers and unified memory map
+    H->>H: Phase 2 shard plan and 50 GB fuse
+    H->>F: reduce-scatter chunk wave 1 to n-1
+    F->>W: partial reductions
+    H->>F: all-gather chunk wave 1 to n-1
+    F-->>W: fully reduced vector
+    H->>H: apply 1.35x damping on pressure storm
+    H->>G: hand over transient ring slab
+    G->>G: 3-Pass ZDR wipe to 0.00 MB
+    G-->>C: WORM receipt and output digest

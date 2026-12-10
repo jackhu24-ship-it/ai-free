@@ -1,0 +1,12 @@
+{
+  "module_id": "PG-MOD-89-EDGE-NCNN-VISION",
+  "canonical_name": "mod_edge_ncnn_vision_stream",
+  "reason": "GATE1_CLOSURE_VERIFIED",
+  "frames_processed": 1,
+  "zdr_passes": 3,
+  "zdr_pattern": "0xAA->0x55->0x00",
+  "residual_mb": 0.0,
+  "zdr_status": "ZERO_RESIDUE_VERIFIED",
+  "timestamp_ms": 1796522281807,
+  "worm_sha256": "6435961f3acc718cd5656290b2b65944743b700f558f2b31e528320e95915e20"
+}

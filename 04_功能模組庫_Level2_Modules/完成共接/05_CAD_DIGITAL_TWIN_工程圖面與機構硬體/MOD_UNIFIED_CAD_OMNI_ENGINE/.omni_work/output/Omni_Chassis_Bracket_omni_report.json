@@ -1,0 +1,215 @@
+{
+  "module": "MOD_UNIFIED_CAD_OMNI_ENGINE",
+  "version": "1.0.0",
+  "contract": {
+    "part_name": "Omni_Chassis_Bracket",
+    "dimensions": {
+      "length": 120.0,
+      "width": 80.0,
+      "height": 25.0,
+      "fillet_radius": 6.0
+    },
+    "modes": [
+      "open_cad_mcp",
+      "solidworks_brep",
+      "maya_glb"
+    ],
+    "layer": "OUTLINE"
+  },
+  "vram": {
+    "backend": "UNAVAILABLE",
+    "measured": false,
+    "used_gb": null,
+    "limit_gb": 50.0,
+    "tripped": false
+  },
+  "transitions": [
+    {
+      "from": "IDLE",
+      "to": "INGRESS",
+      "reason": "validating unified contract",
+      "ts": 1796479426.31
+    },
+    {
+      "from": "INGRESS",
+      "to": "STAGED",
+      "reason": "preallocating workspace and probing VRAM",
+      "ts": 1796479426.31
+    },
+    {
+      "from": "STAGED",
+      "to": "COMPUTE",
+      "reason": "routing enabled tracks",
+      "ts": 1796479426.319
+    },
+    {
+      "from": "COMPUTE",
+      "to": "GOVERNANCE",
+      "reason": "2-pass ZDR and WORM digest",
+      "ts": 1796479438.11
+    }
+  ],
+  "tracks": [
+    {
+      "track": "A",
+      "engine": "OpenCADStudio",
+      "status": "REAL",
+      "detail": {
+        "probe": {
+          "track": "A",
+          "engine": "OpenCADStudioMCP",
+          "dxf_native": {
+            "available": true,
+            "version": "1.4.4"
+          },
+          "dwg_converter": [],
+          "dwg_native_python": false,
+          "verdict": "REAL"
+        },
+        "dxf": {
+          "path": "C:\\Users\\user\\mirror_sandbox\\MOD_UNIFIED_CAD_OMNI_ENGINE\\.omni_work\\output\\Omni_Chassis_Bracket_native.dxf",
+          "format": "DXF",
+          "exists": true,
+          "size_bytes": 43548,
+          "header_signature": "2020300d0a53454354494f4e0d0a2020",
+          "sha256": "66c4ced9ffbf1dda0a78a0c703a3b2531e00ffee6d7c86bbf712ce495731835d",
+          "extra_meta": {
+            "entities_written": 6,
+            "entities_reopened": 6,
+            "layer": "OUTLINE",
+            "dxf_version": "AC1024"
+          }
+        }
+      }
+    },
+    {
+      "track": "B",
+      "engine": "SolidWorksCOM+SMLib",
+      "status": "UNAVAILABLE",
+      "detail": {
+        "track": "B",
+        "engine": "SolidWorksCOM+SMLib",
+        "install_dirs": [],
+        "smlib_dlls": [],
+        "pywin32": true,
+        "com_registered": false,
+        "verdict": "UNAVAILABLE",
+        "reasons": [
+          "no SOLIDWORKS install directory",
+          "SldWorks.Application COM class not registered"
+        ]
+      }
+    },
+    {
+      "track": "C",
+      "engine": "MayaHeadless",
+      "status": "REAL",
+      "detail": {
+        "track": "C",
+        "status": "EXPORTED",
+        "engine": "NativeSuperellipsoidGLTF",
+        "path": "C:\\Users\\user\\mirror_sandbox\\MOD_UNIFIED_CAD_OMNI_ENGINE\\.omni_work\\output\\Omni_Chassis_Bracket_showcase.glb",
+        "size_bytes": 224496,
+        "gltf_magic": true,
+        "gltf_version": 2,
+        "vertices": 4704,
+        "triangles": 9216,
+        "fps": "UNMEASURED_HEADLESS",
+        "maya_status": "UNAVAILABLE_IN_HEADLESS",
+        "maya_reason": "Maya glTF export unavailable in headless mode",
+        "maya_export_errors": [
+          {
+            "type": "glTF2",
+            "err": "Invalid file type specified: glTF2\n"
+          },
+          {
+            "type": "gltf",
+            "err": "Invalid file type specified: gltf\n"
+          },
+          {
+            "type": "GLB",
+            "err": "Invalid file type specified: GLB\n"
+          }
+        ],
+        "fillet_radius_mm": 6.0,
+        "polygon_limit_ok": true
+      }
+    }
+  ],
+  "critic": [
+    {
+      "checkpoint": 0.33,
+      "fillet_in": 6.0,
+      "fillet_out": 4.4444,
+      "faces": 0,
+      "damping_applied": 1.35,
+      "triggered": true
+    }
+  ],
+  "artifacts": {
+    "dxf": {
+      "path": "C:\\Users\\user\\mirror_sandbox\\MOD_UNIFIED_CAD_OMNI_ENGINE\\.omni_work\\output\\Omni_Chassis_Bracket_native.dxf",
+      "format": "DXF",
+      "exists": true,
+      "size_bytes": 43548,
+      "header_signature": "2020300d0a53454354494f4e0d0a2020",
+      "sha256": "66c4ced9ffbf1dda0a78a0c703a3b2531e00ffee6d7c86bbf712ce495731835d",
+      "extra_meta": {
+        "entities_written": 6,
+        "entities_reopened": 6,
+        "layer": "OUTLINE",
+        "dxf_version": "AC1024"
+      }
+    },
+    "glb": {
+      "track": "C",
+      "status": "EXPORTED",
+      "engine": "NativeSuperellipsoidGLTF",
+      "path": "C:\\Users\\user\\mirror_sandbox\\MOD_UNIFIED_CAD_OMNI_ENGINE\\.omni_work\\output\\Omni_Chassis_Bracket_showcase.glb",
+      "size_bytes": 224496,
+      "gltf_magic": true,
+      "gltf_version": 2,
+      "vertices": 4704,
+      "triangles": 9216,
+      "fps": "UNMEASURED_HEADLESS",
+      "maya_status": "UNAVAILABLE_IN_HEADLESS",
+      "maya_reason": "Maya glTF export unavailable in headless mode",
+      "maya_export_errors": [
+        {
+          "type": "glTF2",
+          "err": "Invalid file type specified: glTF2\n"
+        },
+        {
+          "type": "gltf",
+          "err": "Invalid file type specified: gltf\n"
+        },
+        {
+          "type": "GLB",
+          "err": "Invalid file type specified: GLB\n"
+        }
+      ],
+      "fillet_radius_mm": 6.0,
+      "polygon_limit_ok": true
+    },
+    "bom": {
+      "path": "C:\\Users\\user\\mirror_sandbox\\MOD_UNIFIED_CAD_OMNI_ENGINE\\.omni_work\\output\\Omni_Chassis_Bracket_bom.csv",
+      "rows": 1,
+      "estimation": "geometric_only"
+    }
+  },
+  "honesty": {
+    "fps": "UNMEASURED_HEADLESS",
+    "solidworks": "UNAVAILABLE_ON_THIS_HOST",
+    "zdr_scope": "registered_in_process_buffers"
+  },
+  "zdr": {
+    "buffers": 1,
+    "bytes_wiped": 4096,
+    "residual_bytes": 0,
+    "residual_mb": 0.0,
+    "verified_zero": true,
+    "passes": 2,
+    "sha256": "8a38cead90930b4c1db752a91881c0aa58e2c16a55dc046dbc8c4ccf7b40c0f6"
+  },
+  "worm_sha256": "8a38cead90930b4c1db752a91881c0aa58e2c16a55dc046dbc8c4ccf7b40c0f6"
+}

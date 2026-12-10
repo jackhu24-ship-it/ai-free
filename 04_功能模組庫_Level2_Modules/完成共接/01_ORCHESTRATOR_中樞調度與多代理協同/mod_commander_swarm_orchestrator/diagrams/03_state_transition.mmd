@@ -1,0 +1,7 @@
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> TMR_COMPUTE
+    TMR_COMPUTE --> HITL_8PCT_LOCKED : conf < 0.95
+    TMR_COMPUTE --> V3_SS_PASS : conf >= 0.95
+    HITL_8PCT_LOCKED --> [*]
+    V3_SS_PASS --> [*]

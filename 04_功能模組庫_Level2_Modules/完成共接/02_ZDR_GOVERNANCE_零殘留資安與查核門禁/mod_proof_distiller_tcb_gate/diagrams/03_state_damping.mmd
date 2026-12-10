@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> INGRESS_LOCK
+    INGRESS_LOCK --> TCB_AUDIT
+    TCB_AUDIT --> HARD_STOP_VRAM_FUSE: VRAM >= 50.0 GB
+    TCB_AUDIT --> HITL_8PCT_GATE: Drift / Smuggling / Cycle / Contract Fail (1.35x Damping)
+    TCB_AUDIT --> PASS_AUTO_APPROVED: Clean & Confidence >= 0.95
+    PASS_AUTO_APPROVED --> ZDR_WIPE_WORM
+    HITL_8PCT_GATE --> ZDR_WIPE_WORM
+    HARD_STOP_VRAM_FUSE --> ZDR_WIPE_WORM
+    ZDR_WIPE_WORM --> [*]

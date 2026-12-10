@@ -1,0 +1,4 @@
+{"action": "ENGAGE_1.35X_SPP_DAMPING", "module": "PG-MOD-92-AGENT-3D-67JS", "pii_sanitized": true, "rule_key": "67JS::HYSTERESIS_D>=0.70"}
+{"action": "ENGAGE_1.35X_SPP_DAMPING", "module": "PG-MOD-92-AGENT-3D-67JS", "pii_sanitized": true, "rule_key": "67JS::HYSTERESIS_D>=0.70"}
+{"action": "LOCK_HITL_8PCT_EMIT_USDA", "module": "PG-MOD-92-AGENT-3D-67JS", "pii_sanitized": true, "rule_key": "67JS::CRITIC_CONF<0.95"}
+{"action": "ENGAGE_1.35X_SPP_DAMPING", "module": "PG-MOD-92-AGENT-3D-67JS", "pii_sanitized": true, "rule_key": "67JS::HYSTERESIS_D>=0.70"}

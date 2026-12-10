@@ -1,0 +1,9 @@
+module_id: "PG-MOD-94-COMMANDER-SWARM"
+legacy_aliases: ["MOD_COMMANDER_SWARM_ORCHESTRATOR_V3_SS", "PG-MOD-52-COMMANDER-SWARM-SS"]
+tier: "V3-SS-ASIL-D-DAL-A"
+rtm_trace: "REQ-SWARM-001 <-> TC-V3-001"
+vram_limit_gb: 50.0
+max_retries: 3
+damping_factor: 1.35
+hitl_confidence_floor: 0.95
+zdr_passes: "0xAA -> 0x55 -> 0x00"

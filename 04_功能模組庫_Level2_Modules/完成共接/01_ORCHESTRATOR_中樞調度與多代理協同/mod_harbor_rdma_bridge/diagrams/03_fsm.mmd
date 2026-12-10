@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> FABRIC_PROBE: request accepted
+    FABRIC_PROBE --> SHARD_PLANNED: RDMA peers verified
+    FABRIC_PROBE --> FAULT_LOCKED: no RDMA peer or bad frame
+    SHARD_PLANNED --> RDMA_EXCHANGE: per-node VRAM below 50 GB
+    SHARD_PLANNED --> FAULT_LOCKED: VRAM fuse tripped
+    RDMA_EXCHANGE --> NOMINAL_1_00X: pressure below 0.85
+    RDMA_EXCHANGE --> DAMPED_1_35X: checkpoint or pressure storm
+    NOMINAL_1_00X --> ZDR_PURGE
+    DAMPED_1_35X --> ZDR_PURGE
+    FAULT_LOCKED --> ZDR_PURGE
+    ZDR_PURGE --> COMPLETED
+    COMPLETED --> [*]

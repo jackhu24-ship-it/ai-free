@@ -1,0 +1,37 @@
+module_id: PG-MOD-87-PROOF-DISTILLER
+alias: MOD_PROOF_DISTILLER_TCB_GATE
+name: Neuro-Symbolic TCB Proof Distiller & 8% Sovereign Audit Gate
+version: v1.0-SS
+tier: V3-SS-TIER
+domain: ZDR_GOVERNANCE
+
+tcb_invariants:
+  vram_hard_fuse_gb: 50.0
+  rigid_damping_factor: 1.35
+  confidence_hitl_threshold: 0.95
+  max_key_lemmas_in_brief: 5
+  max_brief_boxes: 3
+  zdr_passes:
+    - "0xAA"
+    - "0x55"
+    - "0x00"
+  zdr_residual_mb_max: 0.0
+
+allowed_axioms_whitelist:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  - Peano.zero
+  - Peano.succ
+
+forbidden_proof_tokens:
+  - sorry
+  - admit
+  - unsafe
+  - implemented_by
+  - extern
+  - "axiom "
+  - "postulate "
+  - "eval("
+  - "exec("
+  - "__import__"

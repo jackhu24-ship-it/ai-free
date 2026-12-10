@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> INGRESS: Receive KYC Payload
+    INGRESS --> DUAL_AUDIT: Schema Valid
+    DUAL_AUDIT --> DAMPED_VERDICT: Consensus Reached
+    DUAL_AUDIT --> ESTOP_HALT: VRAM > 50GB or Tamper
+    DAMPED_VERDICT --> ZDR_PURGE: Emit WORM Receipt
+    ESTOP_HALT --> ZDR_PURGE: Force Zeroize
+    ZDR_PURGE --> IDLE: 0.00 MB Residual Verified

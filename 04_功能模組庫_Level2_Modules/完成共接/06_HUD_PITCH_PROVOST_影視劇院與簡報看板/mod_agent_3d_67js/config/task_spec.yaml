@@ -1,0 +1,25 @@
+module_identification:
+  module_id: "PG-MOD-92-AGENT-3D-67JS"
+  legacy_alias: "PG-MOD-90-AGENT-3D-67JS"
+  canonical_alias: "MOD_AGENT_3D_67JS_V3_SS"
+  drawer_name: "mod_agent_3d_67js"
+  tier: "V3-SS-ASIL-D-TMR"
+  execution_mode: "SIL_MOCK"
+  supported_modes: ["SIL_MOCK", "HIL_67JS_NODE_LIVE"]
+  tool_count: 23
+certification_metrics:
+  standard: ["DO-254 DAL-A TMR", "ISO 26262 ASIL-D FMEDA"]
+  spfm_pct: 99.42
+  lfm_pct: 94.15
+  pmhf_fit: 4.8
+hard_gates:
+  vram_warning_gb: 48.0
+  vram_hard_limit_gb: 50.0
+  rigid_damping_factor: 1.35
+  hysteresis_engage_d: 0.70
+  hysteresis_release_d: 0.55
+  hysteresis_reconfig_d: 0.92
+  hitl_confidence_min: 0.95
+  min_topology_compression: 100.0
+  zdr_passes: 3
+  residual_memory_mb: 0.00

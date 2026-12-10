@@ -3,6 +3,54 @@ updated_at: '2026-11-27T21:50:00+08:00'
 policy: Human speaks natural Chinese intent; Orchestrator resolves module IDs automatically.
 governance_seal: WORM-XMOD-CLOSURE-D4EECC34E7B2BDC0
 intent_routes:
+  analog_feedback_stabilizer_v2ss:
+    keywords:
+    - 類比回授
+    - 回授穩定
+    - 相位裕度
+    - 米勒電容
+    - 靜態工作點
+    - 感測器前級
+    - analog feedback
+    - phase margin
+    - MOD_ANALOG_FEEDBACK_STABILIZER_V2_SS
+    target_modules:
+    - MOD_ANALOG_FEEDBACK_STABILIZER_V2_SS
+  remotion_headless_render_v3ss:
+    keywords:
+    - 無頭渲染
+    - 參數化影片
+    - JSON轉影片
+    - 逐格截圖
+    - ffprobe驗幀
+    - 安全區像素檢查
+    - headless render
+    - remotion render
+    - MOD_REMOTION_HEADLESS_RENDER
+    target_modules:
+    - MOD_REMOTION_HEADLESS_RENDER
+  unified_cad_omni_engine:
+    keywords:
+    - 整合CAD
+    - 三軌CAD
+    - DXF加GLB
+    - 零件轉檔三軌
+    - CAD實話狀態
+    - MOD_UNIFIED_CAD_OMNI_ENGINE
+    target_modules:
+    - MOD_UNIFIED_CAD_OMNI_ENGINE
+  hallucination_guard_v3ss:
+    keywords:
+    - 幻覺防護
+    - 幻覺診斷
+    - 事實查核
+    - 幻覺閘門
+    - hallucination guard
+    - mod_ai_hallucination_guard_v3_ss
+    - PG-MOD-88
+    target_modules:
+    - PG-MOD-88-HALLUCINATION-GUARD
+    - mod_ai_hallucination_guard_v3_ss
   verifivault_wasm_pg90:
     keywords:
     - WASM隱私沙盒
@@ -626,6 +674,24 @@ intent_routes:
     - PG-MOD-96-MOTION-SKILLS-ORCHESTRATOR
     output_spec: 反盲收去重路由 -> 確定性影格插值與1.35x阻尼彈簧 -> 錯開時間軸編排 -> 5點聯絡表抽幀 + Title-Safe/重疊審查
       -> 50GB VRAM + 3-Pass DoD ZDR (0.00 MB)。
+  harbor_rdma_bridge_pg104:
+    keywords:
+    - PG-MOD-104
+    - PG-MOD-104-HARBOR-RDMA-BRIDGE
+    - mod_harbor_rdma_bridge
+    - Harbor RDMA Bridge
+    - 接TB5
+    - 拉機群
+    - 切算力池
+    - 算力橋接
+    - Thunderbolt 5 RDMA
+    - TB5 機群
+    - MLX 分散推論
+    - 多機張量並行
+    auto_dispatch:
+    - PG-MOD-104-HARBOR-RDMA-BRIDGE
+    output_spec: TB5 RDMA 對等節點選舉 (LOCAL_ONLY/RING/TREE) -> 統一記憶體容量加權分片 + per-node 50GB 硬熔斷 -> 位元級一致 Ring All-Reduce -> 壅塞壓力 0.85 或 33/66 檢查點觸發 1.35x 阻尼 -> MLX Metal / CPU 參考雙軌派發 -> 3-Pass ZDR (0.00MB) + SHA-256 WORM 收執
+
 routes:
 - id: dynamic_charts_and_diagrams
   keywords:
@@ -729,7 +795,7 @@ routes:
   - 熔斷守衛
   target_module: MOD_TELEMETRY_VRAM_GUARD
   web_dashboard: http://127.0.0.1:9090/dashboard
-  pipeline_script: 04_功能模組庫_Level2_Modules/完成共接/verify_all_telemetry_pipelines.ps1
+  pipeline_script: 04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/MOD_TELEMETRY_VRAM_GUARD/verify_all_telemetry_pipelines.ps1
 - intent: presentation_artifacts
   aliases:
   - 簡報 = PDF檔
@@ -740,13 +806,13 @@ routes:
   target_artifacts:
   - MOD_TELEMETRY_VRAM_GUARD/output_artifacts/PHANToM_Grid_10P_Hackathon_Deck.pdf
   - MOD_TELEMETRY_VRAM_GUARD/output_artifacts/PHANToM_Grid_12P_Commercial_Report.pdf
-  - audit_ledger/PHANToM_Joint_Proposal_12P.pdf
+  - 04_功能模組庫_Level2_Modules/audit_ledger/PHANToM_Joint_Proposal_12P.pdf
 - intent: cross_module_audit
   aliases:
   - 跨模組審計
   - WORM 總帳
   - 聯合收執
-  target_ledger: 04_功能模組庫_Level2_Modules/完成共接/audit_ledger/CROSS_MODULE_WORM_AUDIT.json
+  target_ledger: 04_功能模組庫_Level2_Modules/audit_ledger/CROSS_MODULE_WORM_AUDIT.json
 - intent: statutory_lookback
   aliases:
   - 法規回溯
@@ -774,7 +840,7 @@ routes:
   - 視覺排版規範
   - Demo影片
   target_module: MOD_VIDEO_RENDER_ENGINE
-  target_drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_VIDEO_RENDER_ENGINE
+  target_drawer: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/MOD_VIDEO_RENDER_ENGINE
 - intent: atmos_physics_field
   keywords:
   - 天氣物理場
@@ -788,7 +854,7 @@ routes:
   - PG-MOD-01
   - PG-MOD-18-EYE
   target_module: MOD_ATMOS_PHYS_FIELD
-  cli_runner: 04_功能模組庫_Level2_Modules/完成共接/MOD_ATMOS_PHYS_FIELD/cli.py
+  cli_runner: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/MOD_ATMOS_PHYS_FIELD/cli.py
 - id: guarded_env_chassis_telemetry_pipeline
   keywords:
   - 環境底盤遙測
@@ -866,7 +932,7 @@ routes:
   action: trigger_level6_evolution_and_commercial_closure
 - intent: video_aftermath_studio
   module_id: PG-MOD-VIDEO-AFTERMATH-STUDIO
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/aftermath_demo_video_engine
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/aftermath_demo_video_engine
   aliases:
   - 做影片
   - 分鏡動畫
@@ -880,7 +946,7 @@ routes:
   - 60FPS錄製
   - Aftermath影片
 - module_id: PG-MOD-42-SOVEREIGN-DEVSEC-CINEMA
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/sovereign_devsec_cinema_ss
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/sovereign_devsec_cinema_ss
   keywords:
   - 做影片
   - 分鏡動畫
@@ -888,7 +954,7 @@ routes:
   - 安全鑑識影片
   - SS級影片工廠
 - module_id: PG-MOD-CIRCUIT-ANALYST
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/PG-MOD-CIRCUIT-ANALYST
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/PG-MOD-CIRCUIT-ANALYST
   keywords:
   - 電路學
   - 電路模擬
@@ -898,7 +964,7 @@ routes:
   - 交流相量
   - 拉氏變換
 - module_id: PG-MOD-PHYSICAL-FOUNDATION
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/PG-MOD-PHYSICAL-FOUNDATION
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/PG-MOD-PHYSICAL-FOUNDATION
   keywords:
   - 物理層
   - 硬體在環
@@ -908,7 +974,7 @@ routes:
   - PTP時間戳
   - ASIL-D硬熔斷
 - module_id: PG-MOD-PHYS-ACTUATED-AUTONOMY
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/physical_actuated_autonomy
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/physical_actuated_autonomy
   keywords:
   - 物理LoRA
   - 硬體自練
@@ -918,7 +984,7 @@ routes:
   - Physics-LoRA
   - 物理層具身神經
 - module_id: PG-MOD-PHYS-QUAD-TITAN
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/physical_quad_titan
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/physical_quad_titan
   keywords:
   - 物理四位一體
   - BMS壓降
@@ -928,7 +994,7 @@ routes:
   - 硬體信任根
   - QUAD-TITAN
 - module_id: PG-MOD-PHYS-BMS
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/phys_bms_engine
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/phys_bms_engine
   keywords:
   - BMS
   - 電池內阻
@@ -936,7 +1002,7 @@ routes:
   - 電壓跌落
   - 放電包絡
 - module_id: PG-MOD-THERMAL-LOOP
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/thermal_loop_engine
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/thermal_loop_engine
   keywords:
   - 散熱冷卻
   - 結溫保護
@@ -944,7 +1010,7 @@ routes:
   - 水冷泵
   - 熱流閉環
 - module_id: PG-MOD-PUF-TRUST
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/puf_trust_engine
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/puf_trust_engine
   keywords:
   - PUF
   - 物理不可克隆
@@ -952,7 +1018,7 @@ routes:
   - 硬體信任根
   - 機殼破拆
 - module_id: PG-MOD-VIBRA-FATIGUE
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/vibra_fatigue_engine
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/vibra_fatigue_engine
   keywords:
   - 機械共振
   - 振動譜
@@ -960,7 +1026,7 @@ routes:
   - Miner疲勞
   - 結構疲勞
 - module_id: PG-MOD-NEURAL-FEEDBACK
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/neural_feedback_synapse
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/neural_feedback_synapse
   keywords:
   - 神經回饋
   - 脊髓反射
@@ -970,7 +1036,7 @@ routes:
   - 預測殘差
   - NEURAL-FEEDBACK
 - module_id: MOD_OMNI_CONTEST_CREATIVE_ENGINE_V2_SS
-  path: 04_功能模組庫_Level2_Modules/完成共接/MOD_OMNI_CONTEST_CREATIVE_ENGINE
+  path: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/MOD_OMNI_CONTEST_CREATIVE_ENGINE
   keywords:
   - 賽事創意
   - 骨架色板
@@ -1002,8 +1068,8 @@ routes:
   - Arduino HIL
   - TMR實機在環
   - 實體三通道
-  hil_driver: 04_功能模組庫_Level2_Modules/完成共接/M112_Bilateral_Force_Safety_Fuse/src/hil_arduino_tmr_driver.py
-  firmware: 04_功能模組庫_Level2_Modules/完成共接/M112_Bilateral_Force_Safety_Fuse/firmware/m112_tmr_3ch_node.ino
+  hil_driver: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/M112_Bilateral_Force_Safety_Fuse/src/hil_arduino_tmr_driver.py
+  firmware: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/M112_Bilateral_Force_Safety_Fuse/firmware/m112_tmr_3ch_node.ino
   modules:
   - M112_BILATERAL_FORCE_SAFETY_FUSE_V2_SS
   - MOD_TELEMETRY_VRAM_GUARD
@@ -1023,8 +1089,8 @@ routes:
   - M116
   - 實體眼睛
   - 具身轉頭
-  hil_driver: 04_功能模組庫_Level2_Modules/完成共接/M116_Autonomous_Visual_Servo_Gimbal_HIL/src/hil_servo_driver.py
-  firmware: 04_功能模組庫_Level2_Modules/完成共接/M116_Autonomous_Visual_Servo_Gimbal_HIL/firmware/m116_servo_gimbal_node.ino
+  hil_driver: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/M116_Autonomous_Visual_Servo_Gimbal_HIL/src/hil_servo_driver.py
+  firmware: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/M116_Autonomous_Visual_Servo_Gimbal_HIL/firmware/m116_servo_gimbal_node.ino
   modules:
   - M116_AUTONOMOUS_VISUAL_SERVO_GIMBAL_HIL_V1_SS
   - MOD_TELEMETRY_VRAM_GUARD
@@ -1064,8 +1130,8 @@ routes:
   - M116
   - 實體眼睛
   - 具身轉頭
-  hil_driver: 04_功能模組庫_Level2_Modules/完成共接/M116_Autonomous_Visual_Servo_Gimbal_HIL/src/hil_servo_driver.py
-  firmware: 04_功能模組庫_Level2_Modules/完成共接/M116_Autonomous_Visual_Servo_Gimbal_HIL/firmware/m116_servo_gimbal_node.ino
+  hil_driver: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/M116_Autonomous_Visual_Servo_Gimbal_HIL/src/hil_servo_driver.py
+  firmware: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/M116_Autonomous_Visual_Servo_Gimbal_HIL/firmware/m116_servo_gimbal_node.ino
   modules:
   - M116_AUTONOMOUS_VISUAL_SERVO_GIMBAL_HIL_V1_SS
   - MOD_TELEMETRY_VRAM_GUARD
@@ -1105,7 +1171,7 @@ routes:
   - vehicle_can
   modules:
   - PG-MOD-45-VEHICLE-CAN-EMC
-  cli_runner: 04_功能模組庫_Level2_Modules/完成共接/vehicle_can_emc_hil/src/runner.py
+  cli_runner: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/vehicle_can_emc_hil/src/runner.py
 - id: billboard_and_commercial_vision
   keywords:
   - 廣告看板
@@ -1255,7 +1321,7 @@ routes:
   - PG-MOD-49-STATELESS-ANTI-OVERLOAD
   - PG-MOD-50-SINGULARITY-AX-BRIDGE
 - id: dock_4d_spatiotemporal_anchor
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/4d_spatiotemporal_anchor
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/4d_spatiotemporal_anchor
   keywords:
   - 4d spatiotemporal anchor
   - 4D-SPATIOTEMPORAL-ANCHOR
@@ -1264,7 +1330,7 @@ routes:
   - PG-MOD-4D-SPATIOTEMPORAL-ANCHOR
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_39_wam_physics
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_39_WAM_PHYSICS
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/MOD_39_WAM_PHYSICS
   keywords:
   - MOD 39 WAM PHYSICS
   - 39-WAM-PHYSICS
@@ -1273,7 +1339,7 @@ routes:
   - PG-MOD-39-WAM-PHYSICS
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_40_ternary_kernel
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_40_TERNARY_KERNEL
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/MOD_40_TERNARY_KERNEL
   keywords:
   - MOD 40 TERNARY KERNEL
   - 40-TERNARY-KERNEL
@@ -1282,7 +1348,7 @@ routes:
   - PG-MOD-40-TERNARY-KERNEL
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_41_rlvr_reasoner
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_41_RLVR_REASONER
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/MOD_41_RLVR_REASONER
   keywords:
   - MOD 41 RLVR REASONER
   - 41-RLVR-REASONER
@@ -1291,7 +1357,7 @@ routes:
   - PG-MOD-41-RLVR-REASONER
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_45_vehicle_interface
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_45_VEHICLE_INTERFACE
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/MOD_45_VEHICLE_INTERFACE
   keywords:
   - MOD 45 VEHICLE INTERFACE
   - 45-VEHICLE-INTERFACE
@@ -1300,7 +1366,7 @@ routes:
   - PG-MOD-45-VEHICLE-INTERFACE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_47_telemetry_dashboard
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_47_TELEMETRY_DASHBOARD
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/MOD_47_TELEMETRY_DASHBOARD
   keywords:
   - MOD 47 TELEMETRY DASHBOARD
   - 47-TELEMETRY-DASHBOARD
@@ -1309,7 +1375,7 @@ routes:
   - PG-MOD-47-TELEMETRY-DASHBOARD
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_autocad_drawing_inspector
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_AUTOCAD_DRAWING_INSPECTOR
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/MOD_AUTOCAD_DRAWING_INSPECTOR
   keywords:
   - MOD AUTOCAD DRAWING INSPECTOR
   - AUTOCAD DRAWING INSPECTOR
@@ -1318,7 +1384,7 @@ routes:
   - MOD_AUTOCAD_DRAWING_INSPECTOR
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_autocad_routing
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_AUTOCAD_ROUTING
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/MOD_AUTOCAD_ROUTING
   keywords:
   - MOD AUTOCAD ROUTING
   - AUTOCAD ROUTING
@@ -1327,7 +1393,7 @@ routes:
   - MOD_AUTOCAD_ROUTING
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_cross_domain_synthesis_engine
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_CROSS_DOMAIN_SYNTHESIS_ENGINE
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/MOD_CROSS_DOMAIN_SYNTHESIS_ENGINE
   keywords:
   - MOD CROSS DOMAIN SYNTHESIS ENGINE
   - CROSS DOMAIN SYNTHESIS ENGINE
@@ -1336,7 +1402,7 @@ routes:
   - MOD_CROSS_DOMAIN_SYNTHESIS_ENGINE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_env_chassis_bus
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_ENV_CHASSIS_BUS
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/MOD_ENV_CHASSIS_BUS
   keywords:
   - MOD ENV CHASSIS BUS
   - ENV CHASSIS BUS
@@ -1345,7 +1411,7 @@ routes:
   - MOD_ENV_CHASSIS_BUS
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_fused_kernel_core
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_FUSED_KERNEL_CORE
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/MOD_FUSED_KERNEL_CORE
   keywords:
   - MOD FUSED KERNEL CORE
   - FUSED KERNEL CORE
@@ -1354,7 +1420,7 @@ routes:
   - MOD_FUSED_KERNEL_CORE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_harness_engine
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_HARNESS_ENGINE
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/MOD_HARNESS_ENGINE
   keywords:
   - MOD HARNESS ENGINE
   - HARNESS ENGINE
@@ -1363,7 +1429,7 @@ routes:
   - MOD_HARNESS_ENGINE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_hw_interceptor
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_HW_INTERCEPTOR
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/MOD_HW_INTERCEPTOR
   keywords:
   - MOD HW INTERCEPTOR
   - HW-INTERCEPTOR
@@ -1372,7 +1438,7 @@ routes:
   - PG-MOD-HW-INTERCEPTOR
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_kicad_eda_nexus
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_KICAD_EDA_NEXUS
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/MOD_KICAD_EDA_NEXUS
   keywords:
   - MOD KICAD EDA NEXUS
   - KICAD EDA NEXUS
@@ -1381,7 +1447,7 @@ routes:
   - MOD_KICAD_EDA_NEXUS
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_mold_engine
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_MOLD_ENGINE
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/MOD_MOLD_ENGINE
   keywords:
   - MOD MOLD ENGINE
   - 29-MOLD
@@ -1390,7 +1456,7 @@ routes:
   - PG-MOD-29-MOLD
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_opto_electro_coupling
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_OPTO_ELECTRO_COUPLING
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/MOD_OPTO_ELECTRO_COUPLING
   keywords:
   - MOD OPTO ELECTRO COUPLING
   - 37-OPTO-ELECTRO-COUPLING
@@ -1399,7 +1465,7 @@ routes:
   - PG-MOD-37-OPTO-ELECTRO-COUPLING
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_phantom_sovereign_apex_ss
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_PHANTOM_SOVEREIGN_APEX_SS
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/MOD_PHANTOM_SOVEREIGN_APEX_SS
   keywords:
   - MOD PHANTOM SOVEREIGN APEX SS
   - PHANTOM SOVEREIGN APEX SS
@@ -1408,7 +1474,7 @@ routes:
   - MOD_PHANTOM_SOVEREIGN_APEX_SS
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_solidworks_parametric_engine
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_SOLIDWORKS_PARAMETRIC_ENGINE
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/MOD_SOLIDWORKS_PARAMETRIC_ENGINE
   keywords:
   - MOD SOLIDWORKS PARAMETRIC ENGINE
   - SOLIDWORKS PARAMETRIC ENGINE
@@ -1417,7 +1483,7 @@ routes:
   - MOD_SOLIDWORKS_PARAMETRIC_ENGINE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_terrain_flora_dyn
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_TERRAIN_FLORA_DYN
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/MOD_TERRAIN_FLORA_DYN
   keywords:
   - MOD TERRAIN FLORA DYN
   - TERRAIN FLORA DYN
@@ -1426,7 +1492,7 @@ routes:
   - MOD_TERRAIN_FLORA_DYN
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_pg_mod_cad_sovereign_suite
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/PG_MOD_CAD_SOVEREIGN_SUITE
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/PG_MOD_CAD_SOVEREIGN_SUITE
   keywords:
   - PG MOD CAD SOVEREIGN SUITE
   - CAD SOVEREIGN SUITE
@@ -1435,7 +1501,7 @@ routes:
   - MOD_CAD_SOVEREIGN_SUITE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_abudhabi_health_edge_guard
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/abudhabi_health_edge_guard
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/abudhabi_health_edge_guard
   keywords:
   - abudhabi health edge guard
   - '28'
@@ -1444,7 +1510,7 @@ routes:
   - PG-MOD-28
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_adversarial_dreaming_engine
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/adversarial_dreaming_engine
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/adversarial_dreaming_engine
   keywords:
   - adversarial dreaming engine
   - ADVERSARIAL-DREAMING-ENGINE
@@ -1453,7 +1519,7 @@ routes:
   - PG-MOD-ADVERSARIAL-DREAMING-ENGINE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_adversarial_swarm
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/adversarial_swarm
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/adversarial_swarm
   keywords:
   - adversarial swarm
   - ADVERSARIAL SWARM INJECTION
@@ -1462,7 +1528,7 @@ routes:
   - MOD_ADVERSARIAL_SWARM_INJECTION
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_agent_fullstack_nexus
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/agent_fullstack_nexus
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/agent_fullstack_nexus
   keywords:
   - agent fullstack nexus
   - 61-AGENT-FULLSTACK-NEXUS
@@ -1471,7 +1537,7 @@ routes:
   - PG-MOD-61-AGENT-FULLSTACK-NEXUS
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_agent_vigil_guard
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/agent_vigil_guard
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/agent_vigil_guard
   keywords:
   - agent vigil guard
   - 20-AGENT-VIGIL
@@ -1480,7 +1546,7 @@ routes:
   - PG-MOD-20-AGENT-VIGIL
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_arduino_can_bridge
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/arduino_can_bridge
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/arduino_can_bridge
   keywords:
   - arduino can bridge
   - ARDUINO-CAN-BRIDGE
@@ -1489,7 +1555,7 @@ routes:
   - PG-MOD-ARDUINO-CAN-BRIDGE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_auto_submit
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/auto_submit
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/auto_submit
   keywords:
   - auto submit
   - AUTO-SUBMIT
@@ -1498,7 +1564,7 @@ routes:
   - PG-MOD-AUTO-SUBMIT
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_autonomous_agent_swarm_war_room
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/autonomous_agent_swarm_war_room
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/autonomous_agent_swarm_war_room
   keywords:
   - autonomous agent swarm war room
   - AUTONOMOUS-AGENT-SWARM-WAR-ROOM
@@ -1507,7 +1573,7 @@ routes:
   - PG-MOD-AUTONOMOUS-AGENT-SWARM-WAR-ROOM
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_autonomous_commerce_node
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/autonomous_commerce_node
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/autonomous_commerce_node
   keywords:
   - autonomous commerce node
   - AUTONOMOUS-COMMERCE-NODE
@@ -1516,7 +1582,7 @@ routes:
   - PG-MOD-AUTONOMOUS-COMMERCE-NODE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_autonomous_organism
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/autonomous_organism
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/autonomous_organism
   keywords:
   - autonomous organism
   - AUTONOMOUS-ORGANISM
@@ -1525,7 +1591,7 @@ routes:
   - PG-MOD-AUTONOMOUS-ORGANISM
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_autonomous_self_play_evolver
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/autonomous_self_play_evolver
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/autonomous_self_play_evolver
   keywords:
   - autonomous self play evolver
   - 29-SELF-EVOLVE
@@ -1534,7 +1600,7 @@ routes:
   - PG-MOD-29-SELF-EVOLVE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_autonomous_tool_genesis
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/autonomous_tool_genesis
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/autonomous_tool_genesis
   keywords:
   - autonomous tool genesis
   - 66-AUTONOMOUS-TOOL-GENESIS
@@ -1543,7 +1609,7 @@ routes:
   - PG-MOD-66-AUTONOMOUS-TOOL-GENESIS
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_byzantine_lattice_mesh
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/byzantine_lattice_mesh
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/byzantine_lattice_mesh
   keywords:
   - byzantine lattice mesh
   - BYZANTINE-LATTICE-MESH
@@ -1552,7 +1618,7 @@ routes:
   - PG-MOD-BYZANTINE-LATTICE-MESH
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_cad_layout_production_engine
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/cad_layout_production_engine
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/cad_layout_production_engine
   keywords:
   - cad layout production engine
   - CAD-LAYOUT-PRODUCTION-ENGINE
@@ -1561,7 +1627,7 @@ routes:
   - PG-MOD-CAD-LAYOUT-PRODUCTION-ENGINE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_cad_modules
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/cad_modules
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/cad_modules
   keywords:
   - cad modules
   - CAD HARNESS ENGINE
@@ -1570,7 +1636,7 @@ routes:
   - MOD_CAD_HARNESS_ENGINE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_certification_artifact_generator
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/certification_artifact_generator
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/certification_artifact_generator
   keywords:
   - certification artifact generator
   - CERTIFICATION-ARTIFACT-GENERATOR
@@ -1579,7 +1645,7 @@ routes:
   - PG-MOD-CERTIFICATION-ARTIFACT-GENERATOR
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_certified_chassis_ecu
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/certified_chassis_ecu
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/certified_chassis_ecu
   keywords:
   - certified chassis ecu
   - CERTIFIED-CHASSIS-ECU
@@ -1588,7 +1654,7 @@ routes:
   - PG-MOD-CERTIFIED-CHASSIS-ECU
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_chrono_predictive_shield
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/chrono_predictive_shield
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/chrono_predictive_shield
   keywords:
   - chrono predictive shield
   - CHRONO PREDICTIVE SHIELD
@@ -1597,7 +1663,7 @@ routes:
   - MOD_CHRONO_PREDICTIVE_SHIELD
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_cinema_extension
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/cinema_extension
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/cinema_extension
   keywords:
   - cinema extension
   - CINEMA HOLLYWOOD EXT
@@ -1606,7 +1672,7 @@ routes:
   - MOD_CINEMA_HOLLYWOOD_EXT
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_colosseum_codex_nexus
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/colosseum_codex_nexus
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/colosseum_codex_nexus
   keywords:
   - colosseum codex nexus
   - 56-COLOSSEUM-CODEX
@@ -1615,7 +1681,7 @@ routes:
   - PG-MOD-56-COLOSSEUM-CODEX
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_cosmos_physical_sandbox
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/cosmos_physical_sandbox
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/cosmos_physical_sandbox
   keywords:
   - cosmos physical sandbox
   - 17-COSMOS
@@ -1624,7 +1690,7 @@ routes:
   - PG-MOD-17-COSMOS
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_ecad_mcad_hil_engine
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/ecad_mcad_hil_engine
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/ecad_mcad_hil_engine
   keywords:
   - ecad mcad hil engine
   - ECAD-MCAD-HIL-ENGINE
@@ -1633,7 +1699,7 @@ routes:
   - PG-MOD-ECAD-MCAD-HIL-ENGINE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_embodied_synapse_engine
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/embodied_synapse_engine
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/embodied_synapse_engine
   keywords:
   - embodied synapse engine
   - EMBODIED-SYNAPSE-ENGINE
@@ -1642,7 +1708,7 @@ routes:
   - PG-MOD-EMBODIED-SYNAPSE-ENGINE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_embodied_world_model
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/embodied_world_model
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/embodied_world_model
   keywords:
   - embodied world model
   - 23-EMBODIED-WORLD
@@ -1651,7 +1717,7 @@ routes:
   - PG-MOD-23-EMBODIED-WORLD
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_fde_hybrid_qnx_nexus
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/fde_hybrid_qnx_nexus
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/fde_hybrid_qnx_nexus
   keywords:
   - fde hybrid qnx nexus
   - 57-FDE-HYBRID-QNX-NEXUS
@@ -1660,7 +1726,7 @@ routes:
   - PG-MOD-57-FDE-HYBRID-QNX-NEXUS
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_flagship_drive_by_wire_ccu
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/flagship_drive_by_wire_ccu
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/flagship_drive_by_wire_ccu
   keywords:
   - flagship drive by wire ccu
   - FLAGSHIP-DRIVE-BY-WIRE-CCU
@@ -1669,7 +1735,7 @@ routes:
   - PG-MOD-FLAGSHIP-DRIVE-BY-WIRE-CCU
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_force_tactile_sandbox
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/force_tactile_sandbox
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/force_tactile_sandbox
   keywords:
   - force tactile sandbox
   - 15-FORCE
@@ -1678,7 +1744,7 @@ routes:
   - PG-MOD-15-FORCE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_global_hackathon_auto_submission_matrix
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/global_hackathon_auto_submission_matrix
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/global_hackathon_auto_submission_matrix
   keywords:
   - global hackathon auto submission matrix
   - 47-AUTO-SUBMISSION-MATRIX
@@ -1687,7 +1753,7 @@ routes:
   - PG-MOD-47-AUTO-SUBMISSION-MATRIX
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_global_macro_integration
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/global_macro_integration
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/global_macro_integration
   keywords:
   - global macro integration
   - 27-MACRO-CLOSURE
@@ -1696,7 +1762,7 @@ routes:
   - PG-MOD-27-MACRO-CLOSURE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_hackathon_director
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/hackathon_director
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/hackathon_director
   keywords:
   - hackathon director
   - AUTONOMOUS HACKATHON DIRECTOR
@@ -1705,7 +1771,7 @@ routes:
   - MOD_AUTONOMOUS_HACKATHON_DIRECTOR
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_hil_tribrain_mcp_v2
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/hil_tribrain_mcp_v2
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/hil_tribrain_mcp_v2
   keywords:
   - hil tribrain mcp v2
   - 60-HIL-TRIBRAIN-MCP-V2
@@ -1714,7 +1780,7 @@ routes:
   - PG-MOD-60-HIL-TRIBRAIN-MCP-V2
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_humanoid_diffusion_policy
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/humanoid_diffusion_policy
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/humanoid_diffusion_policy
   keywords:
   - humanoid diffusion policy
   - HUMANOID-DIFFUSION-POLICY
@@ -1723,7 +1789,7 @@ routes:
   - PG-MOD-HUMANOID-DIFFUSION-POLICY
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_humanoid_safety_cage
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/humanoid_safety_cage
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/humanoid_safety_cage
   keywords:
   - humanoid safety cage
   - HUMANOID-SAFETY-CAGE
@@ -1732,7 +1798,7 @@ routes:
   - PG-MOD-HUMANOID-SAFETY-CAGE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_hybrid_token_swarm
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/hybrid_token_swarm
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/hybrid_token_swarm
   keywords:
   - hybrid token swarm
   - 26-TOKEN-SWARM
@@ -1741,7 +1807,7 @@ routes:
   - PG-MOD-26-TOKEN-SWARM
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_industrial_agent_cad_hal_nexus
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/industrial_agent_cad_hal_nexus
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/industrial_agent_cad_hal_nexus
   keywords:
   - industrial agent cad hal nexus
   - 59-INDUSTRIAL-AGENT-CAD-HAL-NEXUS
@@ -1750,7 +1816,7 @@ routes:
   - PG-MOD-59-INDUSTRIAL-AGENT-CAD-HAL-NEXUS
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_kicad_hil_engine
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/kicad_hil_engine
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/kicad_hil_engine
   keywords:
   - kicad hil engine
   - KICAD-HIL-ENGINE
@@ -1759,7 +1825,7 @@ routes:
   - PG-MOD-KICAD-HIL-ENGINE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_kk2049_super_individual_nexus
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/kk2049_super_individual_nexus
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/kk2049_super_individual_nexus
   keywords:
   - kk2049 super individual nexus
   - 58-KK2049-SUPER-INDIVIDUAL
@@ -1768,7 +1834,7 @@ routes:
   - PG-MOD-58-KK2049-SUPER-INDIVIDUAL
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_lattice_crypto_guard
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/lattice_crypto_guard
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/lattice_crypto_guard
   keywords:
   - lattice crypto guard
   - 22-LATTICE-GUARD
@@ -1777,7 +1843,7 @@ routes:
   - PG-MOD-22-LATTICE-GUARD
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_lora_hot_swap_engine
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/lora_hot_swap_engine
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/lora_hot_swap_engine
   keywords:
   - lora hot swap engine
   - LORA-ENGINE
@@ -1786,7 +1852,7 @@ routes:
   - PG-MOD-LORA-ENGINE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_master_sovereign_project
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/master_sovereign_project
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/master_sovereign_project
   keywords:
   - master sovereign project
   - MASTER
@@ -1795,7 +1861,7 @@ routes:
   - PG-MOD-MASTER
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mission_dashboard
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mission_dashboard
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/mission_dashboard
   keywords:
   - mission dashboard
   - MISSION-DASHBOARD
@@ -1804,7 +1870,7 @@ routes:
   - PG-MOD-MISSION-DASHBOARD
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_4d_spatial_anchor
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_4d_spatial_anchor
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/mod_4d_spatial_anchor
   keywords:
   - mod 4d spatial anchor
   - 4D SPATIAL ANCHOR
@@ -1813,7 +1879,7 @@ routes:
   - MOD_4D_SPATIAL_ANCHOR
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_74_macro_topology_compactor
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_74_macro_topology_compactor
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/mod_74_macro_topology_compactor
   keywords:
   - mod 74 macro topology compactor
   - 74 MACRO TOPOLOGY COMPACTOR
@@ -1822,7 +1888,7 @@ routes:
   - MOD_74_MACRO_TOPOLOGY_COMPACTOR
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_75_lint_and_schema_auditor
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_75_lint_and_schema_auditor
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/mod_75_lint_and_schema_auditor
   keywords:
   - mod 75 lint and schema auditor
   - 75 LINT AND SCHEMA AUDITOR
@@ -1831,7 +1897,7 @@ routes:
   - MOD_75_LINT_AND_SCHEMA_AUDITOR
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_agentic_swarm_sre
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_agentic_swarm_sre
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/mod_agentic_swarm_sre
   keywords:
   - mod agentic swarm sre
   - AGENTIC SWARM SRE
@@ -1840,7 +1906,7 @@ routes:
   - MOD_AGENTIC_SWARM_SRE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_agentic_synthesizer
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_agentic_synthesizer
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/mod_agentic_synthesizer
   keywords:
   - mod agentic synthesizer
   - AGENTIC SYNTHESIZER
@@ -1849,7 +1915,7 @@ routes:
   - MOD_AGENTIC_SYNTHESIZER
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_ai_music_video_pipeline
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_ai_music_video_pipeline
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/mod_ai_music_video_pipeline
   keywords:
   - mod ai music video pipeline
   - AI MUSIC VIDEO PIPELINE
@@ -1858,7 +1924,7 @@ routes:
   - MOD_AI_MUSIC_VIDEO_PIPELINE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_alexa_mcp_server
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_alexa_mcp_server
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/mod_alexa_mcp_server
   keywords:
   - mod alexa mcp server
   - ALEXA MCP SERVER
@@ -1867,7 +1933,7 @@ routes:
   - MOD_ALEXA_MCP_SERVER
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_amd_rag_nexus_core
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_amd_rag_nexus_core
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/mod_amd_rag_nexus_core
   keywords:
   - mod amd rag nexus core
   - AMD RAG NEXUS CORE
@@ -1876,7 +1942,7 @@ routes:
   - MOD_AMD_RAG_NEXUS_CORE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_arc_prize_agi3_engine
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_arc_prize_agi3_engine
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/mod_arc_prize_agi3_engine
   keywords:
   - mod arc prize agi3 engine
   - ARC PRIZE AGI3 ENGINE
@@ -1885,7 +1951,7 @@ routes:
   - MOD_ARC_PRIZE_AGI3_ENGINE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_chi_bench_healthcare_agent
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_chi_bench_healthcare_agent
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/mod_chi_bench_healthcare_agent
   keywords:
   - mod chi bench healthcare agent
   - CHI BENCH HEALTHCARE AGENT
@@ -1894,7 +1960,7 @@ routes:
   - MOD_CHI_BENCH_HEALTHCARE_AGENT
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_cognitive_evolution_40
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_cognitive_evolution_40
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/mod_cognitive_evolution_40
   keywords:
   - mod cognitive evolution 40
   - COGNITIVE EVOLUTION 40
@@ -1903,7 +1969,7 @@ routes:
   - MOD_COGNITIVE_EVOLUTION_40
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_cortensor_agentic_sdk
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_cortensor_agentic_sdk
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/mod_cortensor_agentic_sdk
   keywords:
   - mod cortensor agentic sdk
   - CORTENSOR AGENTIC SDK
@@ -1912,7 +1978,7 @@ routes:
   - MOD_CORTENSOR_AGENTIC_SDK
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_embodied_world_model_anchor
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_embodied_world_model_anchor
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/mod_embodied_world_model_anchor
   keywords:
   - mod embodied world model anchor
   - EMBODIED WORLD MODEL ANCHOR
@@ -1921,7 +1987,7 @@ routes:
   - MOD_EMBODIED_WORLD_MODEL_ANCHOR
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_gemma4_coding_agent
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_gemma4_coding_agent
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/mod_gemma4_coding_agent
   keywords:
   - mod gemma4 coding agent
   - GEMMA4 CODING AGENT
@@ -1930,7 +1996,7 @@ routes:
   - MOD_GEMMA4_CODING_AGENT
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_global_no1_supremacy
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_global_no1_supremacy
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/mod_global_no1_supremacy
   keywords:
   - mod global no1 supremacy
   - GLOBAL NO1 SUPREMACY
@@ -1939,7 +2005,7 @@ routes:
   - MOD_GLOBAL_NO1_SUPREMACY
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_governance_zdr
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_governance_zdr
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/mod_governance_zdr
   keywords:
   - mod governance zdr
   - GOVERNANCE ZDR
@@ -1948,7 +2014,7 @@ routes:
   - MOD_GOVERNANCE_ZDR
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_llm_fingerprint_classifier
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_llm_fingerprint_classifier
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/mod_llm_fingerprint_classifier
   keywords:
   - mod llm fingerprint classifier
   - LLM FINGERPRINT CLASSIFIER
@@ -1957,7 +2023,7 @@ routes:
   - MOD_LLM_FINGERPRINT_CLASSIFIER
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_mozilla_otari_gateway
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_mozilla_otari_gateway
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/mod_mozilla_otari_gateway
   keywords:
   - mod mozilla otari gateway
   - MOZILLA OTARI GATEWAY
@@ -1966,7 +2032,7 @@ routes:
   - MOD_MOZILLA_OTARI_GATEWAY
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_neural_gravity_manifold
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_neural_gravity_manifold
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/mod_neural_gravity_manifold
   keywords:
   - mod neural gravity manifold
   - NEURAL GRAVITY MANIFOLD
@@ -1975,7 +2041,7 @@ routes:
   - MOD_NEURAL_GRAVITY_MANIFOLD
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_operation_sovereign_dominion
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_operation_sovereign_dominion
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/mod_operation_sovereign_dominion
   keywords:
   - mod operation sovereign dominion
   - OPERATION SOVEREIGN DOMINION
@@ -1984,7 +2050,7 @@ routes:
   - MOD_OPERATION_SOVEREIGN_DOMINION
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_pipeline_dual_stream
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_pipeline_dual_stream
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/mod_pipeline_dual_stream
   keywords:
   - mod pipeline dual stream
   - PIPELINE DUAL STREAM
@@ -1993,7 +2059,7 @@ routes:
   - MOD_PIPELINE_DUAL_STREAM
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_pure_rl_adversarial_swarm
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_pure_rl_adversarial_swarm
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/mod_pure_rl_adversarial_swarm
   keywords:
   - mod pure rl adversarial swarm
   - PURE RL ADVERSARIAL SWARM
@@ -2002,7 +2068,7 @@ routes:
   - MOD_PURE_RL_ADVERSARIAL_SWARM
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_quantum_circuit_compiler
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_quantum_circuit_compiler
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/mod_quantum_circuit_compiler
   keywords:
   - mod quantum circuit compiler
   - QUANTUM CIRCUIT COMPILER
@@ -2011,7 +2077,7 @@ routes:
   - MOD_QUANTUM_CIRCUIT_COMPILER
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_quantum_swarm_router
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_quantum_swarm_router
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/mod_quantum_swarm_router
   keywords:
   - mod quantum swarm router
   - QUANTUM SWARM ROUTER
@@ -2020,7 +2086,7 @@ routes:
   - MOD_QUANTUM_SWARM_ROUTER
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_solana_dvp_fsm
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_solana_dvp_fsm
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/mod_solana_dvp_fsm
   keywords:
   - mod solana dvp fsm
   - SOLANA DVP FSM
@@ -2029,7 +2095,7 @@ routes:
   - MOD_SOLANA_DVP_FSM
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_spec_first_generator
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_spec_first_generator
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/mod_spec_first_generator
   keywords:
   - mod spec first generator
   - SPEC FIRST GENERATOR
@@ -2038,7 +2104,7 @@ routes:
   - MOD_SPEC_FIRST_GENERATOR
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_synapse_quantum_entanglement
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_synapse_quantum_entanglement
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/mod_synapse_quantum_entanglement
   keywords:
   - mod synapse quantum entanglement
   - SYNAPSE QUANTUM ENTANGLEMENT
@@ -2047,7 +2113,7 @@ routes:
   - MOD_SYNAPSE_QUANTUM_ENTANGLEMENT
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_teleprompter_3d
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_teleprompter_3d
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/mod_teleprompter_3d
   keywords:
   - mod teleprompter 3d
   - TELEPROMPTER 3D
@@ -2056,7 +2122,7 @@ routes:
   - MOD_TELEPROMPTER_3D
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_tensor_fusion_vortex
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_tensor_fusion_vortex
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/mod_tensor_fusion_vortex
   keywords:
   - mod tensor fusion vortex
   - TENSOR FUSION VORTEX
@@ -2065,7 +2131,7 @@ routes:
   - MOD_TENSOR_FUSION_VORTEX
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_test_time_compute_router
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_test_time_compute_router
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/mod_test_time_compute_router
   keywords:
   - mod test time compute router
   - TEST TIME COMPUTE ROUTER
@@ -2074,7 +2140,7 @@ routes:
   - MOD_TEST_TIME_COMPUTE_ROUTER
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_titanpay_core
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_titanpay_core
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/mod_titanpay_core
   keywords:
   - mod titanpay core
   - TITANPAY CORE
@@ -2083,7 +2149,7 @@ routes:
   - MOD_TITANPAY_CORE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_typesetting_scroll
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_typesetting_scroll
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/mod_typesetting_scroll
   keywords:
   - mod typesetting scroll
   - TYPESETTING SCROLL
@@ -2092,7 +2158,7 @@ routes:
   - MOD_TYPESETTING_SCROLL
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_typography_bridge
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_typography_bridge
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/mod_typography_bridge
   keywords:
   - mod typography bridge
   - TYPOGRAPHY BRIDGE
@@ -2101,7 +2167,7 @@ routes:
   - MOD_TYPOGRAPHY_BRIDGE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_vehicle_interface
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_vehicle_interface
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/mod_vehicle_interface
   keywords:
   - mod vehicle interface
   - VEHICLE INTERFACE
@@ -2110,7 +2176,7 @@ routes:
   - MOD_VEHICLE_INTERFACE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_zdr_hard_isolation_2.0
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_zdr_hard_isolation_2.0
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/mod_zdr_hard_isolation_2.0
   keywords:
   - mod zdr hard isolation 2.0
   - ZDR HARD ISOLATION 2
@@ -2119,7 +2185,7 @@ routes:
   - MOD_ZDR_HARD_ISOLATION_2
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_mod_zero_day_zero_residual_cloak
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/mod_zero_day_zero_residual_cloak
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/mod_zero_day_zero_residual_cloak
   keywords:
   - mod zero day zero residual cloak
   - ZERO DAY ZERO RESIDUAL CLOAK
@@ -2128,7 +2194,7 @@ routes:
   - MOD_ZERO_DAY_ZERO_RESIDUAL_CLOAK
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_module_sovereign_fabricator
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/module_sovereign_fabricator
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/module_sovereign_fabricator
   keywords:
   - module sovereign fabricator
   - FACTORY
@@ -2137,7 +2203,7 @@ routes:
   - PG-MOD-FACTORY
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_nexus_five_pillar_fusion
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/nexus_five_pillar_fusion
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/nexus_five_pillar_fusion
   keywords:
   - nexus five pillar fusion
   - 63-NEXUS-FIVE-PILLAR-FUSION
@@ -2146,7 +2212,7 @@ routes:
   - PG-MOD-63-NEXUS-FIVE-PILLAR-FUSION
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_pg_sram_int8_attention
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/pg_sram_int8_attention
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/pg_sram_int8_attention
   keywords:
   - pg sram int8 attention
   - PG SRAM INT8 ATTENTION
@@ -2155,7 +2221,7 @@ routes:
   - PG_SRAM_INT8_ATTENTION
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_pg_twin_virtual_dyno
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/pg_twin_virtual_dyno
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/pg_twin_virtual_dyno
   keywords:
   - pg twin virtual dyno
   - PG TWIN VIRTUAL DYNO
@@ -2164,7 +2230,7 @@ routes:
   - PG_TWIN_VIRTUAL_DYNO
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_phantom_evolution_suite
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/phantom_evolution_suite
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/phantom_evolution_suite
   keywords:
   - phantom evolution suite
   - EVOLUTION-SUITE
@@ -2173,7 +2239,7 @@ routes:
   - PG-MOD-EVOLUTION-SUITE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_phantom_omni_hand
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/phantom_omni_hand
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/phantom_omni_hand
   keywords:
   - phantom omni hand
   - OMNI HAND BRIDGE
@@ -2182,7 +2248,7 @@ routes:
   - MOD_OMNI_HAND_BRIDGE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_phantom_ss_nexus_genesis
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/phantom_ss_nexus_genesis
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/phantom_ss_nexus_genesis
   keywords:
   - phantom ss nexus genesis
   - SS-NEXUS-GENESIS
@@ -2191,7 +2257,7 @@ routes:
   - PG-MOD-SS-NEXUS-GENESIS
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_phantom_unified_grid_core
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/phantom_unified_grid_core
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/phantom_unified_grid_core
   keywords:
   - phantom unified grid core
   - SOVEREIGN-UNIFIED-GRID
@@ -2200,7 +2266,7 @@ routes:
   - PG-MOD-SOVEREIGN-UNIFIED-GRID
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_physical_world_vjepa
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/physical_world_vjepa
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/physical_world_vjepa
   keywords:
   - physical world vjepa
   - 14-PHYS2
@@ -2209,7 +2275,7 @@ routes:
   - PG-MOD-14-PHYS2
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_physics_lora_healing
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/physics_lora_healing
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/physics_lora_healing
   keywords:
   - physics lora healing
   - PHYSICS-LORA-HEALING
@@ -2218,7 +2284,7 @@ routes:
   - PG-MOD-PHYSICS-LORA-HEALING
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_pmsm_motor_foc_engine
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/pmsm_motor_foc_engine
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/pmsm_motor_foc_engine
   keywords:
   - pmsm motor foc engine
   - PMSM-MOTOR-FOC-ENGINE
@@ -2227,7 +2293,7 @@ routes:
   - PG-MOD-PMSM-MOTOR-FOC-ENGINE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_pose_prior_control_engine
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/pose_prior_control_engine
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/pose_prior_control_engine
   keywords:
   - pose prior control engine
   - 37-POSE-PRIOR-ENGINE
@@ -2236,7 +2302,7 @@ routes:
   - PG-MOD-37-POSE-PRIOR-ENGINE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_product_modular_edc
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/product_modular_edc
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/product_modular_edc
   keywords:
   - product modular edc
   - PRODUCT-MODULAR-EDC
@@ -2245,7 +2311,7 @@ routes:
   - PG-MOD-PRODUCT-MODULAR-EDC
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_real_hardware_hil
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/real_hardware_hil
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/real_hardware_hil
   keywords:
   - real hardware hil
   - 43-REAL-HARDWARE-HIL
@@ -2254,7 +2320,7 @@ routes:
   - PG-MOD-43-REAL-HARDWARE-HIL
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_robotics_ecosystem_2049
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/robotics_ecosystem_2049
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/robotics_ecosystem_2049
   keywords:
   - robotics ecosystem 2049
   - 62-ROBOTICS-ECOSYSTEM-2049
@@ -2263,7 +2329,7 @@ routes:
   - PG-MOD-62-ROBOTICS-ECOSYSTEM-2049
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_rust_spinal_foc_firmware
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/rust_spinal_foc_firmware
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/rust_spinal_foc_firmware
   keywords:
   - rust spinal foc firmware
   - RUST-SPINAL-FOC-FIRMWARE
@@ -2272,7 +2338,7 @@ routes:
   - PG-MOD-RUST-SPINAL-FOC-FIRMWARE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_rust_zero_copy_llm
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/rust_zero_copy_llm
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/rust_zero_copy_llm
   keywords:
   - rust zero copy llm
   - RUST-ZERO-COPY-LLM
@@ -2281,7 +2347,7 @@ routes:
   - PG-MOD-RUST-ZERO-COPY-LLM
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_s_tier_report_engine
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/s_tier_report_engine
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/s_tier_report_engine
   keywords:
   - s tier report engine
   - S-TIER-REPORT-ENGINE
@@ -2290,7 +2356,7 @@ routes:
   - PG-MOD-S-TIER-REPORT-ENGINE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_sampler_engine
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/sampler_engine
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/sampler_engine
   keywords:
   - sampler engine
   - SAMPLER-ENGINE
@@ -2299,7 +2365,7 @@ routes:
   - PG-MOD-SAMPLER-ENGINE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_sensor_cosmos_dream
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/sensor_cosmos_dream
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/sensor_cosmos_dream
   keywords:
   - sensor cosmos dream
   - SENSOR-COSMOS-DREAM
@@ -2308,7 +2374,7 @@ routes:
   - PG-MOD-SENSOR-COSMOS-DREAM
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_skill_distiller_reverse_learning
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/skill_distiller_reverse_learning
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/skill_distiller_reverse_learning
   keywords:
   - skill distiller reverse learning
   - 65-SKILL-DISTILLER-REVERSE-LEARNING
@@ -2317,7 +2383,7 @@ routes:
   - PG-MOD-65-SKILL-DISTILLER-REVERSE-LEARNING
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_sovereign_ai_autonomy
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/sovereign_ai_autonomy
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/sovereign_ai_autonomy
   keywords:
   - sovereign ai autonomy
   - 40-SOVEREIGN-AI-AUTONOMY
@@ -2326,7 +2392,7 @@ routes:
   - PG-MOD-40-SOVEREIGN-AI-AUTONOMY
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_sovereign_forge_nexus
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/sovereign_forge_nexus
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/sovereign_forge_nexus
   keywords:
   - sovereign forge nexus
   - SOVEREIGN-FORGE-NEXUS
@@ -2335,7 +2401,7 @@ routes:
   - PG-MOD-SOVEREIGN-FORGE-NEXUS
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_spatial_vision_eye
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/spatial_vision_eye
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/spatial_vision_eye
   keywords:
   - spatial vision eye
   - 18-EYE
@@ -2344,7 +2410,7 @@ routes:
   - PG-MOD-18-EYE
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_state_queue_daemon
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/state_queue_daemon
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/state_queue_daemon
   keywords:
   - state queue daemon
   - STATE-QUEUE-DAEMON
@@ -2353,7 +2419,7 @@ routes:
   - PG-MOD-STATE-QUEUE-DAEMON
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_super_autonomous_agent
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/super_autonomous_agent
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/super_autonomous_agent
   keywords:
   - super autonomous agent
   - SUPER-AUTONOMOUS-AGENT
@@ -2362,7 +2428,7 @@ routes:
   - PG-MOD-SUPER-AUTONOMOUS-AGENT
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_swarm_war_room
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/swarm_war_room
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/swarm_war_room
   keywords:
   - swarm war room
   - SWARM-WAR-ROOM
@@ -2371,7 +2437,7 @@ routes:
   - PG-MOD-SWARM-WAR-ROOM
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_teleprompter_streamer
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/teleprompter_streamer
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/teleprompter_streamer
   keywords:
   - teleprompter streamer
   - TELEPROMPTER-STREAMER
@@ -2380,7 +2446,7 @@ routes:
   - PG-MOD-TELEPROMPTER-STREAMER
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_thermal_radiation_shield
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/thermal_radiation_shield
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/thermal_radiation_shield
   keywords:
   - thermal radiation shield
   - 21-THERMAL-SHIELD
@@ -2389,7 +2455,7 @@ routes:
   - PG-MOD-21-THERMAL-SHIELD
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_tri_brain_nexus
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/tri_brain_nexus
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/tri_brain_nexus
   keywords:
   - tri brain nexus
   - TRI-BRAIN-NEXUS
@@ -2398,7 +2464,7 @@ routes:
   - PG-MOD-TRI-BRAIN-NEXUS
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_turbo_vla_edge
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/turbo_vla_edge
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/turbo_vla_edge
   keywords:
   - turbo vla edge
   - 16-TURBO
@@ -2407,7 +2473,7 @@ routes:
   - PG-MOD-16-TURBO
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_unified_mission_command_dashboard
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/unified_mission_command_dashboard
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/unified_mission_command_dashboard
   keywords:
   - unified mission command dashboard
   - UNIFIED-MISSION-COMMAND-DASHBOARD
@@ -2416,7 +2482,7 @@ routes:
   - PG-MOD-UNIFIED-MISSION-COMMAND-DASHBOARD
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_web_3d_cinema_director
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/web_3d_cinema_director
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/web_3d_cinema_director
   keywords:
   - web 3d cinema director
   - 19-CINEMA
@@ -2425,7 +2491,7 @@ routes:
   - PG-MOD-19-CINEMA
   - PG-MOD-00-V2-OMEGA-BOOTLOADER
 - id: dock_web_3d_cinema_packaging
-  drawer: 04_功能模組庫_Level2_Modules/完成共接/web_3d_cinema_packaging
+  drawer: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/web_3d_cinema_packaging
   keywords:
   - web 3d cinema packaging
   - 20-CINEMA2
@@ -2462,7 +2528,7 @@ routes:
 - id: pg_mod_53_ppt_layout_sanitizer
   module_id: PG-MOD-53-PPT-LAYOUT-SANITIZER
   domain: HUD_PITCH_PROVOST
-  target_path: 04_功能模組庫_Level2_Modules/完成共接/ppt_layout_sanitizer
+  target_path: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/ppt_layout_sanitizer
   aliases:
   - 簡報空白母片淨空
   - 清除PPT預設框
@@ -2534,7 +2600,7 @@ routes:
 - id: pg_mod_77_role_gate_sentinel
   module_id: PG-MOD-77-ROLE-GATE-SENTINEL
   domain: ZDR_GOVERNANCE
-  target_path: 04_功能模組庫_Level2_Modules/完成共接/role_gate_sentinel
+  target_path: 04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/role_gate_sentinel
   aliases:
   - 角色權限硬隔離
   - 確定性狀態機門禁
@@ -2659,7 +2725,7 @@ routes:
     - PG-MOD-26-KNOWLEDGE
     - MOD_TELEMETRY_VRAM_GUARD
   - id: dock_mod_agentic_kyc_forensics
-    drawer: 04_功能模組庫_Level2_Modules/完成共接/MOD_AGENTIC_KYC_FORENSICS
+    drawer: 04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/MOD_AGENTIC_KYC_FORENSICS
     keywords:
     - 合規驗證
     - 防篡改鑑識
@@ -2786,30 +2852,40 @@ routes:
       (Stream A/B) -> 1.35x 剛性阻尼雲台 UART 指令 -> 50GB VRAM / 82C 熱控 / FPS 三重熔斷 + Pre-ZDR
       Zero-PII + 3-Pass DoD ZDR (0.00 MB)。
 
-- id: local_studio_suite_pg95
-  module_id: PG-MOD-95-LOCAL-STUDIO-SUITE
-  domain: ORCHESTRATOR
-  target_path: 04_功能模組庫_Level2_Modules/完成共接/mod_local_studio_suite
-  aliases:
-  - 本地配音
-  - 聲音克隆
-  - Piper離線語音
-  - 本地大模型
-  - oMLX
-  - 遠端桌面
-  - CrossDesk
-  - PG-MOD-95
-  - MOD_LOCAL_STUDIO_SUITE_V1_SS
-- id: sovereign_apex_learner_pg103
-  module_id: PG-MOD-103-SOVEREIGN-APEX-LEARNER
-  domain: SELF_EVOLVING_LEARNING
-  target_path: 04_功能模組庫_Level2_Modules/完成共接/mod_sovereign_apex_learner
-  aliases:
-  - 極限學習核心
-  - 主權自演化
-  - 自對弈學習
-  - Pre-ZDR蒸餾
-  - 遲滯疲勞下切
-  - 92/8主權閘門
-  - PG-MOD-103
-  - MOD_SOVEREIGN_APEX_LEARNER
+  controller_schedule_deck_pg97:
+    keywords:
+    - 控制器時程
+    - 控制器開發
+    - 控制器簡報
+    - 控制器案子
+    - ASDL控制器
+    - PG-MOD-97
+    - mod_controller_schedule_deck
+    auto_dispatch:
+    - PG-MOD-97-CONTROLLER-SCHEDULE-DECK
+    output_spec: 6階段標準工序(7+7+7+7+21+14=63工作天) -> 排除六日與中華民國國定假日 -> 16:9 工業鈦金活力橘向量 PDF + SVG 甘特圖 -> 自動交付 G:\我的雲端硬碟\260803_opencode\哥的工作\
+
+  controller_operation_deck_pg98:
+    keywords:
+    - 控制器作動簡報
+    - 控制器流程圖
+    - 作動簡報模組
+    - PG-MOD-98
+    - mod_controller_operation_deck
+    auto_dispatch:
+    - PG-MOD-98-CONTROLLER-OPERATION-DECK
+    output_spec: 5頁16:9向量PDF(封面KPI -> 硬體拓撲圖含外框與T-Tap -> 閉環作動流程圖 -> 下地波形與職責表 -> 三階段測試驗證) -> 自動交付 G:\我的雲端硬碟\260803_opencode\哥的工作\
+
+  sovereign_apex_learner_pg103:
+    keywords:
+    - PG-MOD-103
+    - PG-MOD-103-SOVEREIGN-APEX-LEARNER
+    - PG-MOD-90-SOVEREIGN-APEX-LEARNER
+    - mod_sovereign_apex_learner
+    - Sovereign Apex Learner
+    - 自演化學習
+    - 反事實推演
+    - Pre-ZDR 蒸餾
+    auto_dispatch:
+    - PG-MOD-103-SOVEREIGN-APEX-LEARNER
+    output_spec: 四通道自演化學習(外部攝取/缺口自舉/閒置反事實/HITL協同) -> 1.85us公理門禁 + 50GB顯存熔斷 + 1.35x遲滯降檔 + 92/8主權門禁 -> Pre-ZDR零PII技能蒸餾 + 3-Pass ZDR (0.00MB) + SHA-256 WORM憑證

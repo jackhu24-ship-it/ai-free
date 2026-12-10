@@ -1,0 +1,26 @@
+{
+  "module_id": "PG-MOD-95-LOCAL-STUDIO-SUITE",
+  "timestamp": "2026-12-07T14:45:45Z",
+  "zdr_passes": 3,
+  "zdr_sequence": "0xAA -> 0x55 -> 0x00",
+  "residual_memory_mb": 0.0,
+  "worm_sha256": "869ed388d575d159120537a9cb14587dea67f4b1dea354908b1433cec121d2ff",
+  "result": {
+    "status": "EXECUTED",
+    "backend": "piper",
+    "bytes": 197792,
+    "duration_s": 4.484,
+    "path": "assets\\output\\piper_e2e.wav",
+    "platform": "Windows",
+    "engine": "voicestudio",
+    "damping_applied": 1.0,
+    "details": {
+      "status": "EXECUTED",
+      "backend": "piper",
+      "bytes": 197792,
+      "duration_s": 4.484,
+      "path": "assets\\output\\piper_e2e.wav",
+      "platform": "Windows"
+    }
+  }
+}

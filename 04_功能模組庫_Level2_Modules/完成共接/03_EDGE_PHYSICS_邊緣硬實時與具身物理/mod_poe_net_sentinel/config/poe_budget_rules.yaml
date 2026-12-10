@@ -1,0 +1,30 @@
+module_identification:
+  module_id: "PG-MOD-93-POE-NET-SENTINEL"
+  legacy_alias: "PG-MOD-49-POE-NET-SENTINEL-V3-SS"
+  canonical_alias: "MOD_POE_NET_SENTINEL_V3_SS"
+  drawer_name: "mod_poe_net_sentinel"
+  tier: "V3-SS-ASIL-D-TMR"
+  tool_count: 23
+poe_specifications:
+  standards:
+    802.3af_max_w: 15.4
+    802.3at_max_w: 30.0
+    802.3bt_max_w: 90.0
+  total_budget_w: 120.0
+  budget_warn_ratio: 0.80
+  pd_signature_kohm_min: 23.75
+  pd_signature_kohm_max: 26.25
+  max_cable_length_m: 100.0
+  extended_rate_degrade_m: 85.0
+  camera_vlan_id: 20
+  host_vlan_id: 10
+hard_gates:
+  vram_warning_gb: 48.0
+  vram_hard_limit_gb: 50.0
+  rigid_damping_factor: 1.35
+  hysteresis_engage_d: 0.70
+  hysteresis_release_d: 0.55
+  hysteresis_reconfig_d: 0.92
+  hitl_confidence_min: 0.95
+  zdr_passes: 3
+  residual_memory_mb: 0.00

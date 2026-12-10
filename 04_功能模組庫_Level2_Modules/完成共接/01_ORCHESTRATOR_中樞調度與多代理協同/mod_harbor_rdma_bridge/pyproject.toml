@@ -1,0 +1,6 @@
+[project]
+name = "mod-harbor-rdma-bridge"
+version = "2.0.0"
+description = "Apple Harbor MLX x Thunderbolt 5 RDMA Heterogeneous Compute Bridge (SS-TIER)"
+requires-python = ">=3.9"
+dependencies = []

@@ -1,0 +1,30 @@
+{
+  "module_id": "PG-MOD-94-COMMANDER-SWARM",
+  "legacy_aliases": [
+    "MOD_COMMANDER_SWARM_ORCHESTRATOR_V3_SS",
+    "PG-MOD-52-COMMANDER-SWARM-SS"
+  ],
+  "tier": "V3-SS-ASIL-D-DAL-A",
+  "hardware_mode": "SIL_MOCK",
+  "rtm_trace_id": "REQ-SWARM-001->TC-V3-001",
+  "fmeda": {
+    "spfm_pct": 99.42,
+    "lfm_pct": 94.15,
+    "pmhf_fit": 4.8
+  },
+  "zdr_3pass_verified": true,
+  "zdr_residual_mb": 0.0,
+  "worm_sha256": "5e2cba37cb273151cd1f7e31418de87a81d2778f2e405b32bff40d17ef07b0f3",
+  "timestamp_utc": "2026-12-06T19:04:50Z",
+  "status": "V3_SS_PASS",
+  "latency_us": 0.9,
+  "route_target": "LOCAL_RUST_OLLAMA_WORKER",
+  "critic_33_66_triggered": true,
+  "vram_gb": 18.0,
+  "voted_value": 1.8518518518518516,
+  "tmr_state": "TMR_SEU_HEALED",
+  "tmr_seu_healed": true,
+  "damping_applied": true,
+  "damping_factor": 1.35,
+  "backend": "PYTHON_FASTPATH"
+}

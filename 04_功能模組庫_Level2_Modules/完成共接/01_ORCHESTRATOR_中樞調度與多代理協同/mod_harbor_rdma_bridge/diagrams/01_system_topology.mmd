@@ -1,0 +1,10 @@
+graph TD
+    A["Sovereign Caller / Inference Client"] --> B["Phase 1 Ingress Guard<br/>rank 1..8 / dtype whitelist / NaN-Inf veto"]
+    B --> C["Fabric Topology Planner<br/>TB5 peer election / RING-TREE"]
+    C --> D["Shard Planner<br/>tensor x pipeline partition / per-node fuse"]
+    D --> E["Thunderbolt 5 RDMA Data Plane<br/>80 Gbps symmetric / MTU 4096 B"]
+    E --> F["Ring All-Reduce Engine<br/>reduce-scatter + all-gather / fp32"]
+    F --> G["1.35x Congestion Damping<br/>33 pct and 66 pct critic checkpoints"]
+    G --> H["MLX Dispatch Bridge<br/>METAL_MLX or REFERENCE_CPU"]
+    H --> I["Phase 4 Governance<br/>3-Pass ZDR 0xAA to 0x55 to 0x00"]
+    I --> J["WORM Receipt Vault<br/>SHA-256 audit line"]

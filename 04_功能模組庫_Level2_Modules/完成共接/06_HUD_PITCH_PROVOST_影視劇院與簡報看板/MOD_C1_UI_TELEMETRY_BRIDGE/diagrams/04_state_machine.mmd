@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> INGRESS: Receive Telemetry Packet
+    INGRESS --> STAGING: Sanitized & VRAM <= 50GB
+    INGRESS --> ESTOP_HALT: Injection or VRAM > 50GB
+    STAGING --> COMPUTE: FlexGrid Schema Ready
+    COMPUTE --> GOVERNANCE: Render & Optional Report
+    GOVERNANCE --> IDLE: 2-Pass ZDR (0.00 MB) & WORM Sealed
+    ESTOP_HALT --> GOVERNANCE: Force ZDR Purge

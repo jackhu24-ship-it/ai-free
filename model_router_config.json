@@ -166,7 +166,7 @@
         },
         {
           "provider": "ollama",
-          "model": "qwen2.5:14b"
+          "model": "qwen3:8b"
         }
       ],
       "fallback_provider": "google_ai_studio",
@@ -183,7 +183,7 @@
         },
         {
           "provider": "ollama",
-          "model": "qwen2.5:14b"
+          "model": "qwen3:8b"
         }
       ],
       "fallback_provider": "groq",
@@ -200,7 +200,7 @@
         },
         {
           "provider": "ollama",
-          "model": "qwen2.5:14b"
+          "model": "qwen3:8b"
         }
       ],
       "fallback_provider": "groq",
@@ -217,7 +217,7 @@
         },
         {
           "provider": "ollama",
-          "model": "llama3.2-vision:latest"
+          "model": "qwen3-vl:2b"
         }
       ],
       "fallback_provider": "google_ai_studio",

@@ -1,0 +1,48 @@
+module_id: PG-MOD-89-EDGE-NCNN-VISION
+canonical_name: mod_edge_ncnn_vision_stream
+version: v2.0-SS
+status: ACTIVE
+category: EDGE_VISION_DUAL_STREAM_CONTROL
+source_reference: "https://youtube.com/watch?v=XwNmTI3RmOw"
+
+runtime_defaults:
+  model_name: yolo11n_ncnn_model
+  imgsz: 320
+  degraded_imgsz: 160
+  half_precision: true
+  ring_buffer_capacity: 16
+  conf_acquire: 0.55
+  conf_hold: 0.35
+  class_switch_confirm_frames: 2
+  ema_alpha: 0.35
+  damping_factor: 1.35
+  jump_threshold: 0.25
+  coasting_hold_frames: 5
+  serial_baud: 115200
+
+safety_invariants:
+  vram_hard_fuse_gb: 50.0
+  temp_warn_c: 75.0
+  temp_trip_c: 82.0
+  min_fps_warn: 15.0
+  min_fps_trip: 8.0
+  low_fps_streak_limit: 3
+  zdr_passes: 3
+  zdr_pattern: "0xAA -> 0x55 -> 0x00"
+  zdr_max_residual_mb: 0.0
+  hitl_gate_enabled: true
+  push_to_hud_in_tests: false
+
+blackbox_tasks:
+  - id: TASK_1_GOLDEN_NCNN_DAMPED_TRACKING
+    scenario: A_GOLDEN_PATH
+    assert: fps_in_target_band and smooth_damped_pan_tilt_output
+  - id: TASK_2_CHAOS_SUDDEN_JUMP_DAMPING
+    scenario: A_GOLDEN_PATH
+    assert: damping_engaged_on_spike and bounded_servo_angles
+  - id: TASK_3_CHAOS_THERMAL_AND_FPS_BREAKER
+    scenario: B_CHAOS_STRESS
+    assert: circuit_tripped_and_zero_servo_output
+  - id: TASK_4_CHAOS_NAN_INGRESS_AND_ZDR_AUDIT
+    scenario: B_CHAOS_STRESS
+    assert: nan_rejected and zdr_residual_zero_and_worm_sha256_valid

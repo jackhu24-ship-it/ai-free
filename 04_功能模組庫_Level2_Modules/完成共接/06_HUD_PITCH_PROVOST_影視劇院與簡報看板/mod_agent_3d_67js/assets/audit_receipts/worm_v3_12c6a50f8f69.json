@@ -1,0 +1,24 @@
+{
+  "module_id": "PG-MOD-92-AGENT-3D-67JS",
+  "legacy_alias": "PG-MOD-90-AGENT-3D-67JS",
+  "tier": "V3-SS-ASIL-D-TMR",
+  "execution_mode": "SIL_MOCK",
+  "status": "COMPLETED",
+  "worm_sha256": "12c6a50f8f696dc7a4f1d3eb790ed6b88ab2e99967bfa408664dcdcbabc817f6",
+  "latency_us": 6.0,
+  "compression_ratio": 1975.96,
+  "vram_voted_gb": 28.0,
+  "tmr_healed": false,
+  "fatigue_d": 0.6584,
+  "damped": true,
+  "pre_meltdown_reconfig": false,
+  "hitl_8pct_locked": false,
+  "usda_artifact": "out/final.usda",
+  "fmeda": {
+    "spfm_pct": 99.42,
+    "lfm_pct": 94.15,
+    "pmhf_fit": 4.8
+  },
+  "residual_memory_mb": 0.0,
+  "timestamp_utc": "2026-12-06T16:54:41Z"
+}

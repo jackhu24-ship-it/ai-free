@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant C as Commander (8pct Gate)
+    participant A as Track A Runner
+    participant B as Track B TCB Kernel
+    participant H as HUD 9091 Telemetry
+
+    C->>A: Submit Spec Baseline + AI Proof Trace
+    A->>B: verify_spec_baseline(SHA-256)
+    A->>B: audit_axioms_and_keywords(Whitelist)
+    A->>B: analyze_proof_dag(Kahn Cycle Check + Key Lemmas)
+    A->>B: verify_type_contract(Curry-Howard Gate)
+    B-->>A: TCBVerdict(passed, confidence, damping, reasons)
+    A->>A: Build 3-Box Brief & Pre-ZDR Zero-PII Rule
+    A->>B: execute_3pass_zdr_wipe(0xAA -> 0x55 -> 0x00)
+    B-->>A: residual_mb = 0.00
+    A-->>H: Emit hud_telemetry_payload (WORM Receipt)
+    A-->>C: Return ProofDistillerResult

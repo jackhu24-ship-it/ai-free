@@ -1,0 +1,22 @@
+{
+  "module_id": "PG-MOD-00-V2-OMEGA-BOOTLOADER",
+  "charter_integrity": {
+    "status": "CRYPTO_SEAL_INTACT",
+    "tamper_detected": false
+  },
+  "four_iron_laws_armed": [
+    "[L1] Chloe Global Context Graph First",
+    "[L2] ShakeFix Red Assertion & Commander Clear Yes",
+    "[L3] Agent-Desktop UIA Tree Direct (No Screenshot Guess)",
+    "[L4] Riemann 30s Human Summary & Hysteresis Fatigue Guard"
+  ],
+  "probes": {
+    "charter_crypto": "CRYPTO_SEAL_INTACT",
+    "mother_repo_ssot": "CONNECTED",
+    "local_ollama_11434": "STANDBY",
+    "state_bus_hud_9091": "ONLINE"
+  },
+  "hud_four_badges_pushed": false,
+  "zdr_residual_mb": 0.0,
+  "worm_sha256": "568da8f4a4bb53d36caf46b5c27aa7e60274ac5480116bc30ee3aabef9e2679f"
+}

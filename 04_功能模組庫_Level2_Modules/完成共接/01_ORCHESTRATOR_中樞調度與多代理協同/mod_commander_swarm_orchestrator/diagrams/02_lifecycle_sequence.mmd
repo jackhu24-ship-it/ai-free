@@ -1,0 +1,5 @@
+sequenceDiagram
+    Commander->>Ingress: Dispatch Spec
+    Ingress->>Router: Check VRAM <50GB & Retries <=3
+    Router->>TMR: 3-Channel Vote & Damp
+    TMR->>Governance: WORM SHA-256 + 0xAA->0x55->0x00

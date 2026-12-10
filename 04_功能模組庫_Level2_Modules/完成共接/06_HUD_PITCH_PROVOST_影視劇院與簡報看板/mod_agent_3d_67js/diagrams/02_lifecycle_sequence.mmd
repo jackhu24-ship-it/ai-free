@@ -1,0 +1,16 @@
+sequenceDiagram
+    autonumber
+    participant Agent as AI Director (MCP)
+    participant TMR as TMR Voter & Hysteresis Kernel
+    participant Critic as 33%/66% Visual Critic
+    participant USD as OpenUSD (.usda) Exporter
+    participant ZDR as Pre-ZDR + 3-Pass Vault
+    Agent->>TMR: tools/call (67js tool + 3-ch telemetry)
+    TMR->>TMR: Median vote (SEU heal) + Miner S^3 fatigue D(t)
+    TMR-->>Critic: Nominal or 1.35x Damped Render
+    alt Visual Confidence < 0.95
+        Critic->>USD: Emit preview.usda & lock HITL_8PCT_LOCKED
+    else
+        Critic->>USD: Export final.usda & MP4
+    end
+    USD->>ZDR: Append Zero-PII rule + 0xAA->0x55->0x00 + WORM

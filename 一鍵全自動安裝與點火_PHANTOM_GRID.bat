@@ -1,11 +1,11 @@
 @echo off
 chcp 65001 >nul
-title PHANToM GRID :: 一鍵全自動安裝與雙端點火啟動總控 (v8.2.0 旗艦版)
+title PHANToM GRID :: 一鍵全自動安裝與雙端點火啟動總控 (v9.0.0 旗艦版)
 color 0A
 cd /d "%~dp0"
 
 echo ========================================================================================================
-echo  👑 PHANToM GRID :: 一鍵全自動安裝與雙端點火啟動中樞 (v8.2.0-SOVEREIGN)
+echo  👑 PHANToM GRID :: 一鍵全自動安裝與雙端點火啟動中樞 (v9.0.0-100PCT-SOVEREIGN)
 echo     最高統帥：Jack Hu (霸丸哥)  |  正任指揮官兼秘書長：小米
 echo ========================================================================================================
 echo.
@@ -20,7 +20,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-python scripts\setup_and_ignite.py
+python scripts\setup_and_ignite.py --profile full --install-missing %*
 if errorlevel 1 (
     echo.
     echo ❌ [警告] 安裝或點火過程遇到異常，請檢查上述輸出記錄！

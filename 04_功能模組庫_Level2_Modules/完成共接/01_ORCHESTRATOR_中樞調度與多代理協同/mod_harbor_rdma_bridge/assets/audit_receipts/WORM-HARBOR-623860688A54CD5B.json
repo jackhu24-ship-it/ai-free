@@ -1,0 +1,9 @@
+{
+  "zdr_passes": "0xAA -> 0x55 -> 0x00",
+  "zdr_verified": true,
+  "residual_mb": 0.0,
+  "residue_mb": 0.0,
+  "residual_bytes": 0,
+  "worm_sha256": "623860688a54cd5b934fb68d3e1ea4e0280c56687afd2faabee99e93fdfc7567",
+  "worm_receipt_id": "WORM-HARBOR-623860688A54CD5B"
+}

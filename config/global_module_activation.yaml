@@ -3,14 +3,14 @@ generated_at: '2026-12-03 20:47:47'
 policy: Every canonical module has a unique module_id (0 duplicates) and zero-collision dedicated trigger phrases; broad category
   terms live in the quick domain index.
 totals:
-  modules: 192
-  unique_module_ids: 192
+  modules: 196
+  unique_module_ids: 196
   duplicate_ids_removed: 0
   trigger_collisions: 0
-  global_setting: 192
-  global_skill: 192
-  both: 192
-  implemented: 192
+  global_setting: 196
+  global_skill: 196
+  both: 196
+  implemented: 196
   init_stub_only: 0
   spec_only: 0
 modules:
@@ -18,7 +18,7 @@ modules:
   name: Mod Autocad Component Engine
   domain: CAD_DIGITAL_TWIN
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_AUTOCAD_COMPONENT_ENGINE
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\05_CAD_DIGITAL_TWIN_工程圖面與機構硬體\MOD_AUTOCAD_COMPONENT_ENGINE
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -33,7 +33,7 @@ modules:
   name: Mod Autocad Drawing Inspector
   domain: CAD_DIGITAL_TWIN
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_AUTOCAD_DRAWING_INSPECTOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\05_CAD_DIGITAL_TWIN_工程圖面與機構硬體\MOD_AUTOCAD_DRAWING_INSPECTOR
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -48,7 +48,7 @@ modules:
   name: Mod Autocad Routing
   domain: CAD_DIGITAL_TWIN
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_AUTOCAD_ROUTING
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\05_CAD_DIGITAL_TWIN_工程圖面與機構硬體\MOD_AUTOCAD_ROUTING
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -63,7 +63,7 @@ modules:
   name: Cad Modules
   domain: CAD_DIGITAL_TWIN
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\cad_modules
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\05_CAD_DIGITAL_TWIN_工程圖面與機構硬體\cad_modules
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -79,7 +79,7 @@ modules:
   name: Pg Mod Cad Sovereign Suite
   domain: CAD_DIGITAL_TWIN
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\PG_MOD_CAD_SOVEREIGN_SUITE
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\05_CAD_DIGITAL_TWIN_工程圖面與機構硬體\PG_MOD_CAD_SOVEREIGN_SUITE
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -95,7 +95,7 @@ modules:
   name: Mod Harness Engine
   domain: CAD_DIGITAL_TWIN
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_HARNESS_ENGINE
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\05_CAD_DIGITAL_TWIN_工程圖面與機構硬體\MOD_HARNESS_ENGINE
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -110,7 +110,7 @@ modules:
   name: Mod Kicad Eda Nexus
   domain: CAD_DIGITAL_TWIN
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_KICAD_EDA_NEXUS
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\05_CAD_DIGITAL_TWIN_工程圖面與機構硬體\MOD_KICAD_EDA_NEXUS
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -125,7 +125,7 @@ modules:
   name: Mod Solidworks Export Engine
   domain: CAD_DIGITAL_TWIN
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_SOLIDWORKS_EXPORT_ENGINE
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\05_CAD_DIGITAL_TWIN_工程圖面與機構硬體\MOD_SOLIDWORKS_EXPORT_ENGINE
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -140,7 +140,7 @@ modules:
   name: Mod Solidworks Parametric Engine
   domain: CAD_DIGITAL_TWIN
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_SOLIDWORKS_PARAMETRIC_ENGINE
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\05_CAD_DIGITAL_TWIN_工程圖面與機構硬體\MOD_SOLIDWORKS_PARAMETRIC_ENGINE
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -155,7 +155,7 @@ modules:
   name: Autocad Doc Vault
   domain: CAD_DIGITAL_TWIN
   tier: LEVEL-2-SIL-VERIFIED
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\autocad_doc_vault
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\05_CAD_DIGITAL_TWIN_工程圖面與機構硬體\autocad_doc_vault
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -188,7 +188,7 @@ modules:
   name: Industrial Agent Cad Hal Nexus
   domain: CAD_DIGITAL_TWIN
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\industrial_agent_cad_hal_nexus
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\05_CAD_DIGITAL_TWIN_工程圖面與機構硬體\industrial_agent_cad_hal_nexus
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -205,7 +205,7 @@ modules:
   name: Cad Layout Production Engine
   domain: CAD_DIGITAL_TWIN
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\cad_layout_production_engine
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\05_CAD_DIGITAL_TWIN_工程圖面與機構硬體\cad_layout_production_engine
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -221,7 +221,7 @@ modules:
   name: Ecad Mcad Hil Engine
   domain: CAD_DIGITAL_TWIN
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\ecad_mcad_hil_engine
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\05_CAD_DIGITAL_TWIN_工程圖面與機構硬體\ecad_mcad_hil_engine
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -237,7 +237,7 @@ modules:
   name: Kicad Hil Engine
   domain: CAD_DIGITAL_TWIN
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\kicad_hil_engine
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\05_CAD_DIGITAL_TWIN_工程圖面與機構硬體\kicad_hil_engine
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -252,7 +252,7 @@ modules:
   name: mod_cognitive_lingua_evolver
   domain: COGNITIVE_AUTONOMOUS_LEARNING
   tier: SS-TIER
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_cognitive_lingua_evolver
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\mod_cognitive_lingua_evolver
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -268,7 +268,7 @@ modules:
   name: M116 Autonomous Visual Servo Gimbal Hil
   domain: EDGE_PHYSICS
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\M116_Autonomous_Visual_Servo_Gimbal_HIL
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\M116_Autonomous_Visual_Servo_Gimbal_HIL
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -284,7 +284,7 @@ modules:
   name: Mod Embodied World Model Anchor
   domain: EDGE_PHYSICS
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_embodied_world_model_anchor
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\mod_embodied_world_model_anchor
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -314,7 +314,7 @@ modules:
   name: Mod Vehicle Interface
   domain: EDGE_PHYSICS
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_vehicle_interface
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\mod_vehicle_interface
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -329,7 +329,7 @@ modules:
   name: Physical World Vjepa
   domain: EDGE_PHYSICS
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\physical_world_vjepa
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\physical_world_vjepa
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -345,7 +345,7 @@ modules:
   name: Turbo Vla Edge
   domain: EDGE_PHYSICS
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\turbo_vla_edge
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\turbo_vla_edge
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -361,7 +361,7 @@ modules:
   name: Cosmos Physical Sandbox
   domain: EDGE_PHYSICS
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\cosmos_physical_sandbox
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\cosmos_physical_sandbox
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -377,7 +377,7 @@ modules:
   name: Thermal Radiation Shield
   domain: EDGE_PHYSICS
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\thermal_radiation_shield
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\thermal_radiation_shield
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -393,7 +393,7 @@ modules:
   name: Embodied World Model
   domain: EDGE_PHYSICS
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\embodied_world_model
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\embodied_world_model
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -408,7 +408,7 @@ modules:
   name: Mod 39 Wam Physics
   domain: EDGE_PHYSICS
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_39_WAM_PHYSICS
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\MOD_39_WAM_PHYSICS
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -424,7 +424,7 @@ modules:
   name: Real Hardware Hil
   domain: EDGE_PHYSICS
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\real_hardware_hil
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\real_hardware_hil
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -440,7 +440,7 @@ modules:
   name: Mod 45 Vehicle Interface
   domain: EDGE_PHYSICS
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_45_VEHICLE_INTERFACE
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\MOD_45_VEHICLE_INTERFACE
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -455,7 +455,7 @@ modules:
   name: Vehicle Can Emc Hil
   domain: EDGE_PHYSICS
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\vehicle_can_emc_hil
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\vehicle_can_emc_hil
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -471,7 +471,7 @@ modules:
   name: Hil Tribrain Mcp V2
   domain: EDGE_PHYSICS
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\hil_tribrain_mcp_v2
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\hil_tribrain_mcp_v2
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -487,7 +487,7 @@ modules:
   name: Robotics Ecosystem 2049
   domain: EDGE_PHYSICS
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\robotics_ecosystem_2049
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\robotics_ecosystem_2049
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -519,7 +519,7 @@ modules:
   name: Masyaf Execution Counter & XPBD Shockwave Kernel
   domain: EDGE_PHYSICS
   tier: LEVEL-2
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_masyaf_execution_counter
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\mod_masyaf_execution_counter
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -537,7 +537,7 @@ modules:
   name: Arduino Can Bridge
   domain: EDGE_PHYSICS
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\arduino_can_bridge
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\arduino_can_bridge
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -553,7 +553,7 @@ modules:
   name: Embodied Synapse Engine
   domain: EDGE_PHYSICS
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\embodied_synapse_engine
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\embodied_synapse_engine
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -569,7 +569,7 @@ modules:
   name: Physical Actuated Autonomy
   domain: EDGE_PHYSICS
   tier: LEVEL-2-NEURO-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\physical_actuated_autonomy
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\physical_actuated_autonomy
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -585,7 +585,7 @@ modules:
   name: Physics Lora Healing
   domain: EDGE_PHYSICS
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\physics_lora_healing
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\physics_lora_healing
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -601,7 +601,7 @@ modules:
   name: Pmsm Motor Foc Engine
   domain: EDGE_PHYSICS
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\pmsm_motor_foc_engine
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\pmsm_motor_foc_engine
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -617,7 +617,7 @@ modules:
   name: Sensor Cosmos Dream
   domain: EDGE_PHYSICS
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\sensor_cosmos_dream
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\sensor_cosmos_dream
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -633,7 +633,7 @@ modules:
   name: Thermal Loop Engine
   domain: EDGE_PHYSICS
   tier: LEVEL-2-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\thermal_loop_engine
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\thermal_loop_engine
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -665,7 +665,7 @@ modules:
   name: Mod 74 Macro Topology Compactor
   domain: FACTORY_KNOWLEDGE
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_74_macro_topology_compactor
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\mod_74_macro_topology_compactor
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -680,7 +680,7 @@ modules:
   name: Mod Spec First Generator
   domain: FACTORY_KNOWLEDGE
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_spec_first_generator
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\mod_spec_first_generator
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -695,7 +695,7 @@ modules:
   name: Skill Distiller Reverse Learning
   domain: FACTORY_KNOWLEDGE
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\skill_distiller_reverse_learning
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\skill_distiller_reverse_learning
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -711,7 +711,7 @@ modules:
   name: Module Sovereign Fabricator
   domain: FACTORY_KNOWLEDGE
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\module_sovereign_fabricator
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\module_sovereign_fabricator
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -727,7 +727,7 @@ modules:
   name: S Tier Report Engine
   domain: FACTORY_KNOWLEDGE
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\s_tier_report_engine
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\s_tier_report_engine
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -742,7 +742,7 @@ modules:
   name: Mod 73 Pitch Engine
   domain: HUD_PITCH_PROVOST
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_73_pitch_engine
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\mod_73_pitch_engine
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -757,7 +757,7 @@ modules:
   name: Mod Ai Music Video Pipeline
   domain: HUD_PITCH_PROVOST
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_ai_music_video_pipeline
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\mod_ai_music_video_pipeline
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -772,7 +772,7 @@ modules:
   name: Cinema Extension
   domain: HUD_PITCH_PROVOST
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\cinema_extension
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\cinema_extension
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -788,7 +788,7 @@ modules:
   name: Mod Teleprompter 3D
   domain: HUD_PITCH_PROVOST
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_teleprompter_3d
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\mod_teleprompter_3d
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -803,7 +803,7 @@ modules:
   name: Mod Typography Bridge
   domain: HUD_PITCH_PROVOST
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_typography_bridge
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\mod_typography_bridge
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -819,7 +819,7 @@ modules:
   name: Mod Video Render Engine
   domain: HUD_PITCH_PROVOST
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_VIDEO_RENDER_ENGINE
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\MOD_VIDEO_RENDER_ENGINE
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -834,7 +834,7 @@ modules:
   name: m_cinematic_blossom_pruning_wisdom
   domain: HUD_PITCH_PROVOST
   tier: SS-TIER
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\M_Cinematic_Blossom_Pruning_Wisdom
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\M_Cinematic_Blossom_Pruning_Wisdom
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -849,7 +849,7 @@ modules:
   name: m_cinematic_custom_scene
   domain: HUD_PITCH_PROVOST
   tier: SS-TIER
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\M_Cinematic_Custom_Scene
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\M_Cinematic_Custom_Scene
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -864,7 +864,7 @@ modules:
   name: Web 3D Cinema Director
   domain: HUD_PITCH_PROVOST
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\web_3d_cinema_director
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\web_3d_cinema_director
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -880,7 +880,7 @@ modules:
   name: Web 3D Cinema Packaging
   domain: HUD_PITCH_PROVOST
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\web_3d_cinema_packaging
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\web_3d_cinema_packaging
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -896,7 +896,7 @@ modules:
   name: Sovereign Devsec Cinema Ss
   domain: HUD_PITCH_PROVOST
   tier: SS-TIER
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\sovereign_devsec_cinema_ss
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\sovereign_devsec_cinema_ss
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -912,7 +912,7 @@ modules:
   name: Mod 47 Telemetry Dashboard
   domain: HUD_PITCH_PROVOST
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_47_TELEMETRY_DASHBOARD
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\MOD_47_TELEMETRY_DASHBOARD
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -928,7 +928,7 @@ modules:
   name: ppt_layout_sanitizer
   domain: HUD_PITCH_PROVOST
   tier: S-TIER-ASIL-D-ZDR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\ppt_layout_sanitizer
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\ppt_layout_sanitizer
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -944,7 +944,7 @@ modules:
   name: Mission Dashboard
   domain: HUD_PITCH_PROVOST
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mission_dashboard
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\mission_dashboard
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -960,7 +960,7 @@ modules:
   name: Pitch Engine
   domain: HUD_PITCH_PROVOST
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\pitch_engine
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\pitch_engine
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -975,7 +975,7 @@ modules:
   name: Teleprompter Streamer
   domain: HUD_PITCH_PROVOST
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\teleprompter_streamer
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\teleprompter_streamer
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -991,7 +991,7 @@ modules:
   name: Unified Mission Command Dashboard
   domain: HUD_PITCH_PROVOST
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\unified_mission_command_dashboard
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\unified_mission_command_dashboard
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1007,7 +1007,7 @@ modules:
   name: Sovereign 60FPS Video Storyboard, Vector Forensics Renderer, and 80% Title-Safe Typography Gate
   domain: HUD_PITCH_PROVOST
   tier: SS-TIER
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\aftermath_demo_video_engine
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\aftermath_demo_video_engine
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1039,7 +1039,7 @@ modules:
   name: mod_blossom_pruning_wisdom
   domain: HUD_PITCH_PROVOST
   tier: SS-TIER
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_blossom_pruning_wisdom
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\mod_blossom_pruning_wisdom
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1054,7 +1054,7 @@ modules:
   name: mod_space_ai_infomotion_learner
   domain: INFOMOTION_SPACE_THERMAL_ENGINE
   tier: SS-TIER-ULTIMATE
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_space_ai_infomotion_learner
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\mod_space_ai_infomotion_learner
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1070,7 +1070,7 @@ modules:
   name: M112 Bilateral Force Safety Fuse
   domain: ORCHESTRATOR
   tier: LEVEL2-ASIL-D
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\M112_Bilateral_Force_Safety_Fuse
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\M112_Bilateral_Force_Safety_Fuse
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1085,7 +1085,7 @@ modules:
   name: M115 Sovereign Omni Aegis
   domain: ORCHESTRATOR
   tier: SS-TIER
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\M115_Sovereign_Omni_Aegis
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\M115_Sovereign_Omni_Aegis
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1101,7 +1101,7 @@ modules:
   name: Mod 4D Spatial Anchor
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_4d_spatial_anchor
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\mod_4d_spatial_anchor
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1116,7 +1116,7 @@ modules:
   name: Mod 72 Rapid Strike
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_72_rapid_strike
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\mod_72_rapid_strike
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1131,7 +1131,7 @@ modules:
   name: Mod 75 Provost Marshal
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_75_provost_marshal
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\mod_75_provost_marshal
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1161,7 +1161,7 @@ modules:
   name: Mod Adversarial Swarm Injection
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_adversarial_swarm_injection
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\mod_adversarial_swarm_injection
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1191,7 +1191,7 @@ modules:
   name: Mod Agentic Swarm Sre
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_agentic_swarm_sre
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\mod_agentic_swarm_sre
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1206,7 +1206,7 @@ modules:
   name: Mod Agentic Synthesizer
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_agentic_synthesizer
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\mod_agentic_synthesizer
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1221,7 +1221,7 @@ modules:
   name: Mod Agent Desktop Ax Core
   domain: ORCHESTRATOR
   tier: SS-TIER
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_agent_desktop_ax_core
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\mod_agent_desktop_ax_core
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1252,7 +1252,7 @@ modules:
   name: Mod Alexa Mcp Server
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_alexa_mcp_server
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\mod_alexa_mcp_server
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1267,7 +1267,7 @@ modules:
   name: Mod Amd Rag Nexus Core
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_amd_rag_nexus_core
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\mod_amd_rag_nexus_core
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1282,7 +1282,7 @@ modules:
   name: Mod Arc Prize Agi3 Engine
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_arc_prize_agi3_engine
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\mod_arc_prize_agi3_engine
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1297,7 +1297,7 @@ modules:
   name: Mod Autonomous Hackathon Director
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_autonomous_hackathon_director
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\mod_autonomous_hackathon_director
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1327,7 +1327,7 @@ modules:
   name: Mod Chi Bench Healthcare Agent
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_chi_bench_healthcare_agent
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\mod_chi_bench_healthcare_agent
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1343,7 +1343,7 @@ modules:
   name: Mod Chrono Predictive Shield
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_chrono_predictive_shield
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\mod_chrono_predictive_shield
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1358,7 +1358,7 @@ modules:
   name: Mod Cognitive Evolution 40
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_cognitive_evolution_40
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\mod_cognitive_evolution_40
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1374,7 +1374,7 @@ modules:
   name: Mod Cortensor Agentic Sdk
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_cortensor_agentic_sdk
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\mod_cortensor_agentic_sdk
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1390,7 +1390,7 @@ modules:
   name: Mod Cross Domain Synthesis Engine
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_CROSS_DOMAIN_SYNTHESIS_ENGINE
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\MOD_CROSS_DOMAIN_SYNTHESIS_ENGINE
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1405,7 +1405,7 @@ modules:
   name: Mod Env Chassis Bus
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_ENV_CHASSIS_BUS
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\MOD_ENV_CHASSIS_BUS
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1420,7 +1420,7 @@ modules:
   name: Mod Fused Kernel Core
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_FUSED_KERNEL_CORE
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\MOD_FUSED_KERNEL_CORE
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1435,7 +1435,7 @@ modules:
   name: Mod Gemma4 Coding Agent
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_gemma4_coding_agent
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\mod_gemma4_coding_agent
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1450,7 +1450,7 @@ modules:
   name: Mod Global No1 Supremacy
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_global_no1_supremacy
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\mod_global_no1_supremacy
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1480,7 +1480,7 @@ modules:
   name: Mod Llm Fingerprint Classifier
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_llm_fingerprint_classifier
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\mod_llm_fingerprint_classifier
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1495,7 +1495,7 @@ modules:
   name: Mod Mozilla Otari Gateway
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_mozilla_otari_gateway
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\mod_mozilla_otari_gateway
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1510,7 +1510,7 @@ modules:
   name: Mod Neural Gravity Manifold
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_neural_gravity_manifold
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\mod_neural_gravity_manifold
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1525,7 +1525,7 @@ modules:
   name: Mod Omni Contest Creative Engine
   domain: ORCHESTRATOR
   tier: SS-TIER
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_OMNI_CONTEST_CREATIVE_ENGINE
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\MOD_OMNI_CONTEST_CREATIVE_ENGINE
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1540,7 +1540,7 @@ modules:
   name: Phantom Omni Hand
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\phantom_omni_hand
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\phantom_omni_hand
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1556,7 +1556,7 @@ modules:
   name: Mod Operation Sovereign Dominion
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_operation_sovereign_dominion
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\mod_operation_sovereign_dominion
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1572,7 +1572,7 @@ modules:
   name: Mod Phantom Sovereign Apex Ss
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_PHANTOM_SOVEREIGN_APEX_SS
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\MOD_PHANTOM_SOVEREIGN_APEX_SS
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1587,7 +1587,7 @@ modules:
   name: Mod Pipeline Dual Stream
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_pipeline_dual_stream
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\mod_pipeline_dual_stream
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1602,7 +1602,7 @@ modules:
   name: Mod Pure Rl Adversarial Swarm
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_pure_rl_adversarial_swarm
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\mod_pure_rl_adversarial_swarm
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1617,7 +1617,7 @@ modules:
   name: Mod Quantum Circuit Compiler
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_quantum_circuit_compiler
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\mod_quantum_circuit_compiler
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1632,7 +1632,7 @@ modules:
   name: Mod Quantum Swarm Router
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_quantum_swarm_router
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\mod_quantum_swarm_router
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1647,7 +1647,7 @@ modules:
   name: Mod Solana Dvp Fsm
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_solana_dvp_fsm
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\mod_solana_dvp_fsm
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1662,7 +1662,7 @@ modules:
   name: Mod Splunk Telemetry Bridge
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_SPLUNK_TELEMETRY_BRIDGE
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\MOD_SPLUNK_TELEMETRY_BRIDGE
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1677,7 +1677,7 @@ modules:
   name: Mod Synapse Quantum Entanglement
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_synapse_quantum_entanglement
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\mod_synapse_quantum_entanglement
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1692,7 +1692,7 @@ modules:
   name: Mod Telemetry Vram Guard
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_TELEMETRY_VRAM_GUARD
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\MOD_TELEMETRY_VRAM_GUARD
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1707,7 +1707,7 @@ modules:
   name: Mod Tensor Fusion Vortex
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_tensor_fusion_vortex
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\mod_tensor_fusion_vortex
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1722,7 +1722,7 @@ modules:
   name: Mod Terrain Flora Dyn
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_TERRAIN_FLORA_DYN
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\MOD_TERRAIN_FLORA_DYN
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1738,7 +1738,7 @@ modules:
   name: Mod Test Time Compute Router
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_test_time_compute_router
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\mod_test_time_compute_router
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1753,7 +1753,7 @@ modules:
   name: Mod Titanpay Core
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_titanpay_core
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\mod_titanpay_core
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1768,7 +1768,7 @@ modules:
   name: Mod Typesetting Scroll
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_typesetting_scroll
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\mod_typesetting_scroll
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1784,7 +1784,7 @@ modules:
   name: Sovereign Cns Charter Bootloader
   domain: ORCHESTRATOR
   tier: P0-SOVEREIGN-CONSTITUTION
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\sovereign_cns_charter_bootloader
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\sovereign_cns_charter_bootloader
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1800,7 +1800,7 @@ modules:
   name: Force Tactile Sandbox
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\force_tactile_sandbox
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\force_tactile_sandbox
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1816,7 +1816,7 @@ modules:
   name: Spatial Vision Eye
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\spatial_vision_eye
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\spatial_vision_eye
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1832,7 +1832,7 @@ modules:
   name: Hybrid Token Swarm
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\hybrid_token_swarm
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\hybrid_token_swarm
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1848,7 +1848,7 @@ modules:
   name: Global Macro Integration
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\global_macro_integration
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\global_macro_integration
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1864,7 +1864,7 @@ modules:
   name: Abudhabi Health Edge Guard
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\abudhabi_health_edge_guard
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\abudhabi_health_edge_guard
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1880,7 +1880,7 @@ modules:
   name: Mod Mold Engine
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_MOLD_ENGINE
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\05_CAD_DIGITAL_TWIN_工程圖面與機構硬體\MOD_MOLD_ENGINE
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1895,7 +1895,7 @@ modules:
   name: Autonomous Self Play Evolver
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\autonomous_self_play_evolver
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\autonomous_self_play_evolver
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1911,7 +1911,7 @@ modules:
   name: Dynamic Interactive Diagram & 4K Billboard Pro Studio Engine
   domain: ORCHESTRATOR
   tier: SS-TIER
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\dynamic_diagram_engine
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\dynamic_diagram_engine
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1927,7 +1927,7 @@ modules:
   name: Mod Opto Electro Coupling
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_OPTO_ELECTRO_COUPLING
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\MOD_OPTO_ELECTRO_COUPLING
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1943,7 +1943,7 @@ modules:
   name: Pose Prior Control Engine
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\pose_prior_control_engine
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\pose_prior_control_engine
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1959,7 +1959,7 @@ modules:
   name: Mod Atmos Phys Field
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_ATMOS_PHYS_FIELD
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\MOD_ATMOS_PHYS_FIELD
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1975,7 +1975,7 @@ modules:
   name: Sovereign Ai Autonomy
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\sovereign_ai_autonomy
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\sovereign_ai_autonomy
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -1991,7 +1991,7 @@ modules:
   name: Mod 40 Ternary Kernel
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_40_TERNARY_KERNEL
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\MOD_40_TERNARY_KERNEL
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2007,7 +2007,7 @@ modules:
   name: Mod 41 Rlvr Reasoner
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_41_RLVR_REASONER
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\MOD_41_RLVR_REASONER
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2023,7 +2023,7 @@ modules:
   name: Sovereign Ssot Crossing
   domain: ORCHESTRATOR
   tier: SS-TIER
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\sovereign_ssot_crossing
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\sovereign_ssot_crossing
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2039,7 +2039,7 @@ modules:
   name: Global Hackathon Auto Submission Matrix
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\global_hackathon_auto_submission_matrix
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\global_hackathon_auto_submission_matrix
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2055,7 +2055,7 @@ modules:
   name: M320 Chloe Context Dub
   domain: ORCHESTRATOR
   tier: LEVEL-2-SIL-VERIFIED
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\M320_CHLOE_CONTEXT_DUB
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\M320_CHLOE_CONTEXT_DUB
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2071,7 +2071,7 @@ modules:
   name: Stateless Anti Overload Guard
   domain: ORCHESTRATOR
   tier: V3-SS-ASIL-D-TMR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\stateless_anti_overload_guard
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\stateless_anti_overload_guard
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2088,7 +2088,7 @@ modules:
   name: 4D Spatiotemporal Anchor
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\4d_spatiotemporal_anchor
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\4d_spatiotemporal_anchor
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2105,7 +2105,7 @@ modules:
   name: Singularity Ax Nerve Bridge
   domain: ORCHESTRATOR
   tier: v5.0-SINGULARITY-STAGE1
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\singularity_ax_nerve_bridge
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\singularity_ax_nerve_bridge
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2121,7 +2121,7 @@ modules:
   name: Singularity Nocturnal Dream Daemon
   domain: ORCHESTRATOR
   tier: v5.0-SINGULARITY-STAGE2
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\singularity_nocturnal_dream_daemon
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\singularity_nocturnal_dream_daemon
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2137,7 +2137,7 @@ modules:
   name: Colosseum Codex Nexus
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\colosseum_codex_nexus
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\colosseum_codex_nexus
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2154,7 +2154,7 @@ modules:
   name: Fde Hybrid Qnx Nexus
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\fde_hybrid_qnx_nexus
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\fde_hybrid_qnx_nexus
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2170,7 +2170,7 @@ modules:
   name: Kk2049 Super Individual Nexus
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\kk2049_super_individual_nexus
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\kk2049_super_individual_nexus
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2186,7 +2186,7 @@ modules:
   name: Agent Fullstack Nexus
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\agent_fullstack_nexus
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\agent_fullstack_nexus
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2202,7 +2202,7 @@ modules:
   name: Nexus Five Pillar Fusion
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\nexus_five_pillar_fusion
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\nexus_five_pillar_fusion
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2218,7 +2218,7 @@ modules:
   name: Autonomous Tool Genesis
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\autonomous_tool_genesis
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\autonomous_tool_genesis
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2234,7 +2234,7 @@ modules:
   name: Adversarial Dreaming Engine
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\adversarial_dreaming_engine
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\adversarial_dreaming_engine
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2266,7 +2266,7 @@ modules:
   name: Auto Submit
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\auto_submit
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\auto_submit
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2282,7 +2282,7 @@ modules:
   name: Autonomous Agent Swarm War Room
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\autonomous_agent_swarm_war_room
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\autonomous_agent_swarm_war_room
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2298,7 +2298,7 @@ modules:
   name: Autonomous Commerce Node
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\autonomous_commerce_node
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\autonomous_commerce_node
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2314,7 +2314,7 @@ modules:
   name: Autonomous Organism
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\autonomous_organism
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\autonomous_organism
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2330,7 +2330,7 @@ modules:
   name: Certification Artifact Generator
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\certification_artifact_generator
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\certification_artifact_generator
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2347,7 +2347,7 @@ modules:
   name: Certified Chassis Ecu
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\certified_chassis_ecu
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\certified_chassis_ecu
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2364,7 +2364,7 @@ modules:
   name: Pg-Mod-Circuit-Analyst
   domain: ORCHESTRATOR
   tier: LEVEL-2-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\PG-MOD-CIRCUIT-ANALYST
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\PG-MOD-CIRCUIT-ANALYST
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2380,7 +2380,7 @@ modules:
   name: Phantom Evolution Suite
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\phantom_evolution_suite
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\phantom_evolution_suite
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2396,7 +2396,7 @@ modules:
   name: Flagship Drive By Wire Ccu
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\flagship_drive_by_wire_ccu
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\flagship_drive_by_wire_ccu
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2412,7 +2412,7 @@ modules:
   name: Humanoid Diffusion Policy
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\humanoid_diffusion_policy
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\humanoid_diffusion_policy
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2428,7 +2428,7 @@ modules:
   name: Humanoid Safety Cage
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\humanoid_safety_cage
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\humanoid_safety_cage
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2444,7 +2444,7 @@ modules:
   name: Mod Hw Interceptor
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\MOD_HW_INTERCEPTOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\MOD_HW_INTERCEPTOR
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2460,7 +2460,7 @@ modules:
   name: Lora Hot Swap Engine
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\lora_hot_swap_engine
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\lora_hot_swap_engine
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2476,7 +2476,7 @@ modules:
   name: Master Sovereign Project
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\master_sovereign_project
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\master_sovereign_project
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2492,7 +2492,7 @@ modules:
   name: Neural Feedback Synapse
   domain: ORCHESTRATOR
   tier: LEVEL-2-AFFERENT-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\neural_feedback_synapse
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\neural_feedback_synapse
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2508,7 +2508,7 @@ modules:
   name: Phys Bms Engine
   domain: ORCHESTRATOR
   tier: LEVEL-2-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\phys_bms_engine
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\phys_bms_engine
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2524,7 +2524,7 @@ modules:
   name: Physical Quad Titan
   domain: ORCHESTRATOR
   tier: LEVEL-2-TITAN-SUBSYSTEM
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\physical_quad_titan
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\physical_quad_titan
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2540,7 +2540,7 @@ modules:
   name: Pg-Mod-Physical-Foundation
   domain: ORCHESTRATOR
   tier: LEVEL-2-SUBSYSTEM
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\PG-MOD-PHYSICAL-FOUNDATION
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\PG-MOD-PHYSICAL-FOUNDATION
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2555,7 +2555,7 @@ modules:
   name: Product Modular Edc
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\product_modular_edc
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\05_CAD_DIGITAL_TWIN_工程圖面與機構硬體\product_modular_edc
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2571,7 +2571,7 @@ modules:
   name: Rust Spinal Foc Firmware
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\rust_spinal_foc_firmware
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\rust_spinal_foc_firmware
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2587,7 +2587,7 @@ modules:
   name: Sampler Engine
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\sampler_engine
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\sampler_engine
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2602,7 +2602,7 @@ modules:
   name: Sovereign Forge Nexus
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\sovereign_forge_nexus
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\sovereign_forge_nexus
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2618,7 +2618,7 @@ modules:
   name: Phantom Unified Grid Core
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\phantom_unified_grid_core
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\phantom_unified_grid_core
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2634,7 +2634,7 @@ modules:
   name: Phantom Ss Nexus Genesis
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\phantom_ss_nexus_genesis
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\phantom_ss_nexus_genesis
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2650,7 +2650,7 @@ modules:
   name: State Queue Daemon
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\state_queue_daemon
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\state_queue_daemon
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2666,7 +2666,7 @@ modules:
   name: Super Autonomous Agent
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\super_autonomous_agent
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\super_autonomous_agent
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2682,7 +2682,7 @@ modules:
   name: Swarm War Room
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\swarm_war_room
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\swarm_war_room
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2698,7 +2698,7 @@ modules:
   name: Tri Brain Nexus
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\tri_brain_nexus
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\tri_brain_nexus
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2714,7 +2714,7 @@ modules:
   name: Vibra Fatigue Engine
   domain: ORCHESTRATOR
   tier: LEVEL-2-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\vibra_fatigue_engine
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\vibra_fatigue_engine
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2730,7 +2730,7 @@ modules:
   name: Pg Sram Int8 Attention
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\pg_sram_int8_attention
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\pg_sram_int8_attention
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2745,7 +2745,7 @@ modules:
   name: Pg Twin Virtual Dyno
   domain: ORCHESTRATOR
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\pg_twin_virtual_dyno
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\pg_twin_virtual_dyno
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2760,7 +2760,7 @@ modules:
   name: Quantum Router
   domain: ORCHESTRATOR
   tier: LEVEL-2
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\quantum_router
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\quantum_router
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2775,7 +2775,7 @@ modules:
   name: Role Gate Sentinel
   domain: ORCHESTRATOR
   tier: LEVEL-2
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\role_gate_sentinel
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\role_gate_sentinel
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2790,7 +2790,7 @@ modules:
   name: Tensor Vortex
   domain: ORCHESTRATOR
   tier: LEVEL-2
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\tensor_vortex
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\tensor_vortex
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2805,7 +2805,7 @@ modules:
   name: Mod 75 Lint And Schema Auditor
   domain: ZDR_GOVERNANCE
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_75_lint_and_schema_auditor
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\mod_75_lint_and_schema_auditor
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2835,7 +2835,7 @@ modules:
   name: Mod Governance Zdr
   domain: ZDR_GOVERNANCE
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_governance_zdr
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\mod_governance_zdr
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2851,7 +2851,7 @@ modules:
   name: Mod Zdr Hard Isolation 2.0
   domain: ZDR_GOVERNANCE
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_zdr_hard_isolation_2.0
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\mod_zdr_hard_isolation_2.0
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2867,7 +2867,7 @@ modules:
   name: Mod Zero Day Zero Residual Cloak
   domain: ZDR_GOVERNANCE
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\mod_zero_day_zero_residual_cloak
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\mod_zero_day_zero_residual_cloak
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2882,7 +2882,7 @@ modules:
   name: Agent Vigil Guard
   domain: ZDR_GOVERNANCE
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\agent_vigil_guard
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\agent_vigil_guard
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2898,7 +2898,7 @@ modules:
   name: Lattice Crypto Guard
   domain: ZDR_GOVERNANCE
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\lattice_crypto_guard
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\lattice_crypto_guard
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2914,7 +2914,7 @@ modules:
   name: Zero Cost Token Router
   domain: ZDR_GOVERNANCE
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\zero_cost_token_router
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\zero_cost_token_router
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2931,7 +2931,7 @@ modules:
   name: Singularity Pyo3 Zerocopy Core
   domain: ZDR_GOVERNANCE
   tier: v5.0-SINGULARITY-COMPLETE
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\singularity_pyo3_zerocopy_core
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\singularity_pyo3_zerocopy_core
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2947,7 +2947,7 @@ modules:
   name: Byzantine Lattice Mesh
   domain: ZDR_GOVERNANCE
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\byzantine_lattice_mesh
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\byzantine_lattice_mesh
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2964,7 +2964,7 @@ modules:
   name: Puf Trust Engine
   domain: ZDR_GOVERNANCE
   tier: LEVEL-2-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\puf_trust_engine
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\puf_trust_engine
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2980,7 +2980,7 @@ modules:
   name: Rust Zero Copy Llm
   domain: ZDR_GOVERNANCE
   tier: LEVEL-2-SOVEREIGN-OPERATOR
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\rust_zero_copy_llm
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\rust_zero_copy_llm
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -2996,7 +2996,7 @@ modules:
   name: Zdr V2
   domain: ZDR_GOVERNANCE
   tier: LEVEL-2
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\zdr_v2
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\zdr_v2
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -3011,7 +3011,7 @@ modules:
   name: Zero Day Cloak
   domain: ZDR_GOVERNANCE
   tier: LEVEL-2
-  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\zero_day_cloak
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\zero_day_cloak
   global_setting: true
   global_skill: true
   activation_mode: BOTH
@@ -3022,4 +3022,86 @@ modules:
   usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
   implementation_status: IMPLEMENTED
   code_file_count: 8
+- module_id: MOD_ANALOG_FEEDBACK_STABILIZER_V2_SS
+  name: Analog Feedback Stabilizer V2-SS
+  domain: EDGE_PHYSICS
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\MOD_ANALOG_FEEDBACK_STABILIZER_V2_SS
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-analog-feedback-stabilizer
+  trigger_phrases:
+  - MOD_ANALOG_FEEDBACK_STABILIZER_V2_SS
+  - 類比回授
+  - 回授穩定
+  - 相位裕度
+  - 米勒電容
+  - 靜態工作點
+  - 感測器前級
+  - analog feedback
+  - phase margin
+  usage_when: 要計算兩極點回授閉迴路增益、主極點、米勒倍率或相位裕度、穩定感測器前級時
+  implementation_status: IMPLEMENTED
+  code_file_count: 20
+- module_id: MOD_REMOTION_HEADLESS_RENDER
+  name: Deterministic Headless Render V3-SS
+  domain: HUD_PITCH_PROVOST
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\MOD_REMOTION_HEADLESS_RENDER
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-remotion-headless-render
+  trigger_phrases:
+  - MOD_REMOTION_HEADLESS_RENDER
+  - 無頭渲染
+  - 參數化影片
+  - JSON轉影片
+  - 逐格截圖
+  - ffprobe驗幀
+  - 安全區像素檢查
+  - headless render
+  - remotion render
+  usage_when: 要確定性逐格渲染、JSON 參數化影片、ffprobe 驗幀或安全區像素檢查時
+  implementation_status: IMPLEMENTED
+  code_file_count: 24
+- module_id: MOD_UNIFIED_CAD_OMNI_ENGINE
+  name: Unified CAD Omni Engine (3-Track)
+  domain: CAD_DIGITAL_TWIN
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\05_CAD_DIGITAL_TWIN_工程圖面與機構硬體\MOD_UNIFIED_CAD_OMNI_ENGINE
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-unified-cad-omni-engine
+  trigger_phrases:
+  - MOD_UNIFIED_CAD_OMNI_ENGINE
+  - 整合CAD
+  - 三軌CAD
+  - DXF加GLB
+  - 零件轉檔三軌
+  - CAD實話狀態
+  usage_when: 要把一份任務合約同時走 DXF / SolidWorks / glTF 三條路線並取得誠實可用性回報時
+  implementation_status: IMPLEMENTED
+  code_file_count: 26
+- module_id: mod_ai_hallucination_guard_v3_ss
+  name: Zero-LLM Hallucination Guard V3-SS
+  domain: ZDR_GOVERNANCE
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\mod_ai_hallucination_guard_v3_ss
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-ai-hallucination-guard-v3-ss
+  trigger_phrases:
+  - mod_ai_hallucination_guard_v3_ss
+  - 幻覺防護
+  - 幻覺診斷
+  - 事實查核
+  - 幻覺閘門
+  - hallucination guard
+  usage_when: 要以零 LLM 確定性方法攔截幻覺、做事實查核與拒答閘門時
+  implementation_status: IMPLEMENTED
+  code_file_count: 26
 deduplicated_legacy_drawers: []

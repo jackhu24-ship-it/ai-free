@@ -1,0 +1,26 @@
+{
+  "module_id": "PG-MOD-93-POE-NET-SENTINEL",
+  "legacy_alias": "PG-MOD-49-POE-NET-SENTINEL-V3-SS",
+  "tier": "V3-SS-ASIL-D-TMR",
+  "status": "HITL_8PCT_LOCKED",
+  "worm_sha256": "fe23f8ad9a0feec1bdce487b46e923956e46414b4596b10dc8e393d4ad86ddd1",
+  "latency_us": 2.9,
+  "poe_total_w": 82.06,
+  "poe_utilization_pct": 68.38,
+  "budget_damped": true,
+  "rate_degraded_ports": 1,
+  "vram_voted_gb": 22.0,
+  "tmr_healed": false,
+  "fatigue_d": 0.0236,
+  "damped": false,
+  "pre_meltdown_reconfig": false,
+  "hitl_8pct_locked": true,
+  "usda_artifact": "out/hitl.usda",
+  "fmeda": {
+    "spfm_pct": 99.42,
+    "lfm_pct": 94.15,
+    "pmhf_fit": 4.8
+  },
+  "residual_memory_mb": 0.0,
+  "timestamp_utc": "2026-12-06T17:31:08Z"
+}

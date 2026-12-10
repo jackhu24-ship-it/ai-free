@@ -1,0 +1,14 @@
+{
+  "module_id": "PG-MOD-95-LOCAL-STUDIO-SUITE",
+  "timestamp": "2026-12-07T14:45:45Z",
+  "zdr_passes": 3,
+  "zdr_sequence": "0xAA -> 0x55 -> 0x00",
+  "residual_memory_mb": 0.0,
+  "worm_sha256": "83550b362144044598270549f8aadc43990ebb0a39da5cc8970ac3b1cdd03303",
+  "result": {
+    "engine": "voicestudio",
+    "status": "BLOCKED_BY_GUARD",
+    "reason": "BLOCKED: VoiceStudio default weights are NON-COMMERCIAL. Set commercial_license_verified=True only with licensed weights.",
+    "damping_applied": 1.0
+  }
+}

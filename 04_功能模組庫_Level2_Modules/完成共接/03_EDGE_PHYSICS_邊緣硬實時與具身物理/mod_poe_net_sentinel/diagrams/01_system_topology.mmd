@@ -1,0 +1,9 @@
+graph TD
+    A["AI Agent / MCP Client"] <-->|"JSON-RPC 2.0 Stdio"| B["Phase 1: 25kOhm PD Check & VLAN Isolation"]
+    B --> C["Phase 2: 120W PoE Budget & <=100m Cable Arbitrator"]
+    C --> D["Phase 3: TMR 3-Ch Voter + Miner S^3 Hysteresis"]
+    D --> E{"Budget >= 96W or D >= 0.70?"}
+    E -->|"Yes"| F["1.35x Port Power Damping / Shedding"]
+    E -->|"VRAM >= 50GB"| G["Hard Circuit Breaker E-STOP"]
+    D -->|"Confidence < 0.95"| H["8% Sovereign Gate: HITL_8PCT_LOCKED + .usda"]
+    D -->|"Nominal"| I["Export Rack .usda -> Scrub IP/MAC -> 3-Pass ZDR"]

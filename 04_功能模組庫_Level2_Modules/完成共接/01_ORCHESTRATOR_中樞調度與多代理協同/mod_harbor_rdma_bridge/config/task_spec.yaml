@@ -1,0 +1,71 @@
+module_id: PG-MOD-104-HARBOR-RDMA-BRIDGE
+short_name: mod_harbor_rdma_bridge
+version: v2.0-SS
+tier: SS-TIER
+domain: ORCHESTRATOR
+backend_priority:
+  - METAL_MLX
+  - REFERENCE_CPU
+fabric:
+  family: Thunderbolt 5
+  symmetric_gbps: 80.0
+  boost_gbps: 120.0
+  mtu_bytes: 4096
+  max_ranks: 8
+  hop_latency_us: 18.0
+model_defaults:
+  params_b: 30.0
+  layers: 80
+  hidden_dim: 8192
+  kv_tokens: 2048
+  tokens_per_step: 1
+phases:
+  - id: 1
+    name: INGRESS
+    guards:
+      - rank_range_1_to_8
+      - dtype_whitelist
+      - nan_inf_veto
+      - forbidden_tag_block
+    budget_us: 1.85
+  - id: 2
+    name: STAGING
+    guards:
+      - per_node_vram_fuse_50gb
+      - ring_slab_4096b_zeroed
+      - shard_plan_imbalance_1_35
+  - id: 3
+    name: COMPUTE
+    guards:
+      - ring_allreduce_rank_parity
+      - congestion_valve_0_85
+      - critic_checkpoints_0_33_0_66
+      - damping_factor_1_35
+  - id: 4
+    name: GOVERNANCE
+    guards:
+      - zdr_3pass
+      - residual_0_00_mb
+      - sha256_worm_receipt
+      - jsonl_crossing_ledger
+hard_gates:
+  ingress_latency_us: 1.85
+  vram_gb_per_node: 50.0
+  vram_warning_gb: 48.0
+  damping: 1.35
+  zdr_passes: 3
+  zdr_residual_mb: 0.0
+  zero_overlap_svg: true
+runtime:
+  sandbox: mirror_sandbox
+  python: '>=3.9'
+  third_party_dependencies: none
+rtm:
+  G0: drawer_topology_and_spec
+  G1: ingress_latency
+  G2: vram_fuse
+  G3: damping
+  G4: degraded_route_and_nan
+  G5: zdr_residual
+  G6: immutable_baseline
+  G7: blackbox_stress

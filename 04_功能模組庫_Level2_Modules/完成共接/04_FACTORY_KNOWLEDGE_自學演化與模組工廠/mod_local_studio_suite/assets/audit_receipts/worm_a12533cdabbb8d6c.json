@@ -1,0 +1,18 @@
+{
+  "module_id": "PG-MOD-95-LOCAL-STUDIO-SUITE",
+  "timestamp": "2026-12-07T14:45:42Z",
+  "zdr_passes": 3,
+  "zdr_sequence": "0xAA -> 0x55 -> 0x00",
+  "residual_memory_mb": 0.0,
+  "worm_sha256": "a12533cdabbb8d6c707f110be8f2d2730d774100b87b8697aa803a312f256233",
+  "result": {
+    "engine": "omlx",
+    "status": "SKIPPED_NON_MAC_PLATFORM",
+    "damping_applied": 1.0,
+    "latency_us": 0.0,
+    "details": {
+      "required_os": "Darwin",
+      "host_os": "Windows"
+    }
+  }
+}

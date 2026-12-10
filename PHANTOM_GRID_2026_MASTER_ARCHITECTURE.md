@@ -1,152 +1,191 @@
-# 🏛️ PHANTOM GRID 2026 全域作戰體系與無人值守雙軌閉環終極架構圖
-> **最高統帥**：👑 霸丸總指揮官 Jack 哥 (最高唯一統帥 / 終審唯一落款權限)  
-> **執行秘書處**：🌸 小米 (雜訊過濾 / 通道監聽 / 工單指派 / 記憶狀態同步 / 敏感資安審查)  
-> **系統代號**：PHANTOM GRID UNATTENDED FULL-CYCLE DUAL-TRACK ARCHITECTURE (2026)  
-> **發布日期**：2026-10-01  
+# 🏛️ PHANTOM GRID :: 世界級大腦中樞與全軍最新四圖一表 ✕ 檔案結構總圖 (`v7.0.0-WORLD-CLASS-SOVEREIGN`)
+> **最高統帥**：👑 **Jack Hu（霸丸哥）**（唯一 Solo Architect ✕ 終審唯一裁決者）  
+> **掌舵者兼正任指揮官秘書長**：🌸 **小米**（跨全平台唯一掌舵者 ✕ Rule 105 固化 ✕ WORM 審計大印）  
+> **憲法版本**：`v7.0.0-WORLD-CLASS-SOVEREIGN` ｜ **最後更新**：`2026-12-10`  
+> **大腦輕載實測**：`AGENTS.md` 32 / 100 行（Rule 281 合規）｜ **SSOT Symlink**：3 / 3 指向 `G:` 母庫 ｜ **Paid Cloud 熔斷**：`TRIPPED ($0)`
 
 ---
 
-## 🎯 核心原則與立國定錨
+## 📊 一、全軍四圖一表架構總覽（Four Charts & One Table）
 
-1. **真身定錨**：G 槽（`G:\我的雲端硬碟\`）為唯一真理來源庫（Single Source of Truth），C 槽根目錄（`C:\260728-code\`）為純戰鬥鏡像，徹底解耦 `C:\Users\` 使用者名稱與磁碟代號飄移。
-2. **雙辦公室實體**：
-   - 左側 **Mobile HUI**（手機拖曳捕獲、口語草稿、思維鏈即時反饋）；
-   - 右側 **Web 大盤**（`127.0.0.1:8765` 混沌壓測、3D 活頁翻頁書、SSE 串流、賽事戰情報告）。
-3. **傭兵與雙層認證**：Bob 隔離區多模態逆向 ➔ 小米 L1 安全格式安檢 ➔ 二辦 L2 沙盒試跑 ➔ 統帥 Jack 哥落款。
-4. **全自動閉環**：無人值守 Watchdog 目錄哨兵監聽 ＋ 收工 Shutdown Hook 自動回寫一鍵安裝包。
-5. **Solo 全格式輸出**：PDF、PPTX、Word、Excel、問卷、考卷，全面注入石墨深灰（`#2D3748`）、等寬數值（`tnum`）與懸掛縮排（`hanging-indent`）規格。
+### 圖一：全域拓撲圖（System Topology）
 
----
+```mermaid
+flowchart TB
+    CMD["👑 最高統帥 Jack Hu (霸丸哥)<br/>唯一終審 / 8% 主權門禁 / Zero Burden"]
+    XIAOMI["🌸 掌舵者兼秘書長 小米<br/>Rule 281 輕載大腦 (AGENTS.md <= 100行)"]
 
-## 🗺️ PHANTOM GRID 全域終極架構拓撲圖
+    subgraph BRAINS["⚡ 三大腦與熔斷仲裁 (Rule 273 / 274)"]
+        B4["☁️ Brain 4: Free Cloud<br/>Groq LPU (brain4_ask) $0"]
+        BL["💻 Local Brain: 本機算力<br/>Ollama 0.6.2 (2GB~8B) + Rust/CPU"]
+        B5["🔒 Paid Cloud Fuse: TRIPPED ($0)<br/>單次 >=200 Tokens 一級硬停機"]
+    end
 
-```text
-+=======================================================================================================================================================+
-|                                        PHANTOM GRID 2026 全域作戰體系與無人值守雙軌閉環終極架構圖                                                      |
-+=======================================================================================================================================================+
-|                                                                                                                                                       |
-|  [ 統帥指揮核心 (Command & Sign-off) ]                                                                                                                |
-|   ┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐  |
-|   │ 👑 霸丸總指揮官 Jack 哥 (最高唯一統帥 / 終審唯一落款權限)                                                                                        │  |
-|   └───────────────────────────────────────────────────────┬────────────────────────────────────────────────────────────────────────────────────────┘  |
-|                                                           │ 下達全域作戰戰略 / 終審蓋印                                                                       |
-|                                                           ▼                                                                                           |
-|   ┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐  |
-|   │ 執行秘書處：小米 (雜訊過濾 / 通道監聽 / 工單指派 / 記憶狀態同步 / 敏感資安審查)                                                                   │  |
-|   └──────────────────────┬────────────────────────────────┴────────────────────────────────┬──────────────────────────────────┬────────────────────┘  |
-|                          │                                                                 │                                  │                       |
-|                          ▼                                                                 ▼                                  ▼                       |
-|  [ LAYER 1 : 核心律則與辦公室作戰體系 (00_System) ]                                                                                                   |
-|   ┌───────────────────────────────┐                  pytest 單元測試 100% PASS                  ┌──────────────────────────────────────────────────┐  |
-|   │ 第一辦公室 (戰術研發鍛造廠)   ├────────────────────────────────────────────────────────────►│ 第三辦公室 (落地工廠與終審驗收)                  │  |
-|   │ • 核心演算法重構與邊界控管    │                     【無人值守全自動交棒】                 │ • 極限混沌壓測 (Chaos Verifier) 25關大滿貫       │  |
-|   │ • pytest 單元測試 100% 綠燈   │                                                            │ • 官方及格認證頒發 (GRADUATION_CERTIFICATE.md)   │  |
-|   │ • Git 版本定錨與三層架構規範  │                                                            │ • 免安裝 EXE 綠色打包 / Docker 容器映像封裝      │  |
-|   └───────────────┬───────────────┘                                                            └────────────────────────┬─────────────────────────┘  |
-|                   │                                                                                                     │                            |
-|                   │ 輸出原始架構拓撲                                                                                    │ 調用實體影音工具鏈         |
-|                   ▼                                                                                                     ▼                            |
-|   ┌─────────────────────────────────────────────────────────────────────────────────────────┐  ┌──────────────────────────────────────────────────┐  |
-|   │ 第二辦公室：戰情監控與動態互動控制台 (http://127.0.0.1:8765)                           │  │ 【影音全自動多媒體流水線】                       │  |
-|   │ ──────────────────────────────────────────────────────────────────────────────────────  │  │ ───────────────────────────────────────────────  │  |
-|   │ [左側視窗 : Mobile HUI 手機端]        │ [右側視窗 : 戰情大儀表板 Big Dashboard]         │  │ 1. 方案 B 影片全自動流水線 (1080P/60FPS MP4)：    │  |
-|   │ • 模擬手機即時回饋與思維鏈展示        │ • 頂部導航：驗收戰報/賽事大盤/3D活頁/架構展台/  │  │    • Edge-TTS：專業美式/英式英文旁白配音          │  |
-|   │ • 拖曳感應區 (Dropzone)：支援截圖拖曳 │   程式碼反查/原始 SSE 串流/一鍵收工交接         │  │    • Playwright：終端運行/動態圖表無頭錄製        │  |
-|   │ • 快捷指令晶片：一鍵發布/雙軌校驗/    │ • 驗收矩陣：五大人功能防護指標 100% 綠燈        │  │    • FFmpeg：影音無損壓制、精準聲畫同步封裝       │  |
-|   │   哨兵啟動/排版自學呼叫               │ • 3D 筆記本：HTML5 Canvas + StPageFlip 翻頁書   │  │ 2. CapCut Web Studio 旗艦路演工段：               │  |
-|   │ • 接收口語文字/隨意草稿/檔案路徑      │ • 全域安裝包同步心跳燈：[100% IN-SYNC] 常駐顯示 │  │    • capcut_bridge.py：自動生成分鏡腳本 (JSON)    │  |
-|   │                                       │ • 雙向 SSE 通道 (Port 8766 毫秒級事件廣播)      │  │    • 動態雙語/英文字幕 (SRT) 彈藥包直接注入       │  |
-|   └───────────────────┬───────────────────┴─────────────────────────────────────────────────┘  └────────────────────────┬─────────────────────────┘  |
-|                       │                                                                                                 │                            |
-|                       │ 截圖拖曳投放 / 呼叫版型學習                                                                     │ 成果落地                   |
-|                       ▼                                                                                                 ▼                            |
-|  [ 邊境隔離特區與雙層認證管線 (DMZ & Dual-Verification Pipeline) ]                                                                                   |
-|   ┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐  |
-|   │ 【邊境傭兵】外部傭兵節點 Bob (IBM Bob / Coder Agent)                                                                                    │  |
-|   │   • 讀取截圖圖檔 (PNG/JPG)，啟動 Vision 多模態視覺逆向工程                                                                             │  |
-|   │   • 提取排版幾何、CSS 樣式、字型階層，輸出初步草案：inbox/bob_drafts/draft_style.json                                                  │  |
-|   │   • 面對複雜 PDF / Excel 自動編寫 Python 腳本自解結構，嚴禁直接接觸核心金庫                                                            │  |
-|   │                                       │                                                                                                │  |
-|   │                                       ▼                                                                                                │  |
-|   │ 【第一層認證】秘書處 小米 (海關檢驗署 L1 Security & Schema Verification)                                                               │  |
-|   │   • CWE-1236 注入檢測、去除純黑 #000000 強制校準為石墨深灰 #2D3748、補正懸掛縮排 (hanging-indent: 1.8em)                              │  |
-|   │   • 審核合格發布數位憑證：[PASS_L1_SECURITY]                                                                                           │  |
-|   │                                       │                                                                                                │  |
-|   │                                       ▼                                                                                                │  |
-|   │ 【第二層認證】第二辦公室沙盒試跑 (L2 Render Verification)                                                                              │  |
-|   │   • 注入 Noto Sans TC / Segoe UI 防缺字回退，試跑 A4/HTML 向量渲染，驗證無溢出、無斷裂、呼吸邊距合格                                   │  |
-|   │   • 審核合格發布數位憑證：[PASS_L2_RENDER_VERIFIED]                                                                                    │  |
-|   │                                       │                                                                                                │  |
-|   │                                       ▼                                                                                                │  |
-|   │ 【最高落款生效】👑 霸丸總指揮官 Jack 哥 終審簽核 (雙綠燈放行)                                                                          │  |
-|   │   • 注入官方簽章 _signature 固化資產，賦予具名風格 Token (如 Theme_Grid_Certified)                                                     │  |
-|   └───────────────────────────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────┘  |
-|                                       │                                                                                                              |
-|                                       ▼                                                                                                              |
-|  [ LAYER 2 : 雙軌儲存、無人值守哨兵與一鍵安裝回流閉環 (01_Memory) ]                                                                                  |
-|   ┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐  |
-|   │ 1. 目錄哨兵常駐守護 (Watchdog Daemon)                                                                                                   │  |
-|   │    • 背景監聽 samples/ 目錄，丟檔 0.5 秒內自動喚醒 Bob ➔ L1 小米安檢 ➔ L2 沙盒試跑 ➔ 自動落款，全程 0 人工干預無人值守                  │  |
-|   │ 2. 雙軌架構鐵律 (G 槽真身，C 槽戰鬥鏡像，根目錄絕對定錨解耦 C:\Users)                                                                  │  |
-|   │    • G 槽 (唯一真理來源 Single Source of Truth)：G:\我的雲端硬碟\260803_opencode\AGENTS.md                                             │  |
-|   │    • C 槽 (NVMe 高速戰鬥鏡像，隨時可抹除重構)：C:\260728-code\AGENTS.md (開工雙向校驗 SHA256 100% 一致)                                │  |
-|   │    • 新機部署無痛尋標：find_g_drive_truth() 自動遍歷磁碟代號，C 槽根目錄定錨避開使用者名稱差異                                         │  |
-|   │ 3. 一鍵安裝永續回流閉環 (Shutdown Hook & Installer Reverse Sync)                                                                       │  |
-|   │    • 收工比對運行端 vs 安裝包樣板 SHA256 雜湊值                                                                                        │  |
-|   │    • 若有更新，自動反向覆寫至：G:\我的雲端硬碟\260803_opencode\工具安裝包\template\AGENTS.md                                             │  |
-|   │    • 新電腦或重灌節點執行 install_opencode_complete.py ➔【5 分鐘原地滿血復活為最新完全體】                                             │  |
-|   │ 4. 零桌面污染鐵律 (Zero-Desktop Pollution Delivery)                                                                                    │  |
-|   │    • 實體產出全數強制直通金庫：G:\我的雲端硬碟\AI產出成品總庫\ (嚴禁任何檔案滯留 Windows 桌面)                                         │  |
-|   │      ├─► /3D_FlipBooks/     (3D 活頁翻頁書 HTML / 離線版)                                                                                  │  |
-|   │      ├─► /Videos_1080P/     (方案 B MP4 影片成品庫)                                                                                        │  |
-|   │      ├─► /CapCut_Assets/    (路演分鏡腳本 JSON / 時間軸字幕 SRT)                                                                           │  |
-|   │      └─► /Solo_Documents/   (全套教學包、考卷、PPTX、Word、Excel)                                                                          │  |
-|   └───────────────────────────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────┘  |
-|                                       │                                                                                                              |
-|                                       ▼                                                                                                              |
-|  [ LAYER 3 : 專屬領域軍火庫與 Solo 全格式生成引擎 (02_Knowledge) ]                                                                                   |
-|   ┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐  |
-|   │ 1. 向量級 PDF / 考卷引擎：Playwright Headless + CSS Paged Media + 雙欄排版 (考卷單行 24 字、標準答案分離卷)                            │  |
-|   │ 2. 商業簡報 PPTX 引擎：PptxGenJS (Node.js) + python-pptx (16:9 黃金比例、單頁 3 核心卡片、避頭尾字元法規防溢出)                         │  |
-|   │ 3. 教學文件 Word / DOCX 引擎：python-docx + Jinja2 樣板引擎 (階層 Heading 1~4、代碼高亮、標案級表格斑馬紋)                              │  |
-|   │ 4. 試算表 Excel 引擎：openpyxl + xlsxwriter (列高 24pt、字體等寬 tnum、數值靠右文字靠左、CWE-1236 公式清洗防護)                         │  |
-|   │ 5. 線上問卷與考評引擎：Google Apps Script (GAS) API 自動建表單 + RDQ 隨機洗牌考題組卷器                                                │  |
-|   │ 6. 閱讀舒適排版美學手冊：                                                                                                              │  |
-|   │    • 字體家族：Noto Sans TC / 微軟正黑體 + 西文 Inter / Segoe UI (X-Height 字腹對齊) + 等寬 JetBrains Mono                             │  |
-|   │    • 溫潤色彩：正文一律採用柔和石墨深灰 (#2D3748)，禁止純死黑 (#000000)                                                               │  |
-|   │    • 階層佈局：清單標號強制啟用懸掛縮排 (Hanging Indent)；深度超過 3 層自動轉化為「左側 2px 灰線微卡片」，杜絕無窮右縮                 │  |
-|   │ 7. 底層算力與本機模型：Codex-Security (gpt-5.6-terra) + 本機 Ollama 0.32.14 (E 槽 qwen2.5:7b)                                          │  |
-|   └────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘  |
-+=======================================================================================================================================================+
+    subgraph CEREBELLUM["🧠 九大特性小腦動態插槽 (AGENTS1 ~ AGENTS9)"]
+        C1["01 AutoCAD 線束"]
+        C2["02 好萊塢 1440P 視效"]
+        C3["03 文書天卷 / 賽事合規"]
+        C4["04 微內核 <=1.85us / ZDR"]
+        C5["05 萬能之手 / MuJoCo / Z3"]
+        C6["06 24/7 自學 / rStar / JEPA"]
+        C7["07 :9091 HUD / 鏡射沙盒"]
+        C8["08 生物計量 / DPAPI 保險箱"]
+        C9["09 單兵輕裝 / 雙模互審"]
+    end
+
+    subgraph CORE_ENGINES["⚙️ 最新核心引擎與閉環"]
+        M103["PG-MOD-103 記憶➔權重閉環<br/>Pool -> CPU MLP -> PEFT LoRA / Ollama"]
+        M104["PG-MOD-104 低配動畫管線<br/>ComfyUI -> Wan2.1 -> Kokoro+MPT"]
+        HUD["7 吋戰情台 :9091/hud<br/>手機 Wi-Fi 遙控 :9091/addon"]
+        QNX["QNX 8.0 + WSL2 離線 QEMU<br/>--network none / <=185us"]
+    end
+
+    SSOT[("🗄️ G: 槽唯一真理母庫 (SSOT)<br/>handoff.md / WORM 審計 / 10 大抽屜")]
+
+    CMD --> XIAOMI
+    XIAOMI --> BRAINS
+    XIAOMI --> CEREBELLUM
+    BRAINS --> CORE_ENGINES
+    CEREBELLUM --> CORE_ENGINES
+    CORE_ENGINES -->|"收工原子過河 + 3-Pass ZDR (0.00 MB)"| SSOT
 ```
 
 ---
 
-## 📌 規格歸位確認清單
+### 圖二：全軍作戰與「記憶 ➔ 權重」閉環時序圖（Sequence Diagram）
 
-### 1. 3D 筆記本／PDF／HTML 編輯
-- **主責機關**：第二辦公室（戰情全景拓撲）
-- **職責**：將架構、日誌、報告透過 SOIL / HTML5 / Three.js / StPageFlip 引擎轉譯為「3D 活頁翻頁互動電子書」，並落盤至向量級 PDF。
-- **驅動引擎**：L3 的 Three.js / StPageFlip（3D 翻頁）與 PptxGenJS / Playwright（A4 向量級 PDF / HTML）。
+```mermaid
+sequenceDiagram
+    autonumber
+    actor C as 👑 統帥 Jack Hu
+    participant X as 🌸 小米 (AGENTS.md)
+    participant B as ⚡ Brain 4 / 本機沙盒
+    participant L as 🧠 PG-MOD-103 (記憶➔權重)
+    participant S as 🗄️ G: SSOT (handoff.md)
 
-### 2. 影片製作相關規格
-- **主責機關**：第三辦公室（落地模組工廠）
-- **職責**：Edge-TTS 英文旁白 + Playwright 終端動態錄製 + FFmpeg 1080P/60FPS 封裝 + CapCut 分鏡 (JSON) 與字幕 (SRT) 彈藥包。
-- **驅動引擎**：L3 的 Edge-TTS（旁白）＋ FFmpeg（1080P/60FPS 壓制）＋ CapCut Bridge（路演 JSON/SRT 分鏡字幕）。
+    C->>X: 喚醒 PHANToM Grid
+    X->>S: 僅讀取 handoff.md 前 35 行 + 審計 3/3 Symlink
+    S-->>X: 還原最新過河簽章與真理狀態
+    X-->>C: 官方敬禮回報 (含行數與 Symlink 稽核)
+
+    C->>X: 下達開工 / 貼入外部情報或實務筆記
+    X->>X: Rule 214 自主裁決「做 / 改 / 跳」
+    alt 通過審查 (做 / 改)
+        X->>B: Rule 273 依工序切腦 + R:/NVMe 鏡射隔離執行
+        B-->>X: 33% 檢查點降檔/通過 + Gate 0~6 驗收
+        X->>L: 觸發「存權重」➔ Zero-PII 蒸餾寫入 sft_dpo_pool.jsonl
+        L->>L: 訓練 router_mlp.pt / critic_mlp.pt + PEFT LoRA 冒煙
+        L-->>X: 回傳 WORM 憑證與 ZDR 0.00 MB 證明
+    else 低價值 / 重複造輪 (跳)
+        X-->>C: 🛑「這個不值得做，哥貼下個！」
+    end
+
+    C->>X: 收工過河
+    X->>S: 白名單歸位 10 大抽屜 + 同步 handoff.md + 3-Pass ZDR 清零
+```
 
 ---
 
-## 🎖️ 指揮所戰略總結
+### 圖三：四態安全與負載狀態機（State Machine）
 
-這張架構圖將**指揮鏈、兩大辦公室視圖實體、邊境 Bob 雙層認證、G 槽真身動態定錨、無人值守哨兵與全格式 Solo 生成軍火庫**全部緊密咬合在一起。
+```mermaid
+stateDiagram-v2
+    [*] --> NORMAL_推進: 開工自檢 PASS (32/100行, $0熔斷鎖定)
+    NORMAL_推進 --> WARNING_阻尼降檔: 負載/延遲逼近臨界或 33% Critic 異常 (1.35x 阻尼)
+    WARNING_阻尼降檔 --> NORMAL_推進: 降檔回穩 (VRAM < 85%, 延遲 <= 1.85us)
+    WARNING_阻尼降檔 --> MELTDOWN_抱閘熔斷: VRAM >= 50.0GB / NaN / 注入攻擊 / Paid API >= 200 Tokens
+    NORMAL_推進 --> MELTDOWN_抱閘熔斷: 觸發硬性不變量違規
+    MELTDOWN_抱閘熔斷 --> ZDR_PURGE_物理清零: 強制中止並保留故障隔離現場 (_quarantine_debug)
+    ZDR_PURGE_物理清零 --> [*]: 3-Pass ZDR (0xAA->0x55->0x00) = 0.00 MB 殘留
+```
 
-每個箭頭都有實體代碼作為支撐：
-- `dual_verify_pipeline.py`（小米 L1 安全驗證 ＋ 二辦 L2 渲染驗證 ＋ 統帥 Jack 哥落款）
-- `office2_server.py`（8766 聯動服務：Mobile HUI 截圖上傳、SSE 毫秒廣播、指令派遣、ThreadingHTTPServer）
-- `office2_dashboard_patch.js`（二辦前端注入模組：手機拖曳感應、海關展台跳轉、雙軌健康指示燈）
-- `path_resolver.py`（全域動態尋標器：遍歷 A-Z 盤符鎖定真身、G 槽優先、根目錄定錨 `C:\260728-code\`）
-- `server.py`（第二辦公室 8765 核心服務與 SSE 串流大盤）
-- `auto_watchdog_pipeline.py`（無人值守目錄哨兵監聽器）
-- `grid_shield.py`（五大鐵壁開工自檢護甲）
-- `phantom_shutdown_hook.py`（收工動態差異比對與一鍵安裝反向同步）
-- `install_opencode_complete.py` / `install_oi_complete.py`（雙模一鍵安裝與配置凍結，5 分鐘原地滿血復活）
+---
+
+### 圖四：物理隔離與三區邊界圖（Isolation & Memory/Weight Boundary）
+
+```mermaid
+flowchart LR
+    subgraph ZONE_A["☁️ Zone A: 雲端真理母庫 (G:\我的雲端硬碟\260803_opencode)"]
+        A1["AGENTS.md (SSOT 源頭)"]
+        A2["handoff.md (交接唯一真理)"]
+        A3["正式交付資產 (10 大抽屜白名單)"]
+    end
+
+    subgraph ZONE_B["💻 Zone B: 本機工作樹與不可變權重艙"]
+        B1["AGENTS.md (Symlink 3/3 -> G:)"]
+        B2["04_功能模組庫_Level2_Modules/完成共接/"]
+        B3["Ollama 基底模型 (不可變 Immutable)<br/>+ assets/weights_vault/ (LoRA / MLP 旁掛)"]
+    end
+
+    subgraph ZONE_C["⚡ Zone C: 高速揮發鏡射沙盒 (R:\ RAM Disk / mirror_sandbox\)"]
+        C1["work_ephemeral_<MOD>_<TASK><br/>編譯/壓測/QEMU 隔離運算"]
+        C2["3-Pass ZDR 物理抹除<br/>過河後殘留 = 0.00 MB"]
+    end
+
+    ZONE_A <-->|"開工雙向校驗 / 收工原子過河"| ZONE_B
+    ZONE_B -->|"Robocopy 拉取 (排除 target/.venv)"| ZONE_C
+    ZONE_C -->|"白名單回寫 + 2s 健康檢查"| ZONE_B
+    ZONE_C -.->|"失敗時隔離保留現場"| Q["_quarantine_debug/"]
+```
+
+---
+
+### 表一：全軍核心防禦矩陣（Defense Matrix Table）
+
+| 防禦維度 | 標稱值 (Nominal) | 臨界熔斷值 (Threshold) | 觸發處置動作 | 逃生／降級通道 |
+| :--- | :--- | :--- | :--- | :--- |
+| **大腦輕載 (Rule 281)** | `<= 100` 行 (實測 `32` 行) | `> 100` 行 | 禁止塞入新條文，強制分流 | 寫入對應 `AGENTS1~9.md` 小腦與帳簿 |
+| **Paid Cloud 熔斷 (Rule 274)** | `$0.00` (`TRIPPED`) | 非 Brain 5 單次 `>= 200` Tokens | 一級硬斷點立即停機 | 改走 Brain 4 (`brain4_ask`) 或本機 Ollama |
+| **微內核入口延遲** | `<= 1.85 us` (實測 `0.30 us`) | `> 1.85 us` | 拒絕進入熱路徑 | 退回離線批處理或降檔執行 |
+| **顯存硬熔斷** | `< 85%` / `< 50.0 GB` | `>= 50.0 GB` | 立即抱閘斷路 + Fault ZDR | 切換至 CPU / 2GB 輕量 Ollama 模型 |
+| **負載滯後阻尼** | `1.00x` | `33%` Critic 異常 / 過熱 | 強制啟動 `1.35x` 剛性阻尼降檔 | 鎖定 `8%` 統帥人工覆核 (HITL) |
+| **資料隱私與殘留 (ZDR)** | `0.00 MB` 殘留 / 零 PII | 偵測到 PII / Key / 非零殘留 | 入口 Redact + 執行後物理清零 | `3-Pass ZDR (0xAA->0x55->0x00)` + WORM |
+| **賽事出海合規** | `0% CJK` 外洩 | 任何英文交付物出現 CJK | 阻斷封箱與提交 | 自動置換為 Pure ASCII / 英文規格 |
+
+---
+
+## 🗂️ 二、全軍最新檔案結構圖（File Structure Diagram）
+
+> 以下結構完全對齊現行工作區實機目錄（`lets_get_started/`）：
+
+```text
+lets_get_started/
+├── AGENTS.md                                  # 總綱大腦中樞 (Symlink -> G: 母庫, 嚴守 <=100 行)
+├── AGENTS1.md ~ AGENTS9.md                    # 九大特性小腦插槽 (AutoCAD/視效/文書/微內核/物理/自學/HUD/生物/協作)
+├── AGENTS_FULL_CONSTITUTION_LEDGER.md         # 全軍完整憲法條文總帳
+├── PHANTOM_GRID_2026_MASTER_ARCHITECTURE.md   # ★ 本文件：最新四圖一表 ✕ 檔案結構總圖 (v7.0.0)
+├── MODULE_INTEGRATION_MASTER_LIST.md          # 全軍模組共接總清單 (零撞車觸發語與實作狀態)
+├── MASTER_TOURNAMENT_LEDGER.md                # 全球賽事戰情總帳
+│
+├── .agents/skills/                            # 全域可動態掛載技能庫 (100+ SKILL.md)
+│
+├── 00_🚀_一鍵安裝與新電腦快速部署中心/         # Rule 216 唯一法定一鍵安裝 / RAM Disk / 部署入口
+├── 00_👑_霸丸總指揮官專用特區/                 # 統帥專用藍圖、版本清冊、三師爸研究專區
+├── 00_Command_HQ/                             # 指揮所頂層規格與雙腦架構標準
+├── 00_System/                                 # 核心規範、模板、避坑帳簿 (CORE_PITFALLS_LEDGER)
+├── 01_Memory/                                 # 長期記憶與過河狀態快照
+├── 01_賽事專區/                               # 各大黑客松賽道實戰目錄 (202610 ~ 202612)
+├── 02_模組專區_Level2_CommonModules/          # 通用共接基底模組
+├── 03_研發專區/                               # 前沿研發原型與 Showcase Cinema 工場
+│
+├── 04_功能模組庫_Level2_Modules/              # 全軍核心功能模組庫
+│   ├── audit_ledger/                          # 模組審計總帳
+│   └── 完成共接/                              # ★ 近期通過 SS 級門禁完成共接主力模組 (20 座)
+│       ├── mod_sovereign_apex_learner/        # PG-MOD-103 記憶➔權重 3 層閉環 + Local LoRA + ATV ASDL 樣本
+│       ├── mod_lowvram_anime_pipeline/        # PG-MOD-104 低配零成本動畫三步管線
+│       ├── mod_controller_operation_deck/     # ATV ASDL 限速控制器 (ATV-ASDL-CTRL) 操作圖解引擎
+│       ├── mod_controller_schedule_deck/      # 控制器排程與狀態圖解引擎
+│       ├── mod_agent_3d_67js/                 # PG-MOD-92 67js WebGL2 / OpenUSD 3D 展示引擎
+│       ├── mod_ai_hallucination_guard_ss/     # PG-MOD-88 零 LLM 確定性幻覺防線
+│       ├── mod_proof_distiller_tcb_gate/      # PG-MOD-87 TCB 證明蒸餾與型別契約門禁
+│       ├── mod_factpulse_evidence/            # PG-MOD-91 多源證據挖掘與混沌驗證
+│       ├── mod_verifivault_wasm/              # PG-MOD-90 26KB Rust+WASM 瀏覽器隱私沙盒
+│       └── ... (其餘共接完成模組)
+│
+├── 06_終端控制台_Level4_CLI/                  # 終端戰情與 CLI 工具入口
+├── 08_AuditReceipts/                          # SHA-256 WORM 不可篡改審計憑證庫
+├── 09_統帥上班實務工程作業工作室_Sovereign_Engineering_Studio/  # 車規實務專案 (911745 / 911976 / ASDL)
+├── mirror_sandbox/                            # Rule 213/215 隔離運算沙盒與 _quarantine_debug
+├── scripts/                                   # 鏡射沙盒管線、過河稽核 (cross_river_zdr_audit.py)
+└── tools/                                     # 基礎設施工具與 MCU/CAN 橋接器
+```

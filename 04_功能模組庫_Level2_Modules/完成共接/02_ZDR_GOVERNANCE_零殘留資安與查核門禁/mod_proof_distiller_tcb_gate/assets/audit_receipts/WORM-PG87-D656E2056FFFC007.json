@@ -1,0 +1,39 @@
+{
+  "module_id": "PG-MOD-87-PROOF-DISTILLER",
+  "status": "PASS_AUTO_APPROVED",
+  "confidence": 0.99,
+  "compression_ratio": 10.2,
+  "zdr_residual_mb": 0.0,
+  "worm_receipt": "WORM-PG87-D656E2056FFFC007",
+  "three_box_brief": {
+    "box1_spec_and_axioms": {
+      "task": "clean_add_comm",
+      "spec_sha256_prefix": "50ba1ac2cffa36b3",
+      "baseline_locked": true,
+      "axiom_footprint": [
+        "Quot.sound",
+        "propext"
+      ],
+      "unauthorized_axioms": []
+    },
+    "box2_key_lemmas_and_compression": {
+      "raw_step_count": 51,
+      "key_lemmas": [
+        "S45",
+        "S30",
+        "S15",
+        "L0_BASE",
+        "THM_FINAL"
+      ],
+      "compression_ratio": 10.2,
+      "has_cycle": false
+    },
+    "box3_verdict_and_hitl_action": {
+      "status": "PASS_AUTO_APPROVED",
+      "confidence": 0.99,
+      "damping_applied": 1.0,
+      "reasons": [],
+      "recommended_action": "CLEARED_BY_TCB_KERNEL_92PCT_AUTONOMY"
+    }
+  }
+}

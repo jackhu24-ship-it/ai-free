@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    participant Runner as EdgeNcnnVisionRunner
+    participant Kernel as NcnnEdgeVisionKernel
+    participant RingBuf as DualStreamRingBuffer
+    participant Guard as ThermalFpsVramGuard
+    participant Serial as ArduinoSerialBridge
+    participant ZDR as PreZdrAndDoDZdr
+
+    Runner->>Kernel: _phase1_ingress(): validate frame, temp_c, vram_gb
+    Runner->>Kernel: _phase2_staging(): zero-reuse 320x320 FP16 tensor
+    loop Dual-Stream Tracking Loop (Target 22-25 FPS)
+        Runner->>Kernel: _phase3_compute(): Stream A NCNN infer + hysteresis
+        Kernel-->>RingBuf: push(FrameTrackPacket) [overwrite-oldest, zero-alloc]
+        RingBuf->>Serial: Stream B pop() -> damped Pan/Tilt UART packet
+        Serial-->>Runner: ACK / command telemetry
+    end
+    Runner->>Guard: _phase4_governance(): check VRAM < 50GB, temp < 82C, FPS >= 15
+    alt Circuit Tripped or Shutdown
+        Guard->>Serial: emergency STOP (PAN:0.00,TILT:0.00,STOP)
+        Guard->>ZDR: Pre-ZDR Zero-PII distill + 3-Pass DoD overwrite (0.00MB)
+        ZDR-->>Runner: WORM SHA-256 audit receipt
+    end

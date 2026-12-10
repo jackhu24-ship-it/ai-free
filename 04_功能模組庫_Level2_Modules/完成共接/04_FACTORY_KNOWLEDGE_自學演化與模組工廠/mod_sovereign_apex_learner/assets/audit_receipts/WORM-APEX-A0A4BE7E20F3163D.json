@@ -1,0 +1,20 @@
+{
+  "worm_receipt_id": "WORM-APEX-A0A4BE7E20F3163D",
+  "worm_sha256": "a0a4be7e20f3163dd8c5e85c0858d2c4d75f0639d8711d3f382355c3e3f03257",
+  "task": "PG-MOD-103 store-weights (distill session learnings into weights vault)",
+  "zdr_passes": "0xAA -> 0x55 -> 0x00",
+  "residual_mb": 0.0,
+  "layer1_pool_samples": 10,
+  "pairs_added_this_session": 3,
+  "layer2_weights": {
+    "router_path": "G:\\\u6211\u7684\u96f2\u7aef\u786c\u789f\\260803_opencode\\04_\u529f\u80fd\u6a21\u7d44\u5eab_Level2_Modules\\\u5b8c\u6210\u5171\u63a5\\mod_sovereign_apex_learner\\assets\\weights_vault\\router_mlp.pt",
+    "critic_path": "G:\\\u6211\u7684\u96f2\u7aef\u786c\u789f\\260803_opencode\\04_\u529f\u80fd\u6a21\u7d44\u5eab_Level2_Modules\\\u5b8c\u6210\u5171\u63a5\\mod_sovereign_apex_learner\\assets\\weights_vault\\critic_mlp.pt",
+    "router_acc": 1.0,
+    "critic_acc": 1.0,
+    "router_sha256": "f30ea4ba6e1ef4e6",
+    "critic_sha256": "fe9c2e00ec03bae5"
+  },
+  "layer3_manifest": "G:\\\u6211\u7684\u96f2\u7aef\u786c\u789f\\260803_opencode\\04_\u529f\u80fd\u6a21\u7d44\u5eab_Level2_Modules\\\u5b8c\u6210\u5171\u63a5\\mod_sovereign_apex_learner\\assets\\weights_vault\\lora_hotswap_manifest.json",
+  "layer3_toolchain_ready": true,
+  "timestamp_utc": "2026-12-10 00:41:17"
+}

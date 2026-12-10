@@ -1,0 +1,2 @@
+{"fallback_route": "LOCAL_RUST_OLLAMA_WORKER", "module": "PG-MOD-94-COMMANDER-SWARM", "recommended_damping": 1.35, "skill_key": "SWARM::TMR_SEU_HEALED::V3_SS_PASS", "zero_pii": true}
+{"fallback_route": "LOCAL_RUST_OLLAMA_WORKER", "module": "PG-MOD-94-COMMANDER-SWARM", "recommended_damping": 1.35, "skill_key": "SWARM::TMR_NOMINAL::V3_SS_PASS", "zero_pii": true}
