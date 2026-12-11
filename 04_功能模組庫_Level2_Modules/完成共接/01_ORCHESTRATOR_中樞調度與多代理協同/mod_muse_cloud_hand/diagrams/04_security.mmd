@@ -1,0 +1,16 @@
+graph LR
+    subgraph Trusted["Trusted Zone Local"]
+        KEY["Local keys source secrets"]
+        CORE["Rust core + module library"]
+    end
+    subgraph Firewall["Hard Isolation Boundary"]
+        SAN["Sanitizer no drive path / key / token egress"]
+        LOCK["Stop-token hard lock"]
+    end
+    subgraph Untrusted["Untrusted Zone Cloud/Web"]
+        MUSE["Muse Secure VM privacy opt-out + Always Ask"]
+        WEB["External shops / pages injection risk"]
+    end
+    CORE --> SAN --> LOCK --> MUSE
+    MUSE <--> WEB
+    KEY -. "never enters cloud" .-> MUSE

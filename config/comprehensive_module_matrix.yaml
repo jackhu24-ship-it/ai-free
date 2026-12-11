@@ -2193,7 +2193,7 @@ modules:
   canonical_name: mod_controller_schedule_deck
   alias: MOD_CONTROLLER_SCHEDULE_DECK_V1_SS
   version: v1.0-SS
-  path: 04_功能模組庫_Level2_Modules/完成共接/mod_controller_schedule_deck/
+  path: 99_本機SSOT收工冷備份_Local_Snapshot/cross_mirror_backups_20261211/worktree_only/04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/mod_controller_schedule_deck/
   sandbox: C:\Users\user\mirror_sandbox\MOD_CONTROLLER_SCHEDULE_DECK
   status: ARCHIVED_NOT_IMPLEMENTED
   summary: Controller development 6-stage schedule calculator (7+7+7+7+21+14=63 workdays,
@@ -2211,7 +2211,7 @@ modules:
   canonical_name: mod_controller_operation_deck
   alias: MOD_CONTROLLER_OPERATION_DECK_V1_SS
   version: v1.0-SS
-  path: 04_功能模組庫_Level2_Modules/完成共接/mod_controller_operation_deck/
+  path: 99_本機SSOT收工冷備份_Local_Snapshot/cross_mirror_backups_20261211/worktree_only/04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/mod_controller_operation_deck/
   sandbox: C:\Users\user\mirror_sandbox\MOD_CONTROLLER_OPERATION_DECK
   status: ARCHIVED_NOT_IMPLEMENTED
   summary: Controller operation, hardware signal topology (with controller/MOS/GND
@@ -2324,3 +2324,964 @@ modules:
   path: 04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/mod_lowvram_anime_pipeline
   skill: mod-lowvram-anime-pipeline
   summary: Low-VRAM offline AI anime short-film pipeline (ComfyUI storyboard lock -> Wan2.1-Lite/FramePack image-to-animation -> Kokoro TTS + MoneyPrinterTurbo subtitles). Restored from Antigravity worktree mirror backup 2026-12-11; legacy worktree ID PG-MOD-104-LOWVRAM-ANIME-PIPELINE renumbered to 106 to avoid collision with PG-MOD-104-HARBOR-RDMA-BRIDGE.
+- module_id: PG-MOD-107-MUSE-CLOUD-HAND
+  canonical_name: mod_muse_cloud_hand
+  alias: MOD_MUSE_CLOUD_HAND_SS
+  version: v1.0-SS
+  domain: ORCHESTRATOR
+  status: DOCKED_OPERATIONAL
+  path: 04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/mod_muse_cloud_hand
+  skill: mod-muse-cloud-hand
+  summary: Meta Muse Tier-2 cloud execution hand (24H silent web patrol, price compare, inbox triage drafts, Spaces boards) behind Tier 1A Rust / Tier 1B Ollama, free-cloud first and paid-cloud last-resort routing; privacy opt-out + ALWAYS_ASK + mandatory stop tokens, manual-handoff executor (no public Muse-agent API claimed), local money/date/HTTPS verification and ZDR overwrite. Python Gate 1/2 verified 2026-12-11; Rust Tier 1A sandbox cargo test 5/5 PASS (gnullvm toolchain installed 2026-12-11; never built on G:). Registered 2026-12-11 as Python swarm member 球球 via MuseAgentMember/AgentRoster (manual-handoff path, no dispatch API claimed).
+- module_id: "4D_SPATIOTEMPORAL_ANCHOR"
+  canonical_name: "4d_spatiotemporal_anchor"
+  alias: "4D_SPATIOTEMPORAL_ANCHOR"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/4d_spatiotemporal_anchor"
+  summary: "PG-MOD-4D-SPATIOTEMPORAL-ANCHOR · 4D Spatiotemporal Anchor"
+- module_id: "ADVERSARIAL_SWARM"
+  canonical_name: "adversarial_swarm"
+  alias: "ADVERSARIAL_SWARM"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/adversarial_swarm"
+  summary: "🗡️ PHANToM GRID :: `MOD_ADVERSARIAL_SWARM_INJECTION` (多智能體對抗性紅藍軍動態突防引擎)"
+- module_id: "AGENT_FULLSTACK_NEXUS"
+  canonical_name: "agent_fullstack_nexus"
+  alias: "AGENT_FULLSTACK_NEXUS"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/agent_fullstack_nexus"
+  summary: "PHANToM GRID :: PG-MOD-61-AGENT-FULLSTACK-NEXUS (agent_fullstack_nexus)"
+- module_id: "AUTONOMOUS_AGENT_SWARM_WAR_ROOM"
+  canonical_name: "autonomous_agent_swarm_war_room"
+  alias: "AUTONOMOUS_AGENT_SWARM_WAR_ROOM"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/autonomous_agent_swarm_war_room"
+  summary: "🏛️ PHANToM GRID :: `AUTONOMOUS_AGENT_SWARM_WAR_ROOM` (多智能體自主對抗與自我進化訓練場 (Swarm War Room))"
+- module_id: "AUTONOMOUS_COMMERCE_NODE"
+  canonical_name: "autonomous_commerce_node"
+  alias: "AUTONOMOUS_COMMERCE_NODE"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/autonomous_commerce_node"
+  summary: "PG-MOD-AUTONOMOUS-COMMERCE-NODE · Autonomous Commerce Node"
+- module_id: "AUTONOMOUS_ORGANISM"
+  canonical_name: "autonomous_organism"
+  alias: "AUTONOMOUS_ORGANISM"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/autonomous_organism"
+  summary: "PG-MOD-AUTONOMOUS-ORGANISM · Autonomous Organism"
+- module_id: "COLOSSEUM_CODEX_NEXUS"
+  canonical_name: "colosseum_codex_nexus"
+  alias: "COLOSSEUM_CODEX_NEXUS"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/colosseum_codex_nexus"
+  summary: "PHANToM GRID :: PG-MOD-56-COLOSSEUM-CODEX (colosseum_codex_nexus)"
+- module_id: "FDE_HYBRID_QNX_NEXUS"
+  canonical_name: "fde_hybrid_qnx_nexus"
+  alias: "FDE_HYBRID_QNX_NEXUS"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/fde_hybrid_qnx_nexus"
+  summary: "PHANToM GRID :: PG-MOD-57-FDE-HYBRID-QNX-NEXUS (fde_hybrid_qnx_nexus)"
+- module_id: "GLOBAL_MACRO_INTEGRATION"
+  canonical_name: "global_macro_integration"
+  alias: "GLOBAL_MACRO_INTEGRATION"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/global_macro_integration"
+  summary: "PHANToM GRID :: Global Macro Integration (`PG-MOD-27-MACRO-CLOSURE`)"
+- module_id: "HYBRID_TOKEN_SWARM"
+  canonical_name: "hybrid_token_swarm"
+  alias: "HYBRID_TOKEN_SWARM"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/hybrid_token_swarm"
+  summary: "PHANToM GRID :: 原生 Agents ✕ 智能體 Agents 雙軌架構與 Token 成本分流治理中樞 (PG-MOD-26-TOKEN-SWARM)"
+- module_id: "KK2049_SUPER_INDIVIDUAL_NEXUS"
+  canonical_name: "kk2049_super_individual_nexus"
+  alias: "KK2049_SUPER_INDIVIDUAL_NEXUS"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/kk2049_super_individual_nexus"
+  summary: "PHANToM GRID :: PG-MOD-58-KK2049-SUPER-INDIVIDUAL (kk2049_super_individual_nexus)"
+- module_id: "M115_SOVEREIGN_OMNI_AEGIS"
+  canonical_name: "M115_Sovereign_Omni_Aegis"
+  alias: "M115_SOVEREIGN_OMNI_AEGIS"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/M115_Sovereign_Omni_Aegis"
+  summary: "M115_SOVEREIGN_OMNI_AEGIS_V3_SS (Sovereign Full-Stack Force & Safety Aegis)"
+- module_id: "MASTER_SOVEREIGN_PROJECT"
+  canonical_name: "master_sovereign_project"
+  alias: "MASTER_SOVEREIGN_PROJECT"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/master_sovereign_project"
+  summary: "PHANTOM GRID :: MASTER SOVEREIGN PROJECT (全域主權旗艦母專案)"
+- module_id: "MOD_AGENT_DESKTOP_AX_CORE"
+  canonical_name: "mod_agent_desktop_ax_core"
+  alias: "MOD_AGENT_DESKTOP_AX_CORE"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/mod_agent_desktop_ax_core"
+  summary: "PHANToM Grid :: MOD_AGENT_DESKTOP_AX_CORE v5.0-SS"
+- module_id: "MOD_COMMANDER_SWARM_ORCHESTRATOR"
+  canonical_name: "mod_commander_swarm_orchestrator"
+  alias: "MOD_COMMANDER_SWARM_ORCHESTRATOR"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/mod_commander_swarm_orchestrator"
+  summary: "PG-MOD-94-COMMANDER-SWARM (MOD_COMMANDER_SWARM_ORCHESTRATOR_V3_SS)"
+- module_id: "NEXUS_FIVE_PILLAR_FUSION"
+  canonical_name: "nexus_five_pillar_fusion"
+  alias: "NEXUS_FIVE_PILLAR_FUSION"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/nexus_five_pillar_fusion"
+  summary: "PHANToM GRID :: PG-MOD-63-NEXUS-FIVE-PILLAR-FUSION (nexus_five_pillar_fusion)"
+- module_id: "PHANTOM_OMNI_HAND"
+  canonical_name: "phantom_omni_hand"
+  alias: "PHANTOM_OMNI_HAND"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/phantom_omni_hand"
+  summary: "MOD_OMNI_HAND_BRIDGE"
+- module_id: "PHANTOM_UNIFIED_GRID_CORE"
+  canonical_name: "phantom_unified_grid_core"
+  alias: "PHANTOM_UNIFIED_GRID_CORE"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/phantom_unified_grid_core"
+  summary: "PG-MOD-SOVEREIGN-UNIFIED-GRID :: 六大架構統一總裝核心 (phantom_unified_grid_core)"
+- module_id: "SINGULARITY_AX_NERVE_BRIDGE"
+  canonical_name: "singularity_ax_nerve_bridge"
+  alias: "SINGULARITY_AX_NERVE_BRIDGE"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/singularity_ax_nerve_bridge"
+  summary: "PG-MOD-50-SINGULARITY-AX-BRIDGE (singularity_ax_nerve_bridge)"
+- module_id: "SOVEREIGN_AI_AUTONOMY"
+  canonical_name: "sovereign_ai_autonomy"
+  alias: "SOVEREIGN_AI_AUTONOMY"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/sovereign_ai_autonomy"
+  summary: "PG-MOD-40-SOVEREIGN-AI-AUTONOMY"
+- module_id: "SOVEREIGN_CNS_CHARTER_BOOTLOADER"
+  canonical_name: "sovereign_cns_charter_bootloader"
+  alias: "SOVEREIGN_CNS_CHARTER_BOOTLOADER"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/sovereign_cns_charter_bootloader"
+  summary: "PG-MOD-00-V2-OMEGA-BOOTLOADER (sovereign_cns_charter_bootloader)"
+- module_id: "SOVEREIGN_FORGE_NEXUS"
+  canonical_name: "sovereign_forge_nexus"
+  alias: "SOVEREIGN_FORGE_NEXUS"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/sovereign_forge_nexus"
+  summary: "PG-MOD-SOVEREIGN-FORGE-NEXUS · Sovereign Forge Nexus"
+- module_id: "SOVEREIGN_SSOT_CROSSING"
+  canonical_name: "sovereign_ssot_crossing"
+  alias: "SOVEREIGN_SSOT_CROSSING"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/sovereign_ssot_crossing"
+  summary: "PG-MOD-43-SOVEREIGN-SSOT-CROSSING-V2-SS"
+- module_id: "SPATIAL_VISION_EYE"
+  canonical_name: "spatial_vision_eye"
+  alias: "SPATIAL_VISION_EYE"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/spatial_vision_eye"
+  summary: "PG-MOD-18-EYE :: Spatial Vision Brain Eye"
+- module_id: "STATELESS_ANTI_OVERLOAD_GUARD"
+  canonical_name: "stateless_anti_overload_guard"
+  alias: "STATELESS_ANTI_OVERLOAD_GUARD"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/stateless_anti_overload_guard"
+  summary: "PG-MOD-49-STATELESS-ANTI-OVERLOAD (stateless_anti_overload_guard)"
+- module_id: "SUPER_AUTONOMOUS_AGENT"
+  canonical_name: "super_autonomous_agent"
+  alias: "SUPER_AUTONOMOUS_AGENT"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/super_autonomous_agent"
+  summary: "SUPER_AUTONOMOUS_AGENT :: Super Autonomous Sovereign Module"
+- module_id: "SWARM_WAR_ROOM"
+  canonical_name: "swarm_war_room"
+  alias: "SWARM_WAR_ROOM"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/swarm_war_room"
+  summary: "🏛️ PHANToM GRID :: `AUTONOMOUS_AGENT_SWARM_WAR_ROOM` (多智能體自主對抗與自我進化訓練場 (Swarm War Room))"
+- module_id: "TRI_BRAIN_NEXUS"
+  canonical_name: "tri_brain_nexus"
+  alias: "TRI_BRAIN_NEXUS"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/tri_brain_nexus"
+  summary: "PG-MOD-TRI-BRAIN-NEXUS · Tri Brain Nexus"
+- module_id: "ZERO_COST_TOKEN_ROUTER"
+  canonical_name: "zero_cost_token_router"
+  alias: "ZERO_COST_TOKEN_ROUTER"
+  version: "legacy-unverified"
+  domain: ORCHESTRATOR
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/zero_cost_token_router"
+  summary: "PG-MOD-44-ZERO-COST-TOKEN-ROUTER"
+- module_id: "AGENT_VIGIL_GUARD"
+  canonical_name: "agent_vigil_guard"
+  alias: "AGENT_VIGIL_GUARD"
+  version: "legacy-unverified"
+  domain: ZDR_GOVERNANCE
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/agent_vigil_guard"
+  summary: "AI 智慧體行為邊界與防失控看門狗模組 (Agent Behavioral Boundary & Anti-Loop Watchdog)"
+- module_id: "BYZANTINE_LATTICE_MESH"
+  canonical_name: "byzantine_lattice_mesh"
+  alias: "BYZANTINE_LATTICE_MESH"
+  version: "legacy-unverified"
+  domain: ZDR_GOVERNANCE
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/byzantine_lattice_mesh"
+  summary: "PG-MOD-BYZANTINE-LATTICE-MESH · Byzantine Lattice Mesh"
+- module_id: "CERTIFICATION_ARTIFACT_GENERATOR"
+  canonical_name: "certification_artifact_generator"
+  alias: "CERTIFICATION_ARTIFACT_GENERATOR"
+  version: "legacy-unverified"
+  domain: ZDR_GOVERNANCE
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/certification_artifact_generator"
+  summary: "PG-MOD-CERTIFICATION-ARTIFACT-GENERATOR · Certification Artifact Generator"
+- module_id: "LATTICE_CRYPTO_GUARD"
+  canonical_name: "lattice_crypto_guard"
+  alias: "LATTICE_CRYPTO_GUARD"
+  version: "legacy-unverified"
+  domain: ZDR_GOVERNANCE
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/lattice_crypto_guard"
+  summary: "後量子格基密碼與資料保全模組 (Post-Quantum Lattice Crypto Guard)"
+- module_id: "MOD_PROOF_DISTILLER_TCB_GATE"
+  canonical_name: "mod_proof_distiller_tcb_gate"
+  alias: "MOD_PROOF_DISTILLER_TCB_GATE"
+  version: "legacy-unverified"
+  domain: ZDR_GOVERNANCE
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/mod_proof_distiller_tcb_gate"
+  summary: "PG-MOD-87-PROOF-DISTILLER (`MOD_PROOF_DISTILLER_TCB_GATE`)"
+- module_id: "MOD_ZDR_HARD_ISOLATION_2.0"
+  canonical_name: "mod_zdr_hard_isolation_2.0"
+  alias: "MOD_ZDR_HARD_ISOLATION_2.0"
+  version: "legacy-unverified"
+  domain: ZDR_GOVERNANCE
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/mod_zdr_hard_isolation_2.0"
+  summary: "🏛️ PHANToM GRID :: `MOD_ZDR_HARD_ISOLATION_2.0` (硬體級安全沙盒與零殘留物理銷毀閘道 2.0)"
+- module_id: "PUF_TRUST_ENGINE"
+  canonical_name: "puf_trust_engine"
+  alias: "PUF_TRUST_ENGINE"
+  version: "legacy-unverified"
+  domain: ZDR_GOVERNANCE
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/puf_trust_engine"
+  summary: "PG-MOD-PUF-TRUST: SRAM PUF Hardware Root of Trust & Anti-Tamper Zeroize Engine"
+- module_id: "RUST_ZERO_COPY_LLM"
+  canonical_name: "rust_zero_copy_llm"
+  alias: "RUST_ZERO_COPY_LLM"
+  version: "legacy-unverified"
+  domain: ZDR_GOVERNANCE
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/rust_zero_copy_llm"
+  summary: "PG-MOD-RUST-ZERO-COPY-LLM · Rust Zero Copy Llm"
+- module_id: "SINGULARITY_NOCTURNAL_DREAM_DAEMON"
+  canonical_name: "singularity_nocturnal_dream_daemon"
+  alias: "SINGULARITY_NOCTURNAL_DREAM_DAEMON"
+  version: "legacy-unverified"
+  domain: ZDR_GOVERNANCE
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/singularity_nocturnal_dream_daemon"
+  summary: "PG-MOD-51-SINGULARITY-DREAM-DAEMON (singularity_nocturnal_dream_daemon)"
+- module_id: "SINGULARITY_PYO3_ZEROCOPY_CORE"
+  canonical_name: "singularity_pyo3_zerocopy_core"
+  alias: "SINGULARITY_PYO3_ZEROCOPY_CORE"
+  version: "legacy-unverified"
+  domain: ZDR_GOVERNANCE
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/02_ZDR_GOVERNANCE_零殘留資安與查核門禁/singularity_pyo3_zerocopy_core"
+  summary: "PG-MOD-52-SINGULARITY-PYO3-CORE (singularity_pyo3_zerocopy_core)"
+- module_id: "ABUDHABI_HEALTH_EDGE_GUARD"
+  canonical_name: "abudhabi_health_edge_guard"
+  alias: "ABUDHABI_HEALTH_EDGE_GUARD"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/abudhabi_health_edge_guard"
+  summary: "PHANTOM GRID :: PG-MOD-28 Sovereign Bio-Edge & Federated Health Guard (Abu Dhabi $105K Challenge)"
+- module_id: "ARDUINO_CAN_BRIDGE"
+  canonical_name: "arduino_can_bridge"
+  alias: "ARDUINO_CAN_BRIDGE"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/arduino_can_bridge"
+  summary: "PG-MOD-ARDUINO-CAN-BRIDGE · Arduino Can Bridge"
+- module_id: "CERTIFIED_CHASSIS_ECU"
+  canonical_name: "certified_chassis_ecu"
+  alias: "CERTIFIED_CHASSIS_ECU"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/certified_chassis_ecu"
+  summary: "PG-MOD-CERTIFIED-CHASSIS-ECU · Certified Chassis Ecu"
+- module_id: "COSMOS_PHYSICAL_SANDBOX"
+  canonical_name: "cosmos_physical_sandbox"
+  alias: "COSMOS_PHYSICAL_SANDBOX"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/cosmos_physical_sandbox"
+  summary: "PG-MOD-17-COSMOS :: Cosmos Physical Self-Play Sandbox"
+- module_id: "EMBODIED_SYNAPSE_ENGINE"
+  canonical_name: "embodied_synapse_engine"
+  alias: "EMBODIED_SYNAPSE_ENGINE"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/embodied_synapse_engine"
+  summary: "PG-MOD-EMBODIED-SYNAPSE-ENGINE · Embodied Synapse Engine"
+- module_id: "EMBODIED_WORLD_MODEL"
+  canonical_name: "embodied_world_model"
+  alias: "EMBODIED_WORLD_MODEL"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/embodied_world_model"
+  summary: "物理世界具身智慧與世界模型推演模組 (Embodied World Model Nexus)"
+- module_id: "FLAGSHIP_DRIVE_BY_WIRE_CCU"
+  canonical_name: "flagship_drive_by_wire_ccu"
+  alias: "FLAGSHIP_DRIVE_BY_WIRE_CCU"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/flagship_drive_by_wire_ccu"
+  summary: "PG-MOD-FLAGSHIP-DRIVE-BY-WIRE-CCU · Flagship Drive By Wire Ccu"
+- module_id: "FORCE_TACTILE_SANDBOX"
+  canonical_name: "force_tactile_sandbox"
+  alias: "FORCE_TACTILE_SANDBOX"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/force_tactile_sandbox"
+  summary: "PG-MOD-15-FORCE :: Force-based Tactile Damping Sandbox"
+- module_id: "HIL_TRIBRAIN_MCP_V2"
+  canonical_name: "hil_tribrain_mcp_v2"
+  alias: "HIL_TRIBRAIN_MCP_V2"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/hil_tribrain_mcp_v2"
+  summary: "PHANToM GRID :: PG-MOD-60-HIL-TRIBRAIN-MCP-V2 (hil_tribrain_mcp_v2)"
+- module_id: "HUMANOID_DIFFUSION_POLICY"
+  canonical_name: "humanoid_diffusion_policy"
+  alias: "HUMANOID_DIFFUSION_POLICY"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/humanoid_diffusion_policy"
+  summary: "PG-MOD-HUMANOID-DIFFUSION-POLICY · Humanoid Diffusion Policy"
+- module_id: "HUMANOID_SAFETY_CAGE"
+  canonical_name: "humanoid_safety_cage"
+  alias: "HUMANOID_SAFETY_CAGE"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/humanoid_safety_cage"
+  summary: "PG-MOD-HUMANOID-SAFETY-CAGE · Humanoid Safety Cage"
+- module_id: "M116_AUTONOMOUS_VISUAL_SERVO_GIMBAL_HIL"
+  canonical_name: "M116_Autonomous_Visual_Servo_Gimbal_HIL"
+  alias: "M116_AUTONOMOUS_VISUAL_SERVO_GIMBAL_HIL"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/M116_Autonomous_Visual_Servo_Gimbal_HIL"
+  summary: "PHANToM Grid :: M116 Autonomous Visual Servo Gimbal HIL (V1-SS)"
+- module_id: "MOD_39_WAM_PHYSICS"
+  canonical_name: "MOD_39_WAM_PHYSICS"
+  alias: "MOD_39_WAM_PHYSICS"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/MOD_39_WAM_PHYSICS"
+  summary: "PG-MOD-39-WAM-PHYSICS"
+- module_id: "MOD_45_VEHICLE_INTERFACE"
+  canonical_name: "MOD_45_VEHICLE_INTERFACE"
+  alias: "MOD_45_VEHICLE_INTERFACE"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/MOD_45_VEHICLE_INTERFACE"
+  summary: "PHANToM GRID :: PG-MOD-45-VEHICLE-INTERFACE"
+- module_id: "MOD_ATMOS_PHYS_FIELD"
+  canonical_name: "MOD_ATMOS_PHYS_FIELD"
+  alias: "MOD_ATMOS_PHYS_FIELD"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/MOD_ATMOS_PHYS_FIELD"
+  summary: "PG-MOD-38-ATMOS-PHYS-FIELD :: 4D Atmospheric & Weather Multi-Physics Field Engine"
+- module_id: "MOD_HW_INTERCEPTOR"
+  canonical_name: "MOD_HW_INTERCEPTOR"
+  alias: "MOD_HW_INTERCEPTOR"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/MOD_HW_INTERCEPTOR"
+  summary: "PHANToM Grid :: PG-MOD-HW-INTERCEPTOR / PG-MOD-CONTROLLER-HIL"
+- module_id: "MOD_MASYAF_EXECUTION_COUNTER"
+  canonical_name: "mod_masyaf_execution_counter"
+  alias: "MOD_MASYAF_EXECUTION_COUNTER"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/mod_masyaf_execution_counter"
+  summary: "PG-MOD-85-MASYAF-EXECUTION-COUNTER · 馬西亞夫反擊處決計數算子"
+- module_id: "MOD_OPTO_ELECTRO_COUPLING"
+  canonical_name: "MOD_OPTO_ELECTRO_COUPLING"
+  alias: "MOD_OPTO_ELECTRO_COUPLING"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/MOD_OPTO_ELECTRO_COUPLING"
+  summary: "PG-MOD-37-OPTO-ELECTRO-COUPLING"
+- module_id: "MOD_POE_NET_SENTINEL"
+  canonical_name: "mod_poe_net_sentinel"
+  alias: "MOD_POE_NET_SENTINEL"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/mod_poe_net_sentinel"
+  summary: "PHANToM Grid :: PG-MOD-93-POE-NET-SENTINEL (V3-SS Flagship)"
+- module_id: "MOD_VNA_PHY_IMPEDANCE"
+  canonical_name: "mod_vna_phy_impedance"
+  alias: "MOD_VNA_PHY_IMPEDANCE"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/mod_vna_phy_impedance"
+  summary: "PG-MOD-84-VNA-PHY-ORACLE :: mod_vna_phy_impedance"
+- module_id: "NEURAL_FEEDBACK_SYNAPSE"
+  canonical_name: "neural_feedback_synapse"
+  alias: "NEURAL_FEEDBACK_SYNAPSE"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/neural_feedback_synapse"
+  summary: "PG-MOD-NEURAL-FEEDBACK: Neural Feedback Synapse & Proprioceptive Reflex Engine"
+- module_id: "PHYS_BMS_ENGINE"
+  canonical_name: "phys_bms_engine"
+  alias: "PHYS_BMS_ENGINE"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/phys_bms_engine"
+  summary: "PG-MOD-PHYS-BMS: Electrochemical Dynamics & Voltage Sag Protection Engine"
+- module_id: "PHYSICAL_ACTUATED_AUTONOMY"
+  canonical_name: "physical_actuated_autonomy"
+  alias: "PHYSICAL_ACTUATED_AUTONOMY"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/physical_actuated_autonomy"
+  summary: "PG-MOD-PHYS-ACTUATED-AUTONOMY: Embodied Physical Neuro-LoRA & Actuation Engine"
+- module_id: "PHYSICAL_QUAD_TITAN"
+  canonical_name: "physical_quad_titan"
+  alias: "PHYSICAL_QUAD_TITAN"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/physical_quad_titan"
+  summary: "PG-MOD-PHYS-QUAD-TITAN: Quad-Physical Foundation Titan Engine"
+- module_id: "PHYSICAL_WORLD_VJEPA"
+  canonical_name: "physical_world_vjepa"
+  alias: "PHYSICAL_WORLD_VJEPA"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/physical_world_vjepa"
+  summary: "PG-MOD-14-PHYS2 :: Physical World 2.0 Self-Play Sandbox"
+- module_id: "PHYSICS_LORA_HEALING"
+  canonical_name: "physics_lora_healing"
+  alias: "PHYSICS_LORA_HEALING"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/physics_lora_healing"
+  summary: "PG-MOD-PHYSICS-LORA-HEALING · Physics Lora Healing"
+- module_id: "PMSM_MOTOR_FOC_ENGINE"
+  canonical_name: "pmsm_motor_foc_engine"
+  alias: "PMSM_MOTOR_FOC_ENGINE"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/pmsm_motor_foc_engine"
+  summary: "PG-MOD-PMSM-MOTOR-FOC-ENGINE · Pmsm Motor Foc Engine"
+- module_id: "POSE_PRIOR_CONTROL_ENGINE"
+  canonical_name: "pose_prior_control_engine"
+  alias: "POSE_PRIOR_CONTROL_ENGINE"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/pose_prior_control_engine"
+  summary: "PG-MOD-37-POSE-PRIOR-ENGINE (v3.0.0-APEX Tri-Domain Sovereign Embodiment)"
+- module_id: "REAL_HARDWARE_HIL"
+  canonical_name: "real_hardware_hil"
+  alias: "REAL_HARDWARE_HIL"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/real_hardware_hil"
+  summary: "PG-MOD-43-REAL-HARDWARE-HIL"
+- module_id: "ROBOTICS_ECOSYSTEM_2049"
+  canonical_name: "robotics_ecosystem_2049"
+  alias: "ROBOTICS_ECOSYSTEM_2049"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/robotics_ecosystem_2049"
+  summary: "PHANToM GRID :: PG-MOD-62-ROBOTICS-ECOSYSTEM-2049 (robotics_ecosystem_2049)"
+- module_id: "RUST_SPINAL_FOC_FIRMWARE"
+  canonical_name: "rust_spinal_foc_firmware"
+  alias: "RUST_SPINAL_FOC_FIRMWARE"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/rust_spinal_foc_firmware"
+  summary: "PG-MOD-RUST-SPINAL-FOC-FIRMWARE · Rust Spinal Foc Firmware"
+- module_id: "SENSOR_COSMOS_DREAM"
+  canonical_name: "sensor_cosmos_dream"
+  alias: "SENSOR_COSMOS_DREAM"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/sensor_cosmos_dream"
+  summary: "PG-MOD-SENSOR-COSMOS-DREAM · Sensor Cosmos Dream"
+- module_id: "THERMAL_LOOP_ENGINE"
+  canonical_name: "thermal_loop_engine"
+  alias: "THERMAL_LOOP_ENGINE"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/thermal_loop_engine"
+  summary: "PG-MOD-THERMAL-LOOP: Global Thermal Dynamics & Fluid Cooling Loop Engine"
+- module_id: "THERMAL_RADIATION_SHIELD"
+  canonical_name: "thermal_radiation_shield"
+  alias: "THERMAL_RADIATION_SHIELD"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/thermal_radiation_shield"
+  summary: "資料中心與實體展台被動輻射散熱優化模組 (Passive Radiative Cooling Shield)"
+- module_id: "TURBO_VLA_EDGE"
+  canonical_name: "turbo_vla_edge"
+  alias: "TURBO_VLA_EDGE"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/turbo_vla_edge"
+  summary: "PG-MOD-16-TURBO :: Turbo-VLA Edge Inference Engine"
+- module_id: "VEHICLE_CAN_EMC_HIL"
+  canonical_name: "vehicle_can_emc_hil"
+  alias: "VEHICLE_CAN_EMC_HIL"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/vehicle_can_emc_hil"
+  summary: "PG-MOD-46-VEHICLE-CAN-EMC-HIL (v3.0-SS-OMEGA)"
+- module_id: "VIBRA_FATIGUE_ENGINE"
+  canonical_name: "vibra_fatigue_engine"
+  alias: "VIBRA_FATIGUE_ENGINE"
+  version: "legacy-unverified"
+  domain: EDGE_PHYSICS
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/03_EDGE_PHYSICS_邊緣硬實時與具身物理/vibra_fatigue_engine"
+  summary: "PG-MOD-VIBRA-FATIGUE: Multi-Axis Vibration Resonance & Miner Fatigue Engine"
+- module_id: "ADVERSARIAL_DREAMING_ENGINE"
+  canonical_name: "adversarial_dreaming_engine"
+  alias: "ADVERSARIAL_DREAMING_ENGINE"
+  version: "legacy-unverified"
+  domain: FACTORY_KNOWLEDGE
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/adversarial_dreaming_engine"
+  summary: "PG-MOD-ADVERSARIAL-DREAMING-ENGINE · Adversarial Dreaming Engine"
+- module_id: "AUTONOMOUS_SELF_PLAY_EVOLVER"
+  canonical_name: "autonomous_self_play_evolver"
+  alias: "AUTONOMOUS_SELF_PLAY_EVOLVER"
+  version: "legacy-unverified"
+  domain: FACTORY_KNOWLEDGE
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/autonomous_self_play_evolver"
+  summary: "🏛️ PHANToM GRID :: Autonomous Self-Play & RLVR Verifier Evolver (`PG-MOD-29-SELF-EVOLVE`)"
+- module_id: "AUTONOMOUS_TOOL_GENESIS"
+  canonical_name: "autonomous_tool_genesis"
+  alias: "AUTONOMOUS_TOOL_GENESIS"
+  version: "legacy-unverified"
+  domain: FACTORY_KNOWLEDGE
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/autonomous_tool_genesis"
+  summary: "PG-MOD-66-AUTONOMOUS-TOOL-GENESIS"
+- module_id: "LORA_HOT_SWAP_ENGINE"
+  canonical_name: "lora_hot_swap_engine"
+  alias: "LORA_HOT_SWAP_ENGINE"
+  version: "legacy-unverified"
+  domain: FACTORY_KNOWLEDGE
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/lora_hot_swap_engine"
+  summary: "PG-MOD-LORA-ENGINE: Sovereign LoRA Hot-Swap & Zero-Copy IPC Shared Memory Engine"
+- module_id: "MOD_40_TERNARY_KERNEL"
+  canonical_name: "MOD_40_TERNARY_KERNEL"
+  alias: "MOD_40_TERNARY_KERNEL"
+  version: "legacy-unverified"
+  domain: FACTORY_KNOWLEDGE
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/MOD_40_TERNARY_KERNEL"
+  summary: "PG-MOD-40-TERNARY-KERNEL"
+- module_id: "MOD_41_RLVR_REASONER"
+  canonical_name: "MOD_41_RLVR_REASONER"
+  alias: "MOD_41_RLVR_REASONER"
+  version: "legacy-unverified"
+  domain: FACTORY_KNOWLEDGE
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/MOD_41_RLVR_REASONER"
+  summary: "PG-MOD-41-RLVR-REASONER"
+- module_id: "MODULE_SOVEREIGN_FABRICATOR"
+  canonical_name: "module_sovereign_fabricator"
+  alias: "MODULE_SOVEREIGN_FABRICATOR"
+  version: "legacy-unverified"
+  domain: FACTORY_KNOWLEDGE
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/module_sovereign_fabricator"
+  summary: "PG-MOD-FACTORY :: 模組化自舉建構與雙工法引擎 (Sovereign Module Fabricator)"
+- module_id: "PHANTOM_EVOLUTION_SUITE"
+  canonical_name: "phantom_evolution_suite"
+  alias: "PHANTOM_EVOLUTION_SUITE"
+  version: "legacy-unverified"
+  domain: FACTORY_KNOWLEDGE
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/phantom_evolution_suite"
+  summary: "PG-MOD-EVOLUTION-SUITE"
+- module_id: "PHANTOM_SS_NEXUS_GENESIS"
+  canonical_name: "phantom_ss_nexus_genesis"
+  alias: "PHANTOM_SS_NEXUS_GENESIS"
+  version: "legacy-unverified"
+  domain: FACTORY_KNOWLEDGE
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/phantom_ss_nexus_genesis"
+  summary: "PG-MOD-SS-NEXUS-GENESIS"
+- module_id: "SAMPLER_ENGINE"
+  canonical_name: "sampler_engine"
+  alias: "SAMPLER_ENGINE"
+  version: "legacy-unverified"
+  domain: FACTORY_KNOWLEDGE
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/sampler_engine"
+  summary: "PG-MOD-SAMPLER-ENGINE · Sampler Engine"
+- module_id: "SKILL_DISTILLER_REVERSE_LEARNING"
+  canonical_name: "skill_distiller_reverse_learning"
+  alias: "SKILL_DISTILLER_REVERSE_LEARNING"
+  version: "legacy-unverified"
+  domain: FACTORY_KNOWLEDGE
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/skill_distiller_reverse_learning"
+  summary: "PG-MOD-65-SKILL-DISTILLER-REVERSE-LEARNING"
+- module_id: "SOVEREIGN_FABRICATOR"
+  canonical_name: "sovereign_fabricator"
+  alias: "SOVEREIGN_FABRICATOR"
+  version: "legacy-unverified"
+  domain: FACTORY_KNOWLEDGE
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/04_FACTORY_KNOWLEDGE_自學演化與模組工廠/sovereign_fabricator"
+  summary: "PG-MOD-FACTORY :: 模組化自舉建構與雙工法引擎 (Sovereign Module Fabricator)"
+- module_id: "AUTOCAD_DOC_VAULT"
+  canonical_name: "autocad_doc_vault"
+  alias: "AUTOCAD_DOC_VAULT"
+  version: "legacy-unverified"
+  domain: CAD_DIGITAL_TWIN
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/autocad_doc_vault"
+  summary: "﻿# PG-MOD-36-AUTOCAD-DOC-VAULT (autocad_doc_vault)"
+- module_id: "CAD_LAYOUT_PRODUCTION_ENGINE"
+  canonical_name: "cad_layout_production_engine"
+  alias: "CAD_LAYOUT_PRODUCTION_ENGINE"
+  version: "legacy-unverified"
+  domain: CAD_DIGITAL_TWIN
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/cad_layout_production_engine"
+  summary: "PG-MOD-CAD-LAYOUT-PRODUCTION-ENGINE · Cad Layout Production Engine"
+- module_id: "CAD_MODULES"
+  canonical_name: "cad_modules"
+  alias: "CAD_MODULES"
+  version: "legacy-unverified"
+  domain: CAD_DIGITAL_TWIN
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/cad_modules"
+  summary: "MOD_CAD_HARNESS_ENGINE"
+- module_id: "ECAD_MCAD_HIL_ENGINE"
+  canonical_name: "ecad_mcad_hil_engine"
+  alias: "ECAD_MCAD_HIL_ENGINE"
+  version: "legacy-unverified"
+  domain: CAD_DIGITAL_TWIN
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/ecad_mcad_hil_engine"
+  summary: "PG-MOD-ECAD-MCAD-HIL-ENGINE · Ecad Mcad Hil Engine"
+- module_id: "INDUSTRIAL_AGENT_CAD_HAL_NEXUS"
+  canonical_name: "industrial_agent_cad_hal_nexus"
+  alias: "INDUSTRIAL_AGENT_CAD_HAL_NEXUS"
+  version: "legacy-unverified"
+  domain: CAD_DIGITAL_TWIN
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/industrial_agent_cad_hal_nexus"
+  summary: "PHANToM GRID :: PG-MOD-59-INDUSTRIAL-AGENT-CAD-HAL-NEXUS (industrial_agent_cad_hal_nexus)"
+- module_id: "KICAD_HIL_ENGINE"
+  canonical_name: "kicad_hil_engine"
+  alias: "KICAD_HIL_ENGINE"
+  version: "legacy-unverified"
+  domain: CAD_DIGITAL_TWIN
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/kicad_hil_engine"
+  summary: "PG-MOD-KICAD-HIL-ENGINE · Kicad Hil Engine"
+- module_id: "MOD_MOLD_ENGINE"
+  canonical_name: "MOD_MOLD_ENGINE"
+  alias: "MOD_MOLD_ENGINE"
+  version: "legacy-unverified"
+  domain: CAD_DIGITAL_TWIN
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/MOD_MOLD_ENGINE"
+  summary: "PHANToM Grid :: PG-MOD-29-MOLD (MOD_MOLD_ENGINE)"
+- module_id: "MOD_PCB_ENCLOSURE_GENERATOR"
+  canonical_name: "mod_pcb_enclosure_generator"
+  alias: "MOD_PCB_ENCLOSURE_GENERATOR"
+  version: "legacy-unverified"
+  domain: CAD_DIGITAL_TWIN
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/mod_pcb_enclosure_generator"
+  summary: "PG-MOD-50-PCB-ENCLOSURE-V3-SS (mod_pcb_enclosure_generator)"
+- module_id: "PG_MOD_CAD_SOVEREIGN_SUITE"
+  canonical_name: "PG_MOD_CAD_SOVEREIGN_SUITE"
+  alias: "PG_MOD_CAD_SOVEREIGN_SUITE"
+  version: "legacy-unverified"
+  domain: CAD_DIGITAL_TWIN
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/PG_MOD_CAD_SOVEREIGN_SUITE"
+  summary: "PHANToM Grid :: AutoCAD 主權工程旗艦大模組 (PG_MOD_CAD_SOVEREIGN_SUITE)"
+- module_id: "PRODUCT_MODULAR_EDC"
+  canonical_name: "product_modular_edc"
+  alias: "PRODUCT_MODULAR_EDC"
+  version: "legacy-unverified"
+  domain: CAD_DIGITAL_TWIN
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/05_CAD_DIGITAL_TWIN_工程圖面與機構硬體/product_modular_edc"
+  summary: "PG-COMMERCIAL-EDC-04 :: Modular Outdoor Power & EDC Gear"
+- module_id: "AFTERMATH_DEMO_VIDEO_ENGINE"
+  canonical_name: "aftermath_demo_video_engine"
+  alias: "AFTERMATH_DEMO_VIDEO_ENGINE"
+  version: "legacy-unverified"
+  domain: HUD_PITCH_PROVOST
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/aftermath_demo_video_engine"
+  summary: "PG-MOD-VIDEO-AFTERMATH-STUDIO (aftermath_demo_video_engine)"
+- module_id: "AUTO_SUBMIT"
+  canonical_name: "auto_submit"
+  alias: "AUTO_SUBMIT"
+  version: "legacy-unverified"
+  domain: HUD_PITCH_PROVOST
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/auto_submit"
+  summary: "🏛️ PHANToM GRID :: `GLOBAL_HACKATHON_AUTO_SUBMISSION_MATRIX` (全球賽事自動化多重擊發管線 (Auto-Submission Matrix))"
+- module_id: "CINEMA_EXTENSION"
+  canonical_name: "cinema_extension"
+  alias: "CINEMA_EXTENSION"
+  version: "legacy-unverified"
+  domain: HUD_PITCH_PROVOST
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/cinema_extension"
+  summary: "MOD_CINEMA_HOLLYWOOD_EXT"
+- module_id: "DYNAMIC_DIAGRAM_ENGINE"
+  canonical_name: "dynamic_diagram_engine"
+  alias: "DYNAMIC_DIAGRAM_ENGINE"
+  version: "legacy-unverified"
+  domain: HUD_PITCH_PROVOST
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/dynamic_diagram_engine"
+  summary: "Legacy module directory registered by 2026-12-11 gap remediation; operational status unverified."
+- module_id: "GLOBAL_HACKATHON_AUTO_SUBMISSION_MATRIX"
+  canonical_name: "global_hackathon_auto_submission_matrix"
+  alias: "GLOBAL_HACKATHON_AUTO_SUBMISSION_MATRIX"
+  version: "legacy-unverified"
+  domain: HUD_PITCH_PROVOST
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/global_hackathon_auto_submission_matrix"
+  summary: "PG-MOD-47-AUTO-SUBMISSION-MATRIX"
+- module_id: "HACKATHON_DIRECTOR"
+  canonical_name: "hackathon_director"
+  alias: "HACKATHON_DIRECTOR"
+  version: "legacy-unverified"
+  domain: HUD_PITCH_PROVOST
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/hackathon_director"
+  summary: "🏛️ PHANToM GRID :: `MOD_AUTONOMOUS_HACKATHON_DIRECTOR` (AI 賽事全自動影片與 Demo 劇場導演引擎)"
+- module_id: "M320_CHLOE_CONTEXT_DUB"
+  canonical_name: "M320_CHLOE_CONTEXT_DUB"
+  alias: "M320_CHLOE_CONTEXT_DUB"
+  version: "legacy-unverified"
+  domain: HUD_PITCH_PROVOST
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/M320_CHLOE_CONTEXT_DUB"
+  summary: "﻿# M320_CHLOE_CONTEXT_DUB"
+- module_id: "MISSION_DASHBOARD"
+  canonical_name: "mission_dashboard"
+  alias: "MISSION_DASHBOARD"
+  version: "legacy-unverified"
+  domain: HUD_PITCH_PROVOST
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/mission_dashboard"
+  summary: "🏛️ PHANToM GRID :: `UNIFIED_MISSION_COMMAND_DASHBOARD` (指揮所戰情動態儀表板與 7 吋視覺化監視器 (Mission Command Dashboard))"
+- module_id: "MOD_47_TELEMETRY_DASHBOARD"
+  canonical_name: "MOD_47_TELEMETRY_DASHBOARD"
+  alias: "MOD_47_TELEMETRY_DASHBOARD"
+  version: "legacy-unverified"
+  domain: HUD_PITCH_PROVOST
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/MOD_47_TELEMETRY_DASHBOARD"
+  summary: "PG-MOD-47-TELEMETRY-DASHBOARD"
+- module_id: "MOD_AGENT_3D_67JS"
+  canonical_name: "mod_agent_3d_67js"
+  alias: "MOD_AGENT_3D_67JS"
+  version: "legacy-unverified"
+  domain: HUD_PITCH_PROVOST
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/mod_agent_3d_67js"
+  summary: "PHANToM Grid :: PG-MOD-92-AGENT-3D-67JS (V3-SS Flagship)"
+- module_id: "MOD_HACKATHON_DAILY_ANCHOR_SS"
+  canonical_name: "mod_hackathon_daily_anchor_ss"
+  alias: "MOD_HACKATHON_DAILY_ANCHOR_SS"
+  version: "legacy-unverified"
+  domain: HUD_PITCH_PROVOST
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/mod_hackathon_daily_anchor_ss"
+  summary: "PG-MOD-86 :: `MOD_HACKATHON_DAILY_ANCHOR_SS`"
+- module_id: "MOD_LOWVRAM_ANIME_PIPELINE"
+  canonical_name: "mod_lowvram_anime_pipeline"
+  alias: "MOD_LOWVRAM_ANIME_PIPELINE"
+  version: "legacy-unverified"
+  domain: HUD_PITCH_PROVOST
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/mod_lowvram_anime_pipeline"
+  summary: "PG-MOD-106 :: LowVRAM Anime Pipeline"
+- module_id: "PITCH_ENGINE"
+  canonical_name: "pitch_engine"
+  alias: "PITCH_ENGINE"
+  version: "legacy-unverified"
+  domain: HUD_PITCH_PROVOST
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/pitch_engine"
+  summary: "PG-MOD-PITCH-ENGINE · Pitch Engine"
+- module_id: "S_TIER_REPORT_ENGINE"
+  canonical_name: "s_tier_report_engine"
+  alias: "S_TIER_REPORT_ENGINE"
+  version: "legacy-unverified"
+  domain: HUD_PITCH_PROVOST
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/s_tier_report_engine"
+  summary: "PG-MOD-S-TIER-REPORT-ENGINE · S Tier Report Engine"
+- module_id: "SOVEREIGN_DEVSEC_CINEMA_SS"
+  canonical_name: "sovereign_devsec_cinema_ss"
+  alias: "SOVEREIGN_DEVSEC_CINEMA_SS"
+  version: "legacy-unverified"
+  domain: HUD_PITCH_PROVOST
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/sovereign_devsec_cinema_ss"
+  summary: "PHANToM Grid :: PG-MOD-42-SOVEREIGN-DEVSEC-CINEMA (SS-Tier)"
+- module_id: "STATE_QUEUE_DAEMON"
+  canonical_name: "state_queue_daemon"
+  alias: "STATE_QUEUE_DAEMON"
+  version: "legacy-unverified"
+  domain: HUD_PITCH_PROVOST
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/state_queue_daemon"
+  summary: "PG-MOD-STATE-QUEUE-DAEMON · State Queue Daemon"
+- module_id: "TELEPROMPTER_STREAMER"
+  canonical_name: "teleprompter_streamer"
+  alias: "TELEPROMPTER_STREAMER"
+  version: "legacy-unverified"
+  domain: HUD_PITCH_PROVOST
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/teleprompter_streamer"
+  summary: "PG-MOD-TELEPROMPTER-STREAMER · Teleprompter Streamer"
+- module_id: "UNIFIED_MISSION_COMMAND_DASHBOARD"
+  canonical_name: "unified_mission_command_dashboard"
+  alias: "UNIFIED_MISSION_COMMAND_DASHBOARD"
+  version: "legacy-unverified"
+  domain: HUD_PITCH_PROVOST
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/unified_mission_command_dashboard"
+  summary: "🏛️ PHANToM GRID :: `UNIFIED_MISSION_COMMAND_DASHBOARD` (指揮所戰情動態儀表板與 7 吋視覺化監視器 (Mission Command Dashboard))"
+- module_id: "WEB_3D_CINEMA_DIRECTOR"
+  canonical_name: "web_3d_cinema_director"
+  alias: "WEB_3D_CINEMA_DIRECTOR"
+  version: "legacy-unverified"
+  domain: HUD_PITCH_PROVOST
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/web_3d_cinema_director"
+  summary: "PG-MOD-19-CINEMA :: 純網頁 3D 電影渲染與時空全息導演模組"
+- module_id: "WEB_3D_CINEMA_PACKAGING"
+  canonical_name: "web_3d_cinema_packaging"
+  alias: "WEB_3D_CINEMA_PACKAGING"
+  version: "legacy-unverified"
+  domain: HUD_PITCH_PROVOST
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/06_HUD_PITCH_PROVOST_影視劇院與簡報看板/web_3d_cinema_packaging"
+  summary: "PG-MOD-20-CINEMA2 :: 好萊塢極致擬真 3D 電影攝影棚與光學包裝模組"
+- module_id: "MOD_CROSS_PLATFORM_SYNC_GUARDIAN"
+  canonical_name: "mod_cross_platform_sync_guardian"
+  alias: "MOD_CROSS_PLATFORM_SYNC_GUARDIAN"
+  version: "legacy-unverified"
+  domain: CROSS_PLATFORM_SYNC
+  status: REGISTERED_LEGACY_UNVERIFIED
+  path: "04_功能模組庫_Level2_Modules/完成共接/07_CROSS_PLATFORM_SYNC_跨平台互通與同步守護/mod_cross_platform_sync_guardian"
+  summary: "PG-MOD-105 :: Cross-Platform Sync Guardian"

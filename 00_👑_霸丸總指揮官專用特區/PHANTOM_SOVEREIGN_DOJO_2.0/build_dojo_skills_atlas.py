@@ -334,6 +334,7 @@ CURATED.update({
     'verifisuit-demo-video-engine': ('HUD_PITCH_PROVOST', 'Verifisuit Demo Video Engine', 'Verifisuit Demo Video Engine — 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時。觸發語：VERIFISUIT_DEMO_VIDEO_ENGINE、Verifisuit Demo Video、Verifisuit、影片渲染。', ['verifisuit_demo_video_engine', 'verifisuit-demo-video-engine', 'VERIFISUIT_DEMO_VIDEO_ENGINE'], False),
     "mod-cross-platform-sync-guardian": ("CROSS_PLATFORM_SYNC", "跨平台同步守護 PG-MOD-105", "OpenCode 與 Antigravity 雙平台做事要互通時：開工先跑 wakeup 讀對方回執、驗封印，佔鎖 checkout、收工 checkin 聯集併 handoff。", ["跨平台同步", "雙平台互通", "Antigravity 同步", "OpenCode 同步", "PG-MOD-105"], True),
     "mod-lowvram-anime-pipeline": ("HUD_PITCH_PROVOST", "低配AI動畫短片三步管線 PG-MOD-106", "零成本離線低配 AI 動畫短片：ComfyUI 分鏡鎖定、Wan2.1-Lite/FramePack 圖生動畫、Kokoro TTS＋MoneyPrinterTurbo 自動配音字幕。", ["低配AI動畫短片", "ComfyUI Wan2.1", "零成本動畫管線", "PG-MOD-106"], False),
+    "mod-muse-cloud-hand": ("ORCHESTRATOR", "Meta Muse 雲端離線外手 PG-MOD-107", "Tier 2 雲端外手：24H 靜默巡檢、跨站比價、信箱初篩草稿、Spaces 看板；隱私退出＋一律詢問＋強制停止詞，本地 Rust 覆核金額/日期/連結後才放行。", ["Muse雲端外手", "雲端外手巡檢", "Muse比價草稿", "球球入隊", "PG-MOD-107"], False),
 })
 
 def extract_mod_id(txt: str, slug: str) -> str:

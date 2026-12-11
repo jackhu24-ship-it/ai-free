@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> IDLE: init done
+    IDLE --> VALIDATING: external request received
+    VALIDATING --> REJECTED: no stop token / secret egress
+    REJECTED --> IDLE: log intercept
+    VALIDATING --> VM_RUNNING: ticket dispatched manual handoff
+    VM_RUNNING --> SILENT_SLEEP: no delta silence rule
+    SILENT_SLEEP --> VM_RUNNING: next schedule tick
+    VM_RUNNING --> HUMAN_GATE: stop before send/checkout
+    VM_RUNNING --> CIRCUIT_OPEN: injection / quota / bad data
+    CIRCUIT_OPEN --> ZDR_TEARDOWN: isolate + wipe
+    HUMAN_GATE --> LOCAL_VERIFY: draft returned local
+    LOCAL_VERIFY --> ZDR_TEARDOWN: Rust re-verify done
+    ZDR_TEARDOWN --> [*]: audit sealed

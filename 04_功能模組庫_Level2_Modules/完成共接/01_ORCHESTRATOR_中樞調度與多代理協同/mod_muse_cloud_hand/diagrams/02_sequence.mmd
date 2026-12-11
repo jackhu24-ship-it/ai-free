@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    participant Local as Local Tier1A/1B
+    participant Gate as Phase1-2 Gate
+    participant Muse as Tier2 Muse VM manual
+    participant Audit as Phase4 Verify+ZDR
+    Local->>Gate: TaskRequest nonce + sanitized prompt
+    Gate->>Gate: stop token + privacy + egress scan
+    alt missing stop token or privacy on
+        Gate-->>Local: reject GuardrailViolation
+    else pass
+        Gate->>Muse: dispatch ticket human paste
+        Note over Muse: VM may run while local sleeps
+        Muse-->>Audit: structured draft + source URLs
+        Audit->>Audit: Always-Ask intercept send/pay
+        Audit->>Local: Rust money/date/URL re-verify
+        Local-->>Audit: sign-off
+        Audit->>Audit: zeroize buffer + audit receipt
+    end

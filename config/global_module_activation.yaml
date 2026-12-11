@@ -3334,4 +3334,72 @@ modules:
   usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
   implementation_status: IMPLEMENTED
   code_file_count: 4
+- module_id: PG-MOD-107-MUSE-CLOUD-HAND
+  name: MOD_MUSE_CLOUD_HAND_SS
+  domain: ORCHESTRATOR
+  tier: v1.0-SS
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\mod_muse_cloud_hand
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-muse-cloud-hand
+  trigger_phrases:
+  - PG-MOD-107-MUSE-CLOUD-HAND
+  - MOD_MUSE_CLOUD_HAND_SS
+  - mod_muse_cloud_hand
+  - Muse雲端外手
+  - 雲端外手巡檢
+  - Muse比價草稿
+  - 球球入隊
+  usage_when: 需要 24H 背景網頁巡檢、跨站比價、信箱行事曆初篩草稿或 Spaces 看板且不占用本機算力時（正式隊員：球球 MuseAgentMember）
+  implementation_status: IMPLEMENTED
+  code_file_count: 6
+- module_id: M112_Bilateral_Force_Safety_Fuse
+  name: M112_Bilateral_Force_Safety_Fuse
+  domain: EDGE_PHYSICS
+  tier: SS-TIER
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\M112_Bilateral_Force_Safety_Fuse
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: m112-bilateral-force-safety-fuse
+  trigger_phrases:
+  - M112_Bilateral_Force_Safety_Fuse
+  - M112_BILATERAL_FORCE_SAFETY_FUSE_V2_SS
+  - m112-bilateral-force-safety-fuse
+  usage_when: M112_Bilateral_Force_Safety_Fuse
+  implementation_status: IMPLEMENTED
+  code_file_count: 9
+- module_id: PG-MOD-00-SOVEREIGN-CNS-CHARTER
+  name: PG-MOD-00-SOVEREIGN-CNS-CHARTER
+  domain: ORCHESTRATOR
+  tier: P0-V2-OMEGA-SUPREME-BOOTLOADER
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\sovereign_cns_charter_bootloader
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-mod-00-sovereign-cns-charter
+  trigger_phrases:
+  - PG-MOD-00-SOVEREIGN-CNS-CHARTER
+  - PG-MOD-00-V2-OMEGA-BOOTLOADER
+  - pg-mod-00-sovereign-cns-charter
+  usage_when: PG-MOD-00-SOVEREIGN-CNS-CHARTER
+  implementation_status: IMPLEMENTED
+  code_file_count: 8
+- module_id: PG-MOD-FACTORY
+  name: Sovereign Fabricator
+  domain: ORCHESTRATOR
+  tier: LEVEL-2-SOVEREIGN-OPERATOR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\sovereign_fabricator
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: pg-mod-factory
+  trigger_phrases:
+  - PG-MOD-FACTORY
+  - MOD_SOVEREIGN_FABRICATOR
+  - pg-mod-factory
+  usage_when: Sovereign Fabricator
+  implementation_status: IMPLEMENTED
+  code_file_count: 16
 deduplicated_legacy_drawers: []

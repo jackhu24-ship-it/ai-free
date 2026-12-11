@@ -1,0 +1,45 @@
+module_id: "PG-MOD-107-MUSE-CLOUD-HAND"
+canonical_name: "mod_muse_cloud_hand"
+alias: "MOD_MUSE_CLOUD_HAND_SS"
+version: "v1.0-SS"
+domain: "ORCHESTRATOR"
+tier_level: "Level_2_Orchestrator"
+routing_priority: "Tier_2_Cloud_Execution_Hand"
+target_directory: "04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/mod_muse_cloud_hand"
+executor_mode: "MANUAL_HANDOFF_OR_SIMULATED_NO_PUBLIC_MUSE_AGENT_API"
+
+invariants:
+  privacy_opt_out_required: true
+  permission_mode: "ALWAYS_ASK"
+  max_prompt_bytes: 8192
+  weekly_ratio_trip: 0.80   # local heuristic only; Meta does not publish free-tier amount
+  forbidden_patterns:
+    - "[A-Za-z]:\\\\"          # windows drive path egress
+    - "BEGIN PRIVATE KEY"
+    - "sk-[A-Za-z0-9]{16,}"
+    - "一律允許"                 # blanket allow-all phrase
+  mandatory_stop_tokens:
+    - "不要寄出任何東西"
+    - "結帳前停下來"
+    - "沒有變化就不要通知我"
+
+phases:
+  phase1_ingress:
+    input: "TaskRequest(task_id, task_type, prompt_body, target_urls, nonce)"
+    output: "SanitizedPayload"
+  phase2_staging:
+    input: "SanitizedPayload + QuotaState(weekly_used_ratio_estimate)"
+    output: "ExecutionTicket"
+  phase3_compute:
+    input: "ExecutionTicket"
+    output: "RawDraftArtifact(items, source_urls, has_delta) via manual handoff or simulated executor"
+  phase4_governance:
+    input: "RawDraftArtifact"
+    output: "VerifiedOutput + ZDRAuditReceipt; Rust Tier 1A re-verifies fail-closed"
+
+routing:
+  tier_1a_local_rust: "module build, kernels, stress, verification, ZDR"
+  tier_1b_local_ollama: "chat, vision, sensitive local drafts"
+  tier_2_meta_muse_free: "24h web patrol, price compare, inbox triage drafts, Spaces boards"
+  tier_3_free_cloud_llm: "sanitized cross-review only"
+  tier_4_paid_cloud_llm: "last resort, commander approved"

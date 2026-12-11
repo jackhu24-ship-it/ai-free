@@ -1,0 +1,29 @@
+# 球球 (QiuQiu) swarm membership card - PG-MOD-107
+agent_id: "mod_muse_cloud_hand.qiuqiu"
+display_name: "球球"
+module_id: "PG-MOD-107-MUSE-CLOUD-HAND"
+tier: 2
+executor_mode: "MANUAL_HANDOFF"
+capabilities:
+  - "scheduled_monitor"
+  - "price_compare"
+  - "inbox_triage"
+  - "spaces_board"
+guardrails:
+  privacy_opt_out: true
+  permission_mode: "ALWAYS_ASK"
+  mandatory_stop_tokens:
+    - "不要寄出任何東西"
+    - "結帳前停下來"
+    - "沒有變化就不要通知我"
+observed_account_state:  # verified in-app 2026-12-11, commander account
+  plan: "FREE"
+  weekly_used_pct: 0
+  weekly_reset: "2026-12-18"
+  bonus_tokens_remaining: 1000000000
+  bonus_tokens_expiry: "NEVER"
+python_entry:
+  class: "src.agent_member.MuseAgentMember"
+  roster: "src.agent_member.AgentRoster.with_qiuqiu"
+  dispatch: "async via PhantomDualStreamAdapter (simulated/test executor)"
+  manual_path: "prepare_ticket -> human runs in Muse -> ingest_returned_draft"

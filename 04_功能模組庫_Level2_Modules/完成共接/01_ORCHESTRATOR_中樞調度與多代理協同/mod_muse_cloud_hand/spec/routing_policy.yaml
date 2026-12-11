@@ -1,0 +1,21 @@
+phantom_routing_policy:
+  version: "2026.12"
+  execution_priority:
+    - tier_1a: "local_rust"        # module engineering, kernels, stress, ZDR wipe
+    - tier_1b: "local_ollama"      # chat, vision, sensitive local data
+    - tier_2: "meta_muse_free"     # 24H web patrol, price compare, inbox triage, Spaces
+    - tier_3: "free_cloud_llm"     # cross-model review on sanitized specs
+    - tier_4: "paid_cloud_llm"     # only when Tier 1-3 cannot converge
+  muse_guardrails:
+    privacy_opt_out: true
+    permission_mode: "always_ask"
+    executor_mode: "manual_handoff_or_simulated"
+    mandatory_stop_phrases:
+      - "不要寄出任何東西"
+      - "結帳前停下來"
+      - "沒有變化就不要通知我"
+    verification_required:
+      - "financial_figures"
+      - "dates_and_deadlines"
+      - "external_urls"
+  escalation_rule: "Tier1-3 two failed rounds -> Tier4 request to commander, never automatic spend"

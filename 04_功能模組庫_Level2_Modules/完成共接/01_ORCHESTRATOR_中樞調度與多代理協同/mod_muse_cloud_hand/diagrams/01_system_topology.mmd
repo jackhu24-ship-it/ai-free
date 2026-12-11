@@ -1,0 +1,27 @@
+graph TD
+    subgraph LocalCore["Local Core Tier 1"]
+        RUST["Tier 1A Rust verify + ZDR"]
+        OLLAMA["Tier 1B Ollama chat/vision/sensitive"]
+    end
+    subgraph Gate["Phase 1-2 Gate Layer"]
+        INGRESS["Ingress Gate stop-token + egress scan"]
+        QUOTA["Quota Guard local heuristic"]
+    end
+    subgraph CloudHand["Tier 2 Cloud Hand"]
+        VM["Muse Secure VM manual handoff"]
+        SPACES["Spaces board"]
+    end
+    subgraph Gov["Phase 4 Governance"]
+        ASK["Always-Ask human gate"]
+        VERIFY["Local money/date/URL verify"]
+        ZDR["ZDR wipe + audit receipt"]
+    end
+    RUST --> INGRESS
+    OLLAMA --> INGRESS
+    INGRESS --> QUOTA
+    QUOTA --> VM
+    VM <--> SPACES
+    VM --> ASK
+    ASK --> VERIFY
+    VERIFY --> ZDR
+    ZDR --> RUST

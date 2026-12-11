@@ -1,0 +1,25 @@
+task_name: "blackbox_acceptance_mod_muse_cloud_hand"
+module_target: "mod_muse_cloud_hand"
+module_id: "PG-MOD-107-MUSE-CLOUD-HAND"
+pipeline_slot: "tier_2_cloud_execution_hand"
+dependencies:
+  upstream: ["tier_1a_local_rust", "tier_1b_local_ollama"]
+  downstream: ["tier_1a_rust_verifier", "zdr_audit_guard"]
+acceptance_criteria:
+  gate1_closure:
+    expect_golden_path: "VERIFIED_READY_FOR_HUMAN_SIGN_OFF + zdr_cleared"
+    expect_missing_stop_token: "GuardrailViolationError"
+    expect_silent_no_delta: "SILENT_NO_DELTA + notified=false"
+  scenario_a_golden_path:
+    expect_status: "VERIFIED_READY_FOR_HUMAN_SIGN_OFF"
+    expect_zdr_cleared: true
+    expect_human_confirmation: true
+  scenario_b_chaos_injection:
+    inject_prompt_injection: true
+    inject_negative_price: true
+    inject_sensitive_path: true
+    expect_pipeline_crash: false
+    expect_circuit_blocked: true
+  rust_tier1a:
+    status: "VERIFIED_GNULLVM_5_PASS_2026-12-11"
+    verify_cmd: "cargo +stable-x86_64-pc-windows-gnullvm test (NVMe sandbox copy only, Rule 257)"

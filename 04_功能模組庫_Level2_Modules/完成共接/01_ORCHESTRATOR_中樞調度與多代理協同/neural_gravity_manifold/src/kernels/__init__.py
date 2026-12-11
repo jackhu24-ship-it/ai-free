@@ -1,1 +1,0 @@
-"""MOD_NEURAL_GRAVITY_MANIFOLD Kernel."""

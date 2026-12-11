@@ -2910,3 +2910,17 @@ routes:
     auto_dispatch:
     - PG-MOD-106-LOWVRAM-ANIME-PIPELINE
     output_spec: 分鏡鎖定(ComfyUI) -> 圖生動畫(Wan2.1-Lite/FramePack) -> 配音字幕(Kokoro TTS + MoneyPrinterTurbo)；派工前驗 VRAM 熔斷
+- muse_cloud_hand_pg107:
+    keywords:
+    - Muse雲端外手
+    - 球球
+    - 球球入隊
+    - 雲端外手巡檢
+    - Muse比價草稿
+    - Muse幫我盯
+    - 離線外手
+    - PG-MOD-107
+    - mod_muse_cloud_hand
+    auto_dispatch:
+    - PG-MOD-107-MUSE-CLOUD-HAND
+    output_spec: Ingress(隱私退出+ALWAYS_ASK+強制停止詞+外送掃描) -> Staging(週額度估計守衛) -> Compute(Muse 手動交辦票據/靜默巡檢) -> Governance(注入熔斷+金額日期URL本地覆核+Rust Tier1A fail-closed+ZDR清零)；Muse輸出僅實習生草稿，簽核前不寄信不結帳
