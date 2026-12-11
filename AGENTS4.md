@@ -1726,3 +1726,15 @@ C:\Users\User\phantom_ssot_local\【比賽英文專案名】\
 > - **終生免疫解法**：治理層在清零與銷毀暫存張量時，必須遵循「傳參擦除 ➔ 清理外部容器列表 ➔ 顯式 `del` ➔ `gc.collect()` ➔ `torch.cuda.empty_cache()`」的黃金 5 步標準清理順序，確保弱引用能在下一行精準歸零！
 
 
+
+
+---
+
+## QNX 兵工廠律 (Rule 286) — WSL2 / Docker QEMU 作業準則
+- **環境座標**：WSL2 Ubuntu `/root/qnx800`＋`qnxsdp-env.sh`（`qcc` 實測可用）；Docker 映像 `phantom-qnx-sim:latest`（約 850MB）、Docker Engine 29.10.1。`docker-desktop` 為 WSL2 容器後端，嚴禁手動停止/重啟，否則連帶掐斷 QNX 兵工廠。
+- **編譯程序**：WSL2 內 `source /root/qnx800/qnxsdp-env.sh` → `qcc -Vgcc_ntox86_64 -O2 -Wall -Wextra -Werror` → `mkifs` 建 IFS → `docker run --rm --network none phantom-qnx-sim qemu-system-x86_64` 離線開機。
+- **QEMU 開機要訣**：multiboot 須 `virtual=x86_64,multiboot`＋`startup-x86 -D8250..115200 -zz`，確保 `ldqnx-64.so.2 / libslog2 / libsecpol.so.1` 在鏡像內；缺 libsecpol 會 `ldd:FATAL`，勿以 bios 虛擬化權宜。
+- **授權邊界**：QNX 非商業授權已取得 — 賽事後個人/學術續用無礙；任何商用交付前須另行取得商業授權，違者停工回報統帥。
+- **即時不變量**：`/dev/phantom_qnx` 延遲 `LATENCY_US<=185.0`（實測 154.567us）、ZDR 殘留 0.00MB（3-Pass）— 主張完成前須附 qcc 編譯＋QEMU 開機實測輸出留證，不得以編譯通過代替開機驗證。
+- **避坑回流**：每條 QNX 踩坑同次寫入 PG-MOD-103 權重池（`qnx_rust_kernel_debugger` 域）並更新本節（Rule 177 模式）。
+- **歸屬**：QNX 模組依 Rule 285 歸架構；PG-MOD-57 現落 01_ORCHESTRATOR（樞紐性質），即時內核特性與 03_EDGE_PHYSICS 交叉引用，實體遷移待統帥裁示。

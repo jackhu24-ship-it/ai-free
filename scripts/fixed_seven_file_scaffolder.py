@@ -1,6 +1,6 @@
 """
 FixedSevenFileModuleScaffolder - Seven-File Fixed Lock Engine
-Implementation derived from '隨時候命的指揮所小幫手.pdf'.
+Implementation derived from '隨時候命的指揮所小米.pdf'.
 Features:
 - Locks single module generation to EXACTLY 7 standardized files.
 - Zero architecture debt: Fixed shelf paths prevent directory pollution.

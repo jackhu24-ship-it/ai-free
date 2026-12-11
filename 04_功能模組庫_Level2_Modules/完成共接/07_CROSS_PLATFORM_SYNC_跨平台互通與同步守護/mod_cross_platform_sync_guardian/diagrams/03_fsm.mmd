@@ -1,0 +1,7 @@
+stateDiagram-v2
+  [*] --> Idle
+  Idle --> Locked: checkout (no fresh foreign lock)
+  Idle --> Denied: checkout (foreign lock fresh)
+  Locked --> Idle: checkin (merge + seal + release)
+  Idle --> Idle: wakeup / verify (read-mostly)
+  Denied --> Idle: foreign lock expires (TTL 1800s)

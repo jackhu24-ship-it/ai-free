@@ -812,6 +812,7 @@ routes:
   - 聯合收執
   target_ledger: 04_功能模組庫_Level2_Modules/audit_ledger/CROSS_MODULE_WORM_AUDIT.json
 - intent: statutory_lookback
+  archived_not_implemented: true
   aliases:
   - 法規回溯
   - 回溯重算
@@ -2849,6 +2850,7 @@ routes:
       Zero-PII + 3-Pass DoD ZDR (0.00 MB)。
 
   controller_schedule_deck_pg97:
+    archived_not_implemented: true
     keywords:
     - 控制器時程
     - 控制器開發
@@ -2862,6 +2864,7 @@ routes:
     output_spec: 6階段標準工序(7+7+7+7+21+14=63工作天) -> 排除六日與中華民國國定假日 -> 16:9 工業鈦金活力橘向量 PDF + SVG 甘特圖 -> 自動交付 G:\我的雲端硬碟\260803_opencode\哥的工作\
 
   controller_operation_deck_pg98:
+    archived_not_implemented: true
     keywords:
     - 控制器作動簡報
     - 控制器流程圖
@@ -2885,3 +2888,25 @@ routes:
     auto_dispatch:
     - PG-MOD-103-SOVEREIGN-APEX-LEARNER
     output_spec: 四通道自演化學習(外部攝取/缺口自舉/閒置反事實/HITL協同) -> 1.85us公理門禁 + 50GB顯存熔斷 + 1.35x遲滯降檔 + 92/8主權門禁 -> Pre-ZDR零PII技能蒸餾 + 3-Pass ZDR (0.00MB) + SHA-256 WORM憑證
+- cross_platform_sync_pg105:
+    keywords:
+    - 跨平台同步
+    - 雙平台互通
+    - Antigravity 同步
+    - OpenCode 同步
+    - 互通守護
+    - PG-MOD-105
+    - Cross-Platform Sync Guardian
+    auto_dispatch:
+    - PG-MOD-105-CROSS-PLATFORM-SYNC-GUARDIAN
+    output_spec: 開工握手(wakeup 讀對方回執+驗封印) -> checkout 佔鎖 -> checkin 聯集併 handoff+重封印 -> verify 漂移稽核；母艦不可讀 FAILSAFE 停寫
+- lowvram_anime_pg106:
+    keywords:
+    - 低配AI動畫短片
+    - ComfyUI Wan2.1
+    - 零成本動畫管線
+    - PG-MOD-106
+    - mod_lowvram_anime_pipeline
+    auto_dispatch:
+    - PG-MOD-106-LOWVRAM-ANIME-PIPELINE
+    output_spec: 分鏡鎖定(ComfyUI) -> 圖生動畫(Wan2.1-Lite/FramePack) -> 配音字幕(Kokoro TTS + MoneyPrinterTurbo)；派工前驗 VRAM 熔斷

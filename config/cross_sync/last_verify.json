@@ -1,0 +1,55 @@
+{
+  "ts": "2026-12-11T09:50:31+08:00",
+  "platform": "opencode",
+  "seal_status": "DRIFT",
+  "seal_drift_files": [
+    "handoff.md"
+  ],
+  "counts": {
+    "mother_files": 7179,
+    "worktree_files": 7124,
+    "differ": 1,
+    "only_mother": 55,
+    "only_worktree": 0
+  },
+  "differ_sample": [
+    "handoff.md"
+  ],
+  "only_mother_sample": [
+    "config\\cross_sync\\active_lock.json",
+    "config\\cross_sync\\backflow_backups_20261211\\mother\\04_功能模組庫_Level2_Modules\\完成共接\\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\\mod_local_studio_suite\\README.md",
+    "config\\cross_sync\\backflow_backups_20261211\\mother\\04_功能模組庫_Level2_Modules\\完成共接\\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\\mod_local_studio_suite\\assets\\audit_receipts\\distilled_skills_ss.jsonl",
+    "config\\cross_sync\\backflow_backups_20261211\\mother\\04_功能模組庫_Level2_Modules\\完成共接\\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\\mod_local_studio_suite\\docs\\SPEC_LOCAL_STUDIO_SUITE.md",
+    "config\\cross_sync\\backflow_backups_20261211\\mother\\04_功能模組庫_Level2_Modules\\完成共接\\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\\mod_sovereign_apex_learner\\assets\\audit_receipts\\distilled_skills_ss.jsonl",
+    "config\\cross_sync\\backflow_backups_20261211\\mother\\04_功能模組庫_Level2_Modules\\完成共接\\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\\mod_sovereign_apex_learner\\assets\\weights_vault\\lora_hotswap_manifest.json",
+    "config\\cross_sync\\backflow_backups_20261211\\mother\\04_功能模組庫_Level2_Modules\\完成共接\\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\\mod_sovereign_apex_learner\\assets\\weights_vault\\lora_smoke_qnx_rust_kernel_debugger\\adapter_config.json",
+    "config\\cross_sync\\backflow_backups_20261211\\mother\\04_功能模組庫_Level2_Modules\\完成共接\\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\\mod_sovereign_apex_learner\\assets\\weights_vault\\sft_dpo_pool.jsonl",
+    "config\\cross_sync\\backflow_backups_20261211\\mother\\04_功能模組庫_Level2_Modules\\完成共接\\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\\mod_sovereign_apex_learner\\assets\\weights_vault\\sft_qnx_rust_kernel_debugger.jsonl",
+    "config\\cross_sync\\backflow_backups_20261211\\mother\\AGENTS1.md",
+    "config\\cross_sync\\backflow_backups_20261211\\mother\\AGENTS4.md",
+    "config\\cross_sync\\backflow_backups_20261211\\mother\\AGENTS6.md",
+    "config\\cross_sync\\backflow_backups_20261211\\mother\\AGENTS7.md",
+    "config\\cross_sync\\backflow_backups_20261211\\mother\\AGENTS8.md",
+    "config\\cross_sync\\backflow_backups_20261211\\mother\\config\\active_brain_state.json",
+    "config\\cross_sync\\backflow_backups_20261211\\mother\\config\\comprehensive_module_matrix.yaml",
+    "config\\cross_sync\\backflow_backups_20261211\\mother\\config\\constitution_guard.json",
+    "config\\cross_sync\\backflow_backups_20261211\\mother\\config\\global_module_activation.yaml",
+    "config\\cross_sync\\backflow_backups_20261211\\mother\\config\\intent_alias_router.yaml",
+    "config\\cross_sync\\backflow_backups_20261211\\mother\\scripts\\brain_bridge.py"
+  ],
+  "only_worktree_sample": [],
+  "partial": false,
+  "unreadable_skipped": 16,
+  "unreadable_sample": [
+    "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\00_DESIGN_SKELETONS\\PROMPT_CHEATSHEET.md.gdoc",
+    "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\00_DESIGN_SKELETONS\\README.md.gdoc",
+    "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\00_DESIGN_SKELETONS\\PROMPT_CHEATSHEET_v5.md.gdoc",
+    "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\00_DESIGN_SKELETONS\\PROMPT_CHEATSHEET_v6.md.gdoc",
+    "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\00_DESIGN_SKELETONS\\PROMPT_CHEATSHEET_v7.md.gdoc",
+    "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\00_DESIGN_SKELETONS\\PROMPT_CHEATSHEET_v8.md.gdoc",
+    "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\00_DESIGN_SKELETONS\\PROMPT_CHEATSHEET_v12.md.gdoc",
+    "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\00_DESIGN_SKELETONS\\PROMPT_CHEATSHEET_v11 (1).md.gdoc",
+    "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\00_DESIGN_SKELETONS\\PROMPT_CHEATSHEET_v11.md.gdoc",
+    "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\00_DESIGN_SKELETONS\\PROMPT_CHEATSHEET_v10_1.md.gdoc"
+  ]
+}

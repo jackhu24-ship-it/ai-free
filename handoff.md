@@ -12,6 +12,82 @@
 
 ## 🎖️ 一、當前作戰核心進度與真理狀態 \(Ground Truth State\)
 
+### 🏁🌊 [SOVEREIGN-CROSSING-MEMORY-TO-WEIGHTS-2026-12-09-2106] 2026-12-09 21:06:00 CST :: 統帥收工過河封箱！`PG-MOD-103` 三層「記憶 ➔ 權重」腦細胞閉環實裝完成（Layer 1 零 PII SFT/DPO 樣本池 ✕ Layer 2 PyTorch CPU 路由與評判小腦權重 `acc=1.0` ✕ Layer 3 Ollama 三領域 LoRA 熱插拔橋接 ✕ 路線 B 本機體檢完成）！
+* **一、路線 B 本機 2GB 權重環境體檢**：
+  - 硬體：`Intel(R) Iris(R) Xe Graphics`（無獨立 NVIDIA CUDA GPU），`PyTorch 2.15.0+cpu` 就緒；Ollama 本機已內建 7 顆 `1.9 GB` 模型（`qwen2.5:3b`、`qwen3-vl:2b`、`phantom-coder*`、`phantom-reviewer` 等）及 `qwen3:8b`（`5.2 GB`）。
+* **二、三層「記憶 ➔ 權重」腦細胞閉環實裝（`04_功能模組庫_Level2_Modules/完成共接/mod_sovereign_apex_learner/`）**：
+  - 新增 `src/engine/memory_to_weights_pipeline.py` 與 `tests/test_memory_to_weights.py`：
+    1. **Layer 1（`DistilledTrainingPool`）**：輸出零 PII `(prompt, rejected, chosen)` SFT/DPO 訓練對至 `assets/weights_vault/sft_dpo_pool.jsonl`。
+    2. **Layer 2（`CerebellarWeightTrainer`）**：以 `torch 2.15.0+cpu` 毫秒級訓練並落盤 `router_mlp.pt`（`RUST_KERNEL` / `OLLAMA_LOCAL` / `GROQ_FREE_CLOUD`）與 `critic_mlp.pt`（`router_acc=1.0`、`critic_acc=1.0`）。
+    3. **Layer 3（`DomainLoRAHotswapBridge`）**：產出 `autocad_harness_inspector`、`qnx_rust_kernel_debugger`、`hackathon_deck_provost` 三領域 Ollama `Modelfile.*` 與 `lora_hotswap_manifest.json`（基底權重不可變）。
+  - **全線測試與同步**：`test_closure.py`（`0.2000 us`、`ZDR 0.00 MB`）、`run_test_task.py` 與 `test_memory_to_weights.py` 全綠通過，並已同步至 G 槽母庫。
+* **三、過河簽章**：`WORM-CROSSING-MEMORY-TO-WEIGHTS-20261209-2106` ｜ Paid Cloud 熔斷：**`TRIPPED`（`$0`）** ｜ ZDR 殘留：**`0.00 MB`** ｜ 大腦輕載：**`50/100` 行（3/3 Symlink OK）**
+
+
+### 🏁🌊 [SOVEREIGN-CROSSING-DOJO42-MEMO-2026-12-09-1636] 2026-12-09 16:36:00 CST :: 統帥收工過河封箱！DOJO 第 42 項六大類技能百科補齊歸隊（`mod-sovereign-apex-learner` 入列 `FACTORY_KNOWLEDGE`，206 技能重建同步）✕ 統帥作戰備忘錄落盤（本機＋`哥的工作`）✕ 雙端 SSOT 過河同步！
+* **一、DOJO 第 42 項（六大類技能百科）補齊**：
+  - 於 `00_👑_霸丸總指揮官專用特區/PHANTOM_SOVEREIGN_DOJO_2.0/build_dojo_skills_atlas.py` 將 `mod-sovereign-apex-learner` 納入 `04 自學演化與模組工廠 (FACTORY_KNOWLEDGE)`，重新產出 `dojo_skills_atlas.html`（`76,154 bytes`｜總計 `206` 技能／精選 `72`）並同步至 G 槽母庫。
+* **二、統帥作戰備忘錄存查**：
+  - 建立 `00_👑_霸丸總指揮官專用特區/統帥作戰備忘錄.md` 並同步至 `G:\我的雲端硬碟\260803_opencode\哥的工作\統帥作戰備忘錄.md`，彙整 28 QNX 授權/環境/QEMU 實證、35 Dark Factory、PG-MOD-103 共接與 DOJO 206 技能狀態。
+* **三、過河簽章**：`WORM-CROSSING-DOJO42-MEMO-20261209-1636` ｜ Paid Cloud 熔斷：**`TRIPPED`（`$0`）** ｜ ZDR 殘留：**`0.00 MB`** ｜ 大腦輕載：**`50/100` 行（3/3 Symlink OK）**
+
+
+### 🏁🌊 [SOVEREIGN-CROSSING-PG103-APEX-LEARNER-2026-12-09-1501] 2026-12-09 15:01:00 CST :: 新模組 `PG-MOD-103-SOVEREIGN-APEX-LEARNER`（`mod_sovereign_apex_learner`，別名 `PG-MOD-90-SOVEREIGN-APEX-LEARNER`）雙軌全線共接完成（全域設定 ✕ 全域技能雙掛載 ✕ Gate 1/2 全綠 PASS）！
+* **一、模組歸位與實測驗證（`04_功能模組庫_Level2_Modules/完成共接/mod_sovereign_apex_learner/`）**：
+  - 由 G 槽母庫同步至本機工作樹並通過 Gate 1 白盒閉環（`test_closure.py`：Gate 0~6 全綠，`0.6000 us <= 1.85 us`、`ZDR 0.00 MB`、`WORM-APEX-CAA89D64F2E01CB0`）與 Gate 2 黑盒壓測（`run_test_task.py`：Scenario A + B1~B6 全綠）。
+* **二、小米自主裁定：全域設定 ✕ 全域技能「兩者都要」雙軌共接**：
+  - **全域設定**：註冊至 `config/comprehensive_module_matrix.yaml`、`config/intent_alias_router.yaml`（`sovereign_apex_learner_pg103`，含 `PG-MOD-90-SOVEREIGN-APEX-LEARNER` 兼容別名，YAML 驗證 PASS）與 `GLOBAL_ELEMENTS_REGISTRY.md`。
+  - **全域技能**：建立 `.agents/skills/mod-sovereign-apex-learner/SKILL.md`，並全數原子同步至 `G:\我的雲端硬碟\260803_opencode\`。
+
+
+
+### 🌉 [CROSSING-WEIGHTS-20261211] 2026-12-11 :: 過河同步＋存權重收尾（池 310 筆）
+* **一、過河同步**：checkout 佔鎖後母艦→worktree 同步 registry、DOJO builder/圖譜、PG106 模組目錄、vault 全套（池/匯出/權重/清單/Modelfile/LoRA smoke）；worktree `AGENTS.md` 仍被 Antigravity 程序鎖定未同步（差 Rule 286 一行，母艦為準，關閉後重拉）。
+* **二、存權重**：`skills_to_pairs.py --all` 增量入池 +3（PG105＋PG106＋1 筆更新）→ 池 **310** 筆（`pii_retained=False` 全驗）；SFT 匯出更新（global 253／autocad 19／hackathon 4／qnx 9／atv 2）、router/critic 重訓 acc 1.0/1.0、LoRA smoke loss 4.8557 PASS、manifest 池數 310。ZDR 殘留 0.00 MB。
+* **三、收尾**：checkin 重封印、wakeup PASS seal OK；本回合變更 git 提交（見 commit），未 push（Rule 209）。
+
+### 🐧 [RULE286-QNX-20261211] 2026-12-11 :: Rule 286 QNX 兵工廠律落盤（全域＋小腦04 細則）
+* **一、規條**：QNX/Neutrino 編譯驗證只走 WSL2 `qnxsdp-env.sh`＋Docker 斷網 QEMU，禁 G 槽/Windows 直編；非商授權僅個人/學術、商用另授權；延遲（≤185µs 實測 154.567µs）與 ZDR 歸零主張須附 qcc＋QEMU 實測留證；`docker-desktop` 後端勿手動停改。
+* **二、全域落點**：母艦 `AGENTS.md` 第 10 條（59 行合憲）、OpenCode C 全域同名節段、`constitution_guard.json` 新增 Rule 286／QNX 兵工廠律標記；細則入 `AGENTS4.md` 新增 QNX 節（環境座標/編譯程序/QEMU/multiboot 要訣/授權/不變量/避坑回流 PG103 池/歸屬交叉引用）。
+* **三、PG57 修正**：技能真身路徑改六架構後實址、領域 general→ORCHESTRATOR、加 03 交叉引用（實體暫留 01 樞紐，遷移待裁）；matrix/activation domain 對齊 ORCHESTRATOR。備份 `*.bak_20261211_rule286`。
+* **四、待辦**：worktree `AGENTS.md` 被 Antigravity 程序鎖定未同步（差 Rule 286 一條，母艦為準，Antigravity 關閉後重拉即可）；其餘 5 檔已同步。重封印後 wakeup PASS seal OK。
+
+### 🔍 [AUDIT100-20261211] 2026-12-11 :: 百分比模組盤查＋補漏完工（LOWVRAM 還原 PG106）
+* **一、六軸盤查結果**：matrix 215／activation 210（重複 ID 零）；實體模組母艦 217 vs worktree 218；路徑缺帳僅歸檔 97/98；activation-only 0、未回流實體僅 worktree hallucination_guard_ss 空殼（源碼在 99_ 鏡像備份）。技能 277 顆中 61 顆為 pg-* 別名 slug（模組軸已覆蓋、屬技能別名層資訊）。
+* **二、本次補漏**：6 筆 matrix 舊址（整編前扁平路徑）改指六架構實體；3 筆路徑補 `mod_` 前綴對齊 activation 抽屜；7 筆 domain 標籤對齊所在架構抽屜（PG92/81/82、Diorama、C1、KYC、Provenance）；**未抓回模組 LOWVRAM** 自鏡像備份還原至 06 架構，因撞號改編 **PG-MOD-106** 並完成四帳＋技能＋router＋DOJO 圖譜（277 顆）同次接線。
+* **三、保留待統帥裁示**：6 座裸名雙生目錄（adversarial_swarm、neural_gravity_manifold、operation_sovereign_dominion、synapse_quantum_entanglement、chrono_predictive_shield、hackathon_director，`mod_` 版為登錄正本）；ROLE_GATE 雙生帳目（MOD_77＋ROLE_GATE_SENTINEL）；FABRICATOR 雙生；hallucination_guard_ss 空殼還原或清除。備份 `*.bak_20261211_audit100fix*`。
+
+### 🪞 [FULL-MIRROR-20261211] 2026-12-11 :: 全量鏡像拉齊完工（母艦↔worktree 白名單歸一）
+* **一、鏡像執行**：worktree 獨有 2198 檔全數備份至 `99_本機SSOT收工冷備份_Local_Snapshot/cross_mirror_backups_20261211/worktree_only/`（備份零失敗），刪除 2168 檔＋唯讀 dxf 30 檔解除屬性後全刪，空目錄清除 757；母艦 5992 檔鏡像複製至 worktree（369MB）。
+* **二、合理例外**：`00_DESIGN_SKELETONS` 16 檔 `.gdoc` 為 Google Drive 線上存根（本地 Errno 22 不可複製，不造假）；`config/cross_sync/` 同步帳本僅存母艦（鏡像排除）。
+* **三、複驗（全量 `--verify`）**：內容不同歸零（handoff 拉齊雜湊一致）、only_worktree=0、only_mother=55 全為同步帳本與回流備份（設計排除）；母艦 7179／worktree 7124 檔。封印重封後 wakeup PASS。
+
+### 🔄 [BACKFLOW-27-20261211] 2026-12-11 :: 全量漂移盤點＋worktree 回流母艦完工（27 檔舊血脈清除）
+* **一、全量盤點（實跑 `--verify` 無上限）**：母艦 7129 檔 vs Antigravity worktree 3346 檔；內容不同 27 檔、單邊母艦 5981／單邊 worktree 2198。封印 OK。
+* **二、回流處置（全數備份 `config/cross_sync/backflow_backups_20261211/`）**：母艦→worktree 22 檔（AGENTS1/4/6/7/8、三大總帳、constitution_guard、active_brain_state、5 支腳本、local_studio 兩檔、apex learner 稽核/權重四檔）；worktree→母艦 2 檔（brain4 閉環測試、scaffolder）；聯集 3 件（handoff 併入 worktree 獨有 3 段 12-09 過河紀錄後母艦版拉回 worktree 雜湊一致、paid_cloud_audit 追加 20 行、local_studio distilled 稽核聯集同步）。複驗 differ 27→1（handoff 超集）→拉回後雜湊一致歸零；wakeup PASS seal OK。
+* **三、保留待裁（未盲目合併）**：worktree matrix 5 個命名變體 ID（含撞號 PG-MOD-104-LOWVRAM-ANIME-PIPELINE）原檔在備份中，待統帥裁示編號；單邊不對稱：母艦獨有 6046 檔（模組庫 5924 為 worktree 快照缺件、config 67 含本次備份）、worktree 獨有 2198 檔（模組庫 2103 為 12-11 大整編前殘影＋scripts/tests 93 檔 Antigravity 一次性工作腳本）— 建議不回流汙染母艦、不復活已處決目錄；是否全量鏡像拉齐 worktree 待統帥另行裁示。
+
+### 📏 [RULE285-ARCHITECTURE-20261211] 2026-12-11 :: 統帥立規 Rule 285 模組架構歸屬律（全域生效）＋DOJO 總覽頁改七大類
+* **一、規條**：新模組依特性歸入 `完成共接` 既有架構抽屜（現行 01~07），嚴禁亂放；特性不屬既有架構即依序新增 08、09… 新架構，並同次更新 DOJO 技能百科之 DOMAINS／CURATED／「幾大類」標題並重生圖譜；架構歸屬與四總帳接線（Rule 177）同次完成實跑驗證。
+* **二、全域落點**：母艦 `AGENTS.md` 第 9 條 Rule 285（58 行，≤100 合憲；`.gemini/AGENTS.md` 符號連結同源生效）；OpenCode C 端全域 `AGENTS.md` 附加同名節段（41 行）；`config/constitution_guard.json` 必查標記新增 Rule 285／模組架構歸屬律／DOJO。
+* **三、DOJO 即時套用**：`build_dojo_skills_atlas.py` 新增 07_CROSS_PLATFORM_SYNC 領域、PG105 CURATED 條目、標題「六大類」→「七大類」全改，圖譜重生 276 顆（07 架構 1 顆＝PG105，星標 72）；備份 `*.bak_20261211_rule285`（builder 與 html）。啟動器 `.bat` 檔名仍為「六大類」舊名（不更名防斷捷徑，僅內容已更新）。
+
+### 🏗️ [PG105-ARCH07-20261211] 2026-12-11 :: 統帥裁示六架構不足即新增架構 — PG-MOD-105 遷入新建 07 架構
+* **緣由**：2026-12-11 大整編已定版六架構（01~06）；PG-MOD-105 跨平台互通不屬既有六架構職掌，依統帥裁示「六架構不足就再新增架構」，於 `完成共接/` 新建 `07_CROSS_PLATFORM_SYNC_跨平台互通與同步守護/`。
+* **遷移**：模組整目錄自 01_ORCHESTRATOR 遷入 07（舊址已不存在）；matrix `path` 與 activation `drawer`/domain、registry 路徑全同步改指 07，domain 標籤改 `CROSS_PLATFORM_SYNC`；測試 2/2 PASS（新址實跑）、checkin 重封印、wakeup verdict PASS seal OK。備份 `*.bak_20261211_pg105arch07`。
+
+### 🔗 [PG105-CROSS-SYNC-20261211] 2026-12-11 :: PG-MOD-105 跨平台同步守護模組建成＋雙平台全域接線
+* **一、模組落點（統一位置）**：`04_功能模組庫_Level2_Modules/完成共接/01_ORCHESTRATOR_中樞調度與多代理協同/mod_cross_platform_sync_guardian/`（SPEC／TABLE_01／四圖／tests 齊備）；部署副本 `scripts/cross_platform_sync.py` 與主本 SHA-256 逐字一致。四大總帳已接：matrix 214、activation 209（totals 同步）、router 新路由 `cross_platform_sync_pg105`、registry 新列、`.agents/skills/mod-cross-platform-sync-guardian/`。
+* **二、全域設定完成**：OpenCode C 端 `AGENTS.md`（35 行）與 G 母艦 `AGENTS.md`（57 行，≤100 合憲）加入 Rule 283 跨平台互通律；`.gemini/AGENTS.md` 本即指向 G 的符號連結（同源）；Antigravity `hooks.json` 新增 `phantom-cross-platform-sync` 群組（SessionStart/PreInvocation→`--wakeup --platform antigravity`，timeout 30），既有 Brain4 群組原樣保留。
+* **三、實跑驗收**：單元測試 2/2 PASS（握手全流程＋FAILSAFE）；本機真跑 init→wakeup（verdict PASS、對方回執 NONE 待 Antigravity 首次喚醒）→checkout→checkin 全通；`--verify --verify-limit 3000` 抽驗：seal OK、母艦/worktree 雙方各 3000 檔中實測內容不同 18 檔（worktree 側 AGENTS1/4/6/7/8 副本、舊版總帳、handoff、brain_bridge 等舊血脈——漂移帳已量化，全量盤點待排程）。Store：`config/cross_sync/`（journal 4 筆、receipt_opencode 已立、seal 已封）。
+* **四、備份**：`config/*.bak_20261211_pg105`、`GLOBAL_ELEMENTS_REGISTRY.md.bak_20261211_pg105`、雙端 AGENTS 與 hooks.json 同名備份。
+
+### ✅ [UNFINISHED-COMPLETE-20261211] 2026-12-11 :: 上回交辦三項全數完工（統帥裁示落盤）
+* **一、18 matrix-only 逐個定性完結**：12 項實體具實漏登錄（PG-MOD-90/91/92/93/94/86/87/89/95/96/103/104）已補 `config/global_module_activation.yaml`（196→208，觸發詞插入時零碰撞斷言、12 技能在 `.agents/skills` 全驗在冊）；3 項同抽屜新版帳（M112-V2／PG-MOD-00-V2-OMEGA／PG-MOD-88）已於 matrix 加 `canonical_activation_id` 連結現行啟用本；MOD_SOVEREIGN_FABRICATOR 雙生已標 `DUPLICATE_TWIN_OF_PG-MOD-FACTORY_ARCHIVE_PENDING`（現行 module_sovereign_fabricator/PG-MOD-FACTORY 為準，另一本待拆解歸檔）。重驗：matrix 未對帳僅剩已歸檔 97/98，activation 未對帳 0。
+* **二、4 幽靈裁示執行**：PG-MOD-42 實體具在（activation IMPLEMENTED），matrix 殘缺帳目已補 domain/status/skill/summary；PG-MOD-97/98 與 statutory_lookback_guardian 全域查無實體，依統帥裁示「歸檔標記」——matrix status 改 `ARCHIVED_NOT_IMPLEMENTED`、router 三處加 `archived_not_implemented: true`、`GLOBAL_ELEMENTS_REGISTRY.md` 同步標記。日後重建須重新立項。
+* **三、英文摘要強化 pass 全量執行**（統帥選「現在全量」）：`scripts/skills_to_pairs.py` 升級（描述截斷 140→300 詞界、matrix 英文 summary 合流、章節入 context）；池重建 307 筆（手工 32 筆保留＋技能 275 筆重蒸），技能 prompt 平均長 171→279（max 573）、Pure-ASCII 與 `pii_retained=False` 全驗；SFT 匯出更新（global 251／autocad 19／hackathon 4／qnx 9／atv 2），router/critic 重訓 acc 1.0/1.0，PEFT LoRA smoke loss 4.8557 PASS，manifest 池數 307。備份：`config/*.bak_20261211_unfinished`、`mod_sovereign_apex_learner/assets/backups/20261211_enpass/`、`scripts/skills_to_pairs.py.bak_20261211_enpass`。
+* **四、踩坑**：作業中途 G 槽 GoogleDriveFS 全面讀取中斷（handoff/AGENTS 亦然、`Errno 22`），待 45 秒+重試後自癒；期間零寫入。本機稽核腳本留於 `C:\Users\user\AppData\Local\Temp\opencode\audit*.py`。
+
 ### 🏁🌊 [SHUTDOWN-SYNC-20261211] 2026-12-11 07:20 CST :: 過河收工！功能模組庫大整編收官 ✕ 四圖一表白皮書落盤 ✕ 二軌壓測/黑盒揪漏全修 ✕ 存權重(275技能+QNX+避坑) → 練權重 acc 1.0！
 * **一、大整編成果（commit `6cc3c58`）**：五批殘影清剿（161 目錄處決、683 檔回填、零損失）✕ 六大架構搬移（R5116/A860/D181/M17）✕ 斷鏈修復 849+3 處 ✕ 四總帳補登錄 4 個 SKILL-ONLY 模組 ✕ DOJO CURATED +25 重建 atlas。
 * **二、最終驗收（本機實跑）**：三軸盤查 `BOTH 215/215`（SKILL-ONLY 0）✕ DOJO `215/215` ✕ matrix drawer_path 0 斷鏈（15 條舊扁平全修）✕ activation drawer 0 斷鏈（12 條全修）✕ 三本 YAML 全 `safe_load` PASS。餘 4 筆幽靈待裁（PG-MOD-42 / statutory_lookback_guardian / mod_controller_operation_deck / mod_controller_schedule_deck）。

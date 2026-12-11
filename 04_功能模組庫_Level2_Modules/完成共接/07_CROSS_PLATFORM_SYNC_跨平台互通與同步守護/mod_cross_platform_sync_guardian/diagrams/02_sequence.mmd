@@ -1,0 +1,14 @@
+sequenceDiagram
+  participant OC as OpenCode
+  participant K as Sync Guardian
+  participant S as cross_sync store
+  participant AG as Antigravity
+  OC->>K: wakeup opencode
+  K->>S: read receipt_antigravity + seal + lock
+  K-->>OC: counterpart summary + verdict
+  OC->>K: checkout opencode
+  K->>S: write active_lock
+  OC->>K: checkin opencode
+  K->>S: re-seal + receipt + journal, release lock
+  AG->>K: wakeup antigravity (SessionStart hook)
+  K-->>AG: sees opencode receipt, seal PASS

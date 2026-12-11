@@ -1,0 +1,10 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mod-cross-platform-sync-guardian"
+version = "1.0.0"
+description = "PG-MOD-105 Cross-Platform Sync Guardian (OpenCode x Antigravity handshake)"
+requires-python = ">=3.9"
+dependencies = []

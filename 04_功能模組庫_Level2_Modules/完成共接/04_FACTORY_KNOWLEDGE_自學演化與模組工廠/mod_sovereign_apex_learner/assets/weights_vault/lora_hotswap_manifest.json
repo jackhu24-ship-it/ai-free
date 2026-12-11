@@ -1,6 +1,6 @@
 {
   "module_id": "PG-MOD-103-SOVEREIGN-APEX-LEARNER",
-  "pool_samples": 307,
+  "pool_samples": 310,
   "toolchain": {
     "ready": true,
     "missing": [],

@@ -1,0 +1,13 @@
+graph TD
+  subgraph Trusted[Trusted zone]
+    K[Kernel stdlib only]
+    S[(cross_sync store)]
+  end
+  subgraph Boundary[Boundary]
+    F{Fail-safe probe<br/>mother readable?}
+  end
+  OC[OpenCode] --> F
+  AG[Antigravity] --> F
+  F -->|no| X[FAILSAFE exit 3<br/>zero writes]
+  F -->|yes| K --> S
+  K -->|union-merge only| M[(mother handoff.md)]

@@ -25,6 +25,9 @@
    * 嚴禁以舊版整包覆蓋 `AGENTS.md`、`handoff.md` 或 `phantom_global_config.yaml`；過河必保 `handoff.md` 零章節遺失並通過 `scripts/handoff_guard.py --check-constitution`。
    * 嚴禁雙胞胎重複模組（PITFALL-117）；嚴禁未讀日誌原文亂判根因（PITFALL-136）。
 7. **Rule 282 重要訊息主動報備律（PITFALL-155）**：凡巡檢信箱、日誌、Repo 或任何外部管線時，嚴禁只執行表層清理或單一動作而漏報重要情報；凡見新賽事、截稿補件（Action Required）、作品鎖定、帳務／資安／告警等高價值訊息，必主動拆閱內文並向統帥報備（詳見 `AGENTS3.md`）。
+8. **Rule 283 跨平台互通律（PG-MOD-105）**：OpenCode 與 Antigravity 開工先以 `scripts/cross_platform_sync.py --wakeup` 讀對方回執並驗封印（`config/cross_sync/`）再讀 handoff；佔用走 `--checkout`、收工走 `--checkin` 聯集併 handoff，母艦不可讀即 FAILSAFE 停寫。
+9. **Rule 285 模組架構歸屬律**：新模組依特性歸入 `完成共接` 既有架構抽屜（現行 01~07），嚴禁亂放；特性不屬既有架構即依序新增 08、09… 新架構，並同次更新 DOJO 技能百科（`build_dojo_skills_atlas.py` 之 DOMAINS／CURATED／「幾大類」標題並重生 `dojo_skills_atlas.html`）；架構歸屬與四總帳接線（Rule 177）同次完成並實跑驗證。
+10. **Rule 286 QNX 兵工廠律**：QNX/Neutrino 編譯與驗證只走 WSL2 `qnxsdp-env.sh`＋Docker 斷網 QEMU（`--network none`），禁 G 槽與 Windows 主機直編；非商授權僅限個人/學術，商用須另取授權；延遲與 ZDR 主張須附 `qcc`＋QEMU 實測留證；`docker-desktop` 後端勿手動停改；細則見 `AGENTS4.md` QNX 節。
 
 ---
 
@@ -48,3 +51,9 @@
 ## 🧭 四、單步動態調度守則（Rule 281 大腦輕載 ✕ 無限小腦律）
 1. **先判領域再掛小腦**：一般對話與輕量查核**不載入**小腦；遇專責領域任務才按表讀取對應 `AGENTS1..N.md`。
 2. **大腦百行紅線與無限小腦擴張**：`AGENTS.md` **永遠維持 `<= 100 行`** 輕載狀態並定期健檢；凡超過 100 行或新增長條文／記憶，立即零遺失搬移至對應小腦，且小腦可依領域需求不斷擴增（`AGENTS9.md`、`AGENTS10.md`…`AGENTSN.md`）。
+
+
+## Cross-Platform Sync (PG-MOD-105) — 雙平台互通守護
+- 開工喚醒先跑 `python "G:/我的雲端硬碟/260803_opencode/scripts/cross_platform_sync.py" --wakeup --platform <opencode|antigravity>`，先讀對方回執（`config/cross_sync/receipt_*.json`）與封印判定，再讀 handoff。
+- 長時間寫入前 `--checkout` 佔鎖、收工 `--checkin` 寫回執（Antigravity 側聯集併 handoff，禁整檔覆寫）；漂移稽核用 `--verify`。
+- 母艦（G:）讀不到即 FAILSAFE 停寫（exit 3），不得硬闖。

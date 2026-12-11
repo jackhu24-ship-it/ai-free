@@ -3,14 +3,14 @@ generated_at: '2026-12-03 20:47:47'
 policy: Every canonical module has a unique module_id (0 duplicates) and zero-collision dedicated trigger phrases; broad category
   terms live in the quick domain index.
 totals:
-  modules: 196
-  unique_module_ids: 196
+  modules: 210
+  unique_module_ids: 210
   duplicate_ids_removed: 0
   trigger_collisions: 0
-  global_setting: 196
-  global_skill: 196
-  both: 196
-  implemented: 196
+  global_setting: 210
+  global_skill: 210
+  both: 210
+  implemented: 210
   init_stub_only: 0
   spec_only: 0
 modules:
@@ -250,7 +250,7 @@ modules:
   code_file_count: 5
 - module_id: PG-MOD-81-COGNITIVE-LINGUA-EVOLVER
   name: mod_cognitive_lingua_evolver
-  domain: COGNITIVE_AUTONOMOUS_LEARNING
+  domain: FACTORY_KNOWLEDGE
   tier: SS-TIER
   drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\mod_cognitive_lingua_evolver
   global_setting: true
@@ -1052,7 +1052,7 @@ modules:
   code_file_count: 8
 - module_id: PG-MOD-82-SPACE-AI-INFOMOTION-LEARNER
   name: mod_space_ai_infomotion_learner
-  domain: INFOMOTION_SPACE_THERMAL_ENGINE
+  domain: HUD_PITCH_PROVOST
   tier: SS-TIER-ULTIMATE
   drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\mod_space_ai_infomotion_learner
   global_setting: true
@@ -1174,7 +1174,7 @@ modules:
   code_file_count: 8
 - module_id: MOD_AGENTIC_KYC_FORENSICS
   name: Mod Agentic Kyc Forensics
-  domain: ORCHESTRATOR
+  domain: ZDR_GOVERNANCE
   tier: LEVEL-2
   drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\MOD_AGENTIC_KYC_FORENSICS
   global_setting: true
@@ -1235,7 +1235,7 @@ modules:
   code_file_count: 13
 - module_id: MOD_AGENT_DESKTOP_DIORAMA_4D
   name: Mod Agent Desktop Diorama 4D
-  domain: ORCHESTRATOR
+  domain: HUD_PITCH_PROVOST
   tier: LEVEL-2
   drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\mod_agent_desktop_diorama_4d
   global_setting: true
@@ -1310,7 +1310,7 @@ modules:
   code_file_count: 8
 - module_id: MOD_C1_UI_TELEMETRY_BRIDGE
   name: Mod C1 Ui Telemetry Bridge
-  domain: ORCHESTRATOR
+  domain: HUD_PITCH_PROVOST
   tier: LEVEL-2
   drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\MOD_C1_UI_TELEMETRY_BRIDGE
   global_setting: true
@@ -2248,7 +2248,7 @@ modules:
   code_file_count: 3
 - module_id: PG-MOD-AI-PROVENANCE-GATE
   name: Pg-Mod-Ai-Provenance-Gate
-  domain: ORCHESTRATOR
+  domain: ZDR_GOVERNANCE
   tier: LEVEL-2
   drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\PG-MOD-AI-PROVENANCE-GATE
   global_setting: true
@@ -3104,4 +3104,234 @@ modules:
   usage_when: 要以零 LLM 確定性方法攔截幻覺、做事實查核與拒答閘門時
   implementation_status: IMPLEMENTED
   code_file_count: 26
+- module_id: PG-MOD-90-VERIFIVAULT-WASM
+  name: MOD_VERIFIVAULT_WASM
+  domain: ZDR_GOVERNANCE
+  tier: v1.0-SS
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\mod_verifivault_wasm
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-verifivault-wasm
+  trigger_phrases:
+  - PG-MOD-90-VERIFIVAULT-WASM
+  - MOD_VERIFIVAULT_WASM
+  - mod_verifivault_wasm
+  usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 1
+- module_id: PG-MOD-91-FACTPULSE-EVIDENCE
+  name: MOD_FACTPULSE_EVIDENCE
+  domain: ZDR_GOVERNANCE
+  tier: v1.0-SS
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\mod_factpulse_evidence
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-factpulse-evidence
+  trigger_phrases:
+  - PG-MOD-91-FACTPULSE-EVIDENCE
+  - MOD_FACTPULSE_EVIDENCE
+  - mod_factpulse_evidence
+  usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 2
+- module_id: PG-MOD-92-AGENT-3D-67JS
+  name: MOD_AGENT_3D_67JS_V3_SS
+  domain: HUD_PITCH_PROVOST
+  tier: V3-SS-ASIL-D-TMR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\mod_agent_3d_67js
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-agent-3d-67js
+  trigger_phrases:
+  - PG-MOD-92-AGENT-3D-67JS
+  - MOD_AGENT_3D_67JS_V3_SS
+  - mod_agent_3d_67js
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 11
+- module_id: PG-MOD-93-POE-NET-SENTINEL
+  name: MOD_POE_NET_SENTINEL_V3_SS
+  domain: EDGE_PHYSICS
+  tier: V3-SS-ASIL-D-TMR
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\mod_poe_net_sentinel
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-poe-net-sentinel
+  trigger_phrases:
+  - PG-MOD-93-POE-NET-SENTINEL
+  - MOD_POE_NET_SENTINEL_V3_SS
+  - mod_poe_net_sentinel
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 11
+- module_id: PG-MOD-94-COMMANDER-SWARM
+  name: MOD_COMMANDER_SWARM_ORCHESTRATOR_V3_SS
+  domain: ORCHESTRATOR
+  tier: V3-SS-ASIL-D-DAL-A
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\mod_commander_swarm_orchestrator
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-commander-swarm-orchestrator
+  trigger_phrases:
+  - PG-MOD-94-COMMANDER-SWARM
+  - MOD_COMMANDER_SWARM_ORCHESTRATOR_V3_SS
+  - mod_commander_swarm_orchestrator
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 11
+- module_id: PG-MOD-86-HACKATHON-DAILY-ANCHOR
+  name: Hackathon Daily-Scene Anchor & Anti-Theory Translator (V3-SS)
+  domain: HUD_PITCH_PROVOST
+  tier: V3-SS-TIER
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\mod_hackathon_daily_anchor_ss
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-hackathon-daily-anchor-ss
+  trigger_phrases:
+  - PG-MOD-86-HACKATHON-DAILY-ANCHOR
+  - MOD_HACKATHON_DAILY_ANCHOR_V3_SS
+  - mod_hackathon_daily_anchor_ss
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
+- module_id: PG-MOD-87-PROOF-DISTILLER
+  name: Neuro-Symbolic TCB Proof Distiller & 8% Sovereign Audit Gate
+  domain: ZDR_GOVERNANCE
+  tier: V3-SS-TIER
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\02_ZDR_GOVERNANCE_零殘留資安與查核門禁\mod_proof_distiller_tcb_gate
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-proof-distiller-tcb-gate
+  trigger_phrases:
+  - PG-MOD-87-PROOF-DISTILLER
+  - MOD_PROOF_DISTILLER_TCB_GATE
+  - mod_proof_distiller_tcb_gate
+  usage_when: 需要資安稽核、零殘留清零、權限門禁或 WORM 存證時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
+- module_id: PG-MOD-89-EDGE-NCNN-VISION
+  name: PG-MOD-89-EDGE-NCNN-VISION
+  domain: EDGE_PHYSICS
+  tier: v2.0-SS
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\03_EDGE_PHYSICS_邊緣硬實時與具身物理\mod_edge_ncnn_vision_stream
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-edge-ncnn-vision-stream
+  trigger_phrases:
+  - PG-MOD-89-EDGE-NCNN-VISION
+  - mod_edge_ncnn_vision_stream
+  usage_when: 需要邊緣推論、物理模擬、感測器融合、HIL 或車規即時控制時
+  implementation_status: IMPLEMENTED
+  code_file_count: 10
+- module_id: PG-MOD-95-LOCAL-STUDIO-SUITE
+  name: MOD_LOCAL_STUDIO_SUITE_V1_SS
+  domain: FACTORY_KNOWLEDGE
+  tier: v1.0-SS
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\mod_local_studio_suite
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-local-studio-suite
+  trigger_phrases:
+  - PG-MOD-95-LOCAL-STUDIO-SUITE
+  - MOD_LOCAL_STUDIO_SUITE_V1_SS
+  - mod_local_studio_suite
+  usage_when: 需要建置新模組、撰寫規格白皮書、賽事合規或文書排版時
+  implementation_status: IMPLEMENTED
+  code_file_count: 12
+- module_id: PG-MOD-96-MOTION-SKILLS-ORCHESTRATOR
+  name: MOD_MOTION_SKILLS_ORCHESTRATOR_V1_SS
+  domain: HUD_PITCH_PROVOST
+  tier: v1.0-SS
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\mod_motion_skills_orchestrator
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-motion-skills-orchestrator
+  trigger_phrases:
+  - PG-MOD-96-MOTION-SKILLS-ORCHESTRATOR
+  - MOD_MOTION_SKILLS_ORCHESTRATOR_V1_SS
+  - mod_motion_skills_orchestrator
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
+- module_id: PG-MOD-103-SOVEREIGN-APEX-LEARNER
+  name: MOD_SOVEREIGN_APEX_LEARNER_SS
+  domain: FACTORY_KNOWLEDGE
+  tier: v1.0-SS
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\04_FACTORY_KNOWLEDGE_自學演化與模組工廠\mod_sovereign_apex_learner
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-sovereign-apex-learner
+  trigger_phrases:
+  - PG-MOD-103-SOVEREIGN-APEX-LEARNER
+  - MOD_SOVEREIGN_APEX_LEARNER_SS
+  - mod_sovereign_apex_learner
+  usage_when: 需要建置新模組、撰寫規格白皮書、賽事合規或文書排版時
+  implementation_status: IMPLEMENTED
+  code_file_count: 14
+- module_id: PG-MOD-104-HARBOR-RDMA-BRIDGE
+  name: MOD_HARBOR_RDMA_BRIDGE_SS
+  domain: ORCHESTRATOR
+  tier: SS-TIER
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\01_ORCHESTRATOR_中樞調度與多代理協同\mod_harbor_rdma_bridge
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-harbor-rdma-bridge
+  trigger_phrases:
+  - PG-MOD-104-HARBOR-RDMA-BRIDGE
+  - MOD_HARBOR_RDMA_BRIDGE_SS
+  - mod_harbor_rdma_bridge
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 14
+- module_id: PG-MOD-105-CROSS-PLATFORM-SYNC-GUARDIAN
+  name: Cross-Platform Sync Guardian
+  domain: CROSS_PLATFORM_SYNC
+  tier: v1.0-SS
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\07_CROSS_PLATFORM_SYNC_跨平台互通與同步守護\mod_cross_platform_sync_guardian
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-cross-platform-sync-guardian
+  trigger_phrases:
+  - PG-MOD-105-CROSS-PLATFORM-SYNC-GUARDIAN
+  - MOD_CROSS_PLATFORM_SYNC_GUARDIAN_SS
+  - mod_cross_platform_sync_guardian
+  - 跨平台同步
+  - 雙平台互通
+  - Antigravity 同步
+  - OpenCode 同步
+  usage_when: 需要跨模組調度、任務拆解、狀態匯流排或全軍總控時
+  implementation_status: IMPLEMENTED
+  code_file_count: 3
+- module_id: PG-MOD-106-LOWVRAM-ANIME-PIPELINE
+  name: LowVRAM Anime Pipeline
+  domain: HUD_PITCH_PROVOST
+  tier: v1.0-SS
+  drawer: G:\我的雲端硬碟\260803_opencode\04_功能模組庫_Level2_Modules\完成共接\06_HUD_PITCH_PROVOST_影視劇院與簡報看板\mod_lowvram_anime_pipeline
+  global_setting: true
+  global_skill: true
+  activation_mode: BOTH
+  skill_id: mod-lowvram-anime-pipeline
+  trigger_phrases:
+  - PG-MOD-106-LOWVRAM-ANIME-PIPELINE
+  - PG-MOD-104-LOWVRAM-ANIME-PIPELINE
+  - mod_lowvram_anime_pipeline
+  - 低配AI動畫短片
+  - ComfyUI Wan2.1
+  - 零成本動畫管線
+  usage_when: 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時
+  implementation_status: IMPLEMENTED
+  code_file_count: 4
 deduplicated_legacy_drawers: []

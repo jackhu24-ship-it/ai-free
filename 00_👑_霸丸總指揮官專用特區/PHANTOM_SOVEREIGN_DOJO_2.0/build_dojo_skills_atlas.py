@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-PHANToM Grid :: DOJO Six-Domain Sovereign Skills Atlas Builder
+PHANToM Grid :: DOJO Seven-Domain Sovereign Skills Atlas Builder
 Generates `dojo_skills_atlas.html` covering 100% of active skills in `.agents/skills/`
-organized by the Six Sovereign Domains, with plain-Chinese "When to Use" timing
+organized by the Seven Sovereign Domains, with plain-Chinese "When to Use" timing
 and one-click copyable Trigger Phrases.
 """
 
@@ -14,7 +14,7 @@ import re
 from datetime import datetime
 from typing import Any, Dict, List, Tuple
 
-WS_ROOT = pathlib.Path(r"C:\Users\user\.gemini\antigravity\worktrees\260803_opencode\lets_get_started")
+WS_ROOT = pathlib.Path(r"G:\我的雲端硬碟\260803_opencode")
 SKILLS_DIR = WS_ROOT / ".agents" / "skills"
 DOJO_DIR = WS_ROOT / "00_👑_霸丸總指揮官專用特區" / "PHANTOM_SOVEREIGN_DOJO_2.0"
 OUT_HTML = DOJO_DIR / "dojo_skills_atlas.html"
@@ -73,6 +73,15 @@ DOMAINS: List[Dict[str, str]] = [
         "en": "HUD_PITCH_PROVOST",
         "color": "#f472b6",
         "desc": "3D 商品展示台 (67js)、1440P 好萊塢 Demo 影片、黑客松路演包裝、PPT 排版防爆與 7 吋戰情儀表板。",
+    },
+    {
+        "id": "CROSS_PLATFORM_SYNC",
+        "num": "07",
+        "icon": "🔗",
+        "name": "跨平台互通與同步守護",
+        "en": "CROSS_PLATFORM_SYNC",
+        "color": "#22d3ee",
+        "desc": "OpenCode 與 Antigravity 雙平台握手、回執互查、佔用鎖、聯集併 handoff 與封印驗漂移（2026-12-11 大清算六架構之擴充，Rule 285）。",
     },
 ]
 
@@ -323,6 +332,8 @@ CURATED.update({
     'pg-module-sovereign-fabricator': ('FACTORY_KNOWLEDGE', 'PHANToM Grid Sovereign Module module_sovereign_fabricator wi', 'PHANToM Grid Sovereign Module module_sovereign_fabricator with <=1.85us SRAM kernel, 50GB VRAM E-STOP, 1.35x damping, and 2-Pass ZDR (0.00MB).', ['module_sovereign_fabricator', 'module-sovereign-fabricator', 'MODULE_SOVEREIGN_FABRICATOR', 'sovereign_fabricator', 'sovereign-fabricator', 'SOVEREIGN_FABRICATOR'], False),
     'pg_ultimate_blacktech': ('FACTORY_KNOWLEDGE', '三大前沿黑科技融合引擎 (TTC+RL+流形)', '攻堅頂級 AI 大獎賽，需要同時結合測試期深度思考（Test-Time Compute）與強化學習驗證時。', ['啟動三大黑科技融合', '深度思考攻堅賽題', 'pg_ultimate_blacktech', 'mod_embodied_world_model_anchor', 'mod-embodied-world-model-anchor', 'MOD_EMBODIED_WORLD_MODEL_ANCHOR', 'mod_test_time_compute_router', 'mod-test-time-compute-router', 'MOD_TEST_TIME_COMPUTE_ROUTER'], False),
     'verifisuit-demo-video-engine': ('HUD_PITCH_PROVOST', 'Verifisuit Demo Video Engine', 'Verifisuit Demo Video Engine — 需要 7 吋看板、簡報、提詞、演示影片或資料可視化時。觸發語：VERIFISUIT_DEMO_VIDEO_ENGINE、Verifisuit Demo Video、Verifisuit、影片渲染。', ['verifisuit_demo_video_engine', 'verifisuit-demo-video-engine', 'VERIFISUIT_DEMO_VIDEO_ENGINE'], False),
+    "mod-cross-platform-sync-guardian": ("CROSS_PLATFORM_SYNC", "跨平台同步守護 PG-MOD-105", "OpenCode 與 Antigravity 雙平台做事要互通時：開工先跑 wakeup 讀對方回執、驗封印，佔鎖 checkout、收工 checkin 聯集併 handoff。", ["跨平台同步", "雙平台互通", "Antigravity 同步", "OpenCode 同步", "PG-MOD-105"], True),
+    "mod-lowvram-anime-pipeline": ("HUD_PITCH_PROVOST", "低配AI動畫短片三步管線 PG-MOD-106", "零成本離線低配 AI 動畫短片：ComfyUI 分鏡鎖定、Wan2.1-Lite/FramePack 圖生動畫、Kokoro TTS＋MoneyPrinterTurbo 自動配音字幕。", ["低配AI動畫短片", "ComfyUI Wan2.1", "零成本動畫管線", "PG-MOD-106"], False),
 })
 
 def extract_mod_id(txt: str, slug: str) -> str:
@@ -380,7 +391,7 @@ def load_all_skills() -> List[Dict[str, Any]]:
     if missing_curated:
         print(f"[WARN] Uncurated skills ({len(missing_curated)}): {missing_curated}")
     else:
-        print(f"[OK] 100% of {len(records)} skills matched curated Six-Domain dictionary!")
+        print(f"[OK] 100% of {len(records)} skills matched curated Seven-Domain dictionary!")
     return records
 
 
@@ -389,7 +400,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>PHANToM DOJO :: 六大類全軍技能百科與使用時機檢索台</title>
+<title>PHANToM DOJO :: 七大類全軍技能百科與使用時機檢索台</title>
 <style>
   :root {
     --bg: #070b14;
@@ -583,7 +594,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
   .scen-tag:hover { border-color: var(--accent); color: var(--accent); }
 
-  /* Six Domains Grid */
+  /* Seven Domains Grid */
   .domains-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
@@ -792,8 +803,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div class="brand-wrap">
       <span class="badge-dojo">DOJO 2.0 · SKILLS ATLAS</span>
       <div class="brand-title">
-        <h1>📚 PHANToM GRID 六大類全軍技能百科（__TOTAL_COUNT__ 顆現役神兵）</h1>
-        <p>統帥免記編號速查表 · 依六大戰略板塊分類 · 點擊任一「觸發言」直接複製貼給小米或 Dojo</p>
+        <h1>📚 PHANToM GRID 七大類全軍技能百科（__TOTAL_COUNT__ 顆現役神兵）</h1>
+        <p>統帥免記編號速查表 · 依七大戰略板塊分類 · 點擊任一「觸發言」直接複製貼給小米或 Dojo</p>
       </div>
     </div>
     <div class="header-actions">
@@ -894,7 +905,7 @@ function renderSkills() {
   // Put starred items first when browsing
   filtered.sort((a, b) => (Number(b.starred) - Number(a.starred)) || a.slug.localeCompare(b.slug));
 
-  const domLabel = activeDomain === 'ALL' ? '全部六大類' : `${domMap[activeDomain].icon} ${domMap[activeDomain].name}`;
+  const domLabel = activeDomain === 'ALL' ? '全部七大類' : `${domMap[activeDomain].icon} ${domMap[activeDomain].name}`;
   document.getElementById('resultSummary').innerHTML =
     `目前顯示：<b>${domLabel}</b>${onlyStarred ? ' · <b>⭐ 常用主力</b>' : ''}${searchQuery ? ` · 關鍵字「<b>${esc(searchQuery)}</b>」` : ''} — 共 <b>${filtered.length}</b> 顆技能`;
 

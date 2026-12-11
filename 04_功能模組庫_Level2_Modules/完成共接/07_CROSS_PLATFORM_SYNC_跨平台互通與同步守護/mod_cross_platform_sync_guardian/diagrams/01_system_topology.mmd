@@ -1,0 +1,6 @@
+graph LR
+  OC[OpenCode<br/>mother-direct] -->|wakeup/checkin| K[cross_platform_sync.py<br/>PG-MOD-105 kernel]
+  AG[Antigravity<br/>worktree pawn] -->|wakeup/checkin| K
+  K --> S[(config/cross_sync<br/>journal + receipts + lock + seal)]
+  K --> M[(G: mother repo<br/>handoff union-merge)]
+  K --> W[(Antigravity worktree<br/>whitelist drift read)]

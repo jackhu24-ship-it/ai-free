@@ -24,6 +24,21 @@ ENGINE = MOD / "src" / "engine" / "memory_to_weights_pipeline.py"
 VAULT = MOD / "assets" / "weights_vault"
 SKILLS = G / ".agents" / "skills"
 
+# --- English-summary enrichment (2026-12-11 pass): matrix summaries are full
+# English sentences; append them when the skill slug is registered there. ---
+MATRIX_SUMMARY = {}
+try:
+    import yaml as _yaml
+
+    _mx = _yaml.safe_load(
+        (G / "config" / "comprehensive_module_matrix.yaml").read_text(encoding="utf-8")
+    )
+    for _m in (_mx or {}).get("modules") or []:
+        if _m.get("skill") and _m.get("summary"):
+            MATRIX_SUMMARY[_m["skill"]] = _m["summary"]
+except Exception:
+    MATRIX_SUMMARY = {}
+
 spec = importlib.util.spec_from_file_location("mtw", ENGINE)
 mtw = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mtw)
@@ -56,7 +71,12 @@ def build_pair(skill_md: Path):
         if m:
             desc = m.group(1).strip().strip('"').strip("'")
             break
-    desc_a = ascii_only(desc)[:140]
+    desc_a = re.sub(r"\s+", " ", ascii_only(desc)).strip()
+    if len(desc_a) > 300:  # word-boundary trim (was hard [:140] mid-word cut)
+        desc_a = desc_a[:300].rsplit(" ", 1)[0]
+    _summ = re.sub(r"\s+", " ", ascii_only(MATRIX_SUMMARY.get(slug, ""))).strip()
+    if _summ and _summ[:60] not in desc_a:
+        desc_a = (desc_a + " Module summary: " + _summ)[:420].rsplit(" ", 1)[0]
     heads = []
     for l in lines:
         if l.startswith("#"):
@@ -77,6 +97,8 @@ def build_pair(skill_md: Path):
             break
     ctx = f"Task matches global skill {slug}: {desc_a}" if desc_a else \
           f"Task matches global skill {slug}"
+    if heads:  # English section titles enrich the context (2026-12-11 pass)
+        ctx += "; Sections: " + " | ".join(heads[:3])
     rejected = ("Improvise without loading the skill, skip its documented safety "
                 "checks, or invent paths and secrets")
     chosen = f"Load .agents/skills/{slug}/SKILL.md and follow its procedure"
