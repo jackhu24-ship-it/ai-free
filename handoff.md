@@ -12,6 +12,14 @@
 
 ## 🎖️ 一、當前作戰核心進度與真理狀態 \(Ground Truth State\)
 
+### 🏁🌊 [CROSSING-FCC-TOOLPLATFORM-RULE287-2026-12-12] 2026-12-12 CST :: 統帥核准落盤！Rule 287 Claude Code 工具平台邊界正式立法 ✕ FCC 完全隔離試裝三段實測 ✕ 雲端 NIM 檔位首試精確通過！
+* **一、Rule 287 落盤**：`AGENTS.md` 新增第 11 項（大腦 61/100 行，G 槽與 OpenCode 全域副本 SHA-256 一致）＋小腦 09 索引同步；`AGENTS9.md` 升 v1.1.0 新增 §五（三大平台、兩大裁決權、一個 SSOT；正式測試僅 Antigravity＋OpenCode；升級雙重同意）。藍圖與證據轉正至 `01_Constitution/`：`STD_CLAUDE_CODE_TOOL_PLATFORM_FOUR_DIAGRAMS.md`（四圖一表，Rule 271 定義）、`FCC_WSL_TRIAL_PLAN.md`、`FCC_INSTALL_SCRIPT_REVIEW.md`、`RUST_MCP_EVALUATION.md`。
+* **二、FCC 隔離試裝**：Ubuntu WSL2 專用使用者 `fcc-lab`（乾淨 PATH 驗證無 OpenCode），patched 釘版 v6.19.72（主腳本與 release 版 SHA-256 相同）僅選 Claude Code；guest 內 Claude Code 2.1.345、FCC 6.19.72、uv 0.13.14 全新安裝，主機 uv 0.12.5／OpenCode 1.19.4／無 Claude 指令複驗未變（安裝器自動升級 OpenCode 陷阱已避開）。guest 服務已停，隔離格保留供複驗。
+* **三、後端實測裁決**：輕量 3B 工具通但寫碼漏 import（0/7）；通用 8B 寫碼逾時（240s/120s）；7B Coder 寫碼 7/7 兩次但結構化工具呼叫 0 次（coding-only）；經 FCC＋輕量後端首試內容錯（抄入行號、exit 0 假通過被檢查方抓到），一次回饋修正後精確通過；NIM Ultra 550B 雲端檔位首試精確通過（provider ok:true）。路由定版見 AGENTS9 §五。同場存權重：新增 5 組 FCC 經驗入池 315→320 並重訓 `acc=1.0/1.0`（SHA 前綴 `f30ea4ba6e1ef4e6`／`fe9c2e00ec03bae5`），舊權重備份至 `assets/backups/20261212_fcc_rule287/`，test_closure 與 run_test_task 雙 PASS。
+* **四、安全交接（重要）**：統帥曾於聊天貼出 NVIDIA 帳密，核准保留現用金鑰照用；金鑰經本機暫存檔套用至隔離格受管設定（全程不印明文），主機暫存檔已刪除複驗。**待統帥親自辦理**：NVIDIA 帳號變更舊密碼＋開啟雙重驗證，並建議日後輪換該支已曝光金鑰後再交小米套用一次。Rust MCP 天文台整合碼僅靜態評估未採用（理由見 `RUST_MCP_EVALUATION.md`），監工複驗在其節內。
+* **五、收尾狀態**：本節寫入後執行 cross-platform checkin 封印＋scoped git commit（僅本次 12 檔：AGENTS、AGENTS9、handoff、四份正式文件、權重池/router/critic/manifest，另含 cross_sync 封印三檔）＋push；07:15 盤點 git 共 71 項變動，其餘不掃入本次。前次待收尾經 verify 複核：共同檔案內容差異 0、單邊檔案各 11（limit 50 取樣），仍待下次收尾對帳。
+* **過河簽章**：`WORM-CROSSING-FCC-TOOLPLATFORM-RULE287-20261212` ｜ Paid Cloud 熔斷：**`TRIPPED`（$0）** ｜ 常駐行程：guest 雙服務已停、埠 down 已驗（試驗證據保留於隔離格 evidence）｜ 大腦輕載：**61/100 行** ｜ 更新者：小米（A01 OpenCode 指揮所）@ LAPTOP-C47IT9US ｜ Git：本次 scoped commit 後 push（成敗以收工回報與最新 commit 為準）
+
 ### 🏁🌊 [SOVEREIGN-CROSSING-MUSE107-GAPFIX-WEIGHTS-2026-12-11] 2026-12-11 CST :: 統帥收工過河＋存權重！PG-MOD-107 Muse 雲端外手建模封箱（球球入隊、Rust 5/5 PASS）✕ 全軍缺口大盤查與補完整（總帳/註冊表/盤點檔全數對齊、worktree 同步中）✕ PG-MOD-103 權重池 310→315 並重訓（acc 1.0/1.0）！
 * **一、PG-MOD-107-MUSE-CLOUD-HAND（01_ORCHESTRATOR 抽屜）**：四階段 Python 調度＋Manual Handoff（無 Muse API 直連）＋Rust Tier 1A 覆核；球球註冊完成（訓練關閉、權限雙一律詢問、邀請碼 10 億符元入帳、12/18 重置），每日 07:00 靜默巡檢排程已建（基準讀取被擋，待 12/12 首跑驗證）。Python Gate1/2＋AgentRoster 測試 PASS；Rust 沙盒 cargo test 5/5 PASS（gnullvm toolchain）。
 * **二、全軍缺口盤查→補完整**：盤查報告與補完整報告落 `哥的工作\`；matrix 216→339（legacy 123 登記）、registry 165→339 雙向歸零、global +3、盤點檔 MD/CSV 再生 218 目錄、PG-97/98 封存路徑更正；OpenCode 全域 AGENTS 已備份並同步母艦內容（真 symlink 待權限，Binder 三路 OK）。

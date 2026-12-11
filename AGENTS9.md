@@ -1,5 +1,5 @@
 # PHANToM Grid :: 單兵輕裝 ✕ 雙模協作全域自動路由憲法 (AGENTS9.md)
-> **全軍憲法小腦版本**：`v1.0.0-DUAL-MODE-ORCHESTRATION-RULE284`（最高統帥 Jack Hu 親裁立憲 · 2026-12-07）
+> **全軍憲法小腦版本**：`v1.1.0-DUAL-MODE-ORCHESTRATION-RULE284-287`（最高統帥 Jack Hu 親裁立憲 · 2026-12-07；Rule 287 工具平台邊界落盤 · 2026-12-12）
 > **對應全域法典**：[`phantom_global_config.yaml`](./phantom_global_config.yaml)（`dual_mode_orchestration` 區塊）
 > **核心原則**：看任務大小自動切換「單兵輕裝」與「雙模協作」；不殺雞用牛刀，也不讓單一模型裸奔放行。
 
@@ -46,3 +46,50 @@
    - 本地張量與多流運算受 **50.0 GB VRAM** 熔斷紅線控管；
    - 收尾執行 **ZDR 實體覆寫清零（0.00 MB 殘留）** 與 **SHA-256 WORM** 審計存證；
    - 可複用規則與踩坑經驗抽離沉澱（`pitfalls.md` / Pre-ZDR 蒸餾），高階推理價值留下、成本與風險降下來。
+
+---
+
+## 五、Claude Code 工具平台邊界（Rule 287，2026-12-12 落盤）
+
+### 定位：三大平台、兩大裁決權、一個 SSOT
+
+| 平台 | 定位 | 正式測試權 |
+| :--- | :--- | :--- |
+| Antigravity | 正式平台 A：覆核、整包檔案協作、瀏覽器工具 | 有，雙平台之一 |
+| OpenCode | 正式平台 B：小米主施工場，本機工具與沙盒實測直接執行 | 有，雙平台之一 |
+| Claude Code（Web／CLI／Desktop／FCC 任一面） | 第三製造平台：異質產出、突破單一平台瓶頸與盲點 | 無，產出須回流雙平台覆核 |
+
+### 能做（僅製造，限凍結平台規範內）
+
+- 製造：場景矩陣、故障注入參數、測試草稿、MCU 韌體草稿、文件草稿。
+- 沙盒試跑收集原始 log／延遲／雜湊交檢查方（試跑不構成裁決）。
+- 33%／66% 異質抽檢意見（Rule 284 既有角色）。
+
+### 不能做（紅線）
+
+- 禁碰安全核心、閾值、認證徽章邏輯、黃金參考實作；禁放寬斷言配合變綠。
+- 禁自裁 PASS／`SIL-VERIFIED`／`HIL-CERTIFIED`；exit 0 不算通過，必須以產出檔內容核對（2026-12-11/12 實測：exit 0 假通過兩例均由檢查方抓到）。
+- 禁直寫 SSOT（AGENTS／handoff／總帳／G 槽母庫）、禁切 `HIL_PHYSICAL`／燒錄、禁自訂平台規範、禁解鎖 Paid Cloud（Rule 273/274）。
+- 正式測試僅 Antigravity＋OpenCode 雙平台獨立重跑。
+
+### 隔離與升級雙重同意
+
+- FCC／Claude Code 試裝與運行必須完全隔離（專用 OS 使用者／容器／WSL 隔離格）；進入安裝器前須驗證該環境找不到 OpenCode（乾淨 PATH），宿主橋接僅作受控傳輸。
+- 安裝腳本釘版：先下載「將被執行的 tag 版」腳本算 SHA-256 審查後鎖版，禁止直接 `irm | iex` 未審版本；傳遞性安裝器（uv／Claude 等）逐項列入施工許可單。
+- 任何升級動作（OpenCode／FCC／uv／Claude 本體等）須統帥與小米雙重同意；安裝器內建的自動升級路徑必須以隔離或 patched 副本中和（實測：FCC 安裝器會自動將既有 OpenCode 1.19.4 升級至 v2，已於 WSL 隔離格避開，主機版本複驗未變）。
+
+### 路由定版（2026-12-11/12 實測）
+
+| 用途 | 後端 | 實測結論 |
+| :--- | :--- | :--- |
+| 簡單代理任務 | Ollama 輕量 32K（`fcc-fast-32k`）經 FCC | 工具迴路通；內容需檢查方迭代（首試抄入行號、修正後精確） |
+| 寫碼草稿 | `qwen2.5-coder:7b` 直連提取（`fcc-coder-32k`） | 檢查 7/7 兩次通過；非代理工具後端（結構化工具呼叫未過） |
+| 雲端檔位 | NIM Ultra 550B 經 FCC | 首試精確通過；金鑰僅存隔離格受管設定，機敏內容禁止雲端 |
+
+- FCC server 重啟固定配方：`MODEL_*` 依上表、`REASONING_*=off`（`client` 預設會對不支援 thinking 的模型回 400）、`HTTP_READ_TIMEOUT=600`、`HTTP_WRITE_TIMEOUT=300`。
+- Rust MCP 類執行／刪除工具歸裁決方持有，禁 maker 自動放行；評估見正式藍圖同夾 `RUST_MCP_EVALUATION.md`。
+
+### 正式文件
+
+- 藍圖：`01_Constitution/STD_CLAUDE_CODE_TOOL_PLATFORM_FOUR_DIAGRAMS.md`
+- 證據：`01_Constitution/FCC_WSL_TRIAL_PLAN.md`、`01_Constitution/FCC_INSTALL_SCRIPT_REVIEW.md`（同夾）

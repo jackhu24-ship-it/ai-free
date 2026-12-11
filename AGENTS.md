@@ -28,6 +28,7 @@
 8. **Rule 283 跨平台互通律（PG-MOD-105）**：OpenCode 與 Antigravity 開工先以 `scripts/cross_platform_sync.py --wakeup` 讀對方回執並驗封印（`config/cross_sync/`）再讀 handoff；佔用走 `--checkout`、收工走 `--checkin` 聯集併 handoff，母艦不可讀即 FAILSAFE 停寫。
 9. **Rule 285 模組架構歸屬律**：新模組依特性歸入 `完成共接` 既有架構抽屜（現行 01~07），嚴禁亂放；特性不屬既有架構即依序新增 08、09… 新架構，並同次更新 DOJO 技能百科（`build_dojo_skills_atlas.py` 之 DOMAINS／CURATED／「幾大類」標題並重生 `dojo_skills_atlas.html`）；架構歸屬與四總帳接線（Rule 177）同次完成並實跑驗證。
 10. **Rule 286 QNX 兵工廠律**：QNX/Neutrino 編譯與驗證只走 WSL2 `qnxsdp-env.sh`＋Docker 斷網 QEMU（`--network none`），禁 G 槽與 Windows 主機直編；非商授權僅限個人/學術，商用須另取授權；延遲與 ZDR 主張須附 `qcc`＋QEMU 實測留證；`docker-desktop` 後端勿手動停改；細則見 `AGENTS4.md` QNX 節。
+11. **Rule 287 Claude Code 工具平台邊界律**：Claude Code（含 FCC 轉接，任一介面）僅為第三製造平台，僅得在完全隔離的沙盒（專用 OS 使用者／容器／WSL 隔離格）內依凍結平台規範執行製造動作；嚴禁觸碰安全核心與閾值、自裁 PASS／認證、直寫 SSOT、切 HIL／燒錄或自訂規範；正式測試與裁決權僅屬 Antigravity 與 OpenCode 雙平台（Rule 283），產出須經雙平台驗證與統帥閘門方得入庫。任何工具升級（OpenCode／FCC／uv／Claude 本體等）須統帥與小米雙重同意，未同意不得執行；本律從屬既有規則，不改 Rule 203／236／252／257／273／283／284／285／286。細則見 `AGENTS9.md` §五。
 
 ---
 
@@ -43,7 +44,7 @@
 | **小腦 06** | [`AGENTS6.md`](./AGENTS6.md) | 24/7 自主終身學習 (MOD-40-COG)、rStar MCTS、JEPA 世界模型、睡眠防坑免疫 |
 | **小腦 07** | [`AGENTS7.md`](./AGENTS7.md) | 7 吋戰情台 (`:9091/hud`)、手機遙控、鏡射沙盒閉環、Pre-ZDR 蒸餾、本機 SSOT |
 | **小腦 08** | [`AGENTS8.md`](./AGENTS8.md) | 跨雲路由與進階戰術擴充（Groq / Google AI Studio / Ollama 三階收斂） |
-| **小腦 09** | [`AGENTS9.md`](./AGENTS9.md) | **Rule 284** 單兵輕裝 ✕ 雙模協作（Architect×Executor）、33%/66% 跨 CLI 互審、Pawn-Sync |
+| **小腦 09** | [`AGENTS9.md`](./AGENTS9.md) | **Rule 284** 單兵輕裝 ✕ 雙模協作（Architect×Executor）、33%/66% 跨 CLI 互審、Pawn-Sync；**Rule 287** Claude Code 工具平台邊界（三大平台、測試權歸雙平台、升級雙重同意） |
 | **條文總帳** | [`AGENTS_FULL_CONSTITUTION_LEDGER.md`](./AGENTS_FULL_CONSTITUTION_LEDGER.md) | 原 `AGENTS.md` 816 行完整歷史條文歸檔（Rules 122 / 125 / 272~280 全文） |
 
 ---

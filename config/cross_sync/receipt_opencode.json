@@ -1,10 +1,10 @@
 {
   "platform": "opencode",
-  "last_wakeup_at": "2026-12-11T14:35:31+08:00",
-  "verdict": "DRIFT_DETECTED",
-  "seal_status": "DRIFT",
+  "last_wakeup_at": "2026-12-11T15:56:24+08:00",
+  "verdict": "PASS",
+  "seal_status": "OK",
   "counterpart_last_seen": null,
-  "last_checkin_at": "2026-12-11T15:49:37+08:00",
+  "last_checkin_at": "2026-12-12T07:26:15+08:00",
   "merged_handoff_sections": 0,
-  "seal_generated_at": "2026-12-11T15:49:37+08:00"
+  "seal_generated_at": "2026-12-12T07:26:14+08:00"
 }
