@@ -390,6 +390,63 @@ def cmd_check_git(repo: Path) -> int:
     return 0
 
 
+def cmd_check_push_size(repo: Path) -> int:
+    """Rule 290 / PITFALL-159: refuse a push whose ahead objects contain
+    any blob >100MB (GitHub hard-rejects those; giants stay in the mother
+    repo / git bundle instead of being uploaded)."""
+    limit = 100 * 1024 * 1024
+
+    def git(*argv: str, inp: str | None = None) -> subprocess.CompletedProcess | None:
+        try:
+            return subprocess.run(
+                ["git", *argv], cwd=repo, input=inp, capture_output=True, text=True
+            )
+        except FileNotFoundError:
+            return None
+
+    upstream = git("rev-parse", "--verify", "-q", "refs/remotes/upstream-ple/master")
+    args = ["rev-list", "--objects", "HEAD"]
+    if upstream is not None and upstream.returncode == 0:
+        args += ["--not", "refs/remotes/upstream-ple/master"]
+    else:
+        print("[PUSH-SIZE][WARN] upstream-ple/master not found; scanning all of HEAD.")
+    listed = git(*args)
+    if listed is None or listed.returncode != 0:
+        print("[PUSH-SIZE][ERROR] git rev-list failed.")
+        return 3
+    paths: dict[str, str] = {}
+    for line in listed.stdout.splitlines():
+        parts = line.split(" ", 1)
+        if parts and parts[0] not in paths:
+            paths[parts[0]] = parts[1] if len(parts) > 1 else ""
+    print(f"[PUSH-SIZE] ahead objects to scan: {len(paths)} (limit 100MB, Rule 290)")
+    if not paths:
+        print("[PUSH-SIZE][PASS] nothing to push.")
+        return 0
+    checked = git(
+        "cat-file", "--batch-check=%(objectname) %(objectsize) %(objecttype)",
+        inp="\n".join(paths),
+    )
+    if checked is None or checked.returncode != 0:
+        print("[PUSH-SIZE][ERROR] git cat-file failed.")
+        return 3
+    offenders: list[tuple[int, str]] = []
+    for line in checked.stdout.splitlines():
+        fields = line.split()
+        if len(fields) >= 3 and fields[1].isdigit():
+            size = int(fields[1])
+            if size > limit:
+                offenders.append((size, fields[0]))
+    if offenders:
+        print(f"[PUSH-SIZE][REFUSED] {len(offenders)} blob(s) over 100MB must stay in the mother repo:")
+        for size, oid in sorted(offenders, reverse=True):
+            print(f"  - {size / 1048576:.1f}MiB {oid} {paths.get(oid, '')}")
+        print("[PUSH-SIZE] stop the push; use a slimmed backup branch (Rule 290).")
+        return 2
+    print("[PUSH-SIZE][PASS] no blob over 100MB in the push set.")
+    return 0
+
+
 def check_unfinished_queue(repo: Path) -> list[str]:
     """Rule 289: the unfinished-queue block must sit on handoff page 1 and
     every pending phrase in the top sections must have a queue row."""
@@ -517,6 +574,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="refuse AGENTS.md that lost required rule markers (PITFALL-115)",
     )
+    mode.add_argument(
+        "--check-push-size",
+        action="store_true",
+        help="refuse a push containing >100MB blobs (PITFALL-159 / Rule 290)",
+    )
     parser.add_argument("--mother", type=Path, default=mother)
     parser.add_argument("--local", type=Path, default=local)
     parser.add_argument("--force", action="store_true", help="allow section loss on --copy")
@@ -531,6 +593,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_copy(Path(args.copy[0]), Path(args.copy[1]), args.force)
     if args.check_constitution:
         return cmd_check_constitution(args.repo)
+    if args.check_push_size:
+        return cmd_check_push_size(args.repo)
     return cmd_check_git(args.repo)
 
 

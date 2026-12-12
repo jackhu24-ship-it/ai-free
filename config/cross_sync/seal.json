@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-12T23:21:09+08:00",
+  "generated_at": "2026-12-13T00:56:19+08:00",
   "files": {
-    "AGENTS.md": "b665a1fafb952b2b5208abe00c03159d337f09ac5fc82b9d590b2b6da218ea11",
+    "AGENTS.md": "66bf86b937c58bcf2c6b4ee38aa0ea07894641fff5ee42678ada17d5919175c5",
     "handoff.md": "c46d0bc77f661fcc98fc0f5a3741d03a0e98c62578884d2a51bc34d84f9dd3ec",
     "config/comprehensive_module_matrix.yaml": "d1f1e1edba547f1f5cd576cf8e6d68efdb0ee770819c8e49a17fb011e0e8fe8b",
     "config/global_module_activation.yaml": "19e3e262eebcb2db7da9f2a2a5d0bafa7afd86e02a808b66ec542e31e19182f3",

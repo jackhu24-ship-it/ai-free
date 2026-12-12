@@ -137,3 +137,13 @@
 - **HOT 只放操作清單＋指標**，法規正文以 `AGENTS.md` 索引與領域小腦詳則為準，避免雙正本分岔；HOT 超限須先把細節下放領域小腦再刪清單列。
 - **COLD 只收已取代/歷史/僅供查證**內容（索引指向 `AGENTS_FULL_CONSTITUTION_LEDGER.md`），不收「不常用但仍有效」的條文——那類留領域小腦按需載入。COLD 條文晉升回執行層須重新立法＋時效複驗，禁止直接載入當現行規則。
 - 頻率調整（HOT↔領域）須雙平台執行並過守門，不得單方搬移。
+
+---
+
+## 八、GitHub 上傳紅線（Rule 290，統帥裁示 2026-12-12）
+
+- **門檻**：任何 `>100MB` blob 嚴禁上傳 GitHub（含 `master` 與一切備份分支）。GitHub 對 `>100MB` 檔案硬拒收（`50-100MB` 為警告區，亦避）；門檻以 blob 實際位元組計（`100*1024*1024`）。
+- **真身存放**：超過門檻的成品（zip、golden DXF、模型、大檔）一律留在真身——G 母艦工作樹檔案保留原地，並以 `git bundle` 做完整歷史備份存本機（如 `C:\Users\user\phantom_ssot_local\backup_premerge_<date>_<short>.bundle`），建立後跑 `git bundle verify`＋`list-heads` 驗證。嚴禁為了推送而刪除真身檔案。
+- **推送前門禁（PITFALL-159）**：任何 push 前必跑 `python scripts/handoff_guard.py --check-push-size`（掃描 `HEAD` 對 `upstream-ple/master` 的待推物件），有 `>100MB` 即 FAIL 停推，先走瘦身備份程序，不得硬推撞牆。
+- **遠端備份程序**：先 bundle 真身備份→在備份分支上以 blob-id 篩除巨檔重寫 ahead 段歷史（`upstream..HEAD`，master ref 不動）→重掃確認零超限→推新備份分支（`backup/pre-merge-<date>-<short>`）→刪暫存 ref。瘦身備份與 master 分岔屬預期，僅供保全，不作合併來源。
+- **新 commit**：新增 `>100MB` 檔案禁直接 `git add` 入庫（留工作樹真身、必要時 `.gitignore` 或另案 LFS 裁示）；歷史既有的巨檔（如 3.4GB release zip、130MB golden DXF）改史瘦身 `master` 須統帥專門裁示，禁擅自改史。
