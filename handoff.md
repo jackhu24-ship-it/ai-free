@@ -17,7 +17,7 @@
 
 | 編號 | 未完成事項 | 負責 | 來源/現況證據 | 完成判據 |
 | :---: | :--- | :--- | :--- | :--- |
-| Q2 | Git push 歷史分岔整合（ahead 148 / behind 244） | 統帥裁示＋小米執行 | FCC 節收尾狀態「push 歷史分歧待收工整合」；實查 master 對 upstream-ple/master 分岔 | 統帥裁示合併或備份分支後 push，分岔歸零並登錄 |
+| Q2 | Git push 歷史分岔整合（ahead 148 / behind 244） | 統帥裁示＋小米執行 | FCC 節收尾狀態「push 歷史分歧待收工整合」；統帥裁示 A 推備份分支，2026-12-12 PITFALL-159 掃描發現待推 13974 物件含 2 巨檔阻擋 GitHub 100MB 上限（3404MiB zip 成品 PHANTOM_GRID_ARIA_TITAN_RELEASE_20261011_213126.zip、130MiB golden DXF 911976_MOTION_FROZEN），原樣推送必失敗，待裁示修正案（bundle 完整備份＋瘦身歷史備份分支） | 統帥裁示修正案後備份推遠端驗證，分岔歸零或登錄保留待議 |
 | Q3 | NVIDIA 帳密親辦與金鑰輪換 | 統帥親自辦理 | Rule 287 節「待統帥親自辦理」：變更舊密碼＋開啟雙重驗證，日後輪換已曝光金鑰後再交小米套用隔離格 | 統帥回報改密與 2FA 完成；輪換後小米套用並複驗 |
 
 > **Q4 結案登錄（2026-12-12）**：cross_platform verify --verify-limit 50 跑畢（2026-12-12T23:07:46+08:00，partial=true）：seal=OK、drift=[]、母艦/worktree 各取樣 50 檔、only_mother=11、only_worktree=11（與前次收尾對帳記錄同數，樣本全為 scripts 一次性腳本，明細見 config/cross_sync/last_verify.json）；共同檔差異 1 = scripts/handoff_guard.py（母艦今日 Rule 289 新版、worktree 舊快照，以母艦為準 Rule 252）。全量鏡像拉齊與否仍屬裁示項，併 Q2/Q5 處理，不在此結案範圍。
