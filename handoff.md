@@ -19,8 +19,9 @@
 | :---: | :--- | :--- | :--- | :--- |
 | Q2 | Git push 歷史分岔整合（ahead 148 / behind 244） | 統帥裁示＋小米執行 | FCC 節收尾狀態「push 歷史分歧待收工整合」；實查 master 對 upstream-ple/master 分岔 | 統帥裁示合併或備份分支後 push，分岔歸零並登錄 |
 | Q3 | NVIDIA 帳密親辦與金鑰輪換 | 統帥親自辦理 | Rule 287 節「待統帥親自辦理」：變更舊密碼＋開啟雙重驗證，日後輪換已曝光金鑰後再交小米套用隔離格 | 統帥回報改密與 2FA 完成；輪換後小米套用並複驗 |
-| Q4 | verify 母艦對 worktree 對帳（單邊各 11 檔） | 小米 | Rule 287 節收尾狀態「仍待下次收尾對帳」（共同檔案差異 0、limit 50 取樣） | cross_platform verify 跑畢，單邊差異結案登錄 |
 | Q5 | 營運裁示：Ember 12/15 到期去向、AGENTS 真 symlink 待權限 | 統帥裁示＋小米查權限 | 營運待驗節：Ember 免費期去向待統帥裁示；AGENTS 三端內容已同步一致但真 symlink 待權限 | 裁示登錄；symlink 實測成功或正式豁免登錄 |
+
+> **Q4 結案登錄（2026-12-12）**：cross_platform verify --verify-limit 50 跑畢（2026-12-12T23:07:46+08:00，partial=true）：seal=OK、drift=[]、母艦/worktree 各取樣 50 檔、only_mother=11、only_worktree=11（與前次收尾對帳記錄同數，樣本全為 scripts 一次性腳本，明細見 config/cross_sync/last_verify.json）；共同檔差異 1 = scripts/handoff_guard.py（母艦今日 Rule 289 新版、worktree 舊快照，以母艦為準 Rule 252）。全量鏡像拉齊與否仍屬裁示項，併 Q2/Q5 處理，不在此結案範圍。
 
 > **Q1 結案登錄（2026-12-12）**：MCP VS Code 雙認證完成 — agent-host-config 壞定義修正並於 VS Code 完全關閉時寫入後重啟生效（phantom-dojo 22:51 connected/running、進程在跑）；統帥於 phantom 視窗 Chat 真執行 `phantom_queue_dryrun`（log 23:00:27 sendMessage／23:00:36 Tool started 佐證），Chat 回報佇列 0 列、成功 0 列、失敗 0 列、VERDICT: TRUE (exit=0)、未執行任何搬移，截圖回傳小米對帳通過，本行移除結案。
 

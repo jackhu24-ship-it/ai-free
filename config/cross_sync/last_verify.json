@@ -1,18 +1,18 @@
 {
-  "ts": "2026-12-12T07:16:15+08:00",
+  "ts": "2026-12-12T23:07:46+08:00",
   "platform": "opencode",
-  "seal_status": "DRIFT",
-  "seal_drift_files": [
-    "AGENTS.md"
-  ],
+  "seal_status": "OK",
+  "seal_drift_files": [],
   "counts": {
     "mother_files": 50,
     "worktree_files": 50,
-    "differ": 0,
+    "differ": 1,
     "only_mother": 11,
     "only_worktree": 11
   },
-  "differ_sample": [],
+  "differ_sample": [
+    "scripts\\handoff_guard.py"
+  ],
   "only_mother_sample": [
     "scripts\\ssot_local_manager.py",
     "scripts\\tag_and_release_v0_3_0.py",
