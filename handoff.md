@@ -12,6 +12,15 @@
 
 ## 🎖️ 一、當前作戰核心進度與真理狀態 \(Ground Truth State\)
 
+### 🏁🌊 [SOVEREIGN-CROSSING-FCC-VISUAL-MCP-WEIGHTS-2026-12-12] 2026-12-12 CST :: 統帥 Windows 更新重啟前收工過河＋存權重！FCC 格內全裝 11/11 驗收 ✕ Rule 288 立憲 ✕ 圖形工作台+MCP 正式建置 ✕ 權重池 320→325 雙 PASS！
+* **一、FCC 格內全裝完成驗收**：11 agents 全就位（Claude 2.1.345、Codex 0.177.3、Pi 1.10.0、OpenCode v2.5.1 僅格內、Cline 3.0.76、Hermes v1.0.2、DSH 0.2.2-rc.5、Grok 1.0.106、Muse 1.4.28、Aider 0.86.2、AGY 1.5.29）＋RTK 0.44.2／Headroom 0.40.0，14 個 fcc 啟動器全解析，`install-all-run.log EXIT=0`（11:02:39）；主機基線未變（OpenCode 1.19.4、uv 0.12.5、主機無 claude）。踩坑解法：detached 進程隨 WSL distro 關閉被殺、Pi 安裝器 tty 等按鍵卡死、apt 需 sudo — 改 keeper 掛 session＋`setsid --wait </dev/null`＋格內獨立 Node v26 繞 apt。桌面捷徑 `FCC (WSL隔離格)` 已建（僅入格終端）。
+* **二、Rule 288 無懼迎戰律立憲**（統帥親授）：新東西拿回來戰，maker 在設定範圍＋監管下放手做，審核看做好的產出、不事前綁手；`AGENTS.md` 第 12 項＋`AGENTS9.md` §六＋全域副本同步（61/100 行，SHA `523ae56d…`），commit `89cc1ac`。
+* **三、圖形工作台正式建置**（DOJO 2.0，commit `fc10b90`＋`cfb81b4`）：`phantom_visual.code-workspace`（雙根目錄+12 Tasks，C2 改走 WSL）、`PHANTOM_QUEUE.md`、`tools/sync_phantom_land.py`（zip 不解壓驗證/雙撞名/SHA 複驗/重試搬移/.bak/佇列+CLAUDE 回寫，VS Code 環境正式落地守門）、`bat/phantom_land.bat`、主選單 `[19]`、`CLAUDE.md` §6 RB 回流記錄正本、HTML 草圖，以及 `FCC_VISUAL_FOUR_DIAGRAMS.md` 四圖一表＋檔案索引（統帥指定建後好查）。完成記錄檔欄位、模型全上架（依實查：主機 22＋guest 獨有 2＝24 模型/25 列，🔴未審 🟢審過 🟠待重審）。
+* **四、MCP 雙認證（重啟後第一件待辦）**：`tools/mcp_phantom_server.py`＋`.vscode/mcp.json`（工具：queue dryrun／cleanbak 預覽／模型清單／建置驗證）已在本端實測全回 `VERDICT: TRUE`（MCP_ALL_PASS）；統帥上次在 SPEC 舊視窗呼叫失敗屬走錯視窗（該窗僅 GitHub MCP）。開工後請統帥在 `phantom_visual` 視窗 Reload Window → MCP List Servers 啟動 phantom-dojo → Chat Agent 模式呼叫 `phantom_queue_dryrun` 按 Allow → TRUE 截圖回報，小米 OpenCode 端覆核對帳才完成雙認證；完成前 HTML 按鈕僅示範選取、不假裝通過，MCP 亦不暴露正式落地工具。
+* **五、存權重**：`mod_sovereign_apex_learner` 新增 5 組 `fcc_visual_workbench_orchestrator` 經驗入池（320→325，舊權重備份 `assets/backups/20261212_fcc_visual_mcp/`），重訓 Router/Critic `acc=1.0/1.0`（SHA 前綴 `f30ea4ba6e1ef4e6`／`fe9c2e00ec03bae5`），`test_closure`＋`run_test_task` 雙 PASS。
+* **六、收尾狀態**：本節寫入後執行 `handoff_guard --check-constitution`＋cross-platform checkin 封印＋scoped commit（handoff、權重池/router/critic/manifest、cross_sync 封印檔；push 歷史分歧待收工整合，結果以收尾回報為準）；Windows 更新重啟由統帥執行，FCC keeper 已結束、VS Code phantom 視窗重啟後重開即可。
+* **過河簽章**：`WORM-CROSSING-FCC-VISUAL-MCP-WEIGHTS-20261212` ｜ Paid Cloud 熔斷：**`TRIPPED`（$0）** ｜ ZDR 殘留：**`0.00 MB`** ｜ 大腦輕載：**61/100 行** ｜ 更新者：小米（A01 OpenCode 指揮所）@ LAPTOP-C47IT9US
+
 ### 🏁🌊 [RULE288-FEARLESS-BATTLE-2026-12-12] 2026-12-12 CST :: 統帥親授立憲！Rule 288 無懼迎戰律落盤 ✕ 每個 Agent 必記「我們 PHANToM Grid 沒有在怕的」
 * **一、律文**：世界有新東西就拿回來戰（驗收／壓測／吸收／變強，不怕不先擋）；maker 只在統帥設定範圍內做事、我方監管中放手做，只有做好的產出需要審核，不事前綁手。範圍＋監管即邊界，Rule 287 裁決權歸屬不變。
 * **二、落盤**：`AGENTS.md` 新增第 12 項＋小腦 09 索引同步；`AGENTS9.md` 新增 §六詳則；OpenCode 全域副本同步一致，`handoff_guard --check-constitution` 與 cross-platform checkin 封印隨本次執行（結果以收尾回報為準）。
