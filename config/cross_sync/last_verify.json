@@ -1,43 +1,45 @@
 {
-  "ts": "2026-12-11T15:48:44+08:00",
+  "ts": "2026-12-12T07:16:15+08:00",
   "platform": "opencode",
   "seal_status": "DRIFT",
   "seal_drift_files": [
-    "handoff.md",
-    "config/comprehensive_module_matrix.yaml",
-    "config/global_module_activation.yaml"
+    "AGENTS.md"
   ],
   "counts": {
-    "mother_files": 7110,
-    "worktree_files": 7110,
-    "differ": 8,
-    "only_mother": 0,
-    "only_worktree": 0
+    "mother_files": 50,
+    "worktree_files": 50,
+    "differ": 0,
+    "only_mother": 11,
+    "only_worktree": 11
   },
-  "differ_sample": [
-    "04_功能模組庫_Level2_Modules\\完成共接\\MODULE_INVENTORY_SIX_DOMAINS.csv",
-    "04_功能模組庫_Level2_Modules\\完成共接\\MODULE_INVENTORY_SIX_DOMAINS.md",
-    "config\\comprehensive_module_matrix.yaml",
-    "config\\cross_sync\\active_lock.json",
-    "config\\cross_sync\\journal.jsonl",
-    "config\\cross_sync\\last_verify.json",
-    "config\\cross_sync\\receipt_opencode.json",
-    "handoff.md"
+  "differ_sample": [],
+  "only_mother_sample": [
+    "scripts\\ssot_local_manager.py",
+    "scripts\\tag_and_release_v0_3_0.py",
+    "scripts\\tag_phase0_foundation.py",
+    "scripts\\tag_phase3_pqc.py",
+    "scripts\\tag_phase4_e2e.py",
+    "scripts\\tag_presentation_release.py",
+    "scripts\\terminal_safe_payload_injector.py",
+    "scripts\\unify_official_voice_and_biometric_gate.py",
+    "scripts\\upgrade_hud_script_receiver.py",
+    "scripts\\upgrade_hud_trio_paradigms.py",
+    "scripts\\vault_credential_refresher.py"
   ],
-  "only_mother_sample": [],
-  "only_worktree_sample": [],
-  "partial": false,
-  "unreadable_skipped": 16,
-  "unreadable_sample": [
-    "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\00_DESIGN_SKELETONS\\PROMPT_CHEATSHEET.md.gdoc",
-    "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\00_DESIGN_SKELETONS\\README.md.gdoc",
-    "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\00_DESIGN_SKELETONS\\PROMPT_CHEATSHEET_v5.md.gdoc",
-    "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\00_DESIGN_SKELETONS\\PROMPT_CHEATSHEET_v6.md.gdoc",
-    "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\00_DESIGN_SKELETONS\\PROMPT_CHEATSHEET_v7.md.gdoc",
-    "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\00_DESIGN_SKELETONS\\PROMPT_CHEATSHEET_v8.md.gdoc",
-    "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\00_DESIGN_SKELETONS\\PROMPT_CHEATSHEET_v12.md.gdoc",
-    "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\00_DESIGN_SKELETONS\\PROMPT_CHEATSHEET_v11 (1).md.gdoc",
-    "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\00_DESIGN_SKELETONS\\PROMPT_CHEATSHEET_v11.md.gdoc",
-    "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules\\00_DESIGN_SKELETONS\\PROMPT_CHEATSHEET_v10_1.md.gdoc"
-  ]
+  "only_worktree_sample": [
+    "scripts\\auto_switch_brain4_hook.py",
+    "scripts\\bind_agents_ssot.py",
+    "scripts\\brain4_mcp_server.py",
+    "scripts\\brain_mode_rotation.py",
+    "scripts\\cross_platform_sync.py",
+    "scripts\\file_copy_verify.py",
+    "scripts\\hud_healthcheck.py",
+    "scripts\\iso_health_audit.py",
+    "scripts\\run_selftest_matrix.py",
+    "scripts\\seal_vna_phy_oracle_100pct.py",
+    "scripts\\skills_to_pairs.py"
+  ],
+  "partial": true,
+  "unreadable_skipped": 0,
+  "unreadable_sample": []
 }

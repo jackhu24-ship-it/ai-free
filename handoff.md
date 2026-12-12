@@ -12,6 +12,11 @@
 
 ## 🎖️ 一、當前作戰核心進度與真理狀態 \(Ground Truth State\)
 
+### 🏁🌊 [RULE288-FEARLESS-BATTLE-2026-12-12] 2026-12-12 CST :: 統帥親授立憲！Rule 288 無懼迎戰律落盤 ✕ 每個 Agent 必記「我們 PHANToM Grid 沒有在怕的」
+* **一、律文**：世界有新東西就拿回來戰（驗收／壓測／吸收／變強，不怕不先擋）；maker 只在統帥設定範圍內做事、我方監管中放手做，只有做好的產出需要審核，不事前綁手。範圍＋監管即邊界，Rule 287 裁決權歸屬不變。
+* **二、落盤**：`AGENTS.md` 新增第 12 項＋小腦 09 索引同步；`AGENTS9.md` 新增 §六詳則；OpenCode 全域副本同步一致，`handoff_guard --check-constitution` 與 cross-platform checkin 封印隨本次執行（結果以收尾回報為準）。
+* **三、現場**：FCC 格內全裝（B 案，統帥選定）執行中（guest `install-all-run.log`），完事驗收產出後另行回報；Paid Cloud 熔斷：`TRIPPED`（$0）｜ 大腦輕載：<100 行 ｜ 更新者：小米（A01 OpenCode 指揮所）
+
 ### 🏁🌊 [CROSSING-FCC-TOOLPLATFORM-RULE287-2026-12-12] 2026-12-12 CST :: 統帥核准落盤！Rule 287 Claude Code 工具平台邊界正式立法 ✕ FCC 完全隔離試裝三段實測 ✕ 雲端 NIM 檔位首試精確通過！
 * **一、Rule 287 落盤**：`AGENTS.md` 新增第 11 項（大腦 61/100 行，G 槽與 OpenCode 全域副本 SHA-256 一致）＋小腦 09 索引同步；`AGENTS9.md` 升 v1.1.0 新增 §五（三大平台、兩大裁決權、一個 SSOT；正式測試僅 Antigravity＋OpenCode；升級雙重同意）。藍圖與證據轉正至 `01_Constitution/`：`STD_CLAUDE_CODE_TOOL_PLATFORM_FOUR_DIAGRAMS.md`（四圖一表，Rule 271 定義）、`FCC_WSL_TRIAL_PLAN.md`、`FCC_INSTALL_SCRIPT_REVIEW.md`、`RUST_MCP_EVALUATION.md`。
 * **二、FCC 隔離試裝**：Ubuntu WSL2 專用使用者 `fcc-lab`（乾淨 PATH 驗證無 OpenCode），patched 釘版 v6.19.72（主腳本與 release 版 SHA-256 相同）僅選 Claude Code；guest 內 Claude Code 2.1.345、FCC 6.19.72、uv 0.13.14 全新安裝，主機 uv 0.12.5／OpenCode 1.19.4／無 Claude 指令複驗未變（安裝器自動升級 OpenCode 陷阱已避開）。guest 服務已停，隔離格保留供複驗。

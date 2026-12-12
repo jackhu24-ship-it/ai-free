@@ -93,3 +93,12 @@
 
 - 藍圖：`01_Constitution/STD_CLAUDE_CODE_TOOL_PLATFORM_FOUR_DIAGRAMS.md`
 - 證據：`01_Constitution/FCC_WSL_TRIAL_PLAN.md`、`01_Constitution/FCC_INSTALL_SCRIPT_REVIEW.md`（同夾）
+
+---
+
+## 六、無懼迎戰律（Rule 288，統帥親授 2026-12-12：「我們 PHANToM Grid 沒有在怕的」）
+
+- **拿回來戰**：世界有新東西就帶回來驗收、壓測、吸收，讓 PHANToM Grid 變強；不怕、不先擋、不因陌生就預設拒絕。
+- **maker 放手做**：maker（如 FCC／Claude Code）只在統帥設定的區域範圍內做事，範圍＋我方監管即邊界；場地隔離、權限、範圍等條件設好後，格內放手做，不再層層預設禁止。
+- **審核看產出**：只有他做好的東西需要審核 — 查產出檔內容、log 與證據，不合格退回修正或停用，合格吸收；exit 0 不算數仍依 §五。
+- **邊界不變**：本律不廢 Rule 287 — 正式測試與裁決權仍歸 Antigravity＋OpenCode，maker 無自裁 PASS、禁直寫 SSOT。隔離／釘版等場地條件是「讓他能打」的準備，不是「怕他」的禁令；敘述與執行皆以此立場行事（2026-12-12 FCC 全裝事件校正：先前過度設限的溝通方式作廢）。
