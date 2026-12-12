@@ -17,11 +17,12 @@
 
 | 編號 | 未完成事項 | 負責 | 來源/現況證據 | 完成判據 |
 | :---: | :--- | :--- | :--- | :--- |
-| Q1 | MCP VS Code 雙認證（phantom-dojo 真執行） | 統帥操作＋小米覆核 | FCC 節「重啟後第一件待辦」：首次呼叫在 SPEC 舊視窗失敗沒有過（工具註冊表只有 GitHub MCP，phantom-dojo 未載入）；2026-12-12 已查明 agent-host-config.json 壞定義（command 誤植 phantom-dojo）並修正，待 VS Code 重讀後真執行 | phantom 視窗 Agent 模式呼叫 phantom_queue_dryrun 按 Allow 出現 VERDICT TRUE 截圖，小米對帳登錄結案 |
 | Q2 | Git push 歷史分岔整合（ahead 148 / behind 244） | 統帥裁示＋小米執行 | FCC 節收尾狀態「push 歷史分歧待收工整合」；實查 master 對 upstream-ple/master 分岔 | 統帥裁示合併或備份分支後 push，分岔歸零並登錄 |
 | Q3 | NVIDIA 帳密親辦與金鑰輪換 | 統帥親自辦理 | Rule 287 節「待統帥親自辦理」：變更舊密碼＋開啟雙重驗證，日後輪換已曝光金鑰後再交小米套用隔離格 | 統帥回報改密與 2FA 完成；輪換後小米套用並複驗 |
 | Q4 | verify 母艦對 worktree 對帳（單邊各 11 檔） | 小米 | Rule 287 節收尾狀態「仍待下次收尾對帳」（共同檔案差異 0、limit 50 取樣） | cross_platform verify 跑畢，單邊差異結案登錄 |
 | Q5 | 營運裁示：Ember 12/15 到期去向、AGENTS 真 symlink 待權限 | 統帥裁示＋小米查權限 | 營運待驗節：Ember 免費期去向待統帥裁示；AGENTS 三端內容已同步一致但真 symlink 待權限 | 裁示登錄；symlink 實測成功或正式豁免登錄 |
+
+> **Q1 結案登錄（2026-12-12）**：MCP VS Code 雙認證完成 — agent-host-config 壞定義修正並於 VS Code 完全關閉時寫入後重啟生效（phantom-dojo 22:51 connected/running、進程在跑）；統帥於 phantom 視窗 Chat 真執行 `phantom_queue_dryrun`（log 23:00:27 sendMessage／23:00:36 Tool started 佐證），Chat 回報佇列 0 列、成功 0 列、失敗 0 列、VERDICT: TRUE (exit=0)、未執行任何搬移，截圖回傳小米對帳通過，本行移除結案。
 
 ### 🏁🌊 [SOVEREIGN-CROSSING-FCC-VISUAL-MCP-WEIGHTS-2026-12-12] 2026-12-12 CST :: 統帥 Windows 更新重啟前收工過河＋存權重！FCC 格內全裝 11/11 驗收 ✕ Rule 288 立憲 ✕ 圖形工作台+MCP 正式建置 ✕ 權重池 320→325 雙 PASS！
 * **一、FCC 格內全裝完成驗收**：11 agents 全就位（Claude 2.1.345、Codex 0.177.3、Pi 1.10.0、OpenCode v2.5.1 僅格內、Cline 3.0.76、Hermes v1.0.2、DSH 0.2.2-rc.5、Grok 1.0.106、Muse 1.4.28、Aider 0.86.2、AGY 1.5.29）＋RTK 0.44.2／Headroom 0.40.0，14 個 fcc 啟動器全解析，`install-all-run.log EXIT=0`（11:02:39）；主機基線未變（OpenCode 1.19.4、uv 0.12.5、主機無 claude）。踩坑解法：detached 進程隨 WSL distro 關閉被殺、Pi 安裝器 tty 等按鍵卡死、apt 需 sudo — 改 keeper 掛 session＋`setsid --wait </dev/null`＋格內獨立 Node v26 繞 apt。桌面捷徑 `FCC (WSL隔離格)` 已建（僅入格終端）。
