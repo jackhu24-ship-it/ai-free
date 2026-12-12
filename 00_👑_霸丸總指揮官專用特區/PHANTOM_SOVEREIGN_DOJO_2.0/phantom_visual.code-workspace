@@ -1,0 +1,127 @@
+{
+  "folders": [
+    {
+      "name": "DOJO 2.0 主工作區",
+      "path": "."
+    },
+    {
+      "name": "Level 2 模組庫 (G槽)",
+      "path": "G:\\我的雲端硬碟\\260803_opencode\\04_功能模組庫_Level2_Modules"
+    }
+  ],
+  "settings": {
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 400,
+    "files.readonlyInclude": {
+      "**/04_功能模組庫_Level2_Modules/**": true
+    },
+    "markdown.preview.refreshInterval": 300,
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
+    "search.exclude": {
+      "**/__pycache__": true,
+      "**/target": true,
+      "**/*.bak": true
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "A1. [Rust] 檢查與編譯 (cargo check)",
+        "type": "shell",
+        "command": "cargo check",
+        "options": {
+          "cwd": "${fileDirname}"
+        },
+        "problemMatcher": ["$rustc"]
+      },
+      {
+        "label": "A2. [Rust] 執行單元測試與壓測 (cargo test --release)",
+        "type": "shell",
+        "command": "cargo test --release -- --nocapture",
+        "options": {
+          "cwd": "${fileDirname}"
+        },
+        "problemMatcher": ["$rustc"]
+      },
+      {
+        "label": "B1. [Python] 執行目前開啟的腳本",
+        "type": "shell",
+        "command": "python \"${file}\"",
+        "problemMatcher": []
+      },
+      {
+        "label": "B2. [Python] 執行 pytest 測試",
+        "type": "shell",
+        "command": "pytest -v",
+        "problemMatcher": []
+      },
+      {
+        "label": "C1. [本機引擎] 檢查 Ollama 狀態與已載入模型",
+        "type": "shell",
+        "command": "ollama ps; ollama list",
+        "problemMatcher": []
+      },
+      {
+        "label": "C2. [AI 協作] 啟動 fcc CLI 終端機 (WSL fcc-lab 格內)",
+        "type": "shell",
+        "command": "wsl -d Ubuntu -u fcc-lab",
+        "problemMatcher": []
+      },
+      {
+        "label": "D1. [落地預覽] 檢查待搬移項目 (--dry-run)",
+        "type": "shell",
+        "command": "python tools/sync_phantom_land.py --dry-run",
+        "options": {
+          "cwd": "${workspaceFolder:DOJO 2.0 主工作區}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "D2. [正式落地] 搬移已勾選 [x] 檔案並更新清單",
+        "type": "shell",
+        "command": "python tools/sync_phantom_land.py",
+        "options": {
+          "cwd": "${workspaceFolder:DOJO 2.0 主工作區}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "D3. [建骨架+落地] 補齊最小骨架並搬移",
+        "type": "shell",
+        "command": "python tools/sync_phantom_land.py --init-skeleton",
+        "options": {
+          "cwd": "${workspaceFolder:DOJO 2.0 主工作區}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "D4. [清備份預覽] 檢視可清理的 .bak 檔",
+        "type": "shell",
+        "command": "python tools/sync_phantom_land.py --clean-bak --dry-run",
+        "options": {
+          "cwd": "${workspaceFolder:DOJO 2.0 主工作區}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "D5. [清備份正式] 移除已確認的 .bak 備份檔",
+        "type": "shell",
+        "command": "python tools/sync_phantom_land.py --clean-bak",
+        "options": {
+          "cwd": "${workspaceFolder:DOJO 2.0 主工作區}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "E1. [DOJO 選單] 在終端機開啟 SOVEREIGN DOJO 2.0",
+        "type": "shell",
+        "command": "cmd /c dojo.bat",
+        "options": {
+          "cwd": "${workspaceFolder:DOJO 2.0 主工作區}"
+        },
+        "problemMatcher": []
+      }
+    ]
+  }
+}

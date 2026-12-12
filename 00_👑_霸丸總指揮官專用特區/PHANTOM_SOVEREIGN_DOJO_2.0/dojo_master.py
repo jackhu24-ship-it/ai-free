@@ -481,7 +481,7 @@ def main_loop():
         print("  [5]  ⚡ 具身神經物理自癒     (synapse.bat   ➔ <=1.85us脊髓反射 / Physics-LoRA自癒 / 50GB雙腦互斥)")
         print("  [6]  🦾 雙臂力控與平衡自測   (synapse.bat --dualarm ➔ 倒立擺平衡 / 力控順應 / 在線LoRA)")
 
-        print("\n  【B. 哥常用核心作戰區塊】(輸入 11~18 數字直開)：")
+        print("\n  【B. 哥常用核心作戰區塊】(輸入 11~19 數字直開)：")
         print("  [11] 🔄 過河卒子同步母庫     (過河.bat      ➔ 檢查收執，寫入 handoff 並同步 G 槽)")
         print("  [12] 📐 AutoCAD 線束全套工兵 (cad.bat       ➔ 啟動 CAD 套件 / 拉線 / 圖塊 / 智審)")
         print("  [13] 🌸 吉米世界天文台對接   (jimi.bat      ➔ 賽事深空雷達 / 記憶同步包 / 外事)")
@@ -490,6 +490,7 @@ def main_loop():
         print("  [16] 🦾 萬能操控之手 ✕ 3D    (omni.bat      ➔ L1~L4 外部軟體實體操控 / Maya 展台)")
         print("  [17] 🤖 DoraHacks Anna 平台化 Agent (anna.bat ➔ @anna-ai/cli 原生節點 / FastMCP 橋接 / 0.00MB)")
         print("  [18] 🌪️ 自然物理場 ✕ 底盤總線 (envbus.bat    ➔ PG-MOD-38/39/40 全鏈路聯合壓測與 ASIL-D 仲裁)")
+        print("  [19] 🖥️ FCC 圖形工作台       (phantom_land ➔ VSCode四區+模型選單+佇列)")
 
         print("\n  【C. 統帥掛起備忘錄看板】(輸入 50 數字直接交代 / 免問小米)：")
         print("  [50] 📋 備忘看板 (工序1: Purge圖層 / 工序2: 端點PASS / 工序3: 02走線 / 工序4: 雙層套準)")
@@ -563,6 +564,8 @@ def main_loop():
             run_bat("anna.bat", [sys.executable, os.path.join(repo_root, "01_賽事專區", "202611_DoraHacks_Anna_AI_App_Builder", "06_LiveApp", "app.py")])
         elif choice in ["18", "envbus"]:
             run_bat("envbus.bat", [sys.executable, os.path.join(repo_root, "04_功能模組庫_Level2_Modules", "MOD_ENV_CHASSIS_BUS", "run_e2e_env_chassis_joint_stress.py")])
+        elif choice == "19":
+            run_bat(r"00_👑_霸丸總指揮官專用特區\PHANTOM_SOVEREIGN_DOJO_2.0\bat\phantom_land.bat", ["code", os.path.join(current_dir, "phantom_visual.code-workspace")])
 
         # Section C (Memos)
         elif choice in ["50", "m", "memo"]:

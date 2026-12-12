@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FCC 圖形介面配置定版草圖 — DOJO 2.0</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Microsoft JhengHei", "Segoe UI", sans-serif; background: #111; color: #d4d4d4; padding: 18px; }
+  h1 { font-size: 20px; color: #fff; margin-bottom: 4px; }
+  .sub { color: #9cdcaa; font-size: 13px; margin-bottom: 14px; }
+  .topbar { background: #252526; border: 1px solid #333; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; font-size: 13px; line-height: 1.9; }
+  .modebar { background: #252526; border: 1px solid #333; border-left: 6px solid #d29922; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+  .modebar .hd { color: #fff; font-weight: bold; font-size: 15px; margin-bottom: 8px; }
+  .modebtn { background: #333; color: #d4d4d4; border: 1px solid #555; border-radius: 5px; padding: 8px 16px; font-size: 13px; cursor: pointer; margin-right: 8px; margin-bottom: 8px; }
+  .modebtn.active { background: #0e639c; color: #fff; border-color: #0e639c; }
+  .modebtn.hil { background: #7a2e0e; border-color: #a44a1b; color: #fff; }
+  .modebtn.dbg { background: #374151; color: #fff; }
+  .modebtn.tune { background: #14532d; color: #fff; }
+  select.hilsel { background: #1e1e1e; color: #ffb37a; border: 1px solid #a44a1b; border-radius: 5px; padding: 8px 10px; font-size: 13px; margin-right: 8px; }
+  #modeNow { color: #9cdcaa; font-size: 13px; margin-top: 4px; }
+  .life { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin-bottom: 16px; }
+  .stage { background: #252526; border: 1px solid #444; border-radius: 8px; padding: 10px 12px; font-size: 12.5px; line-height: 1.7; flex: 1; min-width: 150px; }
+  .stage b { color: #fff; font-size: 13.5px; display: block; margin-bottom: 4px; }
+  .stage.av { border-color: #6d28d9; }
+  .stage small { color: #9e9e9e; }
+  .arrow { align-self: center; color: #9cdcaa; font-size: 18px; }
+  .vscode { border: 1px solid #333; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,.5); }
+  .titlebar { background: #3c3c3c; padding: 8px 14px; font-size: 13px; display: flex; gap: 8px; align-items: center; }
+  .dotwin { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .main { display: grid; grid-template-columns: 270px 1fr 1fr 310px; min-height: 430px; }
+  .editor { background: #1e1e1e; padding: 14px; border-right: 1px solid #333; }
+  .editor .tab { background: #2d2d2d; display: inline-block; padding: 4px 12px; border-radius: 4px 4px 0 0; font-size: 12px; margin-bottom: 10px; }
+  .editor pre { font-family: Consolas, monospace; font-size: 12.5px; line-height: 1.7; color: #9cdcfe; }
+  .editor .cm { color: #6a9955; } .editor .kw { color: #c586c0; } .editor .st { color: #ce9178; }
+  .preview { background: #1e1e1e; padding: 14px; border-right: 1px solid #333; }
+  .preview h2 { font-size: 16px; color: #fff; margin-bottom: 8px; }
+  .mermaid { background: #252526; border: 1px dashed #4b9cd8; border-radius: 6px; padding: 10px; font-size: 12px; text-align: center; color: #9cdcaa; margin-bottom: 14px; line-height: 1.8; }
+  .ai { background: #252526; padding: 14px; font-size: 13px; line-height: 1.9; }
+  .ai .hd { font-weight: bold; color: #fff; margin-bottom: 8px; }
+  .ai .box { background: #1e1e1e; border: 1px solid #333; border-radius: 6px; padding: 10px; margin-bottom: 10px; font-size: 12px; }
+  .modelbox { background: #252526; border: 1px solid #333; border-radius: 8px; padding: 14px; margin-top: 16px; }
+  .modelbox h2 { font-size: 16px; color: #fff; margin-bottom: 4px; }
+  .modelbox .note { font-size: 12px; color: #9e9e9e; margin-bottom: 10px; }
+  .filters { margin-bottom: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .fbtn { background: #2d2d2d; color: #d4d4d4; border: 1px solid #444; border-radius: 20px; padding: 5px 14px; font-size: 12px; cursor: pointer; }
+  .fbtn.active { background: #0e639c; color: #fff; border-color: #0e639c; }
+  .mrow { display: flex; align-items: center; gap: 12px; background: #1e1e1e; border: 1px solid #333; border-radius: 6px; padding: 10px 14px; margin-bottom: 8px; cursor: pointer; }
+  .mrow:hover { border-color: #555; }
+  .mrow.selected { outline: 2px solid #4b9cd8; }
+  .sdot { width: 16px; height: 16px; border-radius: 50%; flex: none; box-shadow: 0 0 8px currentColor; }
+  .green { background: #2ea043; color: #2ea043; } .red { background: #f85149; color: #f85149; } .orange { background: #d29922; color: #d29922; }
+  .mname { font-size: 15px; color: #fff; font-family: Consolas, monospace; }
+  .mdesc { font-size: 12px; color: #9e9e9e; }
+  .pill { margin-left: auto; font-size: 12px; padding: 4px 12px; border-radius: 20px; flex: none; }
+  .pill.green { color: #3fb950; border: 1px solid #2ea043; background: rgba(46,160,67,.12); box-shadow: none; }
+  .pill.red { color: #ff7b72; border: 1px solid #f85149; background: rgba(248,81,73,.12); box-shadow: none; }
+  .pill.orange { color: #e3b341; border: 1px solid #d29922; background: rgba(210,153,34,.12); box-shadow: none; }
+  .legend { display: flex; gap: 20px; font-size: 13px; margin: 12px 0; flex-wrap: wrap; }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .foot { margin-top: 14px; font-size: 13px; color: #d29922; background: #252526; border: 1px solid #333; border-radius: 6px; padding: 12px 16px; line-height: 1.8; }
+  @media (max-width: 1000px) { .main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<h1>FCC 圖形介面配置定版草圖 — DOJO 2.0</h1>
+<div class="sub">統帥您看一次配置：模式先選、六階段流程、開發期 AV、開發後 UI 監管數據、模型顏色選單</div>
+
+<div class="topbar">
+  <span style="color:#fff;font-weight:bold;">檔案總管</span>　📁 DOJO 2.0 工作區（CLAUDE.md / PHANTOM_QUEUE.md / _phantom_review/ / tools / bat）　·　📁 Level 2 模組庫 (G槽，唯讀參考)
+</div>
+
+<div class="modebar">
+  <div class="hd">模式選擇 — 沒按就是模組工序，按了才進該工序</div>
+  <button class="modebtn active" onclick="setMode(this,'模組工序（預設）')">模組工序（預設）</button>
+  <button class="modebtn" onclick="setMode(this,'SIL 模式')">SIL</button>
+  <button class="modebtn hil" onclick="setMode(this,'HIL 模式')">HIL</button>
+  <select class="hilsel" id="hilSel" onchange="setMode(null,'HIL 設定：'+this.value)">
+    <option>HIL-BENCH-A（CAN-FD 台架）</option>
+    <option>HIL-BENCH-B（感測器台架）</option>
+    <option>HIL-CHIP-DEBUG（晶片探針）</option>
+  </select>
+  <button class="modebtn dbg" onclick="setMode(this,'DEBUG 模式')">DEBUG</button>
+  <button class="modebtn tune" onclick="setMode(this,'調參數模式')">調參數</button>
+  <div id="modeNow">目前模式：模組工序（預設）</div>
+</div>
+
+<div class="life">
+  <div class="stage av"><b>1. 開發</b><small>👁️📷＋🎤 攝像頭麥克風（雙感儀語音輸入）<br>AI 寫程式、即時改</small></div><div class="arrow">→</div>
+  <div class="stage"><b>2. SIL 模擬測</b><small>UI 監管模擬曲線數據</small></div><div class="arrow">→</div>
+  <div class="stage"><b>3. 燒錄</b><small>binary SHA 記錄，程式進晶片</small></div><div class="arrow">→</div>
+  <div class="stage"><b>4. HIL 監讀</b><small>UI 監管控制板數據（唯讀）</small></div><div class="arrow">→</div>
+  <div class="stage"><b>5. DEBUG</b><small>UI 看回放＋比對表</small></div><div class="arrow">→</div>
+  <div class="stage"><b>6. 調參數</b><small>UI 看參數表＋曲線，改後複驗</small></div><div class="arrow">↺</div>
+</div>
+<p style="font-size:12.5px;color:#9e9e9e;margin:-8px 0 14px;">開發階段才用攝像頭／麥克風；過了開發階段（2~6）全部用 UI 介面監管數據。異常就循環回開發修正。</p>
+
+<div style="background:#252526;border:1.5px dashed #d29922;border-radius:8px;padding:14px 16px;margin-bottom:16px;font-size:13px;line-height:1.9;">
+  <span style="color:#fff;font-weight:bold;font-size:15px;">🔌 燒錄功能（預留）</span>
+  <span style="background:#333;color:#9e9e9e;border:1px solid #555;border-radius:20px;padding:3px 12px;font-size:12px;margin-left:10px;">待接轉接器</span><br>
+  <span style="font-family:Consolas,monospace;color:#9cdcaa;">腳位固定：SWDIO · SWCLK · GND · 3V3 · RST（板子不變）</span><br>
+  晶片型號：
+  <select style="background:#1e1e1e;color:#d4d4d4;border:1px solid #555;border-radius:5px;padding:6px 10px;font-size:13px;">
+    <option>待定（正式建置時選定）</option>
+    <option>TGB-911745 控制板（上次那套，建置時釘入）</option>
+  </select>
+  　binary：建置時由定版 zip 編譯產生並顯示 SHA<br>
+  <button disabled style="background:#333;color:#9e9e9e;border:1px solid #555;border-radius:5px;padding:8px 18px;font-size:13px;cursor:not-allowed;">燒錄（預留，待接）</button>
+  　<span style="color:#9e9e9e;">readback 驗證燈：</span><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#555;vertical-align:middle;"></span> <span style="color:#9e9e9e;">待命</span><br>
+  <span style="color:#9e9e9e;font-size:12.5px;">規則：腳位固定不動，換晶片只換上方型號與背後轉接設定，介面不用改。</span>
+</div>
+
+<div class="vscode">
+  <div class="titlebar">
+    <span class="dotwin" style="background:#f85149"></span>
+    <span class="dotwin" style="background:#d29922"></span>
+    <span class="dotwin" style="background:#2ea043"></span>
+    <span>phantom_visual.code-workspace — DOJO 2.0 工作區</span>
+  </div>
+  <div class="main">
+    <div style="background:#252526;border:1px solid #6d28d9;border-left:6px solid #6d28d9;padding:16px;">
+      <div style="font-size:17px;color:#fff;margin-bottom:4px;">👑 統帥交辦區 — 下標題與方向</div>
+      <div style="font-size:12.5px;color:#9e9e9e;margin-bottom:8px;line-height:1.7">打字或語音輸入都可以（麥克風沿用七吋戰情室雙感儀，僅開發階段）。送出後 AI 在 VS Code 執行，產出回流到右側完成記錄檔等您驗收。</div>
+      <label style="display:block;font-size:13px;color:#cccccc;margin-bottom:5px;">標題</label>
+      <input id="cmdTitle" type="text" placeholder="例：TGB-911745 差速控制器韌體草稿" style="width:100%;background:#1e1e1e;border:1px solid #444;border-radius:5px;color:#fff;padding:10px 12px;font-size:14px;margin-bottom:8px;">
+      <button type="button" style="background:#333;color:#fff;border:1px solid #555;border-radius:5px;padding:7px 14px;font-size:12.5px;cursor:pointer;margin-bottom:12px;">🎤 語音輸入（開發階段）</button>
+      <label style="display:block;font-size:13px;color:#cccccc;margin-bottom:5px;">方向（限制、重點、驗收標準）</label>
+      <textarea id="cmdDir" rows="3" placeholder="例：先出草稿跑測試，不要直接落地；產出要附測試結果給我驗收" style="width:100%;background:#1e1e1e;border:1px solid #444;border-radius:5px;color:#fff;padding:10px 12px;font-size:14px;font-family:inherit;margin-bottom:12px;"></textarea>
+      <button onclick="submitCmd()" style="background:#6d28d9;color:#fff;border:none;border-radius:5px;padding:10px 22px;font-size:14px;cursor:pointer;">送出交辦給 AI →</button>
+      <div style="font-size:12.5px;color:#cccccc;margin-top:14px;">交辦紀錄（本頁示範，正式版寫入 CLAUDE.md 回流記錄）</div>
+      <div id="cmdList" style="margin-top:6px;font-size:13px;color:#9cdcaa;line-height:1.8;">尚無交辦紀錄</div>
+      <div style="font-size:12px;color:#9e9e9e;margin-top:12px;line-height:1.7;border-top:1px solid #333;padding-top:10px;">👁️ 攝像頭（僅開發階段）：看白板／手稿／實物，即時判讀給 AI，不錄存。</div>
+      <script>
+        var cmdFirst = true;
+        function submitCmd(){
+          var t = document.getElementById('cmdTitle').value.trim();
+          var d = document.getElementById('cmdDir').value.trim();
+          if(!t){ alert('請先填標題'); return; }
+          var list = document.getElementById('cmdList');
+          if(cmdFirst){ list.innerHTML = ''; cmdFirst = false; }
+          var item = document.createElement('div');
+          item.textContent = '【' + t + '】' + (d ? ' — 方向：' + d : '') + '　→ 已交辦給 AI';
+          list.prepend(item);
+        }
+        function setMode(btn, name){
+          document.querySelectorAll('.modebtn').forEach(function(x){ x.classList.remove('active'); });
+          if(btn) btn.classList.add('active');
+          document.getElementById('modeNow').textContent = '目前模式：' + name;
+        }
+      </script>
+    </div>
+    <div class="editor">
+      <span class="tab">📂 讀檔案 — 點檔案在這裡開啟檢視</span>
+      <div style="margin-bottom:12px;font-size:12.5px;line-height:2;">
+        <div>📄 CLAUDE.md <span style="color:#9e9e9e">DOJO 交辦守則</span> <button type="button" onclick="readFile('claude')" style="background:#0e639c;color:#fff;border:none;border-radius:4px;padding:3px 12px;cursor:pointer;">讀取</button></div>
+        <div>📄 PHANTOM_QUEUE.md <span style="color:#9e9e9e">審核佇列清單</span> <button type="button" onclick="readFile('queue')" style="background:#0e639c;color:#fff;border:none;border-radius:4px;padding:3px 12px;cursor:pointer;">讀取</button></div>
+        <div>🗜️ tgb911745.zip <span style="color:#9e9e9e">新模組回流包（清單預覽，不解壓）</span> <button type="button" onclick="readFile('zip')" style="background:#0e639c;color:#fff;border:none;border-radius:4px;padding:3px 12px;cursor:pointer;">讀取</button></div>
+        <div>📄 README.md <span style="color:#9e9e9e">Level 2 模組骨架範例</span> <button type="button" onclick="readFile('readme')" style="background:#0e639c;color:#fff;border:none;border-radius:4px;padding:3px 12px;cursor:pointer;">讀取</button></div>
+        <div>📊 telemetry_hil.csv <span style="color:#9e9e9e">HIL 監讀數據範例</span> <button type="button" onclick="readFile('csv')" style="background:#0e639c;color:#fff;border:none;border-radius:4px;padding:3px 12px;cursor:pointer;">讀取</button></div>
+      </div>
+      <div id="fileMeta" style="font-size:12px;color:#9cdcaa;margin-bottom:6px;">尚未讀取檔案 — 點上方任一檔案的「讀取」</div>
+      <pre id="filePreview" style="background:#252526;border:1px solid #333;border-radius:6px;padding:12px;min-height:150px;white-space:pre-wrap;"># AI 寫的程式 / 看 Diff（您只檢視，不用自己寫）
+def build_module():
+    """草稿先壓 zip 回流，審核看壓縮包不解壓"""
+    return draft</pre>
+      <p style="margin-top:12px;font-size:12px;color:#9e9e9e">正式版：點檔案總管（上方）任一檔就讀進這裡看，AI 也讀同一份當上下文；開發後期改看數據：SIL 曲線、HIL 遙測、DEBUG 比對表、參數表都從這裡讀取顯示。</p>
+    </div>
+    <div class="preview">
+      <h2>PHANTOM_QUEUE.md 預覽（右）</h2>
+      <div class="mermaid">
+        草稿產出 → 待審 [ ] → 勾選放行 [x] → --dry-run 預覽 → 正式落地 → 已落地<br>
+        Maker（Claude / fcc）只做到產出 · 雙平台審核落地
+      </div>
+      <p style="font-size:13px;line-height:1.8">審核清單：草稿路徑 / 落地目標 / 狀態 / 時間戳記<br><span style="color:#9e9e9e">邊看邊改，覺得可放行在這裡勾 [x]（正式落地由雙平台執行）</span></p>
+    </div>
+    <div class="ai">
+      <div class="hd">AI 側邊區</div>
+      <div class="box">🧩 Claude Code 擴充套件<br><span style="color:#9e9e9e">讀 CLAUDE.md 交辦守則工作</span></div>
+      <div class="box">⚡ fcc 協作（格內）<br><span style="color:#9e9e9e">經 WSL fcc-lab 呼叫模型</span></div>
+      <div class="box">📥 完成記錄檔<br><span style="color:#9e9e9e">AI 完成產出在此登錄：zip 回流包＋驗證摘要，待您驗收</span></div>
+      <div style="border-top:2px solid #16a34a;padding-top:12px;margin-top:4px;">
+        <div style="font-size:14px;color:#3fb950;font-weight:bold;margin-bottom:8px;">✅ AI 完成結果（待您驗收）</div>
+        <div style="background:#1e1e1e;border:1px solid #333;border-radius:6px;padding:10px;margin-bottom:8px;font-size:12px;line-height:1.8;">
+          <span style="color:#fff;">【示範】差速控制器韌體草稿</span><br>
+          產出：tgb911745.zip（回流包，不用解壓直接審）<br>
+          測試：cargo test 8 passed<br>
+          <span style="color:#d29922;">[ ] 待審驗收</span><br>
+          <button style="background:#16a34a;color:#fff;border:none;border-radius:4px;padding:5px 12px;cursor:pointer;margin-top:4px;">放行 [x]</button> <button style="background:#333;color:#d4d4d4;border:1px solid #555;border-radius:4px;padding:5px 12px;cursor:pointer;margin-top:4px;">退回修正</button>
+        </div>
+        <div style="background:#1e1e1e;border:1px solid #333;border-radius:6px;padding:10px;font-size:12px;line-height:1.8;">
+          <span style="color:#fff;">【示範】Ollama YAML 讀取測試</span><br>
+          產出：yaml_probe.zip<br>
+          測試：pytest 5 passed<br>
+          <span style="color:#d29922;">[ ] 待審驗收</span><br>
+          <button style="background:#16a34a;color:#fff;border:none;border-radius:4px;padding:5px 12px;cursor:pointer;margin-top:4px;">放行 [x]</button> <button style="background:#333;color:#d4d4d4;border:1px solid #555;border-radius:4px;padding:5px 12px;cursor:pointer;margin-top:4px;">退回修正</button>
+        </div>
+        <p style="font-size:11.5px;color:#9e9e9e;margin-top:8px;line-height:1.7">正式版：左側交辦的每一筆，AI 完成後結果在此登錄；檔案本體在中間編輯區看內容，zip 審核不用解壓，您按放行才交辦落地。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modelbox">
+  <h2>模型選單 — 顏色標審核狀態</h2>
+  <div class="note">全部模型上架（guest ＋ 主機 ＋ NIM 雲端動態彙總）。點一列可選取：綠＝啟動使用、紅＝跑首次實測、橙＝重測。開發階段測好的轉綠，過了開發階段只用綠燈項監管數據。</div>
+  <div class="filters">
+    <button class="fbtn active" data-f="all">全部</button>
+    <button class="fbtn" data-f="green">🟢 已審核</button>
+    <button class="fbtn" data-f="red">🔴 未審核</button>
+    <button class="fbtn" data-f="orange">🟠 待重審</button>
+  </div>
+  <div id="models">
+    <div class="mrow" data-s="green"><span class="sdot green"></span><div><div class="mname">fcc-fast-32k</div><div class="mdesc">本機輕量 · qwen2.5:3b · 簡單代理任務</div></div><span class="pill green">🟢 審核過 · 啟動</span></div>
+    <div class="mrow" data-s="green"><span class="sdot green"></span><div><div class="mname">NIM Ultra 550B</div><div class="mdesc">雲端檔位 · 複雜任務（機敏內容禁選）</div></div><span class="pill green">🟢 審核過 · 啟動</span></div>
+    <div class="mrow" data-s="green"><span class="sdot green"></span><div><div class="mname">fcc-coder-32k（寫碼提取）</div><div class="mdesc">本機 7b coder · 寫碼檢查 7/7</div></div><span class="pill green">🟢 審核過 · 啟動</span></div>
+    <div class="mrow" data-s="orange"><span class="sdot orange"></span><div><div class="mname">fcc-coder-32k（agent 模式）</div><div class="mdesc">結構化工具呼叫未過 · 需重測</div></div><span class="pill orange">🟠 待重審 · 重測</span></div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">qwen3:8b</div><div class="mdesc">主機通用模型 · 未入 FCC 格實測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">qwen3-vl:2b</div><div class="mdesc">主機視覺模型 · 未實測（接圖文壓縮）</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">phantom-coder* / phantom-reviewer</div><div class="mdesc">主機專用模型 · 未入格實測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+  </div>
+  <div class="legend">
+    <span><span class="sdot green"></span>綠 = 審核過</span>
+    <span><span class="sdot red"></span>紅 = 未審核</span>
+    <span><span class="sdot orange"></span>橙 = 第一次未過，再審</span>
+  </div>
+</div>
+
+<div class="foot">
+  ⚠️ 本頁為<strong>板面規劃定版草圖 v2</strong>：VS Code 工作區、佇列、落地腳本與 CLAUDE.md 回流記錄段尚未建立，統帥看完配置裁示後才正式執行。<br>
+  定版要點：模式先選（預設模組工序）· 六階段循環 · 開發期才開攝像頭/麥克風 · 開發後 UI 監管數據 · 新模組 zip 回流不用解壓審核 · 驗收即交辦、雙平台落地 · 模型全上架顏色標狀態。
+</div>
+
+<script>
+  var fileContents = {
+    claude: "# CLAUDE.md（示範內容）\n## 1. 工作台權限與角色硬隔離\n- Maker 只做開發與產出，正式落地歸雙平台\n## 6. 回流記錄（RB-編號逐筆登錄）\n- RB-20261212-001 ... [ ] 待審",
+    queue: "# PHANTOM_QUEUE.md（示範內容）\n| 草稿路徑 | 落地目標 | 狀態 | 時間 |\n| _phantom_review/_external/tgb911745.zip | Level2/tgb911745 | [ ] 待審 | - |",
+    zip: "tgb911745.zip — 壓縮包清單預覽（不解壓直接審核）\n├─ README.md\n├─ src/main.rs\n├─ src/lib.rs\n├─ tests/test_main.rs\n└─ evidence/cargo_test.log\n共 5 檔 · 每檔 SHA-256 已由腳本驗算（示範）",
+    readme: "# mod_example（示範骨架）\n## 用途\n模組說明、建置方式、版本紀錄\n## 建置\ncargo check / cargo test",
+    csv: "time_ms,can_id,rpm,torque_nm,volt\n0,0x101,1200,4.2,13.8\n100,0x101,1215,4.4,13.7\n200,0x101,1198,4.1,13.9\n（HIL 監讀數據在此讀取顯示，開發後只看數據）"
+  };
+  function readFile(k){
+    document.getElementById('filePreview').textContent = fileContents[k] || '（無內容）';
+    var names = {claude:'CLAUDE.md · DOJO 交辦守則', queue:'PHANTOM_QUEUE.md · 審核佇列清單', zip:'tgb911745.zip · 回流包清單預覽（不解壓）', readme:'README.md · Level2 模組骨架', csv:'telemetry_hil.csv · HIL 監讀數據'};
+    document.getElementById('fileMeta').textContent = '已讀取：' + (names[k] || k);
+  }
+  document.querySelectorAll('.fbtn').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.fbtn').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      var f = b.getAttribute('data-f');
+      document.querySelectorAll('.mrow').forEach(function(r){
+        r.style.display = (f === 'all' || r.getAttribute('data-s') === f) ? 'flex' : 'none';
+      });
+    });
+  });
+  document.querySelectorAll('.mrow').forEach(function(r){
+    r.addEventListener('click', function(){
+      document.querySelectorAll('.mrow').forEach(function(x){ x.classList.remove('selected'); });
+      r.classList.add('selected');
+    });
+  });
+</script>
+</body>
+</html>
