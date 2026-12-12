@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-12T23:09:10+08:00",
+  "generated_at": "2026-12-12T23:12:14+08:00",
   "files": {
     "AGENTS.md": "b665a1fafb952b2b5208abe00c03159d337f09ac5fc82b9d590b2b6da218ea11",
-    "handoff.md": "7820a33992355aeebef1cbb41fb74c6081182972c89ee9eb4583f80eaeb1814f",
+    "handoff.md": "87bf7fc20930fdf4b5603034c87913824f4c89d774880ee0c1f6bf52b07bb80f",
     "config/comprehensive_module_matrix.yaml": "d1f1e1edba547f1f5cd576cf8e6d68efdb0ee770819c8e49a17fb011e0e8fe8b",
     "config/global_module_activation.yaml": "19e3e262eebcb2db7da9f2a2a5d0bafa7afd86e02a808b66ec542e31e19182f3",
     "config/intent_alias_router.yaml": "49ad20b8fc727cdd9c463c925db7fe165124bd42f5065da68d56dfff445d6573"
