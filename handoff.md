@@ -12,6 +12,17 @@
 
 ## 🎖️ 一、當前作戰核心進度與真理狀態 \(Ground Truth State\)
 
+### ⚡ 未完成交辦佇列（UNFINISHED QUEUE，Rule 289 種子佇列_2026-12-12）
+> 本佇列為未完成正本：每次過河必攜帶前進，喚醒必先讀此表再談新項目；整項完成（產出＋驗證雙證據）才移除該行並於節內登錄結案，禁止默默消失（守門：handoff_guard --check-constitution）。權重池只存成功經驗，不得以權重檢索取代本佇列。
+
+| 編號 | 未完成事項 | 負責 | 來源/現況證據 | 完成判據 |
+| :---: | :--- | :--- | :--- | :--- |
+| Q1 | MCP VS Code 雙認證（phantom-dojo 真執行） | 統帥操作＋小米覆核 | FCC 節「重啟後第一件待辦」：首次呼叫在 SPEC 舊視窗失敗沒有過（工具註冊表只有 GitHub MCP，phantom-dojo 未載入）；2026-12-12 已查明 agent-host-config.json 壞定義（command 誤植 phantom-dojo）並修正，待 VS Code 重讀後真執行 | phantom 視窗 Agent 模式呼叫 phantom_queue_dryrun 按 Allow 出現 VERDICT TRUE 截圖，小米對帳登錄結案 |
+| Q2 | Git push 歷史分岔整合（ahead 148 / behind 244） | 統帥裁示＋小米執行 | FCC 節收尾狀態「push 歷史分歧待收工整合」；實查 master 對 upstream-ple/master 分岔 | 統帥裁示合併或備份分支後 push，分岔歸零並登錄 |
+| Q3 | NVIDIA 帳密親辦與金鑰輪換 | 統帥親自辦理 | Rule 287 節「待統帥親自辦理」：變更舊密碼＋開啟雙重驗證，日後輪換已曝光金鑰後再交小米套用隔離格 | 統帥回報改密與 2FA 完成；輪換後小米套用並複驗 |
+| Q4 | verify 母艦對 worktree 對帳（單邊各 11 檔） | 小米 | Rule 287 節收尾狀態「仍待下次收尾對帳」（共同檔案差異 0、limit 50 取樣） | cross_platform verify 跑畢，單邊差異結案登錄 |
+| Q5 | 營運裁示：Ember 12/15 到期去向、AGENTS 真 symlink 待權限 | 統帥裁示＋小米查權限 | 營運待驗節：Ember 免費期去向待統帥裁示；AGENTS 三端內容已同步一致但真 symlink 待權限 | 裁示登錄；symlink 實測成功或正式豁免登錄 |
+
 ### 🏁🌊 [SOVEREIGN-CROSSING-FCC-VISUAL-MCP-WEIGHTS-2026-12-12] 2026-12-12 CST :: 統帥 Windows 更新重啟前收工過河＋存權重！FCC 格內全裝 11/11 驗收 ✕ Rule 288 立憲 ✕ 圖形工作台+MCP 正式建置 ✕ 權重池 320→325 雙 PASS！
 * **一、FCC 格內全裝完成驗收**：11 agents 全就位（Claude 2.1.345、Codex 0.177.3、Pi 1.10.0、OpenCode v2.5.1 僅格內、Cline 3.0.76、Hermes v1.0.2、DSH 0.2.2-rc.5、Grok 1.0.106、Muse 1.4.28、Aider 0.86.2、AGY 1.5.29）＋RTK 0.44.2／Headroom 0.40.0，14 個 fcc 啟動器全解析，`install-all-run.log EXIT=0`（11:02:39）；主機基線未變（OpenCode 1.19.4、uv 0.12.5、主機無 claude）。踩坑解法：detached 進程隨 WSL distro 關閉被殺、Pi 安裝器 tty 等按鍵卡死、apt 需 sudo — 改 keeper 掛 session＋`setsid --wait </dev/null`＋格內獨立 Node v26 繞 apt。桌面捷徑 `FCC (WSL隔離格)` 已建（僅入格終端）。
 * **二、Rule 288 無懼迎戰律立憲**（統帥親授）：新東西拿回來戰，maker 在設定範圍＋監管下放手做，審核看做好的產出、不事前綁手；`AGENTS.md` 第 12 項＋`AGENTS9.md` §六＋全域副本同步（61/100 行，SHA `523ae56d…`），commit `89cc1ac`。

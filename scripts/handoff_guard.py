@@ -390,6 +390,45 @@ def cmd_check_git(repo: Path) -> int:
     return 0
 
 
+def check_unfinished_queue(repo: Path) -> list[str]:
+    """Rule 289: the unfinished-queue block must sit on handoff page 1 and
+    every pending phrase in the top sections must have a queue row."""
+    handoff = repo / "handoff.md"
+    if not handoff.exists():
+        return [f"missing handoff: {handoff}"]
+    lines = read_text(handoff).splitlines()
+    q_idx = None
+    for i, line in enumerate(lines[:80]):
+        if "未完成交辦佇列" in line:
+            q_idx = i
+            break
+    if q_idx is None:
+        return ["unfinished queue heading not found in first 80 lines (Rule 289)"]
+    end = q_idx + 1
+    while end < len(lines) and not lines[end].startswith("### "):
+        end += 1
+    section = "\n".join(lines[q_idx:end])
+    rows = [ln for ln in lines[q_idx:end] if re.match(r"\|\s*Q\d+\s*\|", ln.strip())]
+    errors: list[str] = []
+    if not rows and "佇列為空" not in section:
+        errors.append("queue has no Q rows and no empty-queue marker (Rule 289)")
+    token_map = {
+        "第一件待辦": "MCP",
+        "親自辦理": "NVIDIA",
+        "收尾對帳": "verify",
+        "待收尾": "verify",
+        "待統帥裁示": "裁示",
+        "待權限": "symlink",
+    }
+    scan = "\n".join(lines[end : end + 220])
+    for phrase, token in token_map.items():
+        if phrase in scan and token not in section:
+            errors.append(
+                f"pending phrase {phrase!r} in top sections has no queue token {token!r} (Rule 289)"
+            )
+    return errors
+
+
 def cmd_check_constitution(repo: Path) -> int:
     """Refuse an AGENTS.md that lost constitution markers (PITFALL-115).
 
@@ -429,6 +468,14 @@ def cmd_check_constitution(repo: Path) -> int:
         )
         return 2
     print(f"[CONSTITUTION-GUARD][PASS] all {len(markers)} constitutional markers present.")
+    q_errors = check_unfinished_queue(repo)
+    if q_errors:
+        print(f"[UNFINISHED-QUEUE][REFUSED] {len(q_errors)} Rule 289 problem(s):")
+        for err in q_errors:
+            print(f"  - {err}")
+        print("[UNFINISHED-QUEUE] restore/carry the queue rows; never drop unfinished items silently.")
+        return 2
+    print("[UNFINISHED-QUEUE][PASS] first-page unfinished queue present and consistent (Rule 289).")
     return 0
 
 

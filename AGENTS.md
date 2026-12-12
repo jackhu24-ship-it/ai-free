@@ -30,6 +30,7 @@
 10. **Rule 286 QNX 兵工廠律**：QNX/Neutrino 編譯與驗證只走 WSL2 `qnxsdp-env.sh`＋Docker 斷網 QEMU（`--network none`），禁 G 槽與 Windows 主機直編；非商授權僅限個人/學術，商用須另取授權；延遲與 ZDR 主張須附 `qcc`＋QEMU 實測留證；`docker-desktop` 後端勿手動停改；細則見 `AGENTS4.md` QNX 節。
 11. **Rule 287 Claude Code 工具平台邊界律**：Claude Code（含 FCC 轉接，任一介面）僅為第三製造平台，僅得在完全隔離的沙盒（專用 OS 使用者／容器／WSL 隔離格）內依凍結平台規範執行製造動作；嚴禁觸碰安全核心與閾值、自裁 PASS／認證、直寫 SSOT、切 HIL／燒錄或自訂規範；正式測試與裁決權僅屬 Antigravity 與 OpenCode 雙平台（Rule 283），產出須經雙平台驗證與統帥閘門方得入庫。任何工具升級（OpenCode／FCC／uv／Claude 本體等）須統帥與小米雙重同意，未同意不得執行；本律從屬既有規則，不改 Rule 203／236／252／257／273／283／284／285／286。細則見 `AGENTS9.md` §五。
 12. **Rule 288 無懼迎戰律（統帥親授：「我們 PHANToM Grid 沒有在怕的」）**：世界有新東西就拿回來戰 — 驗收、壓測、吸收、變強，不怕、不先擋。Maker（FCC／Claude Code 等）只在統帥設定範圍內做事，我方監管中放手做；只有他做好的東西需要審核（查產出內容與證據），不事前綁手、不預設禁止。範圍＋監管即邊界，隔離場地是讓他能打、不是怕他；正式裁決權仍歸 Antigravity＋OpenCode 雙平台（Rule 287 不變）。詳則見 `AGENTS9.md` §六。
+13. **Rule 289 大腦分層與未完成佇列律（統帥 2026-12-12 核准）**：`AGENTS.md` 為 agents0 主腦（最高權，僅路由索引，`<=100 行` 且 `<=12KB`）；`AGENTS01.md` 為 HOT 共通協議小腦（每次載入，`<=250 行`）；`AGENTS1~9.md` 為領域小腦（按需）；`AGENTS02.md` 為 COLD 備查索引（不具執行權威、永不自動載入）。立法/權重正文同 session 原子落入領域小腦/權重池，大腦只登索引行，禁只寫大腦待下次喚醒分流；`handoff.md` 第一頁「未完成交辦佇列」為未完成正本，過河必攜帶前進、喚醒必先讀，詳則見 `AGENTS9.md` §七。
 
 ---
 
@@ -46,6 +47,8 @@
 | **小腦 07** | [`AGENTS7.md`](./AGENTS7.md) | 7 吋戰情台 (`:9091/hud`)、手機遙控、鏡射沙盒閉環、Pre-ZDR 蒸餾、本機 SSOT |
 | **小腦 08** | [`AGENTS8.md`](./AGENTS8.md) | 跨雲路由與進階戰術擴充（Groq / Google AI Studio / Ollama 三階收斂） |
 | **小腦 09** | [`AGENTS9.md`](./AGENTS9.md) | **Rule 284** 單兵輕裝 ✕ 雙模協作（Architect×Executor）、33%/66% 跨 CLI 互審、Pawn-Sync；**Rule 287** Claude Code 工具平台邊界（三大平台、測試權歸雙平台、升級雙重同意）；**Rule 288** 無懼迎戰（拿回來戰、審核看產出） |
+| **HOT 共通** | [`AGENTS01.md`](./AGENTS01.md) | 🔥每次 session 通用協議（喚醒/開工/過河/佔鎖/佇列分流，Rule 289；頻率層，與領域小腦 AGENTS1~9 不同軸，勿混淆編號） |
+| **COLD 備查** | [`AGENTS02.md`](./AGENTS02.md) | 🧊僅備查索引（歷史/已取代條文入口，不具執行權威、永不自動載入，Rule 289） |
 | **條文總帳** | [`AGENTS_FULL_CONSTITUTION_LEDGER.md`](./AGENTS_FULL_CONSTITUTION_LEDGER.md) | 原 `AGENTS.md` 816 行完整歷史條文歸檔（Rules 122 / 125 / 272~280 全文） |
 
 ---
