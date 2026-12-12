@@ -1,0 +1,14 @@
+{
+  "servers": {
+    "phantom-dojo": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "G:\\我的雲端硬碟\\260803_opencode\\00_👑_霸丸總指揮官專用特區\\PHANTOM_SOVEREIGN_DOJO_2.0\\tools\\mcp_phantom_server.py"
+      ],
+      "env": {
+        "PYTHONUTF8": "1"
+      }
+    }
+  }
+}

@@ -4,6 +4,8 @@
 
 VS Code 圖形工作台是 DOJO 2.0 裡的新模組外殼：統帥只下標題與方向，AI（Claude Code／fcc）寫程式產出 zip 回流，統帥在圖形介面驗收，AntiGravity／OpenCode 正式落地。開發階段才用攝像頭與麥克風（沿用七吋戰情室雙感儀），開發完成後全部改用 UI 監管數據；生命週期六階為開發 → SIL → 燒錄 → HIL 監讀 → DEBUG → 調參數，循環回到開發。模型選單全上架，以 🔴未審／🟢審過／🟠待重審顏色標示審核狀態；回流記錄正本在 CLAUDE.md §6，以 RB 編號＋zip SHA-256 與 handoff.md 對帳搭接。
 
+**喚醒關鍵語**：統帥說「**開FCC圖形介面**」→ 開啟本目錄 `fcc_visual_config.html` 圖形頁面；說「**開FCC圖形介面全套**」→ 連同 VS Code `phantom_visual.code-workspace` 工作台一併開啟。
+
 ## 圖一：系統總體拓撲圖（graph TD）
 
 ```mermaid

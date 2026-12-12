@@ -123,7 +123,7 @@
       <div style="font-size:12.5px;color:#9e9e9e;margin-bottom:8px;line-height:1.7">打字或語音輸入都可以（麥克風沿用七吋戰情室雙感儀，僅開發階段）。送出後 AI 在 VS Code 執行，產出回流到右側完成記錄檔等您驗收。</div>
       <label style="display:block;font-size:13px;color:#cccccc;margin-bottom:5px;">標題</label>
       <input id="cmdTitle" type="text" placeholder="例：TGB-911745 差速控制器韌體草稿" style="width:100%;background:#1e1e1e;border:1px solid #444;border-radius:5px;color:#fff;padding:10px 12px;font-size:14px;margin-bottom:8px;">
-      <button type="button" style="background:#333;color:#fff;border:1px solid #555;border-radius:5px;padding:7px 14px;font-size:12.5px;cursor:pointer;margin-bottom:12px;">🎤 語音輸入（開發階段）</button>
+      <button type="button" onclick="demoAction(this)" style="background:#333;color:#fff;border:1px solid #555;border-radius:5px;padding:7px 14px;font-size:12.5px;cursor:pointer;margin-bottom:12px;">🎤 語音輸入（開發階段）</button>
       <label style="display:block;font-size:13px;color:#cccccc;margin-bottom:5px;">方向（限制、重點、驗收標準）</label>
       <textarea id="cmdDir" rows="3" placeholder="例：先出草稿跑測試，不要直接落地；產出要附測試結果給我驗收" style="width:100%;background:#1e1e1e;border:1px solid #444;border-radius:5px;color:#fff;padding:10px 12px;font-size:14px;font-family:inherit;margin-bottom:12px;"></textarea>
       <button onclick="submitCmd()" style="background:#6d28d9;color:#fff;border:none;border-radius:5px;padding:10px 22px;font-size:14px;cursor:pointer;">送出交辦給 AI →</button>
@@ -185,14 +185,14 @@ def build_module():
           產出：tgb911745.zip（回流包，不用解壓直接審）<br>
           測試：cargo test 8 passed<br>
           <span style="color:#d29922;">[ ] 待審驗收</span><br>
-          <button style="background:#16a34a;color:#fff;border:none;border-radius:4px;padding:5px 12px;cursor:pointer;margin-top:4px;">放行 [x]</button> <button style="background:#333;color:#d4d4d4;border:1px solid #555;border-radius:4px;padding:5px 12px;cursor:pointer;margin-top:4px;">退回修正</button>
+          <button style="background:#16a34a;color:#fff;border:none;border-radius:4px;padding:5px 12px;cursor:pointer;margin-top:4px;" onclick="demoAction(this)">放行 [x]</button> <button style="background:#333;color:#d4d4d4;border:1px solid #555;border-radius:4px;padding:5px 12px;cursor:pointer;margin-top:4px;" onclick="demoAction(this)">退回修正</button>
         </div>
         <div style="background:#1e1e1e;border:1px solid #333;border-radius:6px;padding:10px;font-size:12px;line-height:1.8;">
           <span style="color:#fff;">【示範】Ollama YAML 讀取測試</span><br>
           產出：yaml_probe.zip<br>
           測試：pytest 5 passed<br>
           <span style="color:#d29922;">[ ] 待審驗收</span><br>
-          <button style="background:#16a34a;color:#fff;border:none;border-radius:4px;padding:5px 12px;cursor:pointer;margin-top:4px;">放行 [x]</button> <button style="background:#333;color:#d4d4d4;border:1px solid #555;border-radius:4px;padding:5px 12px;cursor:pointer;margin-top:4px;">退回修正</button>
+          <button style="background:#16a34a;color:#fff;border:none;border-radius:4px;padding:5px 12px;cursor:pointer;margin-top:4px;" onclick="demoAction(this)">放行 [x]</button> <button style="background:#333;color:#d4d4d4;border:1px solid #555;border-radius:4px;padding:5px 12px;cursor:pointer;margin-top:4px;" onclick="demoAction(this)">退回修正</button>
         </div>
         <p style="font-size:11.5px;color:#9e9e9e;margin-top:8px;line-height:1.7">正式版：左側交辦的每一筆，AI 完成後結果在此登錄；檔案本體在中間編輯區看內容，zip 審核不用解壓，您按放行才交辦落地。</p>
       </div>
@@ -202,21 +202,43 @@ def build_module():
 
 <div class="modelbox">
   <h2>模型選單 — 顏色標審核狀態</h2>
-  <div class="note">全部模型上架（guest ＋ 主機 ＋ NIM 雲端動態彙總）。點一列可選取：綠＝啟動使用、紅＝跑首次實測、橙＝重測。開發階段測好的轉綠，過了開發階段只用綠燈項監管數據。</div>
+  <div class="note">全部上架（統帥定版，依主機 `ollama list` 實查清單）：guest FCC 3 顆＋主機本機 11 顆＋主機雲端 11 顆，合計 24 個模型（coder 分用途兩列，選單共 25 列；host 同名 fcc-coder-32k 標籤與 guest 同基底，不重複列）。點一列可選取：綠＝啟動使用、紅＝跑首次實測、橙＝重測。開發階段測好的轉綠，過了開發階段只用綠燈項監管數據。</div>
   <div class="filters">
     <button class="fbtn active" data-f="all">全部</button>
     <button class="fbtn" data-f="green">🟢 已審核</button>
     <button class="fbtn" data-f="red">🔴 未審核</button>
     <button class="fbtn" data-f="orange">🟠 待重審</button>
   </div>
+  <div id="selModel" style="background:#1e1e1e;border:1px solid #0e639c;border-radius:6px;padding:10px 14px;margin-bottom:12px;font-size:13.5px;color:#9cdcaa;">目前選定：尚未選擇 — 點下面任一模型列即可選取</div>
   <div id="models">
-    <div class="mrow" data-s="green"><span class="sdot green"></span><div><div class="mname">fcc-fast-32k</div><div class="mdesc">本機輕量 · qwen2.5:3b · 簡單代理任務</div></div><span class="pill green">🟢 審核過 · 啟動</span></div>
-    <div class="mrow" data-s="green"><span class="sdot green"></span><div><div class="mname">NIM Ultra 550B</div><div class="mdesc">雲端檔位 · 複雜任務（機敏內容禁選）</div></div><span class="pill green">🟢 審核過 · 啟動</span></div>
-    <div class="mrow" data-s="green"><span class="sdot green"></span><div><div class="mname">fcc-coder-32k（寫碼提取）</div><div class="mdesc">本機 7b coder · 寫碼檢查 7/7</div></div><span class="pill green">🟢 審核過 · 啟動</span></div>
+    <div style="font-size:12px;color:#9cdcaa;letter-spacing:1px;margin:12px 0 6px;">GUEST FCC 格內 — 已實測（3 模型）</div>
+    <div class="mrow" data-s="green"><span class="sdot green"></span><div><div class="mname">fcc-fast-32k</div><div class="mdesc">guest 本機輕量 · qwen2.5:3b 衍生 32K · 簡單代理任務</div></div><span class="pill green">🟢 審核過 · 啟動</span></div>
+    <div class="mrow" data-s="green"><span class="sdot green"></span><div><div class="mname">NIM Ultra 550B</div><div class="mdesc">guest 雲端檔位 · 複雜任務（機敏內容禁選）</div></div><span class="pill green">🟢 審核過 · 啟動</span></div>
+    <div class="mrow" data-s="green"><span class="sdot green"></span><div><div class="mname">fcc-coder-32k（寫碼提取）</div><div class="mdesc">guest 7b coder · 寫碼檢查 7/7</div></div><span class="pill green">🟢 審核過 · 啟動</span></div>
     <div class="mrow" data-s="orange"><span class="sdot orange"></span><div><div class="mname">fcc-coder-32k（agent 模式）</div><div class="mdesc">結構化工具呼叫未過 · 需重測</div></div><span class="pill orange">🟠 待重審 · 重測</span></div>
-    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">qwen3:8b</div><div class="mdesc">主機通用模型 · 未入 FCC 格實測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
-    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">qwen3-vl:2b</div><div class="mdesc">主機視覺模型 · 未實測（接圖文壓縮）</div></div><span class="pill red">🔴 未審 · 實測</span></div>
-    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">phantom-coder* / phantom-reviewer</div><div class="mdesc">主機專用模型 · 未入格實測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div style="font-size:12px;color:#9cdcaa;letter-spacing:1px;margin:14px 0 6px;">主機 OLLAMA 本機 — 未入格實測（11 模型，依 ollama list 全清單實查 22 列）</div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">qwen3-vl:2b</div><div class="mdesc">主機 1.9 GB · 視覺模型（接圖文壓縮，開發期當眼睛候選）</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">qwen2.5:3b（主機base）</div><div class="mdesc">主機 1.9 GB · guest 衍生版 fcc-fast-32k 已綠，本體待 FCC 直測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">qwen3:8b</div><div class="mdesc">主機 5.2 GB · 通用模型 · 待 FCC 迴路實測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">qwen2.5-coder:7b（主機base）</div><div class="mdesc">主機 4.7 GB · 與 guest coder 同基底，host 本體待 FCC 直測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">nomic-embed-text:latest</div><div class="mdesc">主機 274 MB · 嵌入模型（非對話，待接 YAML/RAG 讀取測試）</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">phantom-coder-sola:v2</div><div class="mdesc">主機專用 1.9 GB · 未經 FCC 迴路實測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">phantom-desktopops:latest</div><div class="mdesc">主機專用 1.9 GB · 未經 FCC 迴路實測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">phantom-deepalgo:latest</div><div class="mdesc">主機專用 1.9 GB · 未經 FCC 迴路實測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">phantom-reviewer:latest</div><div class="mdesc">主機專用 1.9 GB · 未經 FCC 迴路實測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">phantom-coder:latest</div><div class="mdesc">主機專用 1.9 GB · 未經 FCC 迴路實測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div style="font-size:12px;color:#9cdcaa;letter-spacing:1px;margin:14px 0 6px;">主機 OLLAMA 雲端標籤 — 未經 FCC 實測（11 模型）</div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">glm-5.3-flash:cloud</div><div class="mdesc">主機雲端標籤 · 未經 FCC 迴路實測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">glm-5.3:cloud</div><div class="mdesc">主機雲端標籤 · 未經 FCC 迴路實測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">nemotron-3-ultra:cloud</div><div class="mdesc">主機雲端標籤 · 未經 FCC 迴路實測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">nemotron-3-super:cloud</div><div class="mdesc">主機雲端標籤 · 未經 FCC 迴路實測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">minimax-m2.7:cloud</div><div class="mdesc">主機雲端標籤 · 未經 FCC 迴路實測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">minimax-m3:cloud</div><div class="mdesc">主機雲端標籤 · 未經 FCC 迴路實測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">glm-5.2:cloud</div><div class="mdesc">主機雲端標籤 · 未經 FCC 迴路實測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">gpt-oss:20b-cloud</div><div class="mdesc">主機雲端標籤 · 未經 FCC 迴路實測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">kimi-k3:cloud</div><div class="mdesc">主機雲端標籤 · 未經 FCC 迴路實測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">deepseek-v4-flash:cloud</div><div class="mdesc">主機雲端標籤 · 未經 FCC 迴路實測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
+    <div class="mrow" data-s="red"><span class="sdot red"></span><div><div class="mname">gpt-oss:120b-cloud</div><div class="mdesc">主機雲端標籤 · 未經 FCC 迴路實測</div></div><span class="pill red">🔴 未審 · 實測</span></div>
   </div>
   <div class="legend">
     <span><span class="sdot green"></span>綠 = 審核過</span>
@@ -226,7 +248,7 @@ def build_module():
 </div>
 
 <div class="foot">
-  ⚠️ 本頁為<strong>板面規劃定版草圖 v2</strong>：VS Code 工作區、佇列、落地腳本與 CLAUDE.md 回流記錄段尚未建立，統帥看完配置裁示後才正式執行。<br>
+  ⚠️ 本頁為<strong>板面規劃草圖</strong>：VS Code 工作區、佇列、落地腳本與 CLAUDE.md 回流記錄段已正式建置完成；模型選取/重測/放行的正式確認動作走 VS Code MCP 真執行並顯示 TRUE/FALSE；本頁點擊僅示範選取，不會假裝通過。<br>
   定版要點：模式先選（預設模組工序）· 六階段循環 · 開發期才開攝像頭/麥克風 · 開發後 UI 監管數據 · 新模組 zip 回流不用解壓審核 · 驗收即交辦、雙平台落地 · 模型全上架顏色標狀態。
 </div>
 
@@ -243,6 +265,19 @@ def build_module():
     var names = {claude:'CLAUDE.md · DOJO 交辦守則', queue:'PHANTOM_QUEUE.md · 審核佇列清單', zip:'tgb911745.zip · 回流包清單預覽（不解壓）', readme:'README.md · Level2 模組骨架', csv:'telemetry_hil.csv · HIL 監讀數據'};
     document.getElementById('fileMeta').textContent = '已讀取：' + (names[k] || k);
   }
+  function demoAction(btn){
+    var label = btn.textContent.trim();
+    var box = document.getElementById('selModel');
+    if(box){ box.textContent = '已按下「' + label + '」— 示範回應，正式版將連動後端執行'; }
+    if(label.indexOf('放行') === 0 || label.indexOf('退回') === 0){
+      var box2 = document.getElementById('selModel');
+      if(box2){ box2.textContent = '已按下「' + label + '」— 示範按鈕不會假裝通過：正式版由 VS Code MCP 真執行並回傳 TRUE/FALSE 證據，驗證前狀態保持待審'; }
+    }
+    if(label.indexOf('語音輸入') >= 0){
+      var list = document.getElementById('cmdList');
+      if(list){ var it = document.createElement('div'); it.textContent = '🎤 語音輸入已按下（示範）：正式版將開啟雙感儀麥克風轉文字'; if(cmdFirst){ list.innerHTML=''; cmdFirst=false; } list.prepend(it); }
+    }
+  }
   document.querySelectorAll('.fbtn').forEach(function(b){
     b.addEventListener('click', function(){
       document.querySelectorAll('.fbtn').forEach(function(x){ x.classList.remove('active'); });
@@ -257,6 +292,9 @@ def build_module():
     r.addEventListener('click', function(){
       document.querySelectorAll('.mrow').forEach(function(x){ x.classList.remove('selected'); });
       r.classList.add('selected');
+      var nm = r.querySelector('.mname');
+      var pill = r.querySelector('.pill');
+      document.getElementById('selModel').textContent = '目前選定：' + (nm ? nm.textContent : '') + '　' + (pill ? pill.textContent : '') + '（示範選擇，正式版將連動 FCC 後端切換）';
     });
   });
 </script>
