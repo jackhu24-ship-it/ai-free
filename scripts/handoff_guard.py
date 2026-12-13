@@ -399,7 +399,8 @@ def cmd_check_push_size(repo: Path) -> int:
     def git(*argv: str, inp: str | None = None) -> subprocess.CompletedProcess | None:
         try:
             return subprocess.run(
-                ["git", *argv], cwd=repo, input=inp, capture_output=True, text=True
+                ["git", *argv], cwd=repo, input=inp, capture_output=True,
+                text=True, encoding="utf-8", errors="replace",
             )
         except FileNotFoundError:
             return None
@@ -423,20 +424,30 @@ def cmd_check_push_size(repo: Path) -> int:
     if not paths:
         print("[PUSH-SIZE][PASS] nothing to push.")
         return 0
-    checked = git(
-        "cat-file", "--batch-check=%(objectname) %(objectsize) %(objecttype)",
-        inp="\n".join(paths),
-    )
-    if checked is None or checked.returncode != 0:
-        print("[PUSH-SIZE][ERROR] git cat-file failed.")
-        return 3
     offenders: list[tuple[int, str]] = []
-    for line in checked.stdout.splitlines():
-        fields = line.split()
-        if len(fields) >= 3 and fields[1].isdigit():
-            size = int(fields[1])
-            if size > limit:
-                offenders.append((size, fields[0]))
+    oid_list = list(paths)
+    for start in range(0, len(oid_list), 1000):
+        chunk = oid_list[start : start + 1000]
+        checked = git(
+            "cat-file", "--batch-check=%(objectname) %(objectsize) %(objecttype)",
+            inp="\n".join(chunk) + "\n",
+        )
+        if checked is None or checked.returncode != 0:
+            checked = git(
+                "cat-file", "--batch-check=%(objectname) %(objectsize) %(objecttype)",
+                inp="\n".join(chunk) + "\n",
+            )
+        if checked is None or checked.returncode != 0:
+            detail = "" if checked is None else (checked.stderr or "")[:400].strip()
+            rc = None if checked is None else checked.returncode
+            print(f"[PUSH-SIZE][ERROR] git cat-file failed (rc={rc}): {detail}")
+            return 3
+        for line in checked.stdout.splitlines():
+            fields = line.split()
+            if len(fields) >= 3 and fields[1].isdigit():
+                size = int(fields[1])
+                if size > limit:
+                    offenders.append((size, fields[0]))
     if offenders:
         print(f"[PUSH-SIZE][REFUSED] {len(offenders)} blob(s) over 100MB must stay in the mother repo:")
         for size, oid in sorted(offenders, reverse=True):
